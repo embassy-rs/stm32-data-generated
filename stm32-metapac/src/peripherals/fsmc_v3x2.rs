@@ -36,7 +36,7 @@ impl Fsmc {
         assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[inline(always)]
     pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
@@ -945,7 +945,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pcr(pub u32);
@@ -1460,8 +1460,7 @@ pub mod vals {
         Bits8 = 0x0,
         #[doc = "Memory data bus width 16 bits"]
         Bits16 = 0x01,
-        #[doc = "Memory data bus width 32 bits"]
-        Bits32 = 0x02,
+        _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Mwid {

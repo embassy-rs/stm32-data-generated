@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "i2c4",
-                    description: Some("I2C4 counter stopped when core is halted"),
+                    description: Some("I2C4 SMBUS timeout counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -280,7 +280,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_ioen",
-                    description: Some("Trace pin assignment control"),
+                    description: Some("Trace pin enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -300,7 +300,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("TraceMode"),
                 },
             ],
         },
@@ -320,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rev_id",
-                    description: Some("Revision identifie"),
+                    description: Some("Revision identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
@@ -329,5 +329,37 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "TraceMode",
+        description: None,
+        bit_size: 2,
+        variants: &[
+            EnumVariant {
+                name: "Async",
+                description: Some("Trace pins assigned for asynchronous mode (TRACESWO)."),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sync1",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0).",
+                ),
+                value: 1,
+            },
+            EnumVariant {
+                name: "Sync2",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 2 (TRACECK, TRACED0-1).",
+                ),
+                value: 2,
+            },
+            EnumVariant {
+                name: "Sync4",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 4 (TRACECK, TRACED0-3).",
+                ),
+                value: 3,
+            },
+        ],
+    }],
 };

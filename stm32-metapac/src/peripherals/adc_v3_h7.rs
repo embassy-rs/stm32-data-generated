@@ -196,7 +196,7 @@ holds the sample times of channels 10*i to 10*i+9."]
     }
     #[doc = "Analog watchdog threshold register"]
     #[inline(always)]
-    pub const fn tr(self, n: usize) -> crate::common::Reg<regs::Adc3Tr, crate::common::RW> {
+    pub const fn tr(self, n: usize) -> crate::common::Reg<regs::Tr, crate::common::RW> {
         assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
@@ -504,13 +504,13 @@ pub mod regs {
         #[doc = "Direct memory access configuration"]
         #[must_use]
         #[inline(always)]
-        pub const fn dmacfg(&self) -> super::vals::Adc3Dmacfg {
+        pub const fn dmacfg(&self) -> super::vals::Dmacfg {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Adc3Dmacfg::from_bits(val as u8)
+            super::vals::Dmacfg::from_bits(val as u8)
         }
         #[doc = "Direct memory access configuration"]
         #[inline(always)]
-        pub const fn set_dmacfg(&mut self, val: super::vals::Adc3Dmacfg) {
+        pub const fn set_dmacfg(&mut self, val: super::vals::Dmacfg) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
         #[doc = "DFSDM mode configuration (effective only when DMAEN = 0)"]
@@ -600,13 +600,13 @@ pub mod regs {
         #[doc = "Data alignment"]
         #[must_use]
         #[inline(always)]
-        pub const fn align(&self) -> super::vals::Adc3Align {
+        pub const fn align(&self) -> super::vals::Align {
             let val = (self.0 >> 15usize) & 0x01;
-            super::vals::Adc3Align::from_bits(val as u8)
+            super::vals::Align::from_bits(val as u8)
         }
         #[doc = "Data alignment"]
         #[inline(always)]
-        pub const fn set_align(&mut self, val: super::vals::Adc3Align) {
+        pub const fn set_align(&mut self, val: super::vals::Align) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
         }
         #[doc = "Discontinuous mode for regular channels"]
@@ -824,13 +824,13 @@ pub mod regs {
         #[doc = "Oversampling ratio"]
         #[must_use]
         #[inline(always)]
-        pub const fn ovsr(&self) -> super::vals::Adc3Ovsr {
+        pub const fn ovsr(&self) -> super::vals::Ovsr {
             let val = (self.0 >> 2usize) & 0x07;
-            super::vals::Adc3Ovsr::from_bits(val as u8)
+            super::vals::Ovsr::from_bits(val as u8)
         }
         #[doc = "Oversampling ratio"]
         #[inline(always)]
-        pub const fn set_ovsr(&mut self, val: super::vals::Adc3Ovsr) {
+        pub const fn set_ovsr(&mut self, val: super::vals::Ovsr) {
             self.0 = (self.0 & !(0x07 << 2usize)) | (((val.to_bits() as u32) & 0x07) << 2usize);
         }
         #[doc = "Oversampling shift (number of bits to right-shift the accumulated result, 0 to 8)"]
@@ -872,14 +872,14 @@ pub mod regs {
         #[doc = "Software trigger bit for sampling time control trigger mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn swtrig(&self) -> bool {
+        pub const fn swtrig(&self) -> super::vals::Swtrig {
             let val = (self.0 >> 25usize) & 0x01;
-            val != 0
+            super::vals::Swtrig::from_bits(val as u8)
         }
         #[doc = "Software trigger bit for sampling time control trigger mode"]
         #[inline(always)]
-        pub const fn set_swtrig(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        pub const fn set_swtrig(&mut self, val: super::vals::Swtrig) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
         #[doc = "Bulb sampling mode"]
         #[must_use]
@@ -933,7 +933,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Adc3Cfgr2 {{ rovse: {=bool:?}, jovse: {=bool:?}, ovsr: {:?}, ovss: {=u8:?}, trovs: {:?}, rovsm: {:?}, swtrig: {=bool:?}, bulb: {=bool:?}, smptrig: {=bool:?} }}",
+                "Adc3Cfgr2 {{ rovse: {=bool:?}, jovse: {=bool:?}, ovsr: {:?}, ovss: {=u8:?}, trovs: {:?}, rovsm: {:?}, swtrig: {:?}, bulb: {=bool:?}, smptrig: {=bool:?} }}",
                 self.rovse(),
                 self.jovse(),
                 self.ovsr(),
@@ -1533,7 +1533,8 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Adc3Smpr(pub u32);
     impl Adc3Smpr {
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 18)"]
         #[must_use]
         #[inline(always)]
         pub const fn smp(&self, n: usize) -> super::vals::Adc3SampleTime {
@@ -1542,7 +1543,8 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x07;
             super::vals::Adc3SampleTime::from_bits(val as u8)
         }
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 18)"]
         #[inline(always)]
         pub const fn set_smp(&mut self, n: usize, val: super::vals::Adc3SampleTime) {
             assert!(n < 10usize);
@@ -1553,15 +1555,15 @@ pub mod regs {
 only)"]
         #[must_use]
         #[inline(always)]
-        pub const fn smpplus(&self) -> bool {
+        pub const fn smpplus(&self) -> super::vals::Smpplus {
             let val = (self.0 >> 31usize) & 0x01;
-            val != 0
+            super::vals::Smpplus::from_bits(val as u8)
         }
         #[doc = "Addition of one clock cycle to the 2.5 cycle sampling time (SMPR\\[0\\]
 only)"]
         #[inline(always)]
-        pub const fn set_smpplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_smpplus(&mut self, val: super::vals::Smpplus) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Adc3Smpr {
@@ -1593,7 +1595,7 @@ only)"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Adc3Smpr {{ smp[0]: {:?}, smp[1]: {:?}, smp[2]: {:?}, smp[3]: {:?}, smp[4]: {:?}, smp[5]: {:?}, smp[6]: {:?}, smp[7]: {:?}, smp[8]: {:?}, smp[9]: {:?}, smpplus: {=bool:?} }}",
+                "Adc3Smpr {{ smp[0]: {:?}, smp[1]: {:?}, smp[2]: {:?}, smp[3]: {:?}, smp[4]: {:?}, smp[5]: {:?}, smp[6]: {:?}, smp[7]: {:?}, smp[8]: {:?}, smp[9]: {:?}, smpplus: {:?} }}",
                 self.smp(0usize),
                 self.smp(1usize),
                 self.smp(2usize),
@@ -1605,78 +1607,6 @@ only)"]
                 self.smp(8usize),
                 self.smp(9usize),
                 self.smpplus()
-            )
-        }
-    }
-    #[doc = "Analog watchdog threshold register. Watchdog 1 has 12-bit thresholds, watchdogs 2 and 3 only the 8 low bits of each."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Adc3Tr(pub u32);
-    impl Adc3Tr {
-        #[doc = "Analog watchdog lower threshold"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "Analog watchdog lower threshold"]
-        #[inline(always)]
-        pub const fn set_lt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-        }
-        #[doc = "Analog watchdog filtering parameter (TR\\[0\\]
-only)"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn awdfilt(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Analog watchdog filtering parameter (TR\\[0\\]
-only)"]
-        #[inline(always)]
-        pub const fn set_awdfilt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 12usize)) | (((val as u32) & 0x07) << 12usize);
-        }
-        #[doc = "Analog watchdog higher threshold"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ht(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "Analog watchdog higher threshold"]
-        #[inline(always)]
-        pub const fn set_ht(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
-        }
-    }
-    impl Default for Adc3Tr {
-        #[inline(always)]
-        fn default() -> Adc3Tr {
-            Adc3Tr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Adc3Tr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Adc3Tr")
-                .field("lt", &self.lt())
-                .field("awdfilt", &self.awdfilt())
-                .field("ht", &self.ht())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Adc3Tr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Adc3Tr {{ lt: {=u16:?}, awdfilt: {=u8:?}, ht: {=u16:?} }}",
-                self.lt(),
-                self.awdfilt(),
-                self.ht()
             )
         }
     }
@@ -2435,14 +2365,14 @@ only)"]
         pub const fn set_jadstp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Boost mode control"]
+        #[doc = "Boost mode control. On STM32H742/743/750/753 revision Y only bit 8 exists (0 for ADC clock below 20 MHz, 1 above)."]
         #[must_use]
         #[inline(always)]
         pub const fn boost(&self) -> super::vals::Boost {
             let val = (self.0 >> 8usize) & 0x03;
             super::vals::Boost::from_bits(val as u8)
         }
-        #[doc = "Boost mode control"]
+        #[doc = "Boost mode control. On STM32H742/743/750/753 revision Y only bit 8 exists (0 for ADC clock below 20 MHz, 1 above)."]
         #[inline(always)]
         pub const fn set_boost(&mut self, val: super::vals::Boost) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
@@ -3682,116 +3612,82 @@ only)"]
             )
         }
     }
+    #[doc = "Analog watchdog threshold register. Watchdog 1 has 12-bit thresholds. For TR\\[1\\]
+and TR\\[2\\]
+(watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Tr(pub u32);
+    impl Tr {
+        #[doc = "Analog watchdog lower threshold"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lt(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0x0fff;
+            val as u16
+        }
+        #[doc = "Analog watchdog lower threshold"]
+        #[inline(always)]
+        pub const fn set_lt(&mut self, val: u16) {
+            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
+        }
+        #[doc = "Analog watchdog filtering parameter (TR\\[0\\]
+only)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn awdfilt(&self) -> u8 {
+            let val = (self.0 >> 12usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Analog watchdog filtering parameter (TR\\[0\\]
+only)"]
+        #[inline(always)]
+        pub const fn set_awdfilt(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 12usize)) | (((val as u32) & 0x07) << 12usize);
+        }
+        #[doc = "Analog watchdog higher threshold"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ht(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0x0fff;
+            val as u16
+        }
+        #[doc = "Analog watchdog higher threshold"]
+        #[inline(always)]
+        pub const fn set_ht(&mut self, val: u16) {
+            self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
+        }
+    }
+    impl Default for Tr {
+        #[inline(always)]
+        fn default() -> Tr {
+            Tr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Tr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Tr")
+                .field("lt", &self.lt())
+                .field("awdfilt", &self.awdfilt())
+                .field("ht", &self.ht())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Tr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Tr {{ lt: {=u16:?}, awdfilt: {=u8:?}, ht: {=u16:?} }}",
+                self.lt(),
+                self.awdfilt(),
+                self.ht()
+            )
+        }
+    }
 }
 pub mod vals {
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Adc3Align {
-        #[doc = "Right alignment"]
-        Right = 0x0,
-        #[doc = "Left alignment"]
-        Left = 0x01,
-    }
-    impl Adc3Align {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Adc3Align {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Adc3Align {
-        #[inline(always)]
-        fn from(val: u8) -> Adc3Align {
-            Adc3Align::from_bits(val)
-        }
-    }
-    impl From<Adc3Align> for u8 {
-        #[inline(always)]
-        fn from(val: Adc3Align) -> u8 {
-            Adc3Align::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Adc3Dmacfg {
-        #[doc = "DMA one shot mode selected"]
-        OneShot = 0x0,
-        #[doc = "DMA circular mode selected"]
-        Circular = 0x01,
-    }
-    impl Adc3Dmacfg {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Adc3Dmacfg {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Adc3Dmacfg {
-        #[inline(always)]
-        fn from(val: u8) -> Adc3Dmacfg {
-            Adc3Dmacfg::from_bits(val)
-        }
-    }
-    impl From<Adc3Dmacfg> for u8 {
-        #[inline(always)]
-        fn from(val: Adc3Dmacfg) -> u8 {
-            Adc3Dmacfg::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Adc3Ovsr {
-        #[doc = "2x oversampling ratio"]
-        Mul2 = 0x0,
-        #[doc = "4x oversampling ratio"]
-        Mul4 = 0x01,
-        #[doc = "8x oversampling ratio"]
-        Mul8 = 0x02,
-        #[doc = "16x oversampling ratio"]
-        Mul16 = 0x03,
-        #[doc = "32x oversampling ratio"]
-        Mul32 = 0x04,
-        #[doc = "64x oversampling ratio"]
-        Mul64 = 0x05,
-        #[doc = "128x oversampling ratio"]
-        Mul128 = 0x06,
-        #[doc = "256x oversampling ratio"]
-        Mul256 = 0x07,
-    }
-    impl Adc3Ovsr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Adc3Ovsr {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Adc3Ovsr {
-        #[inline(always)]
-        fn from(val: u8) -> Adc3Ovsr {
-            Adc3Ovsr::from_bits(val)
-        }
-    }
-    impl From<Adc3Ovsr> for u8 {
-        #[inline(always)]
-        fn from(val: Adc3Ovsr) -> u8 {
-            Adc3Ovsr::to_bits(val)
-        }
-    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -3876,6 +3772,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Align {
+        #[doc = "Right alignment"]
+        Right = 0x0,
+        #[doc = "Left alignment"]
+        Left = 0x01,
+    }
+    impl Align {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Align {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Align {
+        #[inline(always)]
+        fn from(val: u8) -> Align {
+            Align::from_bits(val)
+        }
+    }
+    impl From<Align> for u8 {
+        #[inline(always)]
+        fn from(val: Align) -> u8 {
+            Align::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Boost {
         #[doc = "ADC clock <= 6.25 MHz"]
         Lt6_25 = 0x0,
@@ -3906,6 +3834,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Boost) -> u8 {
             Boost::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dmacfg {
+        #[doc = "DMA one shot mode selected"]
+        OneShot = 0x0,
+        #[doc = "DMA circular mode selected"]
+        Circular = 0x01,
+    }
+    impl Dmacfg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dmacfg {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dmacfg {
+        #[inline(always)]
+        fn from(val: u8) -> Dmacfg {
+            Dmacfg::from_bits(val)
+        }
+    }
+    impl From<Dmacfg> for u8 {
+        #[inline(always)]
+        fn from(val: Dmacfg) -> u8 {
+            Dmacfg::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3984,21 +3944,66 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ovsr {
+        #[doc = "2x oversampling ratio"]
+        Mul2 = 0x0,
+        #[doc = "4x oversampling ratio"]
+        Mul4 = 0x01,
+        #[doc = "8x oversampling ratio"]
+        Mul8 = 0x02,
+        #[doc = "16x oversampling ratio"]
+        Mul16 = 0x03,
+        #[doc = "32x oversampling ratio"]
+        Mul32 = 0x04,
+        #[doc = "64x oversampling ratio"]
+        Mul64 = 0x05,
+        #[doc = "128x oversampling ratio"]
+        Mul128 = 0x06,
+        #[doc = "256x oversampling ratio"]
+        Mul256 = 0x07,
+    }
+    impl Ovsr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ovsr {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ovsr {
+        #[inline(always)]
+        fn from(val: u8) -> Ovsr {
+            Ovsr::from_bits(val)
+        }
+    }
+    impl From<Ovsr> for u8 {
+        #[inline(always)]
+        fn from(val: Ovsr) -> u8 {
+            Ovsr::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Res {
         #[doc = "16-bit"]
         Bits16 = 0x0,
-        #[doc = "14-bit"]
-        Bits14 = 0x01,
-        #[doc = "12-bit"]
-        Bits12 = 0x02,
+        #[doc = "14-bit in legacy mode (not optimized power consumption). The only 14-bit code on STM32H742/743/750/753 revision Y."]
+        Bits14legacy = 0x01,
+        #[doc = "12-bit in legacy mode (not optimized power consumption). The only 12-bit code on STM32H742/743/750/753 revision Y."]
+        Bits12legacy = 0x02,
         #[doc = "10-bit"]
         Bits10 = 0x03,
-        _RESERVED_4 = 0x04,
-        #[doc = "14-bit (for revision V devices)"]
-        Bits14v = 0x05,
-        #[doc = "12-bit (for revision V devices)"]
-        Bits12v = 0x06,
-        #[doc = "8-bit"]
+        #[doc = "8-bit (STM32H742/743/750/753 revision Y only)"]
+        Bits8revY = 0x04,
+        #[doc = "14-bit (not available on STM32H742/743/750/753 revision Y)"]
+        Bits14 = 0x05,
+        #[doc = "12-bit (not available on STM32H742/743/750/753 revision Y)"]
+        Bits12 = 0x06,
+        #[doc = "8-bit (not available on STM32H742/743/750/753 revision Y)"]
         Bits8 = 0x07,
     }
     impl Res {
@@ -4097,6 +4102,70 @@ pub mod vals {
         #[inline(always)]
         fn from(val: SampleTime) -> u8 {
             SampleTime::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Smpplus {
+        #[doc = "SMP = 000 selects 2.5 ADC clock cycles"]
+        Cycles2_5 = 0x0,
+        #[doc = "SMP = 000 selects 3.5 ADC clock cycles"]
+        Cycles3_5 = 0x01,
+    }
+    impl Smpplus {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Smpplus {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Smpplus {
+        #[inline(always)]
+        fn from(val: u8) -> Smpplus {
+            Smpplus::from_bits(val)
+        }
+    }
+    impl From<Smpplus> for u8 {
+        #[inline(always)]
+        fn from(val: Smpplus) -> u8 {
+            Smpplus::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Swtrig {
+        #[doc = "Software trigger starts the conversion"]
+        Conversion = 0x0,
+        #[doc = "Software trigger starts the sampling phase (the conversion starts when the trigger is cleared)"]
+        Sampling = 0x01,
+    }
+    impl Swtrig {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Swtrig {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Swtrig {
+        #[inline(always)]
+        fn from(val: u8) -> Swtrig {
+            Swtrig::from_bits(val)
+        }
+    }
+    impl From<Swtrig> for u8 {
+        #[inline(always)]
+        fn from(val: Swtrig) -> u8 {
+            Swtrig::to_bits(val)
         }
     }
     #[repr(u8)]

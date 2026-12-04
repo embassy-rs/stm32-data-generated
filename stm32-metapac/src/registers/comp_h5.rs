@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Comp",
         extends: None,
-        description: Some("Comparator."),
+        description: Some("Comparator (single comparator, STM32H503)."),
         items: &[
             BlockItem {
                 name: "sr",
@@ -12,9 +12,9 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Sr"),
+                    fieldset: Some("SrSingle"),
                 }),
             },
             BlockItem {
@@ -23,9 +23,9 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
-                    fieldset: Some("Icfr"),
+                    fieldset: Some("IcfrSingle"),
                 }),
             },
             BlockItem {
@@ -61,9 +61,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "en",
-                    description: Some(
-                        "COMP Channel1 enable This bit is set and cleared by software (only if LOCK not set). It enables the COMP-Channel1.",
-                    ),
+                    description: Some("COMP channel enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -72,7 +70,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "brgen",
                     description: Some(
-                        "Scaler bridge enable This bit is set and cleared by software (only if LOCK not set). This bit enables the bridge of the scaler. If SCALEN is set and BRGEN is reset, all four scaler outputs provide the same level V<sub>REF_COMP</sub> (similar to V<sub>REFINT</sub>). If SCALEN and BRGEN are set, the four scaler outputs provide V<sub>REF_COMP</sub>, 3/4-V<sub>REF_COMP</sub>, 1/2-V<sub>REF_COMP</sub> and 1/4-V<sub>REF_COMP</sub> levels, respectively.",
+                        "Scaler bridge enable. If SCALEN is set and BRGEN is reset, all four scaler outputs provide the same level VREF_COMP. If SCALEN and BRGEN are set, the four scaler outputs provide VREF_COMP, 3/4, 1/2 and 1/4 VREF_COMP.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -81,9 +79,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "scalen",
-                    description: Some(
-                        "Voltage scaler enable This bit is set and cleared by software (only if LOCK not set). This bit enables the V<sub>REFINT</sub> scaler for the COMP channels.",
-                    ),
+                    description: Some("Voltage scaler enable. Enables the VREFINT scaler for the COMP channel."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -91,19 +87,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "polarity",
-                    description: Some(
-                        "COMP channel1 polarity selection This bit is set and cleared by software (only if LOCK not set). It inverts COMP channel1 polarity.",
-                    ),
+                    description: Some("COMP channel polarity selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Polarity"),
                 },
                 Field {
                     name: "iten",
-                    description: Some(
-                        "COMP channel1 interrupt enable This bit is set and cleared by software (only if LOCK not set). This bit enable the interrupt generation of the COMP channel1.",
-                    ),
+                    description: Some("COMP channel interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -111,38 +103,32 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hyst",
-                    description: Some(
-                        "COMP channel1 hysteresis selection These bits are set and cleared by software (only if LOCK not set). They select the hysteresis voltage of the COMP channel1.",
-                    ),
+                    description: Some("COMP channel hysteresis selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Hyst"),
+                    enumm: Some("Hysteresis"),
                 },
                 Field {
                     name: "pwrmode",
-                    description: Some(
-                        "Power mode of the COMP channel1 These bits are set and cleared by software (only if LOCK not set). They control the power/speed of the COMP channel1.",
-                    ),
+                    description: Some("Power mode of the COMP channel."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pwrmode"),
+                    enumm: Some("PowerMode"),
                 },
                 Field {
                     name: "inmsel",
-                    description: Some(
-                        "COMP channel1 inverting input selection These bits are set and cleared by software (only if LOCK not set). They select which input is connected to the input minus of the COMP channel. Note: See Table-146: COMP1 inverting input assignment for more details.",
-                    ),
+                    description: Some("COMP channel inverting input selection. See RM0492 Table 143."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
-                    enumm: Some("Inmsel"),
+                    enumm: Some("Inm"),
                 },
                 Field {
                     name: "inpsel1",
                     description: Some(
-                        "COMP noninverting input selection This bit is set and cleared by software (only if LOCK not set). They select which input is connected to the positive input of COMP channel. Note: See Table-145: COMP1 noninverting input assignment for more details.",
+                        "COMP non-inverting input selection bit 1. See RM0492 Table 142: INPSEL0 (CFGR2) = 1: COMP1_INP1; else INPSEL2/INPSEL1 = 00: COMP1_INP2, 01: COMP1_INP3, 1x: dac1_out1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -151,9 +137,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "inpsel2",
-                    description: Some(
-                        "COMP noninverting input selection This bit is set and cleared by software (only if LOCK not set). They select which input is connected to the positive input of the COMP channel. See Table-145: COMP1 noninverting input assignment for more details.",
-                    ),
+                    description: Some("COMP non-inverting input selection bit 2. See INPSEL1 and RM0492 Table 142."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -161,9 +145,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "blanking",
-                    description: Some(
-                        "COMP Channel1 blanking source selection Bits of this field are set and cleared by software (only if LOCK not set). The field selects the input source for COMP Channel1 output blanking: All other values: reserved.",
-                    ),
+                    description: Some("COMP channel blanking source selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 4,
                     array: None,
@@ -171,9 +153,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some(
-                        "Lock This bit is set by software and cleared by a hardware system reset. It locks the whole content of the COMP Channel1 configuration register COMP_CFGR1[31:0].",
-                    ),
+                    description: Some("Lock. Set by software, cleared by system reset. Makes COMP_CFGR1 read-only."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -189,9 +169,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "inpsel0",
-                    description: Some(
-                        "COMP non-inverting input selection This bit is set and cleared by software (only if LOCK not set). They select which input is connected to the positive input of COMP channel. See Table-145: COMP1 noninverting input assignment for more details.",
-                    ),
+                    description: Some("COMP non-inverting input selection bit 0. See INPSEL1 and RM0492 Table 142."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -199,9 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some(
-                        "Lock This bit is set by software and cleared by a hardware system reset. It locks the whole content of the COMP Channel1 configuration register COMP_CFGR2[31:0].",
-                    ),
+                    description: Some("Lock. Set by software, cleared by system reset. Makes COMP_CFGR2 read-only."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -210,45 +186,41 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Icfr",
+            name: "IcfrSingle",
             extends: None,
             description: Some("Comparator interrupt clear flag register."),
             bit_size: 32,
             fields: &[Field {
                 name: "ccif",
-                description: Some(
-                    "Clear COMP Channel1 interrupt flag Writing 1 clears the C1IF flag in the COMP_SR register.",
-                ),
+                description: Some("Clear COMP channel interrupt flag. Writing 1 clears the CIF flag in COMP_SR."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 1, stride: 0 })),
+                array: None,
                 enumm: None,
             }],
         },
         FieldSet {
-            name: "Sr",
+            name: "SrSingle",
             extends: None,
             description: Some("Comparator status register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cval",
-                    description: Some(
-                        "COMP Channel1 output status bit This bit is read-only. It reflects the current COMP Channel1 output taking into account POLARITY and BLANKING bits effect.",
-                    ),
+                    description: Some("COMP channel output status, taking POLARITY and BLANKING into account."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 1, stride: 0 })),
+                    array: None,
                     enumm: None,
                 },
                 Field {
                     name: "cif",
                     description: Some(
-                        "COMP Channel1 interrupt flag This bit is set by hardware when the COMP Channel1 output is set This bit is cleared by software writing 1 the CC1IF bit in the COMP_ICFR register.",
+                        "COMP channel interrupt flag. Set by hardware when the COMP channel output is set, cleared by writing 1 to CCIF in COMP_ICFR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 1, stride: 0 })),
+                    array: None,
                     enumm: None,
                 },
             ],
@@ -261,150 +233,167 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "Lptim1ch2",
-                    description: None,
+                    name: "Blank1",
+                    description: Some("tim1_oc5."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Blank2",
+                    description: Some("tim2_oc3."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Blank3",
+                    description: Some("tim3_oc3."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Blank4",
+                    description: Some("tim3_oc4."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Blank5",
+                    description: Some("lptim1_ch2."),
                     value: 5,
                 },
                 EnumVariant {
-                    name: "Lptim2ch2",
-                    description: None,
+                    name: "Blank6",
+                    description: Some("lptim2_ch2."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "NoBlanking",
-                    description: None,
+                    description: Some("No blanking."),
                     value: 0,
-                },
-                EnumVariant {
-                    name: "Tim1oc5",
-                    description: None,
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Tim2oc3",
-                    description: None,
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Tim3oc3",
-                    description: None,
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Tim3oc4",
-                    description: None,
-                    value: 4,
                 },
             ],
         },
         Enum {
-            name: "Hyst",
+            name: "Hysteresis",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "High",
-                    description: None,
+                    description: Some("High hysteresis."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Low",
-                    description: None,
+                    description: Some("Low hysteresis."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Medium",
-                    description: None,
+                    description: Some("Medium hysteresis."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "None",
-                    description: None,
+                    description: Some("No hysteresis."),
                     value: 0,
                 },
             ],
         },
         Enum {
-            name: "Inmsel",
+            name: "Inm",
             description: None,
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "Dac1out1",
-                    description: None,
+                    name: "Dac1",
+                    description: Some("dac1_out1."),
                     value: 4,
                 },
                 EnumVariant {
+                    name: "HalfVRef",
+                    description: Some("1/2 VREFINT."),
+                    value: 1,
+                },
+                EnumVariant {
                     name: "Inm1",
-                    description: None,
+                    description: Some("COMP1_INM1 GPIO."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Inm2",
-                    description: None,
+                    description: Some("COMP1_INM2 GPIO."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Inm3",
-                    description: None,
+                    description: Some("COMP1_INM3 GPIO."),
                     value: 7,
                 },
                 EnumVariant {
-                    name: "VBat1over4",
-                    description: None,
+                    name: "QuarterVBat",
+                    description: Some("VBAT/4."),
                     value: 9,
                 },
                 EnumVariant {
-                    name: "VRef",
-                    description: None,
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "VRef1over2",
-                    description: None,
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "VRef1over4",
-                    description: None,
+                    name: "QuarterVRef",
+                    description: Some("1/4 VREFINT."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "VRef3over4",
-                    description: None,
+                    name: "ThreeQuarterVRef",
+                    description: Some("3/4 VREFINT."),
                     value: 2,
                 },
                 EnumVariant {
+                    name: "VRef",
+                    description: Some("VREFINT."),
+                    value: 3,
+                },
+                EnumVariant {
                     name: "VSense",
-                    description: None,
+                    description: Some("VSENSE (temperature sensor)."),
                     value: 8,
                 },
             ],
         },
         Enum {
-            name: "Pwrmode",
+            name: "Polarity",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Inverted",
+                    description: Some("Output is inverted."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "NotInverted",
+                    description: Some("Output is not inverted."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "PowerMode",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "High",
-                    description: Some("High speed / full power"),
+                    name: "HighSpeed",
+                    description: Some("High speed / high power."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Low",
-                    description: Some("Ultra low power / ultra-low-power"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Medium",
-                    description: Some("Medium speed / medium power"),
+                    name: "MediumSpeed",
+                    description: Some("Medium speed / medium power."),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "MediumEither",
-                    description: Some("Medium speed / medium power"),
+                    name: "MediumSpeed2",
+                    description: Some("Medium speed / medium power (same as MediumSpeed)."),
                     value: 2,
+                },
+                EnumVariant {
+                    name: "UltraLow",
+                    description: Some("Ultra-low power."),
+                    value: 3,
                 },
             ],
         },

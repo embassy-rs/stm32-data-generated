@@ -90,14 +90,14 @@ with an arbitrary value. This is permanently disabling the control of the trimmi
         pub const fn set_envr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to for the mode descriptions depending on ENVR bit configuration."]
+        #[doc = "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to the VREF buffer modes table in the reference manual for the mode descriptions depending on ENVR bit configuration."]
         #[must_use]
         #[inline(always)]
         pub const fn hiz(&self) -> super::vals::Hiz {
             let val = (self.0 >> 1usize) & 0x01;
             super::vals::Hiz::from_bits(val as u8)
         }
-        #[doc = "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to for the mode descriptions depending on ENVR bit configuration."]
+        #[doc = "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to the VREF buffer modes table in the reference manual for the mode descriptions depending on ENVR bit configuration."]
         #[inline(always)]
         pub const fn set_hiz(&mut self, val: super::vals::Hiz) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
@@ -202,7 +202,7 @@ pub mod vals {
         Vref1 = 0x01,
         #[doc = "Voltage reference set to around 2.048 V."]
         Vref2 = 0x02,
-        #[doc = "Voltage reference set to around 2.5 V (ADC, DAC are not compatible with this setting)."]
+        #[doc = "Voltage reference set to around 2.5 V."]
         Vref3 = 0x03,
         _RESERVED_4 = 0x04,
         _RESERVED_5 = 0x05,

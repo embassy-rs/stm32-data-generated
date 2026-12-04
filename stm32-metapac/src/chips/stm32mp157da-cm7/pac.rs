@@ -658,8 +658,8 @@ pub const FDCAN1: can::Fdcan = unsafe { can::Fdcan::from_ptr(0x4400_e000usize as
 pub const FDCAN2: can::Fdcan = unsafe { can::Fdcan::from_ptr(0x4400_f000usize as _) };
 pub const FDCANRAM1: fdcanram::Fdcanram = unsafe { fdcanram::Fdcanram::from_ptr(0x4401_1000usize as _) };
 pub const FDCANRAM2: fdcanram::Fdcanram = unsafe { fdcanram::Fdcanram::from_ptr(0x4401_1350usize as _) };
-pub const DMA1: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x4800_0000usize as _) };
-pub const DMA2: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x4800_1000usize as _) };
+pub const DMA1: dma::Dma = unsafe { dma::Dma::from_ptr(0x4800_0000usize as _) };
+pub const DMA2: dma::Dma = unsafe { dma::Dma::from_ptr(0x4800_1000usize as _) };
 pub const DMAMUX1: dmamux::Dmamux = unsafe { dmamux::Dmamux::from_ptr(0x4800_2000usize as _) };
 pub const ADC1: *mut () = 0x4800_3000usize as _;
 pub const ADC2: *mut () = 0x4800_3100usize as _;
@@ -669,7 +669,7 @@ pub const USB_OTG_HS: *mut () = 0x4900_0000usize as _;
 pub const HSEM: *mut () = 0x4c00_0000usize as _;
 pub const IPCC: *mut () = 0x4c00_1000usize as _;
 pub const HASH2: *mut () = 0x4c00_2000usize as _;
-pub const RNG2: *mut () = 0x4c00_3000usize as _;
+pub const RNG2: rng::Rng = unsafe { rng::Rng::from_ptr(0x4c00_3000usize as _) };
 pub const CRC2: *mut () = 0x4c00_4000usize as _;
 pub const DCMI: dcmi::Dcmi = unsafe { dcmi::Dcmi::from_ptr(0x4c00_6000usize as _) };
 pub const RCC: rcc::Rcc = unsafe { rcc::Rcc::from_ptr(0x5000_0000usize as _) };
@@ -691,13 +691,13 @@ pub const LPTIM2: *mut () = 0x5002_1000usize as _;
 pub const LPTIM3: *mut () = 0x5002_2000usize as _;
 pub const LPTIM4: *mut () = 0x5002_3000usize as _;
 pub const LPTIM5: *mut () = 0x5002_4000usize as _;
-pub const VREFBUF: *mut () = 0x5002_5000usize as _;
+pub const VREFBUF: vrefbuf::Vrefbuf = unsafe { vrefbuf::Vrefbuf::from_ptr(0x5002_5000usize as _) };
 pub const SAI4: *mut () = 0x5002_7000usize as _;
 pub const DTS: dts::Dts = unsafe { dts::Dts::from_ptr(0x5002_8000usize as _) };
 pub const HDP: *mut () = 0x5002_a000usize as _;
 pub const DBGMCU: *mut () = 0x5008_1000usize as _;
 pub const HASH1: *mut () = 0x5400_2000usize as _;
-pub const RNG1: *mut () = 0x5400_3000usize as _;
+pub const RNG1: rng::Rng = unsafe { rng::Rng::from_ptr(0x5400_3000usize as _) };
 pub const GPIOZ: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x5400_4000usize as _) };
 pub const MDMA: *mut () = 0x5800_0000usize as _;
 pub const FMC: fmc::Fmc = unsafe { fmc::Fmc::from_ptr(0x5800_2000usize as _) };
@@ -706,7 +706,7 @@ pub const SDMMC1: *mut () = 0x5800_5000usize as _;
 pub const SDMMC2: *mut () = 0x5800_7000usize as _;
 pub const CRC1: *mut () = 0x5800_9000usize as _;
 pub const GPU: *mut () = 0x5900_0000usize as _;
-pub const DSIHOST: *mut () = 0x5a00_0000usize as _;
+pub const DSIHOST: dsihost::Dsihost = unsafe { dsihost::Dsihost::from_ptr(0x5a00_0000usize as _) };
 pub const LTDC: *mut () = 0x5a00_1000usize as _;
 pub const IWDG2: iwdg::Iwdg = unsafe { iwdg::Iwdg::from_ptr(0x5a00_2000usize as _) };
 pub const USART1: *mut () = 0x5c00_0000usize as _;
@@ -714,7 +714,7 @@ pub const SPI6: *mut () = 0x5c00_1000usize as _;
 pub const I2C4: *mut () = 0x5c00_2000usize as _;
 pub const IWDG1: iwdg::Iwdg = unsafe { iwdg::Iwdg::from_ptr(0x5c00_3000usize as _) };
 pub const RTC: *mut () = 0x5c00_4000usize as _;
-pub const BSEC: bsec::Bsec = unsafe { bsec::Bsec::from_ptr(0x5c00_5000usize as _) };
+pub const BSEC: *mut () = 0x5c00_5000usize as _;
 pub const UID: uid::Uid = unsafe { uid::Uid::from_ptr(0x5c00_5234usize as _) };
 pub const I2C6: *mut () = 0x5c00_9000usize as _;
 pub const TAMP: *mut () = 0x5c00_a000usize as _;
@@ -725,23 +725,23 @@ pub const NVIC_PRIO_BITS: u8 = 4;
 pub use Interrupt as interrupt;
 #[cfg(feature = "rt")]
 pub use cortex_m_rt::interrupt;
-#[path = "../../peripherals/bdma_v1.rs"]
-pub mod bdma;
-#[path = "../../peripherals/bsec_v2.rs"]
-pub mod bsec;
 #[path = "../../peripherals/can_fdcan_v2.rs"]
 pub mod can;
 #[path = "../../peripherals/cec_v2.rs"]
 pub mod cec;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dfsdm_v1.rs"]
 pub mod dfsdm;
+#[path = "../../peripherals/dma_v1.rs"]
+pub mod dma;
 #[path = "../../peripherals/dmamux_v1.rs"]
 pub mod dmamux;
+#[path = "../../peripherals/dsihost_v2.rs"]
+pub mod dsihost;
 #[path = "../../peripherals/dts_v1.rs"]
 pub mod dts;
-#[path = "../../peripherals/exti_v1.rs"]
+#[path = "../../peripherals/exti_mp1.rs"]
 pub mod exti;
 #[path = "../../peripherals/fdcanram_v1.rs"]
 pub mod fdcanram;
@@ -749,13 +749,17 @@ pub mod fdcanram;
 pub mod fmc;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/iwdg_v2.rs"]
+#[path = "../../peripherals/iwdg_v3.rs"]
 pub mod iwdg;
 #[path = "../../peripherals/quadspi_v1.rs"]
 pub mod quadspi;
 #[path = "../../peripherals/rcc_mp1.rs"]
 pub mod rcc;
+#[path = "../../peripherals/rng_v1.rs"]
+pub mod rng;
 #[path = "../../peripherals/uid_v1.rs"]
 pub mod uid;
+#[path = "../../peripherals/vrefbuf_v2a3.rs"]
+pub mod vrefbuf;
 #[path = "../../peripherals/wwdg_v2.rs"]
 pub mod wwdg;

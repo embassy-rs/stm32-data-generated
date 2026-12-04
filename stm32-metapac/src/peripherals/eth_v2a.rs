@@ -419,7 +419,7 @@ impl EthernetMac {
     }
     #[doc = "MAC Address 0 low register."]
     #[inline(always)]
-    pub const fn maca0lr(self) -> crate::common::Reg<regs::Maca0lr, crate::common::RW> {
+    pub const fn maca0lr(self) -> crate::common::Reg<regs::Macalr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0304usize) as _) }
     }
     #[doc = "MAC address high register."]
@@ -517,7 +517,7 @@ impl EthernetMac {
     }
     #[doc = "MMC FPE Tx interrupt status register."]
     #[inline(always)]
-    pub const fn mmc_fpe_tx_isr(self) -> crate::common::Reg<regs::MmcFpeTxIsr, crate::common::RW> {
+    pub const fn mmc_fpe_tx_isr(self) -> crate::common::Reg<regs::MmcFpeTxIsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08a0usize) as _) }
     }
     #[doc = "MMC FPE Tx interrupt mask register."]
@@ -565,65 +565,11 @@ impl EthernetMac {
     pub const fn rx_fpe_frag_cr(self) -> crate::common::Reg<regs::RxFpeFragCr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08d4usize) as _) }
     }
-    #[doc = "L3 and L4 control 0 register."]
+    #[doc = "Layer 3 and layer 4 filter."]
     #[inline(always)]
-    pub const fn macl3l4c0r(self) -> crate::common::Reg<regs::Macl3l4c0r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0900usize) as _) }
-    }
-    #[doc = "Layer4 Address filter 0 register."]
-    #[inline(always)]
-    pub const fn macl4a0r(self) -> crate::common::Reg<regs::Macl4a0r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0904usize) as _) }
-    }
-    #[doc = "Layer3 Address 0 filter 0 register."]
-    #[inline(always)]
-    pub const fn macl3a00r(self) -> crate::common::Reg<regs::Macl3a00r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0910usize) as _) }
-    }
-    #[doc = "Layer3 Address 1 filter 0 register."]
-    #[inline(always)]
-    pub const fn macl3a10r(self) -> crate::common::Reg<regs::Macl3a10r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0914usize) as _) }
-    }
-    #[doc = "Layer3 Address 2 filter 0 register."]
-    #[inline(always)]
-    pub const fn macl3a20r(self) -> crate::common::Reg<regs::Macl3a20r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0918usize) as _) }
-    }
-    #[doc = "Layer3 Address 3 filter 0 register."]
-    #[inline(always)]
-    pub const fn macl3a30r(self) -> crate::common::Reg<regs::Macl3a30r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x091cusize) as _) }
-    }
-    #[doc = "L3 and L4 control 1 register."]
-    #[inline(always)]
-    pub const fn macl3l4c1r(self) -> crate::common::Reg<regs::Macl3l4c1r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0930usize) as _) }
-    }
-    #[doc = "Layer 4 address filter 1 register."]
-    #[inline(always)]
-    pub const fn macl4a1r(self) -> crate::common::Reg<regs::Macl4a1r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0934usize) as _) }
-    }
-    #[doc = "Layer3 address 0 filter 1 Register."]
-    #[inline(always)]
-    pub const fn macl3a01r(self) -> crate::common::Reg<regs::Macl3a01r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0940usize) as _) }
-    }
-    #[doc = "Layer3 address 1 filter 1 register."]
-    #[inline(always)]
-    pub const fn macl3a11r(self) -> crate::common::Reg<regs::Macl3a11r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0944usize) as _) }
-    }
-    #[doc = "Layer3 address 2 filter 1 Register."]
-    #[inline(always)]
-    pub const fn macl3a21r(self) -> crate::common::Reg<regs::Macl3a21r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0948usize) as _) }
-    }
-    #[doc = "Layer3 address 3 filter 1 register."]
-    #[inline(always)]
-    pub const fn macl3a31r(self) -> crate::common::Reg<regs::Macl3a31r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x094cusize) as _) }
+    pub const fn macl3l4(self, n: usize) -> Macl3l4 {
+        assert!(n < 2usize);
+        unsafe { Macl3l4::from_ptr(self.ptr.wrapping_add(0x0900usize + n * 48usize) as _) }
     }
     #[doc = "MAC Indirect Access Control register."]
     #[inline(always)]
@@ -657,7 +603,7 @@ impl EthernetMac {
     }
     #[doc = "System time seconds update register."]
     #[inline(always)]
-    pub const fn macstsur(self) -> crate::common::Reg<regs::Macstsur, crate::common::RW> {
+    pub const fn macstsur(self) -> crate::common::Reg<regs::Macstsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0b10usize) as _) }
     }
     #[doc = "System time nanoseconds update register."]
@@ -954,6 +900,39 @@ impl EthernetMtl {
     #[inline(always)]
     pub const fn mtl_tx_q1lcr(self) -> crate::common::Reg<regs::MtlTxQ1lcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0164usize) as _) }
+    }
+}
+#[doc = "Layer 3 and layer 4 filter."]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct Macl3l4 {
+    ptr: *mut u8,
+}
+unsafe impl Send for Macl3l4 {}
+unsafe impl Sync for Macl3l4 {}
+impl Macl3l4 {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "L3 and L4 control register."]
+    #[inline(always)]
+    pub const fn macl3l4cr(self) -> crate::common::Reg<regs::Macl3l4cr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "Layer 4 address register."]
+    #[inline(always)]
+    pub const fn macl4ar(self) -> crate::common::Reg<regs::Macl4ar, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
+    #[doc = "Layer 3 address register."]
+    #[inline(always)]
+    pub const fn macl3ar(self, n: usize) -> crate::common::Reg<regs::Macl3ar, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
     }
 }
 pub mod regs {
@@ -1371,14 +1350,14 @@ pub mod regs {
         #[doc = "Receive Interrupt Watchdog Timer Count Units."]
         #[must_use]
         #[inline(always)]
-        pub const fn rwtu(&self) -> u8 {
+        pub const fn rwtu(&self) -> super::vals::Rwtu {
             let val = (self.0 >> 16usize) & 0x03;
-            val as u8
+            super::vals::Rwtu::from_bits(val as u8)
         }
         #[doc = "Receive Interrupt Watchdog Timer Count Units."]
         #[inline(always)]
-        pub const fn set_rwtu(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
+        pub const fn set_rwtu(&mut self, val: super::vals::Rwtu) {
+            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
     }
     impl Default for DmacRxIwtr {
@@ -1399,12 +1378,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for DmacRxIwtr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "DmacRxIwtr {{ rwt: {=u8:?}, rwtu: {=u8:?} }}",
-                self.rwt(),
-                self.rwtu()
-            )
+            defmt::write!(f, "DmacRxIwtr {{ rwt: {=u8:?}, rwtu: {:?} }}", self.rwt(), self.rwtu())
         }
     }
     #[doc = "Channel Rx descriptor ring length register."]
@@ -2553,34 +2527,34 @@ pub mod regs {
         #[doc = "DMA Channel Receive Process State."]
         #[must_use]
         #[inline(always)]
-        pub const fn rps(&self, n: usize) -> u8 {
+        pub const fn rps(&self, n: usize) -> super::vals::Rps {
             assert!(n < 2usize);
             let offs = 8usize + n * 8usize;
             let val = (self.0 >> offs) & 0x0f;
-            val as u8
+            super::vals::Rps::from_bits(val as u8)
         }
         #[doc = "DMA Channel Receive Process State."]
         #[inline(always)]
-        pub const fn set_rps(&mut self, n: usize, val: u8) {
+        pub const fn set_rps(&mut self, n: usize, val: super::vals::Rps) {
             assert!(n < 2usize);
             let offs = 8usize + n * 8usize;
-            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
         #[doc = "DMA Channel Transmit Process State."]
         #[must_use]
         #[inline(always)]
-        pub const fn tps(&self, n: usize) -> u8 {
+        pub const fn tps(&self, n: usize) -> super::vals::Tps {
             assert!(n < 2usize);
             let offs = 12usize + n * 8usize;
             let val = (self.0 >> offs) & 0x0f;
-            val as u8
+            super::vals::Tps::from_bits(val as u8)
         }
         #[doc = "DMA Channel Transmit Process State."]
         #[inline(always)]
-        pub const fn set_tps(&mut self, n: usize, val: u8) {
+        pub const fn set_tps(&mut self, n: usize, val: super::vals::Tps) {
             assert!(n < 2usize);
             let offs = 12usize + n * 8usize;
-            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
     }
     impl Default for Dmadsr {
@@ -2607,7 +2581,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dmadsr {{ axwhsts: {=bool:?}, axrhsts: {=bool:?}, rps[0]: {=u8:?}, rps[1]: {=u8:?}, tps[0]: {=u8:?}, tps[1]: {=u8:?} }}",
+                "Dmadsr {{ axwhsts: {=bool:?}, axrhsts: {=bool:?}, rps[0]: {:?}, rps[1]: {:?}, tps[0]: {:?}, tps[1]: {:?} }}",
                 self.axwhsts(),
                 self.axrhsts(),
                 self.rps(0usize),
@@ -2749,14 +2723,14 @@ pub mod regs {
         #[doc = "Transmit Arbitration Algorithm."]
         #[must_use]
         #[inline(always)]
-        pub const fn taa(&self) -> u8 {
+        pub const fn taa(&self) -> super::vals::Taa {
             let val = (self.0 >> 2usize) & 0x07;
-            val as u8
+            super::vals::Taa::from_bits(val as u8)
         }
         #[doc = "Transmit Arbitration Algorithm."]
         #[inline(always)]
-        pub const fn set_taa(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 2usize)) | (((val as u32) & 0x07) << 2usize);
+        pub const fn set_taa(&mut self, val: super::vals::Taa) {
+            self.0 = (self.0 & !(0x07 << 2usize)) | (((val.to_bits() as u32) & 0x07) << 2usize);
         }
         #[doc = "Descriptor Posted Write."]
         #[must_use]
@@ -2785,14 +2759,14 @@ pub mod regs {
         #[doc = "Interrupt Mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn intm(&self) -> u8 {
+        pub const fn intm(&self) -> super::vals::Intm {
             let val = (self.0 >> 16usize) & 0x03;
-            val as u8
+            super::vals::Intm::from_bits(val as u8)
         }
         #[doc = "Interrupt Mode."]
         #[inline(always)]
-        pub const fn set_intm(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
+        pub const fn set_intm(&mut self, val: super::vals::Intm) {
+            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
     }
     impl Default for Dmamr {
@@ -2818,7 +2792,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dmamr {{ swr: {=bool:?}, taa: {=u8:?}, dspw: {=bool:?}, txpr: {=bool:?}, intm: {=u8:?} }}",
+                "Dmamr {{ swr: {=bool:?}, taa: {:?}, dspw: {=bool:?}, txpr: {=bool:?}, intm: {:?} }}",
                 self.swr(),
                 self.taa(),
                 self.dspw(),
@@ -3680,42 +3654,6 @@ pub mod regs {
             )
         }
     }
-    #[doc = "MAC Address 0 low register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Maca0lr(pub u32);
-    impl Maca0lr {
-        #[doc = "MAC Address x \\[31:0\\]."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn addrlo(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "MAC Address x \\[31:0\\]."]
-        #[inline(always)]
-        pub const fn set_addrlo(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Maca0lr {
-        #[inline(always)]
-        fn default() -> Maca0lr {
-            Maca0lr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Maca0lr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Maca0lr").field("addrlo", &self.addrlo()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Maca0lr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Maca0lr {{ addrlo: {=u32:?} }}", self.addrlo())
-        }
-    }
     #[doc = "Auxiliary control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -4056,14 +3994,14 @@ pub mod regs {
         #[doc = "Preamble Length for Transmit packets."]
         #[must_use]
         #[inline(always)]
-        pub const fn prelen(&self) -> u8 {
+        pub const fn prelen(&self) -> super::vals::Prelen {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::Prelen::from_bits(val as u8)
         }
         #[doc = "Preamble Length for Transmit packets."]
         #[inline(always)]
-        pub const fn set_prelen(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_prelen(&mut self, val: super::vals::Prelen) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
         #[doc = "Deferral Check."]
         #[must_use]
@@ -4080,14 +4018,14 @@ pub mod regs {
         #[doc = "Back-Off Limit."]
         #[must_use]
         #[inline(always)]
-        pub const fn bl(&self) -> u8 {
+        pub const fn bl(&self) -> super::vals::Bl {
             let val = (self.0 >> 5usize) & 0x03;
-            val as u8
+            super::vals::Bl::from_bits(val as u8)
         }
         #[doc = "Back-Off Limit."]
         #[inline(always)]
-        pub const fn set_bl(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 5usize)) | (((val as u32) & 0x03) << 5usize);
+        pub const fn set_bl(&mut self, val: super::vals::Bl) {
+            self.0 = (self.0 & !(0x03 << 5usize)) | (((val.to_bits() as u32) & 0x03) << 5usize);
         }
         #[doc = "Disable Retry."]
         #[must_use]
@@ -4284,14 +4222,14 @@ pub mod regs {
         #[doc = "Inter-Packet Gap."]
         #[must_use]
         #[inline(always)]
-        pub const fn ipg(&self) -> u8 {
+        pub const fn ipg(&self) -> super::vals::Ipg {
             let val = (self.0 >> 24usize) & 0x07;
-            val as u8
+            super::vals::Ipg::from_bits(val as u8)
         }
         #[doc = "Inter-Packet Gap."]
         #[inline(always)]
-        pub const fn set_ipg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 24usize)) | (((val as u32) & 0x07) << 24usize);
+        pub const fn set_ipg(&mut self, val: super::vals::Ipg) {
+            self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
         #[doc = "Checksum Offload."]
         #[must_use]
@@ -4308,14 +4246,14 @@ pub mod regs {
         #[doc = "Source Address Insertion or Replacement Control."]
         #[must_use]
         #[inline(always)]
-        pub const fn sarc(&self) -> u8 {
+        pub const fn sarc(&self) -> super::vals::Sarc {
             let val = (self.0 >> 28usize) & 0x07;
-            val as u8
+            super::vals::Sarc::from_bits(val as u8)
         }
         #[doc = "Source Address Insertion or Replacement Control."]
         #[inline(always)]
-        pub const fn set_sarc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 28usize)) | (((val as u32) & 0x07) << 28usize);
+        pub const fn set_sarc(&mut self, val: super::vals::Sarc) {
+            self.0 = (self.0 & !(0x07 << 28usize)) | (((val.to_bits() as u32) & 0x07) << 28usize);
         }
         #[doc = "ARP Offload Enable."]
         #[must_use]
@@ -4373,7 +4311,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Maccr {{ re: {=bool:?}, te: {=bool:?}, prelen: {=u8:?}, dc: {=bool:?}, bl: {=u8:?}, dr: {=bool:?}, dcrs: {=bool:?}, do_: {=bool:?}, ecrsfd: {=bool:?}, lm: {=bool:?}, dm: {=bool:?}, fes: {=bool:?}, ps: {=bool:?}, je: {=bool:?}, jd: {=bool:?}, be: {=bool:?}, wd: {=bool:?}, acs: {=bool:?}, cst: {=bool:?}, s2kp: {=bool:?}, gpslce: {=bool:?}, ipg: {=u8:?}, ipc: {=bool:?}, sarc: {=u8:?}, arpen: {=bool:?} }}",
+                "Maccr {{ re: {=bool:?}, te: {=bool:?}, prelen: {:?}, dc: {=bool:?}, bl: {:?}, dr: {=bool:?}, dcrs: {=bool:?}, do_: {=bool:?}, ecrsfd: {=bool:?}, lm: {=bool:?}, dm: {=bool:?}, fes: {=bool:?}, ps: {=bool:?}, je: {=bool:?}, jd: {=bool:?}, be: {=bool:?}, wd: {=bool:?}, acs: {=bool:?}, cst: {=bool:?}, s2kp: {=bool:?}, gpslce: {=bool:?}, ipg: {:?}, ipc: {=bool:?}, sarc: {:?}, arpen: {=bool:?} }}",
                 self.re(),
                 self.te(),
                 self.prelen(),
@@ -4419,18 +4357,6 @@ pub mod regs {
         pub const fn set_rcwe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Slave Error Response Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn seen(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Slave Error Response Enable."]
-        #[inline(always)]
-        pub const fn set_seen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
     }
     impl Default for Maccsrswcr {
         #[inline(always)]
@@ -4441,21 +4367,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Maccsrswcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Maccsrswcr")
-                .field("rcwe", &self.rcwe())
-                .field("seen", &self.seen())
-                .finish()
+            f.debug_struct("Maccsrswcr").field("rcwe", &self.rcwe()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Maccsrswcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Maccsrswcr {{ rcwe: {=bool:?}, seen: {=bool:?} }}",
-                self.rcwe(),
-                self.seen()
-            )
+            defmt::write!(f, "Maccsrswcr {{ rcwe: {=bool:?} }}", self.rcwe())
         }
     }
     #[doc = "Debug register."]
@@ -4502,14 +4420,14 @@ pub mod regs {
         #[doc = "MAC Transmit Packet Controller Status."]
         #[must_use]
         #[inline(always)]
-        pub const fn tfcsts(&self) -> u8 {
+        pub const fn tfcsts(&self) -> super::vals::Tfcsts {
             let val = (self.0 >> 17usize) & 0x03;
-            val as u8
+            super::vals::Tfcsts::from_bits(val as u8)
         }
         #[doc = "MAC Transmit Packet Controller Status."]
         #[inline(always)]
-        pub const fn set_tfcsts(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 17usize)) | (((val as u32) & 0x03) << 17usize);
+        pub const fn set_tfcsts(&mut self, val: super::vals::Tfcsts) {
+            self.0 = (self.0 & !(0x03 << 17usize)) | (((val.to_bits() as u32) & 0x03) << 17usize);
         }
     }
     impl Default for Macdr {
@@ -4534,7 +4452,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macdr {{ rpests: {=bool:?}, rfcfcsts: {=u8:?}, tpests: {=bool:?}, tfcsts: {=u8:?} }}",
+                "Macdr {{ rpests: {=bool:?}, rfcfcsts: {=u8:?}, tpests: {=bool:?}, tfcsts: {:?} }}",
                 self.rpests(),
                 self.rfcfcsts(),
                 self.tpests(),
@@ -5042,14 +4960,14 @@ pub mod regs {
         #[doc = "Timestamp System Time Source."]
         #[must_use]
         #[inline(always)]
-        pub const fn tsstssel(&self) -> u8 {
+        pub const fn tsstssel(&self) -> super::vals::Tsstssel {
             let val = (self.0 >> 25usize) & 0x03;
-            val as u8
+            super::vals::Tsstssel::from_bits(val as u8)
         }
         #[doc = "Timestamp System Time Source."]
         #[inline(always)]
-        pub const fn set_tsstssel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 25usize)) | (((val as u32) & 0x03) << 25usize);
+        pub const fn set_tsstssel(&mut self, val: super::vals::Tsstssel) {
+            self.0 = (self.0 & !(0x03 << 25usize)) | (((val.to_bits() as u32) & 0x03) << 25usize);
         }
         #[doc = "Source Address or VLAN Insertion Enable."]
         #[must_use]
@@ -5066,14 +4984,14 @@ pub mod regs {
         #[doc = "Active PHY Selected."]
         #[must_use]
         #[inline(always)]
-        pub const fn actphysel(&self) -> u8 {
-            let val = (self.0 >> 28usize) & 0x07;
-            val as u8
+        pub const fn actphysel(&self) -> super::vals::Actphysel {
+            let val = (self.0 >> 28usize) & 0x0f;
+            super::vals::Actphysel::from_bits(val as u8)
         }
         #[doc = "Active PHY Selected."]
         #[inline(always)]
-        pub const fn set_actphysel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 28usize)) | (((val as u32) & 0x07) << 28usize);
+        pub const fn set_actphysel(&mut self, val: super::vals::Actphysel) {
+            self.0 = (self.0 & !(0x0f << 28usize)) | (((val.to_bits() as u32) & 0x0f) << 28usize);
         }
     }
     impl Default for Machwf0r {
@@ -5114,7 +5032,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Machwf0r {{ miisel: {=bool:?}, gmiisel: {=bool:?}, hdsel: {=bool:?}, pcssel: {=bool:?}, vlhash: {=bool:?}, smasel: {=bool:?}, rwksel: {=bool:?}, mgksel: {=bool:?}, mmcsel: {=bool:?}, arpoffsel: {=bool:?}, tssel: {=bool:?}, eeesel: {=bool:?}, txcoesel: {=bool:?}, rxcoesel: {=bool:?}, addmacadrsel: {=u8:?}, macadr32sel: {=bool:?}, macadr64sel: {=bool:?}, tsstssel: {=u8:?}, savlanins: {=bool:?}, actphysel: {=u8:?} }}",
+                "Machwf0r {{ miisel: {=bool:?}, gmiisel: {=bool:?}, hdsel: {=bool:?}, pcssel: {=bool:?}, vlhash: {=bool:?}, smasel: {=bool:?}, rwksel: {=bool:?}, mgksel: {=bool:?}, mmcsel: {=bool:?}, arpoffsel: {=bool:?}, tssel: {=bool:?}, eeesel: {=bool:?}, txcoesel: {=bool:?}, rxcoesel: {=bool:?}, addmacadrsel: {=u8:?}, macadr32sel: {=bool:?}, macadr64sel: {=bool:?}, tsstssel: {:?}, savlanins: {=bool:?}, actphysel: {:?} }}",
                 self.miisel(),
                 self.gmiisel(),
                 self.hdsel(),
@@ -6138,14 +6056,14 @@ pub mod regs {
         #[doc = "VLAN Tag Control in Transmit Packets."]
         #[must_use]
         #[inline(always)]
-        pub const fn vlc(&self) -> u8 {
+        pub const fn vlc(&self) -> super::vals::Vlc {
             let val = (self.0 >> 16usize) & 0x03;
-            val as u8
+            super::vals::Vlc::from_bits(val as u8)
         }
         #[doc = "VLAN Tag Control in Transmit Packets."]
         #[inline(always)]
-        pub const fn set_vlc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
+        pub const fn set_vlc(&mut self, val: super::vals::Vlc) {
+            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
         #[doc = "VLAN Priority Control."]
         #[must_use]
@@ -6207,7 +6125,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macivir {{ vlt: {=u16:?}, vlc: {=u8:?}, vlp: {=bool:?}, csvl: {=bool:?}, vlti: {=bool:?} }}",
+                "Macivir {{ vlt: {=u16:?}, vlc: {:?}, vlp: {=bool:?}, csvl: {=bool:?}, vlti: {=bool:?} }}",
                 self.vlt(),
                 self.vlc(),
                 self.vlp(),
@@ -6216,851 +6134,319 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Layer3 Address 0 filter 0 register."]
+    #[doc = "Layer 3 address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a00r(pub u32);
-    impl Macl3a00r {
-        #[doc = "Layer 3 Address 0 Field."]
+    pub struct Macl3ar(pub u32);
+    impl Macl3ar {
+        #[doc = "Layer 3 address field. IPv4: index 0 is the source address, index 1 the destination address. IPv6: indexes 0..3 hold bits 31:0..127:96 of the address."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3a00(&self) -> u32 {
+        pub const fn l3a(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Layer 3 Address 0 Field."]
+        #[doc = "Layer 3 address field. IPv4: index 0 is the source address, index 1 the destination address. IPv6: indexes 0..3 hold bits 31:0..127:96 of the address."]
         #[inline(always)]
-        pub const fn set_l3a00(&mut self, val: u32) {
+        pub const fn set_l3a(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for Macl3a00r {
+    impl Default for Macl3ar {
         #[inline(always)]
-        fn default() -> Macl3a00r {
-            Macl3a00r(0)
+        fn default() -> Macl3ar {
+            Macl3ar(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a00r {
+    impl core::fmt::Debug for Macl3ar {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a00r").field("l3a00", &self.l3a00()).finish()
+            f.debug_struct("Macl3ar").field("l3a", &self.l3a()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a00r {
+    impl defmt::Format for Macl3ar {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a00r {{ l3a00: {=u32:?} }}", self.l3a00())
+            defmt::write!(f, "Macl3ar {{ l3a: {=u32:?} }}", self.l3a())
         }
     }
-    #[doc = "Layer3 address 0 filter 1 Register."]
+    #[doc = "L3 and L4 control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a01r(pub u32);
-    impl Macl3a01r {
-        #[doc = "Layer 3 Address 0 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a01(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 0 Field."]
-        #[inline(always)]
-        pub const fn set_l3a01(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a01r {
-        #[inline(always)]
-        fn default() -> Macl3a01r {
-            Macl3a01r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a01r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a01r").field("l3a01", &self.l3a01()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a01r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a01r {{ l3a01: {=u32:?} }}", self.l3a01())
-        }
-    }
-    #[doc = "Layer3 Address 1 filter 0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a10r(pub u32);
-    impl Macl3a10r {
-        #[doc = "Layer 3 Address 1 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a10(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 1 Field."]
-        #[inline(always)]
-        pub const fn set_l3a10(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a10r {
-        #[inline(always)]
-        fn default() -> Macl3a10r {
-            Macl3a10r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a10r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a10r").field("l3a10", &self.l3a10()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a10r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a10r {{ l3a10: {=u32:?} }}", self.l3a10())
-        }
-    }
-    #[doc = "Layer3 address 1 filter 1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a11r(pub u32);
-    impl Macl3a11r {
-        #[doc = "Layer 3 Address 1 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a11(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 1 Field."]
-        #[inline(always)]
-        pub const fn set_l3a11(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a11r {
-        #[inline(always)]
-        fn default() -> Macl3a11r {
-            Macl3a11r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a11r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a11r").field("l3a11", &self.l3a11()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a11r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a11r {{ l3a11: {=u32:?} }}", self.l3a11())
-        }
-    }
-    #[doc = "Layer3 Address 2 filter 0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a20r(pub u32);
-    impl Macl3a20r {
-        #[doc = "Layer 3 Address 2 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a20(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 2 Field."]
-        #[inline(always)]
-        pub const fn set_l3a20(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a20r {
-        #[inline(always)]
-        fn default() -> Macl3a20r {
-            Macl3a20r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a20r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a20r").field("l3a20", &self.l3a20()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a20r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a20r {{ l3a20: {=u32:?} }}", self.l3a20())
-        }
-    }
-    #[doc = "Layer3 address 2 filter 1 Register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a21r(pub u32);
-    impl Macl3a21r {
-        #[doc = "Layer 3 Address 2 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a21(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 2 Field."]
-        #[inline(always)]
-        pub const fn set_l3a21(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a21r {
-        #[inline(always)]
-        fn default() -> Macl3a21r {
-            Macl3a21r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a21r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a21r").field("l3a21", &self.l3a21()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a21r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a21r {{ l3a21: {=u32:?} }}", self.l3a21())
-        }
-    }
-    #[doc = "Layer3 Address 3 filter 0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a30r(pub u32);
-    impl Macl3a30r {
-        #[doc = "Layer 3 Address 3 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a30(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 3 Field."]
-        #[inline(always)]
-        pub const fn set_l3a30(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a30r {
-        #[inline(always)]
-        fn default() -> Macl3a30r {
-            Macl3a30r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a30r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a30r").field("l3a30", &self.l3a30()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a30r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a30r {{ l3a30: {=u32:?} }}", self.l3a30())
-        }
-    }
-    #[doc = "Layer3 address 3 filter 1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3a31r(pub u32);
-    impl Macl3a31r {
-        #[doc = "Layer 3 Address 3 Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3a31(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Layer 3 Address 3 Field."]
-        #[inline(always)]
-        pub const fn set_l3a31(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macl3a31r {
-        #[inline(always)]
-        fn default() -> Macl3a31r {
-            Macl3a31r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3a31r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3a31r").field("l3a31", &self.l3a31()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3a31r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macl3a31r {{ l3a31: {=u32:?} }}", self.l3a31())
-        }
-    }
-    #[doc = "L3 and L4 control 0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3l4c0r(pub u32);
-    impl Macl3l4c0r {
+    pub struct Macl3l4cr(pub u32);
+    impl Macl3l4cr {
         #[doc = "Layer 3 Protocol Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3pen0(&self) -> bool {
+        pub const fn l3pen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 3 Protocol Enable."]
         #[inline(always)]
-        pub const fn set_l3pen0(&mut self, val: bool) {
+        pub const fn set_l3pen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Layer 3 IP SA Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3sam0(&self) -> bool {
+        pub const fn l3sam(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 3 IP SA Match Enable."]
         #[inline(always)]
-        pub const fn set_l3sam0(&mut self, val: bool) {
+        pub const fn set_l3sam(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Layer 3 IP SA Inverse Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3saim0(&self) -> bool {
+        pub const fn l3saim(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 3 IP SA Inverse Match Enable."]
         #[inline(always)]
-        pub const fn set_l3saim0(&mut self, val: bool) {
+        pub const fn set_l3saim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Layer 3 IP DA Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3dam0(&self) -> bool {
+        pub const fn l3dam(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 3 IP DA Match Enable."]
         #[inline(always)]
-        pub const fn set_l3dam0(&mut self, val: bool) {
+        pub const fn set_l3dam(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Layer 3 IP DA Inverse Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3daim0(&self) -> bool {
+        pub const fn l3daim(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 3 IP DA Inverse Match Enable."]
         #[inline(always)]
-        pub const fn set_l3daim0(&mut self, val: bool) {
+        pub const fn set_l3daim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Layer 3 IP SA higher bits match."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3hsbm0(&self) -> u8 {
+        pub const fn l3hsbm(&self) -> u8 {
             let val = (self.0 >> 6usize) & 0x1f;
             val as u8
         }
         #[doc = "Layer 3 IP SA higher bits match."]
         #[inline(always)]
-        pub const fn set_l3hsbm0(&mut self, val: u8) {
+        pub const fn set_l3hsbm(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 6usize)) | (((val as u32) & 0x1f) << 6usize);
         }
         #[doc = "Layer 3 IP DA higher bits match."]
         #[must_use]
         #[inline(always)]
-        pub const fn l3hdbm0(&self) -> u8 {
+        pub const fn l3hdbm(&self) -> u8 {
             let val = (self.0 >> 11usize) & 0x1f;
             val as u8
         }
         #[doc = "Layer 3 IP DA higher bits match."]
         #[inline(always)]
-        pub const fn set_l3hdbm0(&mut self, val: u8) {
+        pub const fn set_l3hdbm(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 11usize)) | (((val as u32) & 0x1f) << 11usize);
         }
         #[doc = "Layer 4 Protocol Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4pen0(&self) -> bool {
+        pub const fn l4pen(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 4 Protocol Enable."]
         #[inline(always)]
-        pub const fn set_l4pen0(&mut self, val: bool) {
+        pub const fn set_l4pen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "Layer 4 Source Port Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4spm0(&self) -> bool {
+        pub const fn l4spm(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 4 Source Port Match Enable."]
         #[inline(always)]
-        pub const fn set_l4spm0(&mut self, val: bool) {
+        pub const fn set_l4spm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "Layer 4 Source Port Inverse Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4spim0(&self) -> bool {
+        pub const fn l4spim(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 4 Source Port Inverse Match Enable."]
         #[inline(always)]
-        pub const fn set_l4spim0(&mut self, val: bool) {
+        pub const fn set_l4spim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
         #[doc = "Layer 4 Destination Port Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4dpm0(&self) -> bool {
+        pub const fn l4dpm(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 4 Destination Port Match Enable."]
         #[inline(always)]
-        pub const fn set_l4dpm0(&mut self, val: bool) {
+        pub const fn set_l4dpm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
         #[doc = "Layer 4 Destination Port Inverse Match Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4dpim0(&self) -> bool {
+        pub const fn l4dpim(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
         #[doc = "Layer 4 Destination Port Inverse Match Enable."]
         #[inline(always)]
-        pub const fn set_l4dpim0(&mut self, val: bool) {
+        pub const fn set_l4dpim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "DMA Channel Number."]
         #[must_use]
         #[inline(always)]
-        pub const fn dmchn0(&self) -> bool {
+        pub const fn dmchn(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
         #[doc = "DMA Channel Number."]
         #[inline(always)]
-        pub const fn set_dmchn0(&mut self, val: bool) {
+        pub const fn set_dmchn(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
         #[doc = "DMA Channel Select Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn dmchen0(&self) -> bool {
+        pub const fn dmchen(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
         #[doc = "DMA Channel Select Enable."]
         #[inline(always)]
-        pub const fn set_dmchen0(&mut self, val: bool) {
+        pub const fn set_dmchen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
     }
-    impl Default for Macl3l4c0r {
+    impl Default for Macl3l4cr {
         #[inline(always)]
-        fn default() -> Macl3l4c0r {
-            Macl3l4c0r(0)
+        fn default() -> Macl3l4cr {
+            Macl3l4cr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3l4c0r {
+    impl core::fmt::Debug for Macl3l4cr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3l4c0r")
-                .field("l3pen0", &self.l3pen0())
-                .field("l3sam0", &self.l3sam0())
-                .field("l3saim0", &self.l3saim0())
-                .field("l3dam0", &self.l3dam0())
-                .field("l3daim0", &self.l3daim0())
-                .field("l3hsbm0", &self.l3hsbm0())
-                .field("l3hdbm0", &self.l3hdbm0())
-                .field("l4pen0", &self.l4pen0())
-                .field("l4spm0", &self.l4spm0())
-                .field("l4spim0", &self.l4spim0())
-                .field("l4dpm0", &self.l4dpm0())
-                .field("l4dpim0", &self.l4dpim0())
-                .field("dmchn0", &self.dmchn0())
-                .field("dmchen0", &self.dmchen0())
+            f.debug_struct("Macl3l4cr")
+                .field("l3pen", &self.l3pen())
+                .field("l3sam", &self.l3sam())
+                .field("l3saim", &self.l3saim())
+                .field("l3dam", &self.l3dam())
+                .field("l3daim", &self.l3daim())
+                .field("l3hsbm", &self.l3hsbm())
+                .field("l3hdbm", &self.l3hdbm())
+                .field("l4pen", &self.l4pen())
+                .field("l4spm", &self.l4spm())
+                .field("l4spim", &self.l4spim())
+                .field("l4dpm", &self.l4dpm())
+                .field("l4dpim", &self.l4dpim())
+                .field("dmchn", &self.dmchn())
+                .field("dmchen", &self.dmchen())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3l4c0r {
+    impl defmt::Format for Macl3l4cr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macl3l4c0r {{ l3pen0: {=bool:?}, l3sam0: {=bool:?}, l3saim0: {=bool:?}, l3dam0: {=bool:?}, l3daim0: {=bool:?}, l3hsbm0: {=u8:?}, l3hdbm0: {=u8:?}, l4pen0: {=bool:?}, l4spm0: {=bool:?}, l4spim0: {=bool:?}, l4dpm0: {=bool:?}, l4dpim0: {=bool:?}, dmchn0: {=bool:?}, dmchen0: {=bool:?} }}",
-                self.l3pen0(),
-                self.l3sam0(),
-                self.l3saim0(),
-                self.l3dam0(),
-                self.l3daim0(),
-                self.l3hsbm0(),
-                self.l3hdbm0(),
-                self.l4pen0(),
-                self.l4spm0(),
-                self.l4spim0(),
-                self.l4dpm0(),
-                self.l4dpim0(),
-                self.dmchn0(),
-                self.dmchen0()
+                "Macl3l4cr {{ l3pen: {=bool:?}, l3sam: {=bool:?}, l3saim: {=bool:?}, l3dam: {=bool:?}, l3daim: {=bool:?}, l3hsbm: {=u8:?}, l3hdbm: {=u8:?}, l4pen: {=bool:?}, l4spm: {=bool:?}, l4spim: {=bool:?}, l4dpm: {=bool:?}, l4dpim: {=bool:?}, dmchn: {=bool:?}, dmchen: {=bool:?} }}",
+                self.l3pen(),
+                self.l3sam(),
+                self.l3saim(),
+                self.l3dam(),
+                self.l3daim(),
+                self.l3hsbm(),
+                self.l3hdbm(),
+                self.l4pen(),
+                self.l4spm(),
+                self.l4spim(),
+                self.l4dpm(),
+                self.l4dpim(),
+                self.dmchn(),
+                self.dmchen()
             )
         }
     }
-    #[doc = "L3 and L4 control 1 register."]
+    #[doc = "Layer 4 address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl3l4c1r(pub u32);
-    impl Macl3l4c1r {
-        #[doc = "Layer 3 Protocol Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3pen1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 3 Protocol Enable."]
-        #[inline(always)]
-        pub const fn set_l3pen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Layer 3 IP SA Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3sam1(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 3 IP SA Match Enable."]
-        #[inline(always)]
-        pub const fn set_l3sam1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Layer 3 IP SA Inverse Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3saim1(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 3 IP SA Inverse Match Enable."]
-        #[inline(always)]
-        pub const fn set_l3saim1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Layer 3 IP DA Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3dam1(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 3 IP DA Match Enable."]
-        #[inline(always)]
-        pub const fn set_l3dam1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Layer 3 IP DA Inverse Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3daim1(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 3 IP DA Inverse Match Enable."]
-        #[inline(always)]
-        pub const fn set_l3daim1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Layer 3 IP SA Higher Bits Match."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3hsbm1(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Layer 3 IP SA Higher Bits Match."]
-        #[inline(always)]
-        pub const fn set_l3hsbm1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 6usize)) | (((val as u32) & 0x1f) << 6usize);
-        }
-        #[doc = "Layer 3 IP DA higher bits match."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l3hdbm1(&self) -> u8 {
-            let val = (self.0 >> 11usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Layer 3 IP DA higher bits match."]
-        #[inline(always)]
-        pub const fn set_l3hdbm1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 11usize)) | (((val as u32) & 0x1f) << 11usize);
-        }
-        #[doc = "Layer 4 Protocol Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4pen1(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 4 Protocol Enable."]
-        #[inline(always)]
-        pub const fn set_l4pen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Layer 4 Source Port Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4spm1(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 4 Source Port Match Enable."]
-        #[inline(always)]
-        pub const fn set_l4spm1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Layer 4 Source Port Inverse Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4spim1(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 4 Source Port Inverse Match Enable."]
-        #[inline(always)]
-        pub const fn set_l4spim1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Layer 4 Destination Port Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4dpm1(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 4 Destination Port Match Enable."]
-        #[inline(always)]
-        pub const fn set_l4dpm1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Layer 4 Destination Port Inverse Match Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4dpim1(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Layer 4 Destination Port Inverse Match Enable."]
-        #[inline(always)]
-        pub const fn set_l4dpim1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "DMA Channel Number."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dmchn1(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DMA Channel Number."]
-        #[inline(always)]
-        pub const fn set_dmchn1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "DMA Channel Select Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dmchen1(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DMA Channel Select Enable."]
-        #[inline(always)]
-        pub const fn set_dmchen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-    }
-    impl Default for Macl3l4c1r {
-        #[inline(always)]
-        fn default() -> Macl3l4c1r {
-            Macl3l4c1r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl3l4c1r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl3l4c1r")
-                .field("l3pen1", &self.l3pen1())
-                .field("l3sam1", &self.l3sam1())
-                .field("l3saim1", &self.l3saim1())
-                .field("l3dam1", &self.l3dam1())
-                .field("l3daim1", &self.l3daim1())
-                .field("l3hsbm1", &self.l3hsbm1())
-                .field("l3hdbm1", &self.l3hdbm1())
-                .field("l4pen1", &self.l4pen1())
-                .field("l4spm1", &self.l4spm1())
-                .field("l4spim1", &self.l4spim1())
-                .field("l4dpm1", &self.l4dpm1())
-                .field("l4dpim1", &self.l4dpim1())
-                .field("dmchn1", &self.dmchn1())
-                .field("dmchen1", &self.dmchen1())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl3l4c1r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Macl3l4c1r {{ l3pen1: {=bool:?}, l3sam1: {=bool:?}, l3saim1: {=bool:?}, l3dam1: {=bool:?}, l3daim1: {=bool:?}, l3hsbm1: {=u8:?}, l3hdbm1: {=u8:?}, l4pen1: {=bool:?}, l4spm1: {=bool:?}, l4spim1: {=bool:?}, l4dpm1: {=bool:?}, l4dpim1: {=bool:?}, dmchn1: {=bool:?}, dmchen1: {=bool:?} }}",
-                self.l3pen1(),
-                self.l3sam1(),
-                self.l3saim1(),
-                self.l3dam1(),
-                self.l3daim1(),
-                self.l3hsbm1(),
-                self.l3hdbm1(),
-                self.l4pen1(),
-                self.l4spm1(),
-                self.l4spim1(),
-                self.l4dpm1(),
-                self.l4dpim1(),
-                self.dmchn1(),
-                self.dmchen1()
-            )
-        }
-    }
-    #[doc = "Layer4 Address filter 0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl4a0r(pub u32);
-    impl Macl4a0r {
+    pub struct Macl4ar(pub u32);
+    impl Macl4ar {
         #[doc = "Layer 4 Source Port Number Field."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4sp0(&self) -> u16 {
+        pub const fn l4sp(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
         #[doc = "Layer 4 Source Port Number Field."]
         #[inline(always)]
-        pub const fn set_l4sp0(&mut self, val: u16) {
+        pub const fn set_l4sp(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
         #[doc = "Layer 4 Destination Port Number Field."]
         #[must_use]
         #[inline(always)]
-        pub const fn l4dp0(&self) -> u16 {
+        pub const fn l4dp(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
         #[doc = "Layer 4 Destination Port Number Field."]
         #[inline(always)]
-        pub const fn set_l4dp0(&mut self, val: u16) {
+        pub const fn set_l4dp(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
         }
     }
-    impl Default for Macl4a0r {
+    impl Default for Macl4ar {
         #[inline(always)]
-        fn default() -> Macl4a0r {
-            Macl4a0r(0)
+        fn default() -> Macl4ar {
+            Macl4ar(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl4a0r {
+    impl core::fmt::Debug for Macl4ar {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl4a0r")
-                .field("l4sp0", &self.l4sp0())
-                .field("l4dp0", &self.l4dp0())
+            f.debug_struct("Macl4ar")
+                .field("l4sp", &self.l4sp())
+                .field("l4dp", &self.l4dp())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl4a0r {
+    impl defmt::Format for Macl4ar {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macl4a0r {{ l4sp0: {=u16:?}, l4dp0: {=u16:?} }}",
-                self.l4sp0(),
-                self.l4dp0()
-            )
-        }
-    }
-    #[doc = "Layer 4 address filter 1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macl4a1r(pub u32);
-    impl Macl4a1r {
-        #[doc = "Layer 4 Source Port Number Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4sp1(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Layer 4 Source Port Number Field."]
-        #[inline(always)]
-        pub const fn set_l4sp1(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Layer 4 Destination Port Number Field."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn l4dp1(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Layer 4 Destination Port Number Field."]
-        #[inline(always)]
-        pub const fn set_l4dp1(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for Macl4a1r {
-        #[inline(always)]
-        fn default() -> Macl4a1r {
-            Macl4a1r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macl4a1r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macl4a1r")
-                .field("l4sp1", &self.l4sp1())
-                .field("l4dp1", &self.l4dp1())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macl4a1r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Macl4a1r {{ l4sp1: {=u16:?}, l4dp1: {=u16:?} }}",
-                self.l4sp1(),
-                self.l4dp1()
+                "Macl4ar {{ l4sp: {=u16:?}, l4dp: {=u16:?} }}",
+                self.l4sp(),
+                self.l4dp()
             )
         }
     }
@@ -7316,14 +6702,14 @@ pub mod regs {
         #[doc = "Delay_Req to SYNC Ratio."]
         #[must_use]
         #[inline(always)]
-        pub const fn drsyncr(&self) -> u8 {
+        pub const fn drsyncr(&self) -> super::vals::Drsyncr {
             let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+            super::vals::Drsyncr::from_bits(val as u8)
         }
         #[doc = "Delay_Req to SYNC Ratio."]
         #[inline(always)]
-        pub const fn set_drsyncr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_drsyncr(&mut self, val: super::vals::Drsyncr) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Log Min Pdelay_Req Interval."]
         #[must_use]
@@ -7359,7 +6745,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Maclmir {{ lsi: {=u8:?}, drsyncr: {=u8:?}, lmpdri: {=u8:?} }}",
+                "Maclmir {{ lsi: {=u8:?}, drsyncr: {:?}, lmpdri: {=u8:?} }}",
                 self.lsi(),
                 self.drsyncr(),
                 self.lmpdri()
@@ -7425,13 +6811,13 @@ pub mod regs {
         #[doc = "GMII Busy."]
         #[must_use]
         #[inline(always)]
-        pub const fn gb(&self) -> bool {
+        pub const fn mb(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "GMII Busy."]
         #[inline(always)]
-        pub const fn set_gb(&mut self, val: bool) {
+        pub const fn set_mb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Clause 45 PHY Enable."]
@@ -7449,14 +6835,14 @@ pub mod regs {
         #[doc = "GMII Operation Command."]
         #[must_use]
         #[inline(always)]
-        pub const fn goc(&self) -> u8 {
+        pub const fn goc(&self) -> super::vals::Goc {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::Goc::from_bits(val as u8)
         }
         #[doc = "GMII Operation Command."]
         #[inline(always)]
-        pub const fn set_goc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_goc(&mut self, val: super::vals::Goc) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
         #[doc = "Skip Address Packet."]
         #[must_use]
@@ -7473,14 +6859,14 @@ pub mod regs {
         #[doc = "CSR Clock Range."]
         #[must_use]
         #[inline(always)]
-        pub const fn cr(&self) -> u8 {
+        pub const fn cr(&self) -> super::vals::Cr {
             let val = (self.0 >> 8usize) & 0x0f;
-            val as u8
+            super::vals::Cr::from_bits(val as u8)
         }
         #[doc = "CSR Clock Range."]
         #[inline(always)]
-        pub const fn set_cr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
+        pub const fn set_cr(&mut self, val: super::vals::Cr) {
+            self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
         }
         #[doc = "Number of Training Clocks."]
         #[must_use]
@@ -7553,7 +6939,7 @@ pub mod regs {
     impl core::fmt::Debug for Macmdioar {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Macmdioar")
-                .field("gb", &self.gb())
+                .field("mb", &self.mb())
                 .field("c45e", &self.c45e())
                 .field("goc", &self.goc())
                 .field("skap", &self.skap())
@@ -7571,8 +6957,8 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macmdioar {{ gb: {=bool:?}, c45e: {=bool:?}, goc: {=u8:?}, skap: {=bool:?}, cr: {=u8:?}, ntc: {=u8:?}, rda: {=u8:?}, pa: {=u8:?}, btb: {=bool:?}, pse: {=bool:?} }}",
-                self.gb(),
+                "Macmdioar {{ mb: {=bool:?}, c45e: {=bool:?}, goc: {:?}, skap: {=bool:?}, cr: {:?}, ntc: {=u8:?}, rda: {=u8:?}, pa: {=u8:?}, btb: {=bool:?}, pse: {=bool:?} }}",
+                self.mb(),
                 self.c45e(),
                 self.goc(),
                 self.skap(),
@@ -7593,13 +6979,13 @@ pub mod regs {
         #[doc = "GMII Data."]
         #[must_use]
         #[inline(always)]
-        pub const fn gd(&self) -> u16 {
+        pub const fn md(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
         #[doc = "GMII Data."]
         #[inline(always)]
-        pub const fn set_gd(&mut self, val: u16) {
+        pub const fn set_md(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
         #[doc = "Register Address."]
@@ -7625,7 +7011,7 @@ pub mod regs {
     impl core::fmt::Debug for Macmdiodr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Macmdiodr")
-                .field("gd", &self.gd())
+                .field("md", &self.md())
                 .field("ra", &self.ra())
                 .finish()
         }
@@ -7633,7 +7019,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Macmdiodr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macmdiodr {{ gd: {=u16:?}, ra: {=u16:?} }}", self.gd(), self.ra())
+            defmt::write!(f, "Macmdiodr {{ md: {=u16:?}, ra: {=u16:?} }}", self.md(), self.ra())
         }
     }
     #[doc = "PMT control status register."]
@@ -7870,14 +7256,14 @@ pub mod regs {
         #[doc = "Pass Control Packets."]
         #[must_use]
         #[inline(always)]
-        pub const fn pcf(&self) -> u8 {
+        pub const fn pcf(&self) -> super::vals::Pcf {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::Pcf::from_bits(val as u8)
         }
         #[doc = "Pass Control Packets."]
         #[inline(always)]
-        pub const fn set_pcf(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_pcf(&mut self, val: super::vals::Pcf) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
         #[doc = "SA Inverse Filtering."]
         #[must_use]
@@ -7996,7 +7382,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macpfr {{ pr: {=bool:?}, huc: {=bool:?}, hmc: {=bool:?}, daif: {=bool:?}, pm: {=bool:?}, dbf: {=bool:?}, pcf: {=u8:?}, saif: {=bool:?}, saf: {=bool:?}, hpf: {=bool:?}, vtfe: {=bool:?}, ipfe: {=bool:?}, dntu: {=bool:?}, ra: {=bool:?} }}",
+                "Macpfr {{ pr: {=bool:?}, huc: {=bool:?}, hmc: {=bool:?}, daif: {=bool:?}, pm: {=bool:?}, dbf: {=bool:?}, pcf: {:?}, saif: {=bool:?}, saf: {=bool:?}, hpf: {=bool:?}, vtfe: {=bool:?}, ipfe: {=bool:?}, dntu: {=bool:?}, ra: {=bool:?} }}",
                 self.pr(),
                 self.huc(),
                 self.hmc(),
@@ -8058,14 +7444,14 @@ pub mod regs {
         #[doc = "Link Speed."]
         #[must_use]
         #[inline(always)]
-        pub const fn lnkspeed(&self) -> u8 {
+        pub const fn lnkspeed(&self) -> super::vals::Lnkspeed {
             let val = (self.0 >> 17usize) & 0x03;
-            val as u8
+            super::vals::Lnkspeed::from_bits(val as u8)
         }
         #[doc = "Link Speed."]
         #[inline(always)]
-        pub const fn set_lnkspeed(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 17usize)) | (((val as u32) & 0x03) << 17usize);
+        pub const fn set_lnkspeed(&mut self, val: super::vals::Lnkspeed) {
+            self.0 = (self.0 & !(0x03 << 17usize)) | (((val.to_bits() as u32) & 0x03) << 17usize);
         }
         #[doc = "Link Status."]
         #[must_use]
@@ -8103,7 +7489,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macphycsr {{ tc: {=bool:?}, lud: {=bool:?}, lnkmod: {=bool:?}, lnkspeed: {=u8:?}, lnksts: {=bool:?} }}",
+                "Macphycsr {{ tc: {=bool:?}, lud: {=bool:?}, lnkmod: {=bool:?}, lnkspeed: {:?}, lnksts: {=bool:?} }}",
                 self.tc(),
                 self.lud(),
                 self.lnkmod(),
@@ -8288,18 +7674,18 @@ pub mod regs {
         #[doc = "Target Time Register Mode for PPS Output."]
         #[must_use]
         #[inline(always)]
-        pub const fn trgtmodsel(&self, n: usize) -> u8 {
+        pub const fn trgtmodsel(&self, n: usize) -> super::vals::Trgtmodsel {
             assert!(n < 2usize);
             let offs = 5usize + n * 8usize;
             let val = (self.0 >> offs) & 0x03;
-            val as u8
+            super::vals::Trgtmodsel::from_bits(val as u8)
         }
         #[doc = "Target Time Register Mode for PPS Output."]
         #[inline(always)]
-        pub const fn set_trgtmodsel(&mut self, n: usize, val: u8) {
+        pub const fn set_trgtmodsel(&mut self, n: usize, val: super::vals::Trgtmodsel) {
             assert!(n < 2usize);
             let offs = 5usize + n * 8usize;
-            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
         #[doc = "MCGR Mode Enable for PPS Output."]
         #[must_use]
@@ -8356,7 +7742,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macppscr {{ ppscmd[0]: {=u8:?}, ppscmd[1]: {=u8:?}, ppsen0: {=bool:?}, trgtmodsel[0]: {=u8:?}, trgtmodsel[1]: {=u8:?}, mcgren[0]: {=bool:?}, mcgren[1]: {=bool:?}, timesel: {=bool:?} }}",
+                "Macppscr {{ ppscmd[0]: {=u8:?}, ppscmd[1]: {=u8:?}, ppsen0: {=bool:?}, trgtmodsel[0]: {:?}, trgtmodsel[1]: {:?}, mcgren[0]: {=bool:?}, mcgren[1]: {=bool:?}, timesel: {=bool:?} }}",
                 self.ppscmd(0usize),
                 self.ppscmd(1usize),
                 self.ppsen0(),
@@ -8376,13 +7762,13 @@ pub mod regs {
         #[doc = "PPS Output Signal Interval."]
         #[must_use]
         #[inline(always)]
-        pub const fn ppsint0(&self) -> u32 {
+        pub const fn ppsint(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "PPS Output Signal Interval."]
         #[inline(always)]
-        pub const fn set_ppsint0(&mut self, val: u32) {
+        pub const fn set_ppsint(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
@@ -8395,13 +7781,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Macppsir {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macppsir").field("ppsint0", &self.ppsint0()).finish()
+            f.debug_struct("Macppsir").field("ppsint", &self.ppsint()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Macppsir {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macppsir {{ ppsint0: {=u32:?} }}", self.ppsint0())
+            defmt::write!(f, "Macppsir {{ ppsint: {=u32:?} }}", self.ppsint())
         }
     }
     #[doc = "PPS target time nanoseconds register."]
@@ -8412,25 +7798,25 @@ pub mod regs {
         #[doc = "Target Time Low for PPS Register."]
         #[must_use]
         #[inline(always)]
-        pub const fn ttsl0(&self) -> u32 {
+        pub const fn ttsl(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0x7fff_ffff;
             val as u32
         }
         #[doc = "Target Time Low for PPS Register."]
         #[inline(always)]
-        pub const fn set_ttsl0(&mut self, val: u32) {
+        pub const fn set_ttsl(&mut self, val: u32) {
             self.0 = (self.0 & !(0x7fff_ffff << 0usize)) | (((val as u32) & 0x7fff_ffff) << 0usize);
         }
         #[doc = "PPS Target Time Register Busy."]
         #[must_use]
         #[inline(always)]
-        pub const fn trgtbusy0(&self) -> bool {
+        pub const fn trgtbusy(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
         #[doc = "PPS Target Time Register Busy."]
         #[inline(always)]
-        pub const fn set_trgtbusy0(&mut self, val: bool) {
+        pub const fn set_trgtbusy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -8444,8 +7830,8 @@ pub mod regs {
     impl core::fmt::Debug for Macppsttnr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Macppsttnr")
-                .field("ttsl0", &self.ttsl0())
-                .field("trgtbusy0", &self.trgtbusy0())
+                .field("ttsl", &self.ttsl())
+                .field("trgtbusy", &self.trgtbusy())
                 .finish()
         }
     }
@@ -8454,9 +7840,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macppsttnr {{ ttsl0: {=u32:?}, trgtbusy0: {=bool:?} }}",
-                self.ttsl0(),
-                self.trgtbusy0()
+                "Macppsttnr {{ ttsl: {=u32:?}, trgtbusy: {=bool:?} }}",
+                self.ttsl(),
+                self.trgtbusy()
             )
         }
     }
@@ -8468,13 +7854,13 @@ pub mod regs {
         #[doc = "PPS Target Time Seconds Register."]
         #[must_use]
         #[inline(always)]
-        pub const fn tstrh0(&self) -> u32 {
+        pub const fn tstrh(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "PPS Target Time Seconds Register."]
         #[inline(always)]
-        pub const fn set_tstrh0(&mut self, val: u32) {
+        pub const fn set_tstrh(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
@@ -8487,13 +7873,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Macppsttsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macppsttsr").field("tstrh0", &self.tstrh0()).finish()
+            f.debug_struct("Macppsttsr").field("tstrh", &self.tstrh()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Macppsttsr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macppsttsr {{ tstrh0: {=u32:?} }}", self.tstrh0())
+            defmt::write!(f, "Macppsttsr {{ tstrh: {=u32:?} }}", self.tstrh())
         }
     }
     #[doc = "PPS width register."]
@@ -8504,13 +7890,13 @@ pub mod regs {
         #[doc = "PPS Output Signal Width."]
         #[must_use]
         #[inline(always)]
-        pub const fn ppswidth0(&self) -> u32 {
+        pub const fn ppswidth(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "PPS Output Signal Width."]
         #[inline(always)]
-        pub const fn set_ppswidth0(&mut self, val: u32) {
+        pub const fn set_ppswidth(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
@@ -8523,15 +7909,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Macppswr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macppswr")
-                .field("ppswidth0", &self.ppswidth0())
-                .finish()
+            f.debug_struct("Macppswr").field("ppswidth", &self.ppswidth()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Macppswr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macppswr {{ ppswidth0: {=u32:?} }}", self.ppswidth0())
+            defmt::write!(f, "Macppswr {{ ppswidth: {=u32:?} }}", self.ppswidth())
         }
     }
     #[doc = "MAC presentation time register."]
@@ -8638,14 +8022,14 @@ pub mod regs {
         #[doc = "Pause Low Threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn plt(&self) -> u8 {
+        pub const fn plt(&self) -> super::vals::Plt {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Plt::from_bits(val as u8)
         }
         #[doc = "Pause Low Threshold."]
         #[inline(always)]
-        pub const fn set_plt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_plt(&mut self, val: super::vals::Plt) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "Disable Zero-Quanta Pause."]
         #[must_use]
@@ -8695,7 +8079,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "MacqTxFcr {{ fcb_bpa: {=bool:?}, tfe: {=bool:?}, plt: {=u8:?}, dzpq: {=bool:?}, pt: {=u16:?} }}",
+                "MacqTxFcr {{ fcb_bpa: {=bool:?}, tfe: {=bool:?}, plt: {:?}, dzpq: {=bool:?}, pt: {=u16:?} }}",
                 self.fcb_bpa(),
                 self.tfe(),
                 self.plt(),
@@ -8747,29 +8131,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Macrxqc0r(pub u32);
     impl Macrxqc0r {
-        #[doc = "Receive Queue 0 Enable."]
+        #[doc = "Receive Queue Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn rxq0en(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+        pub const fn rxqen(&self, n: usize) -> super::vals::Rxqen {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x03;
+            super::vals::Rxqen::from_bits(val as u8)
         }
-        #[doc = "Receive Queue 0 Enable."]
+        #[doc = "Receive Queue Enable."]
         #[inline(always)]
-        pub const fn set_rxq0en(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
-        }
-        #[doc = "Receive Queue 1 Enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rxq1en(&self) -> u8 {
-            let val = (self.0 >> 2usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Receive Queue 1 Enable."]
-        #[inline(always)]
-        pub const fn set_rxq1en(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_rxqen(&mut self, n: usize, val: super::vals::Rxqen) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 2usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for Macrxqc0r {
@@ -8782,8 +8158,8 @@ pub mod regs {
     impl core::fmt::Debug for Macrxqc0r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Macrxqc0r")
-                .field("rxq0en", &self.rxq0en())
-                .field("rxq1en", &self.rxq1en())
+                .field("rxqen[0]", &self.rxqen(0usize))
+                .field("rxqen[1]", &self.rxqen(1usize))
                 .finish()
         }
     }
@@ -8792,9 +8168,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macrxqc0r {{ rxq0en: {=u8:?}, rxq1en: {=u8:?} }}",
-                self.rxq0en(),
-                self.rxq1en()
+                "Macrxqc0r {{ rxqen[0]: {:?}, rxqen[1]: {:?} }}",
+                self.rxqen(0usize),
+                self.rxqen(1usize)
             )
         }
     }
@@ -8806,38 +8182,14 @@ pub mod regs {
         #[doc = "AV Untagged Control Packets Queue."]
         #[must_use]
         #[inline(always)]
-        pub const fn avcpq0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
+        pub const fn avcpq(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x07;
+            val as u8
         }
         #[doc = "AV Untagged Control Packets Queue."]
         #[inline(always)]
-        pub const fn set_avcpq0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "AV Untagged Control Packets Queue."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn avcpq1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AV Untagged Control Packets Queue."]
-        #[inline(always)]
-        pub const fn set_avcpq1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "AV Untagged Control Packets Queue."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn avcpq2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AV Untagged Control Packets Queue."]
-        #[inline(always)]
-        pub const fn set_avcpq2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_avcpq(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
         }
         #[doc = "PTP Packets Queue."]
         #[must_use]
@@ -8902,50 +8254,26 @@ pub mod regs {
         #[doc = "Tagged PTP over Ethernet Packets Queuing Control."]
         #[must_use]
         #[inline(always)]
-        pub const fn tpqc(&self) -> u8 {
+        pub const fn tpqc(&self) -> super::vals::Tpqc {
             let val = (self.0 >> 22usize) & 0x03;
-            val as u8
+            super::vals::Tpqc::from_bits(val as u8)
         }
         #[doc = "Tagged PTP over Ethernet Packets Queuing Control."]
         #[inline(always)]
-        pub const fn set_tpqc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
+        pub const fn set_tpqc(&mut self, val: super::vals::Tpqc) {
+            self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
         }
         #[doc = "Frame Preemption Residue Queue."]
         #[must_use]
         #[inline(always)]
-        pub const fn fprq0(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
+        pub const fn fprq(&self) -> u8 {
+            let val = (self.0 >> 24usize) & 0x07;
+            val as u8
         }
         #[doc = "Frame Preemption Residue Queue."]
         #[inline(always)]
-        pub const fn set_fprq0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "Frame Preemption Residue Queue."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fprq1(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Frame Preemption Residue Queue."]
-        #[inline(always)]
-        pub const fn set_fprq1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "Frame Preemption Residue Queue."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fprq2(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Frame Preemption Residue Queue."]
-        #[inline(always)]
-        pub const fn set_fprq2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        pub const fn set_fprq(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 24usize)) | (((val as u32) & 0x07) << 24usize);
         }
         #[doc = "Overriding MC-BC queue priority select."]
         #[must_use]
@@ -8982,18 +8310,14 @@ pub mod regs {
     impl core::fmt::Debug for Macrxqc1r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Macrxqc1r")
-                .field("avcpq0", &self.avcpq0())
-                .field("avcpq1", &self.avcpq1())
-                .field("avcpq2", &self.avcpq2())
+                .field("avcpq", &self.avcpq())
                 .field("ptpq", &self.ptpq())
                 .field("upq", &self.upq())
                 .field("mcbcq", &self.mcbcq())
                 .field("mcbcqen", &self.mcbcqen())
                 .field("tacpqe", &self.tacpqe())
                 .field("tpqc", &self.tpqc())
-                .field("fprq0", &self.fprq0())
-                .field("fprq1", &self.fprq1())
-                .field("fprq2", &self.fprq2())
+                .field("fprq", &self.fprq())
                 .field("omcbcq", &self.omcbcq())
                 .field("tbrqe", &self.tbrqe())
                 .finish()
@@ -9004,19 +8328,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macrxqc1r {{ avcpq0: {=bool:?}, avcpq1: {=bool:?}, avcpq2: {=bool:?}, ptpq: {=u8:?}, upq: {=u8:?}, mcbcq: {=u8:?}, mcbcqen: {=bool:?}, tacpqe: {=bool:?}, tpqc: {=u8:?}, fprq0: {=bool:?}, fprq1: {=bool:?}, fprq2: {=bool:?}, omcbcq: {=bool:?}, tbrqe: {=bool:?} }}",
-                self.avcpq0(),
-                self.avcpq1(),
-                self.avcpq2(),
+                "Macrxqc1r {{ avcpq: {=u8:?}, ptpq: {=u8:?}, upq: {=u8:?}, mcbcq: {=u8:?}, mcbcqen: {=bool:?}, tacpqe: {=bool:?}, tpqc: {:?}, fprq: {=u8:?}, omcbcq: {=bool:?}, tbrqe: {=bool:?} }}",
+                self.avcpq(),
                 self.ptpq(),
                 self.upq(),
                 self.mcbcq(),
                 self.mcbcqen(),
                 self.tacpqe(),
                 self.tpqc(),
-                self.fprq0(),
-                self.fprq1(),
-                self.fprq2(),
+                self.fprq(),
                 self.omcbcq(),
                 self.tbrqe()
             )
@@ -9027,29 +8347,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Macrxqc2r(pub u32);
     impl Macrxqc2r {
-        #[doc = "Priorities Selected in the Receive Queue 0."]
+        #[doc = "Priorities Selected in the Receive Queue."]
         #[must_use]
         #[inline(always)]
-        pub const fn psrq0(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
+        pub const fn psrq(&self, n: usize) -> u8 {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "Priorities Selected in the Receive Queue 0."]
+        #[doc = "Priorities Selected in the Receive Queue."]
         #[inline(always)]
-        pub const fn set_psrq0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-        #[doc = "Priorities Selected in the Receive Queue 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn psrq1(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Priorities Selected in the Receive Queue 1."]
-        #[inline(always)]
-        pub const fn set_psrq1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+        pub const fn set_psrq(&mut self, n: usize, val: u8) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
         }
     }
     impl Default for Macrxqc2r {
@@ -9062,8 +8374,8 @@ pub mod regs {
     impl core::fmt::Debug for Macrxqc2r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Macrxqc2r")
-                .field("psrq0", &self.psrq0())
-                .field("psrq1", &self.psrq1())
+                .field("psrq[0]", &self.psrq(0usize))
+                .field("psrq[1]", &self.psrq(1usize))
                 .finish()
         }
     }
@@ -9072,9 +8384,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macrxqc2r {{ psrq0: {=u8:?}, psrq1: {=u8:?} }}",
-                self.psrq0(),
-                self.psrq1()
+                "Macrxqc2r {{ psrq[0]: {=u8:?}, psrq[1]: {=u8:?} }}",
+                self.psrq(0usize),
+                self.psrq(1usize)
             )
         }
     }
@@ -9462,42 +8774,6 @@ pub mod regs {
             defmt::write!(f, "Macstsr {{ tss: {=u32:?} }}", self.tss())
         }
     }
-    #[doc = "System time seconds update register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Macstsur(pub u32);
-    impl Macstsur {
-        #[doc = "Timestamp Seconds."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tss(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Timestamp Seconds."]
-        #[inline(always)]
-        pub const fn set_tss(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Macstsur {
-        #[inline(always)]
-        fn default() -> Macstsur {
-            Macstsur(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Macstsur {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Macstsur").field("tss", &self.tss()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Macstsur {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macstsur {{ tss: {=u32:?} }}", self.tss())
-        }
-    }
     #[doc = "Timestamp addend register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -9731,18 +9007,6 @@ pub mod regs {
         pub const fn set_tsenmacaddr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "External System Time Input."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn esti(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External System Time Input."]
-        #[inline(always)]
-        pub const fn set_esti(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
         #[doc = "Transmit Timestamp Status Mode."]
         #[must_use]
         #[inline(always)]
@@ -9794,7 +9058,6 @@ pub mod regs {
                 .field("tsmstrena", &self.tsmstrena())
                 .field("snaptypsel", &self.snaptypsel())
                 .field("tsenmacaddr", &self.tsenmacaddr())
-                .field("esti", &self.esti())
                 .field("txtsstsm", &self.txtsstsm())
                 .field("av8021asmen", &self.av8021asmen())
                 .finish()
@@ -9805,7 +9068,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mactscr {{ tsena: {=bool:?}, tscfupdt: {=bool:?}, tsinit: {=bool:?}, tsupdt: {=bool:?}, tsaddreg: {=bool:?}, ptge: {=bool:?}, tsenall: {=bool:?}, tsctrlssr: {=bool:?}, tsver2ena: {=bool:?}, tsipena: {=bool:?}, tsipv6ena: {=bool:?}, tsipv4ena: {=bool:?}, tsevntena: {=bool:?}, tsmstrena: {=bool:?}, snaptypsel: {=u8:?}, tsenmacaddr: {=bool:?}, esti: {=bool:?}, txtsstsm: {=bool:?}, av8021asmen: {=bool:?} }}",
+                "Mactscr {{ tsena: {=bool:?}, tscfupdt: {=bool:?}, tsinit: {=bool:?}, tsupdt: {=bool:?}, tsaddreg: {=bool:?}, ptge: {=bool:?}, tsenall: {=bool:?}, tsctrlssr: {=bool:?}, tsver2ena: {=bool:?}, tsipena: {=bool:?}, tsipv6ena: {=bool:?}, tsipv4ena: {=bool:?}, tsevntena: {=bool:?}, tsmstrena: {=bool:?}, snaptypsel: {=u8:?}, tsenmacaddr: {=bool:?}, txtsstsm: {=bool:?}, av8021asmen: {=bool:?} }}",
                 self.tsena(),
                 self.tscfupdt(),
                 self.tsinit(),
@@ -9822,7 +9085,6 @@ pub mod regs {
                 self.tsmstrena(),
                 self.snaptypsel(),
                 self.tsenmacaddr(),
-                self.esti(),
                 self.txtsstsm(),
                 self.av8021asmen()
             )
@@ -10292,14 +9554,14 @@ pub mod regs {
         #[doc = "VLAN Tag Control in Transmit Packets."]
         #[must_use]
         #[inline(always)]
-        pub const fn vlc(&self) -> u8 {
+        pub const fn vlc(&self) -> super::vals::Vlc {
             let val = (self.0 >> 16usize) & 0x03;
-            val as u8
+            super::vals::Vlc::from_bits(val as u8)
         }
         #[doc = "VLAN Tag Control in Transmit Packets."]
         #[inline(always)]
-        pub const fn set_vlc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
+        pub const fn set_vlc(&mut self, val: super::vals::Vlc) {
+            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
         #[doc = "VLAN Priority Control."]
         #[must_use]
@@ -10413,7 +9675,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macvir {{ vlt: {=u16:?}, vlc: {=u8:?}, vlp: {=bool:?}, csvl: {=bool:?}, vlti: {=bool:?}, cbti: {=bool:?}, addr: {=bool:?}, rdwr: {=bool:?}, busy: {=bool:?} }}",
+                "Macvir {{ vlt: {=u16:?}, vlc: {:?}, vlp: {=bool:?}, csvl: {=bool:?}, vlti: {=bool:?}, cbti: {=bool:?}, addr: {=bool:?}, rdwr: {=bool:?}, busy: {=bool:?} }}",
                 self.vlt(),
                 self.vlc(),
                 self.vlp(),
@@ -10586,14 +9848,14 @@ pub mod regs {
         #[doc = "Enable VLAN Tag Stripping on Receive."]
         #[must_use]
         #[inline(always)]
-        pub const fn evls(&self) -> u8 {
+        pub const fn evls(&self) -> super::vals::Evls {
             let val = (self.0 >> 21usize) & 0x03;
-            val as u8
+            super::vals::Evls::from_bits(val as u8)
         }
         #[doc = "Enable VLAN Tag Stripping on Receive."]
         #[inline(always)]
-        pub const fn set_evls(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 21usize)) | (((val as u32) & 0x03) << 21usize);
+        pub const fn set_evls(&mut self, val: super::vals::Evls) {
+            self.0 = (self.0 & !(0x03 << 21usize)) | (((val.to_bits() as u32) & 0x03) << 21usize);
         }
         #[doc = "Enable VLAN Tag in Rx status."]
         #[must_use]
@@ -10646,14 +9908,14 @@ pub mod regs {
         #[doc = "Enable Inner VLAN Tag Stripping on Receive."]
         #[must_use]
         #[inline(always)]
-        pub const fn eivls(&self) -> u8 {
+        pub const fn eivls(&self) -> super::vals::Evls {
             let val = (self.0 >> 28usize) & 0x03;
-            val as u8
+            super::vals::Evls::from_bits(val as u8)
         }
         #[doc = "Enable Inner VLAN Tag Stripping on Receive."]
         #[inline(always)]
-        pub const fn set_eivls(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 28usize)) | (((val as u32) & 0x03) << 28usize);
+        pub const fn set_eivls(&mut self, val: super::vals::Evls) {
+            self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
         }
         #[doc = "Enable Inner VLAN Tag in Rx Status."]
         #[must_use]
@@ -10701,7 +9963,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Macvtcr {{ ob: {=bool:?}, ct: {=bool:?}, ofs: {=u8:?}, etv: {=bool:?}, vtim: {=bool:?}, esvl: {=bool:?}, ersvlm: {=bool:?}, dovltc: {=bool:?}, evls: {=u8:?}, evlrxs: {=bool:?}, vthm: {=bool:?}, edvlp: {=bool:?}, erivlt: {=bool:?}, eivls: {=u8:?}, eivlrxs: {=bool:?} }}",
+                "Macvtcr {{ ob: {=bool:?}, ct: {=bool:?}, ofs: {=u8:?}, etv: {=bool:?}, vtim: {=bool:?}, esvl: {=bool:?}, ersvlm: {=bool:?}, dovltc: {=bool:?}, evls: {:?}, evlrxs: {=bool:?}, vthm: {=bool:?}, edvlp: {=bool:?}, erivlt: {=bool:?}, eivls: {:?}, eivlrxs: {=bool:?} }}",
                 self.ob(),
                 self.ct(),
                 self.ofs(),
@@ -10868,14 +10130,14 @@ pub mod regs {
         #[doc = "Watchdog Timeout."]
         #[must_use]
         #[inline(always)]
-        pub const fn wto(&self) -> u8 {
+        pub const fn wto(&self) -> super::vals::Wto {
             let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
+            super::vals::Wto::from_bits(val as u8)
         }
         #[doc = "Watchdog Timeout."]
         #[inline(always)]
-        pub const fn set_wto(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        pub const fn set_wto(&mut self, val: super::vals::Wto) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
         }
         #[doc = "Programmable Watchdog Enable."]
         #[must_use]
@@ -10908,7 +10170,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Macwtr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Macwtr {{ wto: {=u8:?}, pwe: {=bool:?} }}", self.wto(), self.pwe())
+            defmt::write!(f, "Macwtr {{ wto: {:?}, pwe: {=bool:?} }}", self.wto(), self.pwe())
         }
     }
     #[doc = "MMC control register."]
@@ -11857,26 +11119,26 @@ pub mod regs {
         #[doc = "MTL Rx Queue Read Controller State."]
         #[must_use]
         #[inline(always)]
-        pub const fn rrcsts(&self) -> u8 {
+        pub const fn rrcsts(&self) -> super::vals::Rrcsts {
             let val = (self.0 >> 1usize) & 0x03;
-            val as u8
+            super::vals::Rrcsts::from_bits(val as u8)
         }
         #[doc = "MTL Rx Queue Read Controller State."]
         #[inline(always)]
-        pub const fn set_rrcsts(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 1usize)) | (((val as u32) & 0x03) << 1usize);
+        pub const fn set_rrcsts(&mut self, val: super::vals::Rrcsts) {
+            self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
         #[doc = "MTL Rx Queue Fill-Level Status."]
         #[must_use]
         #[inline(always)]
-        pub const fn rxqsts(&self) -> u8 {
+        pub const fn rxqsts(&self) -> super::vals::Rxqsts {
             let val = (self.0 >> 4usize) & 0x03;
-            val as u8
+            super::vals::Rxqsts::from_bits(val as u8)
         }
         #[doc = "MTL Rx Queue Fill-Level Status."]
         #[inline(always)]
-        pub const fn set_rxqsts(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_rxqsts(&mut self, val: super::vals::Rxqsts) {
+            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Number of Packets in Receive Queue."]
         #[must_use]
@@ -11913,7 +11175,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "MtlRxQdr {{ rwcsts: {=bool:?}, rrcsts: {=u8:?}, rxqsts: {=u8:?}, prxq: {=u16:?} }}",
+                "MtlRxQdr {{ rwcsts: {=bool:?}, rrcsts: {:?}, rxqsts: {:?}, prxq: {=u16:?} }}",
                 self.rwcsts(),
                 self.rrcsts(),
                 self.rxqsts(),
@@ -12013,14 +11275,14 @@ pub mod regs {
         #[doc = "Receive Queue Threshold Control."]
         #[must_use]
         #[inline(always)]
-        pub const fn rtc(&self) -> u8 {
+        pub const fn rtc(&self) -> super::vals::Rtc {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Rtc::from_bits(val as u8)
         }
         #[doc = "Receive Queue Threshold Control."]
         #[inline(always)]
-        pub const fn set_rtc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_rtc(&mut self, val: super::vals::Rtc) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Forward Undersized Good Packets."]
         #[must_use]
@@ -12085,26 +11347,26 @@ pub mod regs {
         #[doc = "Threshold for Activating Flow Control (in Half-duplex and Full-duplex)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfa(&self) -> u8 {
+        pub const fn rfa(&self) -> super::vals::Rfa {
             let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+            super::vals::Rfa::from_bits(val as u8)
         }
         #[doc = "Threshold for Activating Flow Control (in Half-duplex and Full-duplex)."]
         #[inline(always)]
-        pub const fn set_rfa(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_rfa(&mut self, val: super::vals::Rfa) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Threshold for Deactivating Flow Control (in Half-duplex and Full-duplex modes)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfd(&self) -> u8 {
+        pub const fn rfd(&self) -> super::vals::Rfa {
             let val = (self.0 >> 14usize) & 0x07;
-            val as u8
+            super::vals::Rfa::from_bits(val as u8)
         }
         #[doc = "Threshold for Deactivating Flow Control (in Half-duplex and Full-duplex modes)."]
         #[inline(always)]
-        pub const fn set_rfd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 14usize)) | (((val as u32) & 0x07) << 14usize);
+        pub const fn set_rfd(&mut self, val: super::vals::Rfa) {
+            self.0 = (self.0 & !(0x07 << 14usize)) | (((val.to_bits() as u32) & 0x07) << 14usize);
         }
         #[doc = "Receive Queue Size."]
         #[must_use]
@@ -12146,7 +11408,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "MtlRxQomr {{ rtc: {=u8:?}, fup: {=bool:?}, fep: {=bool:?}, rsf: {=bool:?}, dis_tcp_ef: {=bool:?}, ehfc: {=bool:?}, rfa: {=u8:?}, rfd: {=u8:?}, rqs: {=u8:?} }}",
+                "MtlRxQomr {{ rtc: {:?}, fup: {=bool:?}, fep: {=bool:?}, rsf: {=bool:?}, dis_tcp_ef: {=bool:?}, ehfc: {=bool:?}, rfa: {:?}, rfd: {:?}, rqs: {=u8:?} }}",
                 self.rtc(),
                 self.fup(),
                 self.fep(),
@@ -12191,14 +11453,14 @@ pub mod regs {
         #[doc = "Slot Count."]
         #[must_use]
         #[inline(always)]
-        pub const fn slc(&self) -> u8 {
+        pub const fn slc(&self) -> super::vals::Slc {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Slc::from_bits(val as u8)
         }
         #[doc = "Slot Count."]
         #[inline(always)]
-        pub const fn set_slc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_slc(&mut self, val: super::vals::Slc) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
     }
     impl Default for MtlTxQ1ecr {
@@ -12222,7 +11484,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "MtlTxQ1ecr {{ avalg: {=bool:?}, cc: {=bool:?}, slc: {=u8:?} }}",
+                "MtlTxQ1ecr {{ avalg: {=bool:?}, cc: {=bool:?}, slc: {:?} }}",
                 self.avalg(),
                 self.cc(),
                 self.slc()
@@ -12357,14 +11619,14 @@ pub mod regs {
         #[doc = "MTL Tx Queue Read Controller Status."]
         #[must_use]
         #[inline(always)]
-        pub const fn trcsts(&self) -> u8 {
+        pub const fn trcsts(&self) -> super::vals::Trcsts {
             let val = (self.0 >> 1usize) & 0x03;
-            val as u8
+            super::vals::Trcsts::from_bits(val as u8)
         }
         #[doc = "MTL Tx Queue Read Controller Status."]
         #[inline(always)]
-        pub const fn set_trcsts(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 1usize)) | (((val as u32) & 0x03) << 1usize);
+        pub const fn set_trcsts(&mut self, val: super::vals::Trcsts) {
+            self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
         #[doc = "MTL Tx Queue Write Controller Status."]
         #[must_use]
@@ -12452,7 +11714,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "MtlTxQdr {{ txqpaused: {=bool:?}, trcsts: {=u8:?}, twcsts: {=bool:?}, txqsts: {=bool:?}, txstsfsts: {=bool:?}, ptxq: {=u8:?}, stxstsf: {=u8:?} }}",
+                "MtlTxQdr {{ txqpaused: {=bool:?}, trcsts: {:?}, twcsts: {=bool:?}, txqsts: {=bool:?}, txstsfsts: {=bool:?}, ptxq: {=u8:?}, stxstsf: {=u8:?} }}",
                 self.txqpaused(),
                 self.trcsts(),
                 self.twcsts(),
@@ -12531,26 +11793,26 @@ pub mod regs {
         #[doc = "Transmit Queue Enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn txqen(&self) -> u8 {
+        pub const fn txqen(&self) -> super::vals::Txqen {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::Txqen::from_bits(val as u8)
         }
         #[doc = "Transmit Queue Enable."]
         #[inline(always)]
-        pub const fn set_txqen(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_txqen(&mut self, val: super::vals::Txqen) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
         #[doc = "Transmit Threshold Control."]
         #[must_use]
         #[inline(always)]
-        pub const fn ttc(&self) -> u8 {
+        pub const fn ttc(&self) -> super::vals::Ttc {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Ttc::from_bits(val as u8)
         }
         #[doc = "Transmit Threshold Control."]
         #[inline(always)]
-        pub const fn set_ttc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_ttc(&mut self, val: super::vals::Ttc) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "Transmit queue size."]
         #[must_use]
@@ -12588,7 +11850,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "MtlTxQomr {{ ftq: {=bool:?}, tsf: {=bool:?}, txqen: {=u8:?}, ttc: {=u8:?}, tqs: {=u8:?} }}",
+                "MtlTxQomr {{ ftq: {=bool:?}, tsf: {=bool:?}, txqen: {:?}, ttc: {:?}, tqs: {=u8:?} }}",
                 self.ftq(),
                 self.tsf(),
                 self.txqen(),
@@ -12745,14 +12007,14 @@ pub mod regs {
         #[doc = "Loop Count to report Scheduling Error."]
         #[must_use]
         #[inline(always)]
-        pub const fn lcse(&self) -> u8 {
+        pub const fn lcse(&self) -> super::vals::Lcse {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::Lcse::from_bits(val as u8)
         }
         #[doc = "Loop Count to report Scheduling Error."]
         #[inline(always)]
-        pub const fn set_lcse(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_lcse(&mut self, val: super::vals::Lcse) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
         #[doc = "Time Interval Left Shift Amount."]
         #[must_use]
@@ -12817,7 +12079,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mtlestcr {{ eest: {=bool:?}, sswl: {=bool:?}, ddbf: {=bool:?}, dfbs: {=bool:?}, lcse: {=u8:?}, tils: {=u8:?}, ctov: {=u16:?}, ptov: {=u8:?} }}",
+                "Mtlestcr {{ eest: {=bool:?}, sswl: {=bool:?}, ddbf: {=bool:?}, dfbs: {=bool:?}, lcse: {:?}, tils: {=u8:?}, ctov: {=u16:?}, ptov: {=u8:?} }}",
                 self.eest(),
                 self.sswl(),
                 self.ddbf(),
@@ -13599,14 +12861,14 @@ pub mod regs {
         #[doc = "Tx Scheduling Algorithm."]
         #[must_use]
         #[inline(always)]
-        pub const fn schalg(&self) -> u8 {
+        pub const fn schalg(&self) -> super::vals::Schalg {
             let val = (self.0 >> 5usize) & 0x03;
-            val as u8
+            super::vals::Schalg::from_bits(val as u8)
         }
         #[doc = "Tx Scheduling Algorithm."]
         #[inline(always)]
-        pub const fn set_schalg(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 5usize)) | (((val as u32) & 0x03) << 5usize);
+        pub const fn set_schalg(&mut self, val: super::vals::Schalg) {
+            self.0 = (self.0 & !(0x03 << 5usize)) | (((val.to_bits() as u32) & 0x03) << 5usize);
         }
         #[doc = "Counters Preset."]
         #[must_use]
@@ -13656,7 +12918,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mtlomr {{ dtxsts: {=bool:?}, raa: {=bool:?}, schalg: {=u8:?}, cntprst: {=bool:?}, cntclr: {=bool:?} }}",
+                "Mtlomr {{ dtxsts: {=bool:?}, raa: {=bool:?}, schalg: {:?}, cntprst: {=bool:?}, cntclr: {=bool:?} }}",
                 self.dtxsts(),
                 self.raa(),
                 self.schalg(),
@@ -13782,53 +13044,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Mtlrxqdmamr(pub u32);
     impl Mtlrxqdmamr {
-        #[doc = "Queue 0 Mapped to DMA Channel."]
+        #[doc = "Queue Mapped to DMA Channel."]
         #[must_use]
         #[inline(always)]
-        pub const fn q0mdmach(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn qmdmach(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Queue 0 Mapped to DMA Channel."]
+        #[doc = "Queue Mapped to DMA Channel."]
         #[inline(always)]
-        pub const fn set_q0mdmach(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_qmdmach(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Queue 0 Enabled for DA-based DMA Channel Selection."]
+        #[doc = "Queue Enabled for DA-based DMA Channel Selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn q0ddmach(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
+        pub const fn qddmach(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Queue 0 Enabled for DA-based DMA Channel Selection."]
+        #[doc = "Queue Enabled for DA-based DMA Channel Selection."]
         #[inline(always)]
-        pub const fn set_q0ddmach(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Queue 1 Mapped to DMA Channel."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn q1mdmach(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Queue 1 Mapped to DMA Channel."]
-        #[inline(always)]
-        pub const fn set_q1mdmach(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Queue 1 Enabled for DA-based DMA Channel Selection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn q1ddmach(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Queue 1 Enabled for DA-based DMA Channel Selection."]
-        #[inline(always)]
-        pub const fn set_q1ddmach(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        pub const fn set_qddmach(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Mtlrxqdmamr {
@@ -13841,10 +13087,10 @@ pub mod regs {
     impl core::fmt::Debug for Mtlrxqdmamr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Mtlrxqdmamr")
-                .field("q0mdmach", &self.q0mdmach())
-                .field("q0ddmach", &self.q0ddmach())
-                .field("q1mdmach", &self.q1mdmach())
-                .field("q1ddmach", &self.q1ddmach())
+                .field("qmdmach[0]", &self.qmdmach(0usize))
+                .field("qmdmach[1]", &self.qmdmach(1usize))
+                .field("qddmach[0]", &self.qddmach(0usize))
+                .field("qddmach[1]", &self.qddmach(1usize))
                 .finish()
         }
     }
@@ -13853,11 +13099,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mtlrxqdmamr {{ q0mdmach: {=bool:?}, q0ddmach: {=bool:?}, q1mdmach: {=bool:?}, q1ddmach: {=bool:?} }}",
-                self.q0mdmach(),
-                self.q0ddmach(),
-                self.q1mdmach(),
-                self.q1ddmach()
+                "Mtlrxqdmamr {{ qmdmach[0]: {=bool:?}, qmdmach[1]: {=bool:?}, qddmach[0]: {=bool:?}, qddmach[1]: {=bool:?} }}",
+                self.qmdmach(0usize),
+                self.qmdmach(1usize),
+                self.qddmach(0usize),
+                self.qddmach(1usize)
             )
         }
     }
@@ -14475,6 +13721,1360 @@ pub mod regs {
                 "TxSingleCollisionGoodPackets {{ txsnglcolg: {=u32:?} }}",
                 self.txsnglcolg()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Actphysel {
+        #[doc = "GMII or MII."]
+        GmiiMii = 0x0,
+        #[doc = "RGMII."]
+        Rgmii = 0x01,
+        #[doc = "SGMII."]
+        Sgmii = 0x02,
+        #[doc = "TBI."]
+        Tbi = 0x03,
+        #[doc = "RMII."]
+        Rmii = 0x04,
+        #[doc = "RTBI."]
+        Rtbi = 0x05,
+        #[doc = "SMII."]
+        Smii = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Actphysel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Actphysel {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Actphysel {
+        #[inline(always)]
+        fn from(val: u8) -> Actphysel {
+            Actphysel::from_bits(val)
+        }
+    }
+    impl From<Actphysel> for u8 {
+        #[inline(always)]
+        fn from(val: Actphysel) -> u8 {
+            Actphysel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bl {
+        #[doc = "k = min(n, 10)."]
+        Bl10 = 0x0,
+        #[doc = "k = min(n, 8)."]
+        Bl8 = 0x01,
+        #[doc = "k = min(n, 4)."]
+        Bl4 = 0x02,
+        #[doc = "k = min(n, 1)."]
+        Bl1 = 0x03,
+    }
+    impl Bl {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bl {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bl {
+        #[inline(always)]
+        fn from(val: u8) -> Bl {
+            Bl::from_bits(val)
+        }
+    }
+    impl From<Bl> for u8 {
+        #[inline(always)]
+        fn from(val: Bl) -> u8 {
+            Bl::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cr {
+        #[doc = "MDC clock = CSR clock/42."]
+        Div42 = 0x0,
+        #[doc = "MDC clock = CSR clock/62."]
+        Div62 = 0x01,
+        #[doc = "MDC clock = CSR clock/16."]
+        Div16 = 0x02,
+        #[doc = "MDC clock = CSR clock/26."]
+        Div26 = 0x03,
+        #[doc = "MDC clock = CSR clock/102."]
+        Div102 = 0x04,
+        #[doc = "MDC clock = CSR clock/124."]
+        Div124 = 0x05,
+        #[doc = "MDC clock = CSR clock/204."]
+        Div204 = 0x06,
+        #[doc = "MDC clock = CSR clock/324."]
+        Div324 = 0x07,
+        #[doc = "MDC clock = CSR clock/4, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv4 = 0x08,
+        #[doc = "MDC clock = CSR clock/6, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv6 = 0x09,
+        #[doc = "MDC clock = CSR clock/8, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv8 = 0x0a,
+        #[doc = "MDC clock = CSR clock/10, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv10 = 0x0b,
+        #[doc = "MDC clock = CSR clock/12, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv12 = 0x0c,
+        #[doc = "MDC clock = CSR clock/14, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv14 = 0x0d,
+        #[doc = "MDC clock = CSR clock/16, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv16 = 0x0e,
+        #[doc = "MDC clock = CSR clock/18, faster than the IEEE 802.3 2.5 MHz limit."]
+        FastDiv18 = 0x0f,
+    }
+    impl Cr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cr {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cr {
+        #[inline(always)]
+        fn from(val: u8) -> Cr {
+            Cr::from_bits(val)
+        }
+    }
+    impl From<Cr> for u8 {
+        #[inline(always)]
+        fn from(val: Cr) -> u8 {
+            Cr::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Drsyncr {
+        #[doc = "Delay_Req generated for every received SYNC."]
+        Ratio1 = 0x0,
+        #[doc = "Delay_Req generated every alternate reception of SYNC."]
+        Ratio2 = 0x01,
+        #[doc = "Delay_Req generated for every 4 SYNC messages."]
+        Ratio4 = 0x02,
+        #[doc = "Delay_Req generated for every 8 SYNC messages."]
+        Ratio8 = 0x03,
+        #[doc = "Delay_Req generated for every 16 SYNC messages."]
+        Ratio16 = 0x04,
+        #[doc = "Delay_Req generated for every 32 SYNC messages."]
+        Ratio32 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Drsyncr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Drsyncr {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Drsyncr {
+        #[inline(always)]
+        fn from(val: u8) -> Drsyncr {
+            Drsyncr::from_bits(val)
+        }
+    }
+    impl From<Drsyncr> for u8 {
+        #[inline(always)]
+        fn from(val: Drsyncr) -> u8 {
+            Drsyncr::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Evls {
+        #[doc = "Do not strip."]
+        NoStrip = 0x0,
+        #[doc = "Strip if VLAN filter passes."]
+        StripIfPass = 0x01,
+        #[doc = "Strip if VLAN filter fails."]
+        StripIfFail = 0x02,
+        #[doc = "Always strip."]
+        AlwaysStrip = 0x03,
+    }
+    impl Evls {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Evls {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Evls {
+        #[inline(always)]
+        fn from(val: u8) -> Evls {
+            Evls::from_bits(val)
+        }
+    }
+    impl From<Evls> for u8 {
+        #[inline(always)]
+        fn from(val: Evls) -> u8 {
+            Evls::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Goc {
+        _RESERVED_0 = 0x0,
+        #[doc = "Write."]
+        Write = 0x01,
+        #[doc = "Post Read Increment Address for Clause 45 PHY."]
+        PostReadIncrementAddress = 0x02,
+        #[doc = "Read."]
+        Read = 0x03,
+    }
+    impl Goc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Goc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Goc {
+        #[inline(always)]
+        fn from(val: u8) -> Goc {
+            Goc::from_bits(val)
+        }
+    }
+    impl From<Goc> for u8 {
+        #[inline(always)]
+        fn from(val: Goc) -> u8 {
+            Goc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Intm {
+        #[doc = "TI/RI are set on transfer complete and the interrupt is asserted if enabled in DMACIER."]
+        Interrupt = 0x0,
+        #[doc = "TI/RI are set on transfer complete, but no interrupt is asserted for RI/TI events."]
+        NoInterrupt = 0x01,
+        #[doc = "TI/RI are set on transfer complete and set again if another event occurs before they are cleared, no interrupt is asserted for RI/TI events."]
+        NoInterruptReassert = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Intm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Intm {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Intm {
+        #[inline(always)]
+        fn from(val: u8) -> Intm {
+            Intm::from_bits(val)
+        }
+    }
+    impl From<Intm> for u8 {
+        #[inline(always)]
+        fn from(val: Intm) -> u8 {
+            Intm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ipg {
+        #[doc = "96 bit times."]
+        Ipg96 = 0x0,
+        #[doc = "88 bit times."]
+        Ipg88 = 0x01,
+        #[doc = "80 bit times."]
+        Ipg80 = 0x02,
+        #[doc = "72 bit times."]
+        Ipg72 = 0x03,
+        #[doc = "64 bit times."]
+        Ipg64 = 0x04,
+        #[doc = "56 bit times."]
+        Ipg56 = 0x05,
+        #[doc = "48 bit times."]
+        Ipg48 = 0x06,
+        #[doc = "40 bit times."]
+        Ipg40 = 0x07,
+    }
+    impl Ipg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ipg {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ipg {
+        #[inline(always)]
+        fn from(val: u8) -> Ipg {
+            Ipg::from_bits(val)
+        }
+    }
+    impl From<Ipg> for u8 {
+        #[inline(always)]
+        fn from(val: Ipg) -> u8 {
+            Ipg::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lcse {
+        #[doc = "4 iterations."]
+        Iter4 = 0x0,
+        #[doc = "8 iterations."]
+        Iter8 = 0x01,
+        #[doc = "16 iterations."]
+        Iter16 = 0x02,
+        #[doc = "32 iterations."]
+        Iter32 = 0x03,
+    }
+    impl Lcse {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lcse {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lcse {
+        #[inline(always)]
+        fn from(val: u8) -> Lcse {
+            Lcse::from_bits(val)
+        }
+    }
+    impl From<Lcse> for u8 {
+        #[inline(always)]
+        fn from(val: Lcse) -> u8 {
+            Lcse::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lnkspeed {
+        #[doc = "2.5 MHz."]
+        Speed2_5mHz = 0x0,
+        #[doc = "25 MHz."]
+        Speed25mHz = 0x01,
+        #[doc = "125 MHz."]
+        Speed125mHz = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Lnkspeed {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lnkspeed {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lnkspeed {
+        #[inline(always)]
+        fn from(val: u8) -> Lnkspeed {
+            Lnkspeed::from_bits(val)
+        }
+    }
+    impl From<Lnkspeed> for u8 {
+        #[inline(always)]
+        fn from(val: Lnkspeed) -> u8 {
+            Lnkspeed::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pcf {
+        #[doc = "The MAC filters all control packets from reaching the application."]
+        PreventAll = 0x0,
+        #[doc = "The MAC forwards all control packets except Pause packets to the application even if they fail the Address filter."]
+        ForwardAllExceptPause = 0x01,
+        #[doc = "The MAC forwards all control packets to the application even if they fail the Address filter."]
+        ForwardAll = 0x02,
+        #[doc = "The MAC forwards the control packets that pass the Address filter."]
+        ForwardAllFiltered = 0x03,
+    }
+    impl Pcf {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pcf {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pcf {
+        #[inline(always)]
+        fn from(val: u8) -> Pcf {
+            Pcf::from_bits(val)
+        }
+    }
+    impl From<Pcf> for u8 {
+        #[inline(always)]
+        fn from(val: Pcf) -> u8 {
+            Pcf::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Plt {
+        #[doc = "Pause time minus 4 slot times."]
+        Plt4 = 0x0,
+        #[doc = "Pause time minus 28 slot times."]
+        Plt28 = 0x01,
+        #[doc = "Pause time minus 36 slot times."]
+        Plt36 = 0x02,
+        #[doc = "Pause time minus 144 slot times."]
+        Plt144 = 0x03,
+        #[doc = "Pause time minus 256 slot times."]
+        Plt256 = 0x04,
+        #[doc = "Pause time minus 512 slot times."]
+        Plt512 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Plt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Plt {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Plt {
+        #[inline(always)]
+        fn from(val: u8) -> Plt {
+            Plt::from_bits(val)
+        }
+    }
+    impl From<Plt> for u8 {
+        #[inline(always)]
+        fn from(val: Plt) -> u8 {
+            Plt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Prelen {
+        #[doc = "7 bytes of preamble."]
+        Preamble7 = 0x0,
+        #[doc = "5 bytes of preamble."]
+        Preamble5 = 0x01,
+        #[doc = "3 bytes of preamble."]
+        Preamble3 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Prelen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Prelen {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Prelen {
+        #[inline(always)]
+        fn from(val: u8) -> Prelen {
+            Prelen::from_bits(val)
+        }
+    }
+    impl From<Prelen> for u8 {
+        #[inline(always)]
+        fn from(val: Prelen) -> u8 {
+            Prelen::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rfa {
+        #[doc = "Full minus 1 Kbyte."]
+        FullMinus1k = 0x0,
+        #[doc = "Full minus 1.5 Kbytes."]
+        FullMinus1_5k = 0x01,
+        #[doc = "Full minus 2 Kbytes."]
+        FullMinus2k = 0x02,
+        #[doc = "Full minus 2.5 Kbytes."]
+        FullMinus2_5k = 0x03,
+        #[doc = "Full minus 3 Kbytes."]
+        FullMinus3k = 0x04,
+        #[doc = "Full minus 3.5 Kbytes."]
+        FullMinus3_5k = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Rfa {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rfa {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rfa {
+        #[inline(always)]
+        fn from(val: u8) -> Rfa {
+            Rfa::from_bits(val)
+        }
+    }
+    impl From<Rfa> for u8 {
+        #[inline(always)]
+        fn from(val: Rfa) -> u8 {
+            Rfa::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rps {
+        #[doc = "Stopped (Reset or Stop Receive Command issued)."]
+        Stopped = 0x0,
+        #[doc = "Running (Fetching Rx Transfer Descriptor)."]
+        RunningFetching = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Running (Waiting for Rx packet)."]
+        RunningWaiting = 0x03,
+        #[doc = "Suspended (Rx Descriptor Unavailable)."]
+        Suspended = 0x04,
+        #[doc = "Running (Closing the Rx Descriptor)."]
+        RunningClosing = 0x05,
+        #[doc = "Timestamp write state."]
+        TimestampWriting = 0x06,
+        #[doc = "Running (Transferring the received packet data from the Rx buffer to the system memory)."]
+        RunningWriting = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Rps {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rps {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rps {
+        #[inline(always)]
+        fn from(val: u8) -> Rps {
+            Rps::from_bits(val)
+        }
+    }
+    impl From<Rps> for u8 {
+        #[inline(always)]
+        fn from(val: Rps) -> u8 {
+            Rps::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rrcsts {
+        #[doc = "Idle state."]
+        Idle = 0x0,
+        #[doc = "Reading packet data."]
+        ReadingData = 0x01,
+        #[doc = "Reading packet status (or timestamp)."]
+        ReadingStatus = 0x02,
+        #[doc = "Flushing the packet data and status."]
+        Flushing = 0x03,
+    }
+    impl Rrcsts {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rrcsts {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rrcsts {
+        #[inline(always)]
+        fn from(val: u8) -> Rrcsts {
+            Rrcsts::from_bits(val)
+        }
+    }
+    impl From<Rrcsts> for u8 {
+        #[inline(always)]
+        fn from(val: Rrcsts) -> u8 {
+            Rrcsts::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rtc {
+        #[doc = "64 bytes."]
+        Rtc64 = 0x0,
+        #[doc = "32 bytes."]
+        Rtc32 = 0x01,
+        #[doc = "96 bytes."]
+        Rtc96 = 0x02,
+        #[doc = "128 bytes."]
+        Rtc128 = 0x03,
+    }
+    impl Rtc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rtc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rtc {
+        #[inline(always)]
+        fn from(val: u8) -> Rtc {
+            Rtc::from_bits(val)
+        }
+    }
+    impl From<Rtc> for u8 {
+        #[inline(always)]
+        fn from(val: Rtc) -> u8 {
+            Rtc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rwtu {
+        #[doc = "256."]
+        Units256 = 0x0,
+        #[doc = "512."]
+        Units512 = 0x01,
+        #[doc = "1024."]
+        Units1024 = 0x02,
+        #[doc = "2048."]
+        Units2048 = 0x03,
+    }
+    impl Rwtu {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rwtu {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rwtu {
+        #[inline(always)]
+        fn from(val: u8) -> Rwtu {
+            Rwtu::from_bits(val)
+        }
+    }
+    impl From<Rwtu> for u8 {
+        #[inline(always)]
+        fn from(val: Rwtu) -> u8 {
+            Rwtu::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rxqen {
+        #[doc = "Not enabled."]
+        Disable = 0x0,
+        #[doc = "Enabled for AV traffic."]
+        EnableAv = 0x01,
+        #[doc = "Enabled for generic traffic."]
+        EnableGeneric = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Rxqen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rxqen {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rxqen {
+        #[inline(always)]
+        fn from(val: u8) -> Rxqen {
+            Rxqen::from_bits(val)
+        }
+    }
+    impl From<Rxqen> for u8 {
+        #[inline(always)]
+        fn from(val: Rxqen) -> u8 {
+            Rxqen::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rxqsts {
+        #[doc = "Rx queue empty."]
+        Empty = 0x0,
+        #[doc = "Rx queue fill-level below flow-control deactivate threshold."]
+        BelowThreshold = 0x01,
+        #[doc = "Rx queue fill-level above flow-control activate threshold."]
+        AboveThreshold = 0x02,
+        #[doc = "Rx queue full."]
+        Full = 0x03,
+    }
+    impl Rxqsts {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rxqsts {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rxqsts {
+        #[inline(always)]
+        fn from(val: u8) -> Rxqsts {
+            Rxqsts::from_bits(val)
+        }
+    }
+    impl From<Rxqsts> for u8 {
+        #[inline(always)]
+        fn from(val: Rxqsts) -> u8 {
+            Rxqsts::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sarc {
+        _RESERVED_0 = 0x0,
+        _RESERVED_1 = 0x01,
+        #[doc = "Insert MAC address 0 in the SA field of all transmitted packets."]
+        InsertAddr0 = 0x02,
+        #[doc = "Replace the SA field of all transmitted packets with MAC address 0."]
+        ReplaceAddr0 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        #[doc = "Insert MAC address 1 in the SA field of all transmitted packets."]
+        InsertAddr1 = 0x06,
+        #[doc = "Replace the SA field of all transmitted packets with MAC address 1."]
+        ReplaceAddr1 = 0x07,
+    }
+    impl Sarc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sarc {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sarc {
+        #[inline(always)]
+        fn from(val: u8) -> Sarc {
+            Sarc::from_bits(val)
+        }
+    }
+    impl From<Sarc> for u8 {
+        #[inline(always)]
+        fn from(val: Sarc) -> u8 {
+            Sarc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Schalg {
+        #[doc = "Weighted round robin (WRR) algorithm."]
+        WeightedRoundRobin = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Strict priority (SP) algorithm."]
+        StrictPriority = 0x03,
+    }
+    impl Schalg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Schalg {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Schalg {
+        #[inline(always)]
+        fn from(val: u8) -> Schalg {
+            Schalg::from_bits(val)
+        }
+    }
+    impl From<Schalg> for u8 {
+        #[inline(always)]
+        fn from(val: Schalg) -> u8 {
+            Schalg::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Slc {
+        #[doc = "1 slot."]
+        Slots1 = 0x0,
+        #[doc = "2 slots."]
+        Slots2 = 0x01,
+        #[doc = "4 slots."]
+        Slots4 = 0x02,
+        #[doc = "8 slots."]
+        Slots8 = 0x03,
+        #[doc = "16 slots."]
+        Slots16 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Slc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Slc {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Slc {
+        #[inline(always)]
+        fn from(val: u8) -> Slc {
+            Slc::from_bits(val)
+        }
+    }
+    impl From<Slc> for u8 {
+        #[inline(always)]
+        fn from(val: Slc) -> u8 {
+            Slc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Taa {
+        #[doc = "Fixed priority, channel 0 has the lowest priority."]
+        FixedPriority = 0x0,
+        #[doc = "Weighted strict priority (WSP)."]
+        WeightedStrictPriority = 0x01,
+        #[doc = "Weighted round-robin (WRR)."]
+        WeightedRoundRobin = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Taa {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Taa {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Taa {
+        #[inline(always)]
+        fn from(val: u8) -> Taa {
+            Taa::from_bits(val)
+        }
+    }
+    impl From<Taa> for u8 {
+        #[inline(always)]
+        fn from(val: Taa) -> u8 {
+            Taa::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Tfcsts {
+        #[doc = "Idle state."]
+        Idle = 0x0,
+        #[doc = "Waiting for status of the previous packet or IPG/backoff period to be over."]
+        Waiting = 0x01,
+        #[doc = "Generating and transmitting a Pause control packet (in Full-duplex mode)."]
+        GeneratingPause = 0x02,
+        #[doc = "Transferring input packet for transmission."]
+        Transferring = 0x03,
+    }
+    impl Tfcsts {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Tfcsts {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Tfcsts {
+        #[inline(always)]
+        fn from(val: u8) -> Tfcsts {
+            Tfcsts::from_bits(val)
+        }
+    }
+    impl From<Tfcsts> for u8 {
+        #[inline(always)]
+        fn from(val: Tfcsts) -> u8 {
+            Tfcsts::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Tpqc {
+        #[doc = "VLAN tagged PTPoE packets are routed as generic VLAN tagged packets."]
+        GenericVlan = 0x0,
+        #[doc = "VLAN tagged PTPoE packets are routed to the Rx queue specified by PTPQ."]
+        PtpQueue = 0x01,
+        #[doc = "VLAN tagged PTPoE packets are routed to AV enabled Rx queues based on PSRQ."]
+        AvQueues = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Tpqc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Tpqc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Tpqc {
+        #[inline(always)]
+        fn from(val: u8) -> Tpqc {
+            Tpqc::from_bits(val)
+        }
+    }
+    impl From<Tpqc> for u8 {
+        #[inline(always)]
+        fn from(val: Tpqc) -> u8 {
+            Tpqc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Tps {
+        #[doc = "Stopped (Reset or Stop Transmit Command issued)."]
+        Stopped = 0x0,
+        #[doc = "Running (Fetching Tx Transfer Descriptor)."]
+        RunningFetching = 0x01,
+        #[doc = "Running (Waiting for status)."]
+        RunningWaiting = 0x02,
+        #[doc = "Running (Reading Data from system memory buffer and queuing it to the Tx buffer (Tx FIFO))."]
+        RunningReading = 0x03,
+        #[doc = "Timestamp write state."]
+        TimestampWriting = 0x04,
+        _RESERVED_5 = 0x05,
+        #[doc = "Suspended (Tx Descriptor Unavailable or Tx Buffer Underflow)."]
+        Suspended = 0x06,
+        #[doc = "Running (Closing Tx Descriptor)."]
+        RunningClosing = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Tps {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Tps {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Tps {
+        #[inline(always)]
+        fn from(val: u8) -> Tps {
+            Tps::from_bits(val)
+        }
+    }
+    impl From<Tps> for u8 {
+        #[inline(always)]
+        fn from(val: Tps) -> u8 {
+            Tps::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trcsts {
+        #[doc = "Idle state."]
+        Idle = 0x0,
+        #[doc = "Read state (transferring data to the MAC transmitter)."]
+        Read = 0x01,
+        #[doc = "Waiting for pending Tx Status from the MAC transmitter."]
+        Waiting = 0x02,
+        #[doc = "Flushing the Tx queue because of the Packet Abort request from the MAC."]
+        Flushing = 0x03,
+    }
+    impl Trcsts {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trcsts {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trcsts {
+        #[inline(always)]
+        fn from(val: u8) -> Trcsts {
+            Trcsts::from_bits(val)
+        }
+    }
+    impl From<Trcsts> for u8 {
+        #[inline(always)]
+        fn from(val: Trcsts) -> u8 {
+            Trcsts::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trgtmodsel {
+        #[doc = "Target Time registers are programmed only for generating the interrupt event."]
+        InterruptOnly = 0x0,
+        #[doc = "Enables MCGR interrupt, status indicated by TSTARGT."]
+        McgrInterrupt = 0x01,
+        #[doc = "Target Time registers are programmed for generating the interrupt event and starting or stopping the PPS output signal generation."]
+        InterruptAndPps = 0x02,
+        #[doc = "Target Time registers are programmed only for starting or stopping the PPS output signal generation, no interrupt is asserted."]
+        PpsOnly = 0x03,
+    }
+    impl Trgtmodsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trgtmodsel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trgtmodsel {
+        #[inline(always)]
+        fn from(val: u8) -> Trgtmodsel {
+            Trgtmodsel::from_bits(val)
+        }
+    }
+    impl From<Trgtmodsel> for u8 {
+        #[inline(always)]
+        fn from(val: Trgtmodsel) -> u8 {
+            Trgtmodsel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Tsstssel {
+        _RESERVED_0 = 0x0,
+        #[doc = "Internal."]
+        Internal = 0x01,
+        #[doc = "External."]
+        External = 0x02,
+        #[doc = "Both."]
+        Both = 0x03,
+    }
+    impl Tsstssel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Tsstssel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Tsstssel {
+        #[inline(always)]
+        fn from(val: u8) -> Tsstssel {
+            Tsstssel::from_bits(val)
+        }
+    }
+    impl From<Tsstssel> for u8 {
+        #[inline(always)]
+        fn from(val: Tsstssel) -> u8 {
+            Tsstssel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ttc {
+        #[doc = "32 bytes."]
+        Ttc32 = 0x0,
+        #[doc = "64 bytes."]
+        Ttc64 = 0x01,
+        #[doc = "96 bytes."]
+        Ttc96 = 0x02,
+        #[doc = "128 bytes."]
+        Ttc128 = 0x03,
+        #[doc = "192 bytes."]
+        Ttc192 = 0x04,
+        #[doc = "256 bytes."]
+        Ttc256 = 0x05,
+        #[doc = "384 bytes."]
+        Ttc384 = 0x06,
+        #[doc = "512 bytes."]
+        Ttc512 = 0x07,
+    }
+    impl Ttc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ttc {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ttc {
+        #[inline(always)]
+        fn from(val: u8) -> Ttc {
+            Ttc::from_bits(val)
+        }
+    }
+    impl From<Ttc> for u8 {
+        #[inline(always)]
+        fn from(val: Ttc) -> u8 {
+            Ttc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Txqen {
+        #[doc = "Not enabled."]
+        Disable = 0x0,
+        #[doc = "Enabled in AV mode."]
+        EnableAv = 0x01,
+        #[doc = "Enabled."]
+        Enable = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Txqen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Txqen {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Txqen {
+        #[inline(always)]
+        fn from(val: u8) -> Txqen {
+            Txqen::from_bits(val)
+        }
+    }
+    impl From<Txqen> for u8 {
+        #[inline(always)]
+        fn from(val: Txqen) -> u8 {
+            Txqen::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Vlc {
+        #[doc = "No VLAN tag deletion, insertion, or replacement."]
+        None = 0x0,
+        #[doc = "VLAN tag deletion."]
+        Delete = 0x01,
+        #[doc = "VLAN tag insertion."]
+        Insert = 0x02,
+        #[doc = "VLAN tag replacement."]
+        Replace = 0x03,
+    }
+    impl Vlc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Vlc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Vlc {
+        #[inline(always)]
+        fn from(val: u8) -> Vlc {
+            Vlc::from_bits(val)
+        }
+    }
+    impl From<Vlc> for u8 {
+        #[inline(always)]
+        fn from(val: Vlc) -> u8 {
+            Vlc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Wto {
+        #[doc = "2 Kbytes."]
+        Kbytes2 = 0x0,
+        #[doc = "3 Kbytes."]
+        Kbytes3 = 0x01,
+        #[doc = "4 Kbytes."]
+        Kbytes4 = 0x02,
+        #[doc = "5 Kbytes."]
+        Kbytes5 = 0x03,
+        #[doc = "6 Kbytes."]
+        Kbytes6 = 0x04,
+        #[doc = "7 Kbytes."]
+        Kbytes7 = 0x05,
+        #[doc = "8 Kbytes."]
+        Kbytes8 = 0x06,
+        #[doc = "9 Kbytes."]
+        Kbytes9 = 0x07,
+        #[doc = "10 Kbytes."]
+        Kbytes10 = 0x08,
+        #[doc = "11 Kbytes."]
+        Kbytes11 = 0x09,
+        #[doc = "12 Kbytes."]
+        Kbytes12 = 0x0a,
+        #[doc = "13 Kbytes."]
+        Kbytes13 = 0x0b,
+        #[doc = "14 Kbytes."]
+        Kbytes14 = 0x0c,
+        #[doc = "15 Kbytes."]
+        Kbytes15 = 0x0d,
+        #[doc = "16383 Bytes."]
+        Bytes16383 = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Wto {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Wto {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Wto {
+        #[inline(always)]
+        fn from(val: u8) -> Wto {
+            Wto::from_bits(val)
+        }
+    }
+    impl From<Wto> for u8 {
+        #[inline(always)]
+        fn from(val: Wto) -> u8 {
+            Wto::to_bits(val)
         }
     }
 }

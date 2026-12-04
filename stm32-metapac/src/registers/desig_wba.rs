@@ -18,6 +18,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "uidr",
+                description: Some("96-bit unique device ID registers 1 to 3"),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
+                byte_offset: 0x200,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Uidr"),
+                }),
+            },
+            BlockItem {
                 name: "tscal1r",
                 description: Some("temperature calibration 1 register"),
                 array: None,
@@ -51,8 +62,19 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "vrefintcalr",
+                description: Some("internal voltage reference calibration register"),
+                array: None,
+                byte_offset: 0x2a4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Vrefintcalr"),
+                }),
+            },
+            BlockItem {
                 name: "vrefbufcalr",
-                description: Some("voltage reference buffer calibration register"),
+                description: Some("voltage reference buffer calibration register (only on STM32WBA6)"),
                 array: None,
                 byte_offset: 0x2a8,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rcalr",
-                description: Some("resistor calibration register"),
+                description: Some("resistor calibration register (not on STM32WBA2)"),
                 array: None,
                 byte_offset: 0x2f0,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +96,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rfgaincalr",
-                description: Some("radio gain calibration register"),
+                description: Some("radio gain calibration register (not on STM32WBA2)"),
                 array: None,
                 byte_offset: 0x2f4,
                 inner: BlockItemInner::Register(Register {
@@ -137,24 +159,16 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("package data register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pkg",
-                    description: Some("Package type"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: Some("Pkg"),
-                },
-                Field {
-                    name: "reserved",
-                    description: Some("Reserved, must be kept at reset value"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 27,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "pkg",
+                description: Some(
+                    "Package type. Codes differ per line. STM32WBA2: 1 UFQFPN32, 2 UFQFPN48, 3 WLCSP37, 5 UFQFPN32 USB, 6 UFQFPN48 USB, 13 WLCSP37 SMPS USB, 14 UFQFPN48 SMPS USB. STM32WBA5: 0 UFQFPN32, 2 UFQFPN48, 9 WLCSP41 SMPS, 10 UFQFPN48 SMPS, 11 UFBGA59 SMPS. STM32WBA6: 3 UFQFPN48 USB, 5 WLCSP88 USB, 7 UFBGA121 USB, 10 UFQFPN48 SMPS, 11 UFQFPN48 SMPS USB, 12 VFQFPN68 SMPS USB, 13 WLCSP88 SMPS USB, 15 UFBGA121 SMPS USB.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 5,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Rcalr",
@@ -277,23 +291,31 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Uidr",
+            extends: None,
+            description: Some("96-bit unique device ID register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "uid",
+                description: Some(
+                    "Unique ID bits. UIDR1: X and Y coordinates on the wafer (BCD). UIDR2: lot and wafer number. UIDR3: LOT_NUM[55:24] (ASCII).",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Vrefbufcalr",
             extends: None,
             description: Some("voltage reference buffer calibration register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "vrefbuf0_trim",
-                    description: Some("VREFBUF0 factory voltage reference buffer calibration value"),
+                    name: "vrefbuf3_trim",
+                    description: Some("VREFBUF3 factory voltage reference buffer calibration value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 6,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "vrefbuf1_trim",
-                    description: Some("VREFBUF1 factory voltage reference buffer calibration value"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
                     array: None,
                     enumm: None,
@@ -301,20 +323,42 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vrefbuf2_trim",
                     description: Some("VREFBUF2 factory voltage reference buffer calibration value"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 6,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "vrefbuf1_trim",
+                    description: Some("VREFBUF1 factory voltage reference buffer calibration value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 6,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "vrefbuf3_trim",
-                    description: Some("VREFBUF3 factory voltage reference buffer calibration value"),
+                    name: "vrefbuf0_trim",
+                    description: Some("VREFBUF0 factory voltage reference buffer calibration value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 6,
                     array: None,
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Vrefintcalr",
+            extends: None,
+            description: Some("internal voltage reference calibration register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "vrefint_cal",
+                description: Some("Factory internal voltage reference calibration value for ADC4"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                bit_size: 12,
+                array: None,
+                enumm: None,
+            }],
         },
     ],
     enums: &[
@@ -324,6 +368,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 8,
             variants: &[
                 EnumVariant {
+                    name: "Stm32wba2",
+                    description: Some("STM32WBA2xxx"),
+                    value: 32,
+                },
+                EnumVariant {
                     name: "Stm32wba5",
                     description: Some("STM32WBA5xxx"),
                     value: 42,
@@ -332,53 +381,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Stm32wba6",
                     description: Some("STM32WBA6xxx"),
                     value: 44,
-                },
-            ],
-        },
-        Enum {
-            name: "Pkg",
-            description: Some("Package encoding for STM32WBA devices"),
-            bit_size: 5,
-            variants: &[
-                EnumVariant {
-                    name: "Ufbga121SmpsUsb",
-                    description: Some("UFBGA121 SMPS USB"),
-                    value: 15,
-                },
-                EnumVariant {
-                    name: "Ufbga121Usb",
-                    description: Some("UFBGA121 USB"),
-                    value: 7,
-                },
-                EnumVariant {
-                    name: "Ufqfpn48Smps",
-                    description: Some("UFQFPN48 SMPS"),
-                    value: 10,
-                },
-                EnumVariant {
-                    name: "Ufqfpn48SmpsUsb",
-                    description: Some("UFQFPN48 SMPS USB"),
-                    value: 11,
-                },
-                EnumVariant {
-                    name: "Ufqfpn48Usb",
-                    description: Some("UFQFPN48 USB"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Vfqfpn68SmpsUsb",
-                    description: Some("VFQFPN68 SMPS USB"),
-                    value: 12,
-                },
-                EnumVariant {
-                    name: "Wlscp88SmpsUsb",
-                    description: Some("WLSCP88 SMPS USB"),
-                    value: 13,
-                },
-                EnumVariant {
-                    name: "Wlscp88Usb",
-                    description: Some("WLSCP88 USB"),
-                    value: 5,
                 },
             ],
         },

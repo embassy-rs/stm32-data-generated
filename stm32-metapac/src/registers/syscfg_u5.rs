@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "seccfgr",
-                description: Some("SYSCFG secure configuration\r register"),
+                description: Some("SYSCFG secure configuration register"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cnslckr",
-                description: Some("SYSCFG CPU non-secure lock\r register"),
+                description: Some("SYSCFG CPU non-secure lock register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -51,14 +51,14 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "cslockr",
-                description: Some("SYSCFG CPU secure lock\r register"),
+                name: "cslckr",
+                description: Some("SYSCFG CPU secure lock register"),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Cslockr"),
+                    fieldset: Some("Cslckr"),
                 }),
             },
             BlockItem {
@@ -128,19 +128,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "ucpdr",
-                description: Some("USB Type C and Power Delivery register"),
-                array: None,
-                byte_offset: 0x70,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Ucpdr"),
-                }),
-            },
-            BlockItem {
                 name: "otghsphycr",
-                description: Some("OTG_HS PHY register"),
+                description: Some("OTG_HS PHY register (only on STM32U59x/5Ax/5Fx/5Gx)"),
                 array: None,
                 byte_offset: 0x74,
                 inner: BlockItemInner::Register(Register {
@@ -151,7 +140,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "otghsphytuner2",
-                description: Some("OTG_HS PHY tune register 2"),
+                description: Some("OTG_HS PHY tune register 2 (only on STM32U59x/5Ax/5Fx/5Gx)"),
                 array: None,
                 byte_offset: 0x7c,
                 inner: BlockItemInner::Register(Register {
@@ -171,7 +160,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ncc1",
-                    description: Some("NCC1"),
+                    description: Some("NMOS compensation code of the I/Os supplied by VDD"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -179,7 +168,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcc1",
-                    description: Some("PCC1"),
+                    description: Some("PMOS compensation code of the I/Os supplied by VDD"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -187,7 +176,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ncc2",
-                    description: Some("NCC2"),
+                    description: Some("NMOS compensation code of the I/Os supplied by VDDIO2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -195,8 +184,28 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcc2",
-                    description: Some("PCC2"),
+                    description: Some("PMOS compensation code of the I/Os supplied by VDDIO2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ncc3",
+                    description: Some(
+                        "NMOS compensation code of the HSPI I/Os supplied by VDD (only on STM32U59x/5Ax/5Fx/5Gx)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pcc3",
+                    description: Some(
+                        "PMOS compensation code of the HSPI I/Os supplied by VDD (only on STM32U59x/5Ax/5Fx/5Gx)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 4,
                     array: None,
                     enumm: None,
@@ -211,7 +220,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "en1",
-                    description: Some("EN1"),
+                    description: Some("VDD I/O compensation cell enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -219,15 +228,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cs1",
-                    description: Some("CS1"),
+                    description: Some("VDD I/O code selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "en2",
-                    description: Some("EN2"),
+                    description: Some("VDDIO2 I/O compensation cell enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -235,15 +244,31 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cs2",
-                    description: Some("CS2"),
+                    description: Some("VDDIO2 I/O code selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Cs"),
+                },
+                Field {
+                    name: "en3",
+                    description: Some("HSPI I/O compensation cell enable (only on STM32U59x/5Ax/5Fx/5Gx)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "cs3",
+                    description: Some("HSPI I/O code selection (only on STM32U59x/5Ax/5Fx/5Gx)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Cs"),
+                },
+                Field {
                     name: "rdy1",
-                    description: Some("RDY1"),
+                    description: Some("VDD I/O compensation cell ready flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -251,8 +276,16 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rdy2",
-                    description: Some("RDY2"),
+                    description: Some("VDDIO2 I/O compensation cell ready flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rdy3",
+                    description: Some("HSPI I/O compensation cell ready flag (only on STM32U59x/5Ax/5Fx/5Gx)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -267,7 +300,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ncv1",
-                    description: Some("NCV1"),
+                    description: Some("NMOS compensation value of the I/Os supplied by VDD"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -275,7 +308,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcv1",
-                    description: Some("PCV1"),
+                    description: Some("PMOS compensation value of the I/Os supplied by VDD"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -283,7 +316,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ncv2",
-                    description: Some("NCV2"),
+                    description: Some("NMOS compensation value of the I/Os supplied by VDDIO2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -291,8 +324,28 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcv2",
-                    description: Some("PCV2"),
+                    description: Some("PMOS compensation value of the I/Os supplied by VDDIO2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ncv3",
+                    description: Some(
+                        "NMOS compensation value of the HSPI I/Os supplied by VDD (only on STM32U59x/5Ax/5Fx/5Gx)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pcv3",
+                    description: Some(
+                        "PMOS compensation value of the HSPI I/Os supplied by VDD (only on STM32U59x/5Ax/5Fx/5Gx)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 4,
                     array: None,
                     enumm: None,
@@ -307,7 +360,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "boosten",
-                    description: Some("I/O analog switch voltage booster\r enable"),
+                    description: Some("I/O analog switch voltage booster enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -315,7 +368,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "anaswvdd",
-                    description: Some("GPIO analog switch control voltage\r selection"),
+                    description: Some("GPIO analog switch control voltage selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -323,7 +376,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb6_fmp",
-                    description: Some("PB6_FMP"),
+                    description: Some("Fast-mode Plus driving capability activation on PB6"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -331,7 +384,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb7_fmp",
-                    description: Some("PB7_FMP"),
+                    description: Some("Fast-mode Plus driving capability activation on PB7"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -339,7 +392,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb8_fmp",
-                    description: Some("PB8_FMP"),
+                    description: Some("Fast-mode Plus driving capability activation on PB8"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -347,8 +400,24 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb9_fmp",
-                    description: Some("PB9_FMP"),
+                    description: Some("Fast-mode Plus driving capability activation on PB9"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "endcap",
+                    description: Some("Enable decoupling capacitance on HSPI supply (only on STM32U59x/5Ax/5Fx/5Gx)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Endcap"),
+                },
+                Field {
+                    name: "sramcached",
+                    description: Some("Enable internal SRAMs cachability by DCACHE2 (only on STM32U59x/5Ax/5Fx/5Gx)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -363,7 +432,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "cll",
-                    description: Some("LOCKUP (hardfault) output enable\r bit"),
+                    description: Some("Cortex-M33 LOCKUP (HardFault) output enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -398,7 +467,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cnslckr",
             extends: None,
-            description: Some("SYSCFG CPU non-secure lock\r register"),
+            description: Some("SYSCFG CPU non-secure lock register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -411,7 +480,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "locknsmpu",
-                    description: Some("Non-secure MPU registers\r lock"),
+                    description: Some("Non-secure MPU registers lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -420,14 +489,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Cslockr",
+            name: "Cslckr",
             extends: None,
-            description: Some("SYSCFG CPU secure lock\r register"),
+            description: Some("SYSCFG CPU secure lock register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "locksvtaircr",
-                    description: Some("LOCKSVTAIRCR"),
+                    description: Some("VTOR_S register and AIRCR register bits lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -435,7 +504,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "locksmpu",
-                    description: Some("LOCKSMPU"),
+                    description: Some("Secure MPU registers lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -443,7 +512,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "locksau",
-                    description: Some("LOCKSAU"),
+                    description: Some("SAU registers lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -458,7 +527,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "fpu_ie",
-                description: Some("Floating point unit interrupts enable\r bits"),
+                description: Some("Floating point unit interrupts enable bits"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 6,
                 array: None,
@@ -473,7 +542,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "mclr",
-                    description: Some("MCLR"),
+                    description: Some("Erase status of device memories"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -481,7 +550,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ipmee",
-                    description: Some("IPMEE"),
+                    description: Some("ICACHE and PKA SRAM erase status"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -533,7 +602,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Compdistune"),
                 },
                 Field {
                     name: "sqrxtune",
@@ -541,7 +610,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sqrxtune"),
                 },
                 Field {
                     name: "txpreempamptune",
@@ -549,7 +618,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txpreempamptune"),
                 },
             ],
         },
@@ -570,12 +639,14 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Seccfgr",
             extends: None,
-            description: Some("SYSCFG secure configuration\r register"),
+            description: Some("SYSCFG secure configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "syscfgsec",
-                    description: Some("SYSCFG clock control\r security"),
+                    description: Some(
+                        "SYSCFG clock control, memory erase status and compensation cell registers security",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -583,7 +654,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "classbsec",
-                    description: Some("CLASSBSEC"),
+                    description: Some("Class B security"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -591,7 +662,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fpusec",
-                    description: Some("FPUSEC"),
+                    description: Some("FPU security"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -599,68 +670,149 @@ pub(crate) static REGISTERS: IR = IR {
                 },
             ],
         },
-        FieldSet {
-            name: "Ucpdr",
-            extends: None,
-            description: Some("USB Type C and Power Delivery register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "cc1enrxfilter",
-                    description: Some("CC1ENRXFILTER"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
+    ],
+    enums: &[
+        Enum {
+            name: "Compdistune",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plus5_9percent",
+                    description: Some("+5.9% (recommended value)"),
+                    value: 2,
                 },
-                Field {
-                    name: "cc2enrxfilter",
-                    description: Some("CC2ENRXFILTER"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
+                EnumVariant {
+                    name: "ZeroPercent",
+                    description: Some("0% (default value)"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Cs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Cell",
+                    description: Some("I/O code from the cell (available in SYSCFG_CCVR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("I/O code from SYSCFG_CCCR"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Endcap",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Capacitance OFF"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Full",
+                    description: Some("Full capacitance"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "OneThird",
+                    description: Some("1/3 capacitance"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "TwoThirds",
+                    description: Some("2/3 capacitance"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Sqrxtune",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plus15percent",
+                    description: Some("+15% (recommended value)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ZeroPercent",
+                    description: Some("0% (default value)"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Txpreempamptune",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("HS transmitter preemphasis circuit disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "X1",
+                    description: Some("HS transmitter preemphasis circuit sources 1x preemphasis current"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "X2",
+                    description: Some("HS transmitter preemphasis circuit sources 2x preemphasis current"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "X3",
+                    description: Some("HS transmitter preemphasis circuit sources 3x preemphasis current"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Usbrefcksel",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Mhz16",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 16 MHz."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mhz19_2",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 19.2 MHz."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Mhz20",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 20 MHz."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Mhz24",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 24 MHz."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Mhz26",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 26 MHz."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Mhz32",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 32 MHz."),
+                    value: 11,
                 },
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Usbrefcksel",
-        description: None,
-        bit_size: 4,
-        variants: &[
-            EnumVariant {
-                name: "Mhz16",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 16 MHz."),
-                value: 3,
-            },
-            EnumVariant {
-                name: "Mhz19_2",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 19.2 MHz."),
-                value: 8,
-            },
-            EnumVariant {
-                name: "Mhz20",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 20MHz."),
-                value: 9,
-            },
-            EnumVariant {
-                name: "Mhz24",
-                description: Some(
-                    "The kernel clock frequency provided to the OTG_HS PHY is 24 MHz (default after reset).",
-                ),
-                value: 10,
-            },
-            EnumVariant {
-                name: "Mhz26",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 26 MHz."),
-                value: 14,
-            },
-            EnumVariant {
-                name: "Mhz32",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 32 MHz."),
-                value: 11,
-            },
-        ],
-    }],
 };

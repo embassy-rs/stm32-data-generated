@@ -213,7 +213,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 7,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Func"),
                 },
                 Field {
                     name: "start",
@@ -233,7 +233,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "res",
                 description: Some(
-                    "Read data (contents of the Y output buffer at the address indicated by the READ pointer)",
+                    "Read data, q1.15 format (contents of the Y output buffer at the address indicated by the READ pointer)",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -297,7 +297,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "wdata",
                 description: Some(
-                    "Write data (write data are transferred to the address indicated by the write pointer)",
+                    "Write data, q1.15 format (write data are transferred to the address indicated by the write pointer)",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -333,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Watermark"),
                 },
             ],
         },
@@ -389,10 +389,70 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Watermark"),
                 },
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Func",
+            description: None,
+            bit_size: 7,
+            variants: &[
+                EnumVariant {
+                    name: "Fir",
+                    description: Some("Convolution (FIR filter)"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Iir",
+                    description: Some("IIR filter (direct form 1)"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "LoadX1",
+                    description: Some("Load X1 buffer"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "LoadX2",
+                    description: Some("Load X2 buffer"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "LoadY",
+                    description: Some("Load Y buffer"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Watermark",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Threshold1",
+                    description: Some("Threshold = 1"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Threshold2",
+                    description: Some("Threshold = 2"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Threshold4",
+                    description: Some("Threshold = 4"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Threshold8",
+                    description: Some("Threshold = 8"),
+                    value: 3,
+                },
+            ],
+        },
+    ],
 };

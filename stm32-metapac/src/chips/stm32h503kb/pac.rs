@@ -454,10 +454,10 @@ pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x4002_2000usize
 pub const CRC: crc::Crc = unsafe { crc::Crc::from_ptr(0x4002_3000usize as _) };
 pub const RAMCFG: ramcfg::Ramcfg = unsafe { ramcfg::Ramcfg::from_ptr(0x4002_6000usize as _) };
 pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400usize as _) };
-pub const GTZC: gtzc::Gtzc1 = unsafe { gtzc::Gtzc1::from_ptr(0x4003_2400usize as _) };
-pub const GTZC_TZSC: *mut () = 0x4003_2400usize as _;
-pub const GTZC_MPCBB1: *mut () = 0x4003_2c00usize as _;
-pub const GTZC_MPCBB2: *mut () = 0x4003_3000usize as _;
+pub const GTZC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_TZSC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_MPCBB1: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_2c00usize as _) };
+pub const GTZC_MPCBB2: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_3000usize as _) };
 pub const GPIOA: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4202_0000usize as _) };
 pub const GPIOB: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4202_0400usize as _) };
 pub const GPIOC: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4202_0800usize as _) };
@@ -519,9 +519,9 @@ pub mod gpdma;
 pub mod gpio;
 #[path = "../../peripherals/gtzc_h503.rs"]
 pub mod gtzc;
-#[path = "../../peripherals/hash_v3.rs"]
+#[path = "../../peripherals/hash_v4.rs"]
 pub mod hash;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/i3c_v1.rs"]
 pub mod i3c;

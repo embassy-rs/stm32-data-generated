@@ -214,7 +214,7 @@ pub mod i2c;
 pub mod iwdg;
 #[path = "../../peripherals/pwr_f0.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_f0v4.rs"]
+#[path = "../../peripherals/rcc_f0v4_f04.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rtc_v2_f0_nowut.rs"]
 pub mod rtc;
@@ -224,7 +224,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../../peripherals/timer_v1.rs"]
 pub mod timer;
-#[path = "../../peripherals/tsc_v1.rs"]
+#[path = "../../peripherals/tsc_v3.rs"]
 pub mod tsc;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

@@ -99,7 +99,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "chom",
-                    description: Some("processor x Receive channel y occupied interrupt enable"),
+                    description: Some(
+                        "processor x Receive channel y occupied interrupt mask (1 = masked). Index 0 = channel 1.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -107,7 +109,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "chfm",
-                    description: Some("processor x Transmit channel y free interrupt mask"),
+                    description: Some(
+                        "processor x Transmit channel y free interrupt mask (1 = masked). Index 0 = channel 1.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -123,7 +127,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "chc",
-                    description: Some("processor x Receive channel y status clear"),
+                    description: Some("processor x Receive channel y status clear. Index 0 = channel 1."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -131,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "chs",
-                    description: Some("processor x Transmit channel y status set"),
+                    description: Some("processor x Transmit channel y status set. Index 0 = channel 1."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -146,7 +150,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "chf",
-                description: Some("processor x transmit to process y Receive channel z status flag"),
+                description: Some(
+                    "processor x transmit to process y Receive channel z status flag. Index 0 = channel 1.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),

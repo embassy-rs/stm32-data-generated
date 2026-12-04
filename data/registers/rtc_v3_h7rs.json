@@ -146,7 +146,7 @@
     ]
   },
   "fieldset/ALRBINR": {
-    "description": "RTC alarm binary mode register",
+    "description": "Alarm binary mode register",
     "fields": [
       {
         "name": "SS",
@@ -214,7 +214,7 @@
         "description": "AM/PM notation",
         "bit_offset": 22,
         "bit_size": 1,
-        "enum": "ALRMR_PM"
+        "enum": "AMPM"
       },
       {
         "name": "MSK3",
@@ -295,22 +295,19 @@
         "name": "CALW16",
         "description": "Use a 16-second calibration cycle period. When CALW16 is set to 1, the 16-second calibration cycle period is selected. This bit must not be set to 1 if CALW8 = 1. Note: CALM[0] is stuck at 0 when CALW16 = 1.",
         "bit_offset": 13,
-        "bit_size": 1,
-        "enum": "CALW16"
+        "bit_size": 1
       },
       {
         "name": "CALW8",
         "description": "Use an 8-second calibration cycle period. When CALW8 is set to 1, the 8-second calibration cycle period is selected. Note: CALM[1:0] are stuck at 00 when CALW8 = 1.",
         "bit_offset": 14,
-        "bit_size": 1,
-        "enum": "CALW8"
+        "bit_size": 1
       },
       {
         "name": "CALP",
         "description": "Increase frequency of RTC by 488.5 ppm",
         "bit_offset": 15,
-        "bit_size": 1,
-        "enum": "CALP"
+        "bit_size": 1
       }
     ]
   },
@@ -420,7 +417,7 @@
       },
       {
         "name": "COSEL",
-        "description": "Calibration output selection When COE = 1, this bit selects which signal is output on CALIB. These frequencies are valid for RTCCLK at 32.768 kHz and prescalers at their default values (PREDIV_A = 127 and PREDIV_S = 255). Refer to Section 45.3.17: Calibration clock output.",
+        "description": "Calibration output selection. When COE = 1, this bit selects which signal is output on CALIB. These frequencies are valid for RTCCLK at 32.768 kHz and prescalers at their default values (PREDIV_A = 127 and PREDIV_S = 255)",
         "bit_offset": 19,
         "bit_size": 1,
         "enum": "COSEL"
@@ -465,14 +462,13 @@
       },
       {
         "name": "ALRFCLR",
-        "description": "Alarm flag automatic clear.",
+        "description": "Alarm x flag automatic clear",
         "bit_offset": 27,
         "bit_size": 1,
         "array": {
           "len": 2,
           "stride": 1
-        },
-        "enum": "ALRFCLR"
+        }
       },
       {
         "name": "TAMPALRM_PU",
@@ -599,8 +595,7 @@
         "name": "RECALPF",
         "description": "Recalibration pending Flag",
         "bit_offset": 16,
-        "bit_size": 1,
-        "enum": "RECALPF"
+        "bit_size": 1
       }
     ]
   },
@@ -609,49 +604,43 @@
     "fields": [
       {
         "name": "ALRMF",
-        "description": "Alarm masked flag",
+        "description": "Alarm x masked flag",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
           "len": 2,
           "stride": 1
-        },
-        "enum": "ALRMF"
+        }
       },
       {
         "name": "WUTMF",
         "description": "Wakeup timer masked flag",
         "bit_offset": 2,
-        "bit_size": 1,
-        "enum": "WUTMF"
+        "bit_size": 1
       },
       {
         "name": "TSMF",
         "description": "Timestamp masked flag",
         "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "TSMF"
+        "bit_size": 1
       },
       {
         "name": "TSOVMF",
         "description": "Timestamp overflow masked flag",
         "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "TSOVMF"
+        "bit_size": 1
       },
       {
         "name": "ITSMF",
         "description": "Internal timestamp masked flag",
         "bit_offset": 5,
-        "bit_size": 1,
-        "enum": "ITSMF"
+        "bit_size": 1
       },
       {
         "name": "SSRUMF",
         "description": "SSR underflow masked flag",
         "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "SSRUMF"
+        "bit_size": 1
       }
     ]
   },
@@ -677,49 +666,43 @@
     "fields": [
       {
         "name": "ALRPRIV",
-        "description": "Alarm and SSR underflow privilege protection",
+        "description": "Alarm x privilege protection (alarm A also covers SSR underflow)",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
           "len": 2,
           "stride": 1
-        },
-        "enum": "PRIV"
+        }
       },
       {
         "name": "WUTPRIV",
-        "description": "Wakeup timer privilege protection.",
+        "description": "Wakeup timer privilege protection",
         "bit_offset": 2,
-        "bit_size": 1,
-        "enum": "PRIV"
+        "bit_size": 1
       },
       {
         "name": "TSPRIV",
-        "description": "Timestamp privilege protection.",
+        "description": "Timestamp privilege protection",
         "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "PRIV"
+        "bit_size": 1
       },
       {
         "name": "CALPRIV",
-        "description": "Shift register, Delight saving, calibration and reference clock privilege protection.",
+        "description": "Shift register, daylight saving, calibration and reference clock privilege protection",
         "bit_offset": 13,
-        "bit_size": 1,
-        "enum": "PRIV"
+        "bit_size": 1
       },
       {
         "name": "INITPRIV",
-        "description": "Initialization privilege protection.",
+        "description": "Initialization privilege protection",
         "bit_offset": 14,
-        "bit_size": 1,
-        "enum": "PRIV"
+        "bit_size": 1
       },
       {
         "name": "PRIV",
-        "description": "RTC privilege protection.",
+        "description": "RTC privilege protection",
         "bit_offset": 15,
-        "bit_size": 1,
-        "enum": "PRIV"
+        "bit_size": 1
       }
     ]
   },
@@ -734,43 +717,37 @@
         "array": {
           "len": 2,
           "stride": 1
-        },
-        "enum": "CALRF"
+        }
       },
       {
         "name": "CWUTF",
         "description": "Clear wakeup timer flag",
         "bit_offset": 2,
-        "bit_size": 1,
-        "enum": "CALRF"
+        "bit_size": 1
       },
       {
         "name": "CTSF",
         "description": "Clear timestamp flag",
         "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "CALRF"
+        "bit_size": 1
       },
       {
         "name": "CTSOVF",
         "description": "Clear timestamp overflow flag",
         "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "CALRF"
+        "bit_size": 1
       },
       {
         "name": "CITSF",
         "description": "Clear internal timestamp flag",
         "bit_offset": 5,
-        "bit_size": 1,
-        "enum": "CALRF"
+        "bit_size": 1
       },
       {
         "name": "CSSRUF",
         "description": "Clear SSR underflow flag",
         "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "CALRF"
+        "bit_size": 1
       }
     ]
   },
@@ -802,43 +779,37 @@
         "array": {
           "len": 2,
           "stride": 1
-        },
-        "enum": "ALRF"
+        }
       },
       {
         "name": "WUTF",
         "description": "Wakeup timer flag",
         "bit_offset": 2,
-        "bit_size": 1,
-        "enum": "WUTF"
+        "bit_size": 1
       },
       {
         "name": "TSF",
         "description": "Timestamp flag",
         "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "TSF"
+        "bit_size": 1
       },
       {
         "name": "TSOVF",
         "description": "Timestamp overflow flag",
         "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "TSOVF"
+        "bit_size": 1
       },
       {
         "name": "ITSF",
         "description": "Internal timestamp flag",
         "bit_offset": 5,
-        "bit_size": 1,
-        "enum": "ITSF"
+        "bit_size": 1
       },
       {
         "name": "SSRUF",
         "description": "SSR underflow flag",
         "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "SSRUF"
+        "bit_size": 1
       }
     ]
   },
@@ -990,7 +961,8 @@
         "name": "PM",
         "description": "AM/PM notation",
         "bit_offset": 22,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "AMPM"
       }
     ]
   },
@@ -1023,67 +995,17 @@
       }
     ]
   },
-  "enum/ALRF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Match",
-        "description": "This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm register (RTC_ALRMR)",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ALRFCLR": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Manual",
-        "description": "Alarm x event generates a trigger event and ALRxF must be cleared by software to allow next alarm event.",
-        "value": 0
-      },
-      {
-        "name": "Automatic",
-        "description": "Alarm x event generates a trigger event. ALRxF is automatically cleared by hardware after 1 ck_apre cycle.",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ALRMF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Match",
-        "description": "This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm register (RTC_ALRMR)",
-        "value": 1
-      }
-    ]
-  },
   "enum/ALRMR_MSK": {
     "bit_size": 1,
     "variants": [
       {
         "name": "ToMatch",
-        "description": "Alarm set if the date/day match",
+        "description": "Alarm is set only if this field matches",
         "value": 0
       },
       {
         "name": "NotMatch",
-        "description": "Date/day dont care in Alarm comparison",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ALRMR_PM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "AM",
-        "description": "AM or 24-hour format",
-        "value": 0
-      },
-      {
-        "name": "PM",
-        "description": "PM",
+        "description": "This field is don't care in the alarm comparison",
         "value": 1
       }
     ]
@@ -1113,7 +1035,7 @@
       },
       {
         "name": "ALRMBINR",
-        "description": "The synchronous binary counter (SS[31:0] in RTC_SSR) is running from 0xFFFF FFFF to RTC_ALRBINR → SS[31:0] value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRBINR → SS[31:0]",
+        "description": "The synchronous binary counter (SS[31:0] in RTC_SSR) is running from 0xFFFF FFFF to the RTC_ALRxBINR.SS[31:0] value and is automatically reloaded with 0xFFFF FFFF when reaching it",
         "value": 1
       }
     ]
@@ -1198,53 +1120,8 @@
       },
       {
         "name": "BinBCD2",
-        "description": "Free running BCD calendar and Binary modes",
+        "description": "Free running BCD calendar and Binary modes (same as BinBCD)",
         "value": 3
-      }
-    ]
-  },
-  "enum/CALP": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "NoChange",
-        "description": "No RTCCLK pulses are added",
-        "value": 0
-      },
-      {
-        "name": "IncreaseFreq",
-        "description": "One RTCCLK pulse is effectively inserted every 2^11 pulses (frequency increased by 488.5 ppm)",
-        "value": 1
-      }
-    ]
-  },
-  "enum/CALRF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Clear",
-        "description": "Clear interrupt flag by writing 1",
-        "value": 1
-      }
-    ]
-  },
-  "enum/CALW16": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "SixteenSeconds",
-        "description": "When CALW16 is set to ‘1’, the 16-second calibration cycle period is selected.This bit must not be set to ‘1’ if CALW8=1",
-        "value": 1
-      }
-    ]
-  },
-  "enum/CALW8": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "EightSeconds",
-        "description": "When CALW8 is set to ‘1’, the 8-second calibration cycle period is selected",
-        "value": 1
       }
     ]
   },
@@ -1278,26 +1155,6 @@
       }
     ]
   },
-  "enum/ITSF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "TimestampEvent",
-        "description": "This flag is set by hardware when a timestamp on the internal event occurs",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ITSMF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "TimestampEvent",
-        "description": "This flag is set by hardware when a timestamp on the internal event occurs",
-        "value": 1
-      }
-    ]
-  },
   "enum/KEY": {
     "bit_size": 8,
     "variants": [
@@ -1323,12 +1180,12 @@
     "variants": [
       {
         "name": "RTCCLK",
-        "description": "Calibration window is 220 RTCCLK, which is a high-consumption mode. This mode should be set only when less than 32s calibration window is required",
+        "description": "Calibration window is 2^20 RTCCLK, which is a high-consumption mode. This mode should be set only when less than 32s calibration window is required",
         "value": 0
       },
       {
         "name": "CkApre",
-        "description": "Calibration window is 220 ck_apre, which is the required configuration for ultra-low consumption mode",
+        "description": "Calibration window is 2^20 ck_apre, which is the required configuration for ultra-low consumption mode",
         "value": 1
       }
     ]
@@ -1363,57 +1220,12 @@
     "variants": [
       {
         "name": "High",
-        "description": "The pin is high when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1).",
+        "description": "The pin is high when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1)",
         "value": 0
       },
       {
         "name": "Low",
-        "description": "The pin is low when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1).",
-        "value": 1
-      }
-    ]
-  },
-  "enum/PRIV": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Anytime",
-        "description": "Alarm and SSR underflow configuration and interrupt clear can be written when the APB access is privileged or non-privileged.",
-        "value": 0
-      },
-      {
-        "name": "Privileged",
-        "description": "Alarm and SSR underflow configuration and interrupt clear can be written only when the APB access is privileged.",
-        "value": 1
-      }
-    ]
-  },
-  "enum/RECALPF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Pending",
-        "description": "The RECALPF status flag is automatically set to 1 when software writes to the RTC_CALR register, indicating that the RTC_CALR register is blocked. When the new calibration settings are taken into account, this bit returns to 0",
-        "value": 1
-      }
-    ]
-  },
-  "enum/SSRUF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Underflow",
-        "description": "This flag is set by hardware when the SSR rolls under 0. SSRUF is not set when SSCLR=1",
-        "value": 1
-      }
-    ]
-  },
-  "enum/SSRUMF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Underflow",
-        "description": "This flag is set by hardware when the SSR rolls under 0. SSRUF is not set when SSCLR=1",
+        "description": "The pin is low when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1)",
         "value": 1
       }
     ]
@@ -1448,46 +1260,6 @@
       }
     ]
   },
-  "enum/TSF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "TimestampEvent",
-        "description": "This flag is set by hardware when a time-stamp event occurs",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TSMF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "TimestampEvent",
-        "description": "This flag is set by hardware when a time-stamp event occurs",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TSOVF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Overflow",
-        "description": "This flag is set by hardware when a time-stamp event occurs while TSF is already set",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TSOVMF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Overflow",
-        "description": "This flag is set by hardware when a time-stamp event occurs while TSF is already set",
-        "value": 1
-      }
-    ]
-  },
   "enum/WUCKSEL": {
     "bit_size": 3,
     "variants": [
@@ -1517,29 +1289,19 @@
         "value": 4
       },
       {
+        "name": "ClockSpareAlt",
+        "description": "ck_spre (usually 1 Hz) clock is selected (same as ClockSpare)",
+        "value": 5
+      },
+      {
         "name": "ClockSpareWithOffset",
         "description": "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value",
         "value": 6
-      }
-    ]
-  },
-  "enum/WUTF": {
-    "bit_size": 1,
-    "variants": [
+      },
       {
-        "name": "Zero",
-        "description": "This flag is set by hardware when the wakeup auto-reload counter reaches 0",
-        "value": 1
-      }
-    ]
-  },
-  "enum/WUTMF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Zero",
-        "description": "This flag is set by hardware when the wakeup auto-reload counter reaches 0",
-        "value": 1
+        "name": "ClockSpareWithOffsetAlt",
+        "description": "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value (same as ClockSpareWithOffset)",
+        "value": 7
       }
     ]
   }

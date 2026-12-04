@@ -294,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
                 BlockItem {
                     name: "layer",
                     description: Some(
-                        "Cluster LAYER%s, containing L?CR, L?WHPCR, L?WVPCR, L?CKCR, L?PFCR, L?CACR, L?DCCR, L?BFCR, L?CFBAR, L?CFBLR, L?CFBLNR, L?CLUTWR",
+                        "Cluster LAYER%s, containing L?CR, L?WHPCR, L?WVPCR, L?CKCR, L?PFCR, L?CACR, L?DCCR, L?BFCR, L?CFBAR, L?CFBLR, L?CFBLNR, L?CLUTWR. LAYER[1] is not available on STM32L4P5/Q5 (single layer).",
                     ),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 128 })),
                     byte_offset: 0x84,
@@ -774,7 +774,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Clif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cfuif",
@@ -782,7 +782,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cfuif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cterrif",
@@ -790,7 +790,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cterrif"),
+                    enumm: None,
                 },
                 Field {
                     name: "crrif",
@@ -798,7 +798,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Crrif"),
+                    enumm: None,
                 },
             ],
         },
@@ -922,7 +922,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Imr"),
+                    enumm: None,
                 },
                 Field {
                     name: "vbr",
@@ -930,7 +930,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Vbr"),
+                    enumm: None,
                 },
             ],
         },
@@ -1067,46 +1067,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Cfuif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears the FUIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Clif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears the LIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Crrif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears the RRIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cterrif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears the TERRIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
             name: "Depol",
             description: None,
             bit_size: 1,
@@ -1137,27 +1097,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "ActiveLow",
                     description: Some("Horizontal synchronization polarity is active low"),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Imr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoEffect",
-                    description: Some(
-                        "This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reload",
-                    description: Some(
-                        "The shadow registers are reloaded immediately. This bit is set by software and cleared only by hardware after reload",
-                    ),
-                    value: 1,
                 },
             ],
         },
@@ -1221,27 +1160,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Rgb888",
                     description: Some("RGB888"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Vbr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoEffect",
-                    description: Some(
-                        "This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reload",
-                    description: Some(
-                        "The shadow registers are reloaded during the vertical blanking period (at the beginning of the first line after the active display area).",
-                    ),
                     value: 1,
                 },
             ],

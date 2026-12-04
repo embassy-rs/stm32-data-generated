@@ -34,7 +34,7 @@ impl Crc {
     pub const fn dr8(self) -> crate::common::Reg<u8, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Independent Data register"]
+    #[doc = "Independent Data register (8-bit, bits 31:8 reserved)"]
     #[inline(always)]
     pub const fn idr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
@@ -67,18 +67,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_reset(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Polynomial size"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn polysize(&self) -> super::vals::Polysize {
-            let val = (self.0 >> 3usize) & 0x03;
-            super::vals::Polysize::from_bits(val as u8)
-        }
-        #[doc = "Polynomial size"]
-        #[inline(always)]
-        pub const fn set_polysize(&mut self, val: super::vals::Polysize) {
-            self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
         #[doc = "Reverse input data"]
         #[must_use]
@@ -116,7 +104,6 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr")
                 .field("reset", &self.reset())
-                .field("polysize", &self.polysize())
                 .field("rev_in", &self.rev_in())
                 .field("rev_out", &self.rev_out())
                 .finish()
@@ -127,9 +114,8 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ reset: {=bool:?}, polysize: {:?}, rev_in: {:?}, rev_out: {:?} }}",
+                "Cr {{ reset: {=bool:?}, rev_in: {:?}, rev_out: {:?} }}",
                 self.reset(),
-                self.polysize(),
                 self.rev_in(),
                 self.rev_out()
             )
@@ -137,42 +123,6 @@ pub mod regs {
     }
 }
 pub mod vals {
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Polysize {
-        #[doc = "32-bit polynomial"]
-        Polysize32 = 0x0,
-        #[doc = "16-bit polynomial"]
-        Polysize16 = 0x01,
-        #[doc = "8-bit polynomial"]
-        Polysize8 = 0x02,
-        #[doc = "7-bit polynomial"]
-        Polysize7 = 0x03,
-    }
-    impl Polysize {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Polysize {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Polysize {
-        #[inline(always)]
-        fn from(val: u8) -> Polysize {
-            Polysize::from_bits(val)
-        }
-    }
-    impl From<Polysize> for u8 {
-        #[inline(always)]
-        fn from(val: Polysize) -> u8 {
-            Polysize::to_bits(val)
-        }
-    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

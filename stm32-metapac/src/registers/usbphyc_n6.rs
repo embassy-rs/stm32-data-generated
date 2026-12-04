@@ -82,7 +82,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otgdisable0",
-                    description: Some("OTG disable control"),
+                    description: Some(
+                        "OTG disable: power down the VBUS valid comparator (session valid comparator stays on). Must be kept at reset value in OTG1PHYCTL.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -90,7 +92,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "drvvbus0",
-                    description: Some("VBUS drive control"),
+                    description: Some(
+                        "Keep the VBUS valid comparator on in Suspend and Sleep modes. Must be kept at reset value in OTG1PHYCTL.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -102,7 +106,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Selotgdbg"),
                 },
             ],
         },
@@ -114,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pllitune",
-                    description: Some("PHY PLL integral tuning"),
+                    description: Some("PHY PLL integral path tuning (0: 0.5x, 1: 1.0x, 2: 1.5x, 3: 2.0x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -122,7 +126,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllptune",
-                    description: Some("PHY PLL proportional tuning"),
+                    description: Some("PHY PLL proportional path tuning"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 4,
                     array: None,
@@ -130,7 +134,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "compdistune",
-                    description: Some("Disconnect threshold adjustment"),
+                    description: Some("Disconnect threshold adjustment (3: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 3,
                     array: None,
@@ -138,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sqrxtune",
-                    description: Some("Squelch threshold adjustment"),
+                    description: Some("Squelch threshold adjustment (3: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 3,
                     array: None,
@@ -146,7 +150,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vdatreftune",
-                    description: Some("Data voltage reference tuning"),
+                    description: Some("Data detect voltage adjustment (1: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
@@ -154,7 +158,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otgtune",
-                    description: Some("VBUS valid threshold adjustment"),
+                    description: Some("VBUS valid threshold adjustment (3: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 3,
                     array: None,
@@ -162,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txhsxvtune",
-                    description: Some("High-speed transmitter crossover adjustment"),
+                    description: Some("High-speed transmitter crossover adjustment (3: nominal, 0: reserved)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 2,
                     array: None,
@@ -170,7 +174,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txfslstune",
-                    description: Some("Full-speed and low-speed transmitter tuning"),
+                    description: Some(
+                        "FS/LS source impedance adjustment (3: nominal; only 0, 1, 3, 7 and 15 are valid)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 4,
                     array: None,
@@ -178,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txvreftune",
-                    description: Some("Transmitter voltage reference tuning"),
+                    description: Some("HS DC voltage level adjustment (3: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 4,
                     array: None,
@@ -186,7 +192,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txrisetune",
-                    description: Some("Transmitter rise-time tuning"),
+                    description: Some("HS transmitter rise/fall time adjustment (1: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 2,
                     array: None,
@@ -194,7 +200,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txrestune",
-                    description: Some("Transmitter resistance tuning"),
+                    description: Some("USB source impedance adjustment (1: nominal)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 2,
                     array: None,
@@ -214,39 +220,102 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txpreempamptune"),
                 },
                 Field {
                     name: "txpreemppulsetune",
-                    description: Some("High-speed transmitter pre-emphasis pulse control"),
+                    description: Some("High-speed transmitter pre-emphasis duration control"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txpreemppulsetune"),
                 },
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Fsel",
-        description: None,
-        bit_size: 3,
-        variants: &[
-            EnumVariant {
-                name: "Mhz19_2",
-                description: Some("19.2 MHz PHY reference clock"),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Mhz20",
-                description: Some("20 MHz PHY reference clock (default after reset)"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "Mhz24",
-                description: Some("24 MHz PHY reference clock"),
-                value: 2,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Fsel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Mhz19_2",
+                    description: Some("19.2 MHz PHY reference clock"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mhz20",
+                    description: Some("20 MHz PHY reference clock (default after reset)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mhz24",
+                    description: Some("24 MHz PHY reference clock"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Selotgdbg",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Otgphy1",
+                    description: Some("Debug signals from OTGPHY1 are routed to the HDP"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Otgphy2",
+                    description: Some("Debug signals from OTGPHY2 are routed to the HDP"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Txpreempamptune",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("HS transmitter pre-emphasis disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "X1",
+                    description: Some("1x pre-emphasis current (approximately 600 uA)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "X2",
+                    description: Some("2x pre-emphasis current"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "X3",
+                    description: Some("3x pre-emphasis current"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Txpreemppulsetune",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Long",
+                    description: Some("2x, long pre-emphasis current duration"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Short",
+                    description: Some("1x, short pre-emphasis current duration"),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

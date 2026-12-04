@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("external interrupt configuration register 1"),
+                description: Some("external interrupt configuration register"),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "scsr",
-                description: Some("SCSR"),
+                description: Some("SRAM control and status register"),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfgr2",
-                description: Some("CFGR2"),
+                description: Some("configuration register 2"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "swpr",
-                description: Some("SWPR"),
+                description: Some("SRAM2 write protection register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "skr",
-                description: Some("SKR"),
+                description: Some("SRAM2 key register"),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -172,12 +172,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfgr2",
             extends: None,
-            description: Some("CFGR2"),
+            description: Some("configuration register 2"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cll",
-                    description: Some("CPU1 LOCKUP (Hardfault) output enable bit"),
+                    description: Some("CPU LOCKUP (Hardfault) output enable bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -220,11 +220,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 4"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI12 configuration bits"),
+                description: Some("EXTI x configuration bits (port selection for EXTI line 4*n+x)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -242,7 +242,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: None,
-                enumm: None,
+                enumm: Some("MemMode"),
             }],
         },
         FieldSet {
@@ -262,7 +262,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Scsr",
             extends: None,
-            description: Some("SCSR"),
+            description: Some("SRAM control and status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -275,7 +275,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "srambsy",
-                    description: Some("SRAM1, SRAM2 and PKA SRAM busy by erase operation"),
+                    description: Some("SRAM1 or SRAM2 busy by erase operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -294,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Skr",
             extends: None,
-            description: Some("SKR"),
+            description: Some("SRAM2 key register"),
             bit_size: 32,
             fields: &[Field {
                 name: "key",
@@ -308,11 +308,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Swpr",
             extends: None,
-            description: Some("SWPR"),
+            description: Some("SRAM2 write protection register"),
             bit_size: 32,
             fields: &[Field {
                 name: "pwp",
-                description: Some("SRAM2 1Kbyte page 0 write protection"),
+                description: Some("SRAM2 1 Kbyte page x write protection (x = 0 to 31)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -320,5 +320,26 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "MemMode",
+        description: None,
+        bit_size: 3,
+        variants: &[
+            EnumVariant {
+                name: "MainFlash",
+                description: Some("Main flash memory mapped at 0x0000 0000"),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sram1",
+                description: Some("SRAM1 mapped at 0x0000 0000"),
+                value: 3,
+            },
+            EnumVariant {
+                name: "SystemFlash",
+                description: Some("System flash memory mapped at 0x0000 0000"),
+                value: 1,
+            },
+        ],
+    }],
 };

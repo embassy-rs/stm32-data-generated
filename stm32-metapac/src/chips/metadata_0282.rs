@@ -1114,7 +1114,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50050000,
         registers: Some(PeripheralRegisters {
             kind: "dcmi",
-            version: "v1",
+            version: "v2",
             block: "DCMI",
             ir: &dcmi::REGISTERS,
         }),
@@ -3201,7 +3201,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40023800,
         registers: Some(PeripheralRegisters {
             kind: "rcc",
-            version: "f4",
+            version: "f4_f429",
             block: "RCC",
             ir: &rcc::REGISTERS,
         }),
@@ -3308,36 +3308,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "RTC",
             ir: &rtc::REGISTERS,
         }),
-        rcc: Some(PeripheralRcc {
-            bus_clock: "PCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("BDCR"),
-                field: Some("RTCSEL"),
-                prescaler: None,
-            }),
-            enable: Some(PeripheralRccRegister {
-                register: "APB1ENR",
-                field: "RTCAPBEN",
-            }),
-            reset: None,
-            stop_enable: Some(PeripheralRccRegister {
-                register: "APB1LPENR",
-                field: "RTCAPBLPEN",
-            }),
-            autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: true,
-                wake_capable: true,
-                wake_exti: None,
-            },
-        }),
+        rcc: None,
         pins: &[
             PeripheralPin {
                 pin: "PB15",
@@ -7732,7 +7703,7 @@ pub mod crc;
 pub mod dac;
 #[path = "../registers/dbgmcu_f4.rs"]
 pub mod dbgmcu;
-#[path = "../registers/dcmi_v1.rs"]
+#[path = "../registers/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../registers/dma_v2.rs"]
 pub mod dma;
@@ -7760,7 +7731,7 @@ pub mod otg;
 pub mod pwr;
 #[path = "../registers/quadspi_v1.rs"]
 pub mod quadspi;
-#[path = "../registers/rcc_f4.rs"]
+#[path = "../registers/rcc_f4_f429.rs"]
 pub mod rcc;
 #[path = "../registers/rng_v1.rs"]
 pub mod rng;

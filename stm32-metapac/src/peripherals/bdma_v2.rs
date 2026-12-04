@@ -19,22 +19,22 @@ impl Ch {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "DMA channel configuration register (DMA_CCR)"]
+    #[doc = "DMA channel x configuration register (DMA_CCR)"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "DMA channel 1 number of data register"]
+    #[doc = "DMA channel x number of data register"]
     #[inline(always)]
     pub const fn ndtr(self) -> crate::common::Reg<regs::Ndtr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "DMA channel 1 peripheral address register"]
+    #[doc = "DMA channel x peripheral address register"]
     #[inline(always)]
     pub const fn par(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "DMA channel 1 memory address register"]
+    #[doc = "DMA channel x memory address register"]
     #[inline(always)]
     pub const fn mar(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
@@ -79,7 +79,7 @@ impl Dma {
     }
 }
 pub mod regs {
-    #[doc = "DMA channel configuration register (DMA_CCR)"]
+    #[doc = "DMA channel x configuration register (DMA_CCR)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
@@ -280,19 +280,19 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cselr(pub u32);
     impl Cselr {
-        #[doc = "DMA channel selection"]
+        #[doc = "DMA channel x selection (C6S/C7S, i.e. CS\\[5..6\\], not available on STM32F030xC)"]
         #[must_use]
         #[inline(always)]
         pub const fn cs(&self, n: usize) -> u8 {
-            assert!(n < 8usize);
+            assert!(n < 7usize);
             let offs = 0usize + n * 4usize;
             let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "DMA channel selection"]
+        #[doc = "DMA channel x selection (C6S/C7S, i.e. CS\\[5..6\\], not available on STM32F030xC)"]
         #[inline(always)]
         pub const fn set_cs(&mut self, n: usize, val: u8) {
-            assert!(n < 8usize);
+            assert!(n < 7usize);
             let offs = 0usize + n * 4usize;
             self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
         }
@@ -314,7 +314,6 @@ pub mod regs {
                 .field("cs[4]", &self.cs(4usize))
                 .field("cs[5]", &self.cs(5usize))
                 .field("cs[6]", &self.cs(6usize))
-                .field("cs[7]", &self.cs(7usize))
                 .finish()
         }
     }
@@ -323,24 +322,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cselr {{ cs[0]: {=u8:?}, cs[1]: {=u8:?}, cs[2]: {=u8:?}, cs[3]: {=u8:?}, cs[4]: {=u8:?}, cs[5]: {=u8:?}, cs[6]: {=u8:?}, cs[7]: {=u8:?} }}",
+                "Cselr {{ cs[0]: {=u8:?}, cs[1]: {=u8:?}, cs[2]: {=u8:?}, cs[3]: {=u8:?}, cs[4]: {=u8:?}, cs[5]: {=u8:?}, cs[6]: {=u8:?} }}",
                 self.cs(0usize),
                 self.cs(1usize),
                 self.cs(2usize),
                 self.cs(3usize),
                 self.cs(4usize),
                 self.cs(5usize),
-                self.cs(6usize),
-                self.cs(7usize)
+                self.cs(6usize)
             )
         }
     }
-    #[doc = "DMA interrupt status register (DMA_ISR)"]
+    #[doc = "DMA interrupt status register (DMA_ISR) / interrupt flag clear register (DMA_IFCR)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr(pub u32);
     impl Isr {
-        #[doc = "Channel 1 Global interrupt flag"]
+        #[doc = "Channel x global interrupt flag"]
         #[must_use]
         #[inline(always)]
         pub const fn gif(&self, n: usize) -> bool {
@@ -349,14 +347,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Global interrupt flag"]
+        #[doc = "Channel x global interrupt flag"]
         #[inline(always)]
         pub const fn set_gif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 0usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Channel 1 Transfer Complete flag"]
+        #[doc = "Channel x transfer complete flag"]
         #[must_use]
         #[inline(always)]
         pub const fn tcif(&self, n: usize) -> bool {
@@ -365,14 +363,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Transfer Complete flag"]
+        #[doc = "Channel x transfer complete flag"]
         #[inline(always)]
         pub const fn set_tcif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 1usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Channel 1 Half Transfer Complete flag"]
+        #[doc = "Channel x half transfer flag"]
         #[must_use]
         #[inline(always)]
         pub const fn htif(&self, n: usize) -> bool {
@@ -381,14 +379,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Half Transfer Complete flag"]
+        #[doc = "Channel x half transfer flag"]
         #[inline(always)]
         pub const fn set_htif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 2usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Channel 1 Transfer Error flag"]
+        #[doc = "Channel x transfer error flag"]
         #[must_use]
         #[inline(always)]
         pub const fn teif(&self, n: usize) -> bool {
@@ -397,7 +395,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Transfer Error flag"]
+        #[doc = "Channel x transfer error flag"]
         #[inline(always)]
         pub const fn set_teif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -491,7 +489,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "DMA channel 1 number of data register"]
+    #[doc = "DMA channel x number of data register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ndtr(pub u32);

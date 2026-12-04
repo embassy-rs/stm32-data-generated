@@ -36,7 +36,7 @@ impl Quadspi {
     }
     #[doc = "flag clear register"]
     #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
+    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "data length register"]
@@ -54,7 +54,7 @@ impl Quadspi {
     pub const fn ar(self) -> crate::common::Reg<regs::Ar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "ABR"]
+    #[doc = "alternate bytes register"]
     #[inline(always)]
     pub const fn abr(self) -> crate::common::Reg<regs::Abr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
@@ -84,21 +84,41 @@ impl Quadspi {
     pub const fn lptr(self) -> crate::common::Reg<regs::Lptr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
+    #[doc = "hardware configuration register (only on STM32MP1)"]
+    #[inline(always)]
+    pub const fn hwcfgr(self) -> crate::common::Reg<regs::Hwcfgr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f0usize) as _) }
+    }
+    #[doc = "version register (only on STM32MP1)"]
+    #[inline(always)]
+    pub const fn verr(self) -> crate::common::Reg<regs::Verr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f4usize) as _) }
+    }
+    #[doc = "identification register (only on STM32MP1)"]
+    #[inline(always)]
+    pub const fn ipidr(self) -> crate::common::Reg<regs::Ipidr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f8usize) as _) }
+    }
+    #[doc = "size identification register (only on STM32MP1)"]
+    #[inline(always)]
+    pub const fn sidr(self) -> crate::common::Reg<regs::Sidr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03fcusize) as _) }
+    }
 }
 pub mod regs {
-    #[doc = "ABR"]
+    #[doc = "alternate bytes register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Abr(pub u32);
     impl Abr {
-        #[doc = "ALTERNATE"]
+        #[doc = "Alternate bytes. Optional data to be sent to the flash memory."]
         #[must_use]
         #[inline(always)]
         pub const fn alternate(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "ALTERNATE"]
+        #[doc = "Alternate bytes. Optional data to be sent to the flash memory."]
         #[inline(always)]
         pub const fn set_alternate(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -178,62 +198,62 @@ pub mod regs {
         #[doc = "Instruction mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn imode(&self) -> u8 {
+        pub const fn imode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Instruction mode"]
         #[inline(always)]
-        pub const fn set_imode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_imode(&mut self, val: super::vals::PhaseMode) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "Address mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn admode(&self) -> u8 {
+        pub const fn admode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 10usize) & 0x03;
-            val as u8
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Address mode"]
         #[inline(always)]
-        pub const fn set_admode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 10usize)) | (((val as u32) & 0x03) << 10usize);
+        pub const fn set_admode(&mut self, val: super::vals::PhaseMode) {
+            self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
         #[doc = "Address size"]
         #[must_use]
         #[inline(always)]
-        pub const fn adsize(&self) -> u8 {
+        pub const fn adsize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 12usize) & 0x03;
-            val as u8
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Address size"]
         #[inline(always)]
-        pub const fn set_adsize(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
+        pub const fn set_adsize(&mut self, val: super::vals::SizeInBits) {
+            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "Alternate bytes mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn abmode(&self) -> u8 {
+        pub const fn abmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 14usize) & 0x03;
-            val as u8
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Alternate bytes mode"]
         #[inline(always)]
-        pub const fn set_abmode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 14usize)) | (((val as u32) & 0x03) << 14usize);
+        pub const fn set_abmode(&mut self, val: super::vals::PhaseMode) {
+            self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
         #[doc = "Alternate bytes size"]
         #[must_use]
         #[inline(always)]
-        pub const fn absize(&self) -> u8 {
+        pub const fn absize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 16usize) & 0x03;
-            val as u8
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Alternate bytes size"]
         #[inline(always)]
-        pub const fn set_absize(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
+        pub const fn set_absize(&mut self, val: super::vals::SizeInBits) {
+            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
         #[doc = "Number of dummy cycles"]
         #[must_use]
@@ -250,26 +270,26 @@ pub mod regs {
         #[doc = "Data mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn dmode(&self) -> u8 {
+        pub const fn dmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 24usize) & 0x03;
-            val as u8
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Data mode"]
         #[inline(always)]
-        pub const fn set_dmode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
+        pub const fn set_dmode(&mut self, val: super::vals::PhaseMode) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
         #[doc = "Functional mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn fmode(&self) -> u8 {
+        pub const fn fmode(&self) -> super::vals::FunctionalMode {
             let val = (self.0 >> 26usize) & 0x03;
-            val as u8
+            super::vals::FunctionalMode::from_bits(val as u8)
         }
         #[doc = "Functional mode"]
         #[inline(always)]
-        pub const fn set_fmode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 26usize)) | (((val as u32) & 0x03) << 26usize);
+        pub const fn set_fmode(&mut self, val: super::vals::FunctionalMode) {
+            self.0 = (self.0 & !(0x03 << 26usize)) | (((val.to_bits() as u32) & 0x03) << 26usize);
         }
         #[doc = "Send instruction only once mode"]
         #[must_use]
@@ -283,26 +303,26 @@ pub mod regs {
         pub const fn set_sioo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "Free-running clock mode (not available on all chips!)"]
+        #[doc = "Free-running clock mode. Only on STM32H7 and STM32MP1."]
         #[must_use]
         #[inline(always)]
         pub const fn frcm(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "Free-running clock mode (not available on all chips!)"]
+        #[doc = "Free-running clock mode. Only on STM32H7 and STM32MP1."]
         #[inline(always)]
         pub const fn set_frcm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "DDR hold half cycle"]
+        #[doc = "DDR hold. 0: data output delayed using analog delay, 1: data output delayed by 1/4 of a QUADSPI output clock cycle (DDR mode only). Not on STM32WB."]
         #[must_use]
         #[inline(always)]
         pub const fn dhhc(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "DDR hold half cycle"]
+        #[doc = "DDR hold. 0: data output delayed using analog delay, 1: data output delayed by 1/4 of a QUADSPI output clock cycle (DDR mode only). Not on STM32WB."]
         #[inline(always)]
         pub const fn set_dhhc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -351,7 +371,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccr {{ instruction: {=u8:?}, imode: {=u8:?}, admode: {=u8:?}, adsize: {=u8:?}, abmode: {=u8:?}, absize: {=u8:?}, dcyc: {=u8:?}, dmode: {=u8:?}, fmode: {=u8:?}, sioo: {=bool:?}, frcm: {=bool:?}, dhhc: {=bool:?}, ddrm: {=bool:?} }}",
+                "Ccr {{ instruction: {=u8:?}, imode: {:?}, admode: {:?}, adsize: {:?}, abmode: {:?}, absize: {:?}, dcyc: {=u8:?}, dmode: {:?}, fmode: {:?}, sioo: {=bool:?}, frcm: {=bool:?}, dhhc: {=bool:?}, ddrm: {=bool:?} }}",
                 self.instruction(),
                 self.imode(),
                 self.admode(),
@@ -397,14 +417,14 @@ pub mod regs {
         pub const fn set_abort(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "DMA enable (not available on all chips!)"]
+        #[doc = "DMA enable. Reserved on STM32H7."]
         #[must_use]
         #[inline(always)]
         pub const fn dmaen(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA enable (not available on all chips!)"]
+        #[doc = "DMA enable. Reserved on STM32H7."]
         #[inline(always)]
         pub const fn set_dmaen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -424,50 +444,50 @@ pub mod regs {
         #[doc = "Sample shift"]
         #[must_use]
         #[inline(always)]
-        pub const fn sshift(&self) -> bool {
+        pub const fn sshift(&self) -> super::vals::SampleShift {
             let val = (self.0 >> 4usize) & 0x01;
-            val != 0
+            super::vals::SampleShift::from_bits(val as u8)
         }
         #[doc = "Sample shift"]
         #[inline(always)]
-        pub const fn set_sshift(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_sshift(&mut self, val: super::vals::SampleShift) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
-        #[doc = "Dual-flash mode"]
+        #[doc = "Dual-flash mode. Not on STM32WB."]
         #[must_use]
         #[inline(always)]
         pub const fn dfm(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Dual-flash mode"]
+        #[doc = "Dual-flash mode. Not on STM32WB."]
         #[inline(always)]
         pub const fn set_dfm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "FLASH memory selection"]
+        #[doc = "FLASH memory selection. Not on STM32WB."]
         #[must_use]
         #[inline(always)]
-        pub const fn fsel(&self) -> bool {
+        pub const fn fsel(&self) -> super::vals::FlashSelect {
             let val = (self.0 >> 7usize) & 0x01;
-            val != 0
+            super::vals::FlashSelect::from_bits(val as u8)
         }
-        #[doc = "FLASH memory selection"]
+        #[doc = "FLASH memory selection. Not on STM32WB."]
         #[inline(always)]
-        pub const fn set_fsel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_fsel(&mut self, val: super::vals::FlashSelect) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
         }
-        #[doc = "IFO threshold level"]
+        #[doc = "FIFO threshold level. FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Bit 12 (FTHRES\\[4\\]) is reserved on STM32L4 and STM32G4, which have a 16-byte FIFO (FTHRES\\[3:0\\])."]
         #[must_use]
         #[inline(always)]
         pub const fn fthres(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x0f;
+            let val = (self.0 >> 8usize) & 0x1f;
             val as u8
         }
-        #[doc = "IFO threshold level"]
+        #[doc = "FIFO threshold level. FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Bit 12 (FTHRES\\[4\\]) is reserved on STM32L4 and STM32G4, which have a 16-byte FIFO (FTHRES\\[3:0\\])."]
         #[inline(always)]
         pub const fn set_fthres(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
         #[doc = "Transfer error interrupt enable"]
         #[must_use]
@@ -517,14 +537,14 @@ pub mod regs {
         pub const fn set_smie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "TimeOut interrupt enable"]
+        #[doc = "Timeout interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn toie(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "TimeOut interrupt enable"]
+        #[doc = "Timeout interrupt enable"]
         #[inline(always)]
         pub const fn set_toie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -544,14 +564,14 @@ pub mod regs {
         #[doc = "Polling match mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn pmm(&self) -> bool {
+        pub const fn pmm(&self) -> super::vals::MatchMode {
             let val = (self.0 >> 23usize) & 0x01;
-            val != 0
+            super::vals::MatchMode::from_bits(val as u8)
         }
         #[doc = "Polling match mode"]
         #[inline(always)]
-        pub const fn set_pmm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        pub const fn set_pmm(&mut self, val: super::vals::MatchMode) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
         }
         #[doc = "Clock prescaler"]
         #[must_use]
@@ -600,7 +620,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, sshift: {=bool:?}, dfm: {=bool:?}, fsel: {=bool:?}, fthres: {=u8:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {=bool:?}, pmm: {=bool:?}, prescaler: {=u8:?} }}",
+                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, sshift: {:?}, dfm: {=bool:?}, fsel: {:?}, fthres: {=u8:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {=bool:?}, pmm: {:?}, prescaler: {=u8:?} }}",
                 self.en(),
                 self.abort(),
                 self.dmaen(),
@@ -846,6 +866,126 @@ pub mod regs {
             )
         }
     }
+    #[doc = "hardware configuration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Hwcfgr(pub u32);
+    impl Hwcfgr {
+        #[doc = "FIFO size in words"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fifosize(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "FIFO size in words"]
+        #[inline(always)]
+        pub const fn set_fifosize(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "FIFO pointer size in bits"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fifoptr(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "FIFO pointer size in bits"]
+        #[inline(always)]
+        pub const fn set_fifoptr(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+        #[doc = "Prescaler reset value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn prescval(&self) -> u8 {
+            let val = (self.0 >> 8usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Prescaler reset value"]
+        #[inline(always)]
+        pub const fn set_prescval(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
+        }
+        #[doc = "Length of the AXI IDs"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn idlength(&self) -> u8 {
+            let val = (self.0 >> 12usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Length of the AXI IDs"]
+        #[inline(always)]
+        pub const fn set_idlength(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
+        }
+    }
+    impl Default for Hwcfgr {
+        #[inline(always)]
+        fn default() -> Hwcfgr {
+            Hwcfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Hwcfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Hwcfgr")
+                .field("fifosize", &self.fifosize())
+                .field("fifoptr", &self.fifoptr())
+                .field("prescval", &self.prescval())
+                .field("idlength", &self.idlength())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Hwcfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Hwcfgr {{ fifosize: {=u8:?}, fifoptr: {=u8:?}, prescval: {=u8:?}, idlength: {=u8:?} }}",
+                self.fifosize(),
+                self.fifoptr(),
+                self.prescval(),
+                self.idlength()
+            )
+        }
+    }
+    #[doc = "identification register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Ipidr(pub u32);
+    impl Ipidr {
+        #[doc = "Identification code"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn id(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Identification code"]
+        #[inline(always)]
+        pub const fn set_id(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for Ipidr {
+        #[inline(always)]
+        fn default() -> Ipidr {
+            Ipidr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Ipidr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Ipidr").field("id", &self.id()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Ipidr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Ipidr {{ id: {=u32:?} }}", self.id())
+        }
+    }
     #[doc = "low-power timeout register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -990,6 +1130,42 @@ pub mod regs {
             defmt::write!(f, "Psmkr {{ mask: {=u32:?} }}", self.mask())
         }
     }
+    #[doc = "size identification register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Sidr(pub u32);
+    impl Sidr {
+        #[doc = "Size and identification code"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sid(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Size and identification code"]
+        #[inline(always)]
+        pub const fn set_sid(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for Sidr {
+        #[inline(always)]
+        fn default() -> Sidr {
+            Sidr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Sidr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Sidr").field("sid", &self.sid()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Sidr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Sidr {{ sid: {=u32:?} }}", self.sid())
+        }
+    }
     #[doc = "status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -1067,17 +1243,17 @@ pub mod regs {
         pub const fn set_busy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "FIFO level"]
+        #[doc = "FIFO level. Number of valid bytes held in the FIFO (0 when empty, 32 when full). Bit 13 is reserved on STM32L4 and STM32G4, which have a 16-byte FIFO (FLEVEL\\[4:0\\])."]
         #[must_use]
         #[inline(always)]
         pub const fn flevel(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x7f;
+            let val = (self.0 >> 8usize) & 0x3f;
             val as u8
         }
-        #[doc = "FIFO level"]
+        #[doc = "FIFO level. Number of valid bytes held in the FIFO (0 when empty, 32 when full). Bit 13 is reserved on STM32L4 and STM32G4, which have a 16-byte FIFO (FLEVEL\\[4:0\\])."]
         #[inline(always)]
         pub const fn set_flevel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
         }
     }
     impl Default for Sr {
@@ -1114,6 +1290,268 @@ pub mod regs {
                 self.busy(),
                 self.flevel()
             )
+        }
+    }
+    #[doc = "version register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Verr(pub u32);
+    impl Verr {
+        #[doc = "Minor revision"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn minrev(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Minor revision"]
+        #[inline(always)]
+        pub const fn set_minrev(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "Major revision"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn majrev(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Major revision"]
+        #[inline(always)]
+        pub const fn set_majrev(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Verr {
+        #[inline(always)]
+        fn default() -> Verr {
+            Verr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Verr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Verr")
+                .field("minrev", &self.minrev())
+                .field("majrev", &self.majrev())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Verr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Verr {{ minrev: {=u8:?}, majrev: {=u8:?} }}",
+                self.minrev(),
+                self.majrev()
+            )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum FlashSelect {
+        #[doc = "FLASH 1 selected"]
+        FlashOne = 0x0,
+        #[doc = "FLASH 2 selected"]
+        FlashTwo = 0x01,
+    }
+    impl FlashSelect {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> FlashSelect {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for FlashSelect {
+        #[inline(always)]
+        fn from(val: u8) -> FlashSelect {
+            FlashSelect::from_bits(val)
+        }
+    }
+    impl From<FlashSelect> for u8 {
+        #[inline(always)]
+        fn from(val: FlashSelect) -> u8 {
+            FlashSelect::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum FunctionalMode {
+        #[doc = "Indirect-write mode"]
+        IndirectWrite = 0x0,
+        #[doc = "Indirect-read mode"]
+        IndirectRead = 0x01,
+        #[doc = "Automatic status-polling mode"]
+        AutoStatusPolling = 0x02,
+        #[doc = "Memory-mapped mode"]
+        MemoryMapped = 0x03,
+    }
+    impl FunctionalMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> FunctionalMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for FunctionalMode {
+        #[inline(always)]
+        fn from(val: u8) -> FunctionalMode {
+            FunctionalMode::from_bits(val)
+        }
+    }
+    impl From<FunctionalMode> for u8 {
+        #[inline(always)]
+        fn from(val: FunctionalMode) -> u8 {
+            FunctionalMode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum MatchMode {
+        #[doc = "AND match mode, SMF is set if all the unmasked bits received from the flash memory match the corresponding bits in the match register"]
+        MatchAnd = 0x0,
+        #[doc = "OR match mode, SMF is set if any of the unmasked bits received from the flash memory matches its corresponding bit in the match register"]
+        MatchOr = 0x01,
+    }
+    impl MatchMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> MatchMode {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for MatchMode {
+        #[inline(always)]
+        fn from(val: u8) -> MatchMode {
+            MatchMode::from_bits(val)
+        }
+    }
+    impl From<MatchMode> for u8 {
+        #[inline(always)]
+        fn from(val: MatchMode) -> u8 {
+            MatchMode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PhaseMode {
+        #[doc = "No phase (instruction/address/alternate bytes/data phase skipped)"]
+        None = 0x0,
+        #[doc = "Single line"]
+        OneLine = 0x01,
+        #[doc = "Two lines"]
+        TwoLines = 0x02,
+        #[doc = "Four lines"]
+        FourLines = 0x03,
+    }
+    impl PhaseMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PhaseMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for PhaseMode {
+        #[inline(always)]
+        fn from(val: u8) -> PhaseMode {
+            PhaseMode::from_bits(val)
+        }
+    }
+    impl From<PhaseMode> for u8 {
+        #[inline(always)]
+        fn from(val: PhaseMode) -> u8 {
+            PhaseMode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum SampleShift {
+        #[doc = "No shift"]
+        None = 0x0,
+        #[doc = "1/2 cycle shift"]
+        HalfCycle = 0x01,
+    }
+    impl SampleShift {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> SampleShift {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for SampleShift {
+        #[inline(always)]
+        fn from(val: u8) -> SampleShift {
+            SampleShift::from_bits(val)
+        }
+    }
+    impl From<SampleShift> for u8 {
+        #[inline(always)]
+        fn from(val: SampleShift) -> u8 {
+            SampleShift::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum SizeInBits {
+        #[doc = "8-bit"]
+        _8bit = 0x0,
+        #[doc = "16-bit"]
+        _16bit = 0x01,
+        #[doc = "24-bit"]
+        _24bit = 0x02,
+        #[doc = "32-bit"]
+        _32bit = 0x03,
+    }
+    impl SizeInBits {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> SizeInBits {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for SizeInBits {
+        #[inline(always)]
+        fn from(val: u8) -> SizeInBits {
+            SizeInBits::from_bits(val)
+        }
+    }
+    impl From<SizeInBits> for u8 {
+        #[inline(always)]
+        fn from(val: SizeInBits) -> u8 {
+            SizeInBits::to_bits(val)
         }
     }
 }

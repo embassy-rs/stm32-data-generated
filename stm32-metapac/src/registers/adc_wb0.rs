@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Adc",
         extends: None,
-        description: Some("ADC address block description."),
+        description: Some("Analog-to-digital converter"),
         items: &[
             BlockItem {
                 name: "version_id",
-                description: Some("VERSION_ID register."),
+                description: Some("Version register"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "conf",
-                description: Some("CONF register."),
+                description: Some("ADC configuration register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ctrl",
-                description: Some("CTRL register."),
+                description: Some("ADC control register"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -40,30 +40,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "ocm_ctrl",
-                description: Some("Occasionnal mode control register."),
-                array: None,
-                byte_offset: 0xc,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("OcmCtrl"),
-                }),
-            },
-            BlockItem {
-                name: "pga_conf",
-                description: Some("PGA configuration register."),
-                array: None,
-                byte_offset: 0x10,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("PgaConf"),
-                }),
-            },
-            BlockItem {
                 name: "switch",
-                description: Some("SWITCH register."),
+                description: Some("ADC input voltage switch selection register"),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -73,19 +51,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "df_conf",
-                description: Some("Decimation filter configuration register."),
-                array: None,
-                byte_offset: 0x18,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("DfConf"),
-                }),
-            },
-            BlockItem {
                 name: "ds_conf",
-                description: Some("DS_CONF register."),
+                description: Some("Down sampler configuration register"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -95,74 +62,34 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "seq_1",
-                description: Some("SEQ_1 register."),
-                array: None,
+                name: "seq",
+                description: Some(
+                    "ADC sequence programming register. SEQ[0] is SEQ_1 (conversions 0 to 7), SEQ[1] is SEQ_2 (conversions 8 to 15).",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Seq1"),
+                    fieldset: Some("Seq"),
                 }),
             },
             BlockItem {
-                name: "seq_2",
-                description: Some("SEQ_2 register."),
-                array: None,
-                byte_offset: 0x24,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Seq2"),
-                }),
-            },
-            BlockItem {
-                name: "comp_1",
-                description: Some("COMP_1 register."),
-                array: None,
+                name: "comp",
+                description: Some(
+                    "ADC gain and offset correction register. COMP[n] is COMP_(n+1), calibration point n+1.",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Comp1"),
-                }),
-            },
-            BlockItem {
-                name: "comp_2",
-                description: Some("COMP_2 register."),
-                array: None,
-                byte_offset: 0x2c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Comp2"),
-                }),
-            },
-            BlockItem {
-                name: "comp_3",
-                description: Some("COMP_3 register."),
-                array: None,
-                byte_offset: 0x30,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Comp3"),
-                }),
-            },
-            BlockItem {
-                name: "comp_4",
-                description: Some("COMP_4 register."),
-                array: None,
-                byte_offset: 0x34,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Comp4"),
+                    fieldset: Some("Comp"),
                 }),
             },
             BlockItem {
                 name: "comp_sel",
-                description: Some("COMP_SEL register."),
+                description: Some("ADC gain and offset selection register"),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -173,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wd_th",
-                description: Some("WD_TH register."),
+                description: Some("ADC watchdog threshold register"),
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wd_conf",
-                description: Some("WD_CONF register."),
+                description: Some("ADC watchdog configuration register"),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
@@ -195,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ds_dataout",
-                description: Some("DS_DATAOUT register."),
+                description: Some("Down sampler data out register"),
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
@@ -205,19 +132,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "df_dataout",
-                description: Some("Decimation filter Data output register."),
-                array: None,
-                byte_offset: 0x48,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("DfDataout"),
-                }),
-            },
-            BlockItem {
                 name: "irq_status",
-                description: Some("IRQ_STATUS register."),
+                description: Some("ADC interrupt status register"),
                 array: None,
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
@@ -228,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "irq_enable",
-                description: Some("IRQ_ENABLE register."),
+                description: Some("ADC interrupt enable register"),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -237,111 +153,26 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("IrqEnable"),
                 }),
             },
-            BlockItem {
-                name: "timer_conf",
-                description: Some(
-                    "Time to add after an LDO Enable or ADC Enable to let the HW to be stable before using it.",
-                ),
-                array: None,
-                byte_offset: 0x54,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("TimerConf"),
-                }),
-            },
         ],
     }],
     fieldsets: &[
         FieldSet {
-            name: "Comp1",
+            name: "Comp",
             extends: None,
-            description: Some("COMP_1 register."),
+            description: Some("ADC gain and offset correction register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "gain1",
-                    description: Some("GAIN1[11:0]: first calibration point: gain AUXADC_GAIN_1V2[11:0]."),
+                    name: "gain",
+                    description: Some("Calibration point gain AUXADC_GAIN_1V2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "offset1",
-                    description: Some("OFFSET1[7:0]: first calibration point: offset compensation[7:0] with sign."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Comp2",
-            extends: None,
-            description: Some("COMP_2 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "gain2",
-                    description: Some("GAIN2[11:0]: second calibration point: gain AUXADC_GAIN_1V2[11:0]."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset2",
-                    description: Some("OFFSET2[7:0]: second calibration point: offset compensation[7:0] with sign."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Comp3",
-            extends: None,
-            description: Some("COMP_3 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "gain3",
-                    description: Some("GAIN3[11:0]: third calibration point: gain AUXADC_GAIN_1V2[11:0]."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset3",
-                    description: Some("OFFSET3[7:0]: third calibration point: offset compensation[7:0] with sign."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Comp4",
-            extends: None,
-            description: Some("COMP_4 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "gain4",
-                    description: Some("GAIN4[11:0]: fourth calibration point: gain AUXADC_GAIN_1V2[11:0]."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset4",
-                    description: Some("OFFSET4[7:0]: fourth calibration point: offset compensation[7:0] with sign."),
+                    name: "offset",
+                    description: Some("Calibration point signed offset compensation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 8,
                     array: None,
@@ -352,183 +183,29 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "CompSel",
             extends: None,
-            description: Some("COMP_SEL register."),
+            description: Some("ADC gain and offset selection register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "gain_offset0",
-                    description: Some("gain / offset used in ADC single negative mode with Vinput range = 1.2V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain0",
-                    description: Some(
-                        "OFFSET_GAIN0[1:0]: gain / offset used in ADC single negative mode with Vinput range = 1.2V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset1",
-                    description: Some("gain / offset used in ADC single positive mode with Vinput range = 1.2V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain1",
-                    description: Some(
-                        "OFFSET_GAIN1[1:0]: gain / offset used in ADC single positive mode with Vinput range = 1.2V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset2",
-                    description: Some("gain / offset used in ADC differential mode with Vinput range = 1.2V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain2",
-                    description: Some(
-                        "OFFSET_GAIN2[1:0]: gain / offset used in ADC differential mode with Vinput range = 1.2V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset3",
-                    description: Some("gain / offset used in ADC single negative mode with Vinput range = 2.4V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain3",
-                    description: Some(
-                        "OFFSET_GAIN3[1:0]: gain / offset used in ADC single negative mode with Vinput range = 2.4V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset4",
-                    description: Some("gain / offset used in ADC single positive mode with Vinput range = 2.4V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain4",
-                    description: Some(
-                        "OFFSET_GAIN4[1:0]: gain / offset used in ADC single positive mode with Vinput range = 2.4V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset5",
-                    description: Some("gain / offset used in ADC differential mode with Vinput range = 2.4V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain5",
-                    description: Some(
-                        "OFFSET_GAIN5[1:0]: gain / offset used in ADC differential mode with Vinput range = 2.4V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset6",
-                    description: Some("gain / offset used in ADC single negative mode with Vinput range = 3.6V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain6",
-                    description: Some(
-                        "OFFSET_GAIN6[1:0]: gain / offset used in ADC single negative mode with Vinput range = 3.6V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset7",
-                    description: Some("gain / offset used in ADC single positive mode with Vinput range = 3.6V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain7",
-                    description: Some(
-                        "OFFSET_GAIN7[1:0]: gain / offset used in ADC single positive mode with Vinput range = 3.6V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gain_offset8",
-                    description: Some("gain / offset used in ADC differential mode with Vinput range = 3.6V."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "offset_gain8",
-                    description: Some(
-                        "OFFSET_GAIN8[1:0]: gain / offset used in ADC differential mode with Vinput range = 3.6V: 00: OFFSET1 and GAIN1 from COMP_1 01: OFFSET2 and GAIN2 from COMP_2 10: OFFSET3 and GAIN3 from COMP_3 11: OFFSET4 and GAIN4 from COMP_4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "offset_gain",
+                description: Some(
+                    "Gain/offset pair used in ADC mode x. 0 to 2 are single negative, single positive and differential with the 1.2 V range, 3 to 5 the same with 2.4 V, 6 to 8 with 3.6 V.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 2,
+                array: Some(Array::Regular(RegularArray { len: 9, stride: 2 })),
+                enumm: Some("OffsetGain"),
+            }],
         },
         FieldSet {
             name: "Conf",
             extends: None,
-            description: Some("CONF register."),
+            description: Some("ADC configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cont",
                     description: Some(
-                        "CONT: regular sequence runs continuously when ADC mode is enabled: 0: enable the single conversion: when the sequence is over, the conversion stops 1: enable the continuous conversion: when the sequence is over, the sequence starts again until the software sets the CTRL.STOP_OP_MODE bit.",
+                        "Regular sequence runs continuously (until CTRL.STOP_OP_MODE is set) instead of stopping at the end of the sequence",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -538,7 +215,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sequence",
                     description: Some(
-                        "SEQUENCE: enable the sequence mode (active by default): 0: sequence mode is disabled, only SEQ0 is selected 1: sequence mode is enabled, conversions from SEQ0 to SEQx with x=SEQ_LEN Note: clearing this bit is equivalent to SEQUENCE=1 and SEQ_LEN=0000. Ideally, this bit can be kept high as redundant with keeping high and setting SEQ_LEN=0000.",
+                        "Enable the sequence mode (conversions SEQ0 to SEQ_LEN). When cleared only SEQ0 is converted.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -547,9 +224,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "seq_len",
-                    description: Some(
-                        "SEQ_LEN[3:0]: number of conversions in a regular sequence: 0000: 1 conversion, starting from SEQ0 0001: 2 conversions, starting from SEQ0 ... 1111: 16 conversions, starting from SEQ0.",
-                    ),
+                    description: Some("Number of conversions in a regular sequence, minus one"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 4,
                     array: None,
@@ -558,7 +233,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "smps_synchro_ena",
                     description: Some(
-                        "SMPS_SYNCHRO_ENA: synchronize the ADC start conversion with a pulse generated by the SMPS: 0: SMPS synchronization is disabled for all ADC clock frequencies 1: SMPS synchronization is enabled (only when ADC clock is 8 MHz or 16 MHz) Note: SMPS_SYNCHRO_ENA must be 0 when the ADC analog clock is 32 MHz or when PWRC_CR5.NOSMPS = 1.",
+                        "Synchronize the ADC start conversion with a pulse generated by the SMPS. Must be 0 when PWRC_CR5.NOSMPS = 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -566,27 +241,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "op_mode",
-                    description: Some("ADC mode selection (= data path selection)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sample_rate_lsb",
-                    description: Some(
-                        "SAMPLE_RATE_LSB: Sample Rate LSB This field is an extension of SAMPLE_RATE definition in bits 12,11 of CONF register. It impacts the conversion rate of ADC (F_ADC). See SAMPLE_RATE bits for the full description. When this field is set to a value different than 0, SMPS synchronization is not feasible. This value is hidden to the user.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "sample_rate",
                     description: Some(
-                        "SAMPLE_RATE[1:0]: conversion rate of ADC (F_ADC): F_ADC = F_ADC_CLK/(16 + 16*SAMPLE_RATE_MSB + 4*SAMPLE_RATE + SAMPLE_RATE_LSB),where F_ADC_CLK is the analog ADC clock frequency. By default F_ADC_CLK is 16MHz frequency.",
+                        "Conversion rate of ADC. F_ADC = F_ADC_CLK / (16 + 16 * SAMPLE_RATE_MSB + 4 * SAMPLE_RATE), F_ADC_CLK is the analog ADC clock frequency (16 MHz by default).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 2,
@@ -595,18 +252,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma_ds_ena",
-                    description: Some(
-                        "DMA_DS_EN: enable the DMA mode for the Down Sampler data path: 0: DMA mode is disabled 1: DMA mode is enabled.",
-                    ),
+                    description: Some("Enable the DMA mode for the down sampler data path"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dma_df_ena",
-                    description: Some("enable DMA mode for Decimation Filter data path."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -614,7 +261,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ovr_ds_cfg",
                     description: Some(
-                        "OVR_DS_CFG: Down Sampler overrun configuration: 0: the previous data is kept, the new one is lost 1: the previous data is lost, the new one is kept.",
+                        "Down sampler overrun configuration (0: the previous data is kept, the new one is lost; 1: the previous data is lost, the new one is kept)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -622,17 +269,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ovr_df_cfg",
-                    description: Some("decimation overrun configuration."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "bit_invert_sn",
                     description: Some(
-                        "BIT_INVERT_SN: invert bit to bit the ADC data output (1's complement) when a single negative input is connected to the ADC: 0: no inversion (default) 1: enable the inversion.",
+                        "Invert bit to bit the ADC data output (1's complement) when a single negative input is connected to the ADC (set by default)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -642,7 +281,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bit_invert_diff",
                     description: Some(
-                        "BIT_INVERT_DIFF: invert bit to bit the ADC data output (1's complement) when a differential input is connected to the ADC: 0: no inversion (default) 1: enable the inversion.",
+                        "Invert bit to bit the ADC data output (1's complement) when a differential input is connected to the ADC",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -652,7 +291,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc_cont_1v2",
                     description: Some(
-                        "ADC_CONT_1V2: select the input sampling method: 0: sampling only at conversion start (default) 1: sampling starts at the end of conversion.",
+                        "Input sampling method (0: sampling time is 125 ns regardless of the sampling period; 1: sampling time is a function of the sampling period)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -660,18 +299,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "vbias_prech_force",
-                    description: Some("possibility to keep the VBIAS_PRECH enabled to deactivate the filter."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "sample_rate_msb",
-                    description: Some(
-                        "SAMPLE_RATE_MSB: Sample Rate MSB This field is an extension of SAMPLE_RATE definition in bits 12,11 of CONF register. It impacts the conversion rate of ADC (F_ADC). See SAMPLE_RATE bits for the full description.",
-                    ),
+                    description: Some("Sample rate MSB, extension of SAMPLE_RATE. See SAMPLE_RATE."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 3,
                     array: None,
@@ -682,39 +311,21 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ctrl",
             extends: None,
-            description: Some("CTRL register."),
+            description: Some("ADC control register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "adc_on_off",
-                    description: Some("ADC_ON_OFF: 0: power off the ADC 1: power on the ADC."),
+                    description: Some("Power on the ADC"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "start_con",
-                    description: Some("generate a start pulse to initiate an ADC conversion."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "start_conv",
-                    description: Some(
-                        "START_CONV (1): generate a start pulse to initiate an ADC conversion: 0: no effect 1: start the ADC conversion Note: this bit is set by software and cleared by hardware.",
-                    ),
+                    description: Some("Start an ADC conversion. Set by software, cleared by hardware."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "stop_op_mod",
-                    description: Some("stop the on-going OP_MODE (ADC mode, Analog audio mode, Full."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -722,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "stop_op_mode",
                     description: Some(
-                        "STOP_OP_MODE (1): stop the on-going OP_MODE (ADC mode, Analog audio mode, Full mode): 0: no effect 1: stop on-going ADC mode Note: this bit is set by software and cleared by hardware. When setting the STOP_MODE_OP, the user has to wait around 10 us before to start a new ADC conversion by setting the START_CONV bit.",
+                        "Stop the on-going ADC mode. Set by software, cleared by hardware. Wait around 10 us before starting a new conversion.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -730,27 +341,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dig_aud_mode",
-                    description: Some("enable the digital audio mode (the data path uses. the decimation filter)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "test_mode",
-                    description: Some(
-                        "TEST_MODE: select the functional or the test mode of the ADC: 0: functional mode (one of the four main functional modes is used) 1: test mode (for debug, test, calibration).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "adc_ldo_ena",
                     description: Some(
-                        "ADC_LDO_ENA: enable the LDO associated to the ADC block: 0: disable the ADC LDO 1: enable the ADC LDO.",
+                        "Enable the LDO associated to the ADC block. Must not be set on VFQFPN32 packages. Not documented in the STM32WB09 reference manual.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -760,135 +353,37 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "DfConf",
-            extends: None,
-            description: Some("Decimation filter configuration register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "df_cic_dec_factor",
-                    description: None,
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 7,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_cic_dhf",
-                    description: Some("CIC filter decimator half factor."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_itp1p2",
-                    description: Some("1.2 fractional interpolator enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_i_u2s",
-                    description: Some("select signed/unsigned format for input."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_o_s2u",
-                    description: Some("select signed/unsigned format for data output."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pdm_rate",
-                    description: Some("select the PDM clock rate."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_microl_rn",
-                    description: Some("left/right channel selection on digital microphone."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_hpf_en",
-                    description: Some("high pass filter enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_half_d_en",
-                    description: Some("half dynamic enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "DfDataout",
-            extends: None,
-            description: Some("Decimation filter Data output register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "df_data",
-                description: Some("contain the converted data at the output of the. decimation filter."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "DsConf",
             extends: None,
-            description: Some("DS_CONF register."),
+            description: Some("Down sampler configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ds_ratio",
-                    description: Some(
-                        "DS_RATIO[2:0]: program the Down Sampler ratio (N factor) 000: ratio = 1, no down sampling (default) 001: ratio = 2 010: ratio = 4 011: ratio = 8 100: ratio = 16 101: ratio = 32 110: ratio = 64 111: ratio = 128.",
-                    ),
+                    description: Some("Down sampler ratio (N factor)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("DsRatio"),
                 },
                 Field {
                     name: "ds_width",
-                    description: Some(
-                        "DS_WIDTH[2:0]: program the Down Sampler width of data output (DSDTATA) 000: DS_DATA output on 12-bit (default) 001: DS_DATA output on 13-bit 010: DS_DATA output on 14-bit 011: DS_DATA output on 15-bit 100: DS_DATA output on 16-bit 1xx: reserved.",
-                    ),
+                    description: Some("Down sampler width of data output (DS_DATA)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("DsWidth"),
                 },
             ],
         },
         FieldSet {
             name: "DsDataout",
             extends: None,
-            description: Some("DS_DATAOUT register."),
+            description: Some("Down sampler data out register"),
             bit_size: 32,
             fields: &[Field {
                 name: "ds_data",
-                description: Some("DS_DATA[15:0]: contain the converted data at the output of the Down Sampler."),
+                description: Some("Converted data at the output of the down sampler"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -898,119 +393,45 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "IrqEnable",
             extends: None,
-            description: Some("IRQ_ENABLE register."),
+            description: Some("ADC interrupt enable register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "eoc_irq",
-                    description: Some(
-                        "EOC_IRQ (Used in test mode only): set when the ADC conversion is completed. When read, provide the status of the interrupt: 0: ADC conversion is not completed 1: ADC conversion is completed Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "eoc_irq_ena",
-                    description: Some("(Used in test mode only): End of ADC conversion interrupt enable."),
+                    description: Some("End of ADC conversion interrupt enable (used in test mode only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "eods_irq",
-                    description: Some(
-                        "EODS_IRQ: set when the Down Sampler conversion is completed. When read, provide the status of the interrupt: 0: Down Sampler conversion is not completed 1: Down Sampler conversion is completed Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "eods_irq_ena",
-                    description: Some("End of conversion interrupt enable for the Down Sampler output."),
+                    description: Some("End of down sampler conversion interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "eodf_irq_ena",
-                    description: Some("End of conversion interrupt enable for the decimation filter output."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "eos_irq",
-                    description: Some(
-                        "EOS_IRQ: set when a sequence of conversion is completed. When read, provide the status of the interrupt: 0: sequence of conversion is not completed 1: sequence of conversion is completed Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "eos_irq_ena",
-                    description: Some("End of regular sequence interrupt enable."),
+                    description: Some("End of regular sequence interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "awd_irq",
-                    description: Some(
-                        "AWD_IRQ: set when an analog watchdog event occurs. When read, provide the status of the interrupt: 0: no analog watchdog event occurred 1: analog watchdog event has occurred Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "awd_irq_ena",
-                    description: Some("analog watchdog interrupt enable."),
+                    description: Some("Analog watchdog interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "ovr_ds_irq",
-                    description: Some(
-                        "OVR_DS_IRQ: set to indicate a Down Sampler overrun (at least one data is lost) When read, provide the status of the interrupt: 0: no overrun occurred 1: overrun occurred Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "ovr_ds_irq_ena",
-                    description: Some("Down Sampler overrun interrupt enable."),
+                    description: Some("Down sampler overrun (at least one data lost) interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ovr_df_irq_ena",
-                    description: Some("decimation filter overrun interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_ovrfl_irq_ena",
-                    description: Some("decimation filter saturation interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1020,13 +441,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "IrqStatus",
             extends: None,
-            description: Some("IRQ_STATUS register."),
+            description: Some("ADC interrupt status register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "eoc_irq",
                     description: Some(
-                        "EOC_IRQ (Used in test mode only): set when the ADC conversion is completed. When read, provide the status of the interrupt: 0: ADC conversion is not completed 1: ADC conversion is completed Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
+                        "End of ADC conversion interrupt flag. Write 1 to clear. (used in test mode only)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1035,27 +456,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eods_irq",
-                    description: Some(
-                        "EODS_IRQ: set when the Down Sampler conversion is completed. When read, provide the status of the interrupt: 0: Down Sampler conversion is not completed 1: Down Sampler conversion is completed Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
+                    description: Some("End of down sampler conversion interrupt flag. Write 1 to clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "eodf_irq",
-                    description: Some("set when the decimation filter conversion is completed."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "eos_irq",
-                    description: Some(
-                        "EOS_IRQ: set when a sequence of conversion is completed. When read, provide the status of the interrupt: 0: sequence of conversion is not completed 1: sequence of conversion is completed Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
+                    description: Some("End of regular sequence interrupt flag. Write 1 to clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1063,9 +472,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "awd_irq",
-                    description: Some(
-                        "AWD_IRQ: set when an analog watchdog event occurs. When read, provide the status of the interrupt: 0: no analog watchdog event occurred 1: analog watchdog event has occurred Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
-                    ),
+                    description: Some("Analog watchdog interrupt flag. Write 1 to clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1074,389 +481,53 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ovr_ds_irq",
                     description: Some(
-                        "OVR_DS_IRQ: set to indicate a Down Sampler overrun (at least one data is lost) When read, provide the status of the interrupt: 0: no overrun occurred 1: overrun occurred Writing this bit clears the status of the interrupt: 0: no effect 1: clear the interrupt.",
+                        "Down sampler overrun (at least one data lost) interrupt flag. Write 1 to clear.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "ovr_df_irq",
-                    description: Some("set to indicate a decimation filter overrun (a data is lost)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "df_ovrfl_irq",
-                    description: Some("set to indicate the decimation filter is saturated."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
-            name: "OcmCtrl",
+            name: "Seq",
             extends: None,
-            description: Some("Occasionnal mode control register."),
+            description: Some("ADC sequence programming register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ocm_src",
-                    description: Some("select the occasional conversion source."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ocm_ena",
-                    description: Some("start occasional conversion in analog audio and full. modes."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "PgaConf",
-            extends: None,
-            description: Some("PGA configuration register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pga_gain",
-                    description: Some("from 6 to 30 dB."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pga_bias",
-                    description: Some("set the microphone bias voltage."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Seq1",
-            extends: None,
-            description: Some("SEQ_1 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "seq0",
-                    description: Some(
-                        "SEQ0[3:0]: channel number code for first conversion of the sequence 0000: VINM[0] to ADC single negative input 0001: VINM[1] to ADC single negative input 0010: VINM[2] to ADC single negative input 0011: VINM[3] to ADC single negative input 0100: VINP[0] to ADC single positive input 0101: VINP[1] to ADC single positive input 0110: VINP[2] to ADC single positive input 0111: VINP[3] to ADC single positive input 1000: VINP[0]-VINM[0] to ADC differential input 1001: VINP[1]-VINM[1] to ADC differential input 1010: VINP[2]-VINM[2] to ADC differential input 1011: VINP[3]-VINM[3] to ADC differential input 1100: VBAT - Battery level detector 1101: Temperature sensor 111x: reserved.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq1",
-                    description: Some(
-                        "SEQ1[3:0]: channel number code for second conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq2",
-                    description: Some(
-                        "SEQ2[3:0]: channel number code for 3rd conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq3",
-                    description: Some(
-                        "SEQ3[3:0]: channel number code for 4th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq4",
-                    description: Some(
-                        "SEQ4[3:0]: channel number code for 5th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq5",
-                    description: Some(
-                        "SEQ5[3:0]: channel number code for 6th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq6",
-                    description: Some(
-                        "SEQ6[3:0]: channel number code for 7th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq7",
-                    description: Some(
-                        "SEQ7[3:0]: channel number code for 8th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Seq2",
-            extends: None,
-            description: Some("SEQ_2 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "seq8",
-                    description: Some(
-                        "SEQ8[3:0]: channel number code for 9th conversion of the sequence 0000: VINM[0] to ADC single negative input 0001: VINM[1] to ADC single negative input 0010: VINM[2] to ADC single negative input 0011: VINM[3] to ADC single negative input 0100: VINP[0] to ADC single positive input 0101: VINP[1] to ADC single positive input 0110: VINP[2] to ADC single positive input 0111: VINP[3] to ADC single positive input 1000: VINP[0]-VINM[0] to ADC differential input 1001: VINP[1]-VINM[1] to ADC differential input 1010: VINP[2]-VINM[2] to ADC differential input 1011: VINP[3]-VINM[3] to ADC differential input 1100: VBAT - Battery level detector 1101: Temperature sensor 111x: reserved.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq9",
-                    description: Some(
-                        "SEQ9[3:0]: channel number code for 10th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq10",
-                    description: Some(
-                        "SEQ10[3:0]: channel number code for 11th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq11",
-                    description: Some(
-                        "SEQ11[3:0]: channel number code for 12th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq12",
-                    description: Some(
-                        "SEQ12[3:0]: channel number code for 13th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq13",
-                    description: Some(
-                        "SEQ13[3:0]: channel number code for 14th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq14",
-                    description: Some(
-                        "SEQ14[3:0]: channel number code for 15th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seq15",
-                    description: Some(
-                        "SEQ15[3:0]: channel number code for 16th conversion of the sequence. See SEQ0 for code detail.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "seq",
+                description: Some("Channel code for conversion x of the sequence (8*n + x for SEQ[n])"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 4,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
+                enumm: Some("SeqChannel"),
+            }],
         },
         FieldSet {
             name: "Switch",
             extends: None,
-            description: Some("SWITCH register."),
+            description: Some("ADC input voltage switch selection register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "se_vin_0",
-                    description: Some(
-                        "SE_VIN_0[1:0]: input voltage for VINM[0] / VINP[0]-VINM[0] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_1",
-                    description: Some(
-                        "SE_VIN_1[1:0]: input voltage for VINM[1] / VINP[1]-VINM[1] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_2",
-                    description: Some(
-                        "SE_VIN_2[1:0]: input voltage for VINM[2] / VINP[2]-VINM[2] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_3",
-                    description: Some(
-                        "SE_VIN_3[1:0]: input voltage for VINM[3] / VINP[3]-VINM[3] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_4",
-                    description: Some(
-                        "SE_VIN_4[1:0]: input voltage for VINP[0] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_5",
-                    description: Some(
-                        "SE_VIN_5[1:0]: input voltage for VINP[1] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_6",
-                    description: Some(
-                        "SE_VIN_6[1:0]: input voltage for VINP[2] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "se_vin_7",
-                    description: Some(
-                        "SE_VIN_7[1:0]: input voltage for VINP[3] 00: Vinput = 1.2V 01: reserved (not used for this cut) 10: Vinput = 2.4V 11: Vinput = 3.6V.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "TimerConf",
-            extends: None,
-            description: Some(
-                "Time to add after an LDO Enable or ADC Enable to let the HW to be stable before using it.",
-            ),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "adc_ldo_delay",
-                    description: Some(
-                        "define the duration of a waiting time to be inserted between the ADC_LDO enable and the ADC ON to let time to the LDO to stabilize before starting a conversion.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "vbias_prech_delay",
-                    description: Some(
-                        "define the duration of a waiting time starting at rising edge of PGA_EN signal and corresponding to the VBIAS precharge duration.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "prech_delay_sel",
-                    description: Some("Select the time step PD_STEP for the VBIAS_PRECH_DELAY timer."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "se_vin",
+                description: Some(
+                    "Input voltage range for input x. 0 to 3 are VINM[0..3] and VINP[0..3]-VINM[0..3], 4 to 7 are VINP[0..3].",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 2,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 2 })),
+                enumm: Some("SeVin"),
+            }],
         },
         FieldSet {
             name: "VersionId",
             extends: None,
-            description: Some("VERSION_ID register."),
+            description: Some("Version register"),
             bit_size: 32,
             fields: &[Field {
                 name: "version_id",
-                description: Some("VERSION_ID[7:0]: version of the embedded IP."),
+                description: Some("Version of the embedded IP"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -1466,12 +537,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "WdConf",
             extends: None,
-            description: Some("WD_CONF register."),
+            description: Some("ADC watchdog configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "awd_chx",
                 description: Some(
-                    "AWD_CHX[15:0]: analog watchdog channel selection to define which input channel(s) need to be guarded by the watchdog. Bit0: VINM[0] to ADC negative input Bit1: VINM[1] to ADC negative input Bit2: VINM[2] to ADC negative input Bit3: VINM[3] to ADC negative input Bit4: Not used Bit5: VBAT to ADC negative input Bit6: GND to ADC negative input Bit7: VDDA to ADC negative input Bit8: VINP[0] to ADC positive input Bit9: VINP[1] to ADC positive input Bit10: VINP[2] to ADC positive input Bit11: VINP[3] to ADC positive input Bit12: Not used Bit13: TEMP to ADC positive input Bit14: GND to ADC positive input Bit15: VDDA to ADC positive input.",
+                    "Analog watchdog channel selection. Bit 0..3 VINM[0..3], bit 4 GND (WB09) or not used (WB05), bit 5 VBAT, bit 6 GND, bit 7 VDDA (negative input). Bit 8..11 VINP[0..3], bit 12 VBAT (WB09) or not used (WB05), bit 13 TEMP, bit 14 GND, bit 15 VDDA (positive input).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -1482,12 +553,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "WdTh",
             extends: None,
-            description: Some("WD_TH register."),
+            description: Some("ADC watchdog threshold register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wd_lt",
-                    description: Some("WD_LT[11:0]: analog watchdog low level threshold."),
+                    description: Some("Analog watchdog low level threshold"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -1495,7 +566,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wd_ht",
-                    description: Some("WD_HT[11:0]: analog watchdog high level threshold."),
+                    description: Some("Analog watchdog high level threshold"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 12,
                     array: None,
@@ -1504,5 +575,211 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "DsRatio",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Div1",
+                    description: Some("No down sampling"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Div128",
+                    description: Some("Down sampling ratio 128"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("Down sampling ratio 16"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div2",
+                    description: Some("Down sampling ratio 2"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div32",
+                    description: Some("Down sampling ratio 32"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div4",
+                    description: Some("Down sampling ratio 4"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div64",
+                    description: Some("Down sampling ratio 64"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("Down sampling ratio 8"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "DsWidth",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Bits12",
+                    description: Some("12-bit output"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Bits13",
+                    description: Some("13-bit output"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Bits14",
+                    description: Some("14-bit output"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bits15",
+                    description: Some("15-bit output"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Bits16",
+                    description: Some("16-bit output"),
+                    value: 4,
+                },
+            ],
+        },
+        Enum {
+            name: "OffsetGain",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Comp1",
+                    description: Some("Gain and offset from COMP[0] (COMP_1)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Comp2",
+                    description: Some("Gain and offset from COMP[1] (COMP_2)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Comp3",
+                    description: Some("Gain and offset from COMP[2] (COMP_3)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Comp4",
+                    description: Some("Gain and offset from COMP[3] (COMP_4)"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "SeVin",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Range1v2",
+                    description: Some("Vinput = 1.2 V"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Range2v4",
+                    description: Some("Vinput = 2.4 V"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Range3v6",
+                    description: Some("Vinput = 3.6 V"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "SeqChannel",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Diff0",
+                    description: Some("VINP[0]-VINM[0] to ADC differential input"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Diff1",
+                    description: Some("VINP[1]-VINM[1] to ADC differential input"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Diff2",
+                    description: Some("VINP[2]-VINM[2] to ADC differential input"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Diff3",
+                    description: Some("VINP[3]-VINM[3] to ADC differential input"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "TempSensor",
+                    description: Some("Temperature sensor"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Vbat",
+                    description: Some("VBAT battery level detector"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "VinM0",
+                    description: Some("VINM[0] to ADC single negative input"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "VinM1",
+                    description: Some("VINM[1] to ADC single negative input"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "VinM2",
+                    description: Some("VINM[2] to ADC single negative input"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "VinM3",
+                    description: Some("VINM[3] to ADC single negative input"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "VinP0",
+                    description: Some("VINP[0] to ADC single positive input"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "VinP1",
+                    description: Some("VINP[1] to ADC single positive input"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "VinP2",
+                    description: Some("VINP[2] to ADC single positive input"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "VinP3",
+                    description: Some("VINP[3] to ADC single positive input"),
+                    value: 7,
+                },
+            ],
+        },
+    ],
 };

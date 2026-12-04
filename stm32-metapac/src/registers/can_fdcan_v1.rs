@@ -382,7 +382,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ckdiv",
-                description: Some("FDCAN CFG clock divider register"),
+                description: Some(
+                    "FDCAN CFG clock divider register. Common to all FDCAN instances, only present in FDCAN1.",
+                ),
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
@@ -1304,7 +1306,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lec"),
                 },
                 Field {
                     name: "resi",
@@ -1502,7 +1504,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fom"),
                 },
                 Field {
                     name: "f0om",
@@ -1512,7 +1514,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fom"),
                 },
                 Field {
                     name: "lss",
@@ -1992,7 +1994,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Reject",
-                    description: Some("Reject"),
+                    description: Some("Reject (value 3 also rejects)"),
                     value: 2,
                 },
             ],
@@ -2014,8 +2016,25 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Reject",
-                    description: Some("Reject"),
+                    description: Some("Reject (value 3 also rejects)"),
                     value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Fom",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Blocking",
+                    description: Some("FIFO blocking mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Overwrite",
+                    description: Some("FIFO overwrite mode"),
+                    value: 1,
                 },
             ],
         },
@@ -2032,14 +2051,14 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Bit0",
+                    name: "BitDominant",
                     description: Some(
                         "Bit0Error: During the transmission of a message (or acknowledge bit, or active error flag, or overload flag), the device wanted to send a dominant level (data or identifier bit logical value 0), but the monitored bus value was recessive. During Bus_Off recovery this status is set each time a sequence of 11 recessive bits has been monitored. This enables the CPU to monitor the proceeding of the Bus_Off recovery sequence (indicating the bus is not stuck at dominant or continuously disturbed).",
                     ),
                     value: 5,
                 },
                 EnumVariant {
-                    name: "Bit1",
+                    name: "BitRecessive",
                     description: Some(
                         "Bit1Error: During the transmission of a message (with the exception of the arbitration field), the device wanted to send a recessive level (bit of logical value 1), but the monitored bus value was dominant.",
                     ),
@@ -2245,7 +2264,9 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "External",
-                    description: Some("External timestamp counter from TIM3 value (tim3_cnt[0:15])"),
+                    description: Some(
+                        "External timestamp counter from TIM3 value (tim3_cnt[0:15]). Value 3 is the same as ZERO.",
+                    ),
                     value: 2,
                 },
                 EnumVariant {

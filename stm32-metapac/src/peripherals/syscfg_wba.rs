@@ -41,7 +41,7 @@ impl Syscfg {
     }
     #[doc = "CPU secure lock register"]
     #[inline(always)]
-    pub const fn cslockr(self) -> crate::common::Reg<regs::Cslockr, crate::common::RW> {
+    pub const fn cslckr(self) -> crate::common::Reg<regs::Cslckr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "configuration register 2"]
@@ -61,7 +61,7 @@ impl Syscfg {
     }
     #[doc = "compensation cell value register"]
     #[inline(always)]
-    pub const fn ccvr(self) -> crate::common::Reg<regs::Ccvr, crate::common::RW> {
+    pub const fn ccvr(self) -> crate::common::Reg<regs::Ccvr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "compensation cell code register"]
@@ -69,20 +69,25 @@ impl Syscfg {
     pub const fn cccr(self) -> crate::common::Reg<regs::Cccr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "RSS command register"]
+    #[doc = "RSS command register (not on STM32WBA2)"]
     #[inline(always)]
     pub const fn rsscmdr(self) -> crate::common::Reg<regs::Rsscmdr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
-    #[doc = "OTG_HS PHY register"]
+    #[doc = "OTG_HS PHY register (only on STM32WBA62/64/65)"]
     #[inline(always)]
     pub const fn otghsphycr(self) -> crate::common::Reg<regs::Otghsphycr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
     }
-    #[doc = "OTG_HS PHY tune register 2"]
+    #[doc = "OTG_HS PHY tune register 2 (only on STM32WBA62/64/65)"]
     #[inline(always)]
     pub const fn otghsphytuner2(self) -> crate::common::Reg<regs::Otghsphytuner2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x7cusize) as _) }
+    }
+    #[doc = "flash abort interrupt enable register (only on STM32WBA2)"]
+    #[inline(always)]
+    pub const fn faier(self) -> crate::common::Reg<regs::Faier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0110usize) as _) }
     }
 }
 pub mod regs {
@@ -115,26 +120,26 @@ pub mod regs {
         pub const fn set_pcc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
-        #[doc = "NMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
+        #[doc = "NMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
         #[must_use]
         #[inline(always)]
         pub const fn ncc2(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
+        #[doc = "NMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
         #[inline(always)]
         pub const fn set_ncc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
         }
-        #[doc = "PMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
+        #[doc = "PMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
         #[must_use]
         #[inline(always)]
         pub const fn pcc2(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
+        #[doc = "PMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set."]
         #[inline(always)]
         pub const fn set_pcc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
@@ -190,38 +195,38 @@ pub mod regs {
         #[doc = "VDD I/Os code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DD</sub>."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs1(&self) -> bool {
+        pub const fn cs1(&self) -> super::vals::Cs {
             let val = (self.0 >> 1usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "VDD I/Os code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DD</sub>."]
         #[inline(always)]
-        pub const fn set_cs1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_cs1(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
-        #[doc = "VDDIO2 I/Os compensation cell enable This bit enables the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
+        #[doc = "VDDIO2 I/Os (only on STM32WBA6) compensation cell enable This bit enables the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
         #[must_use]
         #[inline(always)]
         pub const fn en2(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "VDDIO2 I/Os compensation cell enable This bit enables the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
+        #[doc = "VDDIO2 I/Os (only on STM32WBA6) compensation cell enable This bit enables the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
         #[inline(always)]
         pub const fn set_en2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "VDDIO2 I/Os code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
+        #[doc = "VDDIO2 I/Os (only on STM32WBA6) code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs2(&self) -> bool {
+        pub const fn cs2(&self) -> super::vals::Cs {
             let val = (self.0 >> 3usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
-        #[doc = "VDDIO2 I/Os code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
+        #[doc = "VDDIO2 I/Os (only on STM32WBA6) code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>."]
         #[inline(always)]
-        pub const fn set_cs2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_cs2(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
         }
         #[doc = "VDD I/Os compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DD</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY1) is not set if the HSI clock is not enabled (HSION)."]
         #[must_use]
@@ -235,14 +240,14 @@ pub mod regs {
         pub const fn set_rdy1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "VDDIO2 I/Os compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DDIO2</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY2) is not set if the HSI clock is not enabled (HSION)."]
+        #[doc = "VDDIO2 I/Os (only on STM32WBA6) compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DDIO2</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY2) is not set if the HSI clock is not enabled (HSION)."]
         #[must_use]
         #[inline(always)]
         pub const fn rdy2(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "VDDIO2 I/Os compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DDIO2</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY2) is not set if the HSI clock is not enabled (HSION)."]
+        #[doc = "VDDIO2 I/Os (only on STM32WBA6) compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DDIO2</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY2) is not set if the HSI clock is not enabled (HSION)."]
         #[inline(always)]
         pub const fn set_rdy2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
@@ -272,7 +277,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cccsr {{ en1: {=bool:?}, cs1: {=bool:?}, en2: {=bool:?}, cs2: {=bool:?}, rdy1: {=bool:?}, rdy2: {=bool:?} }}",
+                "Cccsr {{ en1: {=bool:?}, cs1: {:?}, en2: {=bool:?}, cs2: {:?}, rdy1: {=bool:?}, rdy2: {=bool:?} }}",
                 self.en1(),
                 self.cs1(),
                 self.en2(),
@@ -311,26 +316,26 @@ pub mod regs {
         pub const fn set_pcv1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
-        #[doc = "NMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
+        #[doc = "NMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
         #[must_use]
         #[inline(always)]
         pub const fn ncv2(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
+        #[doc = "NMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
         #[inline(always)]
         pub const fn set_ncv2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
         }
-        #[doc = "PMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
+        #[doc = "PMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
         #[must_use]
         #[inline(always)]
         pub const fn pcv2(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
+        #[doc = "PMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset."]
         #[inline(always)]
         pub const fn set_pcv2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
@@ -371,77 +376,101 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr1(pub u32);
     impl Cfgr1 {
-        #[doc = "I/O analog switch voltage booster enable Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table�121 for setting."]
+        #[doc = "I/O analog switch voltage booster enable Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table 121 for setting."]
         #[must_use]
         #[inline(always)]
         pub const fn boosten(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "I/O analog switch voltage booster enable Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table�121 for setting."]
+        #[doc = "I/O analog switch voltage booster enable Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table 121 for setting."]
         #[inline(always)]
         pub const fn set_boosten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "GPIO analog switch control voltage selection Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table�121 for setting."]
+        #[doc = "GPIO analog switch control voltage selection Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table 121 for setting."]
         #[must_use]
         #[inline(always)]
         pub const fn anaswvdd(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "GPIO analog switch control voltage selection Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table�121 for setting."]
+        #[doc = "GPIO analog switch control voltage selection Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table 121 for setting."]
         #[inline(always)]
         pub const fn set_anaswvdd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Fast-mode Plus drive capability activation on PA6 This bit can be read and written only with secure access if PA6 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA6 when PA6 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOA SEC6."]
+        #[doc = "Fast-mode Plus drive capability activation on PA6 This bit can be read and written only with secure access if PA6 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA6 when PA6 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC6."]
         #[must_use]
         #[inline(always)]
         pub const fn pa6_fmp(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus drive capability activation on PA6 This bit can be read and written only with secure access if PA6 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA6 when PA6 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOA SEC6."]
+        #[doc = "Fast-mode Plus drive capability activation on PA6 This bit can be read and written only with secure access if PA6 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA6 when PA6 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC6."]
         #[inline(always)]
         pub const fn set_pa6_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Fast-mode Plus drive capability activation on PA7 This bit can be read and written only with secure access if PA7 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA7 when PA7 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOA SEC7."]
+        #[doc = "Fast-mode Plus drive capability activation on PA7 This bit can be read and written only with secure access if PA7 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA7 when PA7 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC7."]
         #[must_use]
         #[inline(always)]
         pub const fn pa7_fmp(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus drive capability activation on PA7 This bit can be read and written only with secure access if PA7 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA7 when PA7 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOA SEC7."]
+        #[doc = "Fast-mode Plus drive capability activation on PA7 This bit can be read and written only with secure access if PA7 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA7 when PA7 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC7."]
         #[inline(always)]
         pub const fn set_pa7_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Fast-mode Plus drive capability activation on PA15 This bit can be read and written only with secure access if PA15 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA15 when PA15 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOA SEC15."]
+        #[doc = "Fast-mode Plus drive capability activation on PA15 This bit can be read and written only with secure access if PA15 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA15 when PA15 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC15."]
         #[must_use]
         #[inline(always)]
         pub const fn pa15_fmp(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus drive capability activation on PA15 This bit can be read and written only with secure access if PA15 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA15 when PA15 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOA SEC15."]
+        #[doc = "Fast-mode Plus drive capability activation on PA15 This bit can be read and written only with secure access if PA15 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA15 when PA15 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC15."]
         #[inline(always)]
         pub const fn set_pa15_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Fast-mode Plus drive capability activation on PB3 This bit can be read and written only with secure access if PB3 is secure in GPIOB. This bit enables the Fast-mode Plus drive mode for PB3 when PB3 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOB SEC3."]
+        #[doc = "Fast-mode Plus drive capability activation on PB3 This bit can be read and written only with secure access if PB3 is secure in GPIOB. This bit enables the Fast-mode Plus drive mode for PB3 when PB3 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOB SEC3."]
         #[must_use]
         #[inline(always)]
         pub const fn pb3_fmp(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus drive capability activation on PB3 This bit can be read and written only with secure access if PB3 is secure in GPIOB. This bit enables the Fast-mode Plus drive mode for PB3 when PB3 is not used by I2C peripheral. This can be used to dive a LED for instance. Access can be protected by GPIOB SEC3."]
+        #[doc = "Fast-mode Plus drive capability activation on PB3 This bit can be read and written only with secure access if PB3 is secure in GPIOB. This bit enables the Fast-mode Plus drive mode for PB3 when PB3 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOB SEC3."]
         #[inline(always)]
         pub const fn set_pb3_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "RF_EXTPABYP1 signal inversion selection (only on STM32WBA2)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rf_extpabyp1_inv(&self) -> bool {
+            let val = (self.0 >> 30usize) & 0x01;
+            val != 0
+        }
+        #[doc = "RF_EXTPABYP1 signal inversion selection (only on STM32WBA2)"]
+        #[inline(always)]
+        pub const fn set_rf_extpabyp1_inv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+        }
+        #[doc = "RF_EXTPABYP2 signal inversion selection (only on STM32WBA2)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rf_extpabyp2_inv(&self) -> bool {
+            let val = (self.0 >> 31usize) & 0x01;
+            val != 0
+        }
+        #[doc = "RF_EXTPABYP2 signal inversion selection (only on STM32WBA2)"]
+        #[inline(always)]
+        pub const fn set_rf_extpabyp2_inv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Cfgr1 {
@@ -460,6 +489,8 @@ pub mod regs {
                 .field("pa7_fmp", &self.pa7_fmp())
                 .field("pa15_fmp", &self.pa15_fmp())
                 .field("pb3_fmp", &self.pb3_fmp())
+                .field("rf_extpabyp1_inv", &self.rf_extpabyp1_inv())
+                .field("rf_extpabyp2_inv", &self.rf_extpabyp2_inv())
                 .finish()
         }
     }
@@ -468,13 +499,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr1 {{ boosten: {=bool:?}, anaswvdd: {=bool:?}, pa6_fmp: {=bool:?}, pa7_fmp: {=bool:?}, pa15_fmp: {=bool:?}, pb3_fmp: {=bool:?} }}",
+                "Cfgr1 {{ boosten: {=bool:?}, anaswvdd: {=bool:?}, pa6_fmp: {=bool:?}, pa7_fmp: {=bool:?}, pa15_fmp: {=bool:?}, pb3_fmp: {=bool:?}, rf_extpabyp1_inv: {=bool:?}, rf_extpabyp2_inv: {=bool:?} }}",
                 self.boosten(),
                 self.anaswvdd(),
                 self.pa6_fmp(),
                 self.pa7_fmp(),
                 self.pa15_fmp(),
-                self.pb3_fmp()
+                self.pb3_fmp(),
+                self.rf_extpabyp1_inv(),
+                self.rf_extpabyp2_inv()
             )
         }
     }
@@ -623,8 +656,8 @@ in the PWR register."]
     #[doc = "CPU secure lock register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Cslockr(pub u32);
-    impl Cslockr {
+    pub struct Cslckr(pub u32);
+    impl Cslckr {
         #[doc = "VTOR_S register and AIRCR register bits lock This bit is set by software and cleared only by a system reset. When set, it disables write access to VTOR_S register, PRIS and BFHFNMINS bits in the AIRCR register."]
         #[must_use]
         #[inline(always)]
@@ -662,16 +695,16 @@ in the PWR register."]
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
     }
-    impl Default for Cslockr {
+    impl Default for Cslckr {
         #[inline(always)]
-        fn default() -> Cslockr {
-            Cslockr(0)
+        fn default() -> Cslckr {
+            Cslckr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cslockr {
+    impl core::fmt::Debug for Cslckr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cslockr")
+            f.debug_struct("Cslckr")
                 .field("locksvtaircr", &self.locksvtaircr())
                 .field("locksmpu", &self.locksmpu())
                 .field("locksau", &self.locksau())
@@ -679,14 +712,308 @@ in the PWR register."]
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Cslockr {
+    impl defmt::Format for Cslckr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cslockr {{ locksvtaircr: {=bool:?}, locksmpu: {=bool:?}, locksau: {=bool:?} }}",
+                "Cslckr {{ locksvtaircr: {=bool:?}, locksmpu: {=bool:?}, locksau: {=bool:?} }}",
                 self.locksvtaircr(),
                 self.locksmpu(),
                 self.locksau()
+            )
+        }
+    }
+    #[doc = "flash abort interrupt enable register (only on STM32WBA2)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Faier(pub u32);
+    impl Faier {
+        #[doc = "Enable EXTI16 PVD interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvd(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable EXTI16 PVD interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_pvd(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Enable EXTI2 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn exti2(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable EXTI2 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_exti2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Enable EXTI3 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn exti3(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable EXTI3 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_exti3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "Enable EXTI4 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn exti4(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable EXTI4 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_exti4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Enable EXTI5 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn exti5(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable EXTI5 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_exti5(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Enable LPDMA_CH0 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpdma_ch0(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable LPDMA_CH0 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_lpdma_ch0(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "Enable LPDMA_CH1 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpdma_ch1(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable LPDMA_CH1 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_lpdma_ch1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
+        #[doc = "Enable LPDMA_CH2 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpdma_ch2(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable LPDMA_CH2 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_lpdma_ch2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+        #[doc = "Enable LPDMA_CH3 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpdma_ch3(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable LPDMA_CH3 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_lpdma_ch3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "Enable I2C1_EV interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c1_ev(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable I2C1_EV interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_i2c1_ev(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
+        #[doc = "Enable USART1 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn usart1(&self) -> bool {
+            let val = (self.0 >> 11usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable USART1 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_usart1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        }
+        #[doc = "Enable LPUART1 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpuart1(&self) -> bool {
+            let val = (self.0 >> 13usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable LPUART1 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_lpuart1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+        }
+        #[doc = "Enable I2C3_EV interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c3_ev(&self) -> bool {
+            let val = (self.0 >> 14usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable I2C3_EV interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_i2c3_ev(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+        }
+        #[doc = "Enable SAI1 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sai1(&self) -> bool {
+            let val = (self.0 >> 15usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable SAI1 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_sai1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        }
+        #[doc = "Enable SPI3 interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn spi3(&self) -> bool {
+            let val = (self.0 >> 16usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable SPI3 interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_spi3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        }
+        #[doc = "Enable RADIO interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn radio(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable RADIO interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_radio(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
+        #[doc = "Enable PWR WKUP interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn wkup(&self) -> bool {
+            let val = (self.0 >> 19usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable PWR WKUP interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_wkup(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "Enable PWR WKUP secure interrupt to abort flash operation"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn wkup_s(&self) -> bool {
+            let val = (self.0 >> 20usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable PWR WKUP secure interrupt to abort flash operation"]
+        #[inline(always)]
+        pub const fn set_wkup_s(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        }
+        #[doc = "Enable USB interrupt to abort flash operation (not on STM32WBA23)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn usb(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable USB interrupt to abort flash operation (not on STM32WBA23)"]
+        #[inline(always)]
+        pub const fn set_usb(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        }
+    }
+    impl Default for Faier {
+        #[inline(always)]
+        fn default() -> Faier {
+            Faier(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Faier {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Faier")
+                .field("pvd", &self.pvd())
+                .field("exti2", &self.exti2())
+                .field("exti3", &self.exti3())
+                .field("exti4", &self.exti4())
+                .field("exti5", &self.exti5())
+                .field("lpdma_ch0", &self.lpdma_ch0())
+                .field("lpdma_ch1", &self.lpdma_ch1())
+                .field("lpdma_ch2", &self.lpdma_ch2())
+                .field("lpdma_ch3", &self.lpdma_ch3())
+                .field("i2c1_ev", &self.i2c1_ev())
+                .field("usart1", &self.usart1())
+                .field("lpuart1", &self.lpuart1())
+                .field("i2c3_ev", &self.i2c3_ev())
+                .field("sai1", &self.sai1())
+                .field("spi3", &self.spi3())
+                .field("radio", &self.radio())
+                .field("wkup", &self.wkup())
+                .field("wkup_s", &self.wkup_s())
+                .field("usb", &self.usb())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Faier {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Faier {{ pvd: {=bool:?}, exti2: {=bool:?}, exti3: {=bool:?}, exti4: {=bool:?}, exti5: {=bool:?}, lpdma_ch0: {=bool:?}, lpdma_ch1: {=bool:?}, lpdma_ch2: {=bool:?}, lpdma_ch3: {=bool:?}, i2c1_ev: {=bool:?}, usart1: {=bool:?}, lpuart1: {=bool:?}, i2c3_ev: {=bool:?}, sai1: {=bool:?}, spi3: {=bool:?}, radio: {=bool:?}, wkup: {=bool:?}, wkup_s: {=bool:?}, usb: {=bool:?} }}",
+                self.pvd(),
+                self.exti2(),
+                self.exti3(),
+                self.exti4(),
+                self.exti5(),
+                self.lpdma_ch0(),
+                self.lpdma_ch1(),
+                self.lpdma_ch2(),
+                self.lpdma_ch3(),
+                self.i2c1_ev(),
+                self.usart1(),
+                self.lpuart1(),
+                self.i2c3_ev(),
+                self.sai1(),
+                self.spi3(),
+                self.radio(),
+                self.wkup(),
+                self.wkup_s(),
+                self.usb()
             )
         }
     }
@@ -731,26 +1058,26 @@ in the PWR register."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Mesr(pub u32);
     impl Mesr {
-        #[doc = "Device memories erase status This bit is set by hardware when SRAM2, ICACHE, PKA SRAM erase is completed after power-on reset or tamper detection (refer to Section�75: Tamper and backup registers (TAMP) for more details). This bit is not reset by system reset and is cleared by software by writing 1 to it."]
+        #[doc = "Device memories erase status This bit is set by hardware when SRAM2, ICACHE, PKA SRAM erase is completed after power-on reset or tamper detection (refer to Section 75: Tamper and backup registers (TAMP) for more details). This bit is not reset by system reset and is cleared by software by writing 1 to it."]
         #[must_use]
         #[inline(always)]
         pub const fn mclr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Device memories erase status This bit is set by hardware when SRAM2, ICACHE, PKA SRAM erase is completed after power-on reset or tamper detection (refer to Section�75: Tamper and backup registers (TAMP) for more details). This bit is not reset by system reset and is cleared by software by writing 1 to it."]
+        #[doc = "Device memories erase status This bit is set by hardware when SRAM2, ICACHE, PKA SRAM erase is completed after power-on reset or tamper detection (refer to Section 75: Tamper and backup registers (TAMP) for more details). This bit is not reset by system reset and is cleared by software by writing 1 to it."]
         #[inline(always)]
         pub const fn set_mclr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "ICACHE and PKA SRAM erase status This bit is set by hardware when ICACHE and PKA SRAM erase is completed after potential tamper detection (refer to Section�75: Tamper and backup registers (TAMP) for more details). This bit is cleared by software by writing 1 to it."]
+        #[doc = "ICACHE and PKA SRAM erase status This bit is set by hardware when ICACHE and PKA SRAM erase is completed after potential tamper detection (refer to Section 75: Tamper and backup registers (TAMP) for more details). This bit is cleared by software by writing 1 to it."]
         #[must_use]
         #[inline(always)]
         pub const fn ipmee(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "ICACHE and PKA SRAM erase status This bit is set by hardware when ICACHE and PKA SRAM erase is completed after potential tamper detection (refer to Section�75: Tamper and backup registers (TAMP) for more details). This bit is cleared by software by writing 1 to it."]
+        #[doc = "ICACHE and PKA SRAM erase status This bit is set by hardware when ICACHE and PKA SRAM erase is completed after potential tamper detection (refer to Section 75: Tamper and backup registers (TAMP) for more details). This bit is cleared by software by writing 1 to it."]
         #[inline(always)]
         pub const fn set_ipmee(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
@@ -860,38 +1187,38 @@ in the PWR register."]
         #[doc = "Disconnect threshold adjustment"]
         #[must_use]
         #[inline(always)]
-        pub const fn compdistune(&self) -> u8 {
+        pub const fn compdistune(&self) -> super::vals::Compdistune {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Compdistune::from_bits(val as u8)
         }
         #[doc = "Disconnect threshold adjustment"]
         #[inline(always)]
-        pub const fn set_compdistune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_compdistune(&mut self, val: super::vals::Compdistune) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Squelch threshold adjustment"]
         #[must_use]
         #[inline(always)]
-        pub const fn sqrxtune(&self) -> u8 {
+        pub const fn sqrxtune(&self) -> super::vals::Sqrxtune {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Sqrxtune::from_bits(val as u8)
         }
         #[doc = "Squelch threshold adjustment"]
         #[inline(always)]
-        pub const fn set_sqrxtune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_sqrxtune(&mut self, val: super::vals::Sqrxtune) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "HS transmitter preemphasis current control"]
         #[must_use]
         #[inline(always)]
-        pub const fn txpreempamptune(&self) -> u8 {
+        pub const fn txpreempamptune(&self) -> super::vals::Txpreempamptune {
             let val = (self.0 >> 13usize) & 0x03;
-            val as u8
+            super::vals::Txpreempamptune::from_bits(val as u8)
         }
         #[doc = "HS transmitter preemphasis current control"]
         #[inline(always)]
-        pub const fn set_txpreempamptune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 13usize)) | (((val as u32) & 0x03) << 13usize);
+        pub const fn set_txpreempamptune(&mut self, val: super::vals::Txpreempamptune) {
+            self.0 = (self.0 & !(0x03 << 13usize)) | (((val.to_bits() as u32) & 0x03) << 13usize);
         }
     }
     impl Default for Otghsphytuner2 {
@@ -915,7 +1242,7 @@ in the PWR register."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Otghsphytuner2 {{ compdistune: {=u8:?}, sqrxtune: {=u8:?}, txpreempamptune: {=u8:?} }}",
+                "Otghsphytuner2 {{ compdistune: {:?}, sqrxtune: {:?}, txpreempamptune: {:?} }}",
                 self.compdistune(),
                 self.sqrxtune(),
                 self.txpreempamptune()
@@ -1034,8 +1361,153 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Usbrefcksel {
+    pub enum Compdistune {
         _RESERVED_0 = 0x0,
+        #[doc = "0% (default value)"]
+        ZeroPercent = 0x01,
+        #[doc = "+5.9% (recommended value)"]
+        Plus5_9percent = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Compdistune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Compdistune {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Compdistune {
+        #[inline(always)]
+        fn from(val: u8) -> Compdistune {
+            Compdistune::from_bits(val)
+        }
+    }
+    impl From<Compdistune> for u8 {
+        #[inline(always)]
+        fn from(val: Compdistune) -> u8 {
+            Compdistune::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cs {
+        #[doc = "I/O code from the cell (available in SYSCFG_CCVR)"]
+        Cell = 0x0,
+        #[doc = "I/O code from SYSCFG_CCCR"]
+        Software = 0x01,
+    }
+    impl Cs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cs {
+        #[inline(always)]
+        fn from(val: u8) -> Cs {
+            Cs::from_bits(val)
+        }
+    }
+    impl From<Cs> for u8 {
+        #[inline(always)]
+        fn from(val: Cs) -> u8 {
+            Cs::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sqrxtune {
+        #[doc = "+15% (recommended value)"]
+        Plus15percent = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "0% (default value)"]
+        ZeroPercent = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Sqrxtune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sqrxtune {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sqrxtune {
+        #[inline(always)]
+        fn from(val: u8) -> Sqrxtune {
+            Sqrxtune::from_bits(val)
+        }
+    }
+    impl From<Sqrxtune> for u8 {
+        #[inline(always)]
+        fn from(val: Sqrxtune) -> u8 {
+            Sqrxtune::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Txpreempamptune {
+        #[doc = "HS transmitter preemphasis circuit disabled"]
+        Disable = 0x0,
+        #[doc = "HS transmitter preemphasis circuit sources 1x preemphasis current"]
+        X1 = 0x01,
+        #[doc = "HS transmitter preemphasis circuit sources 2x preemphasis current"]
+        X2 = 0x02,
+        #[doc = "HS transmitter preemphasis circuit sources 3x preemphasis current"]
+        X3 = 0x03,
+    }
+    impl Txpreempamptune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Txpreempamptune {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Txpreempamptune {
+        #[inline(always)]
+        fn from(val: u8) -> Txpreempamptune {
+            Txpreempamptune::from_bits(val)
+        }
+    }
+    impl From<Txpreempamptune> for u8 {
+        #[inline(always)]
+        fn from(val: Txpreempamptune) -> u8 {
+            Txpreempamptune::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Usbrefcksel {
+        #[doc = "No clock"]
+        Disable = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 16 MHz."]
@@ -1046,9 +1518,9 @@ pub mod vals {
         _RESERVED_7 = 0x07,
         #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 19.2 MHz."]
         Mhz19_2 = 0x08,
-        #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 20MHz."]
+        #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 20 MHz."]
         Mhz20 = 0x09,
-        #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 24 MHz (default after reset)."]
+        #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 24 MHz."]
         Mhz24 = 0x0a,
         #[doc = "The kernel clock frequency provided to the OTG_HS PHY is 32 MHz."]
         Mhz32 = 0x0b,

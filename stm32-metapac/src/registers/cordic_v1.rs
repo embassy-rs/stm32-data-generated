@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "dmaren",
-                description: Some("Enable DMA wread channel."),
+                description: Some("Enable DMA read channel."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                 bit_size: 1,
                 array: None,

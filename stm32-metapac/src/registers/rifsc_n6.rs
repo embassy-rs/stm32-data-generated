@@ -25,7 +25,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Cfgr"),
+                    fieldset: Some("RiscSeccfgr"),
                 }),
             },
             BlockItem {
@@ -36,7 +36,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Cfgr"),
+                    fieldset: Some("RiscPrivcfgr"),
                 }),
             },
             BlockItem {
@@ -47,7 +47,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Cfgr"),
+                    fieldset: Some("RiscRcfglockr"),
                 }),
             },
             BlockItem {
@@ -80,20 +80,22 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Cfgr"),
+                    fieldset: Some("Ppsr"),
                 }),
             },
         ],
     }],
     fieldsets: &[
         FieldSet {
-            name: "Cfgr",
+            name: "Ppsr",
             extends: None,
-            description: Some("RIFSC configuration register for 32 peripherals."),
+            description: Some("RIFSC peripheral protection status register."),
             bit_size: 32,
             fields: &[Field {
-                name: "cfg",
-                description: Some("Configuration bit for peripheral N."),
+                name: "ppen",
+                description: Some(
+                    "Peripheral protection enable for peripheral {n + 32 * x}. 0 = SEC/PRIV/RLOCK bits not present, 1 = present.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -108,7 +110,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "mcid",
-                    description: Some("Master compartment ID."),
+                    description: Some("Master compartment ID. Cannot be written with 0x7 (write is ignored)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -126,14 +128,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "mpriv",
                     description: Some("Master privilege attribute."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "mlock",
-                    description: Some("Master lock. When set, this master attribute register cannot be modified."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -175,6 +169,48 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "RiscPrivcfgr",
+            extends: None,
+            description: Some("RIFSC RISC slave privilege configuration register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "priv_",
+                description: Some("Privileged-only access for peripheral {n + 32 * x}."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "RiscRcfglockr",
+            extends: None,
+            description: Some("RIFSC RISC slave resource configuration lock register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "rlock",
+                description: Some("Resource configuration lock for peripheral {n + 32 * x}."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "RiscSeccfgr",
+            extends: None,
+            description: Some("RIFSC RISC slave security configuration register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "sec",
+                description: Some("Secure-only access for peripheral {n + 32 * x}."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
                 enumm: None,
             }],
         },

@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Debug support"]
+#[doc = "Microcontroller debug unit"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Dbgmcu {
     ptr: *mut u8,
@@ -19,133 +19,145 @@ impl Dbgmcu {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "MCU Device ID Code Register"]
+    #[doc = "DBGMCU identity code register"]
     #[inline(always)]
     pub const fn idcode(self) -> crate::common::Reg<regs::Idcode, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Debug MCU Configuration Register"]
+    #[doc = "DBGMCU configuration register"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "APB1 Low Freeze Register CPU1"]
+    #[doc = "DBGMCU CPU1 APB1 peripheral freeze register 1"]
     #[inline(always)]
     pub const fn apb1fzr1(self) -> crate::common::Reg<regs::Apb1fzr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
-    #[doc = "APB1 Low Freeze Register CPU2"]
+    #[doc = "DBGMCU CPU2 APB1 peripheral freeze register 1 (not on single-core STM32WLE)"]
     #[inline(always)]
-    pub const fn c2ap_b1fzr1(self) -> crate::common::Reg<regs::C2apB1fzr1, crate::common::RW> {
+    pub const fn c2apb1fzr1(self) -> crate::common::Reg<regs::C2apb1fzr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "APB1 High Freeze Register CPU1"]
+    #[doc = "DBGMCU CPU1 APB1 peripheral freeze register 2"]
     #[inline(always)]
     pub const fn apb1fzr2(self) -> crate::common::Reg<regs::Apb1fzr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
-    #[doc = "APB1 High Freeze Register CPU2"]
+    #[doc = "DBGMCU CPU2 APB1 peripheral freeze register 2 (not on single-core STM32WLE)"]
     #[inline(always)]
-    pub const fn c2apb1fzr2(self) -> crate::common::Reg<regs::C2apb1fzr2, crate::common::RW> {
+    pub const fn c2apb1fzr2(self) -> crate::common::Reg<regs::Apb1fzr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "APB2 Freeze Register CPU2"]
-    #[inline(always)]
-    pub const fn c2apb2fzr(self) -> crate::common::Reg<regs::C2apb2fzr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
-    }
-    #[doc = "APB2 Freeze Register CPU1"]
+    #[doc = "DBGMCU CPU1 APB2 peripheral freeze register"]
     #[inline(always)]
     pub const fn apb2fzr(self) -> crate::common::Reg<regs::Apb2fzr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
+    #[doc = "DBGMCU CPU2 APB2 peripheral freeze register (not on single-core STM32WLE)"]
+    #[inline(always)]
+    pub const fn c2apb2fzr(self) -> crate::common::Reg<regs::Apb2fzr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
+    }
 }
 pub mod regs {
-    #[doc = "APB1 Low Freeze Register CPU1"]
+    #[doc = "DBGMCU CPU1 APB1 peripheral freeze register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1fzr1(pub u32);
     impl Apb1fzr1 {
-        #[doc = "Debug Timer 2 stopped when Core is halted"]
+        #[doc = "TIM2 stop in CPU1 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Timer 2 stopped when Core is halted"]
+        #[doc = "TIM2 stop in CPU1 debug"]
         #[inline(always)]
         pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "RTC counter stopped when core is halted"]
+        #[doc = "RTC stop in CPU1 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "RTC counter stopped when core is halted"]
+        #[doc = "RTC stop in CPU1 debug"]
         #[inline(always)]
         pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "WWDG counter stopped when core is halted"]
+        #[doc = "WWDG stop in CPU1 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn wwdg(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "WWDG counter stopped when core is halted"]
+        #[doc = "WWDG stop in CPU1 debug"]
         #[inline(always)]
         pub const fn set_wwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "IWDG counter stopped when core is halted"]
+        #[doc = "IWDG stop in CPU1 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG counter stopped when core is halted"]
+        #[doc = "IWDG stop in CPU1 debug"]
         #[inline(always)]
         pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Debug I2C1 SMBUS timeout stopped when Core is halted"]
+        #[doc = "I2C1 SMBUS timeout stop in CPU1 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c1(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug I2C1 SMBUS timeout stopped when Core is halted"]
+        #[doc = "I2C1 SMBUS timeout stop in CPU1 debug"]
         #[inline(always)]
         pub const fn set_i2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Debug I2C3 SMBUS timeout stopped when core is halted"]
+        #[doc = "I2C2 SMBUS timeout stop in CPU1 debug (only on STM32WL)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c2(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C2 SMBUS timeout stop in CPU1 debug (only on STM32WL)"]
+        #[inline(always)]
+        pub const fn set_i2c2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+        #[doc = "I2C3 SMBUS timeout stop in CPU1 debug (only on STM32WB55/35 and STM32WL)"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c3(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug I2C3 SMBUS timeout stopped when core is halted"]
+        #[doc = "I2C3 SMBUS timeout stop in CPU1 debug (only on STM32WB55/35 and STM32WL)"]
         #[inline(always)]
         pub const fn set_i2c3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "Debug LPTIM1 stopped when Core is halted"]
+        #[doc = "LPTIM1 stop in CPU1 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn lptim1(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug LPTIM1 stopped when Core is halted"]
+        #[doc = "LPTIM1 stop in CPU1 debug"]
         #[inline(always)]
         pub const fn set_lptim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -166,6 +178,7 @@ pub mod regs {
                 .field("wwdg", &self.wwdg())
                 .field("iwdg", &self.iwdg())
                 .field("i2c1", &self.i2c1())
+                .field("i2c2", &self.i2c2())
                 .field("i2c3", &self.i2c3())
                 .field("lptim1", &self.lptim1())
                 .finish()
@@ -176,33 +189,46 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1fzr1 {{ tim2: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c3: {=bool:?}, lptim1: {=bool:?} }}",
+                "Apb1fzr1 {{ tim2: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, i2c3: {=bool:?}, lptim1: {=bool:?} }}",
                 self.tim2(),
                 self.rtc(),
                 self.wwdg(),
                 self.iwdg(),
                 self.i2c1(),
+                self.i2c2(),
                 self.i2c3(),
                 self.lptim1()
             )
         }
     }
-    #[doc = "APB1 High Freeze Register CPU1"]
+    #[doc = "DBGMCU APB1 peripheral freeze register 2 (CPU1 and CPU2 copies have the same layout)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1fzr2(pub u32);
     impl Apb1fzr2 {
-        #[doc = "LPTIM2 counter stopped when core is halted"]
+        #[doc = "LPTIM2 stop in debug"]
         #[must_use]
         #[inline(always)]
         pub const fn lptim2(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "LPTIM2 counter stopped when core is halted"]
+        #[doc = "LPTIM2 stop in debug"]
         #[inline(always)]
         pub const fn set_lptim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "LPTIM3 stop in debug (only on STM32WL)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lptim3(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "LPTIM3 stop in debug (only on STM32WL)"]
+        #[inline(always)]
+        pub const fn set_lptim3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Apb1fzr2 {
@@ -214,52 +240,60 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Apb1fzr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Apb1fzr2").field("lptim2", &self.lptim2()).finish()
+            f.debug_struct("Apb1fzr2")
+                .field("lptim2", &self.lptim2())
+                .field("lptim3", &self.lptim3())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Apb1fzr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Apb1fzr2 {{ lptim2: {=bool:?} }}", self.lptim2())
+            defmt::write!(
+                f,
+                "Apb1fzr2 {{ lptim2: {=bool:?}, lptim3: {=bool:?} }}",
+                self.lptim2(),
+                self.lptim3()
+            )
         }
     }
-    #[doc = "APB2 Freeze Register CPU1"]
+    #[doc = "DBGMCU APB2 peripheral freeze register (CPU1 and CPU2 copies have the same layout)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2fzr(pub u32);
     impl Apb2fzr {
-        #[doc = "TIM1 counter stopped when core is halted"]
+        #[doc = "TIM1 stop in debug"]
         #[must_use]
         #[inline(always)]
         pub const fn tim1(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM1 counter stopped when core is halted"]
+        #[doc = "TIM1 stop in debug"]
         #[inline(always)]
         pub const fn set_tim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "TIM16 counter stopped when core is halted"]
+        #[doc = "TIM16 stop in debug (not on STM32WB15/10)"]
         #[must_use]
         #[inline(always)]
         pub const fn tim16(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM16 counter stopped when core is halted"]
+        #[doc = "TIM16 stop in debug (not on STM32WB15/10)"]
         #[inline(always)]
         pub const fn set_tim16(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "TIM17 counter stopped when core is halted"]
+        #[doc = "TIM17 stop in debug (not on STM32WB15/10)"]
         #[must_use]
         #[inline(always)]
         pub const fn tim17(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM17 counter stopped when core is halted"]
+        #[doc = "TIM17 stop in debug (not on STM32WB15/10)"]
         #[inline(always)]
         pub const fn set_tim17(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
@@ -293,285 +327,193 @@ pub mod regs {
             )
         }
     }
-    #[doc = "APB1 Low Freeze Register CPU2"]
+    #[doc = "DBGMCU CPU2 APB1 peripheral freeze register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct C2apB1fzr1(pub u32);
-    impl C2apB1fzr1 {
-        #[doc = "LPTIM2 counter stopped when core is halted"]
+    pub struct C2apb1fzr1(pub u32);
+    impl C2apb1fzr1 {
+        #[doc = "TIM2 stop in CPU2 debug"]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim2(&self) -> bool {
+        pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "LPTIM2 counter stopped when core is halted"]
+        #[doc = "TIM2 stop in CPU2 debug"]
         #[inline(always)]
-        pub const fn set_lptim2(&mut self, val: bool) {
+        pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "RTC counter stopped when core is halted"]
+        #[doc = "RTC stop in CPU2 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "RTC counter stopped when core is halted"]
+        #[doc = "RTC stop in CPU2 debug"]
         #[inline(always)]
         pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "IWDG stopped when core is halted"]
+        #[doc = "IWDG stop in CPU2 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG stopped when core is halted"]
+        #[doc = "IWDG stop in CPU2 debug"]
         #[inline(always)]
         pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "I2C1 SMBUS timeout stopped when core is halted"]
+        #[doc = "I2C1 SMBUS timeout stop in CPU2 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c1(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C1 SMBUS timeout stopped when core is halted"]
+        #[doc = "I2C1 SMBUS timeout stop in CPU2 debug"]
         #[inline(always)]
         pub const fn set_i2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "I2C3 SMBUS timeout stopped when core is halted"]
+        #[doc = "I2C2 SMBUS timeout stop in CPU2 debug (only on STM32WL)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c2(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C2 SMBUS timeout stop in CPU2 debug (only on STM32WL)"]
+        #[inline(always)]
+        pub const fn set_i2c2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+        #[doc = "I2C3 SMBUS timeout stop in CPU2 debug (only on STM32WB55/35 and STM32WL)"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c3(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C3 SMBUS timeout stopped when core is halted"]
+        #[doc = "I2C3 SMBUS timeout stop in CPU2 debug (only on STM32WB55/35 and STM32WL)"]
         #[inline(always)]
         pub const fn set_i2c3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "LPTIM1 counter stopped when core is halted"]
+        #[doc = "LPTIM1 stop in CPU2 debug"]
         #[must_use]
         #[inline(always)]
         pub const fn lptim1(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "LPTIM1 counter stopped when core is halted"]
+        #[doc = "LPTIM1 stop in CPU2 debug"]
         #[inline(always)]
         pub const fn set_lptim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for C2apB1fzr1 {
+    impl Default for C2apb1fzr1 {
         #[inline(always)]
-        fn default() -> C2apB1fzr1 {
-            C2apB1fzr1(0)
+        fn default() -> C2apb1fzr1 {
+            C2apb1fzr1(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for C2apB1fzr1 {
+    impl core::fmt::Debug for C2apb1fzr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("C2apB1fzr1")
-                .field("lptim2", &self.lptim2())
+            f.debug_struct("C2apb1fzr1")
+                .field("tim2", &self.tim2())
                 .field("rtc", &self.rtc())
                 .field("iwdg", &self.iwdg())
                 .field("i2c1", &self.i2c1())
+                .field("i2c2", &self.i2c2())
                 .field("i2c3", &self.i2c3())
                 .field("lptim1", &self.lptim1())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for C2apB1fzr1 {
+    impl defmt::Format for C2apb1fzr1 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "C2apB1fzr1 {{ lptim2: {=bool:?}, rtc: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c3: {=bool:?}, lptim1: {=bool:?} }}",
-                self.lptim2(),
+                "C2apb1fzr1 {{ tim2: {=bool:?}, rtc: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, i2c3: {=bool:?}, lptim1: {=bool:?} }}",
+                self.tim2(),
                 self.rtc(),
                 self.iwdg(),
                 self.i2c1(),
+                self.i2c2(),
                 self.i2c3(),
                 self.lptim1()
             )
         }
     }
-    #[doc = "APB1 High Freeze Register CPU2"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct C2apb1fzr2(pub u32);
-    impl C2apb1fzr2 {
-        #[doc = "LPTIM2 counter stopped when core is halted"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lptim2(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LPTIM2 counter stopped when core is halted"]
-        #[inline(always)]
-        pub const fn set_lptim2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-    }
-    impl Default for C2apb1fzr2 {
-        #[inline(always)]
-        fn default() -> C2apb1fzr2 {
-            C2apb1fzr2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for C2apb1fzr2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("C2apb1fzr2").field("lptim2", &self.lptim2()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for C2apb1fzr2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "C2apb1fzr2 {{ lptim2: {=bool:?} }}", self.lptim2())
-        }
-    }
-    #[doc = "APB2 Freeze Register CPU2"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct C2apb2fzr(pub u32);
-    impl C2apb2fzr {
-        #[doc = "TIM1 counter stopped when core is halted"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim1(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM1 counter stopped when core is halted"]
-        #[inline(always)]
-        pub const fn set_tim1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "TIM16 counter stopped when core is halted"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim16(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM16 counter stopped when core is halted"]
-        #[inline(always)]
-        pub const fn set_tim16(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "TIM17 counter stopped when core is halted"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim17(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM17 counter stopped when core is halted"]
-        #[inline(always)]
-        pub const fn set_tim17(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-    }
-    impl Default for C2apb2fzr {
-        #[inline(always)]
-        fn default() -> C2apb2fzr {
-            C2apb2fzr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for C2apb2fzr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("C2apb2fzr")
-                .field("tim1", &self.tim1())
-                .field("tim16", &self.tim16())
-                .field("tim17", &self.tim17())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for C2apb2fzr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "C2apb2fzr {{ tim1: {=bool:?}, tim16: {=bool:?}, tim17: {=bool:?} }}",
-                self.tim1(),
-                self.tim16(),
-                self.tim17()
-            )
-        }
-    }
-    #[doc = "Debug MCU Configuration Register"]
+    #[doc = "DBGMCU configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Debug Sleep Mode"]
+        #[doc = "Allow debug of the CPU1 in Sleep mode, no influence on CPU2 operation"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_sleep(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Sleep Mode"]
+        #[doc = "Allow debug of the CPU1 in Sleep mode, no influence on CPU2 operation"]
         #[inline(always)]
         pub const fn set_dbg_sleep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Debug Stop Mode"]
+        #[doc = "Allow debug of the CPU1 in Stop mode, no influence on CPU2 operation"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_stop(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Stop Mode"]
+        #[doc = "Allow debug of the CPU1 in Stop mode, no influence on CPU2 operation"]
         #[inline(always)]
         pub const fn set_dbg_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Debug Standby Mode"]
+        #[doc = "Allow debug of the CPU1 in Standby and Shutdown modes, no influence on CPU2 operation"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_standby(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Standby Mode"]
+        #[doc = "Allow debug of the CPU1 in Standby and Shutdown modes, no influence on CPU2 operation"]
         #[inline(always)]
         pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Trace port and clock enable"]
+        #[doc = "Trace port and clock enable (only on STM32WB)"]
         #[must_use]
         #[inline(always)]
         pub const fn trace_ioen(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Trace port and clock enable"]
+        #[doc = "Trace port and clock enable (only on STM32WB)"]
         #[inline(always)]
         pub const fn set_trace_ioen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "External trigger output enable"]
+        #[doc = "External trigger output enable: direction of the TRIG_INOUT pin. 0: input (TRGIN). 1: output (TRGOUT). Only on STM32WB."]
         #[must_use]
         #[inline(always)]
         pub const fn trgoen(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "External trigger output enable"]
+        #[doc = "External trigger output enable: direction of the TRIG_INOUT pin. 0: input (TRGIN). 1: output (TRGOUT). Only on STM32WB."]
         #[inline(always)]
         pub const fn set_trgoen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
@@ -609,31 +551,31 @@ pub mod regs {
             )
         }
     }
-    #[doc = "MCU Device ID Code Register"]
+    #[doc = "DBGMCU identity code register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Idcode(pub u32);
     impl Idcode {
-        #[doc = "Device Identifier"]
+        #[doc = "Device identifier"]
         #[must_use]
         #[inline(always)]
         pub const fn dev_id(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "Device Identifier"]
+        #[doc = "Device identifier"]
         #[inline(always)]
         pub const fn set_dev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "Revision Identifier"]
+        #[doc = "Revision identifier"]
         #[must_use]
         #[inline(always)]
         pub const fn rev_id(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Revision Identifier"]
+        #[doc = "Revision identifier"]
         #[inline(always)]
         pub const fn set_rev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);

@@ -34,7 +34,7 @@ impl Crc {
     pub const fn dr8(self) -> crate::common::Reg<u8, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Independent Data register"]
+    #[doc = "Independent Data register (8-bit on STM32F07x/F09x, F3 except F334, F7, L0, L4 and L4+)"]
     #[inline(always)]
     pub const fn idr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }

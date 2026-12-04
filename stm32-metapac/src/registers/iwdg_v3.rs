@@ -12,7 +12,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Kr"),
                 }),
@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ewcr",
-                description: Some("IWDG early wakeup interrupt register."),
+                description: Some("Early wakeup interrupt register"),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -78,14 +78,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ewcr",
             extends: None,
-            description: Some("IWDG early wakeup interrupt register."),
+            description: Some("Early wakeup interrupt register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ewit",
-                    description: Some(
-                        "Watchdog counter window value These bits are write access protected (see ). They are written by software to define at which position of the IWDCNT down-counter the early wakeup interrupt must be generated. The early interrupt is generated when the IWDCNT is lower or equal to EWIT[11:0] - 1. EWIT[11:0] must be bigger than 1. An interrupt is generated only if EWIE = 1. The EWU bit in the must be reset to be able to change the reload value. Note: Reading this register returns the Early wakeup comparator value and the Interrupt enable bit from the VDD voltage domain. This value may not be up to date/valid if a write operation to this register is ongoing, hence the value read from this register is valid only when the EWU bit in the is reset.",
-                    ),
+                    description: Some("Watchdog counter early wakeup interrupt value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -93,9 +91,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewic",
-                    description: Some(
-                        "Watchdog early interrupt acknowledge The software must write a 1 into this bit in order to acknowledge the early wakeup interrupt and to clear the EWIF flag. Writing 0 has not effect, reading this flag returns a 0.",
-                    ),
+                    description: Some("Watchdog early interrupt acknowledge"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -103,9 +99,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewie",
-                    description: Some(
-                        "Watchdog early interrupt enable Set and reset by software. The EWU bit in the must be reset to be able to change the value of this bit.",
-                    ),
+                    description: Some("Watchdog early interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -187,19 +181,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewu",
-                    description: Some(
-                        "Watchdog interrupt comparator value update This bit is set by hardware to indicate that an update of the interrupt comparator value (EWIT[11:0]) or an update of the EWIE is ongoing. It is reset by hardware when the update operation is completed in the VDD voltage domain (takes up to three periods of the IWDG kernel clock iwdg_ker_ck). The EWIT[11:0] and EWIE fields can be updated only when EWU bit is reset.",
-                    ),
+                    description: Some("Watchdog interrupt comparator value update"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "onf",
+                    description: Some("Watchdog enable status bit (not available on STM32U5 and STM32MP15, reads 0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "ewif",
-                    description: Some(
-                        "Watchdog early interrupt flag This bit is set to ‘1’ by hardware in order to indicate that an early interrupt is pending. This bit must be cleared by the software by writing the bit EWIC of IWDG_EWCR register to ‘1’.",
-                    ),
+                    description: Some("Watchdog early interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -230,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Enable",
-                    description: Some("Enable access to PR, RLR and WINR registers (0x5555)"),
+                    description: Some("Enable access to PR, RLR, WINR and EWCR registers (0x5555)"),
                     value: 21845,
                 },
                 EnumVariant {
@@ -252,7 +250,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "DivideBy1024",
-                    description: Some("Divider /1024"),
+                    description: Some("Divider /1024 (values 9-15 also select /1024)"),
                     value: 8,
                 },
                 EnumVariant {

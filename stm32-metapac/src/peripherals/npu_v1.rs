@@ -51,19 +51,15 @@ impl Clkctrl {
     pub const fn ctrl(self) -> crate::common::Reg<regs::ClkctrlCtrl, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Group-A infrastructure clock gates (lower 32)."]
+    #[doc = "Group-A infrastructure clock gates (index 0: lower 32, index 1: upper 32)."]
     #[inline(always)]
-    pub const fn agates0(self) -> crate::common::Reg<regs::Agates, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Group-A infrastructure clock gates (upper 32)."]
-    #[inline(always)]
-    pub const fn agates1(self) -> crate::common::Reg<regs::Agates, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    pub const fn agates(self, n: usize) -> crate::common::Reg<regs::Gates, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 4usize) as _) }
     }
     #[doc = "Group-B accelerator unit clock gates."]
     #[inline(always)]
-    pub const fn bgates(self) -> crate::common::Reg<regs::Bgates, crate::common::RW> {
+    pub const fn bgates(self) -> crate::common::Reg<regs::Gates, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
 }
@@ -158,7 +154,7 @@ impl Intctrl {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize + n * 4usize) as _) }
     }
 }
-#[doc = "ST Neural-ART accelerator (ATON) host interface."]
+#[doc = "ST Neural-ART accelerator (ATON) host interface. Only the host-control units are modelled. Register offsets inside the units and bit positions are not documented in RM0486 or the SVDs (apparently taken from ST ll_aton ATON.h) and are unverified."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Npu {
     ptr: *mut u8,
@@ -225,78 +221,6 @@ impl Streng {
     }
 }
 pub mod regs {
-    #[doc = "Group-A clock gating register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agates(pub u32);
-    impl Agates {
-        #[doc = "Clock enable mask."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn gates(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Clock enable mask."]
-        #[inline(always)]
-        pub const fn set_gates(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Agates {
-        #[inline(always)]
-        fn default() -> Agates {
-            Agates(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agates {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agates").field("gates", &self.gates()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agates {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Agates {{ gates: {=u32:?} }}", self.gates())
-        }
-    }
-    #[doc = "Group-B unit clock gating register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Bgates(pub u32);
-    impl Bgates {
-        #[doc = "Unit clock enable mask."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn gates(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Unit clock enable mask."]
-        #[inline(always)]
-        pub const fn set_gates(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Bgates {
-        #[inline(always)]
-        fn default() -> Bgates {
-            Bgates(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Bgates {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Bgates").field("gates", &self.gates()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Bgates {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Bgates {{ gates: {=u32:?} }}", self.gates())
-        }
-    }
     #[doc = "Bus interface control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -386,14 +310,14 @@ pub mod regs {
         pub const fn set_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Clock controller synchronous clear."]
+        #[doc = "Global NPU synchronous reset (clear)."]
         #[must_use]
         #[inline(always)]
         pub const fn clr(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Clock controller synchronous clear."]
+        #[doc = "Global NPU synchronous reset (clear)."]
         #[inline(always)]
         pub const fn set_clr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -600,14 +524,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct EpochctrlIrq(pub u32);
     impl EpochctrlIrq {
-        #[doc = "IRQ flag (write back read value to ack)."]
+        #[doc = "IRQ flags (write back read value to ack). Per RM0486 a dedicated bit of this register also triggers one microinstruction in step-by-step mode (bit position undocumented)."]
         #[must_use]
         #[inline(always)]
         pub const fn irq(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "IRQ flag (write back read value to ack)."]
+        #[doc = "IRQ flags (write back read value to ack). Per RM0486 a dedicated bit of this register also triggers one microinstruction in step-by-step mode (bit position undocumented)."]
         #[inline(always)]
         pub const fn set_irq(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -665,6 +589,42 @@ pub mod regs {
     impl defmt::Format for EpochctrlLabel {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "EpochctrlLabel {{ label: {=u32:?} }}", self.label())
+        }
+    }
+    #[doc = "Clock gating register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Gates(pub u32);
+    impl Gates {
+        #[doc = "Clock enable mask."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn gates(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Clock enable mask."]
+        #[inline(always)]
+        pub const fn set_gates(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for Gates {
+        #[inline(always)]
+        fn default() -> Gates {
+            Gates(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Gates {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Gates").field("gates", &self.gates()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Gates {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Gates {{ gates: {=u32:?} }}", self.gates())
         }
     }
     #[doc = "Interrupt controller control register."]
@@ -742,41 +702,53 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Intstatus(pub u32);
     impl Intstatus {
-        #[doc = "Streaming engine completion events (engines 0..9)."]
+        #[doc = "Streaming engine n completion event."]
         #[must_use]
         #[inline(always)]
-        pub const fn streng_evt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x03ff;
-            val as u16
+        pub const fn streng_evt(&self, n: usize) -> bool {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Streaming engine completion events (engines 0..9)."]
+        #[doc = "Streaming engine n completion event."]
         #[inline(always)]
-        pub const fn set_streng_evt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+        pub const fn set_streng_evt(&mut self, n: usize, val: bool) {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Streaming engine errors (engines 0..9)."]
+        #[doc = "Streaming engine n error."]
         #[must_use]
         #[inline(always)]
-        pub const fn streng_err(&self) -> u16 {
-            let val = (self.0 >> 10usize) & 0x03ff;
-            val as u16
+        pub const fn streng_err(&self, n: usize) -> bool {
+            assert!(n < 10usize);
+            let offs = 10usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Streaming engine errors (engines 0..9)."]
+        #[doc = "Streaming engine n error."]
         #[inline(always)]
-        pub const fn set_streng_err(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 10usize)) | (((val as u32) & 0x03ff) << 10usize);
+        pub const fn set_streng_err(&mut self, n: usize, val: bool) {
+            assert!(n < 10usize);
+            let offs = 10usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Bus interface error flags (BUSIF 0..1)."]
+        #[doc = "Bus interface n error."]
         #[must_use]
         #[inline(always)]
-        pub const fn busif_err(&self) -> u8 {
-            let val = (self.0 >> 25usize) & 0x03;
-            val as u8
+        pub const fn busif_err(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 25usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Bus interface error flags (BUSIF 0..1)."]
+        #[doc = "Bus interface n error."]
         #[inline(always)]
-        pub const fn set_busif_err(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 25usize)) | (((val as u32) & 0x03) << 25usize);
+        pub const fn set_busif_err(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 25usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Epoch controller end of epoch / IRQ event."]
         #[must_use]
@@ -825,9 +797,28 @@ pub mod regs {
     impl core::fmt::Debug for Intstatus {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Intstatus")
-                .field("streng_evt", &self.streng_evt())
-                .field("streng_err", &self.streng_err())
-                .field("busif_err", &self.busif_err())
+                .field("streng_evt[0]", &self.streng_evt(0usize))
+                .field("streng_evt[1]", &self.streng_evt(1usize))
+                .field("streng_evt[2]", &self.streng_evt(2usize))
+                .field("streng_evt[3]", &self.streng_evt(3usize))
+                .field("streng_evt[4]", &self.streng_evt(4usize))
+                .field("streng_evt[5]", &self.streng_evt(5usize))
+                .field("streng_evt[6]", &self.streng_evt(6usize))
+                .field("streng_evt[7]", &self.streng_evt(7usize))
+                .field("streng_evt[8]", &self.streng_evt(8usize))
+                .field("streng_evt[9]", &self.streng_evt(9usize))
+                .field("streng_err[0]", &self.streng_err(0usize))
+                .field("streng_err[1]", &self.streng_err(1usize))
+                .field("streng_err[2]", &self.streng_err(2usize))
+                .field("streng_err[3]", &self.streng_err(3usize))
+                .field("streng_err[4]", &self.streng_err(4usize))
+                .field("streng_err[5]", &self.streng_err(5usize))
+                .field("streng_err[6]", &self.streng_err(6usize))
+                .field("streng_err[7]", &self.streng_err(7usize))
+                .field("streng_err[8]", &self.streng_err(8usize))
+                .field("streng_err[9]", &self.streng_err(9usize))
+                .field("busif_err[0]", &self.busif_err(0usize))
+                .field("busif_err[1]", &self.busif_err(1usize))
                 .field("ectrl_evt", &self.ectrl_evt())
                 .field("ectrl_noack", &self.ectrl_noack())
                 .field("ectrl_err", &self.ectrl_err())
@@ -839,10 +830,29 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Intstatus {{ streng_evt: {=u16:?}, streng_err: {=u16:?}, busif_err: {=u8:?}, ectrl_evt: {=bool:?}, ectrl_noack: {=bool:?}, ectrl_err: {=bool:?} }}",
-                self.streng_evt(),
-                self.streng_err(),
-                self.busif_err(),
+                "Intstatus {{ streng_evt[0]: {=bool:?}, streng_evt[1]: {=bool:?}, streng_evt[2]: {=bool:?}, streng_evt[3]: {=bool:?}, streng_evt[4]: {=bool:?}, streng_evt[5]: {=bool:?}, streng_evt[6]: {=bool:?}, streng_evt[7]: {=bool:?}, streng_evt[8]: {=bool:?}, streng_evt[9]: {=bool:?}, streng_err[0]: {=bool:?}, streng_err[1]: {=bool:?}, streng_err[2]: {=bool:?}, streng_err[3]: {=bool:?}, streng_err[4]: {=bool:?}, streng_err[5]: {=bool:?}, streng_err[6]: {=bool:?}, streng_err[7]: {=bool:?}, streng_err[8]: {=bool:?}, streng_err[9]: {=bool:?}, busif_err[0]: {=bool:?}, busif_err[1]: {=bool:?}, ectrl_evt: {=bool:?}, ectrl_noack: {=bool:?}, ectrl_err: {=bool:?} }}",
+                self.streng_evt(0usize),
+                self.streng_evt(1usize),
+                self.streng_evt(2usize),
+                self.streng_evt(3usize),
+                self.streng_evt(4usize),
+                self.streng_evt(5usize),
+                self.streng_evt(6usize),
+                self.streng_evt(7usize),
+                self.streng_evt(8usize),
+                self.streng_evt(9usize),
+                self.streng_err(0usize),
+                self.streng_err(1usize),
+                self.streng_err(2usize),
+                self.streng_err(3usize),
+                self.streng_err(4usize),
+                self.streng_err(5usize),
+                self.streng_err(6usize),
+                self.streng_err(7usize),
+                self.streng_err(8usize),
+                self.streng_err(9usize),
+                self.busif_err(0usize),
+                self.busif_err(1usize),
                 self.ectrl_evt(),
                 self.ectrl_noack(),
                 self.ectrl_err()

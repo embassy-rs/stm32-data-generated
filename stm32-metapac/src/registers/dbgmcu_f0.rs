@@ -29,39 +29,39 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "apb1_fz",
+                name: "apb1fzr",
                 description: Some("Debug MCU APB1 freeze register"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Apb1Fz"),
+                    fieldset: Some("Apb1fzr"),
                 }),
             },
             BlockItem {
-                name: "apb2_fz",
+                name: "apb2fzr",
                 description: Some("Debug MCU APB2 freeze register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Apb2Fz"),
+                    fieldset: Some("Apb2fzr"),
                 }),
             },
         ],
     }],
     fieldsets: &[
         FieldSet {
-            name: "Apb1Fz",
+            name: "Apb1fzr",
             extends: None,
             description: Some("Debug MCU APB1 freeze register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim2",
-                    description: Some("TIM2 counter stopped when core is halted"),
+                    description: Some("TIM2 counter stopped when core is halted (not on STM32F030/F070)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -124,8 +124,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i2c1_smbus_timeout",
-                    description: Some("SMBUS timeout mode stopped when core is halted"),
+                    name: "i2c1",
+                    description: Some("I2C1 SMBUS timeout mode stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "can",
-                    description: Some("CAN stopped when core is halted"),
+                    description: Some("CAN stopped when core is halted (not on STM32F030/F070)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -142,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Apb2Fz",
+            name: "Apb2fzr",
             extends: None,
             description: Some("Debug MCU APB2 freeze register"),
             bit_size: 32,
@@ -189,7 +189,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "dbg_stop",
-                    description: Some("Debug Stop Mode"),
+                    description: Some("Debug Stop mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -197,7 +197,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_standby",
-                    description: Some("Debug Standby Mode"),
+                    description: Some("Debug Standby mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -216,14 +216,6 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("Device Identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "div_id",
-                    description: Some("Division Identifier"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 4,
                     array: None,
                     enumm: None,
                 },

@@ -484,7 +484,7 @@ pub mod crc;
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_f4.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dma_v2.rs"]
 pub mod dma;
@@ -506,7 +506,7 @@ pub mod otg;
 pub mod pwr;
 #[path = "../../peripherals/quadspi_v1.rs"]
 pub mod quadspi;
-#[path = "../../peripherals/rcc_f4.rs"]
+#[path = "../../peripherals/rcc_f4_f446.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rtc_v2_f4.rs"]
 pub mod rtc;

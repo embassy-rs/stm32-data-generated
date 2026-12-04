@@ -125,7 +125,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct CxMr(pub u32);
     impl CxMr {
-        #[doc = "processor x Receive channel y occupied interrupt enable"]
+        #[doc = "processor x Receive channel y occupied interrupt mask (1 = masked). Index 0 = channel 1."]
         #[must_use]
         #[inline(always)]
         pub const fn chom(&self, n: usize) -> bool {
@@ -134,14 +134,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "processor x Receive channel y occupied interrupt enable"]
+        #[doc = "processor x Receive channel y occupied interrupt mask (1 = masked). Index 0 = channel 1."]
         #[inline(always)]
         pub const fn set_chom(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "processor x Transmit channel y free interrupt mask"]
+        #[doc = "processor x Transmit channel y free interrupt mask (1 = masked). Index 0 = channel 1."]
         #[must_use]
         #[inline(always)]
         pub const fn chfm(&self, n: usize) -> bool {
@@ -150,7 +150,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "processor x Transmit channel y free interrupt mask"]
+        #[doc = "processor x Transmit channel y free interrupt mask (1 = masked). Index 0 = channel 1."]
         #[inline(always)]
         pub const fn set_chfm(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -209,7 +209,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct CxScr(pub u32);
     impl CxScr {
-        #[doc = "processor x Receive channel y status clear"]
+        #[doc = "processor x Receive channel y status clear. Index 0 = channel 1."]
         #[must_use]
         #[inline(always)]
         pub const fn chc(&self, n: usize) -> bool {
@@ -218,14 +218,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "processor x Receive channel y status clear"]
+        #[doc = "processor x Receive channel y status clear. Index 0 = channel 1."]
         #[inline(always)]
         pub const fn set_chc(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "processor x Transmit channel y status set"]
+        #[doc = "processor x Transmit channel y status set. Index 0 = channel 1."]
         #[must_use]
         #[inline(always)]
         pub const fn chs(&self, n: usize) -> bool {
@@ -234,7 +234,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "processor x Transmit channel y status set"]
+        #[doc = "processor x Transmit channel y status set. Index 0 = channel 1."]
         #[inline(always)]
         pub const fn set_chs(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -293,7 +293,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct CxTOySr(pub u32);
     impl CxTOySr {
-        #[doc = "processor x transmit to process y Receive channel z status flag"]
+        #[doc = "processor x transmit to process y Receive channel z status flag. Index 0 = channel 1."]
         #[must_use]
         #[inline(always)]
         pub const fn chf(&self, n: usize) -> bool {
@@ -302,7 +302,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "processor x transmit to process y Receive channel z status flag"]
+        #[doc = "processor x transmit to process y Receive channel z status flag. Index 0 = channel 1."]
         #[inline(always)]
         pub const fn set_chf(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);

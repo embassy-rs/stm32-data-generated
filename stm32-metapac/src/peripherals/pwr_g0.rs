@@ -76,14 +76,14 @@ pub mod regs {
         #[doc = "Low-power mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn lpms(&self) -> u8 {
+        pub const fn lpms(&self) -> super::vals::Lpms {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Lpms::from_bits(val as u8)
         }
         #[doc = "Low-power mode selection"]
         #[inline(always)]
-        pub const fn set_lpms(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_lpms(&mut self, val: super::vals::Lpms) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Flash memory powered down during Stop mode"]
         #[must_use]
@@ -121,14 +121,14 @@ pub mod regs {
         pub const fn set_fpd_lpslp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Disable backup domain write protection"]
+        #[doc = "Disable RTC domain write protection"]
         #[must_use]
         #[inline(always)]
         pub const fn dbp(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Disable backup domain write protection"]
+        #[doc = "Disable RTC domain write protection"]
         #[inline(always)]
         pub const fn set_dbp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -183,7 +183,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpms: {=u8:?}, fpd_stop: {=bool:?}, fpd_lprun: {=bool:?}, fpd_lpslp: {=bool:?}, dbp: {=bool:?}, vos: {:?}, lpr: {=bool:?} }}",
+                "Cr1 {{ lpms: {:?}, fpd_stop: {=bool:?}, fpd_lprun: {=bool:?}, fpd_lpslp: {=bool:?}, dbp: {=bool:?}, vos: {:?}, lpr: {=bool:?} }}",
                 self.lpms(),
                 self.fpd_stop(),
                 self.fpd_lprun(),
@@ -214,26 +214,76 @@ pub mod regs {
         #[doc = "Power voltage detector falling threshold selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdft(&self) -> u8 {
+        pub const fn pvdft(&self) -> super::vals::Pvdft {
             let val = (self.0 >> 1usize) & 0x07;
-            val as u8
+            super::vals::Pvdft::from_bits(val as u8)
         }
         #[doc = "Power voltage detector falling threshold selection"]
         #[inline(always)]
-        pub const fn set_pvdft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 1usize)) | (((val as u32) & 0x07) << 1usize);
+        pub const fn set_pvdft(&mut self, val: super::vals::Pvdft) {
+            self.0 = (self.0 & !(0x07 << 1usize)) | (((val.to_bits() as u32) & 0x07) << 1usize);
         }
         #[doc = "Power voltage detector rising threshold selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdrt(&self) -> u8 {
+        pub const fn pvdrt(&self) -> super::vals::Pvdrt {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Pvdrt::from_bits(val as u8)
         }
         #[doc = "Power voltage detector rising threshold selection"]
         #[inline(always)]
-        pub const fn set_pvdrt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_pvdrt(&mut self, val: super::vals::Pvdrt) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
+        }
+        #[doc = "DAC supply voltage monitoring enable (VDDA vs. 1.8 V) (STM32G0B1/G0C1 only)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvmendac(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DAC supply voltage monitoring enable (VDDA vs. 1.8 V) (STM32G0B1/G0C1 only)"]
+        #[inline(always)]
+        pub const fn set_pvmendac(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+        #[doc = "USB/VDDIO2 supply voltage monitoring enable (STM32G0B1/G0C1 only). Bits 10:8 (USV, IOSV, PVMENUSB) form PVM_VDDIO2\\[2:0\\]
+in the RM0444 text (000 monitoring disabled, 001 monitoring enabled, 110 monitoring bypassed)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvmenusb(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "USB/VDDIO2 supply voltage monitoring enable (STM32G0B1/G0C1 only). Bits 10:8 (USV, IOSV, PVMENUSB) form PVM_VDDIO2\\[2:0\\]
+in the RM0444 text (000 monitoring disabled, 001 monitoring enabled, 110 monitoring bypassed)."]
+        #[inline(always)]
+        pub const fn set_pvmenusb(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "VDDIO2 independent I/Os supply valid (STM32G0B1/G0C1 only)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn iosv(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDDIO2 independent I/Os supply valid (STM32G0B1/G0C1 only)"]
+        #[inline(always)]
+        pub const fn set_iosv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
+        #[doc = "USB supply valid. Must be set for the USB peripheral to operate on STM32G0B0 (STM32G0B0/G0B1/G0C1 only)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn usv(&self) -> bool {
+            let val = (self.0 >> 10usize) & 0x01;
+            val != 0
+        }
+        #[doc = "USB supply valid. Must be set for the USB peripheral to operate on STM32G0B0 (STM32G0B0/G0B1/G0C1 only)."]
+        #[inline(always)]
+        pub const fn set_usv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
     }
     impl Default for Cr2 {
@@ -249,6 +299,10 @@ pub mod regs {
                 .field("pvde", &self.pvde())
                 .field("pvdft", &self.pvdft())
                 .field("pvdrt", &self.pvdrt())
+                .field("pvmendac", &self.pvmendac())
+                .field("pvmenusb", &self.pvmenusb())
+                .field("iosv", &self.iosv())
+                .field("usv", &self.usv())
                 .finish()
         }
     }
@@ -257,10 +311,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ pvde: {=bool:?}, pvdft: {=u8:?}, pvdrt: {=u8:?} }}",
+                "Cr2 {{ pvde: {=bool:?}, pvdft: {:?}, pvdrt: {:?}, pvmendac: {=bool:?}, pvmenusb: {=bool:?}, iosv: {=bool:?}, usv: {=bool:?} }}",
                 self.pvde(),
                 self.pvdft(),
-                self.pvdrt()
+                self.pvdrt(),
+                self.pvmendac(),
+                self.pvmenusb(),
+                self.iosv(),
+                self.usv()
             )
         }
     }
@@ -285,28 +343,28 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "SRAM retention in Standby mode"]
+        #[doc = "SRAM retention in Standby mode (not on STM32G0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn rrs(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM retention in Standby mode"]
+        #[doc = "SRAM retention in Standby mode (not on STM32G0x0)"]
         #[inline(always)]
         pub const fn set_rrs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Enable the periodical sampling mode for PDR detection"]
+        #[doc = "Ultra-low-power enable, periodical sampling of the supply voltage in Stop and Standby modes for PDR/BOR detection (ENB_ULP in the RM; not on STM32G0x0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ulpen(&self) -> bool {
+        pub const fn enulp(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable the periodical sampling mode for PDR detection"]
+        #[doc = "Ultra-low-power enable, periodical sampling of the supply voltage in Stop and Standby modes for PDR/BOR detection (ENB_ULP in the RM; not on STM32G0x0)"]
         #[inline(always)]
-        pub const fn set_ulpen(&mut self, val: bool) {
+        pub const fn set_enulp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Apply pull-up and pull-down configuration"]
@@ -351,7 +409,7 @@ pub mod regs {
                 .field("ewup[4]", &self.ewup(4usize))
                 .field("ewup[5]", &self.ewup(5usize))
                 .field("rrs", &self.rrs())
-                .field("ulpen", &self.ulpen())
+                .field("enulp", &self.enulp())
                 .field("apc", &self.apc())
                 .field("eiwul", &self.eiwul())
                 .finish()
@@ -362,7 +420,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, ewup[3]: {=bool:?}, ewup[4]: {=bool:?}, ewup[5]: {=bool:?}, rrs: {=bool:?}, ulpen: {=bool:?}, apc: {=bool:?}, eiwul: {=bool:?} }}",
+                "Cr3 {{ ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, ewup[3]: {=bool:?}, ewup[4]: {=bool:?}, ewup[5]: {=bool:?}, rrs: {=bool:?}, enulp: {=bool:?}, apc: {=bool:?}, eiwul: {=bool:?} }}",
                 self.ewup(0usize),
                 self.ewup(1usize),
                 self.ewup(2usize),
@@ -370,7 +428,7 @@ pub mod regs {
                 self.ewup(4usize),
                 self.ewup(5usize),
                 self.rrs(),
-                self.ulpen(),
+                self.enulp(),
                 self.apc(),
                 self.eiwul()
             )
@@ -381,7 +439,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr4(pub u32);
     impl Cr4 {
-        #[doc = "Wakeup pin WKUP1 polarity"]
+        #[doc = "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge)"]
         #[must_use]
         #[inline(always)]
         pub const fn wp(&self, n: usize) -> bool {
@@ -390,7 +448,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup pin WKUP1 polarity"]
+        #[doc = "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge)"]
         #[inline(always)]
         pub const fn set_wp(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -412,14 +470,14 @@ pub mod regs {
         #[doc = "VBAT battery charging resistor selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn vbrs(&self) -> bool {
+        pub const fn vbrs(&self) -> super::vals::Vbrs {
             let val = (self.0 >> 9usize) & 0x01;
-            val != 0
+            super::vals::Vbrs::from_bits(val as u8)
         }
         #[doc = "VBAT battery charging resistor selection"]
         #[inline(always)]
-        pub const fn set_vbrs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_vbrs(&mut self, val: super::vals::Vbrs) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
     }
     impl Default for Cr4 {
@@ -448,7 +506,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr4 {{ wp[0]: {=bool:?}, wp[1]: {=bool:?}, wp[2]: {=bool:?}, wp[3]: {=bool:?}, wp[4]: {=bool:?}, wp[5]: {=bool:?}, vbe: {=bool:?}, vbrs: {=bool:?} }}",
+                "Cr4 {{ wp[0]: {=bool:?}, wp[1]: {=bool:?}, wp[2]: {=bool:?}, wp[3]: {=bool:?}, wp[4]: {=bool:?}, wp[5]: {=bool:?}, vbe: {=bool:?}, vbrs: {:?} }}",
                 self.wp(0usize),
                 self.wp(1usize),
                 self.wp(2usize),
@@ -743,17 +801,41 @@ pub mod regs {
         pub const fn set_vosf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Power voltage detector output"]
+        #[doc = "Power voltage detector output (not on STM32G0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Power voltage detector output"]
+        #[doc = "Power voltage detector output (not on STM32G0x0)"]
         #[inline(always)]
         pub const fn set_pvdo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        }
+        #[doc = "USB/VDDIO2 supply voltage monitoring output flag (0: ready, 1: not ready) (STM32G0B1/G0C1 only)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvmousb(&self) -> bool {
+            let val = (self.0 >> 13usize) & 0x01;
+            val != 0
+        }
+        #[doc = "USB/VDDIO2 supply voltage monitoring output flag (0: ready, 1: not ready) (STM32G0B1/G0C1 only)"]
+        #[inline(always)]
+        pub const fn set_pvmousb(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+        }
+        #[doc = "VDDA monitoring output flag (0: ready, 1: not ready) (STM32G0B1/G0C1 only)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvmodac(&self) -> bool {
+            let val = (self.0 >> 15usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDDA monitoring output flag (0: ready, 1: not ready) (STM32G0B1/G0C1 only)"]
+        #[inline(always)]
+        pub const fn set_pvmodac(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
     }
     impl Default for Sr2 {
@@ -771,6 +853,8 @@ pub mod regs {
                 .field("reglpf", &self.reglpf())
                 .field("vosf", &self.vosf())
                 .field("pvdo", &self.pvdo())
+                .field("pvmousb", &self.pvmousb())
+                .field("pvmodac", &self.pvmodac())
                 .finish()
         }
     }
@@ -779,12 +863,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr2 {{ flash_rdy: {=bool:?}, reglps: {=bool:?}, reglpf: {=bool:?}, vosf: {=bool:?}, pvdo: {=bool:?} }}",
+                "Sr2 {{ flash_rdy: {=bool:?}, reglps: {=bool:?}, reglpf: {=bool:?}, vosf: {=bool:?}, pvdo: {=bool:?}, pvmousb: {=bool:?}, pvmodac: {=bool:?} }}",
                 self.flash_rdy(),
                 self.reglps(),
                 self.reglpf(),
                 self.vosf(),
-                self.pvdo()
+                self.pvdo(),
+                self.pvmousb(),
+                self.pvmodac()
             )
         }
     }
@@ -794,9 +880,170 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lpms {
+        #[doc = "Stop 0 mode"]
+        Stop0 = 0x0,
+        #[doc = "Stop 1 mode"]
+        Stop1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Standby mode"]
+        Standby = 0x03,
+        #[doc = "Shutdown mode (any value 0b1xx selects Shutdown; not on STM32G0x0)"]
+        Shutdown = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Lpms {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lpms {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lpms {
+        #[inline(always)]
+        fn from(val: u8) -> Lpms {
+            Lpms::from_bits(val)
+        }
+    }
+    impl From<Lpms> for u8 {
+        #[inline(always)]
+        fn from(val: Lpms) -> u8 {
+            Lpms::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pvdft {
+        #[doc = "VPVDF0 (around 2.0 V)"]
+        Level0 = 0x0,
+        #[doc = "VPVDF1 (around 2.2 V)"]
+        Level1 = 0x01,
+        #[doc = "VPVDF2 (around 2.4 V)"]
+        Level2 = 0x02,
+        #[doc = "VPVDF3 (around 2.5 V)"]
+        Level3 = 0x03,
+        #[doc = "VPVDF4 (around 2.6 V)"]
+        Level4 = 0x04,
+        #[doc = "VPVDF5 (around 2.8 V)"]
+        Level5 = 0x05,
+        #[doc = "VPVDF6 (around 2.9 V)"]
+        Level6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Pvdft {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pvdft {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pvdft {
+        #[inline(always)]
+        fn from(val: u8) -> Pvdft {
+            Pvdft::from_bits(val)
+        }
+    }
+    impl From<Pvdft> for u8 {
+        #[inline(always)]
+        fn from(val: Pvdft) -> u8 {
+            Pvdft::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pvdrt {
+        #[doc = "VPVDR0 (around 2.1 V)"]
+        Level0 = 0x0,
+        #[doc = "VPVDR1 (around 2.2 V)"]
+        Level1 = 0x01,
+        #[doc = "VPVDR2 (around 2.5 V)"]
+        Level2 = 0x02,
+        #[doc = "VPVDR3 (around 2.6 V)"]
+        Level3 = 0x03,
+        #[doc = "VPVDR4 (around 2.7 V)"]
+        Level4 = 0x04,
+        #[doc = "VPVDR5 (around 2.9 V)"]
+        Level5 = 0x05,
+        #[doc = "VPVDR6 (around 3.0 V)"]
+        Level6 = 0x06,
+        #[doc = "PVD_IN pin voltage (compared with VREFINT for both thresholds)"]
+        External = 0x07,
+    }
+    impl Pvdrt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pvdrt {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pvdrt {
+        #[inline(always)]
+        fn from(val: u8) -> Pvdrt {
+            Pvdrt::from_bits(val)
+        }
+    }
+    impl From<Pvdrt> for u8 {
+        #[inline(always)]
+        fn from(val: Pvdrt) -> u8 {
+            Pvdrt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Vbrs {
+        #[doc = "Charge VBAT through a 5 kOhm resistor"]
+        R5kOhm = 0x0,
+        #[doc = "Charge VBAT through a 1.5 kOhm resistor"]
+        R1_5kOhm = 0x01,
+    }
+    impl Vbrs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Vbrs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Vbrs {
+        #[inline(always)]
+        fn from(val: u8) -> Vbrs {
+            Vbrs::from_bits(val)
+        }
+    }
+    impl From<Vbrs> for u8 {
+        #[inline(always)]
+        fn from(val: Vbrs) -> u8 {
+            Vbrs::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vos {
         _RESERVED_0 = 0x0,
+        #[doc = "Range 1 (high-performance)"]
         Range1 = 0x01,
+        #[doc = "Range 2 (low-power)"]
         Range2 = 0x02,
         _RESERVED_3 = 0x03,
     }

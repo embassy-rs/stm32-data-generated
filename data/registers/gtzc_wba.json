@@ -1,51 +1,4 @@
 {
-  "block/GTZC_TZSC": {
-    "description": "GTZC_TZSC address block description.",
-    "items": [
-      {
-        "name": "TZSC_CR",
-        "description": "GTZC1 TZSC control register.",
-        "byte_offset": 0,
-        "fieldset": "TZSC_CR"
-      },
-      {
-        "name": "TZSC_SECCFGR1",
-        "description": "GTZC1 TZSC secure configuration register 1.",
-        "byte_offset": 16,
-        "fieldset": "TZSC_SECCFGR1"
-      },
-      {
-        "name": "TZSC_SECCFGR2",
-        "description": "GTZC1 TZSC secure configuration register 2.",
-        "byte_offset": 20,
-        "fieldset": "TZSC_SECCFGR2"
-      },
-      {
-        "name": "TZSC_SECCFGR3",
-        "description": "GTZC1 TZSC secure configuration register 3.",
-        "byte_offset": 24,
-        "fieldset": "TZSC_SECCFGR3"
-      },
-      {
-        "name": "TZSC_PRIVCFGR1",
-        "description": "GTZC1 TZSC privilege configuration register 1.",
-        "byte_offset": 32,
-        "fieldset": "TZSC_PRIVCFGR1"
-      },
-      {
-        "name": "TZSC_PRIVCFGR2",
-        "description": "GTZC1 TZSC privilege configuration register 2.",
-        "byte_offset": 36,
-        "fieldset": "TZSC_PRIVCFGR2"
-      },
-      {
-        "name": "TZSC_PRIVCFGR3",
-        "description": "GTZC1 TZSC privilege configuration register 3.",
-        "byte_offset": 40,
-        "fieldset": "TZSC_PRIVCFGR3"
-      }
-    ]
-  },
   "block/MPCBB": {
     "description": "Block-based memory protection controller.",
     "items": [
@@ -63,9 +16,9 @@
       },
       {
         "name": "SECCFGR",
-        "description": "MPCBB security configuration register.",
+        "description": "MPCBB security configuration for super-block register.",
         "array": {
-          "len": 4,
+          "len": 28,
           "stride": 4
         },
         "byte_offset": 256,
@@ -73,9 +26,9 @@
       },
       {
         "name": "PRIVCFGR",
-        "description": "MPCBB privilege configuration register.",
+        "description": "MPCBB privilege configuration for super-block register.",
         "array": {
-          "len": 4,
+          "len": 28,
           "stride": 4
         },
         "byte_offset": 512,
@@ -84,7 +37,7 @@
     ]
   },
   "block/TZIC": {
-    "description": "TrustZone interrupt controller.",
+    "description": "TrustZone illegal access controller.",
     "items": [
       {
         "name": "IER",
@@ -118,13 +71,100 @@
       }
     ]
   },
+  "block/TZSC": {
+    "description": "TrustZone security controller.",
+    "items": [
+      {
+        "name": "CR",
+        "description": "TZSC control register.",
+        "byte_offset": 0,
+        "fieldset": "CR"
+      },
+      {
+        "name": "SECCFGR1",
+        "description": "TZSC secure configuration register 1.",
+        "byte_offset": 16,
+        "fieldset": "SECCFGR1"
+      },
+      {
+        "name": "SECCFGR2",
+        "description": "TZSC secure configuration register 2.",
+        "byte_offset": 20,
+        "fieldset": "SECCFGR2"
+      },
+      {
+        "name": "SECCFGR3",
+        "description": "TZSC secure configuration register 3.",
+        "byte_offset": 24,
+        "fieldset": "SECCFGR3"
+      },
+      {
+        "name": "PRIVCFGR1",
+        "description": "TZSC privilege configuration register 1.",
+        "byte_offset": 32,
+        "fieldset": "PRIVCFGR1"
+      },
+      {
+        "name": "PRIVCFGR2",
+        "description": "TZSC privilege configuration register 2.",
+        "byte_offset": 36,
+        "fieldset": "PRIVCFGR2"
+      },
+      {
+        "name": "PRIVCFGR3",
+        "description": "TZSC privilege configuration register 3.",
+        "byte_offset": 40,
+        "fieldset": "PRIVCFGR3"
+      },
+      {
+        "name": "MPCWM1ACFGR",
+        "description": "TZSC memory 1 sub-region A watermark configuration register (only on STM32WBA2x).",
+        "byte_offset": 64,
+        "fieldset": "MPCWMCFGR"
+      },
+      {
+        "name": "MPCWM1AR",
+        "description": "TZSC memory 1 sub-region A watermark register (only on STM32WBA2x).",
+        "byte_offset": 68,
+        "fieldset": "MPCWMAR"
+      },
+      {
+        "name": "MPCWM1BCFGR",
+        "description": "TZSC memory 1 sub-region B watermark configuration register (only on STM32WBA2x).",
+        "byte_offset": 72,
+        "fieldset": "MPCWMCFGR"
+      },
+      {
+        "name": "MPCWM1BR",
+        "description": "TZSC memory 1 sub-region B watermark register (only on STM32WBA2x).",
+        "byte_offset": 76,
+        "fieldset": "MPCWMBR"
+      }
+    ]
+  },
   "fieldset/CFGLOCK": {
     "description": "MPCBB configuration lock register.",
     "fields": [
       {
         "name": "SPLCK",
+        "description": "Security/privilege configuration lock for super-block n.",
         "bit_offset": 0,
-        "bit_size": 32
+        "bit_size": 1,
+        "array": {
+          "len": 28,
+          "stride": 1
+        }
+      }
+    ]
+  },
+  "fieldset/CR": {
+    "description": "TZSC control register.",
+    "fields": [
+      {
+        "name": "LCK",
+        "description": "Lock the configuration of the TZSC SECCFGRn and PRIVCFGRn registers until next reset.",
+        "bit_offset": 0,
+        "bit_size": 1
       }
     ]
   },
@@ -133,6 +173,7 @@
     "fields": [
       {
         "name": "CF",
+        "description": "Clear the illegal access flag, one bit per source.",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -143,6 +184,7 @@
     "fields": [
       {
         "name": "IE",
+        "description": "Illegal access interrupt enable, one bit per source.",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -153,64 +195,104 @@
     "fields": [
       {
         "name": "GLOCK",
+        "description": "Lock the control register of the MPCBB until next reset.",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "INVSECSTATE",
+        "description": "SRAM clocks security state. Inverts the MPCBB security state reported to the RCC.",
         "bit_offset": 30,
         "bit_size": 1
       },
       {
         "name": "SRWILADIS",
+        "description": "Secure read/write illegal access disable.",
         "bit_offset": 31,
         "bit_size": 1
       }
     ]
   },
-  "fieldset/PRIVCFGR": {
-    "description": "MPCBB privilege configuration register.",
+  "fieldset/MPCWMAR": {
+    "description": "TZSC memory sub-region A watermark register.",
     "fields": [
       {
-        "name": "PRIV",
+        "name": "SUBA_START",
+        "description": "Start of sub-region A, in units of the watermark granularity, relative to the start of the region.",
         "bit_offset": 0,
-        "bit_size": 32
+        "bit_size": 11
+      },
+      {
+        "name": "SUBA_LENGTH",
+        "description": "Length of sub-region A, in units of the watermark granularity. Zero disables the sub-region.",
+        "bit_offset": 16,
+        "bit_size": 12
       }
     ]
   },
-  "fieldset/SECCFGR": {
-    "description": "MPCBB security configuration register.",
+  "fieldset/MPCWMBR": {
+    "description": "TZSC memory sub-region B watermark register.",
     "fields": [
+      {
+        "name": "SUBB_START",
+        "description": "Start of sub-region B, in units of the watermark granularity, relative to the start of the region.",
+        "bit_offset": 0,
+        "bit_size": 11
+      },
+      {
+        "name": "SUBB_LENGTH",
+        "description": "Length of sub-region B, in units of the watermark granularity. Zero disables the sub-region.",
+        "bit_offset": 16,
+        "bit_size": 12
+      }
+    ]
+  },
+  "fieldset/MPCWMCFGR": {
+    "description": "TZSC memory sub-region watermark configuration register.",
+    "fields": [
+      {
+        "name": "SREN",
+        "description": "Sub-region enable.",
+        "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "SRLOCK",
+        "description": "Sub-region lock. Once set, it can be cleared only by a system reset.",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
       {
         "name": "SEC",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
-  "fieldset/SR": {
-    "description": "TZIC status register.",
-    "fields": [
+        "description": "Secure sub-region. Taken into account only if SREN is set.",
+        "bit_offset": 8,
+        "bit_size": 1
+      },
       {
-        "name": "F",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
-  "fieldset/TZSC_CR": {
-    "description": "GTZC1 TZSC control register.",
-    "fields": [
-      {
-        "name": "LCK",
-        "description": "Lock the configuration of TZSC_SECCFGRn and TZSC_PRIVCFGRn registers until next reset.",
-        "bit_offset": 0,
+        "name": "PRIV",
+        "description": "Privileged sub-region. Taken into account only if SREN is set.",
+        "bit_offset": 9,
         "bit_size": 1
       }
     ]
   },
-  "fieldset/TZSC_PRIVCFGR1": {
-    "description": "GTZC1 TZSC privilege configuration register 1.",
+  "fieldset/PRIVCFGR": {
+    "description": "MPCBB privilege configuration for super-block register.",
+    "fields": [
+      {
+        "name": "PRIV",
+        "description": "Privileged configuration for block n of the super-block.",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 32,
+          "stride": 1
+        }
+      }
+    ]
+  },
+  "fieldset/PRIVCFGR1": {
+    "description": "TZSC privilege configuration register 1.",
     "fields": [
       {
         "name": "TIM2PRIV",
@@ -220,19 +302,19 @@
       },
       {
         "name": "TIM3PRIV",
-        "description": "Privileged access mode for TIM3.",
+        "description": "Privileged access mode for TIM3 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "TIM4PRIV",
-        "description": "Privileged access mode for TIM4.",
+        "description": "Privileged access mode for TIM4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
         "name": "WWDGPRIV",
-        "description": "Privileged access mode for WWDG.",
+        "description": "Privileged access mode for WWDG (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 6,
         "bit_size": 1
       },
@@ -244,19 +326,19 @@
       },
       {
         "name": "SPI2PRIV",
-        "description": "Privileged access mode for SPI2.",
+        "description": "Privileged access mode for SPI2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "USART2PRIV",
-        "description": "Privileged access mode for USART2.",
+        "description": "Privileged access mode for USART2 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "USART3PRIV",
-        "description": "Privileged access mode for USART3.",
+        "description": "Privileged access mode for USART3 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -268,13 +350,13 @@
       },
       {
         "name": "I2C2PRIV",
-        "description": "Privileged access mode for I2C2.",
+        "description": "Privileged access mode for I2C2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "I2C4PRIV",
-        "description": "Privileged access mode for I2C4.",
+        "description": "Privileged access mode for I2C4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 16,
         "bit_size": 1
       },
@@ -286,18 +368,18 @@
       }
     ]
   },
-  "fieldset/TZSC_PRIVCFGR2": {
-    "description": "GTZC1 TZSC privilege configuration register 2.",
+  "fieldset/PRIVCFGR2": {
+    "description": "TZSC privilege configuration register 2.",
     "fields": [
       {
         "name": "TIM1PRIV",
-        "description": "Privileged access mode for TIM1.",
+        "description": "Privileged access mode for TIM1 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "SPI1PRIV",
-        "description": "Privileged access mode for SPI1PRIV.",
+        "description": "Privileged access mode for SPI1 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 1,
         "bit_size": 1
       },
@@ -326,6 +408,12 @@
         "bit_size": 1
       },
       {
+        "name": "USBPRIV",
+        "description": "Privileged access mode for USB (only on STM32WBA2x). This bit is reserved on STM32WBA23xx devices.",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
         "name": "SPI3PRIV",
         "description": "Privileged access mode for SPI3.",
         "bit_offset": 16,
@@ -351,7 +439,7 @@
       },
       {
         "name": "COMPPRIV",
-        "description": "Privileged access mode for COMP.",
+        "description": "Privileged access mode for COMP (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -363,14 +451,14 @@
       },
       {
         "name": "VREFBUFPRIV",
-        "description": "Privileged access mode for VREFBUF.",
+        "description": "Privileged access mode for VREFBUF (only on STM32WBA6x). This bit is reserved on STM32WBA63/64xx devices.",
         "bit_offset": 25,
         "bit_size": 1
       }
     ]
   },
-  "fieldset/TZSC_PRIVCFGR3": {
-    "description": "GTZC1 TZSC privilege configuration register 3.",
+  "fieldset/PRIVCFGR3": {
+    "description": "TZSC privilege configuration register 3.",
     "fields": [
       {
         "name": "CRCPRIV",
@@ -380,19 +468,19 @@
       },
       {
         "name": "TSCPRIV",
-        "description": "Privileged access mode for TSC.",
+        "description": "Privileged access mode for TSC (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
-        "name": "ICACHE_REGPRIV",
+        "name": "ICACHEPRIV",
         "description": "Privileged access mode for ICACHE registers.",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
         "name": "OTGPRIV",
-        "description": "Privileged access mode for USB OTG_HS.",
+        "description": "Privileged access mode for USB OTG_HS (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -416,7 +504,7 @@
       },
       {
         "name": "SAESPRIV",
-        "description": "Privileged access mode for SAES.",
+        "description": "Privileged access mode for SAES (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -427,6 +515,12 @@
         "bit_size": 1
       },
       {
+        "name": "XSPI1PRIV",
+        "description": "Privileged access mode for XSPI1 and DLYBXS1 (only on STM32WBA2x).",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
         "name": "RAMCFGPRIV",
         "description": "Privileged access mode for RAMCFG.",
         "bit_offset": 22,
@@ -434,7 +528,7 @@
       },
       {
         "name": "RADIOPRIV",
-        "description": "Privileged access mode for 2.",
+        "description": "Privileged access mode for 2.4 GHz RADIO.",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -446,8 +540,23 @@
       }
     ]
   },
-  "fieldset/TZSC_SECCFGR1": {
-    "description": "GTZC1 TZSC secure configuration register 1.",
+  "fieldset/SECCFGR": {
+    "description": "MPCBB security configuration for super-block register.",
+    "fields": [
+      {
+        "name": "SEC",
+        "description": "Security configuration for block n of the super-block.",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 32,
+          "stride": 1
+        }
+      }
+    ]
+  },
+  "fieldset/SECCFGR1": {
+    "description": "TZSC secure configuration register 1.",
     "fields": [
       {
         "name": "TIM2SEC",
@@ -457,19 +566,19 @@
       },
       {
         "name": "TIM3SEC",
-        "description": "Secure access mode for TIM3.",
+        "description": "Secure access mode for TIM3 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "TIM4SEC",
-        "description": "Secure access mode for TIM4.",
+        "description": "Secure access mode for TIM4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
         "name": "WWDGSEC",
-        "description": "Secure access mode for WWDG.",
+        "description": "Secure access mode for WWDG (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 6,
         "bit_size": 1
       },
@@ -481,19 +590,19 @@
       },
       {
         "name": "SPI2SEC",
-        "description": "Secure access mode for SPI2.",
+        "description": "Secure access mode for SPI2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "USART2SEC",
-        "description": "Secure access mode for USART2.",
+        "description": "Secure access mode for USART2 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "USART3SEC",
-        "description": "Secure access mode for USART3.",
+        "description": "Secure access mode for USART3 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -505,13 +614,13 @@
       },
       {
         "name": "I2C2SEC",
-        "description": "Secure access mode for I2C2.",
+        "description": "Secure access mode for I2C2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "I2C4SEC",
-        "description": "Secure access mode for I2C4.",
+        "description": "Secure access mode for I2C4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 16,
         "bit_size": 1
       },
@@ -523,18 +632,18 @@
       }
     ]
   },
-  "fieldset/TZSC_SECCFGR2": {
-    "description": "GTZC1 TZSC secure configuration register 2.",
+  "fieldset/SECCFGR2": {
+    "description": "TZSC secure configuration register 2.",
     "fields": [
       {
         "name": "TIM1SEC",
-        "description": "Secure access mode for TIM1.",
+        "description": "Secure access mode for TIM1 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "SPI1SEC",
-        "description": "Secure access mode for SPI1.",
+        "description": "Secure access mode for SPI1 (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 1,
         "bit_size": 1
       },
@@ -563,6 +672,12 @@
         "bit_size": 1
       },
       {
+        "name": "USBSEC",
+        "description": "Secure access mode for USB (only on STM32WBA2x). This bit is reserved on STM32WBA23xx devices.",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
         "name": "SPI3SEC",
         "description": "Secure access mode for SPI3.",
         "bit_offset": 16,
@@ -588,7 +703,7 @@
       },
       {
         "name": "COMPSEC",
-        "description": "Secure access mode for COMP.",
+        "description": "Secure access mode for COMP (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -600,14 +715,14 @@
       },
       {
         "name": "VREFBUFSEC",
-        "description": "Secure access mode for VREFBUF.",
+        "description": "Secure access mode for VREFBUF (only on STM32WBA6x). This bit is reserved on STM32WBA63/64xx devices.",
         "bit_offset": 25,
         "bit_size": 1
       }
     ]
   },
-  "fieldset/TZSC_SECCFGR3": {
-    "description": "GTZC1 TZSC secure configuration register 3.",
+  "fieldset/SECCFGR3": {
+    "description": "TZSC secure configuration register 3.",
     "fields": [
       {
         "name": "CRCSEC",
@@ -617,19 +732,19 @@
       },
       {
         "name": "TSCSEC",
-        "description": "Secure access mode for TSC.",
+        "description": "Secure access mode for TSC (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
-        "name": "ICACHE_REGSEC",
+        "name": "ICACHESEC",
         "description": "Secure access mode for ICACHE registers.",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
         "name": "OTGSEC",
-        "description": "Secure access mode for USB OTG_HS.",
+        "description": "Secure access mode for USB OTG_HS (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -653,7 +768,7 @@
       },
       {
         "name": "SAESSEC",
-        "description": "Secure access mode for SAES.",
+        "description": "Secure access mode for SAES (only on STM32WBA5x, STM32WBA6x).",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -664,6 +779,12 @@
         "bit_size": 1
       },
       {
+        "name": "XSPI1SEC",
+        "description": "Secure access mode for XSPI1 and DLYBXS1 (only on STM32WBA2x).",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
         "name": "RAMCFGSEC",
         "description": "Secure access mode for RAMCFG.",
         "bit_offset": 22,
@@ -671,7 +792,7 @@
       },
       {
         "name": "RADIOSEC",
-        "description": "Secure access mode for 2.",
+        "description": "Secure access mode for 2.4 GHz RADIO.",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -680,6 +801,17 @@
         "description": "Secure access mode for PTACONV.",
         "bit_offset": 24,
         "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/SR": {
+    "description": "TZIC status register.",
+    "fields": [
+      {
+        "name": "F",
+        "description": "Illegal access flag, one bit per source.",
+        "bit_offset": 0,
+        "bit_size": 32
       }
     ]
   }

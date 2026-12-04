@@ -956,7 +956,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "smp",
-                description: Some("Channel x sampling time selection"),
+                description: Some("Channel x sampling time selection (SMPR[1] only has channels 10 to 13)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: Some(Array::Regular(RegularArray { len: 10, stride: 3 })),

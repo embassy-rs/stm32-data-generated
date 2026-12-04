@@ -546,8 +546,8 @@ pub const CRC: crc::Crc = unsafe { crc::Crc::from_ptr(0x4002_3000usize as _) };
 pub const TSC: tsc::Tsc = unsafe { tsc::Tsc::from_ptr(0x4002_4000usize as _) };
 pub const EXTI: exti::Exti = unsafe { exti::Exti::from_ptr(0x4002_f400usize as _) };
 pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400usize as _) };
-pub const GTZC: gtzc::GtzcTzsc = unsafe { gtzc::GtzcTzsc::from_ptr(0x4003_2400usize as _) };
-pub const GTZC_TZSC: gtzc::GtzcTzsc = unsafe { gtzc::GtzcTzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_TZSC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
 pub const GTZC_TZIC: gtzc::Tzic = unsafe { gtzc::Tzic::from_ptr(0x4003_2800usize as _) };
 pub const GTZC_MPCBB1: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_2c00usize as _) };
 pub const GTZC_MPCBB2: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_3000usize as _) };
@@ -602,7 +602,7 @@ pub mod dbgmcu;
 pub mod dfsdm;
 #[path = "../../peripherals/dmamux_v1.rs"]
 pub mod dmamux;
-#[path = "../../peripherals/exti_l5.rs"]
+#[path = "../../peripherals/exti_u5.rs"]
 pub mod exti;
 #[path = "../../peripherals/fdcanram_v1.rs"]
 pub mod fdcanram;
@@ -640,7 +640,7 @@ pub mod rcc;
 pub mod rng;
 #[path = "../../peripherals/rtc_v3_l5.rs"]
 pub mod rtc;
-#[path = "../../peripherals/sai_v3_2pdm.rs"]
+#[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
 #[path = "../../peripherals/sdmmc_v2.rs"]
 pub mod sdmmc;

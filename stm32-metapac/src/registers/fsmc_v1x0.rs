@@ -7,9 +7,9 @@ pub(crate) static REGISTERS: IR = IR {
         description: Some("Flexible static memory controller"),
         items: &[
             BlockItem {
-                name: "bcr",
-                description: Some("SRAM/NOR-Flash chip-select control register 1-4"),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
+                name: "bcr1",
+                description: Some("SRAM/NOR-Flash chip-select control register 1"),
+                array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -26,6 +26,17 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Btr"),
+                }),
+            },
+            BlockItem {
+                name: "bcr",
+                description: Some("SRAM/NOR-Flash chip-select control register 2-4"),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
+                byte_offset: 0x8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Bcr"),
                 }),
             },
             BlockItem {
@@ -106,7 +117,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrapmod",
-                    description: Some("WRAPMOD"),
+                    description: Some("Wrapped burst mode support"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -374,11 +385,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Bits16",
                     description: Some("Memory data bus width 16 bits"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "Bits32",
-                    description: Some("Memory data bus width 32 bits"),
-                    value: 2,
                 },
                 EnumVariant {
                     name: "Bits8",

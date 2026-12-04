@@ -4,7 +4,7 @@
     "items": [
       {
         "name": "CSR",
-        "description": "Common status register",
+        "description": "Common status register. Only the ADC1 bits exist on STM32F410/F412/F413/F423; not present on STM32F401/F411.",
         "byte_offset": 0,
         "access": "Read",
         "fieldset": "CSR"
@@ -17,7 +17,7 @@
       },
       {
         "name": "CDR",
-        "description": "Common regular data register for dual and triple modes",
+        "description": "Common regular data register for dual and triple modes. Not present on single-ADC devices (STM32F401/F410/F411/F412/F413/F423).",
         "byte_offset": 8,
         "access": "Read",
         "fieldset": "CDR"
@@ -25,7 +25,7 @@
     ]
   },
   "fieldset/CCR": {
-    "description": "Common control register",
+    "description": "Common control register. On single-ADC devices (STM32F401/F410/F411/F412/F413/F423) only ADCPRE, VBATEN and TSVREFE exist.",
     "fields": [
       {
         "name": "MULTI",
@@ -62,7 +62,7 @@
       },
       {
         "name": "VBATEN",
-        "description": "VBAT enable",
+        "description": "VBAT enable (VBATE in the RM)",
         "bit_offset": 22,
         "bit_size": 1
       },

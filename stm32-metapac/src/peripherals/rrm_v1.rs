@@ -18,6 +18,16 @@ impl Rrm {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
+    #[doc = "RRM identification register (only on STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn id(self) -> crate::common::Reg<regs::Id, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "RRM control register (only on STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn ctrl(self) -> crate::common::Reg<regs::Ctrl, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
     #[doc = "UDRA_CTRL0 register."]
     #[inline(always)]
     pub const fn udra_ctrl0(self) -> crate::common::Reg<regs::UdraCtrl0, crate::common::RW> {
@@ -109,26 +119,38 @@ pub mod regs {
         pub const fn set_port_release(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "IP_BLE Port command start interrup enable."]
+        #[doc = "IP_BLE port preempt interrupt enable (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn port_preempt(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "IP_BLE port preempt interrupt enable (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_port_preempt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "IP_BLE Port command start interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn port_cmd_start(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "IP_BLE Port command start interrup enable."]
+        #[doc = "IP_BLE Port command start interrupt enable."]
         #[inline(always)]
         pub const fn set_port_cmd_start(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "IP_BLE Port command end interrup enable."]
+        #[doc = "IP_BLE Port command end interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn port_cmd_end(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "IP_BLE Port command end interrup enable."]
+        #[doc = "IP_BLE Port command end interrupt enable."]
         #[inline(always)]
         pub const fn set_port_cmd_end(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -146,6 +168,7 @@ pub mod regs {
             f.debug_struct("BleIrqEnable")
                 .field("port_grant", &self.port_grant())
                 .field("port_release", &self.port_release())
+                .field("port_preempt", &self.port_preempt())
                 .field("port_cmd_start", &self.port_cmd_start())
                 .field("port_cmd_end", &self.port_cmd_end())
                 .finish()
@@ -156,9 +179,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "BleIrqEnable {{ port_grant: {=bool:?}, port_release: {=bool:?}, port_cmd_start: {=bool:?}, port_cmd_end: {=bool:?} }}",
+                "BleIrqEnable {{ port_grant: {=bool:?}, port_release: {=bool:?}, port_preempt: {=bool:?}, port_cmd_start: {=bool:?}, port_cmd_end: {=bool:?} }}",
                 self.port_grant(),
                 self.port_release(),
+                self.port_preempt(),
                 self.port_cmd_start(),
                 self.port_cmd_end()
             )
@@ -169,14 +193,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct BleIrqStatus(pub u32);
     impl BleIrqStatus {
-        #[doc = "IP_BLE hardware port granted interrupt status:."]
+        #[doc = "IP_BLE hardware port granted interrupt status."]
         #[must_use]
         #[inline(always)]
         pub const fn port_grant(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "IP_BLE hardware port granted interrupt status:."]
+        #[doc = "IP_BLE hardware port granted interrupt status."]
         #[inline(always)]
         pub const fn set_port_grant(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -192,6 +216,18 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_port_release(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "IP_BLE hardware port preemption (at semaphore level) interrupt status (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn port_preempt(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "IP_BLE hardware port preemption (at semaphore level) interrupt status (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_port_preempt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "IP_BLE hardware port command start interrupt status."]
         #[must_use]
@@ -230,6 +266,7 @@ pub mod regs {
             f.debug_struct("BleIrqStatus")
                 .field("port_grant", &self.port_grant())
                 .field("port_release", &self.port_release())
+                .field("port_preempt", &self.port_preempt())
                 .field("cmd_start", &self.cmd_start())
                 .field("cmd_end", &self.cmd_end())
                 .finish()
@@ -240,12 +277,87 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "BleIrqStatus {{ port_grant: {=bool:?}, port_release: {=bool:?}, cmd_start: {=bool:?}, cmd_end: {=bool:?} }}",
+                "BleIrqStatus {{ port_grant: {=bool:?}, port_release: {=bool:?}, port_preempt: {=bool:?}, cmd_start: {=bool:?}, cmd_end: {=bool:?} }}",
                 self.port_grant(),
                 self.port_release(),
+                self.port_preempt(),
                 self.cmd_start(),
                 self.cmd_end()
             )
+        }
+    }
+    #[doc = "RRM control register (only on STM32WB06/WB07)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Ctrl(pub u32);
+    impl Ctrl {
+        #[doc = "Priority between direct register or UDRA for radio register access (3 = round-robin)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn priority(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x03;
+            val as u8
+        }
+        #[doc = "Priority between direct register or UDRA for radio register access (3 = round-robin)."]
+        #[inline(always)]
+        pub const fn set_priority(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        }
+    }
+    impl Default for Ctrl {
+        #[inline(always)]
+        fn default() -> Ctrl {
+            Ctrl(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Ctrl {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Ctrl").field("priority", &self.priority()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Ctrl {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Ctrl {{ priority: {=u8:?} }}", self.priority())
+        }
+    }
+    #[doc = "RRM identification register (only on STM32WB06/WB07)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Id(pub u32);
+    impl Id {
+        #[doc = "RRM identification."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn identification(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "RRM identification."]
+        #[inline(always)]
+        pub const fn set_identification(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+    }
+    impl Default for Id {
+        #[inline(always)]
+        fn default() -> Id {
+            Id(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Id {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Id")
+                .field("identification", &self.identification())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Id {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Id {{ identification: {=u8:?} }}", self.identification())
         }
     }
     #[doc = "SEMA_IRQ_ENABLE register."]
@@ -439,6 +551,18 @@ pub mod regs {
         pub const fn set_cmd_end(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
+        #[doc = "UDRA interrupt enable (error in the number of commands) (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cmd_number_error(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "UDRA interrupt enable (error in the number of commands) (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_cmd_number_error(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
     }
     impl Default for UdraIrqEnable {
         #[inline(always)]
@@ -453,6 +577,7 @@ pub mod regs {
                 .field("radio_cfg_ptr_reloaded", &self.radio_cfg_ptr_reloaded())
                 .field("cmd_start", &self.cmd_start())
                 .field("cmd_end", &self.cmd_end())
+                .field("cmd_number_error", &self.cmd_number_error())
                 .finish()
         }
     }
@@ -461,10 +586,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "UdraIrqEnable {{ radio_cfg_ptr_reloaded: {=bool:?}, cmd_start: {=bool:?}, cmd_end: {=bool:?} }}",
+                "UdraIrqEnable {{ radio_cfg_ptr_reloaded: {=bool:?}, cmd_start: {=bool:?}, cmd_end: {=bool:?}, cmd_number_error: {=bool:?} }}",
                 self.radio_cfg_ptr_reloaded(),
                 self.cmd_start(),
-                self.cmd_end()
+                self.cmd_end(),
+                self.cmd_number_error()
             )
         }
     }
@@ -488,13 +614,13 @@ pub mod regs {
         #[doc = "On read, returns the UDRA command start interrupt status."]
         #[must_use]
         #[inline(always)]
-        pub const fn cmd_stard(&self) -> bool {
+        pub const fn cmd_start(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "On read, returns the UDRA command start interrupt status."]
         #[inline(always)]
-        pub const fn set_cmd_stard(&mut self, val: bool) {
+        pub const fn set_cmd_start(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "On read, returns the UDRA command end interrupt status."]
@@ -509,6 +635,18 @@ pub mod regs {
         pub const fn set_cmd_end(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
+        #[doc = "On read, returns the UDRA command number error interrupt status. Write 1 to clear (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cmd_number_error(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "On read, returns the UDRA command number error interrupt status. Write 1 to clear (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_cmd_number_error(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
     }
     impl Default for UdraIrqStatus {
         #[inline(always)]
@@ -521,8 +659,9 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("UdraIrqStatus")
                 .field("radio_cfg_ptr_reloaded", &self.radio_cfg_ptr_reloaded())
-                .field("cmd_stard", &self.cmd_stard())
+                .field("cmd_start", &self.cmd_start())
                 .field("cmd_end", &self.cmd_end())
+                .field("cmd_number_error", &self.cmd_number_error())
                 .finish()
         }
     }
@@ -531,10 +670,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "UdraIrqStatus {{ radio_cfg_ptr_reloaded: {=bool:?}, cmd_stard: {=bool:?}, cmd_end: {=bool:?} }}",
+                "UdraIrqStatus {{ radio_cfg_ptr_reloaded: {=bool:?}, cmd_start: {=bool:?}, cmd_end: {=bool:?}, cmd_number_error: {=bool:?} }}",
                 self.radio_cfg_ptr_reloaded(),
-                self.cmd_stard(),
-                self.cmd_end()
+                self.cmd_start(),
+                self.cmd_end(),
+                self.cmd_number_error()
             )
         }
     }
@@ -597,14 +737,14 @@ pub mod regs {
         pub const fn set_command(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
         }
-        #[doc = "CPU Virtual port command request:."]
+        #[doc = "CPU virtual port command request (cleared by hardware when the command ends)."]
         #[must_use]
         #[inline(always)]
         pub const fn command_req(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU Virtual port command request:."]
+        #[doc = "CPU virtual port command request (cleared by hardware when the command ends)."]
         #[inline(always)]
         pub const fn set_command_req(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -665,26 +805,38 @@ pub mod regs {
         pub const fn set_port_release(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "CPU virtual port command start interrup enable."]
+        #[doc = "CPU virtual port preempt interrupt enable (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn port_preempt(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CPU virtual port preempt interrupt enable (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_port_preempt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "CPU virtual port command start interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn port_cmd_start(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU virtual port command start interrup enable."]
+        #[doc = "CPU virtual port command start interrupt enable."]
         #[inline(always)]
         pub const fn set_port_cmd_start(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "CPU virtual port command end interrup enable."]
+        #[doc = "CPU virtual port command end interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn port_cmd_end(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU virtual port command end interrup enable."]
+        #[doc = "CPU virtual port command end interrupt enable."]
         #[inline(always)]
         pub const fn set_port_cmd_end(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -702,6 +854,7 @@ pub mod regs {
             f.debug_struct("VpCpuIrqEnable")
                 .field("port_grant", &self.port_grant())
                 .field("port_release", &self.port_release())
+                .field("port_preempt", &self.port_preempt())
                 .field("port_cmd_start", &self.port_cmd_start())
                 .field("port_cmd_end", &self.port_cmd_end())
                 .finish()
@@ -712,9 +865,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "VpCpuIrqEnable {{ port_grant: {=bool:?}, port_release: {=bool:?}, port_cmd_start: {=bool:?}, port_cmd_end: {=bool:?} }}",
+                "VpCpuIrqEnable {{ port_grant: {=bool:?}, port_release: {=bool:?}, port_preempt: {=bool:?}, port_cmd_start: {=bool:?}, port_cmd_end: {=bool:?} }}",
                 self.port_grant(),
                 self.port_release(),
+                self.port_preempt(),
                 self.port_cmd_start(),
                 self.port_cmd_end()
             )
@@ -749,14 +903,14 @@ pub mod regs {
         pub const fn set_port_release(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "CPU virtual port preemption (at semaphore level) interrupt status."]
+        #[doc = "CPU virtual port preemption (at semaphore level) interrupt status (documented only for STM32WB06/WB07; reserved in the WB05/WB09 RM register descriptions)."]
         #[must_use]
         #[inline(always)]
         pub const fn port_preempt(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU virtual port preemption (at semaphore level) interrupt status."]
+        #[doc = "CPU virtual port preemption (at semaphore level) interrupt status (documented only for STM32WB06/WB07; reserved in the WB05/WB09 RM register descriptions)."]
         #[inline(always)]
         pub const fn set_port_preempt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -835,17 +989,29 @@ pub mod regs {
         pub const fn set_take_prio(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
         }
-        #[doc = "semaphore token request:."]
+        #[doc = "Semaphore token request."]
         #[must_use]
         #[inline(always)]
         pub const fn take_req(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "semaphore token request:."]
+        #[doc = "Semaphore token request."]
         #[inline(always)]
         pub const fn set_take_req(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Semaphore token preemption request by the CPU virtual port (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn take_preempt(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Semaphore token preemption request by the CPU virtual port (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_take_preempt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
     impl Default for VpCpuSemaBus {
@@ -860,6 +1026,7 @@ pub mod regs {
             f.debug_struct("VpCpuSemaBus")
                 .field("take_prio", &self.take_prio())
                 .field("take_req", &self.take_req())
+                .field("take_preempt", &self.take_preempt())
                 .finish()
         }
     }
@@ -868,9 +1035,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "VpCpuSemaBus {{ take_prio: {=u8:?}, take_req: {=bool:?} }}",
+                "VpCpuSemaBus {{ take_prio: {=u8:?}, take_req: {=bool:?}, take_preempt: {=bool:?} }}",
                 self.take_prio(),
-                self.take_req()
+                self.take_req(),
+                self.take_preempt()
             )
         }
     }

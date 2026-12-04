@@ -706,7 +706,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [

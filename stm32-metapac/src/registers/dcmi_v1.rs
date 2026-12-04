@@ -206,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fcrc"),
                 },
                 Field {
                     name: "edm",
@@ -214,7 +214,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Edm"),
                 },
                 Field {
                     name: "enable",
@@ -279,40 +279,14 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("data register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "byte0",
-                    description: Some("Data byte 0"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "byte1",
-                    description: Some("Data byte 1"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "byte2",
-                    description: Some("Data byte 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "byte3",
-                    description: Some("Data byte 3"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "byte",
+                description: Some("Data byte n"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 8,
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Escr",
@@ -594,7 +568,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "hsync",
-                    description: Some("HSYNC"),
+                    description: Some(
+                        "Horizontal synchronization. State of the HSYNC pin with the programmed polarity; with embedded synchronization codes 0: active line, 1: synchronization between lines",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -602,7 +578,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vsync",
-                    description: Some("VSYNC"),
+                    description: Some(
+                        "Vertical synchronization. State of the VSYNC pin with the programmed polarity; with embedded synchronization codes 0: active frame, 1: synchronization between frames",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -619,5 +597,55 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Edm",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BitWidth10",
+                    description: Some("Interface captures 10-bit data on every pixel clock"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "BitWidth12",
+                    description: Some("Interface captures 12-bit data on every pixel clock"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "BitWidth14",
+                    description: Some("Interface captures 14-bit data on every pixel clock"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "BitWidth8",
+                    description: Some("Interface captures 8-bit data on every pixel clock"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Fcrc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "All",
+                    description: Some("All frames are captured"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "OneOfFour",
+                    description: Some("One frame out of 4 captured (75% bandwidth reduction)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "OneOfTwo",
+                    description: Some("Every alternate frame captured (50% bandwidth reduction)"),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

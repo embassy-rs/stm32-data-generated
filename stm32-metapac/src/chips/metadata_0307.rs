@@ -1211,7 +1211,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50050000,
         registers: Some(PeripheralRegisters {
             kind: "dcmi",
-            version: "v1",
+            version: "v2",
             block: "DCMI",
             ir: &dcmi::REGISTERS,
         }),
@@ -4666,12 +4666,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
-                field: "RTCEN",
+                field: "RTCAPBEN",
             }),
             reset: None,
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
-                field: "RTCLPEN",
+                field: "RTCAPBLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -10371,7 +10371,7 @@ pub mod crc;
 pub mod dac;
 #[path = "../registers/dbgmcu_f7.rs"]
 pub mod dbgmcu;
-#[path = "../registers/dcmi_v1.rs"]
+#[path = "../registers/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../registers/dma_v2.rs"]
 pub mod dma;

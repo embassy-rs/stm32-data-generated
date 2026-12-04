@@ -582,30 +582,6 @@ pub mod regs {
         pub const fn set_txe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Channel side"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn chside(&self) -> super::vals::Chside {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Chside::from_bits(val as u8)
-        }
-        #[doc = "Channel side"]
-        #[inline(always)]
-        pub const fn set_chside(&mut self, val: super::vals::Chside) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Underrun flag"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn udr(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Underrun flag"]
-        #[inline(always)]
-        pub const fn set_udr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
         #[doc = "CRC error flag"]
         #[must_use]
         #[inline(always)]
@@ -654,14 +630,14 @@ pub mod regs {
         pub const fn set_bsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "frame format error"]
+        #[doc = "Frame format error"]
         #[must_use]
         #[inline(always)]
         pub const fn fre(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "frame format error"]
+        #[doc = "Frame format error"]
         #[inline(always)]
         pub const fn set_fre(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -703,8 +679,6 @@ pub mod regs {
             f.debug_struct("Sr")
                 .field("rxne", &self.rxne())
                 .field("txe", &self.txe())
-                .field("chside", &self.chside())
-                .field("udr", &self.udr())
                 .field("crcerr", &self.crcerr())
                 .field("modf", &self.modf())
                 .field("ovr", &self.ovr())
@@ -720,11 +694,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ rxne: {=bool:?}, txe: {=bool:?}, chside: {:?}, udr: {=bool:?}, crcerr: {=bool:?}, modf: {=bool:?}, ovr: {=bool:?}, bsy: {=bool:?}, fre: {=bool:?}, frlvl: {:?}, ftlvl: {:?} }}",
+                "Sr {{ rxne: {=bool:?}, txe: {=bool:?}, crcerr: {=bool:?}, modf: {=bool:?}, ovr: {=bool:?}, bsy: {=bool:?}, fre: {=bool:?}, frlvl: {:?}, ftlvl: {:?} }}",
                 self.rxne(),
                 self.txe(),
-                self.chside(),
-                self.udr(),
                 self.crcerr(),
                 self.modf(),
                 self.ovr(),
@@ -879,38 +851,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Br) -> u8 {
             Br::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Chside {
-        #[doc = "Channel left has to be transmitted or has been received"]
-        Left = 0x0,
-        #[doc = "Channel right has to be transmitted or has been received"]
-        Right = 0x01,
-    }
-    impl Chside {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Chside {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Chside {
-        #[inline(always)]
-        fn from(val: u8) -> Chside {
-            Chside::from_bits(val)
-        }
-    }
-    impl From<Chside> for u8 {
-        #[inline(always)]
-        fn from(val: Chside) -> u8 {
-            Chside::to_bits(val)
         }
     }
     #[repr(u8)]

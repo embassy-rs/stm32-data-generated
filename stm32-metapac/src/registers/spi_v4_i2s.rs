@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Txcrc"),
                 }),
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Rxcrc"),
                 }),
@@ -511,7 +511,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tser",
-                    description: Some("Number of data transfer extension to be reload into TSIZE just when a previous"),
+                    description: Some(
+                        "Number of data transfer extension to be reload into TSIZE just when a previous number of data stored at TSIZE is transacted",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
@@ -883,7 +885,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "udr",
-                    description: Some("Underrun at slave transmission mode"),
+                    description: Some("Underrun"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1494,12 +1496,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "AtLeast32",
-                    description: Some("At least 32-bit data frame received"),
+                    description: Some("At least four bytes of RxFIFO space is occupied by data"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "LessThan32",
-                    description: Some("Less than 32-bit data frame received"),
+                    description: Some("Less than four bytes of RxFIFO space is occupied by data"),
                     value: 0,
                 },
             ],

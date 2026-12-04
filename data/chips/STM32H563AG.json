@@ -2065,7 +2065,7 @@
           "address": 1107476480,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -2736,19 +2736,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR5",
-              "field": "FDCAN12SEL"
+              "field": "FDCANSEL"
             },
             "enable": {
               "register": "APB1HENR",
-              "field": "FDCAN12EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "FDCAN12RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "FDCAN12LPEN"
+              "field": "FDCANLPEN"
             }
           },
           "pins": [
@@ -2836,19 +2836,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR5",
-              "field": "FDCAN12SEL"
+              "field": "FDCANSEL"
             },
             "enable": {
               "register": "APB1HENR",
-              "field": "FDCAN12EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "FDCAN12RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "FDCAN12LPEN"
+              "field": "FDCANLPEN"
             }
           },
           "pins": [
@@ -2919,6 +2919,18 @@
             "kind": "flash",
             "version": "v5_h5",
             "block": "FLASH"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "FLASHEN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "FLASHLPEN"
+            }
           },
           "interrupts": [
             {
@@ -3946,7 +3958,19 @@
           "registers": {
             "kind": "gtzc",
             "version": "v1",
-            "block": "GTZC1_TZSC"
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "TZSC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "TZSC1LPEN"
+            }
           }
         },
         {
@@ -4005,7 +4029,7 @@
           "registers": {
             "kind": "gtzc",
             "version": "v1",
-            "block": "GTZC1_TZSC"
+            "block": "TZSC"
           }
         },
         {
@@ -4056,7 +4080,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -4143,7 +4167,7 @@
           "address": 1073764352,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -4260,7 +4284,7 @@
           "address": 1140860928,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -4347,7 +4371,7 @@
           "address": 1140861952,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -6844,7 +6868,7 @@
           "address": 1174437888,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -6965,7 +6989,7 @@
           "address": 1174440960,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -8138,10 +8162,6 @@
             "enable": {
               "register": "APB3ENR",
               "field": "SYSCFGEN"
-            },
-            "reset": {
-              "register": "APB3RSTR",
-              "field": "SYSCFGRST"
             },
             "stop_enable": {
               "register": "APB3LPENR",
@@ -10315,7 +10335,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "UART12SEL"
+            },
             "enable": {
               "register": "APB1HENR",
               "field": "UART12EN"
@@ -11013,15 +11036,15 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1HENR",
-              "field": "UCPDEN"
+              "field": "UCPD1EN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "UCPDRST"
+              "field": "UCPD1RST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "UCPDLPEN"
+              "field": "UCPD1LPEN"
             }
           },
           "pins": [
@@ -11940,6 +11963,22 @@
             "kind": "vrefbuf",
             "version": "v2a2",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK3",
+            "kernel_clock": "PCLK3",
+            "enable": {
+              "register": "APB3ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB3RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB3LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {

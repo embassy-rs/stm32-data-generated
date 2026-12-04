@@ -3,53 +3,6 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Universal asynchronous receiver transmitter"]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Uart {
-    ptr: *mut u8,
-}
-unsafe impl Send for Uart {}
-unsafe impl Sync for Uart {}
-impl Uart {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "Status register"]
-    #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "Data register"]
-    #[inline(always)]
-    pub const fn dr(self) -> crate::common::Reg<regs::Dr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "Baud rate register"]
-    #[inline(always)]
-    pub const fn brr(self) -> crate::common::Reg<regs::Brr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Control register 1"]
-    #[inline(always)]
-    pub const fn cr1(self) -> crate::common::Reg<regs::Cr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "Control register 2"]
-    #[inline(always)]
-    pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Control register 3"]
-    #[inline(always)]
-    pub const fn cr3(self) -> crate::common::Reg<regs::Cr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-}
 #[doc = "Universal synchronous asynchronous receiver transmitter"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Usart {
@@ -88,15 +41,15 @@ impl Usart {
     }
     #[doc = "Control register 2"]
     #[inline(always)]
-    pub const fn cr2(self) -> crate::common::Reg<regs::Cr2Usart, crate::common::RW> {
+    pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "Control register 3"]
     #[inline(always)]
-    pub const fn cr3(self) -> crate::common::Reg<regs::Cr3Usart, crate::common::RW> {
+    pub const fn cr3(self) -> crate::common::Reg<regs::Cr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "Guard time and prescaler register"]
+    #[doc = "Guard time and prescaler register (not available on UART4/UART5)"]
     #[inline(always)]
     pub const fn gtpr(self) -> crate::common::Reg<regs::Gtpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
@@ -108,14 +61,18 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Brr(pub u32);
     impl Brr {
-        #[doc = "USARTDIV"]
+        #[doc = "USARTDIV. Bits 15:4 are DIV_Mantissa\\[11:0\\], bits 3:0 are DIV_Fraction\\[3:0\\]
+(with OVER8=1, DIV_Fraction\\[3\\]
+must be kept cleared)"]
         #[must_use]
         #[inline(always)]
         pub const fn brr(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "USARTDIV"]
+        #[doc = "USARTDIV. Bits 15:4 are DIV_Mantissa\\[11:0\\], bits 3:0 are DIV_Fraction\\[3:0\\]
+(with OVER8=1, DIV_Fraction\\[3\\]
+must be kept cleared)"]
         #[inline(always)]
         pub const fn set_brr(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -288,14 +245,14 @@ pub mod regs {
         pub const fn set_wake(&mut self, val: super::vals::Wake) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
         }
-        #[doc = "Word length"]
+        #[doc = "Word length (M in the reference manual)"]
         #[must_use]
         #[inline(always)]
         pub const fn m0(&self) -> super::vals::M0 {
             let val = (self.0 >> 12usize) & 0x01;
             super::vals::M0::from_bits(val as u8)
         }
-        #[doc = "Word length"]
+        #[doc = "Word length (M in the reference manual)"]
         #[inline(always)]
         pub const fn set_m0(&mut self, val: super::vals::M0) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
@@ -418,14 +375,62 @@ pub mod regs {
         pub const fn set_lbdie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "STOP bits"]
+        #[doc = "Last bit clock pulse (not available on UART4/UART5)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lbcl(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Last bit clock pulse (not available on UART4/UART5)"]
+        #[inline(always)]
+        pub const fn set_lbcl(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "Clock phase (not available on UART4/UART5)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cpha(&self) -> super::vals::Cpha {
+            let val = (self.0 >> 9usize) & 0x01;
+            super::vals::Cpha::from_bits(val as u8)
+        }
+        #[doc = "Clock phase (not available on UART4/UART5)"]
+        #[inline(always)]
+        pub const fn set_cpha(&mut self, val: super::vals::Cpha) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        }
+        #[doc = "Clock polarity (not available on UART4/UART5)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cpol(&self) -> super::vals::Cpol {
+            let val = (self.0 >> 10usize) & 0x01;
+            super::vals::Cpol::from_bits(val as u8)
+        }
+        #[doc = "Clock polarity (not available on UART4/UART5)"]
+        #[inline(always)]
+        pub const fn set_cpol(&mut self, val: super::vals::Cpol) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        }
+        #[doc = "Clock enable (not available on UART4/UART5)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn clken(&self) -> bool {
+            let val = (self.0 >> 11usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clock enable (not available on UART4/UART5)"]
+        #[inline(always)]
+        pub const fn set_clken(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        }
+        #[doc = "STOP bits. 0.5 and 1.5 stop bits are not available on UART4/UART5"]
         #[must_use]
         #[inline(always)]
         pub const fn stop(&self) -> super::vals::Stop {
             let val = (self.0 >> 12usize) & 0x03;
             super::vals::Stop::from_bits(val as u8)
         }
-        #[doc = "STOP bits"]
+        #[doc = "STOP bits. 0.5 and 1.5 stop bits are not available on UART4/UART5"]
         #[inline(always)]
         pub const fn set_stop(&mut self, val: super::vals::Stop) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
@@ -456,152 +461,6 @@ pub mod regs {
                 .field("add", &self.add())
                 .field("lbdl", &self.lbdl())
                 .field("lbdie", &self.lbdie())
-                .field("stop", &self.stop())
-                .field("linen", &self.linen())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Cr2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Cr2 {{ add: {=u8:?}, lbdl: {:?}, lbdie: {=bool:?}, stop: {:?}, linen: {=bool:?} }}",
-                self.add(),
-                self.lbdl(),
-                self.lbdie(),
-                self.stop(),
-                self.linen()
-            )
-        }
-    }
-    #[doc = "Control register 2"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Cr2Usart(pub u32);
-    impl Cr2Usart {
-        #[doc = "Address of the USART node"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn add(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Address of the USART node"]
-        #[inline(always)]
-        pub const fn set_add(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
-        }
-        #[doc = "Line break detection length"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lbdl(&self) -> super::vals::Lbdl {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Lbdl::from_bits(val as u8)
-        }
-        #[doc = "Line break detection length"]
-        #[inline(always)]
-        pub const fn set_lbdl(&mut self, val: super::vals::Lbdl) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "LIN break detection interrupt enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lbdie(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LIN break detection interrupt enable"]
-        #[inline(always)]
-        pub const fn set_lbdie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Last bit clock pulse"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lbcl(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Last bit clock pulse"]
-        #[inline(always)]
-        pub const fn set_lbcl(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Clock phase"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cpha(&self) -> super::vals::Cpha {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Cpha::from_bits(val as u8)
-        }
-        #[doc = "Clock phase"]
-        #[inline(always)]
-        pub const fn set_cpha(&mut self, val: super::vals::Cpha) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Clock polarity"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cpol(&self) -> super::vals::Cpol {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Cpol::from_bits(val as u8)
-        }
-        #[doc = "Clock polarity"]
-        #[inline(always)]
-        pub const fn set_cpol(&mut self, val: super::vals::Cpol) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Clock enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn clken(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clock enable"]
-        #[inline(always)]
-        pub const fn set_clken(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "STOP bits"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn stop(&self) -> super::vals::Stop {
-            let val = (self.0 >> 12usize) & 0x03;
-            super::vals::Stop::from_bits(val as u8)
-        }
-        #[doc = "STOP bits"]
-        #[inline(always)]
-        pub const fn set_stop(&mut self, val: super::vals::Stop) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
-        }
-        #[doc = "LIN mode enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn linen(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LIN mode enable"]
-        #[inline(always)]
-        pub const fn set_linen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-    }
-    impl Default for Cr2Usart {
-        #[inline(always)]
-        fn default() -> Cr2Usart {
-            Cr2Usart(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cr2Usart {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cr2Usart")
-                .field("add", &self.add())
-                .field("lbdl", &self.lbdl())
-                .field("lbdie", &self.lbdie())
                 .field("lbcl", &self.lbcl())
                 .field("cpha", &self.cpha())
                 .field("cpol", &self.cpol())
@@ -612,11 +471,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Cr2Usart {
+    impl defmt::Format for Cr2 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2Usart {{ add: {=u8:?}, lbdl: {:?}, lbdie: {=bool:?}, lbcl: {=bool:?}, cpha: {:?}, cpol: {:?}, clken: {=bool:?}, stop: {:?}, linen: {=bool:?} }}",
+                "Cr2 {{ add: {=u8:?}, lbdl: {:?}, lbdie: {=bool:?}, lbcl: {=bool:?}, cpha: {:?}, cpol: {:?}, clken: {=bool:?}, stop: {:?}, linen: {=bool:?} }}",
                 self.add(),
                 self.lbdl(),
                 self.lbdie(),
@@ -682,138 +541,26 @@ pub mod regs {
         pub const fn set_hdsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "DMA enable receiver"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dmar(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DMA enable receiver"]
-        #[inline(always)]
-        pub const fn set_dmar(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "DMA enable transmitter"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dmat(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DMA enable transmitter"]
-        #[inline(always)]
-        pub const fn set_dmat(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-    }
-    impl Default for Cr3 {
-        #[inline(always)]
-        fn default() -> Cr3 {
-            Cr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cr3")
-                .field("eie", &self.eie())
-                .field("iren", &self.iren())
-                .field("irlp", &self.irlp())
-                .field("hdsel", &self.hdsel())
-                .field("dmar", &self.dmar())
-                .field("dmat", &self.dmat())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Cr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Cr3 {{ eie: {=bool:?}, iren: {=bool:?}, irlp: {:?}, hdsel: {=bool:?}, dmar: {=bool:?}, dmat: {=bool:?} }}",
-                self.eie(),
-                self.iren(),
-                self.irlp(),
-                self.hdsel(),
-                self.dmar(),
-                self.dmat()
-            )
-        }
-    }
-    #[doc = "Control register 3"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Cr3Usart(pub u32);
-    impl Cr3Usart {
-        #[doc = "Error interrupt enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Error interrupt enable"]
-        #[inline(always)]
-        pub const fn set_eie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IrDA mode enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn iren(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IrDA mode enable"]
-        #[inline(always)]
-        pub const fn set_iren(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IrDA low-power"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn irlp(&self) -> super::vals::Irlp {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Irlp::from_bits(val as u8)
-        }
-        #[doc = "IrDA low-power"]
-        #[inline(always)]
-        pub const fn set_irlp(&mut self, val: super::vals::Irlp) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Half-duplex selection"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hdsel(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Half-duplex selection"]
-        #[inline(always)]
-        pub const fn set_hdsel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Smartcard NACK enable"]
+        #[doc = "Smartcard NACK enable (not available on UART4/UART5)"]
         #[must_use]
         #[inline(always)]
         pub const fn nack(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Smartcard NACK enable"]
+        #[doc = "Smartcard NACK enable (not available on UART4/UART5)"]
         #[inline(always)]
         pub const fn set_nack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Smartcard mode enable"]
+        #[doc = "Smartcard mode enable (not available on UART4/UART5)"]
         #[must_use]
         #[inline(always)]
         pub const fn scen(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Smartcard mode enable"]
+        #[doc = "Smartcard mode enable (not available on UART4/UART5)"]
         #[inline(always)]
         pub const fn set_scen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -842,38 +589,38 @@ pub mod regs {
         pub const fn set_dmat(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "RTS enable"]
+        #[doc = "RTS enable (not available on UART4/UART5)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtse(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "RTS enable"]
+        #[doc = "RTS enable (not available on UART4/UART5)"]
         #[inline(always)]
         pub const fn set_rtse(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "CTS enable"]
+        #[doc = "CTS enable (not available on UART4/UART5)"]
         #[must_use]
         #[inline(always)]
         pub const fn ctse(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "CTS enable"]
+        #[doc = "CTS enable (not available on UART4/UART5)"]
         #[inline(always)]
         pub const fn set_ctse(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "CTS interrupt enable"]
+        #[doc = "CTS interrupt enable (not available on UART4/UART5)"]
         #[must_use]
         #[inline(always)]
         pub const fn ctsie(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "CTS interrupt enable"]
+        #[doc = "CTS interrupt enable (not available on UART4/UART5)"]
         #[inline(always)]
         pub const fn set_ctsie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -891,16 +638,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
     }
-    impl Default for Cr3Usart {
+    impl Default for Cr3 {
         #[inline(always)]
-        fn default() -> Cr3Usart {
-            Cr3Usart(0)
+        fn default() -> Cr3 {
+            Cr3(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cr3Usart {
+    impl core::fmt::Debug for Cr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cr3Usart")
+            f.debug_struct("Cr3")
                 .field("eie", &self.eie())
                 .field("iren", &self.iren())
                 .field("irlp", &self.irlp())
@@ -917,11 +664,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Cr3Usart {
+    impl defmt::Format for Cr3 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3Usart {{ eie: {=bool:?}, iren: {=bool:?}, irlp: {:?}, hdsel: {=bool:?}, nack: {=bool:?}, scen: {=bool:?}, dmar: {=bool:?}, dmat: {=bool:?}, rtse: {=bool:?}, ctse: {=bool:?}, ctsie: {=bool:?}, onebit: {=bool:?} }}",
+                "Cr3 {{ eie: {=bool:?}, iren: {=bool:?}, irlp: {:?}, hdsel: {=bool:?}, nack: {=bool:?}, scen: {=bool:?}, dmar: {=bool:?}, dmat: {=bool:?}, rtse: {=bool:?}, ctse: {=bool:?}, ctsie: {=bool:?}, onebit: {=bool:?} }}",
                 self.eie(),
                 self.iren(),
                 self.irlp(),
@@ -973,7 +720,7 @@ pub mod regs {
             defmt::write!(f, "Dr {{ dr: {=u16:?} }}", self.dr())
         }
     }
-    #[doc = "Guard time and prescaler register"]
+    #[doc = "Guard time and prescaler register (not available on UART4/UART5)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Gtpr(pub u32);
@@ -1053,14 +800,14 @@ pub mod regs {
         pub const fn set_fe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Noise error flag"]
+        #[doc = "Noise error flag (NF in the reference manual)"]
         #[must_use]
         #[inline(always)]
         pub const fn ne(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Noise error flag"]
+        #[doc = "Noise error flag (NF in the reference manual)"]
         #[inline(always)]
         pub const fn set_ne(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -1137,14 +884,14 @@ pub mod regs {
         pub const fn set_lbd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "CTS flag"]
+        #[doc = "CTS flag (not available on UART4/UART5)"]
         #[must_use]
         #[inline(always)]
         pub const fn cts(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "CTS flag"]
+        #[doc = "CTS flag (not available on UART4/UART5)"]
         #[inline(always)]
         pub const fn set_cts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);

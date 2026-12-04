@@ -46,12 +46,12 @@ impl Xspi {
     }
     #[doc = "XSPI status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "XSPI flag clear register"]
     #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
+    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
     #[doc = "XSPI data length register"]
@@ -59,7 +59,7 @@ impl Xspi {
     pub const fn dlr(self) -> crate::common::Reg<regs::Dlr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "XSPIaddress register"]
+    #[doc = "XSPI address register"]
     #[inline(always)]
     pub const fn ar(self) -> crate::common::Reg<regs::Ar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
@@ -156,7 +156,7 @@ impl Xspi {
     }
     #[doc = "XSPI full-cycle calibration configuration"]
     #[inline(always)]
-    pub const fn calfcr(self) -> crate::common::Reg<regs::Calfcr, crate::common::RW> {
+    pub const fn calfcr(self) -> crate::common::Reg<regs::Calfcr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
     }
     #[doc = "XSPI DLL master calibration configuration"]
@@ -496,13 +496,13 @@ is forced to 0. Writes to this field are ignored when BUSY = 1 or when FMODE = 1
         #[doc = "Instruction mode This field defines the instruction phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn imode(&self) -> super::vals::CcrImode {
+        pub const fn imode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 0usize) & 0x07;
-            super::vals::CcrImode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Instruction mode This field defines the instruction phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_imode(&mut self, val: super::vals::CcrImode) {
+        pub const fn set_imode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Instruction double transfer rate This bit sets the DTR mode for the instruction phase."]
@@ -520,25 +520,25 @@ is forced to 0. Writes to this field are ignored when BUSY = 1 or when FMODE = 1
         #[doc = "Instruction size This bit defines instruction size."]
         #[must_use]
         #[inline(always)]
-        pub const fn isize(&self) -> super::vals::CcrIsize {
+        pub const fn isize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 4usize) & 0x03;
-            super::vals::CcrIsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Instruction size This bit defines instruction size."]
         #[inline(always)]
-        pub const fn set_isize(&mut self, val: super::vals::CcrIsize) {
+        pub const fn set_isize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Address mode This field defines the address phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn admode(&self) -> super::vals::CcrAdmode {
+        pub const fn admode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::CcrAdmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Address mode This field defines the address phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_admode(&mut self, val: super::vals::CcrAdmode) {
+        pub const fn set_admode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Address double transfer rate This bit sets the DTR mode for the address phase."]
@@ -556,25 +556,25 @@ is forced to 0. Writes to this field are ignored when BUSY = 1 or when FMODE = 1
         #[doc = "Address size This field defines address size."]
         #[must_use]
         #[inline(always)]
-        pub const fn adsize(&self) -> super::vals::CcrAdsize {
+        pub const fn adsize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 12usize) & 0x03;
-            super::vals::CcrAdsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Address size This field defines address size."]
         #[inline(always)]
-        pub const fn set_adsize(&mut self, val: super::vals::CcrAdsize) {
+        pub const fn set_adsize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "Alternate-byte mode This field defines the alternate byte phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn abmode(&self) -> super::vals::CcrAbmode {
+        pub const fn abmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 16usize) & 0x07;
-            super::vals::CcrAbmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Alternate-byte mode This field defines the alternate byte phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_abmode(&mut self, val: super::vals::CcrAbmode) {
+        pub const fn set_abmode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Alternate bytes double transfer rate This bit sets the DTR mode for the alternate bytes phase. Note: This field can be written only when BUSY = 0."]
@@ -592,25 +592,25 @@ is forced to 0. Writes to this field are ignored when BUSY = 1 or when FMODE = 1
         #[doc = "Alternate bytes size This bit defines alternate bytes size."]
         #[must_use]
         #[inline(always)]
-        pub const fn absize(&self) -> super::vals::CcrAbsize {
+        pub const fn absize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 20usize) & 0x03;
-            super::vals::CcrAbsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Alternate bytes size This bit defines alternate bytes size."]
         #[inline(always)]
-        pub const fn set_absize(&mut self, val: super::vals::CcrAbsize) {
+        pub const fn set_absize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
         #[doc = "Data mode This field defines the data phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn dmode(&self) -> super::vals::CcrDmode {
+        pub const fn dmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 24usize) & 0x07;
-            super::vals::CcrDmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Data mode This field defines the data phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_dmode(&mut self, val: super::vals::CcrDmode) {
+        pub const fn set_dmode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
         #[doc = "Data double transfer rate This bit sets the DTR mode for the data phase."]
@@ -751,19 +751,17 @@ is forced to 0. Writes to this field are ignored when BUSY = 1 or when FMODE = 1
         pub const fn set_dmm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "FIFO threshold level This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in XSPI_SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[5:0\\]
-value."]
+        #[doc = "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Bit 13 is reserved on STM32H7R/S (32-byte FIFO, FTHRES\\[4:0\\]); N6 has a 64-byte FIFO (FTHRES\\[5:0\\]). Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES value."]
         #[must_use]
         #[inline(always)]
-        pub const fn fthres(&self) -> super::vals::Fthres {
+        pub const fn fthres(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x3f;
-            super::vals::Fthres::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "FIFO threshold level This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in XSPI_SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[5:0\\]
-value."]
+        #[doc = "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Bit 13 is reserved on STM32H7R/S (32-byte FIFO, FTHRES\\[4:0\\]); N6 has a 64-byte FIFO (FTHRES\\[5:0\\]). Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES value."]
         #[inline(always)]
-        pub const fn set_fthres(&mut self, val: super::vals::Fthres) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
+        pub const fn set_fthres(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
         }
         #[doc = "Transfer error interrupt enable This bit enables the transfer error interrupt."]
         #[must_use]
@@ -861,10 +859,33 @@ value."]
         pub const fn set_cssel(&mut self, val: super::vals::Cssel) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
         }
+        #[doc = "No prefetch data. This bit disables the automatic prefetch in the external memory. Only on STM32N6."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn nopref(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "No prefetch data. This bit disables the automatic prefetch in the external memory. Only on STM32N6."]
+        #[inline(always)]
+        pub const fn set_nopref(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        }
+        #[doc = "No prefetch for signaled AXI transactions. This bit disables the automatic prefetch in the external memory when the corresponding AXI transaction is signaled as not-prefetchable. No effect when NOPREF = 1. Only on STM32N6."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn nopref_axi(&self) -> bool {
+            let val = (self.0 >> 26usize) & 0x01;
+            val != 0
+        }
+        #[doc = "No prefetch for signaled AXI transactions. This bit disables the automatic prefetch in the external memory when the corresponding AXI transaction is signaled as not-prefetchable. No effect when NOPREF = 1. Only on STM32N6."]
+        #[inline(always)]
+        pub const fn set_nopref_axi(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        }
         #[doc = "Functional mode This field defines the XSPI functional mode of operation. If DMAEN = 1 already, then the DMA controller for the corresponding channel must be disabled before changing the FMODE\\[1:0\\]
 value. If FMODE\\[1:0\\]
-and FTHRES\\[4:0\\]
-are wrongly updated while DMAEN = 1, the DMA request signal automatically goes to inactive state. Note: This bitfield can be modified only when BUSY = 0."]
+and FTHRES are wrongly updated while DMAEN = 1, the DMA request signal automatically goes to inactive state. Note: This bitfield can be modified only when BUSY = 0."]
         #[must_use]
         #[inline(always)]
         pub const fn fmode(&self) -> super::vals::Fmode {
@@ -873,8 +894,7 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         }
         #[doc = "Functional mode This field defines the XSPI functional mode of operation. If DMAEN = 1 already, then the DMA controller for the corresponding channel must be disabled before changing the FMODE\\[1:0\\]
 value. If FMODE\\[1:0\\]
-and FTHRES\\[4:0\\]
-are wrongly updated while DMAEN = 1, the DMA request signal automatically goes to inactive state. Note: This bitfield can be modified only when BUSY = 0."]
+and FTHRES are wrongly updated while DMAEN = 1, the DMA request signal automatically goes to inactive state. Note: This bitfield can be modified only when BUSY = 0."]
         #[inline(always)]
         pub const fn set_fmode(&mut self, val: super::vals::Fmode) {
             self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
@@ -916,6 +936,8 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
                 .field("apms", &self.apms())
                 .field("pmm", &self.pmm())
                 .field("cssel", &self.cssel())
+                .field("nopref", &self.nopref())
+                .field("nopref_axi", &self.nopref_axi())
                 .field("fmode", &self.fmode())
                 .field("msel", &self.msel())
                 .finish()
@@ -926,7 +948,7 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, dmm: {=bool:?}, fthres: {:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {:?}, pmm: {:?}, cssel: {:?}, fmode: {:?}, msel: {:?} }}",
+                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, dmm: {=bool:?}, fthres: {=u8:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {:?}, pmm: {:?}, cssel: {:?}, nopref: {=bool:?}, nopref_axi: {=bool:?}, fmode: {:?}, msel: {:?} }}",
                 self.en(),
                 self.abort(),
                 self.dmaen(),
@@ -941,6 +963,8 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
                 self.apms(),
                 self.pmm(),
                 self.cssel(),
+                self.nopref(),
+                self.nopref_axi(),
                 self.fmode(),
                 self.msel()
             )
@@ -951,14 +975,14 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dcr1(pub u32);
     impl Dcr1 {
-        #[doc = "clock mode 0/mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1)."]
+        #[doc = "Clock mode 0/mode 3. This bit indicates the level taken by the CLK between commands (when NCS = 1). Read-only 0 (mode 0 only) on STM32N6."]
         #[must_use]
         #[inline(always)]
         pub const fn ckmode(&self) -> super::vals::Ckmode {
             let val = (self.0 >> 0usize) & 0x01;
             super::vals::Ckmode::from_bits(val as u8)
         }
-        #[doc = "clock mode 0/mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1)."]
+        #[doc = "Clock mode 0/mode 3. This bit indicates the level taken by the CLK between commands (when NCS = 1). Read-only 0 (mode 0 only) on STM32N6."]
         #[inline(always)]
         pub const fn set_ckmode(&mut self, val: super::vals::Ckmode) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
@@ -978,14 +1002,14 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         #[doc = "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ..."]
         #[must_use]
         #[inline(always)]
-        pub const fn csht(&self) -> super::vals::Csht {
+        pub const fn csht(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x3f;
-            super::vals::Csht::from_bits(val as u8)
+            val as u8
         }
         #[doc = "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ..."]
         #[inline(always)]
-        pub const fn set_csht(&mut self, val: super::vals::Csht) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
+        pub const fn set_csht(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
         }
         #[doc = "Device size This field defines the size of the external device using the following formula: Number of bytes in device = 2<sup>\\[DEVSIZE+1\\]</sup>. DEVSIZE+1 is effectively the number of address bits required to address the external device. The device capacity can be up to 4 Gbytes (addressed using 32-bits) in indirect mode, but the addressable space in memory-mapped mode is limited to 256 Mbytes. In regular-command protocol, if DMM = 1, DEVSIZE\\[4:0\\]
 indicates the total capacity of the two devices together."]
@@ -1000,6 +1024,18 @@ indicates the total capacity of the two devices together."]
         #[inline(always)]
         pub const fn set_devsize(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
+        }
+        #[doc = "Extended memory support. When set, the XSPI automatically controls which of NCS1 or NCS2 is active depending on the address of the transfer; otherwise NCS1/NCS2 follow CR.CSSEL. Only on STM32N6."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn extendmem(&self) -> bool {
+            let val = (self.0 >> 21usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Extended memory support. When set, the XSPI automatically controls which of NCS1 or NCS2 is active depending on the address of the transfer; otherwise NCS1/NCS2 follow CR.CSSEL. Only on STM32N6."]
+        #[inline(always)]
+        pub const fn set_extendmem(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "Memory type This bit indicates the type of memory to be supported. Note: In this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP\\[2:0\\]
 for memories different from Micron. Others: Reserved"]
@@ -1030,6 +1066,7 @@ for memories different from Micron. Others: Reserved"]
                 .field("frck", &self.frck())
                 .field("csht", &self.csht())
                 .field("devsize", &self.devsize())
+                .field("extendmem", &self.extendmem())
                 .field("mtyp", &self.mtyp())
                 .finish()
         }
@@ -1039,11 +1076,12 @@ for memories different from Micron. Others: Reserved"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dcr1 {{ ckmode: {:?}, frck: {=bool:?}, csht: {:?}, devsize: {=u8:?}, mtyp: {:?} }}",
+                "Dcr1 {{ ckmode: {:?}, frck: {=bool:?}, csht: {=u8:?}, devsize: {=u8:?}, extendmem: {=bool:?}, mtyp: {:?} }}",
                 self.ckmode(),
                 self.frck(),
                 self.csht(),
                 self.devsize(),
+                self.extendmem(),
                 self.mtyp()
             )
         }
@@ -1112,26 +1150,26 @@ for memories different from Micron. Others: Reserved"]
         #[doc = "Maximum transfer This field enables the communication regulation feature. The NCS is released every MAXTRAN+1 clock cycles when the other XSPI request the access to the bus. Others: maximum communication is set to MAXTRAN + 1 bytes."]
         #[must_use]
         #[inline(always)]
-        pub const fn maxtran(&self) -> super::vals::Maxtran {
+        pub const fn maxtran(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
-            super::vals::Maxtran::from_bits(val as u8)
+            val as u8
         }
         #[doc = "Maximum transfer This field enables the communication regulation feature. The NCS is released every MAXTRAN+1 clock cycles when the other XSPI request the access to the bus. Others: maximum communication is set to MAXTRAN + 1 bytes."]
         #[inline(always)]
-        pub const fn set_maxtran(&mut self, val: super::vals::Maxtran) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
+        pub const fn set_maxtran(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
         #[doc = "NCS boundary This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The NCS is released on each boundary of 2<sup>CSBOUND</sup> bytes. Others: NCS boundary set to 2<sup>CSBOUND</sup> bytes"]
         #[must_use]
         #[inline(always)]
-        pub const fn csbound(&self) -> super::vals::Csbound {
+        pub const fn csbound(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x1f;
-            super::vals::Csbound::from_bits(val as u8)
+            val as u8
         }
         #[doc = "NCS boundary This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The NCS is released on each boundary of 2<sup>CSBOUND</sup> bytes. Others: NCS boundary set to 2<sup>CSBOUND</sup> bytes"]
         #[inline(always)]
-        pub const fn set_csbound(&mut self, val: super::vals::Csbound) {
-            self.0 = (self.0 & !(0x1f << 16usize)) | (((val.to_bits() as u32) & 0x1f) << 16usize);
+        pub const fn set_csbound(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
         }
     }
     impl Default for Dcr3 {
@@ -1154,7 +1192,7 @@ for memories different from Micron. Others: Reserved"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dcr3 {{ maxtran: {:?}, csbound: {:?} }}",
+                "Dcr3 {{ maxtran: {=u8:?}, csbound: {=u8:?} }}",
                 self.maxtran(),
                 self.csbound()
             )
@@ -1168,14 +1206,14 @@ for memories different from Micron. Others: Reserved"]
         #[doc = "Refresh rate This field enables the refresh rate feature. The NCS is released every REFRESH + 1 clock cycles for writes, and REFRESH + 4 clock cycles for reads. Note: These two values can be extended with few clock cycles when refresh occurs during a byte transmission in single-, dual- or quad-SPI mode, because the byte transmission must be completed. Others: maximum communication length is set to REFRESH + 1 clock cycles."]
         #[must_use]
         #[inline(always)]
-        pub const fn refresh(&self) -> super::vals::Refresh {
+        pub const fn refresh(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
-            super::vals::Refresh::from_bits(val as u32)
+            val as u32
         }
         #[doc = "Refresh rate This field enables the refresh rate feature. The NCS is released every REFRESH + 1 clock cycles for writes, and REFRESH + 4 clock cycles for reads. Note: These two values can be extended with few clock cycles when refresh occurs during a byte transmission in single-, dual- or quad-SPI mode, because the byte transmission must be completed. Others: maximum communication length is set to REFRESH + 1 clock cycles."]
         #[inline(always)]
-        pub const fn set_refresh(&mut self, val: super::vals::Refresh) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val.to_bits() as u32) & 0xffff_ffff) << 0usize);
+        pub const fn set_refresh(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
     impl Default for Dcr4 {
@@ -1193,7 +1231,7 @@ for memories different from Micron. Others: Reserved"]
     #[cfg(feature = "defmt")]
     impl defmt::Format for Dcr4 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dcr4 {{ refresh: {:?} }}", self.refresh())
+            defmt::write!(f, "Dcr4 {{ refresh: {=u32:?} }}", self.refresh())
         }
     }
     #[doc = "XSPI data length register"]
@@ -1374,14 +1412,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Write zero latency This bit enables zero latency on write operations."]
         #[must_use]
         #[inline(always)]
-        pub const fn wzl(&self) -> super::vals::Wzl {
+        pub const fn wzl(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Wzl::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Write zero latency This bit enables zero latency on write operations."]
         #[inline(always)]
-        pub const fn set_wzl(&mut self, val: super::vals::Wzl) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_wzl(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Access time Device access time expressed in number of communication clock cycles"]
         #[must_use]
@@ -1430,7 +1468,7 @@ and a half-word read must read DATA\\[15:0\\]."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Hlcr {{ lm: {:?}, wzl: {:?}, tacc: {=u8:?}, trwr: {=u8:?} }}",
+                "Hlcr {{ lm: {:?}, wzl: {=bool:?}, tacc: {=u8:?}, trwr: {=u8:?} }}",
                 self.lm(),
                 self.wzl(),
                 self.tacc(),
@@ -1587,17 +1625,17 @@ and a half-word read must read DATA\\[15:0\\]."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Psmkr(pub u32);
     impl Psmkr {
-        #[doc = "Status mask Mask to be applied to the status bytes received in automatic status-polling mode For bit n:"]
+        #[doc = "Status mask Mask to be applied to the status bytes received in automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR."]
         #[must_use]
         #[inline(always)]
-        pub const fn mask(&self) -> super::vals::Mask {
+        pub const fn mask(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
-            super::vals::Mask::from_bits(val as u32)
+            val as u32
         }
-        #[doc = "Status mask Mask to be applied to the status bytes received in automatic status-polling mode For bit n:"]
+        #[doc = "Status mask Mask to be applied to the status bytes received in automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR."]
         #[inline(always)]
-        pub const fn set_mask(&mut self, val: super::vals::Mask) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val.to_bits() as u32) & 0xffff_ffff) << 0usize);
+        pub const fn set_mask(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
     impl Default for Psmkr {
@@ -1615,7 +1653,7 @@ and a half-word read must read DATA\\[15:0\\]."]
     #[cfg(feature = "defmt")]
     impl defmt::Format for Psmkr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Psmkr {{ mask: {:?} }}", self.mask())
+            defmt::write!(f, "Psmkr {{ mask: {=u32:?} }}", self.mask())
         }
     }
     #[doc = "XSPI status register"]
@@ -1695,14 +1733,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         pub const fn set_busy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "FIFO level This field gives the number of valid bytes that are being held in the FIFO. FLEVEL = 0 when the FIFO is empty, and 64 when it is full. In automatic-status polling mode, FLEVEL is zero."]
+        #[doc = "FIFO level. This field gives the number of valid bytes that are being held in the FIFO. FLEVEL = 0 when the FIFO is empty, and 64 (N6) or 32 (H7R/S) when it is full. Bit 14 is reserved on STM32H7R/S. In automatic-status polling mode, FLEVEL is zero."]
         #[must_use]
         #[inline(always)]
         pub const fn flevel(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x7f;
             val as u8
         }
-        #[doc = "FIFO level This field gives the number of valid bytes that are being held in the FIFO. FLEVEL = 0 when the FIFO is empty, and 64 when it is full. In automatic-status polling mode, FLEVEL is zero."]
+        #[doc = "FIFO level. This field gives the number of valid bytes that are being held in the FIFO. FLEVEL = 0 when the FIFO is empty, and 64 (N6) or 32 (H7R/S) when it is full. Bit 14 is reserved on STM32H7R/S. In automatic-status polling mode, FLEVEL is zero."]
         #[inline(always)]
         pub const fn set_flevel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
@@ -1761,14 +1799,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         pub const fn set_dcyc(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
         }
-        #[doc = "Delay hold quarter cycle"]
+        #[doc = "Delay hold quarter cycle. Add a quarter cycle delay on the outputs in DTR communication to match hold requirement. Undocumented in RM0477/RM0486 (bit marked reserved there), taken from the SVD."]
         #[must_use]
         #[inline(always)]
         pub const fn dhqc(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "Delay hold quarter cycle"]
+        #[doc = "Delay hold quarter cycle. Add a quarter cycle delay on the outputs in DTR communication to match hold requirement. Undocumented in RM0477/RM0486 (bit marked reserved there), taken from the SVD."]
         #[inline(always)]
         pub const fn set_dhqc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
@@ -1858,13 +1896,13 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Instruction mode This field defines the instruction phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn imode(&self) -> super::vals::CcrImode {
+        pub const fn imode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 0usize) & 0x07;
-            super::vals::CcrImode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Instruction mode This field defines the instruction phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_imode(&mut self, val: super::vals::CcrImode) {
+        pub const fn set_imode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Instruction double transfer rate This bit sets the DTR mode for the instruction phase."]
@@ -1882,25 +1920,25 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Instruction size This bit defines instruction size:"]
         #[must_use]
         #[inline(always)]
-        pub const fn isize(&self) -> super::vals::CcrIsize {
+        pub const fn isize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 4usize) & 0x03;
-            super::vals::CcrIsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Instruction size This bit defines instruction size:"]
         #[inline(always)]
-        pub const fn set_isize(&mut self, val: super::vals::CcrIsize) {
+        pub const fn set_isize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Address mode This field defines the address phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn admode(&self) -> super::vals::CcrAdmode {
+        pub const fn admode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::CcrAdmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Address mode This field defines the address phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_admode(&mut self, val: super::vals::CcrAdmode) {
+        pub const fn set_admode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Address double transfer rate This bit sets the DTR mode for the address phase."]
@@ -1918,25 +1956,25 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Address size This field defines address size."]
         #[must_use]
         #[inline(always)]
-        pub const fn adsize(&self) -> super::vals::CcrAdsize {
+        pub const fn adsize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 12usize) & 0x03;
-            super::vals::CcrAdsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Address size This field defines address size."]
         #[inline(always)]
-        pub const fn set_adsize(&mut self, val: super::vals::CcrAdsize) {
+        pub const fn set_adsize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "Alternate-byte mode This field defines the alternate-byte phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn abmode(&self) -> super::vals::WccrAbmode {
+        pub const fn abmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 16usize) & 0x07;
-            super::vals::WccrAbmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Alternate-byte mode This field defines the alternate-byte phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_abmode(&mut self, val: super::vals::WccrAbmode) {
+        pub const fn set_abmode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Alternate bytes double-transfer rate This bit sets the DTR mode for the alternate-bytes phase."]
@@ -1954,25 +1992,25 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Alternate bytes size This field defines alternate bytes size:"]
         #[must_use]
         #[inline(always)]
-        pub const fn absize(&self) -> super::vals::CcrAbsize {
+        pub const fn absize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 20usize) & 0x03;
-            super::vals::CcrAbsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Alternate bytes size This field defines alternate bytes size:"]
         #[inline(always)]
-        pub const fn set_absize(&mut self, val: super::vals::CcrAbsize) {
+        pub const fn set_absize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
         #[doc = "Data mode This field defines the data phase mode of operation."]
         #[must_use]
         #[inline(always)]
-        pub const fn dmode(&self) -> super::vals::WccrDmode {
+        pub const fn dmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 24usize) & 0x07;
-            super::vals::WccrDmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Data mode This field defines the data phase mode of operation."]
         #[inline(always)]
-        pub const fn set_dmode(&mut self, val: super::vals::WccrDmode) {
+        pub const fn set_dmode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
         #[doc = "data double transfer rate This bit sets the DTR mode for the data phase."]
@@ -2126,13 +2164,13 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Instruction mode This field defines the instruction phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn imode(&self) -> super::vals::CcrImode {
+        pub const fn imode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 0usize) & 0x07;
-            super::vals::CcrImode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Instruction mode This field defines the instruction phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_imode(&mut self, val: super::vals::CcrImode) {
+        pub const fn set_imode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Instruction double transfer rate This bit sets the DTR mode for the instruction phase."]
@@ -2150,25 +2188,25 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Instruction size This field defines instruction size."]
         #[must_use]
         #[inline(always)]
-        pub const fn isize(&self) -> super::vals::CcrIsize {
+        pub const fn isize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 4usize) & 0x03;
-            super::vals::CcrIsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Instruction size This field defines instruction size."]
         #[inline(always)]
-        pub const fn set_isize(&mut self, val: super::vals::CcrIsize) {
+        pub const fn set_isize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Address mode This field defines the address phase mode of operation. Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn admode(&self) -> super::vals::CcrAdmode {
+        pub const fn admode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::CcrAdmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Address mode This field defines the address phase mode of operation. Others: reserved"]
         #[inline(always)]
-        pub const fn set_admode(&mut self, val: super::vals::CcrAdmode) {
+        pub const fn set_admode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Address double transfer rate This bit sets the DTR mode for the address phase."]
@@ -2186,25 +2224,25 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Address size This field defines address size."]
         #[must_use]
         #[inline(always)]
-        pub const fn adsize(&self) -> super::vals::CcrAdsize {
+        pub const fn adsize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 12usize) & 0x03;
-            super::vals::CcrAdsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Address size This field defines address size."]
         #[inline(always)]
-        pub const fn set_adsize(&mut self, val: super::vals::CcrAdsize) {
+        pub const fn set_adsize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "Alternate-byte mode This field defines the alternate byte phase mode of operation."]
         #[must_use]
         #[inline(always)]
-        pub const fn abmode(&self) -> super::vals::WpccrAbmode {
+        pub const fn abmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 16usize) & 0x07;
-            super::vals::WpccrAbmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Alternate-byte mode This field defines the alternate byte phase mode of operation."]
         #[inline(always)]
-        pub const fn set_abmode(&mut self, val: super::vals::WpccrAbmode) {
+        pub const fn set_abmode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Alternate bytes double transfer rate This bit sets the DTR mode for the alternate bytes phase."]
@@ -2222,25 +2260,25 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[doc = "Alternate bytes size This bit defines alternate bytes size."]
         #[must_use]
         #[inline(always)]
-        pub const fn absize(&self) -> super::vals::CcrAbsize {
+        pub const fn absize(&self) -> super::vals::SizeInBits {
             let val = (self.0 >> 20usize) & 0x03;
-            super::vals::CcrAbsize::from_bits(val as u8)
+            super::vals::SizeInBits::from_bits(val as u8)
         }
         #[doc = "Alternate bytes size This bit defines alternate bytes size."]
         #[inline(always)]
-        pub const fn set_absize(&mut self, val: super::vals::CcrAbsize) {
+        pub const fn set_absize(&mut self, val: super::vals::SizeInBits) {
             self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
         #[doc = "Data mode This field defines the data phase mode of operation. 101; data on 16 lines Others: reserved"]
         #[must_use]
         #[inline(always)]
-        pub const fn dmode(&self) -> super::vals::WpccrDmode {
+        pub const fn dmode(&self) -> super::vals::PhaseMode {
             let val = (self.0 >> 24usize) & 0x07;
-            super::vals::WpccrDmode::from_bits(val as u8)
+            super::vals::PhaseMode::from_bits(val as u8)
         }
         #[doc = "Data mode This field defines the data phase mode of operation. 101; data on 16 lines Others: reserved"]
         #[inline(always)]
-        pub const fn set_dmode(&mut self, val: super::vals::WpccrDmode) {
+        pub const fn set_dmode(&mut self, val: super::vals::PhaseMode) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
         #[doc = "Data double transfer rate This bit sets the DTR mode for the data phase."]
@@ -2369,14 +2407,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         pub const fn set_dcyc(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
         }
-        #[doc = "Delay hold quarter cycle Add a quarter cycle delay on the outputs in DTR communication to match hold requirement."]
+        #[doc = "Delay hold quarter cycle. Add a quarter cycle delay on the outputs in DTR communication to match hold requirement. Undocumented in RM0477/RM0486 (bit marked reserved there), taken from the SVD."]
         #[must_use]
         #[inline(always)]
         pub const fn dhqc(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "Delay hold quarter cycle Add a quarter cycle delay on the outputs in DTR communication to match hold requirement."]
+        #[doc = "Delay hold quarter cycle. Add a quarter cycle delay on the outputs in DTR communication to match hold requirement. Undocumented in RM0477/RM0486 (bit marked reserved there), taken from the SVD."]
         #[inline(always)]
         pub const fn set_dhqc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
@@ -2496,278 +2534,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrAbmode {
-        #[doc = "no alternate bytes"]
-        None = 0x0,
-        #[doc = "alternate bytes on a single line"]
-        OneLine = 0x01,
-        #[doc = "alternate bytes on two lines"]
-        TwoLines = 0x02,
-        #[doc = "alternate bytes on four lines"]
-        FourLines = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl CcrAbmode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrAbmode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrAbmode {
-        #[inline(always)]
-        fn from(val: u8) -> CcrAbmode {
-            CcrAbmode::from_bits(val)
-        }
-    }
-    impl From<CcrAbmode> for u8 {
-        #[inline(always)]
-        fn from(val: CcrAbmode) -> u8 {
-            CcrAbmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrAbsize {
-        #[doc = "8-bit alternate bytes"]
-        _8bit = 0x0,
-        #[doc = "16-bit alternate bytes"]
-        _16bit = 0x01,
-        #[doc = "24-bit alternate bytes"]
-        _24bit = 0x02,
-        #[doc = "32-bit alternate bytes"]
-        _32bit = 0x03,
-    }
-    impl CcrAbsize {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrAbsize {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrAbsize {
-        #[inline(always)]
-        fn from(val: u8) -> CcrAbsize {
-            CcrAbsize::from_bits(val)
-        }
-    }
-    impl From<CcrAbsize> for u8 {
-        #[inline(always)]
-        fn from(val: CcrAbsize) -> u8 {
-            CcrAbsize::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrAdmode {
-        #[doc = "no address"]
-        None = 0x0,
-        #[doc = "address on a single line"]
-        OneLine = 0x01,
-        #[doc = "address on two lines"]
-        TwoLines = 0x02,
-        #[doc = "address on four lines"]
-        FourLines = 0x03,
-        #[doc = "address on eight lines"]
-        EightLines = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl CcrAdmode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrAdmode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrAdmode {
-        #[inline(always)]
-        fn from(val: u8) -> CcrAdmode {
-            CcrAdmode::from_bits(val)
-        }
-    }
-    impl From<CcrAdmode> for u8 {
-        #[inline(always)]
-        fn from(val: CcrAdmode) -> u8 {
-            CcrAdmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrAdsize {
-        #[doc = "8-bit address"]
-        _8bit = 0x0,
-        #[doc = "16-bit address"]
-        _16bit = 0x01,
-        #[doc = "24-bit address"]
-        _24bit = 0x02,
-        #[doc = "32-bit address"]
-        _32bit = 0x03,
-    }
-    impl CcrAdsize {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrAdsize {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrAdsize {
-        #[inline(always)]
-        fn from(val: u8) -> CcrAdsize {
-            CcrAdsize::from_bits(val)
-        }
-    }
-    impl From<CcrAdsize> for u8 {
-        #[inline(always)]
-        fn from(val: CcrAdsize) -> u8 {
-            CcrAdsize::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrDmode {
-        #[doc = "no data"]
-        None = 0x0,
-        #[doc = "data on a single line"]
-        OneLine = 0x01,
-        #[doc = "data on two lines"]
-        TwoLines = 0x02,
-        #[doc = "data on four lines"]
-        FourLines = 0x03,
-        #[doc = "data on eight lines"]
-        EightLines = 0x04,
-        #[doc = "data on 16 lines"]
-        SixteenLines = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl CcrDmode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrDmode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrDmode {
-        #[inline(always)]
-        fn from(val: u8) -> CcrDmode {
-            CcrDmode::from_bits(val)
-        }
-    }
-    impl From<CcrDmode> for u8 {
-        #[inline(always)]
-        fn from(val: CcrDmode) -> u8 {
-            CcrDmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrImode {
-        #[doc = "no instruction"]
-        None = 0x0,
-        #[doc = "instruction on a single line"]
-        OneLine = 0x01,
-        #[doc = "instruction on two lines"]
-        TwoLines = 0x02,
-        #[doc = "instruction on four lines"]
-        FourLines = 0x03,
-        #[doc = "instruction on eight lines"]
-        EightLines = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl CcrImode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrImode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrImode {
-        #[inline(always)]
-        fn from(val: u8) -> CcrImode {
-            CcrImode::from_bits(val)
-        }
-    }
-    impl From<CcrImode> for u8 {
-        #[inline(always)]
-        fn from(val: CcrImode) -> u8 {
-            CcrImode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum CcrIsize {
-        #[doc = "8-bit instruction"]
-        _8bit = 0x0,
-        #[doc = "16-bit instruction"]
-        _16bit = 0x01,
-        #[doc = "24-bit instruction"]
-        _24bit = 0x02,
-        #[doc = "32-bit instruction"]
-        _32bit = 0x03,
-    }
-    impl CcrIsize {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> CcrIsize {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for CcrIsize {
-        #[inline(always)]
-        fn from(val: u8) -> CcrIsize {
-            CcrIsize::from_bits(val)
-        }
-    }
-    impl From<CcrIsize> for u8 {
-        #[inline(always)]
-        fn from(val: CcrIsize) -> u8 {
-            CcrIsize::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ckmode {
         #[doc = "CLK must stay low while NCS is high (chip-select released), referred to as clock mode 0."]
         Mode0 = 0x0,
@@ -2794,162 +2560,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Ckmode) -> u8 {
             Ckmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Csbound {
-        #[doc = "NCS boundary disabled"]
-        Disabled = 0x0,
-        _RESERVED_1 = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-    }
-    impl Csbound {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Csbound {
-            unsafe { core::mem::transmute(val & 0x1f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Csbound {
-        #[inline(always)]
-        fn from(val: u8) -> Csbound {
-            Csbound::from_bits(val)
-        }
-    }
-    impl From<Csbound> for u8 {
-        #[inline(always)]
-        fn from(val: Csbound) -> u8 {
-            Csbound::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Csht {
-        #[doc = "NCS stays high for at least 1 cycle between external device commands."]
-        Cycles1 = 0x0,
-        #[doc = "NCS stays high for at least 2 cycles between external device commands."]
-        Cycles2 = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-        _RESERVED_20 = 0x20,
-        _RESERVED_21 = 0x21,
-        _RESERVED_22 = 0x22,
-        _RESERVED_23 = 0x23,
-        _RESERVED_24 = 0x24,
-        _RESERVED_25 = 0x25,
-        _RESERVED_26 = 0x26,
-        _RESERVED_27 = 0x27,
-        _RESERVED_28 = 0x28,
-        _RESERVED_29 = 0x29,
-        _RESERVED_2a = 0x2a,
-        _RESERVED_2b = 0x2b,
-        _RESERVED_2c = 0x2c,
-        _RESERVED_2d = 0x2d,
-        _RESERVED_2e = 0x2e,
-        _RESERVED_2f = 0x2f,
-        _RESERVED_30 = 0x30,
-        _RESERVED_31 = 0x31,
-        _RESERVED_32 = 0x32,
-        _RESERVED_33 = 0x33,
-        _RESERVED_34 = 0x34,
-        _RESERVED_35 = 0x35,
-        _RESERVED_36 = 0x36,
-        _RESERVED_37 = 0x37,
-        _RESERVED_38 = 0x38,
-        _RESERVED_39 = 0x39,
-        _RESERVED_3a = 0x3a,
-        _RESERVED_3b = 0x3b,
-        _RESERVED_3c = 0x3c,
-        _RESERVED_3d = 0x3d,
-        _RESERVED_3e = 0x3e,
-        #[doc = "NCS stays high for at least 64 cycles between external device commands."]
-        Cycles64 = 0x3f,
-    }
-    impl Csht {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Csht {
-            unsafe { core::mem::transmute(val & 0x3f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Csht {
-        #[inline(always)]
-        fn from(val: u8) -> Csht {
-            Csht::from_bits(val)
-        }
-    }
-    impl From<Csht> for u8 {
-        #[inline(always)]
-        fn from(val: Csht) -> u8 {
-            Csht::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3024,101 +2634,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fthres {
-        #[doc = "FTF is set if there are one or more free bytes available to be written to in the FIFO"]
-        NeedOneByte = 0x0,
-        #[doc = "FTF is set if there are two or more free bytes available to be written to in the FIFO"]
-        NeedTwoBytes = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-        _RESERVED_20 = 0x20,
-        _RESERVED_21 = 0x21,
-        _RESERVED_22 = 0x22,
-        _RESERVED_23 = 0x23,
-        _RESERVED_24 = 0x24,
-        _RESERVED_25 = 0x25,
-        _RESERVED_26 = 0x26,
-        _RESERVED_27 = 0x27,
-        _RESERVED_28 = 0x28,
-        _RESERVED_29 = 0x29,
-        _RESERVED_2a = 0x2a,
-        _RESERVED_2b = 0x2b,
-        _RESERVED_2c = 0x2c,
-        _RESERVED_2d = 0x2d,
-        _RESERVED_2e = 0x2e,
-        _RESERVED_2f = 0x2f,
-        _RESERVED_30 = 0x30,
-        _RESERVED_31 = 0x31,
-        _RESERVED_32 = 0x32,
-        _RESERVED_33 = 0x33,
-        _RESERVED_34 = 0x34,
-        _RESERVED_35 = 0x35,
-        _RESERVED_36 = 0x36,
-        _RESERVED_37 = 0x37,
-        _RESERVED_38 = 0x38,
-        _RESERVED_39 = 0x39,
-        _RESERVED_3a = 0x3a,
-        _RESERVED_3b = 0x3b,
-        _RESERVED_3c = 0x3c,
-        _RESERVED_3d = 0x3d,
-        _RESERVED_3e = 0x3e,
-        #[doc = "FTF is set if there are 64 free bytes available to be written to in the FIFO"]
-        NeedSixtyFourBytes = 0x3f,
-    }
-    impl Fthres {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fthres {
-            unsafe { core::mem::transmute(val & 0x3f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fthres {
-        #[inline(always)]
-        fn from(val: u8) -> Fthres {
-            Fthres::from_bits(val)
-        }
-    }
-    impl From<Fthres> for u8 {
-        #[inline(always)]
-        fn from(val: Fthres) -> u8 {
-            Fthres::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lm {
         #[doc = "Variable initial latency"]
         Variable = 0x0,
@@ -3145,100 +2660,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Lm) -> u8 {
             Lm::to_bits(val)
-        }
-    }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Mask(u32);
-    impl Mask {
-        #[doc = "bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic."]
-        pub const Masked: Self = Self(0x0);
-        #[doc = "bit n of the data received in automatic status-polling mode is unmasked and its value is considered in the matching logic."]
-        pub const Unmasked: Self = Self(0x01);
-    }
-    impl Mask {
-        pub const fn from_bits(val: u32) -> Mask {
-            Self(val & 0xffff_ffff)
-        }
-        pub const fn to_bits(self) -> u32 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mask {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Masked"),
-                0x01 => f.write_str("Unmasked"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mask {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Masked"),
-                0x01 => defmt::write!(f, "Unmasked"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u32> for Mask {
-        #[inline(always)]
-        fn from(val: u32) -> Mask {
-            Mask::from_bits(val)
-        }
-    }
-    impl From<Mask> for u32 {
-        #[inline(always)]
-        fn from(val: Mask) -> u32 {
-            Mask::to_bits(val)
-        }
-    }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Maxtran(u8);
-    impl Maxtran {
-        #[doc = "maximum communication disabled"]
-        pub const Disabled: Self = Self(0x0);
-    }
-    impl Maxtran {
-        pub const fn from_bits(val: u8) -> Maxtran {
-            Self(val & 0xff)
-        }
-        pub const fn to_bits(self) -> u8 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Maxtran {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Disabled"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Maxtran {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Disabled"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u8> for Maxtran {
-        #[inline(always)]
-        fn from(val: u8) -> Maxtran {
-            Maxtran::from_bits(val)
-        }
-    }
-    impl From<Maxtran> for u8 {
-        #[inline(always)]
-        fn from(val: Maxtran) -> u8 {
-            Maxtran::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3294,7 +2715,8 @@ pub mod vals {
         HyperBusMemory = 0x04,
         #[doc = "HyperBus register mode, addressing register space. The memory-mapped accesses in this mode must be non-cacheable, or indirect read/write modes must be used."]
         HyperBusRegister = 0x05,
-        _RESERVED_6 = 0x06,
+        #[doc = "APmemory mode. If DMODE = 101, there is a special hardware operation on the address word from bit 10 and above to fit the provider requirement."]
+        ApMemory = 0x06,
         _RESERVED_7 = 0x07,
     }
     impl Mtyp {
@@ -3317,6 +2739,49 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Mtyp) -> u8 {
             Mtyp::to_bits(val)
+        }
+    }
+    #[doc = "Phase mode (number of lines used for a phase)"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PhaseMode {
+        #[doc = "No phase (instruction/address/alternate bytes/data phase skipped)"]
+        None = 0x0,
+        #[doc = "Single line"]
+        OneLine = 0x01,
+        #[doc = "Two lines"]
+        TwoLines = 0x02,
+        #[doc = "Four lines"]
+        FourLines = 0x03,
+        #[doc = "Eight lines"]
+        EightLines = 0x04,
+        #[doc = "Sixteen lines (data phase only; reserved for instruction, address and alternate-byte phases)"]
+        SixteenLines = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl PhaseMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PhaseMode {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for PhaseMode {
+        #[inline(always)]
+        fn from(val: u8) -> PhaseMode {
+            PhaseMode::from_bits(val)
+        }
+    }
+    impl From<PhaseMode> for u8 {
+        #[inline(always)]
+        fn from(val: PhaseMode) -> u8 {
+            PhaseMode::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3351,217 +2816,41 @@ pub mod vals {
             Pmm::to_bits(val)
         }
     }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Refresh(u32);
-    impl Refresh {
-        #[doc = "refresh disabled"]
-        pub const Disabled: Self = Self(0x0);
-    }
-    impl Refresh {
-        pub const fn from_bits(val: u32) -> Refresh {
-            Self(val & 0xffff_ffff)
-        }
-        pub const fn to_bits(self) -> u32 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Refresh {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Disabled"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Refresh {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Disabled"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u32> for Refresh {
-        #[inline(always)]
-        fn from(val: u32) -> Refresh {
-            Refresh::from_bits(val)
-        }
-    }
-    impl From<Refresh> for u32 {
-        #[inline(always)]
-        fn from(val: Refresh) -> u32 {
-            Refresh::to_bits(val)
-        }
-    }
+    #[doc = "Size of the instruction/address/alternate-byte phase"]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum WccrAbmode {
-        #[doc = "no alternate bytes"]
-        None = 0x0,
-        #[doc = "alternate bytes on a single line"]
-        OneLine = 0x01,
-        #[doc = "alternate bytes on two lines"]
-        TwoLines = 0x02,
-        #[doc = "alternate bytes on four lines"]
-        FourLines = 0x03,
-        #[doc = "alternate bytes on eight lines"]
-        EightLines = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
+    pub enum SizeInBits {
+        #[doc = "8-bit"]
+        _8bit = 0x0,
+        #[doc = "16-bit"]
+        _16bit = 0x01,
+        #[doc = "24-bit"]
+        _24bit = 0x02,
+        #[doc = "32-bit"]
+        _32bit = 0x03,
     }
-    impl WccrAbmode {
+    impl SizeInBits {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> WccrAbmode {
-            unsafe { core::mem::transmute(val & 0x07) }
+        pub const fn from_bits(val: u8) -> SizeInBits {
+            unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for WccrAbmode {
+    impl From<u8> for SizeInBits {
         #[inline(always)]
-        fn from(val: u8) -> WccrAbmode {
-            WccrAbmode::from_bits(val)
+        fn from(val: u8) -> SizeInBits {
+            SizeInBits::from_bits(val)
         }
     }
-    impl From<WccrAbmode> for u8 {
+    impl From<SizeInBits> for u8 {
         #[inline(always)]
-        fn from(val: WccrAbmode) -> u8 {
-            WccrAbmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum WccrDmode {
-        #[doc = "no data"]
-        None = 0x0,
-        #[doc = "data on a single line"]
-        OneLine = 0x01,
-        #[doc = "data on two lines"]
-        TwoLines = 0x02,
-        #[doc = "data on four lines"]
-        FourLines = 0x03,
-        #[doc = "data on eight lines"]
-        EightLines = 0x04,
-        #[doc = "Data on 16 lines"]
-        SixteenLines = 0x05,
-        _RESERVED_6 = 0x06,
-        #[doc = "DATA reserved"]
-        Reserved = 0x07,
-    }
-    impl WccrDmode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> WccrDmode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for WccrDmode {
-        #[inline(always)]
-        fn from(val: u8) -> WccrDmode {
-            WccrDmode::from_bits(val)
-        }
-    }
-    impl From<WccrDmode> for u8 {
-        #[inline(always)]
-        fn from(val: WccrDmode) -> u8 {
-            WccrDmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum WpccrAbmode {
-        #[doc = "no alternate bytes"]
-        None = 0x0,
-        #[doc = "alternate bytes on a single line"]
-        OneLine = 0x01,
-        #[doc = "alternate bytes on two lines"]
-        TwoLines = 0x02,
-        #[doc = "alternate bytes on four lines"]
-        FourLines = 0x03,
-        #[doc = "alternate bytes on eight lines"]
-        EightLines = 0x04,
-        #[doc = "alternate bytes on 16 lines"]
-        SixteenLines = 0x05,
-        _RESERVED_6 = 0x06,
-        #[doc = "DATA reserved"]
-        Reserved = 0x07,
-    }
-    impl WpccrAbmode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> WpccrAbmode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for WpccrAbmode {
-        #[inline(always)]
-        fn from(val: u8) -> WpccrAbmode {
-            WpccrAbmode::from_bits(val)
-        }
-    }
-    impl From<WpccrAbmode> for u8 {
-        #[inline(always)]
-        fn from(val: WpccrAbmode) -> u8 {
-            WpccrAbmode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum WpccrDmode {
-        #[doc = "no data"]
-        None = 0x0,
-        #[doc = "data on a single line"]
-        OneLine = 0x01,
-        #[doc = "data on two lines"]
-        TwoLines = 0x02,
-        #[doc = "data on four lines"]
-        FourLines = 0x03,
-        #[doc = "data on eight lines"]
-        EightLines = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl WpccrDmode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> WpccrDmode {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for WpccrDmode {
-        #[inline(always)]
-        fn from(val: u8) -> WpccrDmode {
-            WpccrDmode::from_bits(val)
-        }
-    }
-    impl From<WpccrDmode> for u8 {
-        #[inline(always)]
-        fn from(val: WpccrDmode) -> u8 {
-            WpccrDmode::to_bits(val)
+        fn from(val: SizeInBits) -> u8 {
+            SizeInBits::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3603,38 +2892,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Wrapsize) -> u8 {
             Wrapsize::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wzl {
-        #[doc = "latency on write accesses"]
-        Latency = 0x0,
-        #[doc = "no latency on write accesses"]
-        NoLatency = 0x01,
-    }
-    impl Wzl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wzl {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wzl {
-        #[inline(always)]
-        fn from(val: u8) -> Wzl {
-            Wzl::from_bits(val)
-        }
-    }
-    impl From<Wzl> for u8 {
-        #[inline(always)]
-        fn from(val: Wzl) -> u8 {
-            Wzl::to_bits(val)
         }
     }
 }

@@ -66,7 +66,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewi",
-                    description: Some("Early wakeup interrupt"),
+                    description: Some("Early wakeup interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,

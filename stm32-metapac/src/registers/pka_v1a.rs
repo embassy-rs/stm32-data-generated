@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -34,14 +34,14 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Clrfr"),
                 }),
             },
             BlockItem {
                 name: "ram",
-                description: Some("PKA internal memeory."),
+                description: Some("PKA internal memory."),
                 array: Some(Array::Regular(RegularArray { len: 1334, stride: 4 })),
                 byte_offset: 0x400,
                 inner: BlockItemInner::Register(Register {
@@ -112,7 +112,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "start",
                     description: Some(
-                        "start the operation Writing 1 to this bit starts the operation which is selected by MODE[5:0], using the operands and data already written to the PKA RAM. This bit is always read as 0. When an illegal operation is selected while START bit is set no operation is started, and OPERRF bit is set in PKA_SR. START is ignored if PKA is busy.",
+                        "Start the operation Writing 1 to this bit starts the operation which is selected by MODE[5:0], using the operands and data already written to the PKA RAM. This bit is always read as 0. When an illegal operation is selected while START bit is set no operation is started, and OPERRF bit is set in PKA_SR. START is ignored if PKA is busy.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -127,7 +127,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mode"),
                 },
                 Field {
                     name: "procendie",
@@ -181,11 +181,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lmf",
-                    description: Some("Limited mode flag This bit is updated when EN bit in PKA_CR is set."),
+                    description: Some(
+                        "Limited mode flag. 0 - all values documented in MODE can be used; 1 - only ECDSA verification (MODE = 0x26) is supported. This bit is updated when EN bit in PKA_CR is set.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lmf"),
+                    enumm: None,
                 },
                 Field {
                     name: "busy",
@@ -233,19 +235,114 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[Enum {
-        name: "Lmf",
+        name: "Mode",
         description: None,
-        bit_size: 1,
+        bit_size: 6,
         variants: &[
             EnumVariant {
-                name: "All",
-                description: Some("All values documented in MODE bitfield can be used."),
+                name: "ArithmeticAdd",
+                description: Some("Arithmetic addition."),
+                value: 9,
+            },
+            EnumVariant {
+                name: "ArithmeticMul",
+                description: Some("Arithmetic multiplication."),
+                value: 11,
+            },
+            EnumVariant {
+                name: "ArithmeticSub",
+                description: Some("Arithmetic subtraction."),
+                value: 10,
+            },
+            EnumVariant {
+                name: "Comparison",
+                description: Some("Arithmetic comparison."),
+                value: 12,
+            },
+            EnumVariant {
+                name: "EccCompleteAdd",
+                description: Some("ECC complete addition."),
+                value: 35,
+            },
+            EnumVariant {
+                name: "EccDoubleBaseLadder",
+                description: Some("ECC double base ladder."),
+                value: 39,
+            },
+            EnumVariant {
+                name: "EccMul",
+                description: Some("Montgomery parameter computation then ECC scalar multiplication."),
+                value: 32,
+            },
+            EnumVariant {
+                name: "EccProjectiveToAffine",
+                description: Some("ECC projective to affine."),
+                value: 47,
+            },
+            EnumVariant {
+                name: "EcdsaSign",
+                description: Some("ECDSA sign."),
+                value: 36,
+            },
+            EnumVariant {
+                name: "EcdsaVerification",
+                description: Some("ECDSA verification."),
+                value: 38,
+            },
+            EnumVariant {
+                name: "ModularAdd",
+                description: Some("Modular addition."),
+                value: 14,
+            },
+            EnumVariant {
+                name: "ModularExpFast",
+                description: Some("Modular exponentiation only (Montgomery parameter must be loaded first)."),
+                value: 2,
+            },
+            EnumVariant {
+                name: "ModularExpProtect",
+                description: Some("Modular exponentiation (protected, used when manipulating secrets)."),
+                value: 3,
+            },
+            EnumVariant {
+                name: "ModularInv",
+                description: Some("Modular inversion."),
+                value: 8,
+            },
+            EnumVariant {
+                name: "ModularRed",
+                description: Some("Modular reduction."),
+                value: 13,
+            },
+            EnumVariant {
+                name: "ModularSub",
+                description: Some("Modular subtraction."),
+                value: 15,
+            },
+            EnumVariant {
+                name: "MontgomeryMul",
+                description: Some("Montgomery multiplication."),
+                value: 16,
+            },
+            EnumVariant {
+                name: "MontgomeryParam",
+                description: Some("Montgomery parameter computation only."),
+                value: 1,
+            },
+            EnumVariant {
+                name: "MontgomeryParamModularExp",
+                description: Some("Montgomery parameter computation then modular exponentiation."),
                 value: 0,
             },
             EnumVariant {
-                name: "Limited",
-                description: Some("Only ECDSA verification (MODE = 0x26) is supported by the PKA."),
-                value: 1,
+                name: "PointCheck",
+                description: Some("Point on elliptic curve Fp check."),
+                value: 40,
+            },
+            EnumVariant {
+                name: "RsaCrtExp",
+                description: Some("RSA CRT exponentiation."),
+                value: 7,
             },
         ],
     }],

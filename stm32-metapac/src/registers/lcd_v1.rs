@@ -135,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Vsel"),
                 },
                 Field {
                     name: "duty",
@@ -143,7 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Duty"),
                 },
                 Field {
                     name: "bias",
@@ -151,7 +151,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Bias"),
                 },
                 Field {
                     name: "mux_seg",
@@ -223,7 +223,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Blinkf"),
                 },
                 Field {
                     name: "blink",
@@ -231,11 +231,11 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Blink"),
                 },
                 Field {
                     name: "div",
-                    description: Some("DIV clock divider"),
+                    description: Some("Clock divider (ck_div = ck_ps / (16 + DIV))"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 4,
                     array: None,
@@ -243,7 +243,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ps",
-                    description: Some("PS 16-bit prescaler"),
+                    description: Some("Prescaler (ck_ps = LCDCLK / 2^PS)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 4,
                     array: None,
@@ -283,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "udd",
-                    description: Some("Update Display Done"),
+                    description: Some("Update display done"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -308,5 +308,153 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Bias",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bias1_2",
+                    description: Some("Bias 1/2"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Bias1_3",
+                    description: Some("Bias 1/3"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bias1_4",
+                    description: Some("Bias 1/4"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Blink",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AllSegAllCom",
+                    description: Some("Blink enabled on all SEGs and all COMs (all pixels)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Blink disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Seg0AllCom",
+                    description: Some(
+                        "Blink enabled on SEG[0], all COMs (up to 8 pixels depending on the programmed duty)",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Seg0Com0",
+                    description: Some("Blink enabled on SEG[0], COM[0] (1 pixel)"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Blinkf",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Div1024",
+                    description: Some("fLCD/1024"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div128",
+                    description: Some("fLCD/128"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("fLCD/16"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div256",
+                    description: Some("fLCD/256"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div32",
+                    description: Some("fLCD/32"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div512",
+                    description: Some("fLCD/512"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div64",
+                    description: Some("fLCD/64"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("fLCD/8"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Duty",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Duty1_2",
+                    description: Some("1/2 duty"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Duty1_3",
+                    description: Some("1/3 duty"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Duty1_4",
+                    description: Some("1/4 duty"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Duty1_8",
+                    description: Some("1/8 duty"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Static",
+                    description: Some("Static duty"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Vsel",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("External source (VLCD pin)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Internal",
+                    description: Some("Internal source (voltage step-up converter)"),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

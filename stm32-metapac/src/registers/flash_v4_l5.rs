@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Nsbootadd0r"),
                 }),
@@ -155,14 +155,14 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Nsbootadd1r"),
                 }),
             },
             BlockItem {
                 name: "secbootadd0r",
-                description: Some("FFlash secure boot address 0 register"),
+                description: Some("Flash secure boot address 0 register"),
                 array: None,
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
@@ -173,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "secwm1r1",
-                description: Some("Flash bank 1 secure watermak1 register"),
+                description: Some("Flash secure watermark 1 register 1"),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "secwm1r2",
-                description: Some("Flash secure watermak1 register 2"),
+                description: Some("Flash secure watermark 1 register 2"),
                 array: None,
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
@@ -195,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wrp1ar",
-                description: Some("Flash Bank 1 WRP area A address register"),
+                description: Some("Flash bank 1 WRP area A address register"),
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
@@ -206,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wrp1br",
-                description: Some("Flash Bank 1 WRP area B address register"),
+                description: Some("Flash bank 1 WRP area B address register"),
                 array: None,
                 byte_offset: 0x5c,
                 inner: BlockItemInner::Register(Register {
@@ -217,7 +217,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "secwm2r1",
-                description: Some("Flash secure watermak2 register"),
+                description: Some("Flash secure watermark 2 register 1"),
                 array: None,
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -228,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "secwm2r2",
-                description: Some("Flash secure watermak2 register2"),
+                description: Some("Flash secure watermark 2 register 2"),
                 array: None,
                 byte_offset: 0x64,
                 inner: BlockItemInner::Register(Register {
@@ -239,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wrp2ar",
-                description: Some("Flash WPR2 area A address register"),
+                description: Some("Flash bank 2 WRP area A address register"),
                 array: None,
                 byte_offset: 0x68,
                 inner: BlockItemInner::Register(Register {
@@ -250,7 +250,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wrp2br",
-                description: Some("Flash WPR2 area B address register"),
+                description: Some("Flash bank 2 WRP area B address register"),
                 array: None,
                 byte_offset: 0x6c,
                 inner: BlockItemInner::Register(Register {
@@ -260,91 +260,25 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "secbb1r1",
-                description: Some("FLASH secure block based bank 1 register"),
-                array: None,
+                name: "secbb1r",
+                description: Some("Flash secure block based bank 1 register"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Secbb1r1"),
+                    fieldset: Some("Secbbr"),
                 }),
             },
             BlockItem {
-                name: "secbb1r2",
-                description: Some("FLASH secure block based bank 1 register"),
-                array: None,
-                byte_offset: 0x84,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secbb1r2"),
-                }),
-            },
-            BlockItem {
-                name: "secbb1r3",
-                description: Some("FLASH secure block based bank 1 register"),
-                array: None,
-                byte_offset: 0x88,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secbb1r3"),
-                }),
-            },
-            BlockItem {
-                name: "secbb1r4",
-                description: Some("FLASH secure block based bank 1 register"),
-                array: None,
-                byte_offset: 0x8c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secbb1r4"),
-                }),
-            },
-            BlockItem {
-                name: "secbb2r1",
-                description: Some("FLASH secure block based bank 2 register"),
-                array: None,
+                name: "secbb2r",
+                description: Some("Flash secure block based bank 2 register"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0xa0,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Secbb2r1"),
-                }),
-            },
-            BlockItem {
-                name: "secbb2r2",
-                description: Some("FLASH secure block based bank 2 register"),
-                array: None,
-                byte_offset: 0xa4,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secbb2r2"),
-                }),
-            },
-            BlockItem {
-                name: "secbb2r3",
-                description: Some("FLASH secure block based bank 2 register"),
-                array: None,
-                byte_offset: 0xa8,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secbb2r3"),
-                }),
-            },
-            BlockItem {
-                name: "secbb2r4",
-                description: Some("FLASH secure block based bank 2 register"),
-                array: None,
-                byte_offset: 0xac,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secbb2r4"),
+                    fieldset: Some("Secbbr"),
                 }),
             },
             BlockItem {
@@ -360,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr",
-                description: Some("Power privilege configuration register"),
+                description: Some("Flash privilege configuration register"),
                 array: None,
                 byte_offset: 0xc4,
                 inner: BlockItemInner::Register(Register {
@@ -388,7 +322,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "run_pd",
-                    description: Some("Flash Power-down mode during Low-power run mode"),
+                    description: Some("Flash power-down mode during Run or Low-power run mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -396,7 +330,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sleep_pd",
-                    description: Some("Flash Power-down mode during Low-power sleep mode"),
+                    description: Some("Flash power-down mode during Sleep or Low-power sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -404,7 +338,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lven",
-                    description: Some("LVEN"),
+                    description: Some("Flash low-voltage enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -428,7 +362,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bk_ecc",
-                    description: Some("BK_ECC"),
+                    description: Some("ECC fail bank (0: bank 1, 1: bank 2)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -436,7 +370,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sysf_ecc",
-                    description: Some("SYSF_ECC"),
+                    description: Some("System flash ECC fail"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -452,7 +386,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eccc2",
-                    description: Some("ECCC2"),
+                    description: Some(
+                        "ECC correction on the upper 64 bits (bits 127:64) of a 128-bit read, DBANK=0 only",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -460,7 +396,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eccd2",
-                    description: Some("ECCD2"),
+                    description: Some(
+                        "ECC detection on the upper 64 bits (bits 127:64) of a 128-bit read, DBANK=0 only",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -491,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "nsbootadd0",
-                description: Some("NSBOOTADD0"),
+                description: Some("Non-secure boot base address 0"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                 bit_size: 25,
                 array: None,
@@ -505,7 +443,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "nsbootadd1",
-                description: Some("NSBOOTADD1"),
+                description: Some("Non-secure boot base address 1"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                 bit_size: 25,
                 array: None,
@@ -520,7 +458,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pg",
-                    description: Some("NSPG"),
+                    description: Some("Non-secure programming"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -528,7 +466,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "per",
-                    description: Some("NSPER"),
+                    description: Some("Non-secure page erase"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -536,7 +474,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mer1",
-                    description: Some("NSMER1"),
+                    description: Some("Non-secure bank 1 mass erase"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -544,7 +482,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pnb",
-                    description: Some("NSPNB"),
+                    description: Some("Non-secure page number selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 7,
                     array: None,
@@ -552,7 +490,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bker",
-                    description: Some("NSBKER"),
+                    description: Some("Non-secure page number MSB (bank selection)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -560,7 +498,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mer2",
-                    description: Some("NSMER2"),
+                    description: Some("Non-secure bank 2 mass erase"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -568,7 +506,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "strt",
-                    description: Some("Options modification start"),
+                    description: Some("Non-secure start"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -584,7 +522,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eopie",
-                    description: Some("NSEOPIE"),
+                    description: Some("Non-secure end of operation interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -592,7 +530,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "errie",
-                    description: Some("NSERRIE"),
+                    description: Some("Non-secure error interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -616,7 +554,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some("NSLOCK"),
+                    description: Some("Non-secure lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -632,7 +570,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "eop",
-                    description: Some("NSEOP"),
+                    description: Some("Non-secure end of operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -640,7 +578,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "operr",
-                    description: Some("NSOPERR"),
+                    description: Some("Non-secure operation error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -648,7 +586,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "progerr",
-                    description: Some("NSPROGERR"),
+                    description: Some("Non-secure programming error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -656,7 +594,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrperr",
-                    description: Some("NSWRPERR"),
+                    description: Some("Non-secure write protection error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -664,7 +602,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pgaerr",
-                    description: Some("NSPGAERR"),
+                    description: Some("Non-secure programming alignment error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -672,7 +610,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sizerr",
-                    description: Some("NSSIZERR"),
+                    description: Some("Non-secure size error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -680,7 +618,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pgserr",
-                    description: Some("NSPGSERR"),
+                    description: Some("Non-secure programming sequence error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -688,7 +626,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "optwerr",
-                    description: Some("OPTWERR"),
+                    description: Some("Option write error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -696,7 +634,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "optverr",
-                    description: Some("OPTVERR"),
+                    description: Some(
+                        "Option validity error (not documented in the RM0438 register description, only in the SVD)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -704,7 +644,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bsy",
-                    description: Some("NSBusy"),
+                    description: Some("Non-secure busy"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -720,23 +660,23 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "rdp",
-                    description: Some("Read protection level"),
+                    description: Some("Readout protection level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rdp"),
                 },
                 Field {
                     name: "bor_lev",
-                    description: Some("BOR reset Level"),
+                    description: Some("BOR reset level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -744,7 +684,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -752,7 +692,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_shdw",
-                    description: Some("nRST_SHDW"),
+                    description: Some("Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -792,7 +732,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "swap_bank",
-                    description: Some("SWAP_BANK"),
+                    description: Some("Swap banks"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -800,7 +740,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "db256k",
-                    description: Some("DB256K"),
+                    description: Some("Dual-bank on 256 Kbytes flash memory devices"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -808,7 +748,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbank",
-                    description: Some("DBANK"),
+                    description: Some("Dual-bank mode on 512 Kbytes and 256 Kbytes (with DB256K) flash memory devices"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -816,7 +756,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2_pe",
-                    description: Some("SRAM2 parity check enable"),
+                    description: Some("SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -824,7 +764,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2_rst",
-                    description: Some("SRAM2 Erase when system reset"),
+                    description: Some("SRAM2 erase when system reset (0: erased, 1: not erased)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -832,7 +772,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_swboot0",
-                    description: Some("nSWBOOT0"),
+                    description: Some("Software BOOT0"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -840,7 +780,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_boot0",
-                    description: Some("nBOOT0"),
+                    description: Some("nBOOT0 option bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -848,7 +788,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pa15_pupen",
-                    description: Some("PA15_PUPEN"),
+                    description: Some("PA15 pull-up enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -856,7 +796,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tzen",
-                    description: Some("TZEN"),
+                    description: Some("Global TrustZone security enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -867,11 +807,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgr",
             extends: None,
-            description: Some("Power privilege configuration register"),
+            description: Some("Flash privilege configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "priv_",
-                description: Some("PRIV"),
+                description: Some("Privilege protection"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -879,126 +819,28 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Secbb1r1",
+            name: "Secbbr",
             extends: None,
-            description: Some("FLASH secure block based bank 1 register"),
+            description: Some("Flash secure block based register"),
             bit_size: 32,
             fields: &[Field {
-                name: "secbb1",
-                description: Some("SECBB1"),
+                name: "sec",
+                description: Some("Page secure/non-secure attribution"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb1r2",
-            extends: None,
-            description: Some("FLASH secure block based bank 1 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb1",
-                description: Some("SECBB1"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb1r3",
-            extends: None,
-            description: Some("FLASH secure block based bank 1 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb1",
-                description: Some("SECBB1"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb1r4",
-            extends: None,
-            description: Some("FLASH secure block based bank 1 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb1",
-                description: Some("SECBB1"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb2r1",
-            extends: None,
-            description: Some("FLASH secure block based bank 2 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb2",
-                description: Some("SECBB2"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb2r2",
-            extends: None,
-            description: Some("FLASH secure block based bank 2 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb2",
-                description: Some("SECBB2"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb2r3",
-            extends: None,
-            description: Some("FLASH secure block based bank 2 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb2",
-                description: Some("SECBB2"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Secbb2r4",
-            extends: None,
-            description: Some("FLASH secure block based bank 2 register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "secbb2",
-                description: Some("SECBB2"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
                 enumm: None,
             }],
         },
         FieldSet {
             name: "Secbootadd0r",
             extends: None,
-            description: Some("FFlash secure boot address 0 register"),
+            description: Some("Flash secure boot address 0 register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "boot_lock",
-                    description: Some("BOOT_LOCK"),
+                    description: Some("Boot lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1006,7 +848,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "secbootadd0",
-                    description: Some("SECBOOTADD0"),
+                    description: Some("Secure boot base address 0"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 25,
                     array: None,
@@ -1022,7 +864,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pg",
-                    description: Some("SECPG"),
+                    description: Some("Secure programming"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1030,7 +872,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "per",
-                    description: Some("SECPER"),
+                    description: Some("Secure page erase"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1038,7 +880,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mer1",
-                    description: Some("SECMER1"),
+                    description: Some("Secure bank 1 mass erase"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1046,7 +888,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pnb",
-                    description: Some("SECPNB"),
+                    description: Some("Secure page number selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 7,
                     array: None,
@@ -1054,7 +896,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bker",
-                    description: Some("SECBKER"),
+                    description: Some("Secure page number MSB (bank selection)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -1062,7 +904,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mer2",
-                    description: Some("SECMER2"),
+                    description: Some("Secure bank 2 mass erase"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -1070,7 +912,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "strt",
-                    description: Some("SECSTRT"),
+                    description: Some("Secure start"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1078,7 +920,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eopie",
-                    description: Some("SECEOPIE"),
+                    description: Some("Secure end of operation interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1086,7 +928,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "errie",
-                    description: Some("SECERRIE"),
+                    description: Some("Secure error interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -1094,7 +936,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rderrie",
-                    description: Some("SECRDERRIE"),
+                    description: Some(
+                        "Secure PCROP read error interrupt enable (listed in RM0438 Table 52, not in the register description)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -1102,7 +946,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "inv",
-                    description: Some("SECINV"),
+                    description: Some("Flash security state invert"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -1110,7 +954,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some("SECLOCK"),
+                    description: Some("Secure lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1126,7 +970,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "hdp1_accdis",
-                    description: Some("HDP1_ACCDIS"),
+                    description: Some("HDP1 area access disable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1134,7 +978,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hdp2_accdis",
-                    description: Some("HDP2_ACCDIS"),
+                    description: Some("HDP2 area access disable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1150,7 +994,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "eop",
-                    description: Some("SECEOP"),
+                    description: Some("Secure end of operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1158,7 +1002,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "operr",
-                    description: Some("SECOPERR"),
+                    description: Some("Secure operation error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1166,7 +1010,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "progerr",
-                    description: Some("SECPROGERR"),
+                    description: Some("Secure programming error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1174,7 +1018,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrperr",
-                    description: Some("SECWRPERR"),
+                    description: Some("Secure write protection error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1182,7 +1026,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pgaerr",
-                    description: Some("SECPGAERR"),
+                    description: Some("Secure programming alignment error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1190,7 +1034,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sizerr",
-                    description: Some("SECSIZERR"),
+                    description: Some("Secure size error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1198,7 +1042,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pgserr",
-                    description: Some("SECPGSERR"),
+                    description: Some("Secure programming sequence error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -1206,7 +1050,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rderr",
-                    description: Some("Secure read protection error"),
+                    description: Some(
+                        "Secure readout protection error (listed in RM0438 Table 52, not in the register description)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1214,7 +1060,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bsy",
-                    description: Some("SECBusy"),
+                    description: Some("Secure busy"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1225,12 +1071,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Secwm1r1",
             extends: None,
-            description: Some("Flash bank 1 secure watermak1 register"),
+            description: Some("Flash secure watermark 1 register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "secwm1_pstrt",
-                    description: Some("SECWM1_PSTRT"),
+                    description: Some("Start page of first secure area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -1238,7 +1084,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "secwm1_pend",
-                    description: Some("SECWM1_PEND"),
+                    description: Some("End page of first secure area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1249,28 +1095,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Secwm1r2",
             extends: None,
-            description: Some("Flash secure watermak1 register 2"),
+            description: Some("Flash secure watermark 1 register 2"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "pcrop1_pstrt",
-                    description: Some("PCROP1_PSTRT"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 7,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pcrop1en",
-                    description: Some("PCROP1EN"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "hdp1_pend",
-                    description: Some("HDP1_PEND"),
+                    description: Some("End page of first hide protection area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1278,7 +1108,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hdp1en",
-                    description: Some("HDP1EN"),
+                    description: Some("Hide protection first area enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1289,12 +1119,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Secwm2r1",
             extends: None,
-            description: Some("Flash secure watermak2 register"),
+            description: Some("Flash secure watermark 2 register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "secwm2_pstrt",
-                    description: Some("SECWM2_PSTRT"),
+                    description: Some("Start page of second secure area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -1302,7 +1132,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "secwm2_pend",
-                    description: Some("SECWM2_PEND"),
+                    description: Some("End page of second secure area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1313,28 +1143,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Secwm2r2",
             extends: None,
-            description: Some("Flash secure watermak2 register2"),
+            description: Some("Flash secure watermark 2 register 2"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "pcrop2_pstrt",
-                    description: Some("PCROP2_PSTRT"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 7,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pcrop2en",
-                    description: Some("PCROP2EN"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "hdp2_pend",
-                    description: Some("HDP2_PEND"),
+                    description: Some("End page of second hide protection area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1342,7 +1156,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hdp2en",
-                    description: Some("HDP2EN"),
+                    description: Some("Hide protection second area enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1353,12 +1167,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wrp1ar",
             extends: None,
-            description: Some("Flash Bank 1 WRP area A address register"),
+            description: Some("Flash bank 1 WRP area A address register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wrp1a_pstrt",
-                    description: Some("WRP1A_PSTRT"),
+                    description: Some("Bank 1 WRP area A start page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -1366,7 +1180,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrp1a_pend",
-                    description: Some("WRP1A_PEND"),
+                    description: Some("Bank 1 WRP area A end page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1377,12 +1191,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wrp1br",
             extends: None,
-            description: Some("Flash Bank 1 WRP area B address register"),
+            description: Some("Flash bank 1 WRP area B address register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wrp1b_pstrt",
-                    description: Some("WRP1B_PSTRT"),
+                    description: Some("Bank 1 WRP area B start page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -1390,7 +1204,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrp1b_pend",
-                    description: Some("WRP1B_PEND"),
+                    description: Some("Bank 1 WRP area B end page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1401,12 +1215,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wrp2ar",
             extends: None,
-            description: Some("Flash WPR2 area A address register"),
+            description: Some("Flash bank 2 WRP area A address register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wrp2a_pstrt",
-                    description: Some("WRP2A_PSTRT"),
+                    description: Some("Bank 2 WRP area A start page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -1414,7 +1228,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrp2a_pend",
-                    description: Some("WRP2A_PEND"),
+                    description: Some("Bank 2 WRP area A end page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1425,12 +1239,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wrp2br",
             extends: None,
-            description: Some("Flash WPR2 area B address register"),
+            description: Some("Flash bank 2 WRP area B address register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wrp2b_pstrt",
-                    description: Some("WRP2B_PSTRT"),
+                    description: Some("Bank 2 WRP area B start page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -1438,7 +1252,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrp2b_pend",
-                    description: Some("WRP2B_PEND"),
+                    description: Some("Bank 2 WRP area B end page"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -1447,5 +1261,69 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("BOR level 0 (reset level threshold around 1.7 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (reset level threshold around 2.0 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (reset level threshold around 2.2 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (reset level threshold around 2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("BOR level 4 (reset level threshold around 2.8 V)"),
+                    value: 4,
+                },
+            ],
+        },
+        Enum {
+            name: "Rdp",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("Level 0 (readout protection not active)"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Level0_5",
+                    description: Some(
+                        "Level 0.5 (readout protection not active, only non-secure debug access is possible). Only available when TrustZone is active (TZEN=1)",
+                    ),
+                    value: 85,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some(
+                        "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1",
+                    ),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("Level 2 (chip readout protection active)"),
+                    value: 204,
+                },
+            ],
+        },
+    ],
 };

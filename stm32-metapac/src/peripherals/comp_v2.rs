@@ -43,26 +43,26 @@ pub mod regs {
         pub const fn set_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Comparator signal selector for inverting input INM. (RM0440 24.3.2 Table 197)"]
+        #[doc = "Comparator signal selector for inverting input INM. (RM0440 Table 200)"]
         #[must_use]
         #[inline(always)]
         pub const fn inmsel(&self) -> super::vals::Inm {
             let val = (self.0 >> 4usize) & 0x07;
             super::vals::Inm::from_bits(val as u8)
         }
-        #[doc = "Comparator signal selector for inverting input INM. (RM0440 24.3.2 Table 197)"]
+        #[doc = "Comparator signal selector for inverting input INM. (RM0440 Table 200)"]
         #[inline(always)]
         pub const fn set_inmsel(&mut self, val: super::vals::Inm) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
-        #[doc = "Comparator signal selector for non-inverting input INP. (RM0440 24.3.2 Table 196)"]
+        #[doc = "Comparator signal selector for non-inverting input INP. (RM0440 Table 199)"]
         #[must_use]
         #[inline(always)]
         pub const fn inpsel(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Comparator signal selector for non-inverting input INP. (RM0440 24.3.2 Table 196)"]
+        #[doc = "Comparator signal selector for non-inverting input INP. (RM0440 Table 199)"]
         #[inline(always)]
         pub const fn set_inpsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -91,14 +91,14 @@ pub mod regs {
         pub const fn set_hyst(&mut self, val: super::vals::Hysteresis) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
-        #[doc = "Comparator blanking source selector. (RM0440 24.3.6 Table 198)"]
+        #[doc = "Comparator blanking source selector. (RM0440 Table 201, differs per instance)"]
         #[must_use]
         #[inline(always)]
         pub const fn blanksel(&self) -> super::vals::Blanking {
             let val = (self.0 >> 19usize) & 0x07;
             super::vals::Blanking::from_bits(val as u8)
         }
-        #[doc = "Comparator blanking source selector. (RM0440 24.3.6 Table 198)"]
+        #[doc = "Comparator blanking source selector. (RM0440 Table 201, differs per instance)"]
         #[inline(always)]
         pub const fn set_blanksel(&mut self, val: super::vals::Blanking) {
             self.0 = (self.0 & !(0x07 << 19usize)) | (((val.to_bits() as u32) & 0x07) << 19usize);
@@ -127,14 +127,14 @@ pub mod regs {
         pub const fn set_scalen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "Comparator output status. (READ ONLY)"]
+        #[doc = "Comparator output status (read-only)."]
         #[must_use]
         #[inline(always)]
         pub const fn value(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Comparator output status. (READ ONLY)"]
+        #[doc = "Comparator output status (read-only)."]
         #[inline(always)]
         pub const fn set_value(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -203,19 +203,19 @@ pub mod vals {
     pub enum Blanking {
         #[doc = "No blanking."]
         NoBlanking = 0x0,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1/2/3/7: TIM1_OC5, COMP4: TIM3_OC4, COMP5: TIM2_OC3, COMP6: TIM8_OC5."]
         Blank1 = 0x01,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1/2: TIM2_OC3, COMP3: TIM3_OC3, COMP4/5/7: TIM8_OC5, COMP6: TIM2_OC4."]
         Blank2 = 0x02,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1/2/5/7: TIM3_OC3, COMP3: TIM2_OC4, COMP4: TIM15_OC1, COMP6: TIM15_OC2."]
         Blank3 = 0x03,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1/2/3: TIM8_OC5, COMP4/5/6: TIM1_OC5, COMP7: TIM15_OC2."]
         Blank4 = 0x04,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM20_OC5 (all comparators)."]
         Blank5 = 0x05,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM15_OC1 (all comparators)."]
         Blank6 = 0x06,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM4_OC3 (all comparators)."]
         Blank7 = 0x07,
     }
     impl Blanking {
@@ -288,21 +288,21 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Inm {
-        #[doc = "Inverting input set to 1/4 VRef"]
+        #[doc = "1/4 VREFINT."]
         QuarterVRef = 0x0,
-        #[doc = "Inverting input set to 1/2 VRef"]
+        #[doc = "1/2 VREFINT."]
         HalfVRef = 0x01,
-        #[doc = "Inverting input set to 3/4 VRef"]
+        #[doc = "3/4 VREFINT."]
         ThreeQuarterVRef = 0x02,
-        #[doc = "Inverting input set to VRef"]
+        #[doc = "VREFINT."]
         VRef = 0x03,
-        #[doc = "Inverting input set to DAC output (RM0440 24.3.2 Table)"]
+        #[doc = "COMP1/3: DAC3_CH1, COMP2/4: DAC3_CH2, COMP5/7: DAC4_CH1, COMP6: DAC4_CH2."]
         Daca = 0x04,
-        #[doc = "Inverting input set to DAC output (RM0440 24.3.2 Table)"]
+        #[doc = "COMP1/3/4: DAC1_CH1, COMP2/5: DAC1_CH2, COMP6/7: DAC2_CH1."]
         Dacb = 0x05,
-        #[doc = "Inverting input set to IO (RM0440 24.3.2 Table)"]
+        #[doc = "COMPx_INM1 GPIO."]
         Inm1 = 0x06,
-        #[doc = "Inverting input set to IO (RM0440 24.3.2 Table)"]
+        #[doc = "COMPx_INM2 GPIO."]
         Inm2 = 0x07,
     }
     impl Inm {

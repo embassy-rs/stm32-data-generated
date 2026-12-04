@@ -26,7 +26,7 @@ impl Cacheaxi {
     }
     #[doc = "CACHEAXI status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "CACHEAXI interrupt enable register."]
@@ -36,47 +36,47 @@ impl Cacheaxi {
     }
     #[doc = "CACHEAXI flag clear register."]
     #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
+    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "CACHEAXI read-hit monitor register."]
     #[inline(always)]
-    pub const fn rhmonr(self) -> crate::common::Reg<regs::Rhmonr, crate::common::RW> {
+    pub const fn rhmonr(self) -> crate::common::Reg<regs::Rhmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "CACHEAXI read-miss monitor register."]
     #[inline(always)]
-    pub const fn rmmonr(self) -> crate::common::Reg<regs::Rmmonr, crate::common::RW> {
+    pub const fn rmmonr(self) -> crate::common::Reg<regs::Rmmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "CACHEAXI read-allocate miss monitor register."]
     #[inline(always)]
-    pub const fn rammonr(self) -> crate::common::Reg<regs::Rammonr, crate::common::RW> {
+    pub const fn rammonr(self) -> crate::common::Reg<regs::Rammonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "CACHEAXI eviction monitor register."]
     #[inline(always)]
-    pub const fn evimonr(self) -> crate::common::Reg<regs::Evimonr, crate::common::RW> {
+    pub const fn evimonr(self) -> crate::common::Reg<regs::Evimonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
     #[doc = "CACHEAXI write-hit monitor register."]
     #[inline(always)]
-    pub const fn whmonr(self) -> crate::common::Reg<regs::Whmonr, crate::common::RW> {
+    pub const fn whmonr(self) -> crate::common::Reg<regs::Whmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "CACHEAXI write-miss monitor register."]
     #[inline(always)]
-    pub const fn wmmonr(self) -> crate::common::Reg<regs::Wmmonr, crate::common::RW> {
+    pub const fn wmmonr(self) -> crate::common::Reg<regs::Wmmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
     #[doc = "CACHEAXI write-allocate miss monitor register."]
     #[inline(always)]
-    pub const fn wammonr(self) -> crate::common::Reg<regs::Wammonr, crate::common::RW> {
+    pub const fn wammonr(self) -> crate::common::Reg<regs::Wammonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
     #[doc = "CACHEAXI write-through monitor register."]
     #[inline(always)]
-    pub const fn wtmonr(self) -> crate::common::Reg<regs::Wtmonr, crate::common::RW> {
+    pub const fn wtmonr(self) -> crate::common::Reg<regs::Wtmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
     #[doc = "CACHEAXI control register 2."]
@@ -472,14 +472,14 @@ pub mod regs {
         #[doc = "cache command maintenance operation (clean or clean-and-invalidate an address range)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cachecmd(&self) -> u8 {
+        pub const fn cachecmd(&self) -> super::vals::Cachecmd {
             let val = (self.0 >> 1usize) & 0x03;
-            val as u8
+            super::vals::Cachecmd::from_bits(val as u8)
         }
         #[doc = "cache command maintenance operation (clean or clean-and-invalidate an address range)."]
         #[inline(always)]
-        pub const fn set_cachecmd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 1usize)) | (((val as u32) & 0x03) << 1usize);
+        pub const fn set_cachecmd(&mut self, val: super::vals::Cachecmd) {
+            self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
     }
     impl Default for Cr2 {
@@ -502,7 +502,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ startcmd: {=bool:?}, cachecmd: {=u8:?} }}",
+                "Cr2 {{ startcmd: {=bool:?}, cachecmd: {:?} }}",
                 self.startcmd(),
                 self.cachecmd()
             )
@@ -1032,6 +1032,40 @@ pub mod regs {
     impl defmt::Format for Wtmonr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Wtmonr {{ wtmon: {=u32:?} }}", self.wtmon())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cachecmd {
+        NoOperation = 0x0,
+        CleanRange = 0x01,
+        _RESERVED_2 = 0x02,
+        CleanAndInvalidateRange = 0x03,
+    }
+    impl Cachecmd {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cachecmd {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cachecmd {
+        #[inline(always)]
+        fn from(val: u8) -> Cachecmd {
+            Cachecmd::from_bits(val)
+        }
+    }
+    impl From<Cachecmd> for u8 {
+        #[inline(always)]
+        fn from(val: Cachecmd) -> u8 {
+            Cachecmd::to_bits(val)
         }
     }
 }

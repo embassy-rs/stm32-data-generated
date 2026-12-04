@@ -83,9 +83,11 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "mem_mode",
-                    description: Some("Memory mapping selection bits"),
+                    description: Some(
+                        "Memory mapping selection bits. Bit 2 only on STM32F302xD/E, STM32F303xD/E and STM32F398xE.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 2,
+                    bit_size: 3,
                     array: None,
                     enumm: Some("MemMode"),
                 },
@@ -110,17 +112,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dac1_trig_rmp",
                     description: Some(
-                        "DAC trigger remap (when TSEL = 001)\n0: DAC trigger is TIM8_TRGO in STM32F303xB/C and STM32F358xC devices\n1: DAC trigger is TIM3_TRGO",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dac_trig_rmp",
-                    description: Some(
-                        "DAC trigger remap (when TSEL = 001)\n0: Not remapped\n1: DAC trigger is TIM3_TRGO",
+                        "DAC trigger remap (when TSEL = 001). 0: not remapped (TIM8_TRGO on STM32F303xB/C/D/E, STM32F358xC and STM32F398xE), 1: DAC trigger is TIM3_TRGO. Not on STM32F37x.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -140,7 +132,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tim16_dma_rmp",
                     description: Some(
-                        "TIM16 DMA request remapping bit\n0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 3\n1: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 4",
+                        "TIM16 DMA request remapping bit. 0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA1 channel 3, 1: mapped on DMA1 channel 6 (channel 4 on STM32F37x).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -150,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tim17_dma_rmp",
                     description: Some(
-                        "TIM17 DMA request remapping bit\n0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 1\n1: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 2",
+                        "TIM17 DMA request remapping bit. 0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA1 channel 1, 1: mapped on DMA1 channel 7 (channel 2 on STM32F37x).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -160,27 +152,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tim6_dac1_ch1_dma_rmp",
                     description: Some(
-                        "TIM6 and DAC1 DMA request remapping bit\n0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3\n1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tim6_dac1_dma_rmp",
-                    description: Some(
-                        "TIM6 and DAC1 DMA request remapping bit\n0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3\n1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tim6_dac1_out1_dma_rmp",
-                    description: Some(
-                        "TIM6 and DAC1 DMA request remapping bit\n0: TIM7 and DAC1_OUT1 DMA requests mapped on DMA2 channel 3\n1: TIM7 and DAC1_OUT1 DMA requests mapped on DMA1 channel 3",
+                        "TIM6 and DAC1 channel 1 DMA request remapping bit (TIM6_DAC1_OUT1_DMA_RMP on STM32F37x). 0: TIM6_UP and DAC1_CH1 DMA requests mapped on DMA2 channel 3, 1: mapped on DMA1 channel 3.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -190,17 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tim7_dac1_ch2_dma_rmp",
                     description: Some(
-                        "TIM7 and DAC2 DMA request remapping bit\n0: Not remapped\n1: TIM7_UP and DAC_CH2 DMA requests mapped on DMA1 channel 4",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tim7_dac1_out2_dma_rmp",
-                    description: Some(
-                        "TIM7 and DAC2 DMA request remapping bit\n0: TIM7 and DAC1_OUT2 DMA requests mapped on DMA2 channel 4\n1: TIM7 and DAC1_OUT2 DMA requests mapped on DMA1 channel 4",
+                        "TIM7 and DAC1 channel 2 DMA request remapping bit (TIM7_DAC1_OUT2_DMA_RMP on STM32F37x). 0: TIM7_UP and DAC1_CH2 DMA requests mapped on DMA2 channel 4, 1: mapped on DMA1 channel 4.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -210,7 +172,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dac2_ch1_dma_rmp",
                     description: Some(
-                        "DAC2 channel1 DMA remap\n0: Not remapped\n1: DAC2_CH1 DMA requests mapped on DMA1 channel 5",
+                        "DAC2 channel 1 DMA remap. 0: not remapped, 1: DAC2_CH1 DMA requests mapped on DMA1 channel 5. Only on STM32F303x6/8, STM32F328x8 and STM32F334. On STM32F37x this bit is TIM18_DAC2_OUT1_DMA_RMP.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -220,7 +182,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tim18_dac2_out1_dma_rmp",
                     description: Some(
-                        "TIM18 and DAC2_OUT1 DMA request remapping bit\n0: TIM18 and DAC2_OUT1 DMA requests mapped on DMA2 channel 5\n1: TIM18 and DAC2_OUT1 DMA requests mapped on DMA1 channel 5",
+                        "TIM18 and DAC2_OUT1 DMA request remapping bit. 0: mapped on DMA2 channel 5, 1: mapped on DMA1 channel 5. Only on STM32F37x; on other devices this bit is DAC2_CH1_DMA_RMP.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -235,7 +197,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "i2c_pb7_fmp",
@@ -245,7 +207,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "i2c_pb8_fmp",
@@ -255,7 +217,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "i2c_pb9_fmp",
@@ -265,31 +227,31 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "i2c1_fmp",
                     description: Some(
-                        "I2C1 Fast Mode Plus\n0: FM+ mode is controlled by I2C_Pxx_FMP bits only\n1: FM+ mode is enabled on all I2C1 pins selected through selection through IOPORT control registers AF selection bits",
+                        "I2C1 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C1 pins selected through the GPIOx_AFR registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "i2c2_fmp",
                     description: Some(
-                        "I2C2 Fast Mode Plus\n0: FM+ mode is controlled by I2C_Pxx_FMP bits only\n1: FM+ mode is enabled on all I2C2 pins selected through selection through IOPORT control registers AF selection bits",
+                        "I2C2 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C2 pins selected through the GPIOx_AFR registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "encoder_mode",
-                    description: Some("Encoder mode"),
+                    description: Some("Encoder mode. Not on STM32F37x."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 2,
                     array: None,
@@ -298,16 +260,18 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c3_fmp",
                     description: Some(
-                        "I2C3 Fast Mode Plus\n0: FM+ mode is controlled by I2C_Pxx_FMP bits only\n1: FM+ mode is enabled on all I2C3 pins selected through selection trhough IOPORT control registers AF selection bits",
+                        "I2C3 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C3 pins selected through the GPIOx_AFR registers. Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE; on STM32F37x this bit is VBAT_MON.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fmp"),
+                    enumm: None,
                 },
                 Field {
                     name: "vbat_mon",
-                    description: Some("Enable the power switch to deliver VBAT voltage on ADC channel 18 input"),
+                    description: Some(
+                        "Enable the power switch to deliver VBAT voltage on ADC channel 18 input. Only on STM32F37x; on other devices this bit is I2C3_FMP.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -316,11 +280,11 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fpu_ie",
                     description: Some(
-                        "Idx 0: Invalid operation interrupt enable;\nIdx 1: Devide-by-zero interrupt enable;\nIdx 2: Underflow interrupt enable;\nIdx 3: Overflow interrupt enable;\nIdx 4: Input denormal interrupt enable;\nIdx 5: Inexact interrupt enable",
+                        "Floating point unit interrupts enable bits. Bit 5: inexact, bit 4: input denormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
+                    bit_size: 6,
+                    array: None,
                     enumm: None,
                 },
             ],
@@ -413,7 +377,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc2_dma_rmp",
-                    description: Some("ADC2 DMA remapping bit"),
+                    description: Some(
+                        "ADC2 DMA remapping. Bit 1 selects the DMA controller (0: DMA2, 1: DMA1), bit 0 the DMA1 channel (0: channel 2, 1: channel 4).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
@@ -579,8 +545,8 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("CCM SRAM protection register"),
             bit_size: 32,
             fields: &[Field {
-                name: "page_wp",
-                description: Some("CCM SRAM page x write protection enabled"),
+                name: "pwp",
+                description: Some("CCM SRAM page x write protection enable"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
@@ -630,12 +596,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Tim1",
-                    description: Some("Trigger source is TIM3_CC3"),
+                    description: Some("Trigger source is TIM1_CC3"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Tim20",
-                    description: Some("rigger source is TIM20_TRGO"),
+                    description: Some("Trigger source is TIM20_TRGO"),
                     value: 1,
                 },
             ],
@@ -652,7 +618,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Tim20",
-                    description: Some("rigger source is TIM20_TRGO2"),
+                    description: Some("Trigger source is TIM20_TRGO2"),
                     value: 1,
                 },
             ],
@@ -739,6 +705,11 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "MapDma1ch4",
                     description: Some("ADC2 mapped on DMA1 channel 4"),
                     value: 3,
+                },
+                EnumVariant {
+                    name: "MapDma2",
+                    description: Some("ADC2 mapped on DMA2 (value 1 also maps on DMA2). Not on STM32F334."),
+                    value: 0,
                 },
             ],
         },
@@ -877,25 +848,15 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 2,
                 },
                 EnumVariant {
+                    name: "MapTim4tim15",
+                    description: Some(
+                        "TIM4 IC1 and TIM4 IC2 are connected to TIM15 IC1 and TIM15 IC2 respectively (STM32F302xB/C, STM32F303xB/C and STM32F358xC only)",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
                     name: "NoRedirection",
                     description: Some("No redirection"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Fmp",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Fmp",
-                    description: Some("FM+"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Standard",
-                    description: Some("Standard"),
                     value: 0,
                 },
             ],
@@ -947,8 +908,15 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "MemMode",
             description: None,
-            bit_size: 2,
+            bit_size: 3,
             variants: &[
+                EnumVariant {
+                    name: "Fmc",
+                    description: Some(
+                        "FMC bank (only the first two banks) mapped at 0x0000_0000 (values 5-7 alias this). Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE.",
+                    ),
+                    value: 4,
+                },
                 EnumVariant {
                     name: "MainFlash",
                     description: Some("Main Flash memory mapped at 0x0000_0000"),
@@ -977,17 +945,17 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "MapDma1ch3",
+                    name: "MapDma1ch2",
                     description: Some("SPI1_RX mapped on DMA1 CH2"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "MapDma1ch5",
+                    name: "MapDma1ch4",
                     description: Some("SPI1_RX mapped on DMA1 CH4"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "MapDma1ch7",
+                    name: "MapDma1ch6",
                     description: Some("SPI1_RX mapped on DMA1 CH6"),
                     value: 2,
                 },

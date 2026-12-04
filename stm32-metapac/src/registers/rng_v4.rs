@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "nscr",
-                description: Some("noise source control register."),
+                description: Some("noise source control register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "htcr",
-                description: Some("health test control register"),
+                description: Some(
+                    "health test control register x. HTCR[0] configures oscillator set 0 (the recommended value applies only to it), HTCR[1..3] configure oscillator sets 1..3",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +65,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "htsr0",
-                description: Some("health test status register 0."),
+                description: Some("health test status register 0"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +76,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "htsr1",
-                description: Some("health test status register 1."),
+                description: Some("health test status register 1"),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +87,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "nsmr",
-                description: Some("noise source mask register."),
+                description: Some("noise source mask register"),
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
@@ -137,7 +139,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rng_config3",
-                    description: Some("configuration 3"),
+                    description: Some("RNG configuration 3"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -153,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rng_config2",
-                    description: Some("configuration 2"),
+                    description: Some("RNG configuration 2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
                     array: None,
@@ -169,7 +171,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rng_config1",
-                    description: Some("configuration 1"),
+                    description: Some("RNG configuration 1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 8,
                     array: None,
@@ -210,12 +212,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Htsr0",
             extends: None,
-            description: Some("health test status register 0."),
+            description: Some("health test status register 0"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "rperrx",
-                    description: Some("Repetitive error after the XOR."),
+                    description: Some("Repetitive error after the XOR"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -223,7 +225,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rperr",
-                    description: Some("Repetitive error for oscillator i."),
+                    description: Some("Repetitive error for oscillator i"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 9, stride: 1 })),
@@ -234,12 +236,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Htsr1",
             extends: None,
-            description: Some("health test status register 1."),
+            description: Some("health test status register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "aderrx",
-                    description: Some("Adaptative error after the XOR."),
+                    description: Some("Adaptive error after the XOR"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -247,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "aderr",
-                    description: Some("Adaptative error for oscillator i."),
+                    description: Some("Adaptive error for oscillator i"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 9, stride: 1 })),
@@ -258,12 +260,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Nscr",
             extends: None,
-            description: Some("noise source control register."),
+            description: Some("noise source control register"),
             bit_size: 32,
             fields: &[Field {
                 name: "en_osc",
                 description: Some(
-                    "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x.",
+                    "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
@@ -274,11 +276,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Nsmr",
             extends: None,
-            description: Some("noise source mask register."),
+            description: Some("noise source mask register"),
             bit_size: 32,
             fields: &[Field {
                 name: "mosc",
-                description: Some("Mask oscillator i."),
+                description: Some("Mask oscillator i"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 9, stride: 1 })),
@@ -436,7 +438,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             variants: &[EnumVariant {
                 name: "Recommended",
-                description: Some("Recommended value for RNG certification (0x0000_AAC7)"),
+                description: Some(
+                    "Recommended value for HTCR[0] in configuration B (0x0000_AAC7). Configuration C keeps the reset value",
+                ),
                 value: 43719,
             }],
         },
@@ -452,7 +456,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Default",
-                    description: Some("Hardware default values for NIST compliant RNG"),
+                    description: Some(
+                        "Hardware default values for NIST compliant RNG. In this configuration per 128-bit output two conditioning loops are performed and 256 bits of noise source are used",
+                    ),
                     value: 0,
                 },
             ],
@@ -463,14 +469,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 8,
             variants: &[
                 EnumVariant {
-                    name: "ConfigAC",
-                    description: Some("Recommended value for config A (NIST certifiable) and C (not NIST certifiable)"),
-                    value: 132,
+                    name: "ConfigB",
+                    description: Some("Recommended value for configuration B (NISTC = 1, not NIST certifiable)"),
+                    value: 131,
                 },
                 EnumVariant {
-                    name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
-                    value: 131,
+                    name: "ConfigC",
+                    description: Some(
+                        "Recommended value for configuration C (NISTC = 1, CLKDIV = Div32, not NIST certifiable)",
+                    ),
+                    value: 132,
                 },
             ],
         },
@@ -479,8 +487,8 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 3,
             variants: &[EnumVariant {
-                name: "Recommended",
-                description: Some("Recommended value for config A, B and C"),
+                name: "ConfigBC",
+                description: Some("Recommended value for configurations B and C"),
                 value: 0,
             }],
         },
@@ -489,8 +497,8 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 4,
             variants: &[EnumVariant {
-                name: "Recommended",
-                description: Some("Recommended value for config A (NIST certifiable) and B, C (not NIST certifiable)"),
+                name: "ConfigBC",
+                description: Some("Recommended value for configurations B and C (not NIST certifiable)"),
                 value: 15,
             }],
         },

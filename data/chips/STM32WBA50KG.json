@@ -464,7 +464,7 @@
           "address": 1174544384,
           "registers": {
             "kind": "exti",
-            "version": "l5",
+            "version": "u3",
             "block": "EXTI"
           },
           "interrupts": [
@@ -818,7 +818,7 @@
           "address": 1174415360,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {

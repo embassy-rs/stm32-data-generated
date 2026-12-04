@@ -11,83 +11,84 @@
     ]
   },
   "fieldset/CSR": {
-    "description": "control and status register.",
+    "description": "Comparator control and status register.",
     "fields": [
       {
         "name": "EN",
-        "description": "Enable",
+        "description": "Comparator enable.",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "INMSEL",
-        "description": "Input minus selection bits.",
+        "description": "Comparator signal selector for inverting input INM.",
         "bit_offset": 4,
-        "bit_size": 4
+        "bit_size": 4,
+        "enum": "INM"
       },
       {
         "name": "INPSEL",
-        "description": "Input plus selection bit.",
+        "description": "Comparator signal selector for non-inverting input INP. 3 bits on COMP1, 2 bits (bit 10 reserved) on COMP2.",
         "bit_offset": 8,
         "bit_size": 3
       },
       {
         "name": "WINMODE",
-        "description": "Comparator 1 noninverting input selector for window mode.",
+        "description": "Comparator non-inverting input selector for window mode.",
         "bit_offset": 11,
         "bit_size": 1,
         "enum": "WindowMode"
       },
       {
         "name": "WINOUT",
-        "description": "Comparator 1 output selector.",
+        "description": "Comparator output selector.",
         "bit_offset": 14,
         "bit_size": 1,
         "enum": "WindowOut"
       },
       {
         "name": "POLARITY",
-        "description": "Polarity selection bit.",
+        "description": "Comparator polarity selector.",
         "bit_offset": 15,
         "bit_size": 1,
         "enum": "Polarity"
       },
       {
         "name": "HYST",
-        "description": "Hysteresis selection bits.",
+        "description": "Comparator hysteresis selector.",
         "bit_offset": 16,
         "bit_size": 2,
-        "enum": "HYST"
+        "enum": "Hysteresis"
       },
       {
         "name": "PWRMODE",
-        "description": "Power Mode.",
+        "description": "Comparator power mode selector.",
         "bit_offset": 18,
         "bit_size": 2,
-        "enum": "PWRMODE"
+        "enum": "PowerMode"
       },
       {
         "name": "BLANKSEL",
-        "description": "Blanking source selection bits.",
+        "description": "Comparator blanking source selector.",
         "bit_offset": 20,
         "bit_size": 5,
-        "enum": "BLANKING"
+        "enum": "Blanking"
       },
       {
         "name": "VALUE",
-        "description": "Output status bit.",
+        "description": "Comparator output status.",
         "bit_offset": 30,
         "bit_size": 1
       },
       {
         "name": "LOCK",
-        "description": "Register lock bit.",
+        "description": "CSR register lock (set only, cleared by system reset).",
         "bit_offset": 31,
         "bit_size": 1
       }
     ]
   },
-  "enum/BLANKING": {
+  "enum/Blanking": {
     "bit_size": 5,
     "variants": [
       {
@@ -96,70 +97,109 @@
         "value": 0
       },
       {
-        "name": "TIM1OC4",
-        "description": "TIM1 OC4 enabled as blanking source",
+        "name": "Blank1",
+        "description": "TIM1 OC4.",
         "value": 1
       },
       {
-        "name": "TIM1OC5",
-        "description": "TIM1 OC5 enabled as blanking source",
+        "name": "Blank2",
+        "description": "TIM1 OC5.",
         "value": 2
       },
       {
-        "name": "TIM2OC3",
-        "description": "TIM5 OC3 enabled as blanking source",
+        "name": "Blank3",
+        "description": "TIM2 OC3.",
         "value": 4
       },
       {
-        "name": "TIM3OC3",
-        "description": "TIM3 OC3 enabled as blanking source",
+        "name": "Blank4",
+        "description": "TIM3 OC3.",
         "value": 8
       },
       {
-        "name": "TIM15OC2",
-        "description": "TIM15 OC2 enabled as blanking source",
+        "name": "Blank5",
+        "description": "TIM15 OC2.",
         "value": 16
       }
     ]
   },
-  "enum/HYST": {
+  "enum/Hysteresis": {
     "bit_size": 2,
     "variants": [
       {
         "name": "None",
+        "description": "No hysteresis.",
         "value": 0
       },
       {
         "name": "Low",
+        "description": "Low hysteresis.",
         "value": 1
       },
       {
         "name": "Medium",
+        "description": "Medium hysteresis.",
         "value": 2
       },
       {
         "name": "High",
+        "description": "High hysteresis.",
         "value": 3
       }
     ]
   },
-  "enum/PWRMODE": {
-    "bit_size": 2,
+  "enum/INM": {
+    "bit_size": 4,
     "variants": [
       {
-        "name": "HighSpeed",
-        "description": "High speed / full power.",
+        "name": "QuarterVRef",
+        "description": "1/4 VREFINT.",
         "value": 0
       },
       {
-        "name": "MediumSpeed",
-        "description": "Medium speed / medium power.",
+        "name": "HalfVRef",
+        "description": "1/2 VREFINT.",
         "value": 1
       },
       {
-        "name": "LowSpeed",
-        "description": "Very-low speed / ultra-low power.",
+        "name": "ThreeQuarterVRef",
+        "description": "3/4 VREFINT.",
+        "value": 2
+      },
+      {
+        "name": "VRef",
+        "description": "VREFINT.",
         "value": 3
+      },
+      {
+        "name": "DAC1",
+        "description": "DAC channel 1.",
+        "value": 4
+      },
+      {
+        "name": "INM1",
+        "description": "COMPx_INM1 GPIO.",
+        "value": 5
+      },
+      {
+        "name": "INM2",
+        "description": "COMPx_INM2 GPIO.",
+        "value": 6
+      },
+      {
+        "name": "INM3",
+        "description": "COMPx_INM3 GPIO.",
+        "value": 7
+      },
+      {
+        "name": "INM4",
+        "description": "COMPx_INM4 GPIO.",
+        "value": 8
+      },
+      {
+        "name": "INM5",
+        "description": "COMPx_INM5 GPIO.",
+        "value": 9
       }
     ]
   },
@@ -178,17 +218,42 @@
       }
     ]
   },
+  "enum/PowerMode": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "HighSpeed",
+        "description": "High speed / high power.",
+        "value": 0
+      },
+      {
+        "name": "MediumSpeed",
+        "description": "Medium speed / medium power.",
+        "value": 1
+      },
+      {
+        "name": "MediumSpeed2",
+        "description": "Medium speed / medium power (same as MediumSpeed).",
+        "value": 2
+      },
+      {
+        "name": "UltraLow",
+        "description": "Low speed / low power.",
+        "value": 3
+      }
+    ]
+  },
   "enum/WindowMode": {
     "bit_size": 1,
     "variants": [
       {
         "name": "ThisInpsel",
-        "description": "Signal selected with INPSEL[2:0] bitfield of this register.",
+        "description": "Signal selected with the INPSEL bitfield of this register.",
         "value": 0
       },
       {
         "name": "OtherInpsel",
-        "description": "Signal selected with INPSEL[2:0] bitfield of the other register (required for window mode).",
+        "description": "INP signal of the other comparator of the pair (required for window mode).",
         "value": 1
       }
     ]
@@ -197,13 +262,13 @@
     "bit_size": 1,
     "variants": [
       {
-        "name": "COMP1_VALUE",
-        "description": "Comparator 1 value.",
+        "name": "OwnValue",
+        "description": "This comparator's VALUE.",
         "value": 0
       },
       {
-        "name": "COMP1_VALUE XOR COMP2_VALUE",
-        "description": "Comparator 1 value XOR comparator 2 value (required for window mode).",
+        "name": "XorValue",
+        "description": "COMP1_VALUE XOR COMP2_VALUE (required for window mode).",
         "value": 1
       }
     ]

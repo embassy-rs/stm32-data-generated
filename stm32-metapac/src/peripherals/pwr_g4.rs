@@ -81,14 +81,14 @@ pub mod regs {
         #[doc = "Low-power mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn lpms(&self) -> u8 {
+        pub const fn lpms(&self) -> super::vals::Lpms {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Lpms::from_bits(val as u8)
         }
         #[doc = "Low-power mode selection"]
         #[inline(always)]
-        pub const fn set_lpms(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_lpms(&mut self, val: super::vals::Lpms) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Disable backup domain write protection"]
         #[must_use]
@@ -149,7 +149,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpms: {=u8:?}, dbp: {=bool:?}, vos: {:?}, lpr: {=bool:?} }}",
+                "Cr1 {{ lpms: {:?}, dbp: {=bool:?}, vos: {:?}, lpr: {=bool:?} }}",
                 self.lpms(),
                 self.dbp(),
                 self.vos(),
@@ -177,61 +177,37 @@ pub mod regs {
         #[doc = "Power voltage detector level selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn pls(&self) -> u8 {
+        pub const fn pls(&self) -> super::vals::Pls {
             let val = (self.0 >> 1usize) & 0x07;
-            val as u8
+            super::vals::Pls::from_bits(val as u8)
         }
         #[doc = "Power voltage detector level selection"]
         #[inline(always)]
-        pub const fn set_pls(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 1usize)) | (((val as u32) & 0x07) << 1usize);
+        pub const fn set_pls(&mut self, val: super::vals::Pls) {
+            self.0 = (self.0 & !(0x07 << 1usize)) | (((val.to_bits() as u32) & 0x07) << 1usize);
         }
-        #[doc = "Peripheral voltage monitoring 1 enable: VDDA vs. COMP min voltage"]
+        #[doc = "Peripheral voltage monitoring 1 enable: VDDA vs. ADC/COMP min voltage 1.62 V"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvmen1(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Peripheral voltage monitoring 1 enable: VDDA vs. COMP min voltage"]
-        #[inline(always)]
-        pub const fn set_pvmen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Peripheral voltage monitoring 2 enable: VDDA vs. Fast DAC min voltage"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pvmen2(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Peripheral voltage monitoring 2 enable: VDDA vs. Fast DAC min voltage"]
-        #[inline(always)]
-        pub const fn set_pvmen2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Peripheral voltage monitoring 3 enable: VDDA vs. ADC min voltage 1.62V"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pvmen3(&self) -> bool {
+        pub const fn pvme1(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring 3 enable: VDDA vs. ADC min voltage 1.62V"]
+        #[doc = "Peripheral voltage monitoring 1 enable: VDDA vs. ADC/COMP min voltage 1.62 V"]
         #[inline(always)]
-        pub const fn set_pvmen3(&mut self, val: bool) {
+        pub const fn set_pvme1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Peripheral voltage monitoring 4 enable: VDDA vs. OPAMP/DAC min voltage"]
+        #[doc = "Peripheral voltage monitoring 2 enable: VDDA vs. DAC 1MSPS/DAC 15MSPS min voltage 1.8 V"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvmen4(&self) -> bool {
+        pub const fn pvme2(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring 4 enable: VDDA vs. OPAMP/DAC min voltage"]
+        #[doc = "Peripheral voltage monitoring 2 enable: VDDA vs. DAC 1MSPS/DAC 15MSPS min voltage 1.8 V"]
         #[inline(always)]
-        pub const fn set_pvmen4(&mut self, val: bool) {
+        pub const fn set_pvme2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
     }
@@ -247,10 +223,8 @@ pub mod regs {
             f.debug_struct("Cr2")
                 .field("pvde", &self.pvde())
                 .field("pls", &self.pls())
-                .field("pvmen1", &self.pvmen1())
-                .field("pvmen2", &self.pvmen2())
-                .field("pvmen3", &self.pvmen3())
-                .field("pvmen4", &self.pvmen4())
+                .field("pvme1", &self.pvme1())
+                .field("pvme2", &self.pvme2())
                 .finish()
         }
     }
@@ -259,13 +233,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ pvde: {=bool:?}, pls: {=u8:?}, pvmen1: {=bool:?}, pvmen2: {=bool:?}, pvmen3: {=bool:?}, pvmen4: {=bool:?} }}",
+                "Cr2 {{ pvde: {=bool:?}, pls: {:?}, pvme1: {=bool:?}, pvme2: {=bool:?} }}",
                 self.pvde(),
                 self.pls(),
-                self.pvmen1(),
-                self.pvmen2(),
-                self.pvmen3(),
-                self.pvmen4()
+                self.pvme1(),
+                self.pvme2()
             )
         }
     }
@@ -274,65 +246,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr3(pub u32);
     impl Cr3 {
-        #[doc = "Enable Wakeup pin WKUP1"]
+        #[doc = "Enable Wakeup pin WKUPx"]
         #[must_use]
         #[inline(always)]
-        pub const fn ewup1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ewup(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable Wakeup pin WKUP1"]
+        #[doc = "Enable Wakeup pin WKUPx"]
         #[inline(always)]
-        pub const fn set_ewup1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Enable Wakeup pin WKUP2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wakeup pin WKUP2"]
-        #[inline(always)]
-        pub const fn set_ewup2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Enable Wakeup pin WKUP3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wakeup pin WKUP3"]
-        #[inline(always)]
-        pub const fn set_ewup3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Enable Wakeup pin WKUP4"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wakeup pin WKUP4"]
-        #[inline(always)]
-        pub const fn set_ewup4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Enable Wakeup pin WKUP5"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wakeup pin WKUP5"]
-        #[inline(always)]
-        pub const fn set_ewup5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_ewup(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "SRAM2 retention in Standby mode"]
         #[must_use]
@@ -358,38 +286,38 @@ pub mod regs {
         pub const fn set_apc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "STDBY"]
+        #[doc = "USB Type-C and Power Delivery standby mode"]
         #[must_use]
         #[inline(always)]
         pub const fn ucpd1_stdby(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "STDBY"]
+        #[doc = "USB Type-C and Power Delivery standby mode"]
         #[inline(always)]
         pub const fn set_ucpd1_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "DBDIS"]
+        #[doc = "USB Type-C and Power Delivery Dead Battery disable"]
         #[must_use]
         #[inline(always)]
         pub const fn ucpd1_dbdis(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "DBDIS"]
+        #[doc = "USB Type-C and Power Delivery Dead Battery disable"]
         #[inline(always)]
         pub const fn set_ucpd1_dbdis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Enable external WakeUp line"]
+        #[doc = "Enable internal wakeup line"]
         #[must_use]
         #[inline(always)]
         pub const fn eiwul(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable external WakeUp line"]
+        #[doc = "Enable internal wakeup line"]
         #[inline(always)]
         pub const fn set_eiwul(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -405,11 +333,11 @@ pub mod regs {
     impl core::fmt::Debug for Cr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr3")
-                .field("ewup1", &self.ewup1())
-                .field("ewup2", &self.ewup2())
-                .field("ewup3", &self.ewup3())
-                .field("ewup4", &self.ewup4())
-                .field("ewup5", &self.ewup5())
+                .field("ewup[0]", &self.ewup(0usize))
+                .field("ewup[1]", &self.ewup(1usize))
+                .field("ewup[2]", &self.ewup(2usize))
+                .field("ewup[3]", &self.ewup(3usize))
+                .field("ewup[4]", &self.ewup(4usize))
                 .field("rrs", &self.rrs())
                 .field("apc", &self.apc())
                 .field("ucpd1_stdby", &self.ucpd1_stdby())
@@ -423,12 +351,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ ewup1: {=bool:?}, ewup2: {=bool:?}, ewup3: {=bool:?}, ewup4: {=bool:?}, ewup5: {=bool:?}, rrs: {=bool:?}, apc: {=bool:?}, ucpd1_stdby: {=bool:?}, ucpd1_dbdis: {=bool:?}, eiwul: {=bool:?} }}",
-                self.ewup1(),
-                self.ewup2(),
-                self.ewup3(),
-                self.ewup4(),
-                self.ewup5(),
+                "Cr3 {{ ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, ewup[3]: {=bool:?}, ewup[4]: {=bool:?}, rrs: {=bool:?}, apc: {=bool:?}, ucpd1_stdby: {=bool:?}, ucpd1_dbdis: {=bool:?}, eiwul: {=bool:?} }}",
+                self.ewup(0usize),
+                self.ewup(1usize),
+                self.ewup(2usize),
+                self.ewup(3usize),
+                self.ewup(4usize),
                 self.rrs(),
                 self.apc(),
                 self.ucpd1_stdby(),
@@ -442,65 +370,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr4(pub u32);
     impl Cr4 {
-        #[doc = "Wakeup pin WKUP1 polarity"]
+        #[doc = "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge)"]
         #[must_use]
         #[inline(always)]
-        pub const fn wp1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wp(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup pin WKUP1 polarity"]
+        #[doc = "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge)"]
         #[inline(always)]
-        pub const fn set_wp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Wakeup pin WKUP2 polarity"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup pin WKUP2 polarity"]
-        #[inline(always)]
-        pub const fn set_wp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Wakeup pin WKUP3 polarity"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup pin WKUP3 polarity"]
-        #[inline(always)]
-        pub const fn set_wp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Wakeup pin WKUP4 polarity"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup pin WKUP4 polarity"]
-        #[inline(always)]
-        pub const fn set_wp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Wakeup pin WKUP5 polarity"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup pin WKUP5 polarity"]
-        #[inline(always)]
-        pub const fn set_wp5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_wp(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "VBAT battery charging enable"]
         #[must_use]
@@ -517,14 +401,14 @@ pub mod regs {
         #[doc = "VBAT battery charging resistor selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn vbrs(&self) -> bool {
+        pub const fn vbrs(&self) -> super::vals::Vbrs {
             let val = (self.0 >> 9usize) & 0x01;
-            val != 0
+            super::vals::Vbrs::from_bits(val as u8)
         }
         #[doc = "VBAT battery charging resistor selection"]
         #[inline(always)]
-        pub const fn set_vbrs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_vbrs(&mut self, val: super::vals::Vbrs) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
     }
     impl Default for Cr4 {
@@ -537,11 +421,11 @@ pub mod regs {
     impl core::fmt::Debug for Cr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr4")
-                .field("wp1", &self.wp1())
-                .field("wp2", &self.wp2())
-                .field("wp3", &self.wp3())
-                .field("wp4", &self.wp4())
-                .field("wp5", &self.wp5())
+                .field("wp[0]", &self.wp(0usize))
+                .field("wp[1]", &self.wp(1usize))
+                .field("wp[2]", &self.wp(2usize))
+                .field("wp[3]", &self.wp(3usize))
+                .field("wp[4]", &self.wp(4usize))
                 .field("vbe", &self.vbe())
                 .field("vbrs", &self.vbrs())
                 .finish()
@@ -552,12 +436,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr4 {{ wp1: {=bool:?}, wp2: {=bool:?}, wp3: {=bool:?}, wp4: {=bool:?}, wp5: {=bool:?}, vbe: {=bool:?}, vbrs: {=bool:?} }}",
-                self.wp1(),
-                self.wp2(),
-                self.wp3(),
-                self.wp4(),
-                self.wp5(),
+                "Cr4 {{ wp[0]: {=bool:?}, wp[1]: {=bool:?}, wp[2]: {=bool:?}, wp[3]: {=bool:?}, wp[4]: {=bool:?}, vbe: {=bool:?}, vbrs: {:?} }}",
+                self.wp(0usize),
+                self.wp(1usize),
+                self.wp(2usize),
+                self.wp(3usize),
+                self.wp(4usize),
                 self.vbe(),
                 self.vbrs()
             )
@@ -680,65 +564,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scr(pub u32);
     impl Scr {
-        #[doc = "Clear wakeup flag 1"]
+        #[doc = "Clear wakeup flag x"]
         #[must_use]
         #[inline(always)]
-        pub const fn cwuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cwuf(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear wakeup flag 1"]
+        #[doc = "Clear wakeup flag x"]
         #[inline(always)]
-        pub const fn set_cwuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Clear wakeup flag 2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wakeup flag 2"]
-        #[inline(always)]
-        pub const fn set_cwuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Clear wakeup flag 3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wakeup flag 3"]
-        #[inline(always)]
-        pub const fn set_cwuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Clear wakeup flag 4"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wakeup flag 4"]
-        #[inline(always)]
-        pub const fn set_cwuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Clear wakeup flag 5"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wakeup flag 5"]
-        #[inline(always)]
-        pub const fn set_cwuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_cwuf(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Clear standby flag"]
         #[must_use]
@@ -763,11 +603,11 @@ pub mod regs {
     impl core::fmt::Debug for Scr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Scr")
-                .field("cwuf1", &self.cwuf1())
-                .field("cwuf2", &self.cwuf2())
-                .field("cwuf3", &self.cwuf3())
-                .field("cwuf4", &self.cwuf4())
-                .field("cwuf5", &self.cwuf5())
+                .field("cwuf[0]", &self.cwuf(0usize))
+                .field("cwuf[1]", &self.cwuf(1usize))
+                .field("cwuf[2]", &self.cwuf(2usize))
+                .field("cwuf[3]", &self.cwuf(3usize))
+                .field("cwuf[4]", &self.cwuf(4usize))
                 .field("csbf", &self.csbf())
                 .finish()
         }
@@ -777,12 +617,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Scr {{ cwuf1: {=bool:?}, cwuf2: {=bool:?}, cwuf3: {=bool:?}, cwuf4: {=bool:?}, cwuf5: {=bool:?}, csbf: {=bool:?} }}",
-                self.cwuf1(),
-                self.cwuf2(),
-                self.cwuf3(),
-                self.cwuf4(),
-                self.cwuf5(),
+                "Scr {{ cwuf[0]: {=bool:?}, cwuf[1]: {=bool:?}, cwuf[2]: {=bool:?}, cwuf[3]: {=bool:?}, cwuf[4]: {=bool:?}, csbf: {=bool:?} }}",
+                self.cwuf(0usize),
+                self.cwuf(1usize),
+                self.cwuf(2usize),
+                self.cwuf(3usize),
+                self.cwuf(4usize),
                 self.csbf()
             )
         }
@@ -792,65 +632,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr1(pub u32);
     impl Sr1 {
-        #[doc = "Wakeup flag 1"]
+        #[doc = "Wakeup flag x"]
         #[must_use]
         #[inline(always)]
-        pub const fn wuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wuf(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup flag 1"]
+        #[doc = "Wakeup flag x"]
         #[inline(always)]
-        pub const fn set_wuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Wakeup flag 2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup flag 2"]
-        #[inline(always)]
-        pub const fn set_wuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Wakeup flag 3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup flag 3"]
-        #[inline(always)]
-        pub const fn set_wuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Wakeup flag 4"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup flag 4"]
-        #[inline(always)]
-        pub const fn set_wuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Wakeup flag 5"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wakeup flag 5"]
-        #[inline(always)]
-        pub const fn set_wuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_wuf(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Standby flag"]
         #[must_use]
@@ -887,11 +683,11 @@ pub mod regs {
     impl core::fmt::Debug for Sr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sr1")
-                .field("wuf1", &self.wuf1())
-                .field("wuf2", &self.wuf2())
-                .field("wuf3", &self.wuf3())
-                .field("wuf4", &self.wuf4())
-                .field("wuf5", &self.wuf5())
+                .field("wuf[0]", &self.wuf(0usize))
+                .field("wuf[1]", &self.wuf(1usize))
+                .field("wuf[2]", &self.wuf(2usize))
+                .field("wuf[3]", &self.wuf(3usize))
+                .field("wuf[4]", &self.wuf(4usize))
                 .field("sbf", &self.sbf())
                 .field("wufi", &self.wufi())
                 .finish()
@@ -902,12 +698,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr1 {{ wuf1: {=bool:?}, wuf2: {=bool:?}, wuf3: {=bool:?}, wuf4: {=bool:?}, wuf5: {=bool:?}, sbf: {=bool:?}, wufi: {=bool:?} }}",
-                self.wuf1(),
-                self.wuf2(),
-                self.wuf3(),
-                self.wuf4(),
-                self.wuf5(),
+                "Sr1 {{ wuf[0]: {=bool:?}, wuf[1]: {=bool:?}, wuf[2]: {=bool:?}, wuf[3]: {=bool:?}, wuf[4]: {=bool:?}, sbf: {=bool:?}, wufi: {=bool:?} }}",
+                self.wuf(0usize),
+                self.wuf(1usize),
+                self.wuf(2usize),
+                self.wuf(3usize),
+                self.wuf(4usize),
                 self.sbf(),
                 self.wufi()
             )
@@ -966,52 +762,28 @@ pub mod regs {
         pub const fn set_pvdo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Peripheral voltage monitoring output: VDDUSB vs. 1.2 V"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pvmo1(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Peripheral voltage monitoring output: VDDUSB vs. 1.2 V"]
-        #[inline(always)]
-        pub const fn set_pvmo1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Peripheral voltage monitoring output: VDDIO2 vs. 0.9 V"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pvmo2(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Peripheral voltage monitoring output: VDDIO2 vs. 0.9 V"]
-        #[inline(always)]
-        pub const fn set_pvmo2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
         #[doc = "Peripheral voltage monitoring output: VDDA vs. 1.62 V"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvmo3(&self) -> bool {
+        pub const fn pvmo1(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
         #[doc = "Peripheral voltage monitoring output: VDDA vs. 1.62 V"]
         #[inline(always)]
-        pub const fn set_pvmo3(&mut self, val: bool) {
+        pub const fn set_pvmo1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Peripheral voltage monitoring output: VDDA vs. 2.2 V"]
+        #[doc = "Peripheral voltage monitoring output: VDDA vs. 1.8 V"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvmo4(&self) -> bool {
+        pub const fn pvmo2(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring output: VDDA vs. 2.2 V"]
+        #[doc = "Peripheral voltage monitoring output: VDDA vs. 1.8 V"]
         #[inline(always)]
-        pub const fn set_pvmo4(&mut self, val: bool) {
+        pub const fn set_pvmo2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
     }
@@ -1031,8 +803,6 @@ pub mod regs {
                 .field("pvdo", &self.pvdo())
                 .field("pvmo1", &self.pvmo1())
                 .field("pvmo2", &self.pvmo2())
-                .field("pvmo3", &self.pvmo3())
-                .field("pvmo4", &self.pvmo4())
                 .finish()
         }
     }
@@ -1041,15 +811,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr2 {{ reglps: {=bool:?}, reglpf: {=bool:?}, vosf: {=bool:?}, pvdo: {=bool:?}, pvmo1: {=bool:?}, pvmo2: {=bool:?}, pvmo3: {=bool:?}, pvmo4: {=bool:?} }}",
+                "Sr2 {{ reglps: {=bool:?}, reglpf: {=bool:?}, vosf: {=bool:?}, pvdo: {=bool:?}, pvmo1: {=bool:?}, pvmo2: {=bool:?} }}",
                 self.reglps(),
                 self.reglpf(),
                 self.vosf(),
                 self.pvdo(),
                 self.pvmo1(),
-                self.pvmo2(),
-                self.pvmo3(),
-                self.pvmo4()
+                self.pvmo2()
             )
         }
     }
@@ -1059,9 +827,127 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lpms {
+        #[doc = "Stop 0 mode"]
+        Stop0 = 0x0,
+        #[doc = "Stop 1 mode"]
+        Stop1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Standby mode"]
+        Standby = 0x03,
+        #[doc = "Shutdown mode (any value 0b1xx selects Shutdown)"]
+        Shutdown = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Lpms {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lpms {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lpms {
+        #[inline(always)]
+        fn from(val: u8) -> Lpms {
+            Lpms::from_bits(val)
+        }
+    }
+    impl From<Lpms> for u8 {
+        #[inline(always)]
+        fn from(val: Lpms) -> u8 {
+            Lpms::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pls {
+        #[doc = "VPVD0 PVD threshold 0"]
+        Level0 = 0x0,
+        #[doc = "VPVD1 PVD threshold 1"]
+        Level1 = 0x01,
+        #[doc = "VPVD2 PVD threshold 2"]
+        Level2 = 0x02,
+        #[doc = "VPVD3 PVD threshold 3"]
+        Level3 = 0x03,
+        #[doc = "VPVD4 PVD threshold 4"]
+        Level4 = 0x04,
+        #[doc = "VPVD5 PVD threshold 5"]
+        Level5 = 0x05,
+        #[doc = "VPVD6 PVD threshold 6"]
+        Level6 = 0x06,
+        #[doc = "External input analog voltage PVD_IN (compared internally to VREFINT)"]
+        External = 0x07,
+    }
+    impl Pls {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pls {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pls {
+        #[inline(always)]
+        fn from(val: u8) -> Pls {
+            Pls::from_bits(val)
+        }
+    }
+    impl From<Pls> for u8 {
+        #[inline(always)]
+        fn from(val: Pls) -> u8 {
+            Pls::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Vbrs {
+        #[doc = "Charge VBAT through a 5 kOhm resistor"]
+        R5kOhm = 0x0,
+        #[doc = "Charge VBAT through a 1.5 kOhm resistor"]
+        R1_5kOhm = 0x01,
+    }
+    impl Vbrs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Vbrs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Vbrs {
+        #[inline(always)]
+        fn from(val: u8) -> Vbrs {
+            Vbrs::from_bits(val)
+        }
+    }
+    impl From<Vbrs> for u8 {
+        #[inline(always)]
+        fn from(val: Vbrs) -> u8 {
+            Vbrs::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vos {
         _RESERVED_0 = 0x0,
+        #[doc = "Range 1 (high-performance)"]
         Range1 = 0x01,
+        #[doc = "Range 2 (low-power)"]
         Range2 = 0x02,
         _RESERVED_3 = 0x03,
     }

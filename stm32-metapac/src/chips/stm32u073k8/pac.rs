@@ -201,7 +201,7 @@ pub const USBRAM: usbram::Usbram = unsafe { usbram::Usbram::from_ptr(0x4000_9800
 pub const I2C4: i2c::I2c = unsafe { i2c::I2c::from_ptr(0x4000_a000usize as _) };
 pub const TAMP: *mut () = 0x4000_b000usize as _;
 pub const SYSCFG: syscfg::Syscfg = unsafe { syscfg::Syscfg::from_ptr(0x4001_0000usize as _) };
-pub const VREFBUF: *mut () = 0x4001_0030usize as _;
+pub const VREFBUF: vrefbuf::Vrefbuf = unsafe { vrefbuf::Vrefbuf::from_ptr(0x4001_0030usize as _) };
 pub const COMP1: comp::Comp = unsafe { comp::Comp::from_ptr(0x4001_0200usize as _) };
 pub const COMP2: comp::Comp = unsafe { comp::Comp::from_ptr(0x4001_0204usize as _) };
 pub const ADC1: adc::Adc = unsafe { adc::Adc::from_ptr(0x4001_2400usize as _) };
@@ -240,7 +240,7 @@ pub mod adc;
 pub mod bdma;
 #[path = "../../peripherals/comp_u0.rs"]
 pub mod comp;
-#[path = "../../peripherals/crc_v3.rs"]
+#[path = "../../peripherals/crc_v3_h5_ef.rs"]
 pub mod crc;
 #[path = "../../peripherals/crs_v1.rs"]
 pub mod crs;
@@ -256,7 +256,7 @@ pub mod exti;
 pub mod flash;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/iwdg_v3.rs"]
 pub mod iwdg;
@@ -278,7 +278,7 @@ pub mod rtc;
 pub mod spi;
 #[path = "../../peripherals/syscfg_u0.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/timer_v2.rs"]
+#[path = "../../peripherals/timer_v3.rs"]
 pub mod timer;
 #[path = "../../peripherals/tsc_v2.rs"]
 pub mod tsc;
@@ -292,6 +292,8 @@ pub mod usart;
 pub mod usb;
 #[path = "../../peripherals/usbram_32_1024.rs"]
 pub mod usbram;
+#[path = "../../peripherals/vrefbuf_v1.rs"]
+pub mod vrefbuf;
 #[path = "../../peripherals/vrefintcal_v1.rs"]
 pub mod vrefintcal;
 #[path = "../../peripherals/wwdg_v2.rs"]

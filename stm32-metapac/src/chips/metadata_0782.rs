@@ -27,7 +27,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2SMENR",
-                field: "ADCFSSMEN",
+                field: "ADCSMEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -237,7 +237,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2SMENR",
-                field: "ADCFSSMEN",
+                field: "ADCSMEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -394,6 +394,86 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         afio: None,
     },
     Peripheral {
+        name: "AES",
+        address: 0x50060000,
+        registers: Some(PeripheralRegisters {
+            kind: "aes",
+            version: "f7",
+            block: "AES",
+            ir: &aes::REGISTERS,
+        }),
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK2",
+            kernel_clock: Clock("HCLK2"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB2ENR",
+                field: "AESEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "AHB2RSTR",
+                field: "AESRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB2SMENR",
+                field: "AESSMEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
+        pins: &[],
+        dma_channels: &[
+            PeripheralDmaChannel {
+                signal: "IN",
+                channel: Some("DMA2_CH1"),
+                dmamux: None,
+                remap: &[],
+                dma: None,
+                request: Some(6),
+            },
+            PeripheralDmaChannel {
+                signal: "OUT",
+                channel: Some("DMA2_CH2"),
+                dmamux: None,
+                remap: &[],
+                dma: None,
+                request: Some(6),
+            },
+            PeripheralDmaChannel {
+                signal: "OUT",
+                channel: Some("DMA2_CH3"),
+                dmamux: None,
+                remap: &[],
+                dma: None,
+                request: Some(6),
+            },
+            PeripheralDmaChannel {
+                signal: "IN",
+                channel: Some("DMA2_CH5"),
+                dmamux: None,
+                remap: &[],
+                dma: None,
+                request: Some(6),
+            },
+        ],
+        dma_memory_regions: None,
+        triggers: &[],
+        interrupts: &[PeripheralInterrupt {
+            signal: "GLOBAL",
+            interrupt: "AES",
+        }],
+        afio: None,
+    },
+    Peripheral {
         name: "COMP1",
         address: 0x40010200,
         registers: Some(PeripheralRegisters {
@@ -447,6 +527,16 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PB1",
                 signal: "INM",
+                af: None,
+            },
+            PeripheralPin {
+                pin: "PB10",
+                signal: "OUT",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PB2",
+                signal: "INP",
                 af: None,
             },
         ],
@@ -1141,6 +1231,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 signal: "SDA",
                 af: Some(4),
             },
+            PeripheralPin {
+                pin: "PB8",
+                signal: "SCL",
+                af: Some(4),
+            },
         ],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1236,6 +1331,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PA7",
                 signal: "SCL",
+                af: Some(4),
+            },
+            PeripheralPin {
+                pin: "PB2",
+                signal: "SMBA",
                 af: Some(4),
             },
             PeripheralPin {
@@ -1338,6 +1438,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         pins: &[
             PeripheralPin {
                 pin: "PA14",
+                signal: "OUT",
+                af: Some(1),
+            },
+            PeripheralPin {
+                pin: "PB2",
                 signal: "OUT",
                 af: Some(1),
             },
@@ -1505,6 +1610,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PB1",
                 signal: "RTS",
+                af: Some(8),
+            },
+            PeripheralPin {
+                pin: "PB10",
+                signal: "RX",
                 af: Some(8),
             },
         ],
@@ -1727,6 +1837,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 signal: "BK1_IO0",
                 af: Some(10),
             },
+            PeripheralPin {
+                pin: "PB10",
+                signal: "CLK",
+                af: Some(10),
+            },
         ],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -1759,7 +1874,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40021000,
         registers: Some(PeripheralRegisters {
             kind: "rcc",
-            version: "l4",
+            version: "l4rm0394",
             block: "RCC",
             ir: &rcc::REGISTERS,
         }),
@@ -1897,11 +2012,23 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
-        pins: &[PeripheralPin {
-            pin: "PA0",
-            signal: "TAMP2",
-            af: None,
-        }],
+        pins: &[
+            PeripheralPin {
+                pin: "PA0",
+                signal: "TAMP2",
+                af: None,
+            },
+            PeripheralPin {
+                pin: "PB2",
+                signal: "OUT_ALARM",
+                af: Some(0),
+            },
+            PeripheralPin {
+                pin: "PB2",
+                signal: "OUT_CALIB",
+                af: Some(0),
+            },
+        ],
         dma_channels: &[],
         dma_memory_regions: None,
         triggers: &[],
@@ -2472,6 +2599,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 signal: "CH1N",
                 af: Some(14),
             },
+            PeripheralPin {
+                pin: "PB8",
+                signal: "CH1",
+                af: Some(14),
+            },
         ],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -2627,6 +2759,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 pin: "PA5",
                 signal: "ETR",
                 af: Some(2),
+            },
+            PeripheralPin {
+                pin: "PB10",
+                signal: "CH3",
+                af: Some(1),
             },
             PeripheralPin {
                 pin: "PB3",
@@ -2813,7 +2950,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40024000,
         registers: Some(PeripheralRegisters {
             kind: "tsc",
-            version: "v3",
+            version: "v2",
             block: "TSC",
             ir: &tsc::REGISTERS,
         }),
@@ -2846,6 +2983,16 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         }),
         pins: &[
+            PeripheralPin {
+                pin: "PA15",
+                signal: "G3_IO1",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PB10",
+                signal: "SYNC",
+                af: Some(9),
+            },
             PeripheralPin {
                 pin: "PB4",
                 signal: "G2_IO1",
@@ -3564,6 +3711,10 @@ pub(crate) static INTERRUPTS: &[Interrupt] = &[
         number: 77,
     },
     Interrupt {
+        name: "AES",
+        number: 79,
+    },
+    Interrupt {
         name: "RNG",
         number: 80,
     },
@@ -3709,11 +3860,14 @@ pub(crate) static PINS: &[Pin] = &[
     Pin { name: "PA15" },
     Pin { name: "PB0" },
     Pin { name: "PB1" },
+    Pin { name: "PB2" },
     Pin { name: "PB3" },
     Pin { name: "PB4" },
     Pin { name: "PB5" },
     Pin { name: "PB6" },
     Pin { name: "PB7" },
+    Pin { name: "PB8" },
+    Pin { name: "PB10" },
     Pin { name: "PC14" },
     Pin { name: "PC15" },
     Pin { name: "PH3" },
@@ -3722,6 +3876,8 @@ pub(crate) static PINS: &[Pin] = &[
 pub mod adc;
 #[path = "../registers/adccommon_v3.rs"]
 pub mod adccommon;
+#[path = "../registers/aes_f7.rs"]
+pub mod aes;
 #[path = "../registers/bdma_v2.rs"]
 pub mod bdma;
 #[path = "../registers/comp_v3.rs"]
@@ -3750,7 +3906,7 @@ pub mod opamp;
 pub mod pwr;
 #[path = "../registers/quadspi_v1.rs"]
 pub mod quadspi;
-#[path = "../registers/rcc_l4.rs"]
+#[path = "../registers/rcc_l4rm0394.rs"]
 pub mod rcc;
 #[path = "../registers/rng_v1.rs"]
 pub mod rng;
@@ -3762,7 +3918,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../registers/timer_v1.rs"]
 pub mod timer;
-#[path = "../registers/tsc_v3.rs"]
+#[path = "../registers/tsc_v2.rs"]
 pub mod tsc;
 #[path = "../registers/tscal_v1.rs"]
 pub mod tscal;

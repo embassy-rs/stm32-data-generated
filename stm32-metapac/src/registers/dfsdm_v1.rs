@@ -5,7 +5,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Ch",
             extends: None,
-            description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."),
+            description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
             items: &[
                 BlockItem {
                     name: "cfgr1",
@@ -67,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "ChDly",
             extends: Some("CH"),
-            description: Some("Basic timers"),
+            description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."),
             items: &[
                 BlockItem {
                     name: "cfgr1",
@@ -126,7 +126,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "dlyr",
-                    description: None,
+                    description: Some("DFSDM channel y delay register."),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
@@ -144,9 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
+                    description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -157,31 +155,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR.",
                     ),
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 128 })),
-                    byte_offset: 0x100,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "Flt" }),
-                },
-            ],
-        },
-        Block {
-            name: "Dfsdm4ch2fltDlyTrg3",
-            extends: None,
-            description: Some("Digital filter for sigma delta modulators."),
-            items: &[
-                BlockItem {
-                    name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 32 })),
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "ChDly" }),
-                },
-                BlockItem {
-                    name: "flt",
-                    description: Some(
-                        "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR.",
-                    ),
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 128 })),
                     byte_offset: 0x100,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Flt" }),
                 },
@@ -251,9 +224,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
+                    description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -280,31 +251,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
                     ),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 32 })),
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "ChDly" }),
-                },
-                BlockItem {
-                    name: "flt",
-                    description: Some(
-                        "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR.",
-                    ),
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 128 })),
-                    byte_offset: 0x100,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "Flt" }),
-                },
-            ],
-        },
-        Block {
-            name: "Dfsdm8ch4fltDlyTrg3",
-            extends: None,
-            description: Some("Digital filter for sigma delta modulators."),
-            items: &[
-                BlockItem {
-                    name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
-                    array: Some(Array::Regular(RegularArray { len: 8, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "ChDly" }),
                 },
@@ -351,9 +297,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
+                    description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -376,9 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
+                    description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -401,9 +343,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
+                    description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -426,9 +366,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "ch",
-                    description: Some(
-                        "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR.",
-                    ),
+                    description: Some("Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."),
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 32 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -504,7 +442,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "DfsdmSuperset",
             extends: None,
-            description: Some("Digital filter for sigma delta modulators."),
+            description: Some("Digital filter for sigma delta modulators (superset of all variants, for HAL use)."),
             items: &[
                 BlockItem {
                     name: "ch",
@@ -520,7 +458,7 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some(
                         "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR.",
                     ),
-                    array: Some(Array::Regular(RegularArray { len: 6, stride: 128 })),
+                    array: Some(Array::Regular(RegularArray { len: 8, stride: 128 })),
                     byte_offset: 0x100,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Flt" }),
                 },
@@ -542,7 +480,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "cr1",
-                    description: None,
+                    description: Some("DFSDM filter x control register 1."),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -553,7 +491,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cr2",
-                    description: None,
+                    description: Some("DFSDM filter x control register 2."),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -564,7 +502,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "isr",
-                    description: None,
+                    description: Some("DFSDM filter x interrupt and status register."),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -575,7 +513,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "icr",
-                    description: None,
+                    description: Some("DFSDM filter x interrupt flag clear register."),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -586,7 +524,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "jchgr",
-                    description: None,
+                    description: Some("DFSDM filter x injected channel group selection register."),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
@@ -597,7 +535,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "fcr",
-                    description: None,
+                    description: Some("DFSDM filter x control register."),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
@@ -608,7 +546,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "jdatar",
-                    description: None,
+                    description: Some("DFSDM filter x data register for injected group."),
                     array: None,
                     byte_offset: 0x18,
                     inner: BlockItemInner::Register(Register {
@@ -619,7 +557,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "rdatar",
-                    description: None,
+                    description: Some("DFSDM filter x data register for the regular channel."),
                     array: None,
                     byte_offset: 0x1c,
                     inner: BlockItemInner::Register(Register {
@@ -630,7 +568,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "awhtr",
-                    description: None,
+                    description: Some("DFSDM filter x analog watchdog high threshold register."),
                     array: None,
                     byte_offset: 0x20,
                     inner: BlockItemInner::Register(Register {
@@ -641,7 +579,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "awltr",
-                    description: None,
+                    description: Some("DFSDM filter x analog watchdog low threshold register."),
                     array: None,
                     byte_offset: 0x24,
                     inner: BlockItemInner::Register(Register {
@@ -652,7 +590,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "awsr",
-                    description: None,
+                    description: Some("DFSDM filter x analog watchdog status register."),
                     array: None,
                     byte_offset: 0x28,
                     inner: BlockItemInner::Register(Register {
@@ -663,7 +601,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "awcfr",
-                    description: None,
+                    description: Some("DFSDM filter x analog watchdog clear flag register."),
                     array: None,
                     byte_offset: 0x2c,
                     inner: BlockItemInner::Register(Register {
@@ -674,7 +612,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "exmax",
-                    description: None,
+                    description: Some("DFSDM filter x extremes detector maximum register."),
                     array: None,
                     byte_offset: 0x30,
                     inner: BlockItemInner::Register(Register {
@@ -685,7 +623,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "exmin",
-                    description: None,
+                    description: Some("DFSDM filter x extremes detector minimum register."),
                     array: None,
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
@@ -696,7 +634,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cnvtimr",
-                    description: None,
+                    description: Some("DFSDM filter x conversion timer register."),
                     array: None,
                     byte_offset: 0x38,
                     inner: BlockItemInner::Register(Register {
@@ -710,7 +648,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Hwid",
             extends: None,
-            description: None,
+            description: Some("DFSDM hardware configuration, version and identification registers."),
             items: &[
                 BlockItem {
                     name: "hwcfgr",
@@ -888,7 +826,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Awford"),
                 },
             ],
         },
@@ -929,22 +867,22 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sitp",
                     description: Some(
-                        "Serial interface type for channel y This value can only be modified when CHEN=0 (in DFSDM_CHyCFGR1 register).",
+                        "Serial interface type for channel y. This value can only be modified when CHEN=0 (in DFSDM_CHyCFGR1 register).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sitp"),
                 },
                 Field {
                     name: "spicksel",
                     description: Some(
-                        "SPI clock select for channel y 2: clock coming from internal CKOUT - sampling point on each second CKOUT falling edge. For connection to external sigma-delta modulator which divides its clock input (from CKOUT) by 2 to generate its output serial communication clock (and this output clock change is active on each clock input rising edge). 3: clock coming from internal CKOUT output - sampling point on each second CKOUT rising edge. For connection to external sigma-delta modulator which divides its clock input (from CKOUT) by 2 to generate its output serial communication clock (and this output clock change is active on each clock input falling edge). This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
+                        "SPI clock select for channel y. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Spicksel"),
                 },
                 Field {
                     name: "scden",
@@ -985,27 +923,27 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "datmpx",
                     description: Some(
-                        "Input data multiplexer for channel y 2: Data to channel y are taken from internal DFSDM_CHyDATINR register by direct CPU/DMA write. There can be written one or two 16-bit data samples according DATPACK[1:0] bit field setting. 3: Reserved This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
+                        "Input data multiplexer for channel y. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Datmpx"),
                 },
                 Field {
                     name: "datpack",
                     description: Some(
-                        "Data packing mode in DFSDM_CHyDATINR register. first sample in INDAT0[15:0] (assigned to channel y) second sample INDAT1[15:0] (assigned to channel y) To empty DFSDM_CHyDATINR register, two samples must be read by the digital filter from channel y (INDAT0[15:0] part is read as first sample and then INDAT1[15:0] part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register are stored as two samples: first sample INDAT0[15:0] (assigned to channel y) second sample INDAT1[15:0] (assigned to channel y+1) To empty DFSDM_CHyDATINR register first sample must be read by the digital filter from channel y and second sample must be read by another digital filter from channel y+1. Dual mode is available only on even channel numbers (y = 0, 2, 4, 6), for odd channel numbers (y = 1, 3, 5, 7) DFSDM_CHyDATINR is write protected. If an even channel is set to dual mode then the following odd channel must be set into standard mode (DATPACK[1:0]=0) for correct cooperation with even channel. 3: Reserved This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
+                        "Data packing mode in DFSDM_CHyDATINR register. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Datpack"),
                 },
                 Field {
                     name: "ckoutdiv",
                     description: Some(
-                        "Output serial clock divider 256 (Divider = CKOUTDIV+1). CKOUTDIV also defines the threshold for a clock absence detection. This value can only be modified when DFSDMEN=0 (in DFSDM_CH0CFGR1 register). If DFSDMEN=0 (in DFSDM_CH0CFGR1 register) then CKOUT signal is set to low state (setting is performed one DFSDM clock cycle after DFSDMEN=0). Note: CKOUTDIV is present only in DFSDM_CH0CFGR1 register (channel y=0) 1- 255: Defines the division of system clock for the serial clock output for CKOUT signal in range 2 - 256.",
+                        "Output serial clock divider. 0: Output clock generation is disabled (CKOUT signal is set to low state). 1-255: Divider = CKOUTDIV+1 (2-256) for the serial clock output CKOUT. CKOUTDIV also defines the threshold for a clock absence detection. This value can only be modified when DFSDMEN=0 (in DFSDM_CH0CFGR1 register). Note: CKOUTDIV is present only in DFSDM_CH0CFGR1 register (channel y=0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
@@ -1043,7 +981,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dtrbs",
                     description: Some(
-                        "Data right bit-shift for channel y will be performed to have final results. Bit-shift is performed before offset correction. The data shift is rounding the result to nearest integer value. The sign of shifted result is maintained (to have valid 24-bit signed format of result data). This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register). 0-31: Defines the shift of the data result coming from the integrator - how many bit shifts to the right.",
+                        "Data right bit-shift for channel y. 0-31 defines how many bit shifts to the right will be performed on the data result coming from the integrator. Bit-shift is performed before offset correction, rounding the result to the nearest integer and keeping the sign. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 5,
@@ -1137,7 +1075,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "jextsel",
                     description: Some(
-                        "Trigger signal selection for launching injected conversions This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1). Note: synchronous trigger has latency up to one fDFSDMCLK clock cycle (with deterministic jitter), asynchronous trigger has latency 2-3 fDFSDMCLK clock cycles (with jitter up to 1 cycle). DFSDM_FLTx 0x00 dfsdm_jtrg0 0x01 dfsdm_jtrg1 ... 0x1E dfsdm_jtrg30 0x1F dfsdm_jtrg31 Refer to . 0x0-0x1F: Trigger inputs selected by the following table (internal or external trigger).",
+                        "Trigger signal selection for launching injected conversions (dfsdm_jtrgN, see the RM trigger table). Only bits 10:8 (JEXTSEL[2:0]) exist on STM32F412/F413/F423 and STM32L45x/L46x/L47x/L48x/L49x/L4Ax (TRG3 blocks); bits 12:11 are reserved there. This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
@@ -1147,12 +1085,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "jexten",
                     description: Some(
-                        "Trigger enable and trigger edge selection for injected conversions This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1).",
+                        "Trigger enable and trigger edge selection for injected conversions. This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Jexten"),
                 },
                 Field {
                     name: "rswstart",
@@ -1197,7 +1135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rch",
                     description: Some(
-                        "Regular channel selection ... 7: Channel 7 is selected as the regular channel Writing these bits when RCIP=1 takes effect when the next regular conversion begins. This is especially useful in continuous mode (when RCONT=1). It also affects regular conversions which are pending (due to ongoing injected conversion).",
+                        "Regular channel selection (channel number selected as the regular channel). Writing these bits when RCIP=1 takes effect when the next regular conversion begins. This is especially useful in continuous mode (when RCONT=1). It also affects regular conversions which are pending (due to ongoing injected conversion).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
@@ -1341,7 +1279,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "indat1",
                     description: Some(
-                        "Input data for channel y or channel y+1 Input parallel channel data to be processed by the digital filter if DATMPX[1:0]=1 or DATMPX[1:0]=2. Data can be written by CPU/DMA (if DATMPX[1:0]=2) or directly by internal ADC (if DATMPX[1:0]=1). If DATPACK[1:0]=0 (standard mode) INDAT0[15:0] is write protected (not used for input sample). If DATPACK[1:0]=1 (interleaved mode) Second channel y data sample is stored into INDAT1[15:0]. First channel y data sample is stored into INDAT0[15:0]. Both samples are read sequentially by DFSDM_FLTx filter as two channel y data samples. If DATPACK[1:0]=2 (dual mode). For even y channels: sample in INDAT1[15:0] is automatically copied into INDAT0[15:0] of channel (y+1). For odd y channels: INDAT1[15:0] is write protected. See for more details. INDAT0[15:1] is in the16-bit signed format.",
+                        "Input data for channel y or channel y+1. Used if DATMPX[1:0]=1 or 2. DATPACK=0 (standard): write protected (not used). DATPACK=1 (interleaved): second channel y sample. DATPACK=2 (dual): for even y channels the sample is copied into INDAT0[15:0] of channel y+1, for odd y channels write protected. INDAT1[15:0] is in 16-bit signed format.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
@@ -1358,7 +1296,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "plsskp",
                 description: Some(
-                    "Pulses to skip for input data skipping function immediately after writing to this field. Reading of PLSSKP[5:0] returns current value of pulses which will be skipped. If PLSSKP[5:0]=0 then all required data samples were already skipped. Note: User can update PLSSKP[5:0] also when PLSSKP[5:0] is not zero. 0-63: Defines the number of serial input samples that will be skipped. Skipping is applied.",
+                    "Pulses to skip for input data skipping function. 0-63: number of serial input samples that will be skipped. Skipping is applied immediately after writing to this field. Reading returns the current value of pulses which will be skipped; 0 means all required data samples were already skipped. PLSSKP can also be updated when it is not zero.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 6,
@@ -1431,7 +1369,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "iosr",
                     description: Some(
-                        "Integrator oversampling ratio (averaging length) from Sinc filter will be summed into one output data sample from the integrator. The output data rate from the integrator will be decreased by this number (additional data decimation ratio). This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1) Note: If IOSR = 0, then the Integrator has no effect (Integrator bypass). 0- 255: The length of the Integrator in the range 1 - 256 (IOSR + 1). Defines how many samples.",
+                        "Integrator oversampling ratio (averaging length). 0-255: length of the integrator in the range 1-256 (IOSR+1), i.e. how many samples from the Sinc filter are summed into one output data sample. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1). Note: if IOSR = 0, the integrator has no effect (bypass).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
@@ -1441,7 +1379,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fosr",
                     description: Some(
-                        "Sinc filter oversampling ratio (decimation rate) number is also the decimation ratio of the output data rate from filter. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1) Note: If FOSR = 0, then the filter has no effect (filter bypass). 0 - 1023: Defines the length of the Sinc type filter in the range 1 - 1024 (FOSR = FOSR[9:0] +1). This.",
+                        "Sinc filter oversampling ratio (decimation rate). 0-1023: length of the Sinc filter in the range 1-1024 (FOSR+1). This number is also the decimation ratio of the output data rate from the filter. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1). Note: if FOSR = 0, the filter has no effect (bypass).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 10,
@@ -1450,13 +1388,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ford",
-                    description: Some(
-                        "Sinc filter order 2: Sinc2 filter type 3: Sinc3 filter type 4: Sinc4 filter type 5: Sinc5 filter type 6-7: Reserved Sincx filter type transfer function: FastSinc filter type transfer function: This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1).",
-                    ),
+                    description: Some("Sinc filter order. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ford"),
                 },
             ],
         },
@@ -1785,5 +1721,221 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Awford",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "FastSinc",
+                    description: Some("FastSinc filter type."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sinc1",
+                    description: Some("Sinc1 filter type."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Sinc2",
+                    description: Some("Sinc2 filter type."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Sinc3",
+                    description: Some("Sinc3 filter type."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Datmpx",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Adc",
+                    description: Some(
+                        "Data to channel y are taken from internal analog to digital converter ADCy+1 output register update as 16-bit values (if ADCy+1 is available).",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "External",
+                    description: Some(
+                        "Data to channel y are taken from external serial inputs as 1-bit values. DFSDM_CHyDATINR register is write protected.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Register",
+                    description: Some(
+                        "Data to channel y are taken from internal DFSDM_CHyDATINR register by direct CPU/DMA write.",
+                    ),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Datpack",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Dual",
+                    description: Some(
+                        "Dual: input data in DFSDM_CHyDATINR register are stored as two samples, INDAT0 assigned to channel y and INDAT1 to channel y+1.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Interleaved",
+                    description: Some(
+                        "Interleaved: input data in DFSDM_CHyDATINR register are stored as two samples, both assigned to channel y (INDAT0 first, then INDAT1).",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Standard",
+                    description: Some(
+                        "Standard: input data in DFSDM_CHyDATINR register are stored only in INDAT0[15:0].",
+                    ),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Ford",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "FastSinc",
+                    description: Some("FastSinc filter type."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sinc1",
+                    description: Some("Sinc1 filter type."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Sinc2",
+                    description: Some("Sinc2 filter type."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Sinc3",
+                    description: Some("Sinc3 filter type."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Sinc4",
+                    description: Some("Sinc4 filter type."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Sinc5",
+                    description: Some("Sinc5 filter type."),
+                    value: 5,
+                },
+            ],
+        },
+        Enum {
+            name: "Jexten",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BothEdges",
+                    description: Some(
+                        "Both rising edges and falling edges on the selected trigger make requests to launch injected conversions.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Trigger detection is disabled."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "FallingEdge",
+                    description: Some(
+                        "Each falling edge on the selected trigger makes a request to launch an injected conversion.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "RisingEdge",
+                    description: Some(
+                        "Each rising edge on the selected trigger makes a request to launch an injected conversion.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Sitp",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "ManchesterRising0",
+                    description: Some(
+                        "Manchester coded input on DATINy pin, rising edge = logic 0, falling edge = logic 1.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "ManchesterRising1",
+                    description: Some(
+                        "Manchester coded input on DATINy pin, rising edge = logic 1, falling edge = logic 0.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "SpiFallingEdge",
+                    description: Some("SPI with falling edge to strobe data."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "SpiRisingEdge",
+                    description: Some("SPI with rising edge to strobe data."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Spicksel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Ckin",
+                    description: Some("Clock coming from external CKINy input, sampling point according to SITP."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Ckout",
+                    description: Some("Clock coming from internal CKOUT output, sampling point according to SITP."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "CkoutDiv2Falling",
+                    description: Some(
+                        "Clock coming from internal CKOUT, sampling point on each second CKOUT falling edge.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "CkoutDiv2Rising",
+                    description: Some(
+                        "Clock coming from internal CKOUT output, sampling point on each second CKOUT rising edge.",
+                    ),
+                    value: 3,
+                },
+            ],
+        },
+    ],
 };

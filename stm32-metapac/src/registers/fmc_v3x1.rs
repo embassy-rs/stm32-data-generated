@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pcr",
-                description: Some("PC Card/NAND Flash control register"),
+                description: Some("NAND Flash control register"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -420,12 +420,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bmap",
                     description: Some(
-                        "FMC bank mapping These bits allows different to remap SDRAM bank2 or swap the FMC NOR/PSRAM and SDRAM banks.Refer to Table 10 for Note: The BMAP bits of the FMC_BCR2..4 registers are dont care. It is only enabled through the FMC_BCR1 register.",
+                        "FMC bank mapping. Allows remapping SDRAM bank 2 or swapping the NOR/PSRAM and SDRAM banks. Only in BCR1, don't care in BCR2..4.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Bmap"),
                 },
                 Field {
                     name: "fmcen",
@@ -606,7 +606,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pcr",
             extends: None,
-            description: Some("PC Card/NAND Flash control register"),
+            description: Some("NAND Flash control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -747,9 +747,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mrd",
-                    description: Some("Mode Register definition"),
+                    description: Some(
+                        "Mode Register definition (14 bits; bits 13:12 drive BA[1:0] for the extended mode register of mobile SDRAM)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 13,
+                    bit_size: 14,
                     array: None,
                     enumm: None,
                 },
@@ -1057,6 +1059,28 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Bmap",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Default",
+                    description: Some("Default mapping"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "RemapSdramBank2",
+                    description: Some("SDRAM bank 2 remapped on FMC bank 2 and still accessible at default mapping"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "SwapNorSdram",
+                    description: Some("NOR/PSRAM bank and SDRAM bank 1/bank 2 are swapped"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "Cas",
             description: None,
             bit_size: 2,
@@ -1164,7 +1188,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "LoadModeRegister",
-                    description: Some("Load Mode Resgier"),
+                    description: Some("Load Mode Register"),
                     value: 4,
                 },
                 EnumVariant {
@@ -1366,18 +1390,18 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
+                    name: "Disable",
                     description: Some("SDCLK clock disabled"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("SDCLK period = 2 x HCLK period"),
+                    description: Some("SDCLK period = 2 x fmc_ker_ck period"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div3",
-                    description: Some("SDCLK period = 3 x HCLK period"),
+                    description: Some("SDCLK period = 3 x fmc_ker_ck period"),
                     value: 3,
                 },
             ],

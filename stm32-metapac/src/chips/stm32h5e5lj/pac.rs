@@ -776,15 +776,15 @@ pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x4002_2000usize
 pub const CRC: crc::Crc = unsafe { crc::Crc::from_ptr(0x4002_3000usize as _) };
 pub const CORDIC: cordic::Cordic = unsafe { cordic::Cordic::from_ptr(0x4002_3800usize as _) };
 pub const FMAC: fmac::Fmac = unsafe { fmac::Fmac::from_ptr(0x4002_3c00usize as _) };
-pub const MDF1: *mut () = 0x4002_5000usize as _;
+pub const MDF1: mdf::Mdf = unsafe { mdf::Mdf::from_ptr(0x4002_5000usize as _) };
 pub const RAMCFG: ramcfg::Ramcfg = unsafe { ramcfg::Ramcfg::from_ptr(0x4002_6000usize as _) };
 pub const ETH: eth::Eth = unsafe { eth::Eth::from_ptr(0x4002_8000usize as _) };
 pub const DMA2D: dma2d::Dma2d = unsafe { dma2d::Dma2d::from_ptr(0x4002_a000usize as _) };
 pub const JPEG: jpeg::Jpeg = unsafe { jpeg::Jpeg::from_ptr(0x4002_b000usize as _) };
 pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400usize as _) };
 pub const DCACHE1: dcache::Dcache = unsafe { dcache::Dcache::from_ptr(0x4003_1400usize as _) };
-pub const GTZC: gtzc::Gtzc1Tzsc = unsafe { gtzc::Gtzc1Tzsc::from_ptr(0x4003_2400usize as _) };
-pub const GTZC_TZSC: gtzc::Gtzc1Tzsc = unsafe { gtzc::Gtzc1Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_TZSC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
 pub const GTZC_TZIC: gtzc::Tzic = unsafe { gtzc::Tzic::from_ptr(0x4003_2800usize as _) };
 pub const GTZC_MPCBB1: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_2c00usize as _) };
 pub const GTZC_MPCBB2: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_3000usize as _) };
@@ -808,7 +808,7 @@ pub const ADC12_COMMON: adccommon::AdcCommon = unsafe { adccommon::AdcCommon::fr
 pub const DAC1: dac::Dac = unsafe { dac::Dac::from_ptr(0x4202_8400usize as _) };
 pub const DCMI: dcmi::Dcmi = unsafe { dcmi::Dcmi::from_ptr(0x4202_c000usize as _) };
 pub const PSSI: pssi::Pssi = unsafe { pssi::Pssi::from_ptr(0x4202_c400usize as _) };
-pub const ADF1: *mut () = 0x4202_c800usize as _;
+pub const ADF1: adf::Adf = unsafe { adf::Adf::from_ptr(0x4202_c800usize as _) };
 pub const ADC3: adc::Adc = unsafe { adc::Adc::from_ptr(0x4202_d800usize as _) };
 pub const ADC3_COMMON: adccommon::AdcCommon = unsafe { adccommon::AdcCommon::from_ptr(0x4202_db00usize as _) };
 pub const USB_OTG_HS: otg::Otg = unsafe { otg::Otg::from_ptr(0x4204_0000usize as _) };
@@ -830,7 +830,7 @@ pub const LPTIM6: lptim::Lptim = unsafe { lptim::Lptim::from_ptr(0x4400_5400usiz
 pub const VREFBUF: vrefbuf::Vrefbuf = unsafe { vrefbuf::Vrefbuf::from_ptr(0x4400_7400usize as _) };
 pub const RTC: rtc::Rtc = unsafe { rtc::Rtc::from_ptr(0x4400_7800usize as _) };
 pub const TAMP: tamp::Tamp = unsafe { tamp::Tamp::from_ptr(0x4400_7c00usize as _) };
-pub const PLAY1: *mut () = 0x4400_8000usize as _;
+pub const PLAY1: play::Play = unsafe { play::Play::from_ptr(0x4400_8000usize as _) };
 pub const PWR: pwr::Pwr = unsafe { pwr::Pwr::from_ptr(0x4402_0800usize as _) };
 pub const RCC: rcc::Rcc = unsafe { rcc::Rcc::from_ptr(0x4402_0c00usize as _) };
 pub const EXTI: exti::Exti = unsafe { exti::Exti::from_ptr(0x4402_2000usize as _) };
@@ -856,6 +856,8 @@ pub use cortex_m_rt::interrupt;
 pub mod adc;
 #[path = "../../peripherals/adccommon_v3.rs"]
 pub mod adccommon;
+#[path = "../../peripherals/adf_v1.rs"]
+pub mod adf;
 #[path = "../../peripherals/can_fdcan_v1.rs"]
 pub mod can;
 #[path = "../../peripherals/cec_v2.rs"]
@@ -870,11 +872,11 @@ pub mod crc;
 pub mod crs;
 #[path = "../../peripherals/dac_v6.rs"]
 pub mod dac;
-#[path = "../../peripherals/dbgmcu_h5_ef.rs"]
+#[path = "../../peripherals/dbgmcu_h5.rs"]
 pub mod dbgmcu;
 #[path = "../../peripherals/dcache_v1.rs"]
 pub mod dcache;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dlyb_v1.rs"]
 pub mod dlyb;
@@ -882,9 +884,9 @@ pub mod dlyb;
 pub mod dma2d;
 #[path = "../../peripherals/dts_v1.rs"]
 pub mod dts;
-#[path = "../../peripherals/eth_v2.rs"]
+#[path = "../../peripherals/eth_v2b.rs"]
 pub mod eth;
-#[path = "../../peripherals/exti_h5_ef.rs"]
+#[path = "../../peripherals/exti_h5.rs"]
 pub mod exti;
 #[path = "../../peripherals/fdcanram_v1.rs"]
 pub mod fdcanram;
@@ -896,15 +898,15 @@ pub mod fmac;
 pub mod fmc;
 #[path = "../../peripherals/gfxtim_v1.rs"]
 pub mod gfxtim;
-#[path = "../../peripherals/gpdma_v1_h5_ef.rs"]
+#[path = "../../peripherals/gpdma_v1.rs"]
 pub mod gpdma;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/gtzc_v1_h5_ef.rs"]
+#[path = "../../peripherals/gtzc_v1.rs"]
 pub mod gtzc;
 #[path = "../../peripherals/hash_v3.rs"]
 pub mod hash;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/i3c_v1.rs"]
 pub mod i3c;
@@ -918,16 +920,20 @@ pub mod jpeg;
 pub mod lptim;
 #[path = "../../peripherals/ltdc_v1.rs"]
 pub mod ltdc;
+#[path = "../../peripherals/mdf_u5.rs"]
+pub mod mdf;
 #[path = "../../peripherals/octospi_v2.rs"]
 pub mod octospi;
-#[path = "../../peripherals/octospim_v1.rs"]
+#[path = "../../peripherals/octospim_v2.rs"]
 pub mod octospim;
 #[path = "../../peripherals/opamp_v4.rs"]
 pub mod opamp;
 #[path = "../../peripherals/otg_v1.rs"]
 pub mod otg;
-#[path = "../../peripherals/pka_v1a.rs"]
+#[path = "../../peripherals/pka_c5.rs"]
 pub mod pka;
+#[path = "../../peripherals/play_v1.rs"]
+pub mod play;
 #[path = "../../peripherals/pssi_v1.rs"]
 pub mod pssi;
 #[path = "../../peripherals/pwr_h5_ef.rs"]
@@ -936,19 +942,19 @@ pub mod pwr;
 pub mod ramcfg;
 #[path = "../../peripherals/rcc_h5_ef.rs"]
 pub mod rcc;
-#[path = "../../peripherals/rng_v3_h5_ef.rs"]
+#[path = "../../peripherals/rng_v4.rs"]
 pub mod rng;
 #[path = "../../peripherals/rtc_v3_h5.rs"]
 pub mod rtc;
 #[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
-#[path = "../../peripherals/sdmmc_v2.rs"]
+#[path = "../../peripherals/sdmmc_v3_u5.rs"]
 pub mod sdmmc;
-#[path = "../../peripherals/spi_v5_i2s_h5.rs"]
+#[path = "../../peripherals/spi_v5_i2s.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_h5_ef.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/tamp_h5_ef.rs"]
+#[path = "../../peripherals/tamp_h5.rs"]
 pub mod tamp;
 #[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;

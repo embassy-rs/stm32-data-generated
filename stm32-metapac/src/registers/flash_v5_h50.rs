@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Flash",
         extends: None,
-        description: Some("FLASH address block description"),
+        description: Some("Flash"),
         items: &[
             BlockItem {
                 name: "acr",
@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Opsr"),
                 }),
@@ -67,20 +67,9 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Nssr"),
-                }),
-            },
-            BlockItem {
-                name: "secsr",
-                description: Some("FLASH secure status register"),
-                array: None,
-                byte_offset: 0x24,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Secsr"),
                 }),
             },
             BlockItem {
@@ -100,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Nsccr"),
                 }),
@@ -179,7 +168,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Nsbootr"),
+                    fieldset: Some("Bootr"),
                 }),
             },
             BlockItem {
@@ -190,7 +179,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Nsbootr"),
+                    fieldset: Some("Bootr"),
                 }),
             },
             BlockItem {
@@ -217,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privbb1r",
-                description: Some("FLASH privilege register for bank 1"),
+                description: Some("FLASH privilege block-based register for bank 1."),
                 array: None,
                 byte_offset: 0xc0,
                 inner: BlockItemInner::Register(Register {
@@ -227,7 +216,7 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "wrpsgn1r_cur",
+                name: "wrp1r_cur",
                 description: Some("FLASH write sector protection for Bank1"),
                 array: None,
                 byte_offset: 0xe8,
@@ -238,7 +227,7 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "wrpsgn1r_prg",
+                name: "wrp1r_prg",
                 description: Some("FLASH write sector protection for Bank1"),
                 array: None,
                 byte_offset: 0xec,
@@ -256,7 +245,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Hdp1r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
             BlockItem {
@@ -267,7 +256,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Hdp1r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
             BlockItem {
@@ -298,13 +287,24 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x108,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Eccdr"),
                 }),
             },
             BlockItem {
-                name: "wrpsgn2r_cur",
+                name: "privbb2r",
+                description: Some("FLASH privilege block-based register for bank 2."),
+                array: None,
+                byte_offset: 0x1c0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Privbb"),
+                }),
+            },
+            BlockItem {
+                name: "wrp2r_cur",
                 description: Some("FLASH write sector protection for Bank2"),
                 array: None,
                 byte_offset: 0x1e8,
@@ -315,7 +315,7 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "wrpsgn2r_prg",
+                name: "wrp2r_prg",
                 description: Some("FLASH write sector protection for Bank2"),
                 array: None,
                 byte_offset: 0x1ec,
@@ -333,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Hdp2r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
             BlockItem {
@@ -344,7 +344,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Hdp2r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
         ],
@@ -359,7 +359,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "latency",
                     description: Some(
-                        "Read latency\r These bits are used to control the number of wait states used during read operations on both non-volatile memory banks. The application software has to program them to the correct value depending on the embedded Flash memory interface frequency and voltage conditions.\r ...\r Note: No check is performed by hardware to verify that the configuration is correct.",
+                        "Read latency These bits are used to control the number of wait states used during read operations on both non-volatile memory banks. The application software has to program them to the correct value depending on the embedded Flash memory interface frequency and voltage conditions. ... Note: No check is performed by hardware to verify that the configuration is correct.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
@@ -369,7 +369,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wrhighfreq",
                     description: Some(
-                        "Flash signal delay\r These bits are used to control the delay between non-volatile memory signals during programming operations. Application software has to program them to the correct value depending on the embedded Flash memory interface frequency. Please refer to for details.\r Note: No check is performed to verify that the configuration is correct.\r Two WRHIGHFREQ values can be selected for some frequencies.",
+                        "Flash signal delay These bits are used to control the delay between non-volatile memory signals during programming operations. Application software has to program them to the correct value depending on the embedded Flash memory interface frequency. Please refer to for details. Note: No check is performed to verify that the configuration is correct. Two WRHIGHFREQ values can be selected for some frequencies.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
@@ -379,20 +379,34 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "prften",
                     description: Some(
-                        "Prefetch enable. When bit value is modified, user must read back ACR register to be sure PRFTEN has been taken into account.\r Bits used to control the prefetch.",
+                        "Prefetch enable. When bit value is modified, user must read back ACR register to be sure PRFTEN has been taken into account. Bits used to control the prefetch.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
+            ],
+        },
+        FieldSet {
+            name: "Bootr",
+            extends: None,
+            description: Some("FLASH boot register."),
+            bit_size: 32,
+            fields: &[
                 Field {
-                    name: "s_prften",
-                    description: Some(
-                        "Smart prefetch enable. When bit value is modified, user must read back ACR register to be sure S_PRFTEN has been taken into account.\r Bits used to control the prefetch functionality.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
+                    name: "boot_lock",
+                    description: Some("Lock of the boot address and related option settings."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: Some("BootLock"),
+                },
+                Field {
+                    name: "bootadd",
+                    description: Some("Unique boot entry address."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 24,
                     array: None,
                     enumm: None,
                 },
@@ -401,13 +415,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ecccorr",
             extends: None,
-            description: Some("FLASH Flash ECC correction register"),
+            description: Some("FLASH ECC correction register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "addr_ecc",
                     description: Some(
-                        "ECC error address\r When an ECC error occurs (for single correction) during a read operation, the ADDR_ECC contains the address that generated the error.\r ADDR_ECC is reset when the flag error is reset.\r The embedded Flash memory programs the address in this register only when no ECC error flags are set. This means that only the first address that generated an ECC error is saved.\r The address in ADDR_ECC is relative to the Flash memory area where the error occurred (user Flash memory, system Flash memory, data area, read-only/OTP area).",
+                        "ECC error address When an ECC error occurs (for single correction) during a read operation, the ADDR_ECC contains the address that generated the error. ADDR_ECC is reset when the flag error is reset. The embedded Flash memory programs the address in this register only when no ECC error flags are set. This means that only the first address that generated an ECC error is saved. The address in ADDR_ECC is relative to the Flash memory area where the error occurred (user Flash memory, system Flash memory, data area, read-only/OTP area).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
@@ -417,7 +431,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bk_ecc",
                     description: Some(
-                        "ECC bank flag for corrected ECC error\r It indicates which bank is concerned by ECC error",
+                        "ECC bank flag for corrected ECC error It indicates which bank is concerned by ECC error",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -427,7 +441,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sysf_ecc",
                     description: Some(
-                        "ECC flag for corrected ECC error in system FLASH\r It indicates if system Flash memory is concerned by ECC error.",
+                        "ECC flag for corrected ECC error in system FLASH It indicates if system Flash memory is concerned by ECC error.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -437,7 +451,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "otp_ecc",
                     description: Some(
-                        "OTP ECC error bit\r This bit is set to 1 when one single ECC correction occurred during the last successful read operation from the read-only/ OTP area. The address of the ECC error is available in ADDR_ECC bitfield.",
+                        "OTP ECC error bit This bit is set to 1 when one single ECC correction occurred during the last successful read operation from the read-only/ OTP area. The address of the ECC error is available in ADDR_ECC bitfield.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -445,9 +459,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ecccie",
+                    name: "eccie",
                     description: Some(
-                        "ECC single correction error interrupt enable bit When ECCCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation.",
+                        "ECC single correction error interrupt enable bit. When ECCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -457,7 +471,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eccc",
                     description: Some(
-                        "ECC correction set by hardware when single ECC error has been detected and corrected.\r Cleared by writing 1.",
+                        "ECC correction set by hardware when single ECC error has been detected and corrected. Cleared by writing 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -475,7 +489,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "addr_ecc",
                     description: Some(
-                        "ECC error address\r When an ECC error occurs (double detection) during a read operation, the ADDR_ECC contains the address that generated the error.\r ADDR_ECC is reset when the flag error is reset.\r The embedded Flash memory programs the address in this register only when no ECC error flags are set. This means that only the first address that generated an double ECC error is saved.\r The address in ADDR_ECC is relative to the Flash memory area where the error occurred (user Flash memory, system Flash memory, data area, read-only/OTP area).",
+                        "ECC error address When an ECC error occurs (double detection) during a read operation, the ADDR_ECC contains the address that generated the error. ADDR_ECC is reset when the flag error is reset. The embedded Flash memory programs the address in this register only when no ECC error flags are set. This means that only the first address that generated an double ECC error is saved. The address in ADDR_ECC is relative to the Flash memory area where the error occurred (user Flash memory, system Flash memory, data area, read-only/OTP area).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
@@ -485,7 +499,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bk_ecc",
                     description: Some(
-                        "ECC fail bank for double ECC Error\r It indicates which bank is concerned by ECC error",
+                        "ECC fail bank for double ECC Error It indicates which bank is concerned by ECC error",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -495,7 +509,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sysf_ecc",
                     description: Some(
-                        "ECC fail for double ECC error in system Flash memory\r It indicates if system Flash memory is concerned by ECC error.",
+                        "ECC fail for double ECC error in system Flash memory It indicates if system Flash memory is concerned by ECC error.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -505,7 +519,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "otp_ecc",
                     description: Some(
-                        "OTP ECC error bit\r This bit is set to 1 when double ECC detection occurred during the last read operation from the read-only/ OTP area. The address of the ECC error is available in ADDR_ECC bit field.",
+                        "OTP ECC error bit This bit is set to 1 when double ECC detection occurred during the last read operation from the read-only/ OTP area. The address of the ECC error is available in ADDR_ECC bit field.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -515,7 +529,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eccd",
                     description: Some(
-                        "ECC detection set by hardware when two ECC error has been detected.\r When this bit is set, a NMI is generated.\r Cleared by writing 1. Needs to be cleared in order to detect subsequent double ECC errors.",
+                        "ECC detection set by hardware when two ECC error has been detected. When this bit is set, a NMI is generated. Cleared by writing 1. Needs to be cleared in order to detect subsequent double ECC errors.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -532,7 +546,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "data_ecc",
                 description: Some(
-                    "ECC error data\r When an double detection ECC error occurs on special areas with 6-bit ECC on 16-bit of data (data area, read-only/OTP area), the failing data is read to this register.\r By checking if it is possible to determine whether the failure was on a real data, or due to access to uninitialized memory.",
+                    "ECC error data When an double detection ECC error occurs on special areas with 6-bit ECC on 16-bit of data (data area, read-only/OTP area), the failing data is read to this register. By checking if it is possible to determine whether the failure was on a real data, or due to access to uninitialized memory.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -541,46 +555,22 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Hdp1r",
+            name: "Hdp",
             extends: None,
-            description: Some("FLASH HDP Bank1 register"),
+            description: Some("FLASH HDP bank configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "hdp1_strt",
-                    description: Some("HDPL barrier start set in number of 8 Kbytes sectors"),
+                    name: "strt",
+                    description: Some("HDPL barrier start set in number of 8-Kbyte sectors."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "hdp1_end",
-                    description: Some("HDPL barrier end set in number of 8 Kbytes sectors"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Hdp2r",
-            extends: None,
-            description: Some("FLASH HDP Bank2 register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "hdp2_strt",
-                    description: Some("Bank 2 HDPL barrier start set in number of 8 Kbytes sectors"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hdp2_end",
-                    description: Some("Bank 2 HDPL barrier end set in number of 8 Kbytes sectors"),
+                    name: "end",
+                    description: Some("HDPL barrier end set in number of 8-Kbyte sectors."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
@@ -617,30 +607,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Nsbootr",
-            extends: None,
-            description: Some("FLASH non-secure unique boot entry register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "nsboot_lock",
-                    description: Some("A field locking the values of SWAP_BANK, and NSBOOTADD settings."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: Some("NsbootrNsbootLock"),
-                },
-                Field {
-                    name: "nsbootadd",
-                    description: Some("unique boot entry address\r These bits reflect the UBE address"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 24,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Nsccr",
             extends: None,
             description: Some("FLASH non-secure clear control register"),
@@ -649,7 +615,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clr_eop",
                     description: Some(
-                        "EOP flag clear bit\r Setting this bit to 1 resets to 0 EOP flag in FLASH_NSSR register.",
+                        "EOP flag clear bit Setting this bit to 1 resets to 0 EOP flag in FLASH_NSSR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -659,7 +625,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clr_wrperr",
                     description: Some(
-                        "WRPERR flag clear bit\r Setting this bit to 1 resets to 0 WRPERR flag in FLASH_NSSR register.",
+                        "WRPERR flag clear bit Setting this bit to 1 resets to 0 WRPERR flag in FLASH_NSSR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -669,7 +635,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clr_pgserr",
                     description: Some(
-                        "PGSERR flag clear bit\r Setting this bit to 1 resets to 0 PGSERR flag in FLASH_NSSR register.",
+                        "PGSERR flag clear bit Setting this bit to 1 resets to 0 PGSERR flag in FLASH_NSSR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -679,7 +645,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clr_strberr",
                     description: Some(
-                        "STRBERR flag clear bit\r Setting this bit to 1 resets to 0 STRBERR flag in FLASH_NSSR register.",
+                        "STRBERR flag clear bit Setting this bit to 1 resets to 0 STRBERR flag in FLASH_NSSR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -689,7 +655,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clr_incerr",
                     description: Some(
-                        "INCERR flag clear bit\r Setting this bit to 1 resets to 0 INCERR flag in FLASH_NSSR register.",
+                        "INCERR flag clear bit Setting this bit to 1 resets to 0 INCERR flag in FLASH_NSSR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -715,7 +681,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lock",
                     description: Some(
-                        "configuration lock bit\r This bit locks the FLASH_NSCR register. The correct write sequence to FLASH_NSKEYR register unlocks this bit. If a wrong sequence is executed, or if the unlock sequence to FLASH_NSKEYR is performed twice, this bit remains locked until the next system reset.\r LOCK can be set by programming it to 1. When set to 1, a new unlock sequence is mandatory to unlock it. When LOCK changes from 0 to 1, the other bits of FLASH_NSCR register do not change.",
+                        "configuration lock bit This bit locks the FLASH_NSCR register. The correct write sequence to FLASH_NSKEYR register unlocks this bit. If a wrong sequence is executed, or if the unlock sequence to FLASH_NSKEYR is performed twice, this bit remains locked until the next system reset. LOCK can be set by programming it to 1. When set to 1, a new unlock sequence is mandatory to unlock it. When LOCK changes from 0 to 1, the other bits of FLASH_NSCR register do not change.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -725,7 +691,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pg",
                     description: Some(
-                        "programming control bit\r PG can be programmed only when LOCK is cleared to 0.\r PG allows programming in Bank1 and Bank2.",
+                        "programming control bit PG can be programmed only when LOCK is cleared to 0. PG allows programming in Bank1 and Bank2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -735,7 +701,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "per",
                     description: Some(
-                        "sector erase request\r Setting SER bit to 1 requests a sector erase. SER can be programmed only when LOCK is cleared to 0.\r If MER and SER are also set, a PGSERR is raised.",
+                        "sector erase request Setting SER bit to 1 requests a sector erase. SER can be programmed only when LOCK is cleared to 0. If MER and SER are also set, a PGSERR is raised.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -745,7 +711,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ber",
                     description: Some(
-                        "erase request\r Setting BER bit to 1 requests a bank erase operation (user Flash memory only). BER can be programmed only when LOCK is cleared to 0.\r If MER and SER are also set, a PGSERR is raised.\r Note: Write protection error is triggered when a bank erase is required and some sectors are protected.",
+                        "erase request Setting BER bit to 1 requests a bank erase operation (user Flash memory only). BER can be programmed only when LOCK is cleared to 0. If MER and SER are also set, a PGSERR is raised. Note: Write protection error is triggered when a bank erase is required and some sectors are protected.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -755,7 +721,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fw",
                     description: Some(
-                        "write forcing control bit\r FW forces a write operation even if the write buffer is not full. In this case all bits not written are set to 1 by hardware. FW can be programmed only when LOCK is cleared to 0.\r The embedded Flash memory resets FW when the corresponding operation has been acknowledged.\r Note: Using a force-write operation prevents the application from updating later the missing bits with something else than 1, because it is likely that it leads to permanent ECC error.\r Write forcing is effective only if the write buffer is not empty (in particular, FW does not start several write operations when the force-write operations are performed consecutively).\r Since there is just one write buffer, FW can force a write in bank1 or bank2.",
+                        "write forcing control bit FW forces a write operation even if the write buffer is not full. In this case all bits not written are set to 1 by hardware. FW can be programmed only when LOCK is cleared to 0. The embedded Flash memory resets FW when the corresponding operation has been acknowledged. Note: Using a force-write operation prevents the application from updating later the missing bits with something else than 1, because it is likely that it leads to permanent ECC error. Write forcing is effective only if the write buffer is not empty (in particular, FW does not start several write operations when the force-write operations are performed consecutively). Since there is just one write buffer, FW can force a write in bank1 or bank2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -765,7 +731,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "strt",
                     description: Some(
-                        "erase start control bit\r STRT bit is used to start a sector erase or a bank erase operation. STRT can be programmed only when LOCK is cleared to 0.\r STRT is reset at the end of the operation or when an error occurs. It cannot be reseted by software.",
+                        "erase start control bit STRT bit is used to start a sector erase or a bank erase operation. STRT can be programmed only when LOCK is cleared to 0. STRT is reset at the end of the operation or when an error occurs. It cannot be reseted by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -775,7 +741,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pnb",
                     description: Some(
-                        "sector erase selection number\r These bits are used to select the target sector for an erase operation (they are unused otherwise). SNB can be programmed only when LOCK is cleared to 0.\r ...",
+                        "sector erase selection number These bits are used to select the target sector for an erase operation (they are unused otherwise). SNB can be programmed only when LOCK is cleared to 0. ...",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 3,
@@ -785,7 +751,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mer",
                     description: Some(
-                        "Mass erase request\r Setting MER bit to 1 requests a mass erase operation (user Flash memory only). MER can be programmed only when LOCK is cleared to 0.\r If BER or SER are both set, a PGSERR is raised.\r Error is triggered when a mass erase is required and some sectors are protected.",
+                        "Mass erase request Setting MER bit to 1 requests a mass erase operation (user Flash memory only). MER can be programmed only when LOCK is cleared to 0. If BER or SER are both set, a PGSERR is raised. Error is triggered when a mass erase is required and some sectors are protected.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -795,7 +761,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eopie",
                     description: Some(
-                        "end of operation interrupt control bit\r Setting EOPIE bit to 1 enables the generation of an interrupt at the end of a program or erase operation. EOPIE can be programmed only when LOCK is cleared to 0.",
+                        "end of operation interrupt control bit Setting EOPIE bit to 1 enables the generation of an interrupt at the end of a program or erase operation. EOPIE can be programmed only when LOCK is cleared to 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -805,7 +771,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wrperrie",
                     description: Some(
-                        "write protection error interrupt enable bit\r When WRPERRIE bit is set to 1, an interrupt is generated when a protection error occurs during a program operation. WRPERRIE can be programmed only when LOCK is cleared to 0.",
+                        "write protection error interrupt enable bit When WRPERRIE bit is set to 1, an interrupt is generated when a protection error occurs during a program operation. WRPERRIE can be programmed only when LOCK is cleared to 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -815,7 +781,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pgserrie",
                     description: Some(
-                        "programming sequence error interrupt enable bit\r When PGSERRIE bit is set to 1, an interrupt is generated when a sequence error occurs during a program operation. PGSERRIE can be programmed only when LOCK is cleared to 0.",
+                        "programming sequence error interrupt enable bit When PGSERRIE bit is set to 1, an interrupt is generated when a sequence error occurs during a program operation. PGSERRIE can be programmed only when LOCK is cleared to 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -825,7 +791,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "strberrie",
                     description: Some(
-                        "strobe error interrupt enable bit\r When STRBERRIE bit is set to 1, an interrupt is generated when a strobe error occurs (the master programs several times the same byte in the write buffer) during a write operation. STRBERRIE can be programmed only when LOCK is cleared to 0.",
+                        "strobe error interrupt enable bit When STRBERRIE bit is set to 1, an interrupt is generated when a strobe error occurs (the master programs several times the same byte in the write buffer) during a write operation. STRBERRIE can be programmed only when LOCK is cleared to 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -835,7 +801,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "incerrie",
                     description: Some(
-                        "inconsistency error interrupt enable bit\r When INCERRIE bit is set to 1, an interrupt is generated when an inconsistency error occurs during a write operation. INCERRIE can be programmed only when LOCK is cleared to 0.",
+                        "inconsistency error interrupt enable bit When INCERRIE bit is set to 1, an interrupt is generated when an inconsistency error occurs during a write operation. INCERRIE can be programmed only when LOCK is cleared to 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -845,7 +811,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "optchangeerrie",
                     description: Some(
-                        "Option byte change error interrupt enable bit\r OPTCHANGEERRIE bit controls if an interrupt has to be generated when an error occurs during an option byte change. This bit can be programmed only when LOCK bit is cleared to 0.",
+                        "Option byte change error interrupt enable bit OPTCHANGEERRIE bit controls if an interrupt has to be generated when an error occurs during an option byte change. This bit can be programmed only when LOCK bit is cleared to 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -855,7 +821,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bksel",
                     description: Some(
-                        "Bank selector bit\r BKSEL can only be programmed when LOCK is cleared to 0. The bit selects physical bank, SWAP_BANK setting is ignored.",
+                        "Bank selector bit BKSEL can only be programmed when LOCK is cleared to 0. The bit selects physical bank, SWAP_BANK setting is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -873,7 +839,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bsy",
                     description: Some(
-                        "busy flag\r BSY flag indicates that a Flash memory is busy by an operation (write, erase, option byte change). It is set at the beginning of a Flash memory operation and cleared when the operation finishes or an error occurs.",
+                        "busy flag BSY flag indicates that a Flash memory is busy by an operation (write, erase, option byte change). It is set at the beginning of a Flash memory operation and cleared when the operation finishes or an error occurs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -883,7 +849,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wbne",
                     description: Some(
-                        "write buffer not empty flag\r WBNE flag is set when the embedded Flash memory is waiting for new data to complete the write buffer. In this state, the write buffer is not empty. WBNE is reset by hardware each time the write buffer is complete or the write buffer is emptied following one of the event below:\r the application software forces the write operation using FW bit in FLASH_NSCR\r the embedded Flash memory detects an error that involves data loss\r This bit cannot be reset by software writing 0 directly. To reset it, clear the write buffer by performing any of the above listed actions, or send the missing data.",
+                        "write buffer not empty flag WBNE flag is set when the embedded Flash memory is waiting for new data to complete the write buffer. In this state, the write buffer is not empty. WBNE is reset by hardware each time the write buffer is complete or the write buffer is emptied following one of the event below: the application software forces the write operation using FW bit in FLASH_NSCR the embedded Flash memory detects an error that involves data loss This bit cannot be reset by software writing 0 directly. To reset it, clear the write buffer by performing any of the above listed actions, or send the missing data.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -893,7 +859,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbne",
                     description: Some(
-                        "data buffer not empty flag\r DBNE flag is set when the embedded Flash memory interface is processing 6-bits ECC data in dedicated buffer. This bit cannot be set to 0 by software. The hardware resets it once the buffer is free.",
+                        "data buffer not empty flag DBNE flag is set when the embedded Flash memory interface is processing 6-bits ECC data in dedicated buffer. This bit cannot be set to 0 by software. The hardware resets it once the buffer is free.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -903,7 +869,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eop",
                     description: Some(
-                        "end of operation flag\r EOP flag is set when a operation (program/erase) completes. An interrupt is generated if the EOPIE is set to 1. It is not necessary to reset EOP before starting a new operation. EOP bit is cleared by writing 1 to CLR_EOP bit in FLASH_NSCCR register.",
+                        "end of operation flag EOP flag is set when a operation (program/erase) completes. An interrupt is generated if the EOPIE is set to 1. It is not necessary to reset EOP before starting a new operation. EOP bit is cleared by writing 1 to CLR_EOP bit in FLASH_NSCCR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -913,7 +879,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wrperr",
                     description: Some(
-                        "write protection error flag\r WRPERR flag is raised when a protection error occurs during a program operation. An interrupt is also generated if the WRPERRIE is set to 1. Writing 1 to CLR_WRPERR bit in FLASH_NSCCR register clears WRPERR.",
+                        "write protection error flag WRPERR flag is raised when a protection error occurs during a program operation. An interrupt is also generated if the WRPERRIE is set to 1. Writing 1 to CLR_WRPERR bit in FLASH_NSCCR register clears WRPERR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -923,7 +889,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pgserr",
                     description: Some(
-                        "programming sequence error flag\r PGSERR flag is raised when a sequence error occurs. An interrupt is generated if the PGSERRIE bit is set to 1. Writing 1 to CLR_PGSERR bit in FLASH_NSCCR register clears PGSERR.",
+                        "programming sequence error flag PGSERR flag is raised when a sequence error occurs. An interrupt is generated if the PGSERRIE bit is set to 1. Writing 1 to CLR_PGSERR bit in FLASH_NSCCR register clears PGSERR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -933,7 +899,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "strberr",
                     description: Some(
-                        "strobe error flag\r STRBERR flag is raised when a strobe error occurs (when the master attempts to write several times the same byte in the write buffer). An interrupt is generated if the STRBERRIE bit is set to 1. Writing 1 to CLR_STRBERR bit in FLASH_NSCCR register clears STRBERR.",
+                        "strobe error flag STRBERR flag is raised when a strobe error occurs (when the master attempts to write several times the same byte in the write buffer). An interrupt is generated if the STRBERRIE bit is set to 1. Writing 1 to CLR_STRBERR bit in FLASH_NSCCR register clears STRBERR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -943,7 +909,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "incerr",
                     description: Some(
-                        "inconsistency error flag\r INCERR flag is raised when a inconsistency error occurs. An interrupt is generated if INCERRIE is set to 1. Writing 1 to CLR_INCERR bit in the FLASH_NSCCR register clears INCERR.",
+                        "inconsistency error flag INCERR flag is raised when a inconsistency error occurs. An interrupt is generated if INCERRIE is set to 1. Writing 1 to CLR_INCERR bit in the FLASH_NSCCR register clears INCERR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -953,7 +919,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "optchangeerr",
                     description: Some(
-                        "Option byte change error flag\r OPTCHANGEERR flag indicates that an error occurred during an option byte change operation. When OPTCHANGEERR is set to 1, the option byte change operation did not successfully complete. An interrupt is generated when this flag is raised if the OPTCHANGEERRIE bit of FLASH_NSCR register is set to 1.\r Writing 1 to CLR_OPTCHANGEERR of register FLASH_CCR clears OPTCHANGEERR.\r Note: The OPTSTRT bit in FLASH_OPTCR cannot be set while OPTCHANGEERR is set.",
+                        "Option byte change error flag OPTCHANGEERR flag indicates that an error occurred during an option byte change operation. When OPTCHANGEERR is set to 1, the option byte change operation did not successfully complete. An interrupt is generated when this flag is raised if the OPTCHANGEERRIE bit of FLASH_NSCR register is set to 1. Writing 1 to CLR_OPTCHANGEERR of register FLASH_CCR clears OPTCHANGEERR. Note: The OPTSTRT bit in FLASH_OPTCR cannot be set while OPTCHANGEERR is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -978,9 +944,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bk_op",
-                    description: Some(
-                        "Interrupted operation bank\r It indicates which bank was concerned by operation.",
-                    ),
+                    description: Some("Interrupted operation bank It indicates which bank was concerned by operation."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -989,7 +953,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sysf_op",
                     description: Some(
-                        "Operation in system Flash memory interrupted\r Indicates that reset interrupted an ongoing operation in System Flash.",
+                        "Operation in system Flash memory interrupted Indicates that reset interrupted an ongoing operation in System Flash.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -999,7 +963,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "otp_op",
                     description: Some(
-                        "OTP operation interrupted\r Indicates that reset interrupted an ongoing operation in OTP area.",
+                        "OTP operation interrupted Indicates that reset interrupted an ongoing operation in OTP area.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -1025,7 +989,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "optlock",
                     description: Some(
-                        "FLASH_OPTCR lock option configuration bit\r The OPTLOCK bit locks the FLASH_OPTCR register as well as all _PRG registers. The correct write sequence to FLASH_OPTKEYR register unlocks this bit. If a wrong sequence is executed, or the unlock sequence to FLASH_OPTKEYR is performed twice, this bit remains locked until next system reset.\r It is possible to set OPTLOCK by programming it to 1. When set to 1, a new unlock sequence is mandatory to unlock it. When OPTLOCK changes from 0 to 1, the others bits of FLASH_OPTCR register do not change.",
+                        "FLASH_OPTCR lock option configuration bit The OPTLOCK bit locks the FLASH_OPTCR register as well as all _PRG registers. The correct write sequence to FLASH_OPTKEYR register unlocks this bit. If a wrong sequence is executed, or the unlock sequence to FLASH_OPTKEYR is performed twice, this bit remains locked until next system reset. It is possible to set OPTLOCK by programming it to 1. When set to 1, a new unlock sequence is mandatory to unlock it. When OPTLOCK changes from 0 to 1, the others bits of FLASH_OPTCR register do not change.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1035,7 +999,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "optstrt",
                     description: Some(
-                        "Option byte start change option configuration bit\r OPTSTRT triggers an option byte change operation. The user can set OPTSTRT only when the OPTLOCK bit is cleared to 0. It’s set only by Software and cleared when the option byte change is completed or an error occurs (PGSERR or OPTCHANGEERR). It’s reseted at the same time as BSY bit.\r The user application cannot modify any FLASH_XXX_PRG embedded Flash memory register until the option change operation has been completed.\r Before setting this bit, the user has to write the required values in the FLASH_XXX_PRG registers. The FLASH_XXX_PRG registers are locked until the option byte change operation has been executed in non-volatile memory.",
+                        "Option byte start change option configuration bit OPTSTRT triggers an option byte change operation. The user can set OPTSTRT only when the OPTLOCK bit is cleared to 0. It’s set only by Software and cleared when the option byte change is completed or an error occurs (PGSERR or OPTCHANGEERR). It’s reseted at the same time as BSY bit. The user application cannot modify any FLASH_XXX_PRG embedded Flash memory register until the option change operation has been completed. Before setting this bit, the user has to write the required values in the FLASH_XXX_PRG registers. The FLASH_XXX_PRG registers are locked until the option byte change operation has been executed in non-volatile memory.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -1045,7 +1009,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "swap_bank",
                     description: Some(
-                        "Bank swapping option configuration bit\r SWAP_BANK controls whether Bank1 and Bank2 are swapped or not. This bit is loaded with the SWAP_BANK bit of FLASH_OPTSR_CUR register only after reset or POR.",
+                        "Bank swapping option configuration bit SWAP_BANK controls whether Bank1 and Bank2 are swapped or not. This bit is loaded with the SWAP_BANK bit of FLASH_OPTSR_CUR register only after reset or POR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1063,12 +1027,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bor_lev",
                     description: Some(
-                        "Brownout level option status bit\r These bits reflects the power level that generates a system reset.",
+                        "Brownout level option status bit These bits reflects the power level that generates a system reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("OptsrBorLev"),
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "borh_en",
@@ -1084,7 +1048,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrIwdgSw"),
+                    enumm: Some("IwdgSw"),
                 },
                 Field {
                     name: "wwdg_sw",
@@ -1092,31 +1056,27 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrWwdgSw"),
-                },
-                Field {
-                    name: "nrst_shdw",
-                    description: Some("Core domain Shutdown entry reset option status bit"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("OptsrNrstShdw"),
+                    enumm: Some("WwdgSw"),
                 },
                 Field {
                     name: "nrst_stop",
-                    description: Some("Core domain Stop entry reset option status bit"),
+                    description: Some(
+                        "Core domain Stop entry reset option status bit (0: reset generated when entering Stop mode, 1: no reset).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrNrstStop"),
+                    enumm: None,
                 },
                 Field {
                     name: "nrst_stdby",
-                    description: Some("Core domain Standby entry reset option status bit"),
+                    description: Some(
+                        "Core domain Standby entry reset option status bit (0: reset generated when entering Standby mode, 1: no reset).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrNrstStdby"),
+                    enumm: None,
                 },
                 Field {
                     name: "product_state",
@@ -1149,27 +1109,27 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "iwdg_stop",
                     description: Some(
-                        "IWDG Stop mode freeze option status bit\r When set the independent watchdog IWDG is in system Stop mode.",
+                        "IWDG Stop mode freeze option status bit (0: IWDG frozen in Stop mode, 1: IWDG running).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrIwdgStop"),
+                    enumm: None,
                 },
                 Field {
                     name: "iwdg_stdby",
                     description: Some(
-                        "IWDG Standby mode freeze option status bit\r When set the independent watchdog IWDG is frozen in system Standby mode.",
+                        "IWDG Standby mode freeze option status bit (0: IWDG frozen in Standby mode, 1: IWDG running).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrIwdgStdby"),
+                    enumm: None,
                 },
                 Field {
                     name: "swap_bank",
                     description: Some(
-                        "Bank swapping option status bit\r SWAP_BANK reflects whether Bank1 and Bank2 are swapped or not.\r SWAP_BANK is loaded to SWAP_BANK of FLASH_OPTCR after a reset.",
+                        "Bank swapping option status bit SWAP_BANK reflects whether Bank1 and Bank2 are swapped or not. SWAP_BANK is loaded to SWAP_BANK of FLASH_OPTCR after a reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1233,27 +1193,27 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "lockbl",
-                description: Some(
-                    "OTP block lock\r Block n corresponds to OTP 16-bit word 32 x n to 32 x n + 31.\r LOCKBL[n] = 1 indicates that all OTP 16-bit words in OTP Block n are locked and attempt to program them results in WRPERR.\r LOCKBL[n] = 0 indicates that all OTP 16-bit words in OTP Block n are not locked.\r When one block is locked, it is not possible to remove the write protection.\r LOCKBL bits can be set if the corresponding bit in FLASH_OTPBLR_CUR is cleared.",
-                ),
+                description: Some("OTP block lock (1: the OTP block is locked against programming)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
                 enumm: None,
             }],
         },
         FieldSet {
             name: "Privbb",
             extends: None,
-            description: Some("FLASH privilege register for bank 1"),
+            description: Some("FLASH privilege block-based register."),
             bit_size: 32,
             fields: &[Field {
-                name: "privbb",
-                description: Some("Privileged / unprivileged 8 Kbytes Flash Bank1 sector attribute (y = 0 to 7)"),
+                name: "priv_",
+                description: Some(
+                    "Privileged/unprivileged attribute of sector y of the bank (0: unprivileged, 1: privileged).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
-                enumm: Some("Privbb"),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
+                enumm: None,
             }],
         },
         FieldSet {
@@ -1271,106 +1231,16 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Secsr",
-            extends: None,
-            description: Some("FLASH secure status register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "secbsy",
-                    description: Some(
-                        "busy flag\r BSY flag indicates that a FLASH memory is busy by an operation (write, erase, option byte change, OBK operations, PUF operation). It is set at the beginning of a Flash memory operation and cleared when the operation finishes or an error occurs.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "secwbne",
-                    description: Some(
-                        "write buffer not empty flag\r WBNE flag is set when the embedded Flash memory is waiting for new data to complete the write buffer. In this state, the write buffer is not empty. WBNE is reset by hardware each time the write buffer is complete or the write buffer is emptied following one of the event below:\r the application software forces the write operation using FW bit in FLASH_SECCR\r the embedded Flash memory detects an error that involves data loss\r This bit cannot be reset by writing 0 directly by software. To reset it, clear the write buffer by performing any of the above listed actions, or send the missing data.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "secdbne",
-                    description: Some(
-                        "data buffer not empty flag\r DBNE flag is set when the embedded Flash memory interface is processing 6-bits ECC data in dedicated buffer. This bit cannot be set to 0 by software. The hardware resets it once the buffer is free.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seceop",
-                    description: Some(
-                        "end of operation flag\r EOP flag is set when a operation (program/erase) completes. An interrupt is generated if the EOPIE is set to. It is not necessary to reset EOP before starting a new operation. EOP bit is cleared by writing 1 to CLR_EOP bit in FLASH_SECCCR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "secwrperr",
-                    description: Some(
-                        "write protection error flag\r WRPERR flag is raised when a protection error occurs during a program operation. An interrupt is also generated if the WRPERRIE is set to 1. Writing 1 to CLR_WRPERR bit in FLASH_SECCCR register clears WRPERR.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "secpgserr",
-                    description: Some(
-                        "programming sequence error flag\r PGSERR flag is raised when a sequence error occurs. An interrupt is generated if the PGSERRIE bit is set to 1. Writing 1 to CLR_PGSERR bit in FLASH_SECCCR register clears PGSERR.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "secstrberr",
-                    description: Some(
-                        "strobe error flag\r STRBERR flag is raised when a strobe error occurs (when the master attempts to write several times the same byte in the write buffer). An interrupt is generated if the STRBERRIE bit is set to 1. Writing 1 to CLR_STRBERR bit in FLASH_SECCCR register clears STRBERR.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "secincerr",
-                    description: Some(
-                        "inconsistency error flag\r INCERR flag is raised when a inconsistency error occurs. An interrupt is generated if INCERRIE is set to 1. Writing 1 to CLR_INCERR bit in the FLASH_SECCCR register clears INCERR.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Wrp",
             extends: None,
-            description: Some("FLASH write sector protection for Bank2"),
+            description: Some("FLASH write sector protection register."),
             bit_size: 32,
             fields: &[Field {
                 name: "wrpsg",
-                description: Some(
-                    "Bank2 sector protection option status byte\r Setting WRPSG2 bits to 0 write protects the corresponding sectors in bank 2 (0: write protected; 1: not write protected)",
-                ),
+                description: Some("Sector write protection (0: write protected, 1: not write protected)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1390,6 +1260,49 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Bank2",
                     description: Some("Bank 2 is selected"),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "BootLock",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Locked",
+                    description: Some("The boot address and the related option settings are frozen."),
+                    value: 180,
+                },
+                EnumVariant {
+                    name: "Unlocked",
+                    description: Some(
+                        "The boot address and the related option settings can still be modified following their individual rules.",
+                    ),
+                    value: 195,
+                },
+            ],
+        },
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Level1",
+                    description: Some(
+                        "BOR level 1, the threshold level is low (around 2.1 V). Value 3 also selects level 1.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2, the threshold level is medium (around 2.4 V)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3, the threshold level is high (around 2.7 V)."),
+                    value: 2,
                 },
             ],
         },
@@ -1431,21 +1344,19 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "NsbootrNsbootLock",
+            name: "IwdgSw",
             description: None,
-            bit_size: 8,
+            bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Locked",
-                    description: Some("The NSBOOTADD and SWAP_BANK are frozen."),
-                    value: 180,
+                    name: "Hardware",
+                    description: Some("IWDG watchdog is controlled by hardware"),
+                    value: 0,
                 },
                 EnumVariant {
-                    name: "Unlocked",
-                    description: Some(
-                        "The SWAP_BANK and NSBOOTADD can still be modified following their individual rules.",
-                    ),
-                    value: 195,
+                    name: "Software",
+                    description: Some("IWDG watchdog is controlled by software"),
+                    value: 1,
                 },
             ],
         },
@@ -1463,169 +1374,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Privileged",
                     description: Some("access to non secure registers is denied in case of non privileged access."),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrBorLev",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("BOR OFF, POR/PDR reset threshold level is applied"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Level1",
-                    description: Some("BOR Level 1, the threshold level is low (around 2.1 V)"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Level2",
-                    description: Some("BOR Level 2, the threshold level is medium (around 2.4 V)"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Level3",
-                    description: Some("BOR Level 3, the threshold level is high (around 2.7 V)"),
-                    value: 3,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrIwdgStdby",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Frozen",
-                    description: Some("Independent watchdog frozen in Standby mode"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Running",
-                    description: Some("Independent watchdog keep running in Standby mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrIwdgStop",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Frozen",
-                    description: Some("Independent watchdog frozen in system Stop mode"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Running",
-                    description: Some("Independent watchdog keep running in system Stop mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrIwdgSw",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Hardware",
-                    description: Some("IWDG watchdog is controlled by hardware"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Software",
-                    description: Some("IWDG watchdog is controlled by software"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrNrstShdw",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset generated when entering Shutdown mode on core domain."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("a reset is generated when entering Shutdown mode on core domain"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrNrstStdby",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset generated when entering Standby mode on core domain."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("a reset is generated when entering Standby mode on core domain"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrNrstStop",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset generated when entering Stop mode on core domain."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("a reset is generated when entering Stop mode on core domain"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrWwdgSw",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Hardware",
-                    description: Some("WWDG watchdog is controlled by hardware"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Software",
-                    description: Some("WWDG watchdog is controlled by software"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Privbb",
-            description: None,
-            bit_size: 8,
-            variants: &[
-                EnumVariant {
-                    name: "Privileged",
-                    description: Some("sector y in bank 1 is privileged"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unprivileged",
-                    description: Some("sectors y in bank 1 is non privileged"),
-                    value: 0,
                 },
             ],
         },
@@ -1663,6 +1411,23 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Regression",
                     description: Some("Regression"),
                     value: 154,
+                },
+            ],
+        },
+        Enum {
+            name: "WwdgSw",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Hardware",
+                    description: Some("WWDG watchdog is controlled by hardware"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("WWDG watchdog is controlled by software"),
+                    value: 1,
                 },
             ],
         },

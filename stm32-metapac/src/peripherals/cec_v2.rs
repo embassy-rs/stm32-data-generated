@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "CEC."]
+#[doc = "HDMI-CEC controller."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Cec {
     ptr: *mut u8,
@@ -44,7 +44,7 @@ impl Cec {
     pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "CEC interrupt enable register."]
+    #[doc = "CEC interrupt enable register. It is mandatory to write CEC_IER only when CECEN=0."]
     #[inline(always)]
     pub const fn ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
@@ -56,26 +56,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr(pub u32);
     impl Cfgr {
-        #[doc = "Signal Free Time SFT bits are set by software. In the SFT=0x0 configuration the number of nominal data bit periods waited before transmission is ruled by hardware according to the transmission history. In all the other configurations the SFT number is determined by software. * 0x0 ** 2.5 Data-Bit periods if CEC is the last bus initiator with unsuccessful transmission (ARBLST=1, TXERR=1, TXUDR=1 or TXACKE= 1) ** 4 Data-Bit periods if CEC is the new bus initiator ** 6 Data-Bit periods if CEC is the last bus initiator with successful transmission (TXEOM=1) * 0x1: 0.5 nominal data bit periods * 0x2: 1.5 nominal data bit periods * 0x3: 2.5 nominal data bit periods * 0x4: 3.5 nominal data bit periods * 0x5: 4.5 nominal data bit periods * 0x6: 5.5 nominal data bit periods * 0x7: 6.5 nominal data bit periods."]
+        #[doc = "Signal Free Time. In the SFT=0x0 configuration the number of nominal data bit periods waited before transmission is ruled by hardware according to the transmission history. In all the other configurations the SFT number is determined by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn sft(&self) -> u8 {
+        pub const fn sft(&self) -> super::vals::Sft {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Sft::from_bits(val as u8)
         }
-        #[doc = "Signal Free Time SFT bits are set by software. In the SFT=0x0 configuration the number of nominal data bit periods waited before transmission is ruled by hardware according to the transmission history. In all the other configurations the SFT number is determined by software. * 0x0 ** 2.5 Data-Bit periods if CEC is the last bus initiator with unsuccessful transmission (ARBLST=1, TXERR=1, TXUDR=1 or TXACKE= 1) ** 4 Data-Bit periods if CEC is the new bus initiator ** 6 Data-Bit periods if CEC is the last bus initiator with successful transmission (TXEOM=1) * 0x1: 0.5 nominal data bit periods * 0x2: 1.5 nominal data bit periods * 0x3: 2.5 nominal data bit periods * 0x4: 3.5 nominal data bit periods * 0x5: 4.5 nominal data bit periods * 0x6: 5.5 nominal data bit periods * 0x7: 6.5 nominal data bit periods."]
+        #[doc = "Signal Free Time. In the SFT=0x0 configuration the number of nominal data bit periods waited before transmission is ruled by hardware according to the transmission history. In all the other configurations the SFT number is determined by software."]
         #[inline(always)]
-        pub const fn set_sft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_sft(&mut self, val: super::vals::Sft) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "Rx-Tolerance The RXTOL bit is set and cleared by software. ** Start-Bit, +/- 200 s rise, +/- 200 s fall. ** Data-Bit: +/- 200 s rise. +/- 350 s fall. ** Start-Bit: +/- 400 s rise, +/- 400 s fall ** Data-Bit: +/-300 s rise, +/- 500 s fall."]
+        #[doc = "Rx-Tolerance The RXTOL bit is set and cleared by software. 0: Standard tolerance margin: Start-Bit +/- 200 us rise, +/- 200 us fall; Data-Bit +/- 200 us rise, +/- 350 us fall. 1: Extended tolerance: Start-Bit +/- 400 us rise, +/- 400 us fall; Data-Bit +/- 300 us rise, +/- 500 us fall."]
         #[must_use]
         #[inline(always)]
         pub const fn rxtol(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Rx-Tolerance The RXTOL bit is set and cleared by software. ** Start-Bit, +/- 200 s rise, +/- 200 s fall. ** Data-Bit: +/- 200 s rise. +/- 350 s fall. ** Start-Bit: +/- 400 s rise, +/- 400 s fall ** Data-Bit: +/-300 s rise, +/- 500 s fall."]
+        #[doc = "Rx-Tolerance The RXTOL bit is set and cleared by software. 0: Standard tolerance margin: Start-Bit +/- 200 us rise, +/- 200 us fall; Data-Bit +/- 200 us rise, +/- 350 us fall. 1: Extended tolerance: Start-Bit +/- 400 us rise, +/- 400 us fall; Data-Bit +/- 300 us rise, +/- 500 us fall."]
         #[inline(always)]
         pub const fn set_rxtol(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -192,7 +192,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr {{ sft: {=u8:?}, rxtol: {=bool:?}, brestp: {=bool:?}, bregen: {=bool:?}, lbpegen: {=bool:?}, brdnogen: {=bool:?}, sftopt: {=bool:?}, oar: {=u16:?}, lstn: {=bool:?} }}",
+                "Cfgr {{ sft: {:?}, rxtol: {=bool:?}, brestp: {=bool:?}, bregen: {=bool:?}, lbpegen: {=bool:?}, brdnogen: {=bool:?}, sftopt: {=bool:?}, oar: {=u16:?}, lstn: {=bool:?} }}",
                 self.sft(),
                 self.rxtol(),
                 self.brestp(),
@@ -275,7 +275,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CEC interrupt enable register."]
+    #[doc = "CEC interrupt enable register. It is mandatory to write CEC_IER only when CECEN=0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier(pub u32);
@@ -736,14 +736,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Txdr(pub u32);
     impl Txdr {
-        #[doc = "Tx Data register. TXD is a write-only register containing the data byte to be transmitted. Note: TXD must be written when TXSTART=1."]
+        #[doc = "Tx Data register. TXD is a write-only register containing the data byte to be transmitted. TXEOM must be set before writing the last byte of a message to TXDR."]
         #[must_use]
         #[inline(always)]
         pub const fn txd(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Tx Data register. TXD is a write-only register containing the data byte to be transmitted. Note: TXD must be written when TXSTART=1."]
+        #[doc = "Tx Data register. TXD is a write-only register containing the data byte to be transmitted. TXEOM must be set before writing the last byte of a message to TXDR."]
         #[inline(always)]
         pub const fn set_txd(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -765,6 +765,52 @@ pub mod regs {
     impl defmt::Format for Txdr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Txdr {{ txd: {=u8:?} }}", self.txd())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sft {
+        #[doc = "Ruled by hardware: 2.5 data-bit periods if CEC is the last bus initiator with unsuccessful transmission (ARBLST=1, TXERR=1, TXUDR=1 or TXACKE=1), 4 data-bit periods if CEC is the new bus initiator, 6 data-bit periods if CEC is the last bus initiator with successful transmission (TXEOM=1)."]
+        Auto = 0x0,
+        #[doc = "0.5 nominal data bit periods."]
+        Periods0_5 = 0x01,
+        #[doc = "1.5 nominal data bit periods."]
+        Periods1_5 = 0x02,
+        #[doc = "2.5 nominal data bit periods."]
+        Periods2_5 = 0x03,
+        #[doc = "3.5 nominal data bit periods."]
+        Periods3_5 = 0x04,
+        #[doc = "4.5 nominal data bit periods."]
+        Periods4_5 = 0x05,
+        #[doc = "5.5 nominal data bit periods."]
+        Periods5_5 = 0x06,
+        #[doc = "6.5 nominal data bit periods."]
+        Periods6_5 = 0x07,
+    }
+    impl Sft {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sft {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sft {
+        #[inline(always)]
+        fn from(val: u8) -> Sft {
+            Sft::from_bits(val)
+        }
+    }
+    impl From<Sft> for u8 {
+        #[inline(always)]
+        fn from(val: Sft) -> u8 {
+            Sft::to_bits(val)
         }
     }
 }

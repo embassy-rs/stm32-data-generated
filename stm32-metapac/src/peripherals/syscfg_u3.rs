@@ -76,50 +76,50 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cccr(pub u32);
     impl Cccr {
-        #[doc = "NMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "NMOS compensation code of the I/Os supplied by VDD."]
         #[must_use]
         #[inline(always)]
         pub const fn ncc1(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "NMOS compensation code of the I/Os supplied by VDD."]
         #[inline(always)]
         pub const fn set_ncc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
-        #[doc = "PMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "PMOS compensation code of the I/Os supplied by VDD."]
         #[must_use]
         #[inline(always)]
         pub const fn pcc1(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "PMOS compensation code of the I/Os supplied by VDD."]
         #[inline(always)]
         pub const fn set_pcc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
-        #[doc = "NMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "NMOS compensation code of the I/Os supplied by VDDIO2."]
         #[must_use]
         #[inline(always)]
         pub const fn ncc2(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "NMOS compensation code of the I/Os supplied by VDDIO2."]
         #[inline(always)]
         pub const fn set_ncc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
         }
-        #[doc = "PMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "PMOS compensation code of the I/Os supplied by VDDIO2."]
         #[must_use]
         #[inline(always)]
         pub const fn pcc2(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "PMOS compensation code of the I/Os supplied by VDDIO2."]
         #[inline(always)]
         pub const fn set_pcc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
@@ -175,14 +175,14 @@ pub mod regs {
         #[doc = "VDD I/O code selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs1(&self) -> bool {
+        pub const fn cs1(&self) -> super::vals::Cs {
             let val = (self.0 >> 1usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "VDD I/O code selection."]
         #[inline(always)]
-        pub const fn set_cs1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_cs1(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
         #[doc = "VDDIO2 I/O compensation cell enable."]
         #[must_use]
@@ -199,14 +199,14 @@ pub mod regs {
         #[doc = "VDDIO2 I/O code selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs2(&self) -> bool {
+        pub const fn cs2(&self) -> super::vals::Cs {
             let val = (self.0 >> 3usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "VDDIO2 I/O code selection."]
         #[inline(always)]
-        pub const fn set_cs2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_cs2(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
         }
         #[doc = "VDD I/O compensation cell ready flag."]
         #[must_use]
@@ -257,7 +257,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cccsr {{ en1: {=bool:?}, cs1: {=bool:?}, en2: {=bool:?}, cs2: {=bool:?}, rdy1: {=bool:?}, rdy2: {=bool:?} }}",
+                "Cccsr {{ en1: {=bool:?}, cs1: {:?}, en2: {=bool:?}, cs2: {:?}, rdy1: {=bool:?}, rdy2: {=bool:?} }}",
                 self.en1(),
                 self.cs1(),
                 self.en2(),
@@ -272,50 +272,50 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccvr(pub u32);
     impl Ccvr {
-        #[doc = "NMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "NMOS compensation value of the I/Os supplied by VDD."]
         #[must_use]
         #[inline(always)]
         pub const fn ncv1(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "NMOS compensation value of the I/Os supplied by VDD."]
         #[inline(always)]
         pub const fn set_ncv1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
-        #[doc = "PMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "PMOS compensation value of the I/Os supplied by VDD."]
         #[must_use]
         #[inline(always)]
         pub const fn pcv1(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>."]
+        #[doc = "PMOS compensation value of the I/Os supplied by VDD."]
         #[inline(always)]
         pub const fn set_pcv1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
-        #[doc = "NMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "NMOS compensation value of the I/Os supplied by VDDIO2."]
         #[must_use]
         #[inline(always)]
         pub const fn ncv2(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "NMOS compensation value of the I/Os supplied by VDDIO2."]
         #[inline(always)]
         pub const fn set_ncv2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
         }
-        #[doc = "PMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "PMOS compensation value of the I/Os supplied by VDDIO2."]
         #[must_use]
         #[inline(always)]
         pub const fn pcv2(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>."]
+        #[doc = "PMOS compensation value of the I/Os supplied by VDDIO2."]
         #[inline(always)]
         pub const fn set_pcv2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
@@ -404,53 +404,77 @@ pub mod regs {
         pub const fn set_anaswvdd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB6."]
         #[must_use]
         #[inline(always)]
         pub const fn pb6_fmp(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB6."]
         #[inline(always)]
         pub const fn set_pb6_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB7."]
         #[must_use]
         #[inline(always)]
         pub const fn pb7_fmp(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB7."]
         #[inline(always)]
         pub const fn set_pb7_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB8."]
         #[must_use]
         #[inline(always)]
         pub const fn pb8_fmp(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB8."]
         #[inline(always)]
         pub const fn set_pb8_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB9."]
         #[must_use]
         #[inline(always)]
         pub const fn pb9_fmp(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus driving capability activation on PBi."]
+        #[doc = "Fast-mode Plus driving capability activation on PB9."]
         #[inline(always)]
         pub const fn set_pb9_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "Comparator mode for TSC G2_IO1 on PB4 (only on STM32U3B5/3C5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tsc_g2_io1_comp(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Comparator mode for TSC G2_IO1 on PB4 (only on STM32U3B5/3C5)."]
+        #[inline(always)]
+        pub const fn set_tsc_g2_io1_comp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        }
+        #[doc = "Comparator mode for TSC G2_IO3 on PB6 (only on STM32U3B5/3C5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tsc_g2_io3_comp(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Comparator mode for TSC G2_IO3 on PB6 (only on STM32U3B5/3C5)."]
+        #[inline(always)]
+        pub const fn set_tsc_g2_io3_comp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
     }
     impl Default for Cfgr1 {
@@ -471,6 +495,8 @@ pub mod regs {
                 .field("pb7_fmp", &self.pb7_fmp())
                 .field("pb8_fmp", &self.pb8_fmp())
                 .field("pb9_fmp", &self.pb9_fmp())
+                .field("tsc_g2_io1_comp", &self.tsc_g2_io1_comp())
+                .field("tsc_g2_io3_comp", &self.tsc_g2_io3_comp())
                 .finish()
         }
     }
@@ -479,7 +505,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr1 {{ ir_pol: {=bool:?}, ir_mod: {:?}, boosten: {=bool:?}, anaswvdd: {=bool:?}, pb6_fmp: {=bool:?}, pb7_fmp: {=bool:?}, pb8_fmp: {=bool:?}, pb9_fmp: {=bool:?} }}",
+                "Cfgr1 {{ ir_pol: {=bool:?}, ir_mod: {:?}, boosten: {=bool:?}, anaswvdd: {=bool:?}, pb6_fmp: {=bool:?}, pb7_fmp: {=bool:?}, pb8_fmp: {=bool:?}, pb9_fmp: {=bool:?}, tsc_g2_io1_comp: {=bool:?}, tsc_g2_io3_comp: {=bool:?} }}",
                 self.ir_pol(),
                 self.ir_mod(),
                 self.boosten(),
@@ -487,7 +513,9 @@ pub mod regs {
                 self.pb6_fmp(),
                 self.pb7_fmp(),
                 self.pb8_fmp(),
-                self.pb9_fmp()
+                self.pb9_fmp(),
+                self.tsc_g2_io1_comp(),
+                self.tsc_g2_io3_comp()
             )
         }
     }
@@ -706,77 +734,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fpuimr(pub u32);
     impl Fpuimr {
-        #[doc = "Floating point unit interrupt enable bit-invalid operation."]
+        #[doc = "Floating point unit interrupts enable bits (bit 0: invalid operation, 1: divide-by-zero, 2: underflow, 3: overflow, 4: input denormal, 5: inexact)."]
         #[must_use]
         #[inline(always)]
-        pub const fn fpu_ioie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
+        pub const fn fpu_ie(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x3f;
+            val as u8
         }
-        #[doc = "Floating point unit interrupt enable bit-invalid operation."]
+        #[doc = "Floating point unit interrupts enable bits (bit 0: invalid operation, 1: divide-by-zero, 2: underflow, 3: overflow, 4: input denormal, 5: inexact)."]
         #[inline(always)]
-        pub const fn set_fpu_ioie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Floating point unit interrupt enable bit-divide-by-zero."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpu_dzie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Floating point unit interrupt enable bit-divide-by-zero."]
-        #[inline(always)]
-        pub const fn set_fpu_dzie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Floating point unit interrupt enable bit-underflow."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpu_ufie(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Floating point unit interrupt enable bit-underflow."]
-        #[inline(always)]
-        pub const fn set_fpu_ufie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Floating point unit interrupt enable bit-overflow."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpu_ofie(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Floating point unit interrupt enable bit-overflow."]
-        #[inline(always)]
-        pub const fn set_fpu_ofie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Floating point unit interrupt enable bit-input denormal."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpu_idie(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Floating point unit interrupt enable bit-input denormal."]
-        #[inline(always)]
-        pub const fn set_fpu_idie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Floating point unit interrupt enable bit-inexact."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpu_ix_ie(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Floating point unit interrupt enable bit-inexact."]
-        #[inline(always)]
-        pub const fn set_fpu_ix_ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_fpu_ie(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
         }
     }
     impl Default for Fpuimr {
@@ -788,29 +756,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Fpuimr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Fpuimr")
-                .field("fpu_ioie", &self.fpu_ioie())
-                .field("fpu_dzie", &self.fpu_dzie())
-                .field("fpu_ufie", &self.fpu_ufie())
-                .field("fpu_ofie", &self.fpu_ofie())
-                .field("fpu_idie", &self.fpu_idie())
-                .field("fpu_ix_ie", &self.fpu_ix_ie())
-                .finish()
+            f.debug_struct("Fpuimr").field("fpu_ie", &self.fpu_ie()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Fpuimr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Fpuimr {{ fpu_ioie: {=bool:?}, fpu_dzie: {=bool:?}, fpu_ufie: {=bool:?}, fpu_ofie: {=bool:?}, fpu_idie: {=bool:?}, fpu_ix_ie: {=bool:?} }}",
-                self.fpu_ioie(),
-                self.fpu_dzie(),
-                self.fpu_ufie(),
-                self.fpu_ofie(),
-                self.fpu_idie(),
-                self.fpu_ix_ie()
-            )
+            defmt::write!(f, "Fpuimr {{ fpu_ie: {=u8:?} }}", self.fpu_ie())
         }
     }
     #[doc = "SYSCFG RSS command register."]
@@ -921,6 +873,38 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cs {
+        #[doc = "I/O code from the cell (available in SYSCFG_CCVR)"]
+        Cell = 0x0,
+        #[doc = "I/O code from SYSCFG_CCCR"]
+        Software = 0x01,
+    }
+    impl Cs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cs {
+        #[inline(always)]
+        fn from(val: u8) -> Cs {
+            Cs::from_bits(val)
+        }
+    }
+    impl From<Cs> for u8 {
+        #[inline(always)]
+        fn from(val: Cs) -> u8 {
+            Cs::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

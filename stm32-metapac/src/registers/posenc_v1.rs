@@ -106,47 +106,25 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "d0ar",
-                description: Some("POSENC data 0 address register."),
-                array: None,
+                name: "dar",
+                description: Some("POSENC data x address register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x204,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("D0ar"),
+                    fieldset: Some("Dar"),
                 }),
             },
             BlockItem {
-                name: "d1ar",
-                description: Some("POSENC data 1 address register."),
-                array: None,
-                byte_offset: 0x208,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("D1ar"),
-                }),
-            },
-            BlockItem {
-                name: "d0r",
-                description: Some("POSENC data 0 register."),
-                array: None,
+                name: "dr",
+                description: Some("POSENC data x register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x304,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("D0r"),
-                }),
-            },
-            BlockItem {
-                name: "d1r",
-                description: Some("POSENC data 1 register."),
-                array: None,
-                byte_offset: 0x308,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("D1r"),
+                    fieldset: Some("Dr"),
                 }),
             },
             BlockItem {
@@ -184,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hd_vel20r",
-                description: Some("POSENC Hiperface-DSL safe position 1 VEL2_0 register."),
+                description: Some("POSENC Hiperface-DSL velocity VEL2_0 register."),
                 array: None,
                 byte_offset: 0x318,
                 inner: BlockItemInner::Register(Register {
@@ -226,7 +204,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "encsel",
-                    description: Some("Encoder selection."),
+                    description: Some("Encoder selection. Write-once."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -258,7 +236,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "bcprtckcr",
-                    description: Some("Biss-C specific."),
+                    description: Some("Biss-C specific (no BiSS-C engine on STM32G5). Write-once."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -270,7 +248,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Hdpos"),
+                    enumm: Some("Hdposfmt"),
                 },
                 Field {
                     name: "hdvel",
@@ -286,7 +264,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Hdpos"),
+                    enumm: Some("Hdposfmt"),
                 },
                 Field {
                     name: "hdvposcrc",
@@ -307,13 +285,13 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "D0ar",
+            name: "Dar",
             extends: None,
-            description: Some("POSENC data 0 address register."),
+            description: Some("POSENC data x address register."),
             bit_size: 32,
             fields: &[Field {
-                name: "d0add",
-                description: Some("Data 0 address."),
+                name: "add",
+                description: Some("Data x address."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -321,41 +299,13 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "D0r",
+            name: "Dr",
             extends: None,
-            description: Some("POSENC data 0 register."),
+            description: Some("POSENC data x register."),
             bit_size: 32,
             fields: &[Field {
-                name: "d0",
-                description: Some("Data 0 value."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "D1ar",
-            extends: None,
-            description: Some("POSENC data 1 address register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "d1add",
-                description: Some("Data 1 address."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "D1r",
-            extends: None,
-            description: Some("POSENC data 1 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "d1",
-                description: Some("Data 1 value."),
+                name: "d",
+                description: Some("Data x value."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -393,7 +343,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "HdVel20r",
             extends: None,
-            description: Some("POSENC Hiperface-DSL safe position 1 VEL2_0 register."),
+            description: Some("POSENC Hiperface-DSL velocity VEL2_0 register."),
             bit_size: 32,
             fields: &[Field {
                 name: "vel",
@@ -479,19 +429,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "cd0rtcf",
-                    description: Some("Clear data 0 read transfer complete interrupt flag."),
+                    name: "cdrtcf",
+                    description: Some("Clear data x read transfer complete interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cd1rtcf",
-                    description: Some("Clear data 1 read transfer complete interrupt flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -591,19 +533,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "d0rtcie",
-                    description: Some("Read data 0 transfer complete interrupt enable."),
+                    name: "drtcie",
+                    description: Some("Read data x transfer complete interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "d1rtcie",
-                    description: Some("Read data 1 transfer complete interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -703,19 +637,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "d0rtcf",
-                    description: Some("Data 0 read transfer complete flag."),
+                    name: "drtcf",
+                    description: Some("Data x read transfer complete flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "d1rtcf",
-                    description: Some("Data 1 read transfer complete flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -815,19 +741,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "d0rtcmf",
-                    description: Some("Data 0 read transfer complete masked flag."),
+                    name: "drtcmf",
+                    description: Some("Data x read transfer complete masked flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "d1rtcmf",
-                    description: Some("Data 1 read transfer complete masked flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -848,7 +766,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hdvelrtcmf",
-                    description: Some("Hiperface-DSL velocity ready interrupt masked flag."),
+                    description: Some("Hiperface-DSL velocity transfer complete interrupt masked flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -856,7 +774,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hdfposrtcmf",
-                    description: Some("Hiperface-DSL fast position 1 ready interrupt masked flag."),
+                    description: Some("Hiperface-DSL fast position transfer complete interrupt masked flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -927,19 +845,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "d0rdbsy",
-                    description: Some("Data 0 read busy."),
+                    name: "drdbsy",
+                    description: Some("Data x read busy."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "d1rdbsy",
-                    description: Some("Data 1 read busy."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -1023,7 +933,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Hdpos",
+            name: "Hdposfmt",
             description: None,
             bit_size: 2,
             variants: &[

@@ -746,7 +746,7 @@
             "kernel_clock": "HCLK1",
             "enable": {
               "register": "AHBENR",
-              "field": "DMAEN"
+              "field": "DMA1EN"
             }
           },
           "interrupts": [
@@ -2420,10 +2420,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART2SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART2EN"
@@ -2519,10 +2516,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART3SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART3EN"

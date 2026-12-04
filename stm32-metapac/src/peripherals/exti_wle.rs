@@ -49,10 +49,10 @@ impl Exti {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 16usize) as _) }
     }
-    #[doc = "Event mask register"]
+    #[doc = "Event mask register. Only EMR1 exists on STM32WLE (no EMR2)."]
     #[inline(always)]
     pub const fn emr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 1usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize + n * 16usize) as _) }
     }
 }

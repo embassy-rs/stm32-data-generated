@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Delay Block for specified pheripheral"]
+#[doc = "Delay block"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Dlyb {
     ptr: *mut u8,
@@ -48,14 +48,14 @@ pub mod regs {
         pub const fn set_sel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
-        #[doc = "Delay Defines the delay of a Unit delay cell."]
+        #[doc = "Delay of a unit delay cell."]
         #[must_use]
         #[inline(always)]
         pub const fn unit(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x7f;
             val as u8
         }
-        #[doc = "Delay Defines the delay of a Unit delay cell."]
+        #[doc = "Delay of a unit delay cell."]
         #[inline(always)]
         pub const fn set_unit(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);

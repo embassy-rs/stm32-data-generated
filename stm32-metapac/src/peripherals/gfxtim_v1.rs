@@ -36,7 +36,7 @@ impl Gfxtim {
     }
     #[doc = "GFXTIM timers disable register."]
     #[inline(always)]
-    pub const fn tdr(self) -> crate::common::Reg<regs::Tdr, crate::common::RW> {
+    pub const fn tdr(self) -> crate::common::Reg<regs::Tdr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "GFXTIM events control register."]
@@ -56,12 +56,12 @@ impl Gfxtim {
     }
     #[doc = "GFXTIM interrupt status register."]
     #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[doc = "GFXTIM interrupt clear register."]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
     #[doc = "GFXTIM interrupt enable register."]
@@ -71,7 +71,7 @@ impl Gfxtim {
     }
     #[doc = "GFXTIM timers status register."]
     #[inline(always)]
-    pub const fn tsr(self) -> crate::common::Reg<regs::Tsr, crate::common::RW> {
+    pub const fn tsr(self) -> crate::common::Reg<regs::Tsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
     #[doc = "GFXTIM line clock counter reload register."]
@@ -86,7 +86,7 @@ impl Gfxtim {
     }
     #[doc = "GFXTIM absolute time register."]
     #[inline(always)]
-    pub const fn atr(self) -> crate::common::Reg<regs::Atr, crate::common::RW> {
+    pub const fn atr(self) -> crate::common::Reg<regs::Atr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
     #[doc = "GFXTIM absolute frame counter register."]
@@ -104,39 +104,27 @@ impl Gfxtim {
     pub const fn afcc1r(self) -> crate::common::Reg<regs::Afcc1r, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "GFXTIM absolute line counter compare 1 register."]
+    #[doc = "GFXTIM absolute line counter compare x register."]
     #[inline(always)]
-    pub const fn alcc1r(self) -> crate::common::Reg<regs::Alcc1r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
+    pub const fn alccr(self, n: usize) -> crate::common::Reg<regs::Alccr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize + n * 4usize) as _) }
     }
-    #[doc = "GFXTIM absolute line counter compare 2 register."]
+    #[doc = "GFXTIM relative frame counter x register."]
     #[inline(always)]
-    pub const fn alcc2r(self) -> crate::common::Reg<regs::Alcc2r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
+    pub const fn rfcr(self, n: usize) -> crate::common::Reg<regs::Rfcr, crate::common::R> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 8usize) as _) }
     }
-    #[doc = "GFXTIM relative frame counter 1 register."]
+    #[doc = "GFXTIM relative frame counter x reload register."]
     #[inline(always)]
-    pub const fn rfc1r(self) -> crate::common::Reg<regs::Rfc1r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
-    }
-    #[doc = "GFXTIM relative frame counter 1 reload register."]
-    #[inline(always)]
-    pub const fn rfc1rr(self) -> crate::common::Reg<regs::Rfc1rr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
-    }
-    #[doc = "GFXTIM relative frame counter 2 register."]
-    #[inline(always)]
-    pub const fn rfc2r(self) -> crate::common::Reg<regs::Rfc2r, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
-    }
-    #[doc = "GFXTIM relative frame counter 2 reload register."]
-    #[inline(always)]
-    pub const fn rfc2rr(self) -> crate::common::Reg<regs::Rfc2rr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
+    pub const fn rfcrr(self, n: usize) -> crate::common::Reg<regs::Rfcrr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize + n * 8usize) as _) }
     }
     #[doc = "GFXTIM watchdog counter register."]
     #[inline(always)]
-    pub const fn wdgcr(self) -> crate::common::Reg<regs::Wdgcr, crate::common::RW> {
+    pub const fn wdgcr(self) -> crate::common::Reg<regs::Wdgcr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa0usize) as _) }
     }
     #[doc = "GFXTIM watchdog reload register."]
@@ -223,76 +211,40 @@ pub mod regs {
             defmt::write!(f, "Afcr {{ frame: {=u32:?} }}", self.frame())
         }
     }
-    #[doc = "GFXTIM absolute line counter compare 1 register."]
+    #[doc = "GFXTIM absolute line counter compare x register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Alcc1r(pub u32);
-    impl Alcc1r {
-        #[doc = "line number Compare value 1 for the absolute line counter."]
+    pub struct Alccr(pub u32);
+    impl Alccr {
+        #[doc = "line number Compare value x for the absolute line counter."]
         #[must_use]
         #[inline(always)]
         pub const fn line(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "line number Compare value 1 for the absolute line counter."]
+        #[doc = "line number Compare value x for the absolute line counter."]
         #[inline(always)]
         pub const fn set_line(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
     }
-    impl Default for Alcc1r {
+    impl Default for Alccr {
         #[inline(always)]
-        fn default() -> Alcc1r {
-            Alcc1r(0)
+        fn default() -> Alccr {
+            Alccr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Alcc1r {
+    impl core::fmt::Debug for Alccr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Alcc1r").field("line", &self.line()).finish()
+            f.debug_struct("Alccr").field("line", &self.line()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Alcc1r {
+    impl defmt::Format for Alccr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Alcc1r {{ line: {=u16:?} }}", self.line())
-        }
-    }
-    #[doc = "GFXTIM absolute line counter compare 2 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Alcc2r(pub u32);
-    impl Alcc2r {
-        #[doc = "line number Compare value 2 for the absolute line counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn line(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "line number Compare value 2 for the absolute line counter."]
-        #[inline(always)]
-        pub const fn set_line(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-        }
-    }
-    impl Default for Alcc2r {
-        #[inline(always)]
-        fn default() -> Alcc2r {
-            Alcc2r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Alcc2r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Alcc2r").field("line", &self.line()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Alcc2r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Alcc2r {{ line: {=u16:?} }}", self.line())
+            defmt::write!(f, "Alccr {{ line: {=u16:?} }}", self.line())
         }
     }
     #[doc = "GFXTIM absolute line counter register."]
@@ -300,14 +252,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Alcr(pub u32);
     impl Alcr {
-        #[doc = "line number Current value of the absolute line counter. Note: This field can only be written when the absolute frame counter is disabled."]
+        #[doc = "line number Current value of the absolute line counter. Note: This field can only be written when the absolute line counter is disabled."]
         #[must_use]
         #[inline(always)]
         pub const fn line(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "line number Current value of the absolute line counter. Note: This field can only be written when the absolute frame counter is disabled."]
+        #[doc = "line number Current value of the absolute line counter. Note: This field can only be written when the absolute line counter is disabled."]
         #[inline(always)]
         pub const fn set_line(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
@@ -348,14 +300,14 @@ pub mod regs {
         pub const fn set_line(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "fame number Current value of the absolute frame counter."]
+        #[doc = "frame number Current value of the absolute frame counter."]
         #[must_use]
         #[inline(always)]
         pub const fn frame(&self) -> u32 {
             let val = (self.0 >> 12usize) & 0x000f_ffff;
             val as u32
         }
-        #[doc = "fame number Current value of the absolute frame counter."]
+        #[doc = "frame number Current value of the absolute frame counter."]
         #[inline(always)]
         pub const fn set_frame(&mut self, val: u32) {
             self.0 = (self.0 & !(0x000f_ffff << 12usize)) | (((val as u32) & 0x000f_ffff) << 12usize);
@@ -476,14 +428,14 @@ pub mod regs {
         pub const fn set_fccfr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "frame- -clock counter hardware reload source This field configures the hardware reload source for the frame- -clock counter."]
+        #[doc = "frame-clock counter hardware reload source This field configures the hardware reload source for the frame-clock counter."]
         #[must_use]
         #[inline(always)]
         pub const fn fcchrs(&self) -> super::vals::Fcchrs {
             let val = (self.0 >> 28usize) & 0x07;
             super::vals::Fcchrs::from_bits(val as u8)
         }
-        #[doc = "frame- -clock counter hardware reload source This field configures the hardware reload source for the frame- -clock counter."]
+        #[doc = "frame-clock counter hardware reload source This field configures the hardware reload source for the frame-clock counter."]
         #[inline(always)]
         pub const fn set_fcchrs(&mut self, val: super::vals::Fcchrs) {
             self.0 = (self.0 & !(0x07 << 28usize)) | (((val.to_bits() as u32) & 0x07) << 28usize);
@@ -630,53 +582,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Evcr(pub u32);
     impl Evcr {
-        #[doc = "event 1 enable This bit enables the complex event 1 generation."]
+        #[doc = "event x enable This bit enables the complex event x generation."]
         #[must_use]
         #[inline(always)]
-        pub const fn ev1en(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn even(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "event 1 enable This bit enables the complex event 1 generation."]
+        #[doc = "event x enable This bit enables the complex event x generation."]
         #[inline(always)]
-        pub const fn set_ev1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "event 2 enable This bit enables the complex event 2 generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev2en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 2 enable This bit enables the complex event 2 generation."]
-        #[inline(always)]
-        pub const fn set_ev2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "event 3 enable This bit enables the complex event 3 generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev3en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 3 enable This bit enables the complex event 3 generation."]
-        #[inline(always)]
-        pub const fn set_ev3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "event 4 enable This bit enables the complex event 4 generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev4en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 4 enable This bit enables the complex event 4 generation."]
-        #[inline(always)]
-        pub const fn set_ev4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_even(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Evcr {
@@ -689,10 +609,10 @@ pub mod regs {
     impl core::fmt::Debug for Evcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Evcr")
-                .field("ev1en", &self.ev1en())
-                .field("ev2en", &self.ev2en())
-                .field("ev3en", &self.ev3en())
-                .field("ev4en", &self.ev4en())
+                .field("even[0]", &self.even(0usize))
+                .field("even[1]", &self.even(1usize))
+                .field("even[2]", &self.even(2usize))
+                .field("even[3]", &self.even(3usize))
                 .finish()
         }
     }
@@ -701,11 +621,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Evcr {{ ev1en: {=bool:?}, ev2en: {=bool:?}, ev3en: {=bool:?}, ev4en: {=bool:?} }}",
-                self.ev1en(),
-                self.ev2en(),
-                self.ev3en(),
-                self.ev4en()
+                "Evcr {{ even[0]: {=bool:?}, even[1]: {=bool:?}, even[2]: {=bool:?}, even[3]: {=bool:?} }}",
+                self.even(0usize),
+                self.even(1usize),
+                self.even(2usize),
+                self.even(3usize)
             )
         }
     }
@@ -714,101 +634,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Evsr(pub u32);
     impl Evsr {
-        #[doc = "line-event selection 1 This field defines the line-event selection for complex event 1 generation. others: reserved."]
+        #[doc = "line-event selection x This field defines the line-event selection for complex event x generation."]
         #[must_use]
         #[inline(always)]
-        pub const fn les1(&self) -> super::vals::Les1 {
-            let val = (self.0 >> 0usize) & 0x07;
-            super::vals::Les1::from_bits(val as u8)
+        pub const fn les(&self, n: usize) -> super::vals::Les {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x07;
+            super::vals::Les::from_bits(val as u8)
         }
-        #[doc = "line-event selection 1 This field defines the line-event selection for complex event 1 generation. others: reserved."]
+        #[doc = "line-event selection x This field defines the line-event selection for complex event x generation."]
         #[inline(always)]
-        pub const fn set_les1(&mut self, val: super::vals::Les1) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        pub const fn set_les(&mut self, n: usize, val: super::vals::Les) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
         }
-        #[doc = "frame-event selection 1 This field defines the frame-event selection for complex event 1 generation. others: reserved."]
+        #[doc = "frame-event selection x This field defines the frame-event selection for complex event x generation."]
         #[must_use]
         #[inline(always)]
-        pub const fn fes1(&self) -> super::vals::Fes1 {
-            let val = (self.0 >> 4usize) & 0x07;
-            super::vals::Fes1::from_bits(val as u8)
+        pub const fn fes(&self, n: usize) -> super::vals::Fes {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x07;
+            super::vals::Fes::from_bits(val as u8)
         }
-        #[doc = "frame-event selection 1 This field defines the frame-event selection for complex event 1 generation. others: reserved."]
+        #[doc = "frame-event selection x This field defines the frame-event selection for complex event x generation."]
         #[inline(always)]
-        pub const fn set_fes1(&mut self, val: super::vals::Fes1) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
-        }
-        #[doc = "line-event selection 2 This field defines the line-event selection for complex event 2 generation. others: reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn les2(&self) -> super::vals::Les2 {
-            let val = (self.0 >> 8usize) & 0x07;
-            super::vals::Les2::from_bits(val as u8)
-        }
-        #[doc = "line-event selection 2 This field defines the line-event selection for complex event 2 generation. others: reserved."]
-        #[inline(always)]
-        pub const fn set_les2(&mut self, val: super::vals::Les2) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
-        }
-        #[doc = "frame-event selection 2 This field defines the frame-event selection for complex event 2 generation. others: reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fes2(&self) -> super::vals::Fes2 {
-            let val = (self.0 >> 12usize) & 0x07;
-            super::vals::Fes2::from_bits(val as u8)
-        }
-        #[doc = "frame-event selection 2 This field defines the frame-event selection for complex event 2 generation. others: reserved."]
-        #[inline(always)]
-        pub const fn set_fes2(&mut self, val: super::vals::Fes2) {
-            self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
-        }
-        #[doc = "line-event selection 3 This field defines the line-event selection for complex event 3 generation. others: reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn les3(&self) -> super::vals::Les3 {
-            let val = (self.0 >> 16usize) & 0x07;
-            super::vals::Les3::from_bits(val as u8)
-        }
-        #[doc = "line-event selection 3 This field defines the line-event selection for complex event 3 generation. others: reserved."]
-        #[inline(always)]
-        pub const fn set_les3(&mut self, val: super::vals::Les3) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
-        }
-        #[doc = "frame-event selection 3 This field defines the frame-event selection for complex event 3 generation. others: reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fes3(&self) -> super::vals::Fes3 {
-            let val = (self.0 >> 20usize) & 0x07;
-            super::vals::Fes3::from_bits(val as u8)
-        }
-        #[doc = "frame-event selection 3 This field defines the frame-event selection for complex event 3 generation. others: reserved."]
-        #[inline(always)]
-        pub const fn set_fes3(&mut self, val: super::vals::Fes3) {
-            self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
-        }
-        #[doc = "line-event selection 4 This field defines the line-event selection for complex event 4 generation. others: Reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn les4(&self) -> super::vals::Les4 {
-            let val = (self.0 >> 24usize) & 0x07;
-            super::vals::Les4::from_bits(val as u8)
-        }
-        #[doc = "line-event selection 4 This field defines the line-event selection for complex event 4 generation. others: Reserved."]
-        #[inline(always)]
-        pub const fn set_les4(&mut self, val: super::vals::Les4) {
-            self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
-        }
-        #[doc = "frame-event selection 4 This field defines the frame-event selection for complex event 4 generation. others: reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fes4(&self) -> super::vals::Fes4 {
-            let val = (self.0 >> 28usize) & 0x07;
-            super::vals::Fes4::from_bits(val as u8)
-        }
-        #[doc = "frame-event selection 4 This field defines the frame-event selection for complex event 4 generation. others: reserved."]
-        #[inline(always)]
-        pub const fn set_fes4(&mut self, val: super::vals::Fes4) {
-            self.0 = (self.0 & !(0x07 << 28usize)) | (((val.to_bits() as u32) & 0x07) << 28usize);
+        pub const fn set_fes(&mut self, n: usize, val: super::vals::Fes) {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 8usize;
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
         }
     }
     impl Default for Evsr {
@@ -821,14 +677,14 @@ pub mod regs {
     impl core::fmt::Debug for Evsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Evsr")
-                .field("les1", &self.les1())
-                .field("fes1", &self.fes1())
-                .field("les2", &self.les2())
-                .field("fes2", &self.fes2())
-                .field("les3", &self.les3())
-                .field("fes3", &self.fes3())
-                .field("les4", &self.les4())
-                .field("fes4", &self.fes4())
+                .field("les[0]", &self.les(0usize))
+                .field("les[1]", &self.les(1usize))
+                .field("les[2]", &self.les(2usize))
+                .field("les[3]", &self.les(3usize))
+                .field("fes[0]", &self.fes(0usize))
+                .field("fes[1]", &self.fes(1usize))
+                .field("fes[2]", &self.fes(2usize))
+                .field("fes[3]", &self.fes(3usize))
                 .finish()
         }
     }
@@ -837,15 +693,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Evsr {{ les1: {:?}, fes1: {:?}, les2: {:?}, fes2: {:?}, les3: {:?}, fes3: {:?}, les4: {:?}, fes4: {:?} }}",
-                self.les1(),
-                self.fes1(),
-                self.les2(),
-                self.fes2(),
-                self.les3(),
-                self.fes3(),
-                self.les4(),
-                self.fes4()
+                "Evsr {{ les[0]: {:?}, les[1]: {:?}, les[2]: {:?}, les[3]: {:?}, fes[0]: {:?}, fes[1]: {:?}, fes[2]: {:?}, fes[3]: {:?} }}",
+                self.les(0usize),
+                self.les(1usize),
+                self.les(2usize),
+                self.les(3usize),
+                self.fes(0usize),
+                self.fes(1usize),
+                self.fes(2usize),
+                self.fes(3usize)
             )
         }
     }
@@ -890,170 +746,128 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Icr(pub u32);
     impl Icr {
-        #[doc = "clear absolute frame counter overflow flag This bit clears AFCOF in GXTIM_ISR."]
+        #[doc = "clear absolute frame counter overflow flag This bit clears AFCOF in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
         pub const fn cafcof(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "clear absolute frame counter overflow flag This bit clears AFCOF in GXTIM_ISR."]
+        #[doc = "clear absolute frame counter overflow flag This bit clears AFCOF in GFXTIM_ISR."]
         #[inline(always)]
         pub const fn set_cafcof(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "clear absolute line counter overflow flag This bit clears ALCOF in GXTIM_ISR."]
+        #[doc = "clear absolute line counter overflow flag This bit clears ALCOF in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
         pub const fn calcof(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "clear absolute line counter overflow flag This bit clears ALCOF in GXTIM_ISR."]
+        #[doc = "clear absolute line counter overflow flag This bit clears ALCOF in GFXTIM_ISR."]
         #[inline(always)]
         pub const fn set_calcof(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "clear tearing-effect flag This bit clears TEF in GXTIM_ISR."]
+        #[doc = "clear tearing-effect flag This bit clears TEF in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
         pub const fn ctef(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "clear tearing-effect flag This bit clears TEF in GXTIM_ISR."]
+        #[doc = "clear tearing-effect flag This bit clears TEF in GFXTIM_ISR."]
         #[inline(always)]
         pub const fn set_ctef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "clear absolute frame counter compare 1 flag This bit clears AFCC1F in GXTIM_ISR."]
+        #[doc = "clear absolute frame counter compare 1 flag This bit clears AFCC1F in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
         pub const fn cafcc1f(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "clear absolute frame counter compare 1 flag This bit clears AFCC1F in GXTIM_ISR."]
+        #[doc = "clear absolute frame counter compare 1 flag This bit clears AFCC1F in GFXTIM_ISR."]
         #[inline(always)]
         pub const fn set_cafcc1f(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "clear absolute line counter compare 1 flag This bit clears ALCC1F in GXTIM_ISR."]
+        #[doc = "clear absolute line counter compare x flag This bit clears ALCCF\\[x\\]
+in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
-        pub const fn calcc1f(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn calccf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "clear absolute line counter compare 1 flag This bit clears ALCC1F in GXTIM_ISR."]
+        #[doc = "clear absolute line counter compare x flag This bit clears ALCCF\\[x\\]
+in GFXTIM_ISR."]
         #[inline(always)]
-        pub const fn set_calcc1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_calccf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "clear absolute line counter compare 2 flag This bit clears ALCC2F in GXTIM_ISR."]
+        #[doc = "clear relative frame counter x reload flag This bit clears RFCRF\\[x\\]
+in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
-        pub const fn calcc2f(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn crfcrf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "clear absolute line counter compare 2 flag This bit clears ALCC2F in GXTIM_ISR."]
+        #[doc = "clear relative frame counter x reload flag This bit clears RFCRF\\[x\\]
+in GFXTIM_ISR."]
         #[inline(always)]
-        pub const fn set_calcc2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_crfcrf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "clear relative frame counter 1 reload flag This bit clears RFC1RF in GXTIM_ISR."]
+        #[doc = "clear event x flag This bit clears EVF\\[x\\]
+in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
-        pub const fn crfc1rf(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
+        pub const fn cevf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "clear relative frame counter 1 reload flag This bit clears RFC1RF in GXTIM_ISR."]
+        #[doc = "clear event x flag This bit clears EVF\\[x\\]
+in GFXTIM_ISR."]
         #[inline(always)]
-        pub const fn set_crfc1rf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        pub const fn set_cevf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "clear relative frame counter 2 reload flag This bit clears RFC2RF in GXFXTIM_ISR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn crfc2rf(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "clear relative frame counter 2 reload flag This bit clears RFC2RF in GXFXTIM_ISR."]
-        #[inline(always)]
-        pub const fn set_crfc2rf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "clear event 1 flag This bit EV1F in GXFXTIM_ISR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cev1f(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "clear event 1 flag This bit EV1F in GXFXTIM_ISR."]
-        #[inline(always)]
-        pub const fn set_cev1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "clear event 2 flag This bit clears EV2F in GXFXTIM_ISR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cev2f(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "clear event 2 flag This bit clears EV2F in GXFXTIM_ISR."]
-        #[inline(always)]
-        pub const fn set_cev2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "clear event 3 flag This bit clears EV3F in GXFXTIM_ISR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cev3f(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "clear event 3 flag This bit clears EV3F in GXFXTIM_ISR."]
-        #[inline(always)]
-        pub const fn set_cev3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "clear event 4 flag This bit clears EV4F in GXFXTIM_ISR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cev4f(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "clear event 4 flag This bit clears EV4F in GXFXTIM_ISR."]
-        #[inline(always)]
-        pub const fn set_cev4f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "clear watchdog alarm flag This bit clears WDGAF in GXFXTIM_ISR."]
+        #[doc = "clear watchdog alarm flag This bit clears WDGAF in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
         pub const fn cwdgaf(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "clear watchdog alarm flag This bit clears WDGAF in GXFXTIM_ISR."]
+        #[doc = "clear watchdog alarm flag This bit clears WDGAF in GFXTIM_ISR."]
         #[inline(always)]
         pub const fn set_cwdgaf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "clear watchdog pre-alarm flag This bit clears WDGPF in GXFXTIM_ISR."]
+        #[doc = "clear watchdog pre-alarm flag This bit clears WDGPF in GFXTIM_ISR."]
         #[must_use]
         #[inline(always)]
         pub const fn cwdgpf(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "clear watchdog pre-alarm flag This bit clears WDGPF in GXFXTIM_ISR."]
+        #[doc = "clear watchdog pre-alarm flag This bit clears WDGPF in GFXTIM_ISR."]
         #[inline(always)]
         pub const fn set_cwdgpf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
@@ -1073,14 +887,14 @@ pub mod regs {
                 .field("calcof", &self.calcof())
                 .field("ctef", &self.ctef())
                 .field("cafcc1f", &self.cafcc1f())
-                .field("calcc1f", &self.calcc1f())
-                .field("calcc2f", &self.calcc2f())
-                .field("crfc1rf", &self.crfc1rf())
-                .field("crfc2rf", &self.crfc2rf())
-                .field("cev1f", &self.cev1f())
-                .field("cev2f", &self.cev2f())
-                .field("cev3f", &self.cev3f())
-                .field("cev4f", &self.cev4f())
+                .field("calccf[0]", &self.calccf(0usize))
+                .field("calccf[1]", &self.calccf(1usize))
+                .field("crfcrf[0]", &self.crfcrf(0usize))
+                .field("crfcrf[1]", &self.crfcrf(1usize))
+                .field("cevf[0]", &self.cevf(0usize))
+                .field("cevf[1]", &self.cevf(1usize))
+                .field("cevf[2]", &self.cevf(2usize))
+                .field("cevf[3]", &self.cevf(3usize))
                 .field("cwdgaf", &self.cwdgaf())
                 .field("cwdgpf", &self.cwdgpf())
                 .finish()
@@ -1091,19 +905,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icr {{ cafcof: {=bool:?}, calcof: {=bool:?}, ctef: {=bool:?}, cafcc1f: {=bool:?}, calcc1f: {=bool:?}, calcc2f: {=bool:?}, crfc1rf: {=bool:?}, crfc2rf: {=bool:?}, cev1f: {=bool:?}, cev2f: {=bool:?}, cev3f: {=bool:?}, cev4f: {=bool:?}, cwdgaf: {=bool:?}, cwdgpf: {=bool:?} }}",
+                "Icr {{ cafcof: {=bool:?}, calcof: {=bool:?}, ctef: {=bool:?}, cafcc1f: {=bool:?}, calccf[0]: {=bool:?}, calccf[1]: {=bool:?}, crfcrf[0]: {=bool:?}, crfcrf[1]: {=bool:?}, cevf[0]: {=bool:?}, cevf[1]: {=bool:?}, cevf[2]: {=bool:?}, cevf[3]: {=bool:?}, cwdgaf: {=bool:?}, cwdgpf: {=bool:?} }}",
                 self.cafcof(),
                 self.calcof(),
                 self.ctef(),
                 self.cafcc1f(),
-                self.calcc1f(),
-                self.calcc2f(),
-                self.crfc1rf(),
-                self.crfc2rf(),
-                self.cev1f(),
-                self.cev2f(),
-                self.cev3f(),
-                self.cev4f(),
+                self.calccf(0usize),
+                self.calccf(1usize),
+                self.crfcrf(0usize),
+                self.crfcrf(1usize),
+                self.cevf(0usize),
+                self.cevf(1usize),
+                self.cevf(2usize),
+                self.cevf(3usize),
                 self.cwdgaf(),
                 self.cwdgpf()
             )
@@ -1162,101 +976,53 @@ pub mod regs {
         pub const fn set_afcc1ie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "absolute line counter compare 1 interrupt enable This bit enables the absolute line counter compare 1 interrupt generation."]
+        #[doc = "absolute line counter compare x interrupt enable This bit enables the absolute line counter compare x interrupt generation."]
         #[must_use]
         #[inline(always)]
-        pub const fn alcc1ie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn alccie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "absolute line counter compare 1 interrupt enable This bit enables the absolute line counter compare 1 interrupt generation."]
+        #[doc = "absolute line counter compare x interrupt enable This bit enables the absolute line counter compare x interrupt generation."]
         #[inline(always)]
-        pub const fn set_alcc1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_alccie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "absolute line counter compare 2 interrupt enable This bit enables the absolute line counter compare 2 interrupt generation."]
+        #[doc = "relative frame counter x reload interrupt enable This bit enables the relative frame counter x reload interrupt generation."]
         #[must_use]
         #[inline(always)]
-        pub const fn alcc2ie(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn rfcrie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "absolute line counter compare 2 interrupt enable This bit enables the absolute line counter compare 2 interrupt generation."]
+        #[doc = "relative frame counter x reload interrupt enable This bit enables the relative frame counter x reload interrupt generation."]
         #[inline(always)]
-        pub const fn set_alcc2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_rfcrie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "relative frame counter 1 reload interrupt enable This bit enables the relative frame counter 1 reload interrupt generation."]
+        #[doc = "event x interrupt enable This bit enables the complex event x interrupt generation."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfc1rie(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
+        pub const fn evie(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "relative frame counter 1 reload interrupt enable This bit enables the relative frame counter 1 reload interrupt generation."]
+        #[doc = "event x interrupt enable This bit enables the complex event x interrupt generation."]
         #[inline(always)]
-        pub const fn set_rfc1rie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "relative frame counter 2 reload interrupt enable This bit enables the relative frame counter 2 reload interrupt generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rfc2rie(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "relative frame counter 2 reload interrupt enable This bit enables the relative frame counter 2 reload interrupt generation."]
-        #[inline(always)]
-        pub const fn set_rfc2rie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "event 1 interrupt enable This bit enables the complex event 1 interrupt generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev1ie(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 1 interrupt enable This bit enables the complex event 1 interrupt generation."]
-        #[inline(always)]
-        pub const fn set_ev1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "event 2 interrupt enable This bit enables the complex event 2 interrupt generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev2ie(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 2 interrupt enable This bit enables the complex event 2 interrupt generation."]
-        #[inline(always)]
-        pub const fn set_ev2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "event 3 interrupt enable This bit enables the complex event 3 interrupt generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev3ie(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 3 interrupt enable This bit enables the complex event 3 interrupt generation."]
-        #[inline(always)]
-        pub const fn set_ev3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "event 4 interrupt enable This bit enables the complex event 4 interrupt generation."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev4ie(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 4 interrupt enable This bit enables the complex event 4 interrupt generation."]
-        #[inline(always)]
-        pub const fn set_ev4ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_evie(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "watchdog alarm interrupt enable This bit enables the watchdog alarm interrupt generation."]
         #[must_use]
@@ -1297,14 +1063,14 @@ pub mod regs {
                 .field("alcoie", &self.alcoie())
                 .field("teie", &self.teie())
                 .field("afcc1ie", &self.afcc1ie())
-                .field("alcc1ie", &self.alcc1ie())
-                .field("alcc2ie", &self.alcc2ie())
-                .field("rfc1rie", &self.rfc1rie())
-                .field("rfc2rie", &self.rfc2rie())
-                .field("ev1ie", &self.ev1ie())
-                .field("ev2ie", &self.ev2ie())
-                .field("ev3ie", &self.ev3ie())
-                .field("ev4ie", &self.ev4ie())
+                .field("alccie[0]", &self.alccie(0usize))
+                .field("alccie[1]", &self.alccie(1usize))
+                .field("rfcrie[0]", &self.rfcrie(0usize))
+                .field("rfcrie[1]", &self.rfcrie(1usize))
+                .field("evie[0]", &self.evie(0usize))
+                .field("evie[1]", &self.evie(1usize))
+                .field("evie[2]", &self.evie(2usize))
+                .field("evie[3]", &self.evie(3usize))
                 .field("wdgaie", &self.wdgaie())
                 .field("wdgpie", &self.wdgpie())
                 .finish()
@@ -1315,19 +1081,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ier {{ afcoie: {=bool:?}, alcoie: {=bool:?}, teie: {=bool:?}, afcc1ie: {=bool:?}, alcc1ie: {=bool:?}, alcc2ie: {=bool:?}, rfc1rie: {=bool:?}, rfc2rie: {=bool:?}, ev1ie: {=bool:?}, ev2ie: {=bool:?}, ev3ie: {=bool:?}, ev4ie: {=bool:?}, wdgaie: {=bool:?}, wdgpie: {=bool:?} }}",
+                "Ier {{ afcoie: {=bool:?}, alcoie: {=bool:?}, teie: {=bool:?}, afcc1ie: {=bool:?}, alccie[0]: {=bool:?}, alccie[1]: {=bool:?}, rfcrie[0]: {=bool:?}, rfcrie[1]: {=bool:?}, evie[0]: {=bool:?}, evie[1]: {=bool:?}, evie[2]: {=bool:?}, evie[3]: {=bool:?}, wdgaie: {=bool:?}, wdgpie: {=bool:?} }}",
                 self.afcoie(),
                 self.alcoie(),
                 self.teie(),
                 self.afcc1ie(),
-                self.alcc1ie(),
-                self.alcc2ie(),
-                self.rfc1rie(),
-                self.rfc2rie(),
-                self.ev1ie(),
-                self.ev2ie(),
-                self.ev3ie(),
-                self.ev4ie(),
+                self.alccie(0usize),
+                self.alccie(1usize),
+                self.rfcrie(0usize),
+                self.rfcrie(1usize),
+                self.evie(0usize),
+                self.evie(1usize),
+                self.evie(2usize),
+                self.evie(3usize),
                 self.wdgaie(),
                 self.wdgpie()
             )
@@ -1386,101 +1152,53 @@ pub mod regs {
         pub const fn set_afcc1f(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "absolute line counter compare 1 flag This bit indicates match on compare 1 of the absolute line counter."]
+        #[doc = "absolute line counter compare x flag This bit indicates match on compare x of the absolute line counter."]
         #[must_use]
         #[inline(always)]
-        pub const fn alcc1f(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn alccf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "absolute line counter compare 1 flag This bit indicates match on compare 1 of the absolute line counter."]
+        #[doc = "absolute line counter compare x flag This bit indicates match on compare x of the absolute line counter."]
         #[inline(always)]
-        pub const fn set_alcc1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_alccf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "absolute line counter compare 2 flag This bit indicates match on compare 2 of the absolute line counter."]
+        #[doc = "relative frame counter x reload flag This bit indicates relative frame counter x has been reloaded."]
         #[must_use]
         #[inline(always)]
-        pub const fn alcc2f(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn rfcrf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "absolute line counter compare 2 flag This bit indicates match on compare 2 of the absolute line counter."]
+        #[doc = "relative frame counter x reload flag This bit indicates relative frame counter x has been reloaded."]
         #[inline(always)]
-        pub const fn set_alcc2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_rfcrf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 12usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "relative frame counter 1 reload flag This bit indicates relative frame counter 1 has been reloaded."]
+        #[doc = "event x flag This bit indicates a complex event x occurred."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfc1rf(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
+        pub const fn evf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "relative frame counter 1 reload flag This bit indicates relative frame counter 1 has been reloaded."]
+        #[doc = "event x flag This bit indicates a complex event x occurred."]
         #[inline(always)]
-        pub const fn set_rfc1rf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "relative frame counter 2 reload flag This bit indicates relative frame counter 2 has been reloaded."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rfc2rf(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "relative frame counter 2 reload flag This bit indicates relative frame counter 2 has been reloaded."]
-        #[inline(always)]
-        pub const fn set_rfc2rf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "event 1 flag This bit indicates a complex event 1 occurred."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev1f(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 1 flag This bit indicates a complex event 1 occurred."]
-        #[inline(always)]
-        pub const fn set_ev1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "event 2 flag This bit indicates a complex event 2 occurred."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev2f(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 2 flag This bit indicates a complex event 2 occurred."]
-        #[inline(always)]
-        pub const fn set_ev2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "event 3 flag This bit indicates a complex event 3 occurred."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev3f(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 3 flag This bit indicates a complex event 3 occurred."]
-        #[inline(always)]
-        pub const fn set_ev3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "event 4 flag This bit indicates a complex event 4 occurred."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ev4f(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "event 4 flag This bit indicates a complex event 4 occurred."]
-        #[inline(always)]
-        pub const fn set_ev4f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_evf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "watchdog alarm flag This bit indicates that a graphic watchdog alarm occurred."]
         #[must_use]
@@ -1521,14 +1239,14 @@ pub mod regs {
                 .field("alcof", &self.alcof())
                 .field("tef", &self.tef())
                 .field("afcc1f", &self.afcc1f())
-                .field("alcc1f", &self.alcc1f())
-                .field("alcc2f", &self.alcc2f())
-                .field("rfc1rf", &self.rfc1rf())
-                .field("rfc2rf", &self.rfc2rf())
-                .field("ev1f", &self.ev1f())
-                .field("ev2f", &self.ev2f())
-                .field("ev3f", &self.ev3f())
-                .field("ev4f", &self.ev4f())
+                .field("alccf[0]", &self.alccf(0usize))
+                .field("alccf[1]", &self.alccf(1usize))
+                .field("rfcrf[0]", &self.rfcrf(0usize))
+                .field("rfcrf[1]", &self.rfcrf(1usize))
+                .field("evf[0]", &self.evf(0usize))
+                .field("evf[1]", &self.evf(1usize))
+                .field("evf[2]", &self.evf(2usize))
+                .field("evf[3]", &self.evf(3usize))
                 .field("wdgaf", &self.wdgaf())
                 .field("wdgpf", &self.wdgpf())
                 .finish()
@@ -1539,19 +1257,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Isr {{ afcof: {=bool:?}, alcof: {=bool:?}, tef: {=bool:?}, afcc1f: {=bool:?}, alcc1f: {=bool:?}, alcc2f: {=bool:?}, rfc1rf: {=bool:?}, rfc2rf: {=bool:?}, ev1f: {=bool:?}, ev2f: {=bool:?}, ev3f: {=bool:?}, ev4f: {=bool:?}, wdgaf: {=bool:?}, wdgpf: {=bool:?} }}",
+                "Isr {{ afcof: {=bool:?}, alcof: {=bool:?}, tef: {=bool:?}, afcc1f: {=bool:?}, alccf[0]: {=bool:?}, alccf[1]: {=bool:?}, rfcrf[0]: {=bool:?}, rfcrf[1]: {=bool:?}, evf[0]: {=bool:?}, evf[1]: {=bool:?}, evf[2]: {=bool:?}, evf[3]: {=bool:?}, wdgaf: {=bool:?}, wdgpf: {=bool:?} }}",
                 self.afcof(),
                 self.alcof(),
                 self.tef(),
                 self.afcc1f(),
-                self.alcc1f(),
-                self.alcc2f(),
-                self.rfc1rf(),
-                self.rfc2rf(),
-                self.ev1f(),
-                self.ev2f(),
-                self.ev3f(),
-                self.ev4f(),
+                self.alccf(0usize),
+                self.alccf(1usize),
+                self.rfcrf(0usize),
+                self.rfcrf(1usize),
+                self.evf(0usize),
+                self.evf(1usize),
+                self.evf(2usize),
+                self.evf(3usize),
                 self.wdgaf(),
                 self.wdgpf()
             )
@@ -1593,148 +1311,76 @@ pub mod regs {
             defmt::write!(f, "Lccrr {{ reload: {=u32:?} }}", self.reload())
         }
     }
-    #[doc = "GFXTIM relative frame counter 1 register."]
+    #[doc = "GFXTIM relative frame counter x register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Rfc1r(pub u32);
-    impl Rfc1r {
-        #[doc = "frame number Current value of the relative frame counter 1."]
+    pub struct Rfcr(pub u32);
+    impl Rfcr {
+        #[doc = "frame number Current value of the relative frame counter x."]
         #[must_use]
         #[inline(always)]
         pub const fn frame(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "frame number Current value of the relative frame counter 1."]
+        #[doc = "frame number Current value of the relative frame counter x."]
         #[inline(always)]
         pub const fn set_frame(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
     }
-    impl Default for Rfc1r {
+    impl Default for Rfcr {
         #[inline(always)]
-        fn default() -> Rfc1r {
-            Rfc1r(0)
+        fn default() -> Rfcr {
+            Rfcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Rfc1r {
+    impl core::fmt::Debug for Rfcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Rfc1r").field("frame", &self.frame()).finish()
+            f.debug_struct("Rfcr").field("frame", &self.frame()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Rfc1r {
+    impl defmt::Format for Rfcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Rfc1r {{ frame: {=u16:?} }}", self.frame())
+            defmt::write!(f, "Rfcr {{ frame: {=u16:?} }}", self.frame())
         }
     }
-    #[doc = "GFXTIM relative frame counter 1 reload register."]
+    #[doc = "GFXTIM relative frame counter x reload register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Rfc1rr(pub u32);
-    impl Rfc1rr {
-        #[doc = "frame reload value Reload value for the relative frame counter 1."]
+    pub struct Rfcrr(pub u32);
+    impl Rfcrr {
+        #[doc = "frame reload value Reload value for the relative frame counter x."]
         #[must_use]
         #[inline(always)]
         pub const fn frame(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "frame reload value Reload value for the relative frame counter 1."]
+        #[doc = "frame reload value Reload value for the relative frame counter x."]
         #[inline(always)]
         pub const fn set_frame(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
     }
-    impl Default for Rfc1rr {
+    impl Default for Rfcrr {
         #[inline(always)]
-        fn default() -> Rfc1rr {
-            Rfc1rr(0)
+        fn default() -> Rfcrr {
+            Rfcrr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Rfc1rr {
+    impl core::fmt::Debug for Rfcrr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Rfc1rr").field("frame", &self.frame()).finish()
+            f.debug_struct("Rfcrr").field("frame", &self.frame()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Rfc1rr {
+    impl defmt::Format for Rfcrr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Rfc1rr {{ frame: {=u16:?} }}", self.frame())
-        }
-    }
-    #[doc = "GFXTIM relative frame counter 2 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Rfc2r(pub u32);
-    impl Rfc2r {
-        #[doc = "frame number Current value of the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn frame(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "frame number Current value of the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_frame(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-        }
-    }
-    impl Default for Rfc2r {
-        #[inline(always)]
-        fn default() -> Rfc2r {
-            Rfc2r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Rfc2r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Rfc2r").field("frame", &self.frame()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Rfc2r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Rfc2r {{ frame: {=u16:?} }}", self.frame())
-        }
-    }
-    #[doc = "GFXTIM relative frame counter 2 reload register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Rfc2rr(pub u32);
-    impl Rfc2rr {
-        #[doc = "frame reload value Reload value for the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn frame(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "frame reload value Reload value for the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_frame(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-        }
-    }
-    impl Default for Rfc2rr {
-        #[inline(always)]
-        fn default() -> Rfc2rr {
-            Rfc2rr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Rfc2rr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Rfc2rr").field("frame", &self.frame()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Rfc2rr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Rfc2rr {{ frame: {=u16:?} }}", self.frame())
+            defmt::write!(f, "Rfcrr {{ frame: {=u16:?} }}", self.frame())
         }
     }
     #[doc = "GFXTIM timers configuration register."]
@@ -1790,77 +1436,53 @@ pub mod regs {
         pub const fn set_falcr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "relative frame counter 1 enable This bit enables the relative frame counter 1."]
+        #[doc = "relative frame counter x enable This bit enables the relative frame counter x."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfc1en(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn rfcen(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "relative frame counter 1 enable This bit enables the relative frame counter 1."]
+        #[doc = "relative frame counter x enable This bit enables the relative frame counter x."]
         #[inline(always)]
-        pub const fn set_rfc1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        pub const fn set_rfcen(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "relative frame counter 1 continuous mode This bit enables the continuous mode of the relative frame counter 1."]
+        #[doc = "relative frame counter x continuous mode This bit enables the continuous mode of the relative frame counter x."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfc1cm(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
+        pub const fn rfccm(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 17usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "relative frame counter 1 continuous mode This bit enables the continuous mode of the relative frame counter 1."]
+        #[doc = "relative frame counter x continuous mode This bit enables the continuous mode of the relative frame counter x."]
         #[inline(always)]
-        pub const fn set_rfc1cm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        pub const fn set_rfccm(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 17usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "force relative frame counter 1 reload This bit forces the reload of the relative frame counter 1."]
+        #[doc = "force relative frame counter x reload This bit forces the reload of the relative frame counter x."]
         #[must_use]
         #[inline(always)]
-        pub const fn frfc1r(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
+        pub const fn frfcr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "force relative frame counter 1 reload This bit forces the reload of the relative frame counter 1."]
+        #[doc = "force relative frame counter x reload This bit forces the reload of the relative frame counter x."]
         #[inline(always)]
-        pub const fn set_frfc1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "relative frame counter 2 enable This bit enables the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rfc2en(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "relative frame counter 2 enable This bit enables the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_rfc2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "relative frame counter 2 continuous mode This bit enables the continuous mode of the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rfc2cm(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "relative frame counter 2 continuous mode This bit enables the continuous mode of the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_rfc2cm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "force relative frame counter 2 reload This bit forces the reload of the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn frfc2r(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "force relative frame counter 2 reload This bit forces the reload of the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_frfc2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        pub const fn set_frfcr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Tcr {
@@ -1877,12 +1499,12 @@ pub mod regs {
                 .field("fafcr", &self.fafcr())
                 .field("alcen", &self.alcen())
                 .field("falcr", &self.falcr())
-                .field("rfc1en", &self.rfc1en())
-                .field("rfc1cm", &self.rfc1cm())
-                .field("frfc1r", &self.frfc1r())
-                .field("rfc2en", &self.rfc2en())
-                .field("rfc2cm", &self.rfc2cm())
-                .field("frfc2r", &self.frfc2r())
+                .field("rfcen[0]", &self.rfcen(0usize))
+                .field("rfcen[1]", &self.rfcen(1usize))
+                .field("rfccm[0]", &self.rfccm(0usize))
+                .field("rfccm[1]", &self.rfccm(1usize))
+                .field("frfcr[0]", &self.frfcr(0usize))
+                .field("frfcr[1]", &self.frfcr(1usize))
                 .finish()
         }
     }
@@ -1891,17 +1513,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Tcr {{ afcen: {=bool:?}, fafcr: {=bool:?}, alcen: {=bool:?}, falcr: {=bool:?}, rfc1en: {=bool:?}, rfc1cm: {=bool:?}, frfc1r: {=bool:?}, rfc2en: {=bool:?}, rfc2cm: {=bool:?}, frfc2r: {=bool:?} }}",
+                "Tcr {{ afcen: {=bool:?}, fafcr: {=bool:?}, alcen: {=bool:?}, falcr: {=bool:?}, rfcen[0]: {=bool:?}, rfcen[1]: {=bool:?}, rfccm[0]: {=bool:?}, rfccm[1]: {=bool:?}, frfcr[0]: {=bool:?}, frfcr[1]: {=bool:?} }}",
                 self.afcen(),
                 self.fafcr(),
                 self.alcen(),
                 self.falcr(),
-                self.rfc1en(),
-                self.rfc1cm(),
-                self.frfc1r(),
-                self.rfc2en(),
-                self.rfc2cm(),
-                self.frfc2r()
+                self.rfcen(0usize),
+                self.rfcen(1usize),
+                self.rfccm(0usize),
+                self.rfccm(1usize),
+                self.frfcr(0usize),
+                self.frfcr(1usize)
             )
         }
     }
@@ -1934,29 +1556,21 @@ pub mod regs {
         pub const fn set_alcdis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "relative frame counter 1 disable This bit disables the relative frame counter 1."]
+        #[doc = "relative frame counter x disable This bit disables the relative frame counter x."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfc1dis(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn rfcdis(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "relative frame counter 1 disable This bit disables the relative frame counter 1."]
+        #[doc = "relative frame counter x disable This bit disables the relative frame counter x."]
         #[inline(always)]
-        pub const fn set_rfc1dis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "relative frame counter 2 disable This bit disables the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rfc2dis(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "relative frame counter 2 disable This bit disables the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_rfc2dis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        pub const fn set_rfcdis(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Tdr {
@@ -1971,8 +1585,8 @@ pub mod regs {
             f.debug_struct("Tdr")
                 .field("afcdis", &self.afcdis())
                 .field("alcdis", &self.alcdis())
-                .field("rfc1dis", &self.rfc1dis())
-                .field("rfc2dis", &self.rfc2dis())
+                .field("rfcdis[0]", &self.rfcdis(0usize))
+                .field("rfcdis[1]", &self.rfcdis(1usize))
                 .finish()
         }
     }
@@ -1981,11 +1595,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Tdr {{ afcdis: {=bool:?}, alcdis: {=bool:?}, rfc1dis: {=bool:?}, rfc2dis: {=bool:?} }}",
+                "Tdr {{ afcdis: {=bool:?}, alcdis: {=bool:?}, rfcdis[0]: {=bool:?}, rfcdis[1]: {=bool:?} }}",
                 self.afcdis(),
                 self.alcdis(),
-                self.rfc1dis(),
-                self.rfc2dis()
+                self.rfcdis(0usize),
+                self.rfcdis(1usize)
             )
         }
     }
@@ -2018,29 +1632,21 @@ pub mod regs {
         pub const fn set_alcs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "relative frame counter 1 status This bit returns the status of the relative frame counter 1."]
+        #[doc = "relative frame counter x status This bit returns the status of the relative frame counter x."]
         #[must_use]
         #[inline(always)]
-        pub const fn rfc1s(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn rfcs(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "relative frame counter 1 status This bit returns the status of the relative frame counter 1."]
+        #[doc = "relative frame counter x status This bit returns the status of the relative frame counter x."]
         #[inline(always)]
-        pub const fn set_rfc1s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "relative frame counter 2 status This bit returns the status of the relative frame counter 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rfc2s(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "relative frame counter 2 status This bit returns the status of the relative frame counter 2."]
-        #[inline(always)]
-        pub const fn set_rfc2s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        pub const fn set_rfcs(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Tsr {
@@ -2055,8 +1661,8 @@ pub mod regs {
             f.debug_struct("Tsr")
                 .field("afcs", &self.afcs())
                 .field("alcs", &self.alcs())
-                .field("rfc1s", &self.rfc1s())
-                .field("rfc2s", &self.rfc2s())
+                .field("rfcs[0]", &self.rfcs(0usize))
+                .field("rfcs[1]", &self.rfcs(1usize))
                 .finish()
         }
     }
@@ -2065,11 +1671,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Tsr {{ afcs: {=bool:?}, alcs: {=bool:?}, rfc1s: {=bool:?}, rfc2s: {=bool:?} }}",
+                "Tsr {{ afcs: {=bool:?}, alcs: {=bool:?}, rfcs[0]: {=bool:?}, rfcs[1]: {=bool:?} }}",
                 self.afcs(),
                 self.alcs(),
-                self.rfc1s(),
-                self.rfc2s()
+                self.rfcs(0usize),
+                self.rfcs(1usize)
             )
         }
     }
@@ -2346,7 +1952,7 @@ pub mod vals {
     pub enum Fcchrs {
         #[doc = "no hardware reload."]
         NoHardwareReload = 0x0,
-        #[doc = "line- -clock counter underflow."]
+        #[doc = "line-clock counter underflow."]
         LineClockCounterUnderflow = 0x01,
         #[doc = "HSYNC rising edge."]
         HsyncRising = 0x02,
@@ -2431,7 +2037,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fes1 {
+    pub enum Fes {
         #[doc = "no frame event."]
         NoFrameEvent = 0x0,
         #[doc = "absolute frame counter overflow."]
@@ -2446,9 +2052,9 @@ pub mod vals {
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Fes1 {
+    impl Fes {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fes1 {
+        pub const fn from_bits(val: u8) -> Fes {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -2456,139 +2062,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Fes1 {
+    impl From<u8> for Fes {
         #[inline(always)]
-        fn from(val: u8) -> Fes1 {
-            Fes1::from_bits(val)
+        fn from(val: u8) -> Fes {
+            Fes::from_bits(val)
         }
     }
-    impl From<Fes1> for u8 {
+    impl From<Fes> for u8 {
         #[inline(always)]
-        fn from(val: Fes1) -> u8 {
-            Fes1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fes2 {
-        #[doc = "no frame event."]
-        NoFrameEvent = 0x0,
-        #[doc = "absolute frame counter overflow."]
-        AbsoluteFrameCounterOverflow = 0x01,
-        #[doc = "absolute frame counter compare."]
-        AbsoluteFrameCounterCompare = 0x02,
-        _RESERVED_3 = 0x03,
-        #[doc = "relative frame counter 1 reload."]
-        RelativeFrameCounter1reload = 0x04,
-        #[doc = "relative frame counter 2 reload."]
-        RelativeFrameCounter2reload = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Fes2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fes2 {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fes2 {
-        #[inline(always)]
-        fn from(val: u8) -> Fes2 {
-            Fes2::from_bits(val)
-        }
-    }
-    impl From<Fes2> for u8 {
-        #[inline(always)]
-        fn from(val: Fes2) -> u8 {
-            Fes2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fes3 {
-        #[doc = "no frame event."]
-        NoFrameEvent = 0x0,
-        #[doc = "absolute frame counter overflow."]
-        AbsoluteFrameCounterOverflow = 0x01,
-        #[doc = "absolute frame counter compare."]
-        AbsoluteFrameCounterCompare = 0x02,
-        _RESERVED_3 = 0x03,
-        #[doc = "relative frame counter 1 reload."]
-        RelativeFrameCounter1reload = 0x04,
-        #[doc = "relative frame counter 2 reload."]
-        RelativeFrameCounter2reload = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Fes3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fes3 {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fes3 {
-        #[inline(always)]
-        fn from(val: u8) -> Fes3 {
-            Fes3::from_bits(val)
-        }
-    }
-    impl From<Fes3> for u8 {
-        #[inline(always)]
-        fn from(val: Fes3) -> u8 {
-            Fes3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fes4 {
-        #[doc = "no frame event."]
-        NoFrameEvent = 0x0,
-        #[doc = "absolute frame counter overflow."]
-        AbsoluteFrameCounterOverflow = 0x01,
-        #[doc = "absolute frame counter compare."]
-        AbsoluteFrameCounterCompare = 0x02,
-        _RESERVED_3 = 0x03,
-        #[doc = "relative frame counter 1 reload."]
-        RelativeFrameCounter1reload = 0x04,
-        #[doc = "relative frame counter 2 reload."]
-        RelativeFrameCounter2reload = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Fes4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fes4 {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fes4 {
-        #[inline(always)]
-        fn from(val: u8) -> Fes4 {
-            Fes4::from_bits(val)
-        }
-    }
-    impl From<Fes4> for u8 {
-        #[inline(always)]
-        fn from(val: Fes4) -> u8 {
-            Fes4::to_bits(val)
+        fn from(val: Fes) -> u8 {
+            Fes::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2683,7 +2166,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Les1 {
+    pub enum Les {
         #[doc = "no line event."]
         NoLineEvent = 0x0,
         #[doc = "absolute line counter overflow."]
@@ -2698,9 +2181,9 @@ pub mod vals {
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Les1 {
+    impl Les {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Les1 {
+        pub const fn from_bits(val: u8) -> Les {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -2708,139 +2191,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Les1 {
+    impl From<u8> for Les {
         #[inline(always)]
-        fn from(val: u8) -> Les1 {
-            Les1::from_bits(val)
+        fn from(val: u8) -> Les {
+            Les::from_bits(val)
         }
     }
-    impl From<Les1> for u8 {
+    impl From<Les> for u8 {
         #[inline(always)]
-        fn from(val: Les1) -> u8 {
-            Les1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Les2 {
-        #[doc = "no line event."]
-        NoLineEvent = 0x0,
-        #[doc = "absolute line counter overflow."]
-        AbsoluteLineCounterOverflow = 0x01,
-        #[doc = "tearing effect."]
-        TearingEffect = 0x02,
-        _RESERVED_3 = 0x03,
-        #[doc = "absolute line counter 1 compare."]
-        AbsoluteLineCounter1compare = 0x04,
-        #[doc = "absolute line counter 2 compare."]
-        AbsoluteLineCounter2compare = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Les2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Les2 {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Les2 {
-        #[inline(always)]
-        fn from(val: u8) -> Les2 {
-            Les2::from_bits(val)
-        }
-    }
-    impl From<Les2> for u8 {
-        #[inline(always)]
-        fn from(val: Les2) -> u8 {
-            Les2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Les3 {
-        #[doc = "no line event."]
-        NoLineEvent = 0x0,
-        #[doc = "absolute line counter overflow."]
-        AbsoluteLineCounterOverflow = 0x01,
-        #[doc = "tearing effect."]
-        TearingEffect = 0x02,
-        _RESERVED_3 = 0x03,
-        #[doc = "absolute line counter 1 compare."]
-        AbsoluteLineCounter1compare = 0x04,
-        #[doc = "absolute line counter 2 compare."]
-        AbsoluteLineCounter2compare = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Les3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Les3 {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Les3 {
-        #[inline(always)]
-        fn from(val: u8) -> Les3 {
-            Les3::from_bits(val)
-        }
-    }
-    impl From<Les3> for u8 {
-        #[inline(always)]
-        fn from(val: Les3) -> u8 {
-            Les3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Les4 {
-        #[doc = "no line event."]
-        NoLineEvent = 0x0,
-        #[doc = "absolute line counter overflow."]
-        AbsoluteLineCounterOverflow = 0x01,
-        #[doc = "tearing effect."]
-        TearingEffect = 0x02,
-        _RESERVED_3 = 0x03,
-        #[doc = "absolute line counter 1 compare."]
-        AbsoluteLineCounter1compare = 0x04,
-        #[doc = "absolute line counter 2 compare."]
-        AbsoluteLineCounter2compare = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Les4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Les4 {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Les4 {
-        #[inline(always)]
-        fn from(val: u8) -> Les4 {
-            Les4::from_bits(val)
-        }
-    }
-    impl From<Les4> for u8 {
-        #[inline(always)]
-        fn from(val: Les4) -> u8 {
-            Les4::to_bits(val)
+        fn from(val: Les) -> u8 {
+            Les::to_bits(val)
         }
     }
     #[repr(u8)]

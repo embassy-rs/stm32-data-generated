@@ -797,7 +797,7 @@ pub mod adccommon;
 pub mod aes;
 #[path = "../../peripherals/can_fdcan_v1.rs"]
 pub mod can;
-#[path = "../../peripherals/ccb_v2.rs"]
+#[path = "../../peripherals/ccb_v1.rs"]
 pub mod ccb;
 #[path = "../../peripherals/comp_g5.rs"]
 pub mod comp;
@@ -841,7 +841,7 @@ pub mod i3c;
 pub mod icache;
 #[path = "../../peripherals/iwdg_c5.rs"]
 pub mod iwdg;
-#[path = "../../peripherals/lptim_n6.rs"]
+#[path = "../../peripherals/lptim_v2a.rs"]
 pub mod lptim;
 #[path = "../../peripherals/octospi_v2.rs"]
 pub mod octospi;
@@ -865,13 +865,13 @@ pub mod rcc;
 pub mod rng;
 #[path = "../../peripherals/rtc_v3_u3.rs"]
 pub mod rtc;
-#[path = "../../peripherals/saes_n6.rs"]
+#[path = "../../peripherals/saes_v1a.rs"]
 pub mod saes;
 #[path = "../../peripherals/spi_v5_i2s.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_g5.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/tamp_n6.rs"]
+#[path = "../../peripherals/tamp_g5.rs"]
 pub mod tamp;
 #[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;

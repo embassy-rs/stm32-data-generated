@@ -56,17 +56,17 @@ impl I2c {
     }
     #[doc = "Interrupt clear register"]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
     #[doc = "PEC register"]
     #[inline(always)]
-    pub const fn pecr(self) -> crate::common::Reg<regs::Pecr, crate::common::RW> {
+    pub const fn pecr(self) -> crate::common::Reg<regs::Pecr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "Receive data register"]
     #[inline(always)]
-    pub const fn rxdr(self) -> crate::common::Reg<regs::Rxdr, crate::common::RW> {
+    pub const fn rxdr(self) -> crate::common::Reg<regs::Rxdr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
     #[doc = "Transmit data register"]
@@ -74,8 +74,111 @@ impl I2c {
     pub const fn txdr(self) -> crate::common::Reg<regs::Txdr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
+    #[doc = "Autonomous mode control register (only on STM32U3, U5, WBA)"]
+    #[inline(always)]
+    pub const fn autocr(self) -> crate::common::Reg<regs::Autocr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
+    }
 }
 pub mod regs {
+    #[doc = "Autonomous mode control register (only on STM32U3, U5, WBA)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Autocr(pub u32);
+    impl Autocr {
+        #[doc = "DMA request enable on Transfer Complete event"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tcdmaen(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA request enable on Transfer Complete event"]
+        #[inline(always)]
+        pub const fn set_tcdmaen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
+        #[doc = "DMA request enable on Transfer Complete Reload event"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tcrdmaen(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA request enable on Transfer Complete Reload event"]
+        #[inline(always)]
+        pub const fn set_tcrdmaen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+        #[doc = "Trigger selection (i2c_trgN, see the I2C interconnection table). Can be written only when PE = 0."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trigsel(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Trigger selection (i2c_trgN, see the I2C interconnection table). Can be written only when PE = 0."]
+        #[inline(always)]
+        pub const fn set_trigsel(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+        }
+        #[doc = "Trigger polarity. Can be written only when PE = 0."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trigpol(&self) -> super::vals::Trigpol {
+            let val = (self.0 >> 20usize) & 0x01;
+            super::vals::Trigpol::from_bits(val as u8)
+        }
+        #[doc = "Trigger polarity. Can be written only when PE = 0."]
+        #[inline(always)]
+        pub const fn set_trigpol(&mut self, val: super::vals::Trigpol) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
+        }
+        #[doc = "Trigger enable. When a trigger is detected, a START condition is sent and the transfer is launched as defined in CR2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trigen(&self) -> bool {
+            let val = (self.0 >> 21usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Trigger enable. When a trigger is detected, a START condition is sent and the transfer is launched as defined in CR2."]
+        #[inline(always)]
+        pub const fn set_trigen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        }
+    }
+    impl Default for Autocr {
+        #[inline(always)]
+        fn default() -> Autocr {
+            Autocr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Autocr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Autocr")
+                .field("tcdmaen", &self.tcdmaen())
+                .field("tcrdmaen", &self.tcrdmaen())
+                .field("trigsel", &self.trigsel())
+                .field("trigpol", &self.trigpol())
+                .field("trigen", &self.trigen())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Autocr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Autocr {{ tcdmaen: {=bool:?}, tcrdmaen: {=bool:?}, trigsel: {=u8:?}, trigpol: {:?}, trigen: {=bool:?} }}",
+                self.tcdmaen(),
+                self.tcrdmaen(),
+                self.trigsel(),
+                self.trigpol(),
+                self.trigen()
+            )
+        }
+    }
     #[doc = "Control register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -321,38 +424,50 @@ pub mod regs {
         pub const fn set_pecen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "Fast-mode Plus 20 mA drive enable."]
+        #[doc = "Fast-mode Plus 20 mA drive enable"]
         #[must_use]
         #[inline(always)]
         pub const fn fmp(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus 20 mA drive enable."]
+        #[doc = "Fast-mode Plus 20 mA drive enable"]
         #[inline(always)]
         pub const fn set_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Address match flag (ADDR) automatic clear."]
+        #[doc = "SMBus specification 3.0 I/O compliance enable (only on STM32H7P)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn smb3(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SMBus specification 3.0 I/O compliance enable (only on STM32H7P)"]
+        #[inline(always)]
+        pub const fn set_smb3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        }
+        #[doc = "Address match flag (ADDR) automatic clear"]
         #[must_use]
         #[inline(always)]
         pub const fn addraclr(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Address match flag (ADDR) automatic clear."]
+        #[doc = "Address match flag (ADDR) automatic clear"]
         #[inline(always)]
         pub const fn set_addraclr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "STOP detection flag (STOPF) automatic clear."]
+        #[doc = "STOP detection flag (STOPF) automatic clear"]
         #[must_use]
         #[inline(always)]
         pub const fn stopfaclr(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "STOP detection flag (STOPF) automatic clear."]
+        #[doc = "STOP detection flag (STOPF) automatic clear"]
         #[inline(always)]
         pub const fn set_stopfaclr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -389,6 +504,7 @@ pub mod regs {
                 .field("alerten", &self.alerten())
                 .field("pecen", &self.pecen())
                 .field("fmp", &self.fmp())
+                .field("smb3", &self.smb3())
                 .field("addraclr", &self.addraclr())
                 .field("stopfaclr", &self.stopfaclr())
                 .finish()
@@ -399,7 +515,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ pe: {=bool:?}, txie: {=bool:?}, rxie: {=bool:?}, addrie: {=bool:?}, nackie: {=bool:?}, stopie: {=bool:?}, tcie: {=bool:?}, errie: {=bool:?}, dnf: {:?}, anfoff: {=bool:?}, txdmaen: {=bool:?}, rxdmaen: {=bool:?}, sbc: {=bool:?}, nostretch: {=bool:?}, wupen: {=bool:?}, gcen: {=bool:?}, smbhen: {=bool:?}, smbden: {=bool:?}, alerten: {=bool:?}, pecen: {=bool:?}, fmp: {=bool:?}, addraclr: {=bool:?}, stopfaclr: {=bool:?} }}",
+                "Cr1 {{ pe: {=bool:?}, txie: {=bool:?}, rxie: {=bool:?}, addrie: {=bool:?}, nackie: {=bool:?}, stopie: {=bool:?}, tcie: {=bool:?}, errie: {=bool:?}, dnf: {:?}, anfoff: {=bool:?}, txdmaen: {=bool:?}, rxdmaen: {=bool:?}, sbc: {=bool:?}, nostretch: {=bool:?}, wupen: {=bool:?}, gcen: {=bool:?}, smbhen: {=bool:?}, smbden: {=bool:?}, alerten: {=bool:?}, pecen: {=bool:?}, fmp: {=bool:?}, smb3: {=bool:?}, addraclr: {=bool:?}, stopfaclr: {=bool:?} }}",
                 self.pe(),
                 self.txie(),
                 self.rxie(),
@@ -421,6 +537,7 @@ pub mod regs {
                 self.alerten(),
                 self.pecen(),
                 self.fmp(),
+                self.smb3(),
                 self.addraclr(),
                 self.stopfaclr()
             )
@@ -1543,9 +1660,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Dir {
-        #[doc = "Write transfer, slave enters receiver mode"]
+        #[doc = "Write transfer (CR2, master mode - master requests a write; ISR, slave mode - slave enters receiver mode)"]
         Write = 0x0,
-        #[doc = "Read transfer, slave enters transmitter mode"]
+        #[doc = "Read transfer (CR2, master mode - master requests a read; ISR, slave mode - slave enters transmitter mode)"]
         Read = 0x01,
     }
     impl Dir {
@@ -1749,6 +1866,38 @@ are masked and don’t care. No comparison is done, and all (except reserved) 7-
         #[inline(always)]
         fn from(val: Reload) -> u8 {
             Reload::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trigpol {
+        #[doc = "Trigger active on rising edge"]
+        RisingEdge = 0x0,
+        #[doc = "Trigger active on falling edge"]
+        FallingEdge = 0x01,
+    }
+    impl Trigpol {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trigpol {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trigpol {
+        #[inline(always)]
+        fn from(val: u8) -> Trigpol {
+            Trigpol::from_bits(val)
+        }
+    }
+    impl From<Trigpol> for u8 {
+        #[inline(always)]
+        fn from(val: Trigpol) -> u8 {
+            Trigpol::to_bits(val)
         }
     }
 }

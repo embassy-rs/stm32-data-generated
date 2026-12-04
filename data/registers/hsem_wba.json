@@ -25,7 +25,7 @@
       },
       {
         "name": "IER",
-        "description": "HSEM interrupt enable register.",
+        "description": "HSEM non-secure interrupt enable register.",
         "array": {
           "len": 1,
           "stride": 16
@@ -35,7 +35,7 @@
       },
       {
         "name": "ICR",
-        "description": "HSEM interrupt clear register.",
+        "description": "HSEM non-secure interrupt clear register.",
         "array": {
           "len": 1,
           "stride": 16
@@ -45,7 +45,7 @@
       },
       {
         "name": "ISR",
-        "description": "HSEM interrupt status register.",
+        "description": "HSEM non-secure interrupt status register.",
         "array": {
           "len": 1,
           "stride": 16
@@ -56,7 +56,7 @@
       },
       {
         "name": "MISR",
-        "description": "HSEM masked interrupt status register.",
+        "description": "HSEM non-secure masked interrupt status register.",
         "array": {
           "len": 1,
           "stride": 16
@@ -123,7 +123,7 @@
     "fields": [
       {
         "name": "COREID",
-        "description": "COREID of semaphores to be cleared.",
+        "description": "Core ID of semaphores to be cleared (LOCKID in RM).",
         "bit_offset": 8,
         "bit_size": 4
       },
@@ -148,7 +148,7 @@
     ]
   },
   "fieldset/ICR": {
-    "description": "HSEM interrupt clear register.",
+    "description": "HSEM non-secure interrupt clear register.",
     "fields": [
       {
         "name": "ISC",
@@ -163,7 +163,7 @@
     ]
   },
   "fieldset/IER": {
-    "description": "HSEM interrupt enable register.",
+    "description": "HSEM non-secure interrupt enable register.",
     "fields": [
       {
         "name": "ISE",
@@ -178,7 +178,7 @@
     ]
   },
   "fieldset/ISR": {
-    "description": "HSEM interrupt status register.",
+    "description": "HSEM non-secure interrupt status register.",
     "fields": [
       {
         "name": "ISF",
@@ -204,7 +204,7 @@
     ]
   },
   "fieldset/MISR": {
-    "description": "HSEM masked interrupt status register.",
+    "description": "HSEM non-secure masked interrupt status register.",
     "fields": [
       {
         "name": "MISF",
@@ -244,7 +244,7 @@
       },
       {
         "name": "COREID",
-        "description": "Semaphore core ID.",
+        "description": "Semaphore core ID (LOCKID in RM).",
         "bit_offset": 8,
         "bit_size": 4
       },
@@ -279,7 +279,7 @@
       },
       {
         "name": "COREID",
-        "description": "Semaphore core ID.",
+        "description": "Semaphore core ID (LOCKID in RM).",
         "bit_offset": 8,
         "bit_size": 4
       },

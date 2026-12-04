@@ -21,7 +21,7 @@ impl Iwdg {
     }
     #[doc = "Key register"]
     #[inline(always)]
-    pub const fn kr(self) -> crate::common::Reg<regs::Kr, crate::common::RW> {
+    pub const fn kr(self) -> crate::common::Reg<regs::Kr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "Prescaler register"]
@@ -36,7 +36,7 @@ impl Iwdg {
     }
     #[doc = "Status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Window register"]
@@ -44,54 +44,50 @@ impl Iwdg {
     pub const fn winr(self) -> crate::common::Reg<regs::Winr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "IWDG early wakeup interrupt register."]
+    #[doc = "Early wakeup interrupt register"]
     #[inline(always)]
     pub const fn ewcr(self) -> crate::common::Reg<regs::Ewcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "IWDG early wakeup interrupt register."]
+    #[doc = "Early wakeup interrupt register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ewcr(pub u32);
     impl Ewcr {
-        #[doc = "Watchdog counter window value These bits are write access protected (see ). They are written by software to define at which position of the IWDCNT down-counter the early wakeup interrupt must be generated. The early interrupt is generated when the IWDCNT is lower or equal to EWIT\\[11:0\\]
-- 1. EWIT\\[11:0\\]
-must be bigger than 1. An interrupt is generated only if EWIE = 1. The EWU bit in the must be reset to be able to change the reload value. Note: Reading this register returns the Early wakeup comparator value and the Interrupt enable bit from the VDD voltage domain. This value may not be up to date/valid if a write operation to this register is ongoing, hence the value read from this register is valid only when the EWU bit in the is reset."]
+        #[doc = "Watchdog counter early wakeup interrupt value"]
         #[must_use]
         #[inline(always)]
         pub const fn ewit(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "Watchdog counter window value These bits are write access protected (see ). They are written by software to define at which position of the IWDCNT down-counter the early wakeup interrupt must be generated. The early interrupt is generated when the IWDCNT is lower or equal to EWIT\\[11:0\\]
-- 1. EWIT\\[11:0\\]
-must be bigger than 1. An interrupt is generated only if EWIE = 1. The EWU bit in the must be reset to be able to change the reload value. Note: Reading this register returns the Early wakeup comparator value and the Interrupt enable bit from the VDD voltage domain. This value may not be up to date/valid if a write operation to this register is ongoing, hence the value read from this register is valid only when the EWU bit in the is reset."]
+        #[doc = "Watchdog counter early wakeup interrupt value"]
         #[inline(always)]
         pub const fn set_ewit(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "Watchdog early interrupt acknowledge The software must write a 1 into this bit in order to acknowledge the early wakeup interrupt and to clear the EWIF flag. Writing 0 has not effect, reading this flag returns a 0."]
+        #[doc = "Watchdog early interrupt acknowledge"]
         #[must_use]
         #[inline(always)]
         pub const fn ewic(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Watchdog early interrupt acknowledge The software must write a 1 into this bit in order to acknowledge the early wakeup interrupt and to clear the EWIF flag. Writing 0 has not effect, reading this flag returns a 0."]
+        #[doc = "Watchdog early interrupt acknowledge"]
         #[inline(always)]
         pub const fn set_ewic(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Watchdog early interrupt enable Set and reset by software. The EWU bit in the must be reset to be able to change the value of this bit."]
+        #[doc = "Watchdog early interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ewie(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Watchdog early interrupt enable Set and reset by software. The EWU bit in the must be reset to be able to change the value of this bit."]
+        #[doc = "Watchdog early interrupt enable"]
         #[inline(always)]
         pub const fn set_ewie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -274,28 +270,38 @@ must be bigger than 1. An interrupt is generated only if EWIE = 1. The EWU bit i
         pub const fn set_wvu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Watchdog interrupt comparator value update This bit is set by hardware to indicate that an update of the interrupt comparator value (EWIT\\[11:0\\]) or an update of the EWIE is ongoing. It is reset by hardware when the update operation is completed in the VDD voltage domain (takes up to three periods of the IWDG kernel clock iwdg_ker_ck). The EWIT\\[11:0\\]
-and EWIE fields can be updated only when EWU bit is reset."]
+        #[doc = "Watchdog interrupt comparator value update"]
         #[must_use]
         #[inline(always)]
         pub const fn ewu(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Watchdog interrupt comparator value update This bit is set by hardware to indicate that an update of the interrupt comparator value (EWIT\\[11:0\\]) or an update of the EWIE is ongoing. It is reset by hardware when the update operation is completed in the VDD voltage domain (takes up to three periods of the IWDG kernel clock iwdg_ker_ck). The EWIT\\[11:0\\]
-and EWIE fields can be updated only when EWU bit is reset."]
+        #[doc = "Watchdog interrupt comparator value update"]
         #[inline(always)]
         pub const fn set_ewu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Watchdog early interrupt flag This bit is set to ‘1’ by hardware in order to indicate that an early interrupt is pending. This bit must be cleared by the software by writing the bit EWIC of IWDG_EWCR register to ‘1’."]
+        #[doc = "Watchdog enable status bit (not available on STM32U5 and STM32MP15, reads 0)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn onf(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Watchdog enable status bit (not available on STM32U5 and STM32MP15, reads 0)"]
+        #[inline(always)]
+        pub const fn set_onf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "Watchdog early interrupt flag"]
         #[must_use]
         #[inline(always)]
         pub const fn ewif(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Watchdog early interrupt flag This bit is set to ‘1’ by hardware in order to indicate that an early interrupt is pending. This bit must be cleared by the software by writing the bit EWIC of IWDG_EWCR register to ‘1’."]
+        #[doc = "Watchdog early interrupt flag"]
         #[inline(always)]
         pub const fn set_ewif(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -315,6 +321,7 @@ and EWIE fields can be updated only when EWU bit is reset."]
                 .field("rvu", &self.rvu())
                 .field("wvu", &self.wvu())
                 .field("ewu", &self.ewu())
+                .field("onf", &self.onf())
                 .field("ewif", &self.ewif())
                 .finish()
         }
@@ -324,11 +331,12 @@ and EWIE fields can be updated only when EWU bit is reset."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ pvu: {=bool:?}, rvu: {=bool:?}, wvu: {=bool:?}, ewu: {=bool:?}, ewif: {=bool:?} }}",
+                "Sr {{ pvu: {=bool:?}, rvu: {=bool:?}, wvu: {=bool:?}, ewu: {=bool:?}, onf: {=bool:?}, ewif: {=bool:?} }}",
                 self.pvu(),
                 self.rvu(),
                 self.wvu(),
                 self.ewu(),
+                self.onf(),
                 self.ewif()
             )
         }
@@ -375,7 +383,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Key(u16);
     impl Key {
-        #[doc = "Enable access to PR, RLR and WINR registers (0x5555)"]
+        #[doc = "Enable access to PR, RLR, WINR and EWCR registers (0x5555)"]
         pub const Enable: Self = Self(0x5555);
         #[doc = "Reset the watchdog value (0xAAAA)"]
         pub const Reset: Self = Self(0xaaaa);
@@ -445,7 +453,7 @@ pub mod vals {
         DivideBy256 = 0x06,
         #[doc = "Divider /512"]
         DivideBy512 = 0x07,
-        #[doc = "Divider /1024"]
+        #[doc = "Divider /1024 (values 9-15 also select /1024)"]
         DivideBy1024 = 0x08,
         _RESERVED_9 = 0x09,
         _RESERVED_a = 0x0a,

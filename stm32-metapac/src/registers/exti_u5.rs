@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Exti",
         extends: None,
-        description: Some("External interrupt/event controller"),
+        description: Some("Extended interrupts and event controller"),
         items: &[
             BlockItem {
                 name: "rtsr",
-                description: Some("Rising Trigger selection register"),
+                description: Some("Rising trigger selection register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ftsr",
-                description: Some("Falling Trigger selection register"),
+                description: Some("Falling trigger selection register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "swier",
-                description: Some("Software interrupt event register"),
+                description: Some("Software interrupt event register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rpr",
-                description: Some("Rising pending register"),
+                description: Some("Rising edge pending register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "fpr",
-                description: Some("Falling pending register"),
+                description: Some("Falling edge pending register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -63,8 +63,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr",
-                description: Some("Security configuration register"),
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 36 })),
+                description: Some("Security configuration register. Index 1 (lines 32-63) not on STM32U5."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -74,8 +74,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr",
-                description: Some("Privilege configuration register"),
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 28 })),
+                description: Some("Privilege configuration register. Index 1 (lines 32-63) not on STM32U5."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("Configuration register"),
+                description: Some("External interrupt selection register."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -95,19 +95,19 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "lockrg",
-                description: Some("EXTI lock register"),
+                name: "lockr",
+                description: Some("Lock register."),
                 array: None,
                 byte_offset: 0x70,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Lockrg"),
+                    fieldset: Some("Lockr"),
                 }),
             },
             BlockItem {
                 name: "imr",
-                description: Some("Interrupt mask register"),
+                description: Some("CPU wake-up with interrupt mask register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -118,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "emr",
-                description: Some("Event mask register"),
+                description: Some("CPU wake-up with event mask register. Index 1 (lines 32-63) not on STM32U5."),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
@@ -133,11 +133,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 1"),
+            description: Some("External interrupt selection register."),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI configuration bits"),
+                description: Some("EXTI GPIO port selection."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
@@ -159,13 +159,15 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Lockrg",
+            name: "Lockr",
             extends: None,
-            description: Some("EXTI lock register"),
+            description: Some("Lock register."),
             bit_size: 32,
             fields: &[Field {
                 name: "lock",
-                description: Some("LOCK"),
+                description: Some(
+                    "Global security and privilege configuration registers (SECCFGR and PRIVCFGR) lock. Written once after reset.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -175,11 +177,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgr",
             extends: None,
-            description: Some("Privilege configuration register"),
+            description: Some("Privilege configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "priv_",
-                description: Some("Security enable on event input x"),
+                description: Some("Privilege enable on event input x."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -189,11 +191,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Seccfgr",
             extends: None,
-            description: Some("Security configuration register"),
+            description: Some("Security configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "sec",
-                description: Some("Security enable on event input x"),
+                description: Some("Security enable on event input x."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),

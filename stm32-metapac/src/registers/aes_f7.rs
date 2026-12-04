@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -36,7 +36,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Dinr"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -45,9 +45,9 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Doutr"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -60,7 +60,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Keyr"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -71,7 +71,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Ivr"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -82,7 +82,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Suspr"),
+                    fieldset: None,
                 }),
             },
         ],
@@ -119,16 +119,18 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Mode"),
                 },
                 Field {
-                    name: "chmod10",
-                    description: Some("Chaining mode bit1 bit0"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 2,
+                    name: "chmod",
+                    description: Some("Chaining mode selection"),
+                    bit_offset: BitOffset::Cursed(CursedBitOffset {
+                        ranges: &[5..=6, 16..=16],
+                    }),
+                    bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Chmod"),
                 },
                 Field {
                     name: "ccfc",
-                    description: Some("Computation Complete Flag Clear"),
+                    description: Some("Computation complete flag clear"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -183,78 +185,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Gcmph"),
                 },
                 Field {
-                    name: "chmod2",
-                    description: Some("Chaining mode bit2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "keysize",
                     description: Some("Key size selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Keysize"),
                 },
             ],
-        },
-        FieldSet {
-            name: "Dinr",
-            extends: None,
-            description: Some("Data input register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "din",
-                description: Some("Input data word"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Doutr",
-            extends: None,
-            description: Some("Data output register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "dout",
-                description: Some("Output data word"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Ivr",
-            extends: None,
-            description: Some("Initialization vector register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "ivi",
-                description: Some("Initialization vector input"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Keyr",
-            extends: None,
-            description: Some("Key register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "key",
-                description: Some("Cryptographic key"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Sr",
@@ -296,22 +234,40 @@ pub(crate) static REGISTERS: IR = IR {
                 },
             ],
         },
-        FieldSet {
-            name: "Suspr",
-            extends: None,
-            description: Some("Suspend register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "susp",
-                description: Some("AES suspend"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
     ],
     enums: &[
+        Enum {
+            name: "Chmod",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Cbc",
+                    description: Some("Cipher-block chaining"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Ccm",
+                    description: Some("Counter with CBC-MAC"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Ctr",
+                    description: Some("Counter mode"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Ecb",
+                    description: Some("Electronic codebook"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "GcmGmac",
+                    description: Some("Galois counter mode and Galois message authentication code"),
+                    value: 3,
+                },
+            ],
+        },
         Enum {
             name: "Datatype",
             description: None,
@@ -367,27 +323,44 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Keysize",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Bits128",
+                    description: Some("128-bit"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Bits256",
+                    description: Some("256-bit"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "Mode",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Mode1",
-                    description: Some("Encryption"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Mode2",
-                    description: Some("Key derivation (or key preparation for ECB/CBC decryption)"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Mode3",
+                    name: "Decryption",
                     description: Some("Decryption"),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Mode4",
+                    name: "Encryption",
+                    description: Some("Encryption"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "KeyDerivation",
+                    description: Some("Key derivation (or key preparation for ECB/CBC decryption)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "KeyDerivationDecryption",
                     description: Some("Key derivation then single decryption"),
                     value: 3,
                 },

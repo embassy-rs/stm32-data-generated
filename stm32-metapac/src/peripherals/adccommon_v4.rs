@@ -19,7 +19,7 @@ impl AdcCommon {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Common status register"]
+    #[doc = "Common status register. Not present on STM32H72x/H73x ADC3_COMMON."]
     #[inline(always)]
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
@@ -41,7 +41,7 @@ impl AdcCommon {
     }
 }
 pub mod regs {
-    #[doc = "Common control register"]
+    #[doc = "Common control register. On STM32H72x/H73x ADC3_COMMON only CKMODE, PRESC, VREFEN, TSEN and VBATEN exist."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -82,62 +82,62 @@ pub mod regs {
         pub const fn set_damdf(&mut self, val: super::vals::Damdf) {
             self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
-        #[doc = "ADC clock mode"]
+        #[doc = "ADC clock mode (not on STM32U5/U3/C5/N6/G5/H7P)"]
         #[must_use]
         #[inline(always)]
         pub const fn ckmode(&self) -> super::vals::Ckmode {
             let val = (self.0 >> 16usize) & 0x03;
             super::vals::Ckmode::from_bits(val as u8)
         }
-        #[doc = "ADC clock mode"]
+        #[doc = "ADC clock mode (not on STM32U5/U3/C5/N6/G5/H7P)"]
         #[inline(always)]
         pub const fn set_ckmode(&mut self, val: super::vals::Ckmode) {
             self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
-        #[doc = "ADC prescaler (asynchronous clock only)"]
+        #[doc = "ADC prescaler (asynchronous clock only). Not on STM32U3/C5/N6/G5/H7P."]
         #[must_use]
         #[inline(always)]
         pub const fn presc(&self) -> super::vals::Presc {
             let val = (self.0 >> 18usize) & 0x0f;
             super::vals::Presc::from_bits(val as u8)
         }
-        #[doc = "ADC prescaler (asynchronous clock only)"]
+        #[doc = "ADC prescaler (asynchronous clock only). Not on STM32U3/C5/N6/G5/H7P."]
         #[inline(always)]
         pub const fn set_presc(&mut self, val: super::vals::Presc) {
             self.0 = (self.0 & !(0x0f << 18usize)) | (((val.to_bits() as u32) & 0x0f) << 18usize);
         }
-        #[doc = "VREFINT enable"]
+        #[doc = "VREFINT enable. Not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."]
         #[must_use]
         #[inline(always)]
         pub const fn vrefen(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "VREFINT enable"]
+        #[doc = "VREFINT enable. Not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."]
         #[inline(always)]
         pub const fn set_vrefen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Temperature sensor enable"]
+        #[doc = "Temperature sensor enable (VSENSESEL in RM0456). Not on STM32N6, and not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."]
         #[must_use]
         #[inline(always)]
         pub const fn tsen(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Temperature sensor enable"]
+        #[doc = "Temperature sensor enable (VSENSESEL in RM0456). Not on STM32N6, and not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."]
         #[inline(always)]
         pub const fn set_tsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable. Not on STM32C5/G5, and not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."]
         #[must_use]
         #[inline(always)]
         pub const fn vbaten(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable. Not on STM32C5/G5, and not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."]
         #[inline(always)]
         pub const fn set_vbaten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
@@ -378,26 +378,26 @@ pub mod regs {
             let offs = 7usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Injected context queue overflow flag of the master ADC"]
+        #[doc = "Injected context queue overflow flag of the master ADC (not on STM32U5/C5/N6)"]
         #[must_use]
         #[inline(always)]
         pub const fn jqovf_mst(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Injected context queue overflow flag of the master ADC"]
+        #[doc = "Injected context queue overflow flag of the master ADC (not on STM32U5/C5/N6)"]
         #[inline(always)]
         pub const fn set_jqovf_mst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Voltage regulator ready flag of the master ADC"]
+        #[doc = "Voltage regulator ready flag of the master ADC (STM32U5/U3/C5/G5/H7P only)"]
         #[must_use]
         #[inline(always)]
         pub const fn ldordy_mst(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Voltage regulator ready flag of the master ADC"]
+        #[doc = "Voltage regulator ready flag of the master ADC (STM32U5/U3/C5/G5/H7P only)"]
         #[inline(always)]
         pub const fn set_ldordy_mst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
@@ -502,26 +502,26 @@ pub mod regs {
             let offs = 23usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Injected context queue overflow flag of the slave ADC"]
+        #[doc = "Injected context queue overflow flag of the slave ADC (not on STM32U5/C5/N6)"]
         #[must_use]
         #[inline(always)]
         pub const fn jqovf_slv(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "Injected context queue overflow flag of the slave ADC"]
+        #[doc = "Injected context queue overflow flag of the slave ADC (not on STM32U5/C5/N6)"]
         #[inline(always)]
         pub const fn set_jqovf_slv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "Voltage regulator ready flag of the slave ADC"]
+        #[doc = "Voltage regulator ready flag of the slave ADC (STM32U5/U3/C5/G5/H7P only)"]
         #[must_use]
         #[inline(always)]
         pub const fn ldordy_slv(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "Voltage regulator ready flag of the slave ADC"]
+        #[doc = "Voltage regulator ready flag of the slave ADC (STM32U5/U3/C5/G5/H7P only)"]
         #[inline(always)]
         pub const fn set_ldordy_slv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
@@ -606,11 +606,11 @@ pub mod vals {
     pub enum Ckmode {
         #[doc = "Asynchronous clock (adc_ker_ck)"]
         Asynchronous = 0x0,
-        #[doc = "Synchronous clock (HCLK/1)"]
+        #[doc = "Synchronous clock (adc_sclk/1)"]
         SyncDiv1 = 0x01,
-        #[doc = "Synchronous clock (HCLK/2)"]
+        #[doc = "Synchronous clock (adc_sclk/2)"]
         SyncDiv2 = 0x02,
-        #[doc = "Synchronous clock (HCLK/4)"]
+        #[doc = "Synchronous clock (adc_sclk/4)"]
         SyncDiv4 = 0x03,
     }
     impl Ckmode {
@@ -643,9 +643,9 @@ pub mod vals {
         #[doc = "Without data packing, CDR/CDR2 not used"]
         NoPack = 0x0,
         _RESERVED_1 = 0x01,
-        #[doc = "CDR formatted for 32-bit down to 10-bit resolution"]
+        #[doc = "CDR formatted for 32-bit down to 10-bit resolution (data width over 8 bits; CDR2 used when wider than 16 bits)"]
         Format32to10 = 0x02,
-        #[doc = "CDR formatted for 8-bit data"]
+        #[doc = "CDR formatted for 8-bit data (data width of 8 bits or less)"]
         Format8 = 0x03,
     }
     impl Damdf {

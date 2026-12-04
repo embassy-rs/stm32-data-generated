@@ -2472,11 +2472,11 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
-              "field": "DACEN"
+              "field": "DAC1EN"
             },
             "reset": {
               "register": "APB1RSTR",
-              "field": "DACRST"
+              "field": "DAC1RST"
             }
           },
           "pins": [
@@ -2583,18 +2583,6 @@
             "kind": "dbgmcu",
             "version": "f3",
             "block": "DBGMCU"
-          },
-          "rcc": {
-            "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
-            "enable": {
-              "register": "APB2ENR",
-              "field": "DBGMCUEN"
-            },
-            "reset": {
-              "register": "APB2RSTR",
-              "field": "DBGMCURST"
-            }
           }
         },
         {
@@ -6255,7 +6243,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v1",
+            "version": "v3",
             "block": "TSC"
           },
           "rcc": {

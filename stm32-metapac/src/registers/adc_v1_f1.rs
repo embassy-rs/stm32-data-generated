@@ -242,7 +242,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dualmod",
-                    description: Some("Dual mode selection (ADC1 only)"),
+                    description: Some(
+                        "Dual mode selection (ADC1 of dual-ADC devices only; reserved on STM32F100/F101/F102/F37x)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
@@ -394,7 +396,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc2data",
-                    description: Some("ADC2 data (ADC1 in dual mode only)"),
+                    description: Some(
+                        "ADC2 data (ADC1 in dual mode only; reserved on single-ADC devices STM32F100/F101/F102/F37x)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
@@ -564,7 +568,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eoc",
-                    description: Some("Regular channel end of conversion"),
+                    description: Some("End of conversion (regular or injected group)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,

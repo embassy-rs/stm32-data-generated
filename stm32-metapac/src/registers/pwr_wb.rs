@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr5",
-                description: Some("Power control register 5"),
+                description: Some("Power control register 5 (STM32WB15 only)"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -95,135 +95,27 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "pucra",
-                description: Some("Power Port A pull-up control register"),
-                array: None,
+                name: "pucr",
+                description: Some("Power port x pull-up control register (ports A..H; ports D, F and G not available)"),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 8 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Pxcr"),
+                    fieldset: Some("Pcr"),
                 }),
             },
             BlockItem {
-                name: "pdcra",
-                description: Some("Power Port A pull-down control register"),
-                array: None,
+                name: "pdcr",
+                description: Some(
+                    "Power port x pull-down control register (ports A..H; ports D, F and G not available)",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 8 })),
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pucrb",
-                description: Some("Power Port B pull-up control register"),
-                array: None,
-                byte_offset: 0x28,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrb",
-                description: Some("Power Port B pull-down control register"),
-                array: None,
-                byte_offset: 0x2c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pucrc",
-                description: Some("Power Port C pull-up control register"),
-                array: None,
-                byte_offset: 0x30,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrc",
-                description: Some("Power Port C pull-down control register"),
-                array: None,
-                byte_offset: 0x34,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pucrd",
-                description: Some("Power Port D pull-up control register"),
-                array: None,
-                byte_offset: 0x38,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrd",
-                description: Some("Power Port D pull-down control register"),
-                array: None,
-                byte_offset: 0x3c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pucre",
-                description: Some("Power Port E pull-up control register"),
-                array: None,
-                byte_offset: 0x40,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pdcre",
-                description: Some("Power Port E pull-down control register"),
-                array: None,
-                byte_offset: 0x44,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pucrh",
-                description: Some("Power Port H pull-up control register"),
-                array: None,
-                byte_offset: 0x58,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrh",
-                description: Some("Power Port H pull-down control register"),
-                array: None,
-                byte_offset: 0x5c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pxcr"),
+                    fieldset: Some("Pcr"),
                 }),
             },
             BlockItem {
@@ -274,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lpms"),
                 },
                 Field {
                     name: "fpdr",
@@ -302,7 +194,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "_802ewkup",
-                    description: Some("802.15.4 external wakeup signal"),
+                    description: Some("802.15.4 external wakeup signal (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -334,7 +226,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "e802wup",
-                    description: Some("Enable 802.15.4 host wakeup interrupt for CPU2"),
+                    description: Some("Enable 802.15.4 host wakeup interrupt for CPU2 (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -382,7 +274,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fpds",
-                    description: Some("Flash power down mode during LPsSleep for CPU1"),
+                    description: Some("Flash power down mode during LPSleep for CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -426,6 +318,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 3,
                     array: None,
+                    enumm: Some("Pls"),
+                },
+                Field {
+                    name: "pvme3",
+                    description: Some("Peripheral voltage monitoring 3 enable: VDDA vs. 1.62 V (STM32WB15 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
                     enumm: None,
                 },
             ],
@@ -445,8 +345,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "eborhsdfb",
-                    description: Some("Enable BORH and Step Down counverter forced in Bypass interrups for CPU1"),
+                    name: "eborhsmpsfb",
+                    description: Some("Enable BORH and SMPS step-down converter forced in Bypass interrupts for CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -486,7 +386,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "e802a",
-                    description: Some("Enable end of activity interrupt for CPU1"),
+                    description: Some("Enable end of activity interrupt for CPU1 (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -517,8 +417,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "wp1",
-                    description: Some("Wakeup pin WKUP1 polarity"),
+                    name: "wp",
+                    description: Some(
+                        "Wakeup pin WKUPx polarity. 0: detection on high level (rising edge), 1: detection on low level (falling edge)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
@@ -538,11 +440,11 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Vbrs"),
                 },
                 Field {
                     name: "c2boot",
-                    description: Some("BOOT CPU2 after reset or wakeup from Stop or Standby modes"),
+                    description: Some("Boot CPU2 after reset or wakeup from Stop or Standby modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -557,16 +459,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "sdvos",
-                    description: Some("Step Down converter voltage output scaling"),
+                    name: "smpsvos",
+                    description: Some("SMPS step-down converter voltage output scaling"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "sdsc",
-                    description: Some("Step Down converter supplt startup current selection"),
+                    name: "smpssc",
+                    description: Some("SMPS step-down converter supply startup current selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -582,7 +484,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "smpscfg",
-                    description: Some("VOS configuration selection (non user)"),
+                    description: Some(
+                        "VOS configuration selection (non user; undocumented in the reference manual, bits 14:9 are reserved there)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -590,15 +494,17 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdben",
-                    description: Some("Enable Step Down converter Bypass mode enabled"),
+                    description: Some(
+                        "SMPS step-down converter Bypass enable (non user; undocumented in the reference manual, bits 14:9 are reserved there)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "sdeb",
-                    description: Some("Enable Step Down converter SMPS mode enabled"),
+                    name: "smpsen",
+                    description: Some("Enable SMPS step-down converter SMPS mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -695,13 +601,15 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Pxcr",
+            name: "Pcr",
             extends: None,
-            description: Some("Power Port pull-up/down control register"),
+            description: Some("Power port pull control register"),
             bit_size: 32,
             fields: &[Field {
-                name: "pd",
-                description: Some("Port A pull-up/down bit y (y=0..15)"),
+                name: "p",
+                description: Some(
+                    "Port pull bit y (y=0..15). Pull-up/pull-down on Pxy, applied when APC is set. Bits of I/Os not available on the package are reserved.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
@@ -724,7 +632,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "csmpsfbf",
-                    description: Some("Clear SMPS Step Down converter forced in Bypass interrupt flag"),
+                    description: Some(
+                        "Clear SMPS Step Down converter forced in Bypass interrupt flag (STM32WB15 only)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -748,7 +658,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c802wuf",
-                    description: Some("Clear 802.15.4 wakeup interrupt flag"),
+                    description: Some("Clear 802.15.4 wakeup interrupt flag (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -772,7 +682,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c802af",
-                    description: Some("Clear 802.15.4 end of activity interrupt flag"),
+                    description: Some("Clear 802.15.4 end of activity interrupt flag (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -795,16 +705,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "cwuf",
-                    description: Some("Wakeup flag 1"),
+                    name: "wuf",
+                    description: Some("Wakeup flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "sdfbf",
-                    description: Some("Step Down converter forced in Bypass interrupt flag"),
+                    name: "smpsfbf",
+                    description: Some("SMPS step-down converter forced in Bypass interrupt flag (STM32WB15 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -828,7 +738,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "_802wuf",
-                    description: Some("802.15.4 wakeup interrupt flag"),
+                    description: Some("802.15.4 wakeup interrupt flag (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -851,8 +761,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "af802",
-                    description: Some("802.15.4 end of activity interrupt flag"),
+                    name: "_802af",
+                    description: Some("802.15.4 end of activity interrupt flag (STM32WB50/30 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -883,16 +793,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "sdbf",
-                    description: Some("Step Down converter Bypass mode flag"),
+                    name: "smpsbf",
+                    description: Some("SMPS step-down converter Bypass mode flag (STM32WB15 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "sdsmpsf",
-                    description: Some("Step Down converter SMPS mode flag"),
+                    name: "smpsf",
+                    description: Some("SMPS step-down converter SMPS mode flag (STM32WB15 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -915,14 +825,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "vosf",
-                    description: Some("Voltage scaling flag"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "pvdo",
                     description: Some("Power voltage detector output"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
@@ -931,16 +833,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pvmo1",
-                    description: Some("Peripheral voltage monitoring output: VDDUSB vs. 1.2 V"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "pvmo3",
-                    description: Some("Peripheral voltage monitoring output: VDDA vs. 1.62 V"),
+                    description: Some("Peripheral voltage monitoring output: VDDA vs. 1.62 V (STM32WB15 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -949,36 +843,102 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Lpms",
-        description: None,
-        bit_size: 3,
-        variants: &[
-            EnumVariant {
-                name: "Shutdown",
-                description: Some("Shutdown mode"),
-                value: 4,
-            },
-            EnumVariant {
-                name: "Standby",
-                description: Some("Standby mode"),
-                value: 3,
-            },
-            EnumVariant {
-                name: "Stop0",
-                description: Some("Stop0 mode"),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Stop1",
-                description: Some("Stop1 mode"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "Stop2",
-                description: Some("Stop2 mode"),
-                value: 2,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Lpms",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Shutdown",
+                    description: Some("Shutdown mode"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Standby",
+                    description: Some("Standby mode"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Stop0",
+                    description: Some("Stop0 mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Stop1",
+                    description: Some("Stop1 mode"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Stop2",
+                    description: Some("Stop2 mode"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("External input analog voltage PVD_IN (compared internally to VREFINT)"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "V2_0",
+                    description: Some("VPVD0 around 2.0 V"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "V2_2",
+                    description: Some("VPVD1 around 2.2 V"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "V2_4",
+                    description: Some("VPVD2 around 2.4 V"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "V2_5",
+                    description: Some("VPVD3 around 2.5 V"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "V2_6",
+                    description: Some("VPVD4 around 2.6 V"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "V2_8",
+                    description: Some("VPVD5 around 2.8 V"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "V2_9",
+                    description: Some("VPVD6 around 2.9 V"),
+                    value: 6,
+                },
+            ],
+        },
+        Enum {
+            name: "Vbrs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "R1_5kOhm",
+                    description: Some("Charge VBAT through a 1.5 kOhm resistor"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "R5kOhm",
+                    description: Some("Charge VBAT through a 5 kOhm resistor"),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

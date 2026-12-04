@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr",
-                description: Some("Debug MCU configuration\r register"),
+                description: Some("Debug MCU configuration register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1lfzr",
-                description: Some("Debug MCU APB1L peripheral freeze\r register"),
+                description: Some("Debug MCU APB1L peripheral freeze register"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -95,36 +95,36 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "dbgmcu_sr",
+                name: "sr",
                 description: Some("DBGMCU status register"),
                 array: None,
                 byte_offset: 0xfc,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("DbgmcuSr"),
+                    fieldset: Some("Sr"),
                 }),
             },
             BlockItem {
-                name: "dbgmcu_dbg_auth_host",
+                name: "auth_host",
                 description: Some("DBGMCU debug host authentication register"),
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("DbgmcuDbgAuthHost"),
+                    fieldset: Some("AuthHost"),
                 }),
             },
             BlockItem {
-                name: "dbgmcu_dbg_auth_device",
+                name: "auth_device",
                 description: Some("DBGMCU debug device authentication register"),
                 array: None,
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("DbgmcuDbgAuthDevice"),
+                    fieldset: Some("AuthDevice"),
                 }),
             },
             BlockItem {
@@ -235,7 +235,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("Debug MCU AHB1 peripheral freeze register"),
             bit_size: 32,
             fields: &[Field {
-                name: "dbg_gpdma_stop",
+                name: "gpdma1",
                 description: Some("GPDMA channel y stop in debug"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -249,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("Debug MCU AHB3 peripheral freeze register"),
             bit_size: 32,
             fields: &[Field {
-                name: "dbg_lpdma_stop",
+                name: "lpdma1",
                 description: Some("LPDMA channel y stop in debug"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -264,7 +264,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_i2c4_stop",
+                    name: "i2c4",
                     description: Some("I2C4 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -272,9 +272,25 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim2_stop",
+                    name: "lptim2",
                     description: Some("LPTIM2 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "i2c5",
+                    description: Some("I2C5 stop in debug (reserved on STM32U535/545/575/585)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "i2c6",
+                    description: Some("I2C6 stop in debug (reserved on STM32U535/545/575/585)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -284,11 +300,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1lfzr",
             extends: None,
-            description: Some("Debug MCU APB1L peripheral freeze\r register"),
+            description: Some("Debug MCU APB1L peripheral freeze register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim2_stop",
+                    name: "tim2",
                     description: Some("TIM2 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -296,7 +312,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim3_stop",
+                    name: "tim3",
                     description: Some("TIM3 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -304,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim4_stop",
+                    name: "tim4",
                     description: Some("TIM4 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -312,7 +328,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim5_stop",
+                    name: "tim5",
                     description: Some("TIM5 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -320,7 +336,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim6_stop",
+                    name: "tim6",
                     description: Some("TIM6 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -328,7 +344,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim7_stop",
+                    name: "tim7",
                     description: Some("TIM7 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -336,7 +352,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_wwdg_stop",
+                    name: "wwdg",
                     description: Some("Window watchdog counter stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -344,7 +360,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_iwdg_stop",
+                    name: "iwdg",
                     description: Some("Independent watchdog counter stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -352,7 +368,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i2c1_stop",
+                    name: "i2c1",
                     description: Some("I2C1 SMBUS timeout stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -360,7 +376,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i2c2_stop",
+                    name: "i2c2",
                     description: Some("I2C2 SMBUS timeout stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -376,15 +392,15 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim1_stop",
-                    description: Some("TIM1 counter stopped when core is\r halted"),
+                    name: "tim1",
+                    description: Some("TIM1 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim8_stop",
+                    name: "tim8",
                     description: Some("TIM8 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -392,24 +408,24 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim15_stop",
-                    description: Some("TIM15 counter stopped when core is\r halted"),
+                    name: "tim15",
+                    description: Some("TIM15 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim16_stop",
-                    description: Some("TIM16 counter stopped when core is\r halted"),
+                    name: "tim16",
+                    description: Some("TIM16 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim17_stop",
-                    description: Some("DBG_TIM17_STOP"),
+                    name: "tim17",
+                    description: Some("TIM17 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -424,7 +440,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_i2c3_stop",
+                    name: "i2c3",
                     description: Some("I2C3 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -432,7 +448,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim1_stop",
+                    name: "lptim1",
                     description: Some("LPTIM1 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -440,7 +456,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim3_stop",
+                    name: "lptim3",
                     description: Some("LPTIM3 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -448,7 +464,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim4_stop",
+                    name: "lptim4",
                     description: Some("LPTIM4 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -456,7 +472,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_rtc_stop",
+                    name: "rtc",
                     description: Some("RTC stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -464,6 +480,36 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "AuthDevice",
+            extends: None,
+            description: Some("DBGMCU debug device authentication register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "auth_id",
+                description: Some("Device specific ID Device specific ID used for RDP regression."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "AuthHost",
+            extends: None,
+            description: Some("DBGMCU debug host authentication register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "auth_key",
+                description: Some(
+                    "Device authentication key The device specific 64-bit authentication key (OEM key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Cidr0",
@@ -534,7 +580,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("Debug MCU configuration\r register"),
+            description: Some("Debug MCU configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -555,7 +601,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_ioen",
-                    description: Some("Trace pin assignment\r control"),
+                    description: Some("Trace pin enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -563,7 +609,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_en",
-                    description: Some("trace port and clock\r enable"),
+                    description: Some("trace port and clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -571,69 +617,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_mode",
-                    description: Some("Trace pin assignment\r control"),
+                    description: Some("Trace pin assignment control"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "DbgmcuDbgAuthDevice",
-            extends: None,
-            description: Some("DBGMCU debug device authentication register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "auth_id",
-                description: Some("Device specific ID\r \tDevice specific ID used for RDP regression."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "DbgmcuDbgAuthHost",
-            extends: None,
-            description: Some("DBGMCU debug host authentication register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "auth_key",
-                description: Some(
-                    "Device authentication key\r \tThe device specific 64-bit authentication key (OEM key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "DbgmcuSr",
-            extends: None,
-            description: Some("DBGMCU status register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ap_present",
-                    description: Some(
-                        "Bit n identifies whether access port AP n is present in device\r \tBit n\u{a0}=\u{a0}0: APn absent\r \tBit n\u{a0}=\u{a0}1: APn present",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ap_locked",
-                    description: Some(
-                        "DECLARATION TO BE CONFIRMED by PRODUCT OWNER! Bit n identifies whether access port AP n is open (can be accessed via the debug port) or locked (debug access to the AP is blocked)\r \tBit n\u{a0}=\u{a0}0: APn locked\r \tBit n\u{a0}=\u{a0}1: APn enabled",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
+                    enumm: Some("TraceMode"),
                 },
             ],
         },
@@ -645,7 +633,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "dev_id",
-                    description: Some("Device dentification"),
+                    description: Some("Device identification"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -770,7 +758,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "kcount_4",
+                    name: "size",
                     description: Some("register file size"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -779,6 +767,66 @@ pub(crate) static REGISTERS: IR = IR {
                 },
             ],
         },
+        FieldSet {
+            name: "Sr",
+            extends: None,
+            description: Some("DBGMCU status register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "ap_present",
+                    description: Some(
+                        "Bit n identifies whether access port AP n is present in device Bit n = 0: APn absent Bit n = 1: APn present",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ap_enabled",
+                    description: Some(
+                        "Bit n identifies whether access port AP n is open (can be accessed via the debug port) or locked (debug access to the AP is blocked) Bit n = 0: APn locked Bit n = 1: APn enabled",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "TraceMode",
+        description: None,
+        bit_size: 2,
+        variants: &[
+            EnumVariant {
+                name: "Async",
+                description: Some("Trace pins assigned for asynchronous mode (TRACESWO)."),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sync1",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0).",
+                ),
+                value: 1,
+            },
+            EnumVariant {
+                name: "Sync2",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 2 (TRACECK, TRACED0-1).",
+                ),
+                value: 2,
+            },
+            EnumVariant {
+                name: "Sync4",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 4 (TRACECK, TRACED0-3).",
+                ),
+                value: 3,
+            },
+        ],
+    }],
 };

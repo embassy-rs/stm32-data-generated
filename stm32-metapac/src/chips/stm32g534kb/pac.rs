@@ -691,7 +691,7 @@ pub mod i3c;
 pub mod icache;
 #[path = "../../peripherals/iwdg_c5.rs"]
 pub mod iwdg;
-#[path = "../../peripherals/lptim_n6.rs"]
+#[path = "../../peripherals/lptim_v2a.rs"]
 pub mod lptim;
 #[path = "../../peripherals/pka_c5.rs"]
 pub mod pka;
@@ -709,7 +709,7 @@ pub mod rtc;
 pub mod spi;
 #[path = "../../peripherals/syscfg_g5.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/tamp_n6.rs"]
+#[path = "../../peripherals/tamp_g5.rs"]
 pub mod tamp;
 #[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;

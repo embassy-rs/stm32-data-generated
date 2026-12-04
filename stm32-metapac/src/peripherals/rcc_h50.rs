@@ -31,7 +31,7 @@ impl Rcc {
     }
     #[doc = "RCC clock recovery RC register"]
     #[inline(always)]
-    pub const fn crrcr(self) -> crate::common::Reg<regs::Crrcr, crate::common::RW> {
+    pub const fn crrcr(self) -> crate::common::Reg<regs::Crrcr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "RCC CSI calibration register"]
@@ -39,7 +39,7 @@ impl Rcc {
     pub const fn csicfgr(self) -> crate::common::Reg<regs::Csicfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "RCC clock configuration register"]
+    #[doc = "RCC clock configuration register 1"]
     #[inline(always)]
     pub const fn cfgr(self) -> crate::common::Reg<regs::Cfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
@@ -55,13 +55,13 @@ impl Rcc {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize + n * 4usize) as _) }
     }
-    #[doc = "RCC PLL1 dividers register"]
+    #[doc = "RCC PLLx dividers register"]
     #[inline(always)]
     pub const fn plldivr(self, n: usize) -> crate::common::Reg<regs::Plldivr, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize + n * 8usize) as _) }
     }
-    #[doc = "RCC PLL1 fractional divider register"]
+    #[doc = "RCC PLLx fractional divider register"]
     #[inline(always)]
     pub const fn pllfracr(self, n: usize) -> crate::common::Reg<regs::Pllfracr, crate::common::RW> {
         assert!(n < 2usize);
@@ -74,12 +74,12 @@ impl Rcc {
     }
     #[doc = "RCC clock source interrupt flag register"]
     #[inline(always)]
-    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::RW> {
+    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
     #[doc = "RCC clock source interrupt clear register"]
     #[inline(always)]
-    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::RW> {
+    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
     }
     #[doc = "RCC AHB1 reset register"]
@@ -207,6 +207,11 @@ impl Rcc {
     pub const fn rsr(self) -> crate::common::Reg<regs::Rsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf4usize) as _) }
     }
+    #[doc = "RCC privilege configuration register"]
+    #[inline(always)]
+    pub const fn privcfgr(self) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0114usize) as _) }
+    }
 }
 pub mod regs {
     #[doc = "RCC AHB1 peripherals clock register"]
@@ -241,13 +246,13 @@ pub mod regs {
         #[doc = "Flash interface clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn flitfen(&self) -> bool {
+        pub const fn flashen(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "Flash interface clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_flitfen(&mut self, val: bool) {
+        pub const fn set_flashen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "CRC clock enable Set and reset by software."]
@@ -274,16 +279,28 @@ pub mod regs {
         pub const fn set_ramcfgen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
+        #[doc = "GTZC1 clock enable Set and reset by software"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn gtzc1en(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "GTZC1 clock enable Set and reset by software"]
+        #[inline(always)]
+        pub const fn set_gtzc1en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        }
         #[doc = "BKPRAM clock enable Set and reset by software"]
         #[must_use]
         #[inline(always)]
-        pub const fn bkpramen(&self) -> bool {
+        pub const fn bkpsramen(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
         #[doc = "BKPRAM clock enable Set and reset by software"]
         #[inline(always)]
-        pub const fn set_bkpramen(&mut self, val: bool) {
+        pub const fn set_bkpsramen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
         #[doc = "SRAM1 clock enable Set and reset by software."]
@@ -311,10 +328,11 @@ pub mod regs {
             f.debug_struct("Ahb1enr")
                 .field("gpdma1en", &self.gpdma1en())
                 .field("gpdma2en", &self.gpdma2en())
-                .field("flitfen", &self.flitfen())
+                .field("flashen", &self.flashen())
                 .field("crcen", &self.crcen())
                 .field("ramcfgen", &self.ramcfgen())
-                .field("bkpramen", &self.bkpramen())
+                .field("gtzc1en", &self.gtzc1en())
+                .field("bkpsramen", &self.bkpsramen())
                 .field("sram1en", &self.sram1en())
                 .finish()
         }
@@ -324,13 +342,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1enr {{ gpdma1en: {=bool:?}, gpdma2en: {=bool:?}, flitfen: {=bool:?}, crcen: {=bool:?}, ramcfgen: {=bool:?}, bkpramen: {=bool:?}, sram1en: {=bool:?} }}",
+                "Ahb1enr {{ gpdma1en: {=bool:?}, gpdma2en: {=bool:?}, flashen: {=bool:?}, crcen: {=bool:?}, ramcfgen: {=bool:?}, gtzc1en: {=bool:?}, bkpsramen: {=bool:?}, sram1en: {=bool:?} }}",
                 self.gpdma1en(),
                 self.gpdma2en(),
-                self.flitfen(),
+                self.flashen(),
                 self.crcen(),
                 self.ramcfgen(),
-                self.bkpramen(),
+                self.gtzc1en(),
+                self.bkpsramen(),
                 self.sram1en()
             )
         }
@@ -367,13 +386,13 @@ pub mod regs {
         #[doc = "Flash interface (FLITF) clock enable during sleep mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn flitflpen(&self) -> bool {
+        pub const fn flashlpen(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "Flash interface (FLITF) clock enable during sleep mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_flitflpen(&mut self, val: bool) {
+        pub const fn set_flashlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "CRC clock enable during sleep mode Set and reset by software."]
@@ -400,16 +419,28 @@ pub mod regs {
         pub const fn set_ramcfglpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
+        #[doc = "GTZC1 clock enable during sleep mode Set and reset by software"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn gtzc1lpen(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "GTZC1 clock enable during sleep mode Set and reset by software"]
+        #[inline(always)]
+        pub const fn set_gtzc1lpen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        }
         #[doc = "BKPRAM clock enable during sleep mode Set and reset by software"]
         #[must_use]
         #[inline(always)]
-        pub const fn bkpramlpen(&self) -> bool {
+        pub const fn bkpsramlpen(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
         #[doc = "BKPRAM clock enable during sleep mode Set and reset by software"]
         #[inline(always)]
-        pub const fn set_bkpramlpen(&mut self, val: bool) {
+        pub const fn set_bkpsramlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
         #[doc = "ICACHE clock enable during sleep mode Set and reset by software"]
@@ -449,10 +480,11 @@ pub mod regs {
             f.debug_struct("Ahb1lpenr")
                 .field("gpdma1lpen", &self.gpdma1lpen())
                 .field("gpdma2lpen", &self.gpdma2lpen())
-                .field("flitflpen", &self.flitflpen())
+                .field("flashlpen", &self.flashlpen())
                 .field("crclpen", &self.crclpen())
                 .field("ramcfglpen", &self.ramcfglpen())
-                .field("bkpramlpen", &self.bkpramlpen())
+                .field("gtzc1lpen", &self.gtzc1lpen())
+                .field("bkpsramlpen", &self.bkpsramlpen())
                 .field("icachelpen", &self.icachelpen())
                 .field("sram1lpen", &self.sram1lpen())
                 .finish()
@@ -463,13 +495,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1lpenr {{ gpdma1lpen: {=bool:?}, gpdma2lpen: {=bool:?}, flitflpen: {=bool:?}, crclpen: {=bool:?}, ramcfglpen: {=bool:?}, bkpramlpen: {=bool:?}, icachelpen: {=bool:?}, sram1lpen: {=bool:?} }}",
+                "Ahb1lpenr {{ gpdma1lpen: {=bool:?}, gpdma2lpen: {=bool:?}, flashlpen: {=bool:?}, crclpen: {=bool:?}, ramcfglpen: {=bool:?}, gtzc1lpen: {=bool:?}, bkpsramlpen: {=bool:?}, icachelpen: {=bool:?}, sram1lpen: {=bool:?} }}",
                 self.gpdma1lpen(),
                 self.gpdma2lpen(),
-                self.flitflpen(),
+                self.flashlpen(),
                 self.crclpen(),
                 self.ramcfglpen(),
-                self.bkpramlpen(),
+                self.gtzc1lpen(),
+                self.bkpsramlpen(),
                 self.icachelpen(),
                 self.sram1lpen()
             )
@@ -627,13 +660,13 @@ pub mod regs {
         #[doc = "ADC1 peripherals clock enabled Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1en(&self) -> bool {
+        pub const fn adcen(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "ADC1 peripherals clock enabled Set and reset by software."]
         #[inline(always)]
-        pub const fn set_adc1en(&mut self, val: bool) {
+        pub const fn set_adcen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "DAC clock enable Set and reset by software."]
@@ -700,7 +733,7 @@ pub mod regs {
                 .field("gpiocen", &self.gpiocen())
                 .field("gpioden", &self.gpioden())
                 .field("gpiohen", &self.gpiohen())
-                .field("adc1en", &self.adc1en())
+                .field("adcen", &self.adcen())
                 .field("dac1en", &self.dac1en())
                 .field("hashen", &self.hashen())
                 .field("rngen", &self.rngen())
@@ -713,13 +746,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb2enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpiohen: {=bool:?}, adc1en: {=bool:?}, dac1en: {=bool:?}, hashen: {=bool:?}, rngen: {=bool:?}, sram2en: {=bool:?} }}",
+                "Ahb2enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpiohen: {=bool:?}, adcen: {=bool:?}, dac1en: {=bool:?}, hashen: {=bool:?}, rngen: {=bool:?}, sram2en: {=bool:?} }}",
                 self.gpioaen(),
                 self.gpioben(),
                 self.gpiocen(),
                 self.gpioden(),
                 self.gpiohen(),
-                self.adc1en(),
+                self.adcen(),
                 self.dac1en(),
                 self.hashen(),
                 self.rngen(),
@@ -795,13 +828,13 @@ pub mod regs {
         #[doc = "ADC1 peripherals clock enable during sleep mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1lpen(&self) -> bool {
+        pub const fn adclpen(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "ADC1 peripherals clock enable during sleep mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_adc1lpen(&mut self, val: bool) {
+        pub const fn set_adclpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "DAC clock enable during sleep mode Set and reset by software."]
@@ -868,7 +901,7 @@ pub mod regs {
                 .field("gpioclpen", &self.gpioclpen())
                 .field("gpiodlpen", &self.gpiodlpen())
                 .field("gpiohlpen", &self.gpiohlpen())
-                .field("adc1lpen", &self.adc1lpen())
+                .field("adclpen", &self.adclpen())
                 .field("dac1lpen", &self.dac1lpen())
                 .field("hashlpen", &self.hashlpen())
                 .field("rnglpen", &self.rnglpen())
@@ -881,13 +914,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb2lpenr {{ gpioalpen: {=bool:?}, gpioblpen: {=bool:?}, gpioclpen: {=bool:?}, gpiodlpen: {=bool:?}, gpiohlpen: {=bool:?}, adc1lpen: {=bool:?}, dac1lpen: {=bool:?}, hashlpen: {=bool:?}, rnglpen: {=bool:?}, sram2lpen: {=bool:?} }}",
+                "Ahb2lpenr {{ gpioalpen: {=bool:?}, gpioblpen: {=bool:?}, gpioclpen: {=bool:?}, gpiodlpen: {=bool:?}, gpiohlpen: {=bool:?}, adclpen: {=bool:?}, dac1lpen: {=bool:?}, hashlpen: {=bool:?}, rnglpen: {=bool:?}, sram2lpen: {=bool:?} }}",
                 self.gpioalpen(),
                 self.gpioblpen(),
                 self.gpioclpen(),
                 self.gpiodlpen(),
                 self.gpiohlpen(),
-                self.adc1lpen(),
+                self.adclpen(),
                 self.dac1lpen(),
                 self.hashlpen(),
                 self.rnglpen(),
@@ -963,13 +996,13 @@ pub mod regs {
         #[doc = "ADC1 block reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1rst(&self) -> bool {
+        pub const fn adcrst(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "ADC1 block reset Set and reset by software."]
         #[inline(always)]
-        pub const fn set_adc1rst(&mut self, val: bool) {
+        pub const fn set_adcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "DAC block reset Set and reset by software."]
@@ -1024,7 +1057,7 @@ pub mod regs {
                 .field("gpiocrst", &self.gpiocrst())
                 .field("gpiodrst", &self.gpiodrst())
                 .field("gpiohrst", &self.gpiohrst())
-                .field("adc1rst", &self.adc1rst())
+                .field("adcrst", &self.adcrst())
                 .field("dac1rst", &self.dac1rst())
                 .field("hashrst", &self.hashrst())
                 .field("rngrst", &self.rngrst())
@@ -1036,13 +1069,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb2rstr {{ gpioarst: {=bool:?}, gpiobrst: {=bool:?}, gpiocrst: {=bool:?}, gpiodrst: {=bool:?}, gpiohrst: {=bool:?}, adc1rst: {=bool:?}, dac1rst: {=bool:?}, hashrst: {=bool:?}, rngrst: {=bool:?} }}",
+                "Ahb2rstr {{ gpioarst: {=bool:?}, gpiobrst: {=bool:?}, gpiocrst: {=bool:?}, gpiodrst: {=bool:?}, gpiohrst: {=bool:?}, adcrst: {=bool:?}, dac1rst: {=bool:?}, hashrst: {=bool:?}, rngrst: {=bool:?} }}",
                 self.gpioarst(),
                 self.gpiobrst(),
                 self.gpiocrst(),
                 self.gpiodrst(),
                 self.gpiohrst(),
-                self.adc1rst(),
+                self.adcrst(),
                 self.dac1rst(),
                 self.hashrst(),
                 self.rngrst()
@@ -1081,13 +1114,13 @@ pub mod regs {
         #[doc = "FDCAN1 peripheral clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan12en(&self) -> bool {
+        pub const fn fdcanen(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "FDCAN1 peripheral clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_fdcan12en(&mut self, val: bool) {
+        pub const fn set_fdcanen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
     }
@@ -1103,7 +1136,7 @@ pub mod regs {
             f.debug_struct("Apb1henr")
                 .field("dtsen", &self.dtsen())
                 .field("lptim2en", &self.lptim2en())
-                .field("fdcan12en", &self.fdcan12en())
+                .field("fdcanen", &self.fdcanen())
                 .finish()
         }
     }
@@ -1112,10 +1145,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1henr {{ dtsen: {=bool:?}, lptim2en: {=bool:?}, fdcan12en: {=bool:?} }}",
+                "Apb1henr {{ dtsen: {=bool:?}, lptim2en: {=bool:?}, fdcanen: {=bool:?} }}",
                 self.dtsen(),
                 self.lptim2en(),
-                self.fdcan12en()
+                self.fdcanen()
             )
         }
     }
@@ -1151,13 +1184,13 @@ pub mod regs {
         #[doc = "FDCAN1 peripheral clock enable during sleep mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan12lpen(&self) -> bool {
+        pub const fn fdcanlpen(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "FDCAN1 peripheral clock enable during sleep mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_fdcan12lpen(&mut self, val: bool) {
+        pub const fn set_fdcanlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
     }
@@ -1173,7 +1206,7 @@ pub mod regs {
             f.debug_struct("Apb1hlpenr")
                 .field("dtslpen", &self.dtslpen())
                 .field("lptim2lpen", &self.lptim2lpen())
-                .field("fdcan12lpen", &self.fdcan12lpen())
+                .field("fdcanlpen", &self.fdcanlpen())
                 .finish()
         }
     }
@@ -1182,10 +1215,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1hlpenr {{ dtslpen: {=bool:?}, lptim2lpen: {=bool:?}, fdcan12lpen: {=bool:?} }}",
+                "Apb1hlpenr {{ dtslpen: {=bool:?}, lptim2lpen: {=bool:?}, fdcanlpen: {=bool:?} }}",
                 self.dtslpen(),
                 self.lptim2lpen(),
-                self.fdcan12lpen()
+                self.fdcanlpen()
             )
         }
     }
@@ -1221,13 +1254,13 @@ pub mod regs {
         #[doc = "FDCAN1 block reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan12rst(&self) -> bool {
+        pub const fn fdcanrst(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "FDCAN1 block reset Set and reset by software."]
         #[inline(always)]
-        pub const fn set_fdcan12rst(&mut self, val: bool) {
+        pub const fn set_fdcanrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
     }
@@ -1243,7 +1276,7 @@ pub mod regs {
             f.debug_struct("Apb1hrstr")
                 .field("dtsrst", &self.dtsrst())
                 .field("lptim2rst", &self.lptim2rst())
-                .field("fdcan12rst", &self.fdcan12rst())
+                .field("fdcanrst", &self.fdcanrst())
                 .finish()
         }
     }
@@ -1252,10 +1285,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1hrstr {{ dtsrst: {=bool:?}, lptim2rst: {=bool:?}, fdcan12rst: {=bool:?} }}",
+                "Apb1hrstr {{ dtsrst: {=bool:?}, lptim2rst: {=bool:?}, fdcanrst: {=bool:?} }}",
                 self.dtsrst(),
                 self.lptim2rst(),
-                self.fdcan12rst()
+                self.fdcanrst()
             )
         }
     }
@@ -2264,18 +2297,6 @@ pub mod regs {
         pub const fn set_lptim1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "VREF clock enable Set and reset by software."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrefen(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "VREF clock enable Set and reset by software."]
-        #[inline(always)]
-        pub const fn set_vrefen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
         #[doc = "RTC APB interface clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
@@ -2303,7 +2324,6 @@ pub mod regs {
                 .field("lpuart1en", &self.lpuart1en())
                 .field("i3c2en", &self.i3c2en())
                 .field("lptim1en", &self.lptim1en())
-                .field("vrefen", &self.vrefen())
                 .field("rtcapben", &self.rtcapben())
                 .finish()
         }
@@ -2313,12 +2333,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb3enr {{ syscfgen: {=bool:?}, lpuart1en: {=bool:?}, i3c2en: {=bool:?}, lptim1en: {=bool:?}, vrefen: {=bool:?}, rtcapben: {=bool:?} }}",
+                "Apb3enr {{ syscfgen: {=bool:?}, lpuart1en: {=bool:?}, i3c2en: {=bool:?}, lptim1en: {=bool:?}, rtcapben: {=bool:?} }}",
                 self.syscfgen(),
                 self.lpuart1en(),
                 self.i3c2en(),
                 self.lptim1en(),
-                self.vrefen(),
                 self.rtcapben()
             )
         }
@@ -2376,18 +2395,6 @@ pub mod regs {
         pub const fn set_lptim1lpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "VREF clock enable during sleep mode Set and reset by software."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vreflpen(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "VREF clock enable during sleep mode Set and reset by software."]
-        #[inline(always)]
-        pub const fn set_vreflpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
         #[doc = "RTC APB interface clock enable during sleep mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
@@ -2415,7 +2422,6 @@ pub mod regs {
                 .field("lpuart1lpen", &self.lpuart1lpen())
                 .field("i3c2lpen", &self.i3c2lpen())
                 .field("lptim1lpen", &self.lptim1lpen())
-                .field("vreflpen", &self.vreflpen())
                 .field("rtcapblpen", &self.rtcapblpen())
                 .finish()
         }
@@ -2425,12 +2431,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb3lpenr {{ syscfglpen: {=bool:?}, lpuart1lpen: {=bool:?}, i3c2lpen: {=bool:?}, lptim1lpen: {=bool:?}, vreflpen: {=bool:?}, rtcapblpen: {=bool:?} }}",
+                "Apb3lpenr {{ syscfglpen: {=bool:?}, lpuart1lpen: {=bool:?}, i3c2lpen: {=bool:?}, lptim1lpen: {=bool:?}, rtcapblpen: {=bool:?} }}",
                 self.syscfglpen(),
                 self.lpuart1lpen(),
                 self.i3c2lpen(),
                 self.lptim1lpen(),
-                self.vreflpen(),
                 self.rtcapblpen()
             )
         }
@@ -2440,18 +2445,6 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb3rstr(pub u32);
     impl Apb3rstr {
-        #[doc = "SBS block reset Set and reset by software."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn syscfgrst(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SBS block reset Set and reset by software."]
-        #[inline(always)]
-        pub const fn set_syscfgrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
         #[doc = "LPUART1 block reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
@@ -2488,18 +2481,6 @@ pub mod regs {
         pub const fn set_lptim1rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "VREF block reset Set and reset by software."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrefrst(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "VREF block reset Set and reset by software."]
-        #[inline(always)]
-        pub const fn set_vrefrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
     }
     impl Default for Apb3rstr {
         #[inline(always)]
@@ -2511,11 +2492,9 @@ pub mod regs {
     impl core::fmt::Debug for Apb3rstr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb3rstr")
-                .field("syscfgrst", &self.syscfgrst())
                 .field("lpuart1rst", &self.lpuart1rst())
                 .field("i3c2rst", &self.i3c2rst())
                 .field("lptim1rst", &self.lptim1rst())
-                .field("vrefrst", &self.vrefrst())
                 .finish()
         }
     }
@@ -2524,12 +2503,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb3rstr {{ syscfgrst: {=bool:?}, lpuart1rst: {=bool:?}, i3c2rst: {=bool:?}, lptim1rst: {=bool:?}, vrefrst: {=bool:?} }}",
-                self.syscfgrst(),
+                "Apb3rstr {{ lpuart1rst: {=bool:?}, i3c2rst: {=bool:?}, lptim1rst: {=bool:?} }}",
                 self.lpuart1rst(),
                 self.i3c2rst(),
-                self.lptim1rst(),
-                self.vrefrst()
+                self.lptim1rst()
             )
         }
     }
@@ -2849,13 +2826,13 @@ pub mod regs {
         #[doc = "LPTIM1 kernel clock source selection others: reserved, the kernel clock is disabled"]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim1sel(&self) -> super::vals::Lptim1sel {
+        pub const fn lptim1sel(&self) -> super::vals::Lptimsel {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::Lptim1sel::from_bits(val as u8)
+            super::vals::Lptimsel::from_bits(val as u8)
         }
         #[doc = "LPTIM1 kernel clock source selection others: reserved, the kernel clock is disabled"]
         #[inline(always)]
-        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptim1sel) {
+        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptimsel) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "LPTIM2 kernel clock source selection others: reserved, the kernel clock is disabled"]
@@ -2905,37 +2882,37 @@ pub mod regs {
         #[doc = "SPI1 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled"]
         #[must_use]
         #[inline(always)]
-        pub const fn spi1sel(&self) -> super::vals::Spisel {
+        pub const fn spi1sel(&self) -> super::vals::Spi123sel {
             let val = (self.0 >> 0usize) & 0x07;
-            super::vals::Spisel::from_bits(val as u8)
+            super::vals::Spi123sel::from_bits(val as u8)
         }
         #[doc = "SPI1 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled"]
         #[inline(always)]
-        pub const fn set_spi1sel(&mut self, val: super::vals::Spisel) {
+        pub const fn set_spi1sel(&mut self, val: super::vals::Spi123sel) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "SPI2 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled"]
         #[must_use]
         #[inline(always)]
-        pub const fn spi2sel(&self) -> super::vals::Spisel {
+        pub const fn spi2sel(&self) -> super::vals::Spi123sel {
             let val = (self.0 >> 3usize) & 0x07;
-            super::vals::Spisel::from_bits(val as u8)
+            super::vals::Spi123sel::from_bits(val as u8)
         }
         #[doc = "SPI2 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled"]
         #[inline(always)]
-        pub const fn set_spi2sel(&mut self, val: super::vals::Spisel) {
+        pub const fn set_spi2sel(&mut self, val: super::vals::Spi123sel) {
             self.0 = (self.0 & !(0x07 << 3usize)) | (((val.to_bits() as u32) & 0x07) << 3usize);
         }
         #[doc = "SPI3 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled"]
         #[must_use]
         #[inline(always)]
-        pub const fn spi3sel(&self) -> super::vals::Spisel {
+        pub const fn spi3sel(&self) -> super::vals::Spi123sel {
             let val = (self.0 >> 6usize) & 0x07;
-            super::vals::Spisel::from_bits(val as u8)
+            super::vals::Spi123sel::from_bits(val as u8)
         }
         #[doc = "SPI3 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled"]
         #[inline(always)]
-        pub const fn set_spi3sel(&mut self, val: super::vals::Spisel) {
+        pub const fn set_spi3sel(&mut self, val: super::vals::Spi123sel) {
             self.0 = (self.0 & !(0x07 << 6usize)) | (((val.to_bits() as u32) & 0x07) << 6usize);
         }
         #[doc = "LPUART1 kernel clock source selection others: reserved, the kernel clock is disabled"]
@@ -3037,13 +3014,13 @@ pub mod regs {
         #[doc = "I3C1 kernel clock source selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn i3c1sel(&self) -> super::vals::I2csel {
+        pub const fn i3c1sel(&self) -> super::vals::I3c1sel {
             let val = (self.0 >> 24usize) & 0x03;
-            super::vals::I2csel::from_bits(val as u8)
+            super::vals::I3c1sel::from_bits(val as u8)
         }
         #[doc = "I3C1 kernel clock source selection"]
         #[inline(always)]
-        pub const fn set_i3c1sel(&mut self, val: super::vals::I2csel) {
+        pub const fn set_i3c1sel(&mut self, val: super::vals::I3c1sel) {
             self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
         #[doc = "I3C2 kernel clock source selection"]
@@ -3137,13 +3114,13 @@ pub mod regs {
         #[doc = "FDCAN1 kernel clock source selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan12sel(&self) -> super::vals::Fdcansel {
+        pub const fn fdcansel(&self) -> super::vals::Fdcansel {
             let val = (self.0 >> 8usize) & 0x03;
             super::vals::Fdcansel::from_bits(val as u8)
         }
         #[doc = "FDCAN1 kernel clock source selection"]
         #[inline(always)]
-        pub const fn set_fdcan12sel(&mut self, val: super::vals::Fdcansel) {
+        pub const fn set_fdcansel(&mut self, val: super::vals::Fdcansel) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "per_ck clock source selection"]
@@ -3172,7 +3149,7 @@ pub mod regs {
                 .field("adcdacsel", &self.adcdacsel())
                 .field("dacholdsel", &self.dacholdsel())
                 .field("rngsel", &self.rngsel())
-                .field("fdcan12sel", &self.fdcan12sel())
+                .field("fdcansel", &self.fdcansel())
                 .field("persel", &self.persel())
                 .finish()
         }
@@ -3182,16 +3159,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccipr5 {{ adcdacsel: {:?}, dacholdsel: {:?}, rngsel: {:?}, fdcan12sel: {:?}, persel: {:?} }}",
+                "Ccipr5 {{ adcdacsel: {:?}, dacholdsel: {:?}, rngsel: {:?}, fdcansel: {:?}, persel: {:?} }}",
                 self.adcdacsel(),
                 self.dacholdsel(),
                 self.rngsel(),
-                self.fdcan12sel(),
+                self.fdcansel(),
                 self.persel()
             )
         }
     }
-    #[doc = "RCC clock configuration register"]
+    #[doc = "RCC clock configuration register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr(pub u32);
@@ -3200,25 +3177,25 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn sw(&self) -> super::vals::Sw {
-            let val = (self.0 >> 0usize) & 0x07;
+            let val = (self.0 >> 0usize) & 0x03;
             super::vals::Sw::from_bits(val as u8)
         }
         #[doc = "system clock and trace clock switch Set and reset by software to select system clock and trace clock sources (sys_ck). Set by hardware in order to: - force the selection of the HSI or CSI (depending on STOPWUCK selection) when leaving a system Stop mode - force the selection of the HSI in case of failure of the HSE when used directly or indirectly as system clock others: reserved"]
         #[inline(always)]
         pub const fn set_sw(&mut self, val: super::vals::Sw) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "system clock switch status Set and reset by hardware to indicate which clock source is used as system clock. 000: HSI used as system clock (hsi_ck) (default after reset). others: reserved"]
+        #[doc = "system clock switch status Set and reset by hardware to indicate which clock source is used as system clock. 00: HSI used as system clock (hsi_ck) (default after reset). others: reserved"]
         #[must_use]
         #[inline(always)]
         pub const fn sws(&self) -> super::vals::Sw {
-            let val = (self.0 >> 3usize) & 0x07;
+            let val = (self.0 >> 3usize) & 0x03;
             super::vals::Sw::from_bits(val as u8)
         }
-        #[doc = "system clock switch status Set and reset by hardware to indicate which clock source is used as system clock. 000: HSI used as system clock (hsi_ck) (default after reset). others: reserved"]
+        #[doc = "system clock switch status Set and reset by hardware to indicate which clock source is used as system clock. 00: HSI used as system clock (hsi_ck) (default after reset). others: reserved"]
         #[inline(always)]
         pub const fn set_sws(&mut self, val: super::vals::Sw) {
-            self.0 = (self.0 & !(0x07 << 3usize)) | (((val.to_bits() as u32) & 0x07) << 3usize);
+            self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
         #[doc = "system clock selection after a wakeup from system Stop Set and reset by software to select the system wakeup clock from system Stop. The selected clock is also used as emergency clock for the clock security system (CSS) on HSE. 0: HSI selected as wakeup clock from system Stop (default after reset) STOPWUCK must not be modified when CSS is enabled (by HSECSSON bit) and the system clock is HSE (SWS = 10) or a switch on HSE is requested (SW =10)."]
         #[must_use]
@@ -3436,18 +3413,6 @@ pub mod regs {
         pub const fn set_ahb2dis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "AHB4 clock disable This bit can be set in order to further reduce power consumption, when none of the AHB4 peripherals from RCC_AHB4ENR are used and when their clocks are disabled in RCC_AHB4ENR. When this bit is set, all the AHB4 peripherals clocks from RCC_AHB4ENR are off. enable control bits"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb4dis(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB4 clock disable This bit can be set in order to further reduce power consumption, when none of the AHB4 peripherals from RCC_AHB4ENR are used and when their clocks are disabled in RCC_AHB4ENR. When this bit is set, all the AHB4 peripherals clocks from RCC_AHB4ENR are off. enable control bits"]
-        #[inline(always)]
-        pub const fn set_ahb4dis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
         #[doc = "APB1 clock disable value This bit can be set in order to further reduce power consumption, when none of the APB1 peripherals (except IWDG) are used and when their clocks are disabled in RCC_APB1ENR. When this bit is set, all the APB1 peripherals clocks are off, except for IWDG. control bits"]
         #[must_use]
         #[inline(always)]
@@ -3501,7 +3466,6 @@ pub mod regs {
                 .field("ppre3", &self.ppre3())
                 .field("ahb1dis", &self.ahb1dis())
                 .field("ahb2dis", &self.ahb2dis())
-                .field("ahb4dis", &self.ahb4dis())
                 .field("apb1dis", &self.apb1dis())
                 .field("apb2dis", &self.apb2dis())
                 .field("apb3dis", &self.apb3dis())
@@ -3513,14 +3477,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ hpre: {:?}, ppre1: {:?}, ppre2: {:?}, ppre3: {:?}, ahb1dis: {=bool:?}, ahb2dis: {=bool:?}, ahb4dis: {=bool:?}, apb1dis: {=bool:?}, apb2dis: {=bool:?}, apb3dis: {=bool:?} }}",
+                "Cfgr2 {{ hpre: {:?}, ppre1: {:?}, ppre2: {:?}, ppre3: {:?}, ahb1dis: {=bool:?}, ahb2dis: {=bool:?}, apb1dis: {=bool:?}, apb2dis: {=bool:?}, apb3dis: {=bool:?} }}",
                 self.hpre(),
                 self.ppre1(),
                 self.ppre2(),
                 self.ppre3(),
                 self.ahb1dis(),
                 self.ahb2dis(),
-                self.ahb4dis(),
                 self.apb1dis(),
                 self.apb2dis(),
                 self.apb3dis()
@@ -3556,14 +3519,14 @@ pub mod regs {
         pub const fn set_lserdyc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "HSI ready interrupt clear Set by software to clear CSIRDYF. Reset by hardware when clear done."]
+        #[doc = "CSI ready interrupt clear Set by software to clear CSIRDYF. Reset by hardware when clear done."]
         #[must_use]
         #[inline(always)]
         pub const fn csirdyc(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "HSI ready interrupt clear Set by software to clear CSIRDYF. Reset by hardware when clear done."]
+        #[doc = "CSI ready interrupt clear Set by software to clear CSIRDYF. Reset by hardware when clear done."]
         #[inline(always)]
         pub const fn set_csirdyc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -3604,7 +3567,7 @@ pub mod regs {
         pub const fn set_hsi48rdyc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "PLL1 ready interrupt clear Set by software to clear PLL1RDYF. Reset by hardware when clear done."]
+        #[doc = "PLLx ready interrupt clear Set by software to clear PLLxRDYF. Reset by hardware when clear done."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdyc(&self, n: usize) -> bool {
@@ -3613,7 +3576,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 ready interrupt clear Set by software to clear PLL1RDYF. Reset by hardware when clear done."]
+        #[doc = "PLLx ready interrupt clear Set by software to clear PLLxRDYF. Reset by hardware when clear done."]
         #[inline(always)]
         pub const fn set_pllrdyc(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -3750,7 +3713,7 @@ pub mod regs {
         pub const fn set_hsi48rdyie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "PLL1 ready interrupt enable Set and reset by software to enable/disable interrupt caused by PLL1 lock."]
+        #[doc = "PLLx ready interrupt enable Set and reset by software to enable/disable interrupt caused by PLLx lock."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdyie(&self, n: usize) -> bool {
@@ -3759,7 +3722,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 ready interrupt enable Set and reset by software to enable/disable interrupt caused by PLL1 lock."]
+        #[doc = "PLLx ready interrupt enable Set and reset by software to enable/disable interrupt caused by PLLx lock."]
         #[inline(always)]
         pub const fn set_pllrdyie(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -3882,7 +3845,7 @@ pub mod regs {
         pub const fn set_hsi48rdyf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "PLL1 ready interrupt flag Reset by software by writing PLL1RDYC bit. Set by hardware when the PLL1 locks and PLL1RDYIE is set."]
+        #[doc = "PLLx ready interrupt flag Reset by software by writing PLLxRDYC bit. Set by hardware when the PLLx locks and PLLxRDYIE is set."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdyf(&self, n: usize) -> bool {
@@ -3891,7 +3854,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 ready interrupt flag Reset by software by writing PLL1RDYC bit. Set by hardware when the PLL1 locks and PLL1RDYIE is set."]
+        #[doc = "PLLx ready interrupt flag Reset by software by writing PLLxRDYC bit. Set by hardware when the PLLx locks and PLLxRDYIE is set."]
         #[inline(always)]
         pub const fn set_pllrdyf(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -4136,7 +4099,7 @@ pub mod regs {
         pub const fn set_hseext(&mut self, val: super::vals::Hseext) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
         }
-        #[doc = "PLL1 enable Set and cleared by software to enable PLL1. Cleared by hardware when entering Stop or Standby mode. Note that the hardware prevents writing this bit to 0, if the PLL1 output is used as the system clock."]
+        #[doc = "PLLx enable Set and cleared by software to enable PLLx. Cleared by hardware when entering Stop or Standby mode. Note that the hardware prevents writing this bit to 0, if the PLLx output is used as the system clock."]
         #[must_use]
         #[inline(always)]
         pub const fn pllon(&self, n: usize) -> bool {
@@ -4145,14 +4108,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 enable Set and cleared by software to enable PLL1. Cleared by hardware when entering Stop or Standby mode. Note that the hardware prevents writing this bit to 0, if the PLL1 output is used as the system clock."]
+        #[doc = "PLLx enable Set and cleared by software to enable PLLx. Cleared by hardware when entering Stop or Standby mode. Note that the hardware prevents writing this bit to 0, if the PLLx output is used as the system clock."]
         #[inline(always)]
         pub const fn set_pllon(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 24usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "PLL1 clock ready flag Set by hardware to indicate that the PLL1 is locked."]
+        #[doc = "PLLx clock ready flag Set by hardware to indicate that the PLLx is locked."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdy(&self, n: usize) -> bool {
@@ -4161,7 +4124,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 clock ready flag Set by hardware to indicate that the PLL1 is locked."]
+        #[doc = "PLLx clock ready flag Set by hardware to indicate that the PLLx is locked."]
         #[inline(always)]
         pub const fn set_pllrdy(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -4382,98 +4345,98 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pllcfgr(pub u32);
     impl Pllcfgr {
-        #[doc = "DIVMx and PLLs clock source selection Set and reset by software to select the PLL clock source. These bits can be written only when all PLLs are disabled. In order to save power, when no PLL is used, the value of PLL1SRC must be set to '00'. 00: no clock send to DIVMx divider and PLLs (default after reset)."]
+        #[doc = "DIVMx and PLLs clock source selection Set and reset by software to select the PLL clock source. These bits can be written only when all PLLs are disabled. In order to save power, when no PLL is used, the value of PLLxSRC must be set to '00'. 00: no clock send to DIVMx divider and PLLs (default after reset)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllsrc(&self) -> super::vals::Pllsrc {
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::Pllsrc::from_bits(val as u8)
         }
-        #[doc = "DIVMx and PLLs clock source selection Set and reset by software to select the PLL clock source. These bits can be written only when all PLLs are disabled. In order to save power, when no PLL is used, the value of PLL1SRC must be set to '00'. 00: no clock send to DIVMx divider and PLLs (default after reset)."]
+        #[doc = "DIVMx and PLLs clock source selection Set and reset by software to select the PLL clock source. These bits can be written only when all PLLs are disabled. In order to save power, when no PLL is used, the value of PLLxSRC must be set to '00'. 00: no clock send to DIVMx divider and PLLs (default after reset)."]
         #[inline(always)]
         pub const fn set_pllsrc(&mut self, val: super::vals::Pllsrc) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "PLL1 input frequency range Set and reset by software to select the proper reference frequency range used for PLL1. This bit must be written before enabling the PLL1."]
+        #[doc = "PLLx input frequency range Set and reset by software to select the proper reference frequency range used for PLLx. This bit must be written before enabling the PLLx."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrge(&self) -> super::vals::Pllrge {
             let val = (self.0 >> 2usize) & 0x03;
             super::vals::Pllrge::from_bits(val as u8)
         }
-        #[doc = "PLL1 input frequency range Set and reset by software to select the proper reference frequency range used for PLL1. This bit must be written before enabling the PLL1."]
+        #[doc = "PLLx input frequency range Set and reset by software to select the proper reference frequency range used for PLLx. This bit must be written before enabling the PLLx."]
         #[inline(always)]
         pub const fn set_pllrge(&mut self, val: super::vals::Pllrge) {
             self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
-        #[doc = "PLL1 fractional latch enable Set and reset by software to latch the content of FRACN1 into the sigma-delta modulator. In order to latch the FRACN1 value into the sigma-delta modulator, PLL1FRACEN must be set to 0, then set to 1. The transition 0 to 1 transfers the content of FRACN1 into the modulator."]
+        #[doc = "PLLx fractional latch enable Set and reset by software to latch the content of FRACNx into the sigma-delta modulator. In order to latch the FRACNx value into the sigma-delta modulator, PLLxFRACEN must be set to 0, then set to 1. The transition 0 to 1 transfers the content of FRACNx into the modulator."]
         #[must_use]
         #[inline(always)]
         pub const fn pllfracen(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 fractional latch enable Set and reset by software to latch the content of FRACN1 into the sigma-delta modulator. In order to latch the FRACN1 value into the sigma-delta modulator, PLL1FRACEN must be set to 0, then set to 1. The transition 0 to 1 transfers the content of FRACN1 into the modulator."]
+        #[doc = "PLLx fractional latch enable Set and reset by software to latch the content of FRACNx into the sigma-delta modulator. In order to latch the FRACNx value into the sigma-delta modulator, PLLxFRACEN must be set to 0, then set to 1. The transition 0 to 1 transfers the content of FRACNx into the modulator."]
         #[inline(always)]
         pub const fn set_pllfracen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1."]
+        #[doc = "PLLx VCO selection Set and reset by software to select the proper VCO frequency range used for PLLx. This bit must be written before enabling the PLLx."]
         #[must_use]
         #[inline(always)]
         pub const fn pllvcosel(&self) -> super::vals::Pllvcosel {
             let val = (self.0 >> 5usize) & 0x01;
             super::vals::Pllvcosel::from_bits(val as u8)
         }
-        #[doc = "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1."]
+        #[doc = "PLLx VCO selection Set and reset by software to select the proper VCO frequency range used for PLLx. This bit must be written before enabling the PLLx."]
         #[inline(always)]
         pub const fn set_pllvcosel(&mut self, val: super::vals::Pllvcosel) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
         }
-        #[doc = "prescaler for PLL1 Set and cleared by software to configure the prescaler of the PLL1. The hardware does not allow any modification of this prescaler when PLL1 is enabled (PLL1ON = 1 or PLL1RDY = 1). In order to save power when PLL1 is not used, the value of DIVM1 must be set to 0. ... ..."]
+        #[doc = "prescaler for PLLx Set and cleared by software to configure the prescaler of the PLLx. The hardware does not allow any modification of this prescaler when PLLx is enabled (PLLxON = 1 or PLLxRDY = 1). In order to save power when PLLx is not used, the value of DIVMx must be set to 0. ... ..."]
         #[must_use]
         #[inline(always)]
-        pub const fn divm(&self) -> super::vals::Pllm {
+        pub const fn pllm(&self) -> super::vals::Pllm {
             let val = (self.0 >> 8usize) & 0x3f;
             super::vals::Pllm::from_bits(val as u8)
         }
-        #[doc = "prescaler for PLL1 Set and cleared by software to configure the prescaler of the PLL1. The hardware does not allow any modification of this prescaler when PLL1 is enabled (PLL1ON = 1 or PLL1RDY = 1). In order to save power when PLL1 is not used, the value of DIVM1 must be set to 0. ... ..."]
+        #[doc = "prescaler for PLLx Set and cleared by software to configure the prescaler of the PLLx. The hardware does not allow any modification of this prescaler when PLLx is enabled (PLLxON = 1 or PLLxRDY = 1). In order to save power when PLLx is not used, the value of DIVMx must be set to 0. ... ..."]
         #[inline(always)]
-        pub const fn set_divm(&mut self, val: super::vals::Pllm) {
+        pub const fn set_pllm(&mut self, val: super::vals::Pllm) {
             self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
         }
-        #[doc = "PLL1 DIVP divider output enable Set and reset by software to enable the pll1_p_ck output of the PLL1. This bit can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). In order to save power, when the pll1_p_ck output of the PLL1 is not used, the pll1_p_ck must be disabled."]
+        #[doc = "PLLx DIVP divider output enable Set and reset by software to enable the pllx_p_ck output of the PLLx. This bit can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). In order to save power, when the pllx_p_ck output of the PLLx is not used, the pllx_p_ck must be disabled."]
         #[must_use]
         #[inline(always)]
         pub const fn pllpen(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 DIVP divider output enable Set and reset by software to enable the pll1_p_ck output of the PLL1. This bit can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). In order to save power, when the pll1_p_ck output of the PLL1 is not used, the pll1_p_ck must be disabled."]
+        #[doc = "PLLx DIVP divider output enable Set and reset by software to enable the pllx_p_ck output of the PLLx. This bit can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). In order to save power, when the pllx_p_ck output of the PLLx is not used, the pllx_p_ck must be disabled."]
         #[inline(always)]
         pub const fn set_pllpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "PLL1 DIVQ divider output enable Set and reset by software to enable the pll1_q_ck output of the PLL1. In order to save power, when the pll1_q_ck output of the PLL1 is not used, the pll1_q_ck must be disabled. This bit can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0)."]
+        #[doc = "PLLx DIVQ divider output enable Set and reset by software to enable the pllx_q_ck output of the PLLx. In order to save power, when the pllx_q_ck output of the PLLx is not used, the pllx_q_ck must be disabled. This bit can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllqen(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 DIVQ divider output enable Set and reset by software to enable the pll1_q_ck output of the PLL1. In order to save power, when the pll1_q_ck output of the PLL1 is not used, the pll1_q_ck must be disabled. This bit can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0)."]
+        #[doc = "PLLx DIVQ divider output enable Set and reset by software to enable the pllx_q_ck output of the PLLx. In order to save power, when the pllx_q_ck output of the PLLx is not used, the pllx_q_ck must be disabled. This bit can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0)."]
         #[inline(always)]
         pub const fn set_pllqen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "PLL1 DIVR divider output enable Set and reset by software to enable the pll1_r_ck output of the PLL1. To save power, DIVR1EN and DIVR1 bits must be set to 0 when the pll1_r_ck is not used. This bit can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0)."]
+        #[doc = "PLLx DIVR divider output enable Set and reset by software to enable the pllx_r_ck output of the PLLx. To save power, DIVRxEN and DIVRx bits must be set to 0 when the pllx_r_ck is not used. This bit can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllren(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 DIVR divider output enable Set and reset by software to enable the pll1_r_ck output of the PLL1. To save power, DIVR1EN and DIVR1 bits must be set to 0 when the pll1_r_ck is not used. This bit can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0)."]
+        #[doc = "PLLx DIVR divider output enable Set and reset by software to enable the pllx_r_ck output of the PLLx. To save power, DIVRxEN and DIVRx bits must be set to 0 when the pllx_r_ck is not used. This bit can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0)."]
         #[inline(always)]
         pub const fn set_pllren(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
@@ -4493,7 +4456,7 @@ pub mod regs {
                 .field("pllrge", &self.pllrge())
                 .field("pllfracen", &self.pllfracen())
                 .field("pllvcosel", &self.pllvcosel())
-                .field("divm", &self.divm())
+                .field("pllm", &self.pllm())
                 .field("pllpen", &self.pllpen())
                 .field("pllqen", &self.pllqen())
                 .field("pllren", &self.pllren())
@@ -4505,67 +4468,67 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pllcfgr {{ pllsrc: {:?}, pllrge: {:?}, pllfracen: {=bool:?}, pllvcosel: {:?}, divm: {:?}, pllpen: {=bool:?}, pllqen: {=bool:?}, pllren: {=bool:?} }}",
+                "Pllcfgr {{ pllsrc: {:?}, pllrge: {:?}, pllfracen: {=bool:?}, pllvcosel: {:?}, pllm: {:?}, pllpen: {=bool:?}, pllqen: {=bool:?}, pllren: {=bool:?} }}",
                 self.pllsrc(),
                 self.pllrge(),
                 self.pllfracen(),
                 self.pllvcosel(),
-                self.divm(),
+                self.pllm(),
                 self.pllpen(),
                 self.pllqen(),
                 self.pllren()
             )
         }
     }
-    #[doc = "RCC PLL1 dividers register"]
+    #[doc = "RCC PLLx dividers register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Plldivr(pub u32);
     impl Plldivr {
-        #[doc = "Multiplication factor for PLL1VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLL1ON = 0 and PLL1RDY = 0). ... ... Others: reserved"]
+        #[doc = "Multiplication factor for PLLxVCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLLxON = 0 and PLLxRDY = 0). ... ... Others: reserved"]
         #[must_use]
         #[inline(always)]
         pub const fn plln(&self) -> super::vals::Plln {
             let val = (self.0 >> 0usize) & 0x01ff;
             super::vals::Plln::from_bits(val as u16)
         }
-        #[doc = "Multiplication factor for PLL1VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLL1ON = 0 and PLL1RDY = 0). ... ... Others: reserved"]
+        #[doc = "Multiplication factor for PLLxVCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLLxON = 0 and PLLxRDY = 0). ... ... Others: reserved"]
         #[inline(always)]
         pub const fn set_plln(&mut self, val: super::vals::Plln) {
             self.0 = (self.0 & !(0x01ff << 0usize)) | (((val.to_bits() as u32) & 0x01ff) << 0usize);
         }
-        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). Note that odd division factors are not allowed. ..."]
+        #[doc = "PLLx DIVP division factor Set and reset by software to control the frequency of the pllx_p_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). Note that odd division factors are not allowed for PLL1. ..."]
         #[must_use]
         #[inline(always)]
         pub const fn pllp(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 9usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). Note that odd division factors are not allowed. ..."]
+        #[doc = "PLLx DIVP division factor Set and reset by software to control the frequency of the pllx_p_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). Note that odd division factors are not allowed for PLL1. ..."]
         #[inline(always)]
         pub const fn set_pllp(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 9usize)) | (((val.to_bits() as u32) & 0x7f) << 9usize);
         }
-        #[doc = "PLL1 DIVQ division factor Set and reset by software to control the frequency of the pll1_q_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVQ division factor Set and reset by software to control the frequency of the pllx_q_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[must_use]
         #[inline(always)]
         pub const fn pllq(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 16usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVQ division factor Set and reset by software to control the frequency of the pll1_q_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVQ division factor Set and reset by software to control the frequency of the pllx_q_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[inline(always)]
         pub const fn set_pllq(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 16usize)) | (((val.to_bits() as u32) & 0x7f) << 16usize);
         }
-        #[doc = "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVR division factor Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[must_use]
         #[inline(always)]
         pub const fn pllr(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 24usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVR division factor Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[inline(always)]
         pub const fn set_pllr(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 24usize)) | (((val.to_bits() as u32) & 0x7f) << 24usize);
@@ -4601,19 +4564,19 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL1 fractional divider register"]
+    #[doc = "RCC PLLx fractional divider register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pllfracr(pub u32);
     impl Pllfracr {
-        #[doc = "fractional part of the multiplication factor for PLL1 VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLL1 VCO. The software must set correctly these bits to insure that the VCO output frequency is between its valid frequency range, that is: * 128 to 560 MHz if PLL1VCOSEL = 0 * 150 to 420 MHz if PLL1VCOSEL = 1 VCO output frequency = Fref1_ck x (PLL1N + (PLL1FRACN / 213)), with * PLL1N between 8 and 420 * PLL1FRACN can be between 0 and 213- 1 * The input frequency Fref1_ck must be between 1 and 16 MHz. To change the PLL1FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: * Set the bit PLL1FRACEN to 0 * Write the new fractional value into PLL1FRACN * Set the bit PLL1FRACEN to 1"]
+        #[doc = "fractional part of the multiplication factor for PLLx VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLLx VCO. The software must set correctly these bits to insure that the VCO output frequency is between its valid frequency range, that is: * 128 to 560 MHz if PLLxVCOSEL = 0 * 150 to 420 MHz if PLLxVCOSEL = 1 VCO output frequency = Frefx_ck x (PLLxN + (PLLxFRACN / 213)), with * PLLxN between 8 and 420 * PLLxFRACN can be between 0 and 213- 1 * The input frequency Frefx_ck must be between 1 and 16 MHz. To change the PLLxFRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: * Set the bit PLLxFRACEN to 0 * Write the new fractional value into PLLxFRACN * Set the bit PLLxFRACEN to 1"]
         #[must_use]
         #[inline(always)]
         pub const fn pllfracn(&self) -> u16 {
             let val = (self.0 >> 3usize) & 0x1fff;
             val as u16
         }
-        #[doc = "fractional part of the multiplication factor for PLL1 VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLL1 VCO. The software must set correctly these bits to insure that the VCO output frequency is between its valid frequency range, that is: * 128 to 560 MHz if PLL1VCOSEL = 0 * 150 to 420 MHz if PLL1VCOSEL = 1 VCO output frequency = Fref1_ck x (PLL1N + (PLL1FRACN / 213)), with * PLL1N between 8 and 420 * PLL1FRACN can be between 0 and 213- 1 * The input frequency Fref1_ck must be between 1 and 16 MHz. To change the PLL1FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: * Set the bit PLL1FRACEN to 0 * Write the new fractional value into PLL1FRACN * Set the bit PLL1FRACEN to 1"]
+        #[doc = "fractional part of the multiplication factor for PLLx VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLLx VCO. The software must set correctly these bits to insure that the VCO output frequency is between its valid frequency range, that is: * 128 to 560 MHz if PLLxVCOSEL = 0 * 150 to 420 MHz if PLLxVCOSEL = 1 VCO output frequency = Frefx_ck x (PLLxN + (PLLxFRACN / 213)), with * PLLxN between 8 and 420 * PLLxFRACN can be between 0 and 213- 1 * The input frequency Frefx_ck must be between 1 and 16 MHz. To change the PLLxFRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: * Set the bit PLLxFRACEN to 0 * Write the new fractional value into PLLxFRACN * Set the bit PLLxFRACEN to 1"]
         #[inline(always)]
         pub const fn set_pllfracn(&mut self, val: u16) {
             self.0 = (self.0 & !(0x1fff << 3usize)) | (((val as u32) & 0x1fff) << 3usize);
@@ -4635,6 +4598,42 @@ pub mod regs {
     impl defmt::Format for Pllfracr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Pllfracr {{ pllfracn: {=u16:?} }}", self.pllfracn())
+        }
+    }
+    #[doc = "RCC privilege configuration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Privcfgr(pub u32);
+    impl Privcfgr {
+        #[doc = "RCC functions privilege configuration Set and reset by software. This bit can be written only by privileged access."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn priv_(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "RCC functions privilege configuration Set and reset by software. This bit can be written only by privileged access."]
+        #[inline(always)]
+        pub const fn set_priv_(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+    }
+    impl Default for Privcfgr {
+        #[inline(always)]
+        fn default() -> Privcfgr {
+            Privcfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Privcfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Privcfgr").field("priv_", &self.priv_()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Privcfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Privcfgr {{ priv_: {=bool:?} }}", self.priv_())
         }
     }
     #[doc = "RCC reset status register"]
@@ -4812,10 +4811,10 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Dacholdsel {
-        #[doc = "dac_hold_ck selected as kernel clock (default after reset)"]
-        DacHold = 0x0,
-        #[doc = "dac_hold_ck selected as kernel clock"]
-        DacHold2 = 0x01,
+        #[doc = "lse_ck selected as DAC sample and hold clock (default after reset)"]
+        Lse = 0x0,
+        #[doc = "lsi_ck selected as DAC sample and hold clock"]
+        Lsi = 0x01,
     }
     impl Dacholdsel {
         #[inline(always)]
@@ -5002,8 +5001,8 @@ pub mod vals {
     pub enum I2csel {
         #[doc = "rcc_pclk1 selected as peripheral clock"]
         Pclk1 = 0x0,
-        #[doc = "pll3_r selected as peripheral clock"]
-        Pll3R = 0x01,
+        #[doc = "pll2_r_ck selected as kernel clock"]
+        Pll2R = 0x01,
         #[doc = "hsi_ker selected as peripheral clock"]
         Hsi = 0x02,
         #[doc = "csi_ker selected as peripheral clock"]
@@ -5035,15 +5034,51 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum I3c2sel {
-        #[doc = "rcc_pclk3 selected as peripheral clock"]
-        Pclk3 = 0x0,
-        #[doc = "pll3_r selected as peripheral clock"]
-        Pll3R = 0x01,
-        #[doc = "hsi_ker selected as peripheral clock"]
+    pub enum I3c1sel {
+        #[doc = "rcc_pclk1 selected as kernel clock (default after reset)"]
+        Pclk1 = 0x0,
+        #[doc = "pll2_r_ck selected as kernel clock"]
+        Pll2R = 0x01,
+        #[doc = "hsi_ker_ck selected as kernel clock"]
         Hsi = 0x02,
-        #[doc = "csi_ker selected as peripheral clock"]
-        Csi = 0x03,
+        #[doc = "no clock selected"]
+        Disable = 0x03,
+    }
+    impl I3c1sel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> I3c1sel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for I3c1sel {
+        #[inline(always)]
+        fn from(val: u8) -> I3c1sel {
+            I3c1sel::from_bits(val)
+        }
+    }
+    impl From<I3c1sel> for u8 {
+        #[inline(always)]
+        fn from(val: I3c1sel) -> u8 {
+            I3c1sel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum I3c2sel {
+        #[doc = "rcc_pclk3 selected as kernel clock (default after reset)"]
+        Pclk3 = 0x0,
+        #[doc = "pll2_r_ck selected as kernel clock"]
+        Pll2R = 0x01,
+        #[doc = "hsi_ker_ck selected as kernel clock"]
+        Hsi = 0x02,
+        #[doc = "no clock selected"]
+        Disable = 0x03,
     }
     impl I3c2sel {
         #[inline(always)]
@@ -5065,47 +5100,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: I3c2sel) -> u8 {
             I3c2sel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lptim1sel {
-        #[doc = "rcc_pclk3 selected as peripheral clock"]
-        Pclk3 = 0x0,
-        #[doc = "pll2_p selected as peripheral clock"]
-        Pll2P = 0x01,
-        _RESERVED_2 = 0x02,
-        #[doc = "LSE selected as peripheral clock"]
-        Lse = 0x03,
-        #[doc = "LSI selected as peripheral clock"]
-        Lsi = 0x04,
-        #[doc = "PER selected as peripheral clock"]
-        Per = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Lptim1sel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lptim1sel {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lptim1sel {
-        #[inline(always)]
-        fn from(val: u8) -> Lptim1sel {
-            Lptim1sel::from_bits(val)
-        }
-    }
-    impl From<Lptim1sel> for u8 {
-        #[inline(always)]
-        fn from(val: Lptim1sel) -> u8 {
-            Lptim1sel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -5147,6 +5141,47 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Lptim2sel) -> u8 {
             Lptim2sel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lptimsel {
+        #[doc = "rcc_pclk3 selected as peripheral clock"]
+        Pclk3 = 0x0,
+        #[doc = "pll2_p selected as peripheral clock"]
+        Pll2P = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "LSE selected as peripheral clock"]
+        Lse = 0x03,
+        #[doc = "LSI selected as peripheral clock"]
+        Lsi = 0x04,
+        #[doc = "PER selected as peripheral clock"]
+        Per = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Lptimsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lptimsel {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lptimsel {
+        #[inline(always)]
+        fn from(val: u8) -> Lptimsel {
+            Lptimsel::from_bits(val)
+        }
+    }
+    impl From<Lptimsel> for u8 {
+        #[inline(always)]
+        fn from(val: Lptimsel) -> u8 {
+            Lptimsel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -5378,7 +5413,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mcopre {
-        _RESERVED_0 = 0x0,
+        #[doc = "prescaler disabled (default after reset)"]
+        Disable = 0x0,
         #[doc = "Divide by 1"]
         Div1 = 0x01,
         #[doc = "Divide by 2"]
@@ -5691,7 +5727,7 @@ pub mod vals {
         Div60 = 0x3c,
         Div61 = 0x3d,
         Div62 = 0x3e,
-        _RESERVED_3f = 0x3f,
+        Div63 = 0x3f,
     }
     impl Pllm {
         #[inline(always)]
@@ -6332,7 +6368,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pllvcosel {
-        #[doc = "VCO frequency range 192 to 836 MHz"]
+        #[doc = "VCO frequency range 128 to 560 MHz"]
         WideVco = 0x0,
         #[doc = "VCO frequency range 150 to 420 MHz"]
         MediumVco = 0x01,
@@ -6364,18 +6400,18 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ppre {
-        #[doc = "rcc_pclk3 = rcc_hclk1 / 1"]
+        #[doc = "rcc_pclkx = rcc_hclk1 / 1"]
         Div1 = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
-        #[doc = "rcc_pclk3 = rcc_hclk1 / 2"]
+        #[doc = "rcc_pclkx = rcc_hclk1 / 2"]
         Div2 = 0x04,
-        #[doc = "rcc_pclk3 = rcc_hclk1 / 4"]
+        #[doc = "rcc_pclkx = rcc_hclk1 / 4"]
         Div4 = 0x05,
-        #[doc = "rcc_pclk3 = rcc_hclk1 / 8"]
+        #[doc = "rcc_pclkx = rcc_hclk1 / 8"]
         Div8 = 0x06,
-        #[doc = "rcc_pclk3 = rcc_hclk1 / 16"]
+        #[doc = "rcc_pclkx = rcc_hclk1 / 16"]
         Div16 = 0x07,
     }
     impl Ppre {
@@ -6476,7 +6512,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Spisel {
+    pub enum Spi123sel {
         #[doc = "pll1_q selected as peripheral clock"]
         Pll1Q = 0x0,
         #[doc = "pll2_p selected as peripheral clock"]
@@ -6490,9 +6526,9 @@ pub mod vals {
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Spisel {
+    impl Spi123sel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Spisel {
+        pub const fn from_bits(val: u8) -> Spi123sel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -6500,16 +6536,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Spisel {
+    impl From<u8> for Spi123sel {
         #[inline(always)]
-        fn from(val: u8) -> Spisel {
-            Spisel::from_bits(val)
+        fn from(val: u8) -> Spi123sel {
+            Spi123sel::from_bits(val)
         }
     }
-    impl From<Spisel> for u8 {
+    impl From<Spi123sel> for u8 {
         #[inline(always)]
-        fn from(val: Spisel) -> u8 {
-            Spisel::to_bits(val)
+        fn from(val: Spi123sel) -> u8 {
+            Spi123sel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -6589,15 +6625,11 @@ pub mod vals {
         Hse = 0x02,
         #[doc = "PLL1 selected as system clock"]
         Pll1P = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
     }
     impl Sw {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> Sw {
-            unsafe { core::mem::transmute(val & 0x07) }
+            unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
@@ -6808,7 +6840,8 @@ selected as clock source"]
         Disable = 0x0,
         #[doc = "pll1_q selected as peripheral clock"]
         Pll1Q = 0x01,
-        _RESERVED_2 = 0x02,
+        #[doc = "pll2_q_ck selected as kernel clock"]
+        Pll2Q = 0x02,
         #[doc = "HSI48 selected as peripheral clock"]
         Hsi48 = 0x03,
     }

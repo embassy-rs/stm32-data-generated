@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("external interrupt configuration register 1"),
+                description: Some("external interrupt configuration register"),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "scsr",
-                description: Some("SCSR"),
+                description: Some("SRAM control and status register"),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfgr2",
-                description: Some("CFGR2"),
+                description: Some("configuration register 2"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "swpr",
-                description: Some("SWPR"),
+                description: Some("SRAM2 write protection register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "skr",
-                description: Some("SKR"),
+                description: Some("SRAM2 key register"),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -149,7 +149,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "rtcstamptamplsecssim",
-                    description: Some("RTCSTAMPTAMPLSECSSIM"),
+                    description: Some("Peripheral RTC timestamp, tamper and LSE CSS interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -157,7 +157,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcalarmim",
-                    description: Some("RTCALARMIM"),
+                    description: Some("Peripheral RTCALARM interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -165,7 +165,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcssruim",
-                    description: Some("RTCSSRUIM"),
+                    description: Some("Peripheral RTC SSR underflow interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -173,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcwkupim",
-                    description: Some("RTCWKUPIM"),
+                    description: Some("Peripheral RTCWKUP interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -181,7 +181,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rccim",
-                    description: Some("RCCIM"),
+                    description: Some("Peripheral RCC interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -189,7 +189,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "flashim",
-                    description: Some("FLASHIM"),
+                    description: Some("Peripheral FLASH interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -197,7 +197,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pkaim",
-                    description: Some("PKAIM"),
+                    description: Some("Peripheral PKA interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -205,7 +205,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "aesim",
-                    description: Some("AESIM"),
+                    description: Some("Peripheral AES interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -213,7 +213,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "compim",
-                    description: Some("COMPIM"),
+                    description: Some("Peripheral COMP interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -221,7 +221,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adcim",
-                    description: Some("ADCIM"),
+                    description: Some("Peripheral ADC interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -229,7 +229,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dacim",
-                    description: Some("DACIM"),
+                    description: Some("Peripheral DAC interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -237,7 +237,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti0im",
-                    description: Some("EXTI0IM"),
+                    description: Some("Peripheral EXTI0 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -245,7 +245,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti1im",
-                    description: Some("EXTI1IM"),
+                    description: Some("Peripheral EXTI1 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -253,7 +253,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti2im",
-                    description: Some("EXTI2IM"),
+                    description: Some("Peripheral EXTI2 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -261,7 +261,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti3im",
-                    description: Some("EXTI3IM"),
+                    description: Some("Peripheral EXTI3 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -269,7 +269,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti4im",
-                    description: Some("EXTI4IM"),
+                    description: Some("Peripheral EXTI4 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -277,7 +277,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti5im",
-                    description: Some("EXTI5IM"),
+                    description: Some("Peripheral EXTI5 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -285,7 +285,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti6im",
-                    description: Some("EXTI6IM"),
+                    description: Some("Peripheral EXTI6 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -293,7 +293,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti7im",
-                    description: Some("EXTI7IM"),
+                    description: Some("Peripheral EXTI7 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -301,7 +301,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti8im",
-                    description: Some("EXTI8IM"),
+                    description: Some("Peripheral EXTI8 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -309,7 +309,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti9im",
-                    description: Some("EXTI9IM"),
+                    description: Some("Peripheral EXTI9 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -317,7 +317,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti10im",
-                    description: Some("EXTI10IM"),
+                    description: Some("Peripheral EXTI10 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -325,7 +325,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti11im",
-                    description: Some("EXTI11IM"),
+                    description: Some("Peripheral EXTI11 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -333,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti12im",
-                    description: Some("EXTI12IM"),
+                    description: Some("Peripheral EXTI12 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -341,7 +341,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti13im",
-                    description: Some("EXTI13IM"),
+                    description: Some("Peripheral EXTI13 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -349,7 +349,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti14im",
-                    description: Some("EXTI14IM"),
+                    description: Some("Peripheral EXTI14 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -357,7 +357,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti15im",
-                    description: Some("EXTI15IM"),
+                    description: Some("Peripheral EXTI15 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -373,7 +373,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "dma1ch1im",
-                    description: Some("DMA1CH1IM"),
+                    description: Some("Peripheral DMA1 CH1 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -381,7 +381,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1ch2im",
-                    description: Some("DMA1CH2IM"),
+                    description: Some("Peripheral DMA1 CH2 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -389,7 +389,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1ch3im",
-                    description: Some("DMA1CH3IM"),
+                    description: Some("Peripheral DMA1 CH3 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -397,7 +397,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1ch4im",
-                    description: Some("DMA1CH4IM"),
+                    description: Some("Peripheral DMA1 CH4 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -405,7 +405,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1ch5im",
-                    description: Some("DMA1CH5IM"),
+                    description: Some("Peripheral DMA1 CH5 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -413,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1ch6im",
-                    description: Some("DMA1CH6IM"),
+                    description: Some("Peripheral DMA1 CH6 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -421,7 +421,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1ch7im",
-                    description: Some("DMA1CH7IM"),
+                    description: Some("Peripheral DMA1 CH7 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -429,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch1im",
-                    description: Some("DMA2CH1IM"),
+                    description: Some("Peripheral DMA2 CH1 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -437,7 +437,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch2im",
-                    description: Some("DMA2CH2IM"),
+                    description: Some("Peripheral DMA2 CH2 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -445,7 +445,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch3im",
-                    description: Some("DMA2CH3IM"),
+                    description: Some("Peripheral DMA2 CH3 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -453,7 +453,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch4im",
-                    description: Some("DMA2CH4IM"),
+                    description: Some("Peripheral DMA2 CH4 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -461,7 +461,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch5im",
-                    description: Some("DMA2CH5IM"),
+                    description: Some("Peripheral DMA2 CH5 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -469,7 +469,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch6im",
-                    description: Some("DMA2CH6IM"),
+                    description: Some("Peripheral DMA2 CH6 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -477,7 +477,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2ch7im",
-                    description: Some("DMA2CH7IM"),
+                    description: Some("Peripheral DMA2 CH7 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -485,7 +485,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dmamux1im",
-                    description: Some("DMAMUX1IM"),
+                    description: Some("Peripheral DMAMUX1 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -493,7 +493,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvm3im",
-                    description: Some("PVM3IM"),
+                    description: Some("Peripheral PVM3 interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -501,7 +501,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvdim",
-                    description: Some("PVDIM"),
+                    description: Some("Peripheral PVD interrupt mask to CPU2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -584,7 +584,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfgr2",
             extends: None,
-            description: Some("CFGR2"),
+            description: Some("configuration register 2"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -632,11 +632,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 4"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI12 configuration bits"),
+                description: Some("EXTI x configuration bits (port selection for EXTI line 4*n+x)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -651,7 +651,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "rtcstamptamplsecssim",
-                    description: Some("RTCSTAMPTAMPLSECSSIM"),
+                    description: Some("Peripheral RTC timestamp, tamper and LSE CSS interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -659,7 +659,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcssruim",
-                    description: Some("RTCSSRUIM"),
+                    description: Some("Peripheral RTC SSR underflow interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -667,7 +667,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti5im",
-                    description: Some("EXTI5IM"),
+                    description: Some("Peripheral EXTI5 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -675,7 +675,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti6im",
-                    description: Some("EXTI6IM"),
+                    description: Some("Peripheral EXTI6 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -683,7 +683,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti7im",
-                    description: Some("EXTI7IM"),
+                    description: Some("Peripheral EXTI7 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -691,7 +691,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti8im",
-                    description: Some("EXTI8IM"),
+                    description: Some("Peripheral EXTI8 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -699,7 +699,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti9im",
-                    description: Some("EXTI9IM"),
+                    description: Some("Peripheral EXTI9 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -707,7 +707,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti10im",
-                    description: Some("EXTI10IM"),
+                    description: Some("Peripheral EXTI10 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -715,7 +715,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti11im",
-                    description: Some("EXTI11IM"),
+                    description: Some("Peripheral EXTI11 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -723,7 +723,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti12im",
-                    description: Some("EXTI12IM"),
+                    description: Some("Peripheral EXTI12 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -731,7 +731,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti13im",
-                    description: Some("EXTI13IM"),
+                    description: Some("Peripheral EXTI13 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -739,7 +739,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti14im",
-                    description: Some("EXTI14IM"),
+                    description: Some("Peripheral EXTI14 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -747,7 +747,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "exti15im",
-                    description: Some("EXTI15IM"),
+                    description: Some("Peripheral EXTI15 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -763,7 +763,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pvm3im",
-                    description: Some("PVM3IM"),
+                    description: Some("Peripheral PVM3 interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -771,7 +771,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvdim",
-                    description: Some("PVDIM"),
+                    description: Some("Peripheral PVD interrupt mask to CPU1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -790,7 +790,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: None,
-                enumm: None,
+                enumm: Some("MemMode"),
             }],
         },
         FieldSet {
@@ -810,7 +810,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Scsr",
             extends: None,
-            description: Some("SCSR"),
+            description: Some("SRAM control and status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -823,7 +823,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "srambsy",
-                    description: Some("SRAM1, SRAM2 and PKA SRAM busy by erase operation"),
+                    description: Some("SRAM1 or SRAM2 busy by erase operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -842,7 +842,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Skr",
             extends: None,
-            description: Some("SKR"),
+            description: Some("SRAM2 key register"),
             bit_size: 32,
             fields: &[Field {
                 name: "key",
@@ -856,11 +856,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Swpr",
             extends: None,
-            description: Some("SWPR"),
+            description: Some("SRAM2 write protection register"),
             bit_size: 32,
             fields: &[Field {
                 name: "pwp",
-                description: Some("SRAM2 1Kbyte page 0 write protection"),
+                description: Some("SRAM2 1 Kbyte page x write protection (x = 0 to 31)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -868,5 +868,26 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "MemMode",
+        description: None,
+        bit_size: 3,
+        variants: &[
+            EnumVariant {
+                name: "MainFlash",
+                description: Some("Main flash memory mapped at 0x0000 0000"),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sram1",
+                description: Some("SRAM1 mapped at 0x0000 0000"),
+                value: 3,
+            },
+            EnumVariant {
+                name: "SystemFlash",
+                description: Some("System flash memory mapped at 0x0000 0000"),
+                value: 1,
+            },
+        ],
+    }],
 };

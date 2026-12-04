@@ -489,7 +489,7 @@
           "address": 3758374912,
           "registers": {
             "kind": "dbgmcu",
-            "version": "wba",
+            "version": "wba2",
             "block": "DBGMCU"
           }
         },
@@ -507,7 +507,7 @@
           "address": 1174544384,
           "registers": {
             "kind": "exti",
-            "version": "l5",
+            "version": "u3",
             "block": "EXTI"
           },
           "interrupts": [
@@ -742,7 +742,19 @@
           "registers": {
             "kind": "gtzc",
             "version": "wba",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "GTZC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1SMENR",
+              "field": "GTZC1SMEN"
+            }
           }
         },
         {
@@ -792,7 +804,7 @@
           "registers": {
             "kind": "gtzc",
             "version": "wba",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
           }
         },
         {
@@ -831,7 +843,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -903,7 +915,7 @@
           "address": 1174415360,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -996,7 +1008,7 @@
           "address": 1073754112,
           "registers": {
             "kind": "iwdg",
-            "version": "v3",
+            "version": "wba2",
             "block": "IWDG"
           },
           "interrupts": [
@@ -1013,6 +1025,29 @@
             "kind": "lpdma",
             "version": "v1",
             "block": "LPDMA"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "LPDMA1EN"
+            },
+            "reset": {
+              "register": "AHB1RSTR",
+              "field": "LPDMA1RST"
+            },
+            "stop_enable": {
+              "register": "AHB1SMENR",
+              "field": "LPDMA1SMEN"
+            },
+            "low_power": {
+              "modes": {
+                "stop0": true,
+                "stop1": true
+              },
+              "wake_capable": true
+            }
           },
           "interrupts": [
             {
@@ -1473,7 +1508,7 @@
           "address": 1174539264,
           "registers": {
             "kind": "rcc",
-            "version": "wba",
+            "version": "wba2",
             "block": "RCC"
           },
           "pins": [
@@ -1519,7 +1554,7 @@
           "address": 1108084736,
           "registers": {
             "kind": "rng",
-            "version": "v1",
+            "version": "v4",
             "block": "RNG"
           },
           "rcc": {
@@ -1886,6 +1921,11 @@
         {
           "name": "TAMP",
           "address": 1174436864,
+          "registers": {
+            "kind": "tamp",
+            "version": "wba",
+            "block": "TAMP"
+          },
           "pins": [
             {
               "pin": "PA14",

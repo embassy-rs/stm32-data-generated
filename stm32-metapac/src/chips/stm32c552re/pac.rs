@@ -428,15 +428,15 @@ pub mod can;
 pub mod comp;
 #[path = "../../peripherals/cordic_v1.rs"]
 pub mod cordic;
-#[path = "../../peripherals/crc_v3.rs"]
+#[path = "../../peripherals/crc_v3_h5_ef.rs"]
 pub mod crc;
 #[path = "../../peripherals/crs_v1.rs"]
 pub mod crs;
-#[path = "../../peripherals/dac_v9.rs"]
+#[path = "../../peripherals/dac_v8.rs"]
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_c5.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/exti_u5.rs"]
+#[path = "../../peripherals/exti_h50.rs"]
 pub mod exti;
 #[path = "../../peripherals/fdcanram_v1.rs"]
 pub mod fdcanram;
@@ -444,7 +444,7 @@ pub mod fdcanram;
 pub mod flash;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/hash_c5.rs"]
+#[path = "../../peripherals/hash_v4.rs"]
 pub mod hash;
 #[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
@@ -474,7 +474,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../../peripherals/tamp_c5.rs"]
 pub mod tamp;
-#[path = "../../peripherals/timer_v3.rs"]
+#[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

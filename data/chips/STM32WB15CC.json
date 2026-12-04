@@ -1471,22 +1471,22 @@
             "block": "ADC"
           },
           "rcc": {
-            "bus_clock": "HCLK2",
+            "bus_clock": "PCLK2",
             "kernel_clock": {
               "register": "CCIPR",
               "field": "ADCSEL"
             },
             "enable": {
-              "register": "AHB2ENR",
+              "register": "APB2ENR",
               "field": "ADCEN"
             },
             "reset": {
-              "register": "AHB2RSTR",
+              "register": "APB2RSTR",
               "field": "ADCRST"
             },
             "stop_enable": {
-              "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "register": "APB2SMENR",
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -2477,7 +2477,7 @@
           "address": 1476395008,
           "registers": {
             "kind": "rcc",
-            "version": "wb",
+            "version": "wb1",
             "block": "RCC"
           },
           "pins": [

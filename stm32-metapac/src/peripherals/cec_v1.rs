@@ -29,7 +29,7 @@ impl Cec {
     pub const fn oar(self) -> crate::common::Reg<regs::Oar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "Rx Data Register."]
+    #[doc = "CEC prescaler register."]
     #[inline(always)]
     pub const fn pres(self) -> crate::common::Reg<regs::Pres, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
@@ -442,19 +442,19 @@ pub mod regs {
             defmt::write!(f, "Oar {{ oa: {=u8:?} }}", self.oa())
         }
     }
-    #[doc = "Rx Data Register."]
+    #[doc = "CEC prescaler register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pres(pub u32);
     impl Pres {
-        #[doc = "CEC Rx Data Register."]
+        #[doc = "Prescaler counter value, generating the 50 us time base (PRESC = 50 x f_PCLK(MHz) - 1)."]
         #[must_use]
         #[inline(always)]
         pub const fn presc(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x3fff;
             val as u16
         }
-        #[doc = "CEC Rx Data Register."]
+        #[doc = "Prescaler counter value, generating the 50 us time base (PRESC = 50 x f_PCLK(MHz) - 1)."]
         #[inline(always)]
         pub const fn set_presc(&mut self, val: u16) {
             self.0 = (self.0 & !(0x3fff << 0usize)) | (((val as u32) & 0x3fff) << 0usize);

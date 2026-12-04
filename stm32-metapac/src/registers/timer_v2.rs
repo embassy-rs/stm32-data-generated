@@ -161,17 +161,6 @@ pub(crate) static REGISTERS: IR = IR {
                         fieldset: Some("Tisel1ch"),
                     }),
                 },
-                BlockItem {
-                    name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
-                    array: None,
-                    byte_offset: 0x68,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: None,
-                    }),
-                },
             ],
         },
         Block {
@@ -401,7 +390,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
+                    description: Some(
+                        "Option register 1 (only on TIM16/TIM17)\nNote: Check Reference Manual to parse this register content",
+                    ),
                     array: None,
                     byte_offset: 0x68,
                     inner: BlockItemInner::Register(Register {
@@ -615,17 +606,6 @@ pub(crate) static REGISTERS: IR = IR {
                         fieldset: Some("Tisel2ch"),
                     }),
                 },
-                BlockItem {
-                    name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
-                    array: None,
-                    byte_offset: 0x68,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: None,
-                    }),
-                },
             ],
         },
         Block {
@@ -702,23 +682,23 @@ pub(crate) static REGISTERS: IR = IR {
                 BlockItem {
                     name: "ccmr_input",
                     description: Some("capture/compare mode register 1 (input mode)"),
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                    array: Some(Array::Regular(RegularArray { len: 1, stride: 4 })),
                     byte_offset: 0x18,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("CcmrInput1ch"),
+                        fieldset: Some("CcmrInput2ch"),
                     }),
                 },
                 BlockItem {
                     name: "ccmr_output",
                     description: Some("capture/compare mode register 1 (output mode)"),
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                    array: Some(Array::Regular(RegularArray { len: 1, stride: 4 })),
                     byte_offset: 0x18,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("CcmrOutput1ch"),
+                        fieldset: Some("CcmrOutput2ch"),
                     }),
                 },
                 BlockItem {
@@ -789,7 +769,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ccr",
-                    description: Some("capture/compare register x (x=1-2)"),
+                    description: Some("capture/compare register x (x=1-2) (Dither mode disabled)"),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
@@ -866,7 +846,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
+                    description: Some(
+                        "Option register 1 (only on TIM16/TIM17)\nNote: Check Reference Manual to parse this register content",
+                    ),
                     array: None,
                     byte_offset: 0x68,
                     inner: BlockItemInner::Register(Register {
@@ -934,7 +916,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("SmcrAdv"),
+                        fieldset: Some("SmcrGp16"),
                     }),
                 },
                 BlockItem {
@@ -1060,7 +1042,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ccr",
-                    description: Some("capture/compare register x (x=1-4)"),
+                    description: Some("capture/compare register x (x=1-4) (Dither mode disabled)"),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
@@ -1071,8 +1053,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ccr_dither",
-                    description: Some("capture/compare register x (x=1-2) (Dither mode enabled)"),
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                    description: Some("capture/compare register x (x=1-4) (Dither mode enabled)"),
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
@@ -1203,7 +1185,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
+                    description: Some(
+                        "Option register 1 (only on TIM16/TIM17)\nNote: Check Reference Manual to parse this register content",
+                    ),
                     array: None,
                     byte_offset: 0x68,
                     inner: BlockItemInner::Register(Register {
@@ -1747,17 +1731,6 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
-                    array: None,
-                    byte_offset: 0x68,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: None,
-                    }),
-                },
-                BlockItem {
                     name: "dcr",
                     description: Some("DMA control register"),
                     array: None,
@@ -1898,7 +1871,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cnt_dither",
-                    description: Some("counter (Dither mode enbled)"),
+                    description: Some("counter (UIF copy view, UIFREMAP = 1)"),
                     array: None,
                     byte_offset: 0x24,
                     inner: BlockItemInner::Register(Register {
@@ -2004,17 +1977,6 @@ pub(crate) static REGISTERS: IR = IR {
                         access: Access::ReadWrite,
                         bit_size: 32,
                         fieldset: Some("Af2_1chCmp"),
-                    }),
-                },
-                BlockItem {
-                    name: "or",
-                    description: Some("Option register 1\nNote: Check Reference Manual to parse this register content"),
-                    array: None,
-                    byte_offset: 0x68,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: None,
                     }),
                 },
                 BlockItem {
@@ -2485,7 +2447,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccnp",
-                    description: Some("Capture/Compare x (x=1) output Polarity"),
+                    description: Some("Capture/Compare x (x=1) complementary output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 4 })),
@@ -2525,7 +2487,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccnp",
-                    description: Some("Capture/Compare x (x=1) output Polarity"),
+                    description: Some("Capture/Compare x (x=1) complementary output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 4 })),
@@ -2557,7 +2519,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccnp",
-                    description: Some("Capture/Compare x (x=1-2) output Polarity"),
+                    description: Some("Capture/Compare x (x=1-2) complementary output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
@@ -2597,7 +2559,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccnp",
-                    description: Some("Capture/Compare x (x=1-2) output Polarity"),
+                    description: Some("Capture/Compare x (x=1-2) complementary output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
@@ -2637,7 +2599,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccnp",
-                    description: Some("Capture/Compare x (x=1-4) output Polarity"),
+                    description: Some("Capture/Compare x (x=1-4) complementary output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -2669,7 +2631,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccnp",
-                    description: Some("Capture/Compare x (x=1-4) output Polarity"),
+                    description: Some("Capture/Compare x (x=1-4) complementary output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -2739,7 +2701,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 8 })),
-                    enumm: None,
+                    enumm: Some("Icpsc"),
                 },
                 Field {
                     name: "icf",
@@ -2754,7 +2716,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "CcmrInput2ch",
             extends: Some("CCMR_Input_1CH"),
-            description: Some("capture/compare mode register x (x=1) (input mode)"),
+            description: Some("capture/compare mode register x (x=1-2) (input mode)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2771,7 +2733,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
-                    enumm: None,
+                    enumm: Some("Icpsc"),
                 },
                 Field {
                     name: "icf",
@@ -2821,7 +2783,15 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                     bit_size: 4,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 8 })),
-                    enumm: Some("Ocm"),
+                    enumm: Some("Ocm1ch"),
+                },
+                Field {
+                    name: "occe",
+                    description: Some("Output compare y clear enable (only on TIM16/TIM17)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 1, stride: 8 })),
+                    enumm: None,
                 },
             ],
         },
@@ -2863,7 +2833,15 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                     bit_size: 4,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
-                    enumm: Some("Ocm"),
+                    enumm: Some("Ocm2ch"),
+                },
+                Field {
+                    name: "occe",
+                    description: Some("Output compare y clear enable (only on TIM15)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
+                    enumm: None,
                 },
             ],
         },
@@ -3062,7 +3040,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "CntDitherGp32",
             extends: None,
-            description: Some("counter (Dither mode enabled)"),
+            description: Some("counter (UIF copy view, UIFREMAP = 1)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3115,7 +3093,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opm",
-                    description: Some("One-pulse mode enbaled"),
+                    description: Some("One-pulse mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -3179,7 +3157,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opm",
-                    description: Some("One-pulse mode enbaled"),
+                    description: Some("One-pulse mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -3267,7 +3245,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opm",
-                    description: Some("One-pulse mode enbaled"),
+                    description: Some("One-pulse mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -3345,7 +3323,7 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                     bit_size: 4,
                     array: None,
-                    enumm: Some("Mms"),
+                    enumm: Some("MmsGp"),
                 },
                 Field {
                     name: "ti1s",
@@ -3365,7 +3343,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "oisn",
-                    description: Some("Output Idle state x N x (x=1-4)"),
+                    description: Some("Output Idle state x (x=1-4) complementary output"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 2 })),
@@ -3379,6 +3357,14 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: Some("Mms2"),
                 },
+                Field {
+                    name: "adsync",
+                    description: Some("ADC synchronization (only on STM32N6/U3/WBA2/WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -3386,16 +3372,24 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("control register 2"),
             bit_size: 32,
-            fields: &[Field {
-                name: "mms",
-                description: Some("Master mode selection"),
-                bit_offset: BitOffset::Cursed(CursedBitOffset {
-                    ranges: &[4..=6, 25..=25],
-                }),
-                bit_size: 4,
-                array: None,
-                enumm: Some("Mms"),
-            }],
+            fields: &[
+                Field {
+                    name: "mms",
+                    description: Some("Master mode selection"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: Some("Mms"),
+                },
+                Field {
+                    name: "adsync",
+                    description: Some("ADC synchronization (only on STM32N6/U3/WBA2/WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Cr2Gp16",
@@ -3419,7 +3413,7 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                     bit_size: 4,
                     array: None,
-                    enumm: Some("Mms"),
+                    enumm: Some("MmsGp"),
                 },
                 Field {
                     name: "ti1s",
@@ -3428,6 +3422,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 1,
                     array: None,
                     enumm: Some("Ti1s"),
+                },
+                Field {
+                    name: "adsync",
+                    description: Some("ADC synchronization (only on STM32N6/U3/WBA2/WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
                 },
             ],
         },
@@ -3471,7 +3473,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "oisn",
-                    description: Some("Output Idle state x (x=1)"),
+                    description: Some("Output Idle state x (x=1) complementary output"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 2 })),
@@ -3488,10 +3490,8 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mms",
                     description: Some("Master mode selection"),
-                    bit_offset: BitOffset::Cursed(CursedBitOffset {
-                        ranges: &[4..=6, 25..=25],
-                    }),
-                    bit_size: 4,
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
                     array: None,
                     enumm: Some("Mms"),
                 },
@@ -3502,6 +3502,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 1,
                     array: None,
                     enumm: Some("Ti1s"),
+                },
+                Field {
+                    name: "adsync",
+                    description: Some("ADC synchronization (only on STM32N6/U3/WBA2/WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
                 },
             ],
         },
@@ -3538,10 +3546,8 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mms",
                     description: Some("Master mode selection"),
-                    bit_offset: BitOffset::Cursed(CursedBitOffset {
-                        ranges: &[4..=6, 25..=25],
-                    }),
-                    bit_size: 4,
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
                     array: None,
                     enumm: Some("Mms"),
                 },
@@ -3563,10 +3569,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "oisn",
-                    description: Some("Output Idle state x (x=1)"),
+                    description: Some("Output Idle state x (x=1) complementary output"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 2 })),
+                    enumm: None,
+                },
+                Field {
+                    name: "adsync",
+                    description: Some("ADC synchronization (only on STM32N6/U3/WBA2/WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
                     enumm: None,
                 },
             ],
@@ -3771,10 +3785,10 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccde",
-                    description: Some("Capture/Compare x (x=1) DMA request enable"),
+                    description: Some("Capture/Compare x (x=1-2) DMA request enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 1, stride: 1 })),
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -3851,7 +3865,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccde",
-                    description: Some("Capture/Compare x (x=1) DMA request enable"),
+                    description: Some("Capture/Compare x (x=1-4) DMA request enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -4123,7 +4137,7 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "pwprsc",
                     description: Some("Pulse width prescaler"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 2,
+                    bit_size: 3,
                     array: None,
                     enumm: None,
                 },
@@ -4476,8 +4490,8 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "SmcrAdv",
-            extends: Some("SMCR_2CH_CMP"),
+            name: "SmcrGp16",
+            extends: Some("SMCR_2CH"),
             description: Some("slave mode control register"),
             bit_size: 32,
             fields: &[
@@ -4498,90 +4512,6 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 1,
                     array: None,
                     enumm: Some("Occs"),
-                },
-                Field {
-                    name: "ts",
-                    description: Some("Trigger selection"),
-                    bit_offset: BitOffset::Cursed(CursedBitOffset {
-                        ranges: &[4..=6, 20..=21],
-                    }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: Some("Ts"),
-                },
-                Field {
-                    name: "msm",
-                    description: Some("Master/Slave mode"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Msm"),
-                },
-                Field {
-                    name: "etf",
-                    description: Some("External trigger filter"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: Some("FilterValue"),
-                },
-                Field {
-                    name: "etps",
-                    description: Some("External trigger prescaler"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Etps"),
-                },
-                Field {
-                    name: "ece",
-                    description: Some("External clock mode 2 enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "etp",
-                    description: Some("External trigger polarity"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Etp"),
-                },
-                Field {
-                    name: "smspe",
-                    description: Some("SMS preload enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "smsps",
-                    description: Some("SMS preload source"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Smsps"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "SmcrGp16",
-            extends: Some("SMCR_2CH"),
-            description: Some("slave mode control register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "sms",
-                    description: Some("Slave mode selection"),
-                    bit_offset: BitOffset::Cursed(CursedBitOffset {
-                        ranges: &[0..=2, 16..=16],
-                    }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: Some("Sms"),
                 },
                 Field {
                     name: "ts",
@@ -5513,6 +5443,35 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Icpsc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Div1",
+                    description: Some(
+                        "No prescaler, capture is done each time an edge is detected on the capture input",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Div2",
+                    description: Some("Capture is done once every 2 events"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div4",
+                    description: Some("Capture is done once every 4 events"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("Capture is done once every 8 events"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
             name: "Idir",
             description: None,
             bit_size: 2,
@@ -5570,7 +5529,7 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Mms",
             description: None,
-            bit_size: 4,
+            bit_size: 3,
             variants: &[
                 EnumVariant {
                     name: "CompareOc1",
@@ -5603,11 +5562,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Enable",
                     description: Some("The counter enable signal, CNT_EN, is used as trigger output"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "EncoderClockOutput",
-                    description: Some("The encoder clock signal is used as trigger output"),
-                    value: 8,
                 },
                 EnumVariant {
                     name: "Reset",
@@ -5711,6 +5665,60 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "MmsGp",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "CompareOc1",
+                    description: Some("OC1REF signal is used as trigger output"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "CompareOc2",
+                    description: Some("OC2REF signal is used as trigger output"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "CompareOc3",
+                    description: Some("OC3REF signal is used as trigger output"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "CompareOc4",
+                    description: Some("OC4REF signal is used as trigger output"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "ComparePulse",
+                    description: Some(
+                        "The trigger output send a positive pulse when the CC1IF flag it to be set, as soon as a capture or a compare match occurred",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Enable",
+                    description: Some("The counter enable signal, CNT_EN, is used as trigger output"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "EncoderClockOutput",
+                    description: Some("The encoder clock signal is used as trigger output"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Reset",
+                    description: Some("The UG bit from the TIMx_EGR register is used as trigger output"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Update",
+                    description: Some("The update event is selected as trigger output"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
             name: "Msm",
             description: None,
             bit_size: 1,
@@ -5787,6 +5795,89 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 13,
                 },
                 EnumVariant {
+                    name: "DirectionOutput",
+                    description: Some(
+                        "Direction output (only on channels 3 and 4) - OCxREF is overridden by a copy of the DIR bit",
+                    ),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "ForceActive",
+                    description: Some("OCyREF is forced high"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "ForceInactive",
+                    description: Some("OCyREF is forced low"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Frozen",
+                    description: Some(
+                        "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "InactiveOnMatch",
+                    description: Some(
+                        "Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "PulseOnCompare",
+                    description: Some(
+                        "Pulse on compare (only on channels 3 and 4) - a pulse is generated on OCxREF upon CCRx match event, as per PWPRSC and PW in TIMx_ECR",
+                    ),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "PwmMode1",
+                    description: Some(
+                        "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active",
+                    ),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "PwmMode2",
+                    description: Some("Inversely to PwmMode1"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "RetrigerrableOpmMode1",
+                    description: Some(
+                        "Retriggerable OPM mode 1. In up-counting mode, the channel is active until a trigger\nevent is detected (on tim_trgi signal). Then, a comparison is performed as in PWM\nmode 1 and the channels becomes active again at the next update. In down-counting\nmode, the channel is inactive until a trigger event is detected (on tim_trgi signal).\nThen, a comparison is performed as in PWM mode 1 and the channels becomes\ninactive again at the next update.",
+                    ),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "RetrigerrableOpmMode2",
+                    description: Some(
+                        "Retriggerable OPM mode 2. In up-counting mode, the channel is inactive until a\ntrigger event is detected (on tim_trgi signal). Then, a comparison is performed as in\nPWM mode 2 and the channels becomes inactive again at the next update. In down-\ncounting mode, the channel is active until a trigger event is detected (on tim_trgi\nsignal). Then, a comparison is performed as in PWM mode 1 and the channels\nbecomes active again at the next update.",
+                    ),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Toggle",
+                    description: Some("OCyREF toggles when TIMx_CNT=TIMx_CCRy"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Ocm1ch",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "ActiveOnMatch",
+                    description: Some(
+                        "Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
                     name: "ForceActive",
                     description: Some("OCyREF is forced high"),
                     value: 5,
@@ -5823,26 +5914,85 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 7,
                 },
                 EnumVariant {
-                    name: "Reserved1",
-                    description: Some("_reserved1"),
-                    value: 10,
+                    name: "Toggle",
+                    description: Some("OCyREF toggles when TIMx_CNT=TIMx_CCRy"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Ocm2ch",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "ActiveOnMatch",
+                    description: Some(
+                        "Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register",
+                    ),
+                    value: 1,
                 },
                 EnumVariant {
-                    name: "Reserved2",
-                    description: Some("_reserved2"),
-                    value: 11,
+                    name: "CombinedPwmMode1",
+                    description: Some(
+                        "tim_oc1ref has the same behavior as in PWM mode 1.\ntim_oc1refc is the logical OR between tim_oc1ref and tim_oc2ref.",
+                    ),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "CombinedPwmMode2",
+                    description: Some(
+                        "tim_oc1ref has the same behavior as in PWM mode 2.\ntim_oc1refc is the logical AND between tim_oc1ref and tim_oc2ref.",
+                    ),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "ForceActive",
+                    description: Some("OCyREF is forced high"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "ForceInactive",
+                    description: Some("OCyREF is forced low"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Frozen",
+                    description: Some(
+                        "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "InactiveOnMatch",
+                    description: Some(
+                        "Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "PwmMode1",
+                    description: Some(
+                        "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active",
+                    ),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "PwmMode2",
+                    description: Some("Inversely to PwmMode1"),
+                    value: 7,
                 },
                 EnumVariant {
                     name: "RetrigerrableOpmMode1",
                     description: Some(
-                        "In up-counting mode, the channel is active until a trigger\nevent is detected (on tim_trgi signal). Then, a comparison is performed as in PWM\nmode 1 and the channels becomes active again at the next update. In down-counting\nmode, the channel is inactive until a trigger event is detected (on tim_trgi signal).\nThen, a comparison is performed as in PWM mode 1 and the channels becomes\ninactive again at the next update.",
+                        "Retriggerable OPM mode 1. In up-counting mode, the channel is active until a trigger\nevent is detected (on tim_trgi signal). Then, a comparison is performed as in PWM\nmode 1 and the channels becomes active again at the next update. In down-counting\nmode, the channel is inactive until a trigger event is detected (on tim_trgi signal).\nThen, a comparison is performed as in PWM mode 1 and the channels becomes\ninactive again at the next update.",
                     ),
                     value: 8,
                 },
                 EnumVariant {
                     name: "RetrigerrableOpmMode2",
                     description: Some(
-                        "In up-counting mode, the channel is inactive until a\ntrigger event is detected (on tim_trgi signal). Then, a comparison is performed as in\nPWM mode 2 and the channels becomes inactive again at the next update. In down-\ncounting mode, the channel is active until a trigger event is detected (on tim_trgi\nsignal). Then, a comparison is performed as in PWM mode 1 and the channels\nbecomes active again at the next update.",
+                        "Retriggerable OPM mode 2. In up-counting mode, the channel is inactive until a\ntrigger event is detected (on tim_trgi signal). Then, a comparison is performed as in\nPWM mode 2 and the channels becomes inactive again at the next update. In down-\ncounting mode, the channel is active until a trigger event is detected (on tim_trgi\nsignal). Then, a comparison is performed as in PWM mode 1 and the channels\nbecomes active again at the next update.",
                     ),
                     value: 9,
                 },
@@ -5895,7 +6045,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "CombinedGatedTrigger",
                     description: Some(
-                        "The counter clock is enabled when the trigger input (tim_trgi) is high. The counter stops and is reset) as soon as the trigger becomes low. Both start and stop of the counter are controlled.",
+                        "Combined gated + reset mode - The counter clock is enabled when the trigger input (tim_trgi) is high. The counter stops and is reset as soon as the trigger becomes low. Both start and stop of the counter are controlled.",
                     ),
                     value: 9,
                 },
@@ -5928,14 +6078,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "EncoderMode1",
                     description: Some(
-                        "Encoder mode 1 - Counter counts up/down on TI2FP1 edge depending on TI1FP2 level.",
+                        "Encoder mode 1 - Counter counts up/down on TI1FP1 edge depending on TI2FP2 level.",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "EncoderMode2",
                     description: Some(
-                        "Encoder mode 2 - Counter counts up/down on TI1FP2 edge depending on TI2FP1 level.",
+                        "Encoder mode 2 - Counter counts up/down on TI2FP2 edge depending on TI1FP1 level.",
                     ),
                     value: 2,
                 },

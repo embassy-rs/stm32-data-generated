@@ -29,7 +29,7 @@ impl Syscfg {
     pub const fn cfgr1(self) -> crate::common::Reg<regs::Cfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "external interrupt configuration register"]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
@@ -45,12 +45,12 @@ impl Syscfg {
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
-    #[doc = "SRAM Write protection register 1"]
+    #[doc = "CCM SRAM write protection register"]
     #[inline(always)]
     pub const fn swpr(self) -> crate::common::Reg<regs::Swpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "SRAM2 Key Register"]
+    #[doc = "CCM SRAM key register"]
     #[inline(always)]
     pub const fn skr(self) -> crate::common::Reg<regs::Skr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
@@ -62,14 +62,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr1(pub u32);
     impl Cfgr1 {
-        #[doc = "BOOSTEN"]
+        #[doc = "I/O analog switch voltage booster enable"]
         #[must_use]
         #[inline(always)]
         pub const fn boosten(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "BOOSTEN"]
+        #[doc = "I/O analog switch voltage booster enable"]
         #[inline(always)]
         pub const fn set_boosten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -98,38 +98,38 @@ pub mod regs {
         pub const fn set_i2c_pb6_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "FM+ drive capability on PB6"]
+        #[doc = "FM+ drive capability on PB7"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c_pb7_fmp(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "FM+ drive capability on PB6"]
+        #[doc = "FM+ drive capability on PB7"]
         #[inline(always)]
         pub const fn set_i2c_pb7_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "FM+ drive capability on PB6"]
+        #[doc = "FM+ drive capability on PB8"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c_pb8_fmp(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "FM+ drive capability on PB6"]
+        #[doc = "FM+ drive capability on PB8"]
         #[inline(always)]
         pub const fn set_i2c_pb8_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "FM+ drive capability on PB6"]
+        #[doc = "FM+ drive capability on PB9"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c_pb9_fmp(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "FM+ drive capability on PB6"]
+        #[doc = "FM+ drive capability on PB9"]
         #[inline(always)]
         pub const fn set_i2c_pb9_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
@@ -146,38 +146,38 @@ pub mod regs {
         pub const fn set_i2c1_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "I2C1 FM+ drive capability enable"]
+        #[doc = "I2C2 FM+ drive capability enable"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c2_fmp(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C1 FM+ drive capability enable"]
+        #[doc = "I2C2 FM+ drive capability enable"]
         #[inline(always)]
         pub const fn set_i2c2_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "I2C1 FM+ drive capability enable"]
+        #[doc = "I2C3 FM+ drive capability enable"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c3_fmp(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C1 FM+ drive capability enable"]
+        #[doc = "I2C3 FM+ drive capability enable"]
         #[inline(always)]
         pub const fn set_i2c3_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "I2C1 FM+ drive capability enable"]
+        #[doc = "I2C4 FM+ drive capability enable. Only on devices with I2C4."]
         #[must_use]
         #[inline(always)]
         pub const fn i2c4_fmp(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C1 FM+ drive capability enable"]
+        #[doc = "I2C4 FM+ drive capability enable. Only on devices with I2C4."]
         #[inline(always)]
         pub const fn set_i2c4_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
@@ -397,23 +397,23 @@ pub mod regs {
         #[doc = "Memory mapping selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn mem_mode(&self) -> u8 {
+        pub const fn mem_mode(&self) -> super::vals::MemMode {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::MemMode::from_bits(val as u8)
         }
         #[doc = "Memory mapping selection"]
         #[inline(always)]
-        pub const fn set_mem_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_mem_mode(&mut self, val: super::vals::MemMode) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "User Flash Bank mode"]
+        #[doc = "Flash bank mode selection. 0: Flash bank 1 mapped at 0x0800_0000, 1: Flash bank 2 mapped at 0x0800_0000. Only on dual-bank devices."]
         #[must_use]
         #[inline(always)]
         pub const fn fb_mode(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "User Flash Bank mode"]
+        #[doc = "Flash bank mode selection. 0: Flash bank 1 mapped at 0x0800_0000, 1: Flash bank 2 mapped at 0x0800_0000. Only on dual-bank devices."]
         #[inline(always)]
         pub const fn set_fb_mode(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -439,7 +439,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memrmp {{ mem_mode: {=u8:?}, fb_mode: {=bool:?} }}",
+                "Memrmp {{ mem_mode: {:?}, fb_mode: {=bool:?} }}",
                 self.mem_mode(),
                 self.fb_mode()
             )
@@ -501,19 +501,19 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SRAM2 Key Register"]
+    #[doc = "CCM SRAM key register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Skr(pub u32);
     impl Skr {
-        #[doc = "SRAM2 Key for software erase"]
+        #[doc = "CCM SRAM write protection key for software erase"]
         #[must_use]
         #[inline(always)]
         pub const fn key(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "SRAM2 Key for software erase"]
+        #[doc = "CCM SRAM write protection key for software erase"]
         #[inline(always)]
         pub const fn set_key(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -537,23 +537,23 @@ pub mod regs {
             defmt::write!(f, "Skr {{ key: {=u8:?} }}", self.key())
         }
     }
-    #[doc = "SRAM Write protection register"]
+    #[doc = "CCM SRAM write protection register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Swpr(pub u32);
     impl Swpr {
-        #[doc = "Write protection"]
+        #[doc = "CCM SRAM page x write protection"]
         #[must_use]
         #[inline(always)]
-        pub const fn page_wp(&self, n: usize) -> bool {
+        pub const fn pwp(&self, n: usize) -> bool {
             assert!(n < 32usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Write protection"]
+        #[doc = "CCM SRAM page x write protection"]
         #[inline(always)]
-        pub const fn set_page_wp(&mut self, n: usize, val: bool) {
+        pub const fn set_pwp(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -569,38 +569,38 @@ pub mod regs {
     impl core::fmt::Debug for Swpr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Swpr")
-                .field("page_wp[0]", &self.page_wp(0usize))
-                .field("page_wp[1]", &self.page_wp(1usize))
-                .field("page_wp[2]", &self.page_wp(2usize))
-                .field("page_wp[3]", &self.page_wp(3usize))
-                .field("page_wp[4]", &self.page_wp(4usize))
-                .field("page_wp[5]", &self.page_wp(5usize))
-                .field("page_wp[6]", &self.page_wp(6usize))
-                .field("page_wp[7]", &self.page_wp(7usize))
-                .field("page_wp[8]", &self.page_wp(8usize))
-                .field("page_wp[9]", &self.page_wp(9usize))
-                .field("page_wp[10]", &self.page_wp(10usize))
-                .field("page_wp[11]", &self.page_wp(11usize))
-                .field("page_wp[12]", &self.page_wp(12usize))
-                .field("page_wp[13]", &self.page_wp(13usize))
-                .field("page_wp[14]", &self.page_wp(14usize))
-                .field("page_wp[15]", &self.page_wp(15usize))
-                .field("page_wp[16]", &self.page_wp(16usize))
-                .field("page_wp[17]", &self.page_wp(17usize))
-                .field("page_wp[18]", &self.page_wp(18usize))
-                .field("page_wp[19]", &self.page_wp(19usize))
-                .field("page_wp[20]", &self.page_wp(20usize))
-                .field("page_wp[21]", &self.page_wp(21usize))
-                .field("page_wp[22]", &self.page_wp(22usize))
-                .field("page_wp[23]", &self.page_wp(23usize))
-                .field("page_wp[24]", &self.page_wp(24usize))
-                .field("page_wp[25]", &self.page_wp(25usize))
-                .field("page_wp[26]", &self.page_wp(26usize))
-                .field("page_wp[27]", &self.page_wp(27usize))
-                .field("page_wp[28]", &self.page_wp(28usize))
-                .field("page_wp[29]", &self.page_wp(29usize))
-                .field("page_wp[30]", &self.page_wp(30usize))
-                .field("page_wp[31]", &self.page_wp(31usize))
+                .field("pwp[0]", &self.pwp(0usize))
+                .field("pwp[1]", &self.pwp(1usize))
+                .field("pwp[2]", &self.pwp(2usize))
+                .field("pwp[3]", &self.pwp(3usize))
+                .field("pwp[4]", &self.pwp(4usize))
+                .field("pwp[5]", &self.pwp(5usize))
+                .field("pwp[6]", &self.pwp(6usize))
+                .field("pwp[7]", &self.pwp(7usize))
+                .field("pwp[8]", &self.pwp(8usize))
+                .field("pwp[9]", &self.pwp(9usize))
+                .field("pwp[10]", &self.pwp(10usize))
+                .field("pwp[11]", &self.pwp(11usize))
+                .field("pwp[12]", &self.pwp(12usize))
+                .field("pwp[13]", &self.pwp(13usize))
+                .field("pwp[14]", &self.pwp(14usize))
+                .field("pwp[15]", &self.pwp(15usize))
+                .field("pwp[16]", &self.pwp(16usize))
+                .field("pwp[17]", &self.pwp(17usize))
+                .field("pwp[18]", &self.pwp(18usize))
+                .field("pwp[19]", &self.pwp(19usize))
+                .field("pwp[20]", &self.pwp(20usize))
+                .field("pwp[21]", &self.pwp(21usize))
+                .field("pwp[22]", &self.pwp(22usize))
+                .field("pwp[23]", &self.pwp(23usize))
+                .field("pwp[24]", &self.pwp(24usize))
+                .field("pwp[25]", &self.pwp(25usize))
+                .field("pwp[26]", &self.pwp(26usize))
+                .field("pwp[27]", &self.pwp(27usize))
+                .field("pwp[28]", &self.pwp(28usize))
+                .field("pwp[29]", &self.pwp(29usize))
+                .field("pwp[30]", &self.pwp(30usize))
+                .field("pwp[31]", &self.pwp(31usize))
                 .finish()
         }
     }
@@ -609,40 +609,83 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Swpr {{ page_wp[0]: {=bool:?}, page_wp[1]: {=bool:?}, page_wp[2]: {=bool:?}, page_wp[3]: {=bool:?}, page_wp[4]: {=bool:?}, page_wp[5]: {=bool:?}, page_wp[6]: {=bool:?}, page_wp[7]: {=bool:?}, page_wp[8]: {=bool:?}, page_wp[9]: {=bool:?}, page_wp[10]: {=bool:?}, page_wp[11]: {=bool:?}, page_wp[12]: {=bool:?}, page_wp[13]: {=bool:?}, page_wp[14]: {=bool:?}, page_wp[15]: {=bool:?}, page_wp[16]: {=bool:?}, page_wp[17]: {=bool:?}, page_wp[18]: {=bool:?}, page_wp[19]: {=bool:?}, page_wp[20]: {=bool:?}, page_wp[21]: {=bool:?}, page_wp[22]: {=bool:?}, page_wp[23]: {=bool:?}, page_wp[24]: {=bool:?}, page_wp[25]: {=bool:?}, page_wp[26]: {=bool:?}, page_wp[27]: {=bool:?}, page_wp[28]: {=bool:?}, page_wp[29]: {=bool:?}, page_wp[30]: {=bool:?}, page_wp[31]: {=bool:?} }}",
-                self.page_wp(0usize),
-                self.page_wp(1usize),
-                self.page_wp(2usize),
-                self.page_wp(3usize),
-                self.page_wp(4usize),
-                self.page_wp(5usize),
-                self.page_wp(6usize),
-                self.page_wp(7usize),
-                self.page_wp(8usize),
-                self.page_wp(9usize),
-                self.page_wp(10usize),
-                self.page_wp(11usize),
-                self.page_wp(12usize),
-                self.page_wp(13usize),
-                self.page_wp(14usize),
-                self.page_wp(15usize),
-                self.page_wp(16usize),
-                self.page_wp(17usize),
-                self.page_wp(18usize),
-                self.page_wp(19usize),
-                self.page_wp(20usize),
-                self.page_wp(21usize),
-                self.page_wp(22usize),
-                self.page_wp(23usize),
-                self.page_wp(24usize),
-                self.page_wp(25usize),
-                self.page_wp(26usize),
-                self.page_wp(27usize),
-                self.page_wp(28usize),
-                self.page_wp(29usize),
-                self.page_wp(30usize),
-                self.page_wp(31usize)
+                "Swpr {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?}, pwp[16]: {=bool:?}, pwp[17]: {=bool:?}, pwp[18]: {=bool:?}, pwp[19]: {=bool:?}, pwp[20]: {=bool:?}, pwp[21]: {=bool:?}, pwp[22]: {=bool:?}, pwp[23]: {=bool:?}, pwp[24]: {=bool:?}, pwp[25]: {=bool:?}, pwp[26]: {=bool:?}, pwp[27]: {=bool:?}, pwp[28]: {=bool:?}, pwp[29]: {=bool:?}, pwp[30]: {=bool:?}, pwp[31]: {=bool:?} }}",
+                self.pwp(0usize),
+                self.pwp(1usize),
+                self.pwp(2usize),
+                self.pwp(3usize),
+                self.pwp(4usize),
+                self.pwp(5usize),
+                self.pwp(6usize),
+                self.pwp(7usize),
+                self.pwp(8usize),
+                self.pwp(9usize),
+                self.pwp(10usize),
+                self.pwp(11usize),
+                self.pwp(12usize),
+                self.pwp(13usize),
+                self.pwp(14usize),
+                self.pwp(15usize),
+                self.pwp(16usize),
+                self.pwp(17usize),
+                self.pwp(18usize),
+                self.pwp(19usize),
+                self.pwp(20usize),
+                self.pwp(21usize),
+                self.pwp(22usize),
+                self.pwp(23usize),
+                self.pwp(24usize),
+                self.pwp(25usize),
+                self.pwp(26usize),
+                self.pwp(27usize),
+                self.pwp(28usize),
+                self.pwp(29usize),
+                self.pwp(30usize),
+                self.pwp(31usize)
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum MemMode {
+        #[doc = "Main Flash memory mapped at 0x0000_0000"]
+        MainFlash = 0x0,
+        #[doc = "System Flash memory mapped at 0x0000_0000"]
+        SystemFlash = 0x01,
+        #[doc = "FSMC memory mapped at 0x0000_0000. Only on devices with FSMC."]
+        Fsmc = 0x02,
+        #[doc = "SRAM1 mapped at 0x0000_0000"]
+        Sram = 0x03,
+        #[doc = "QUADSPI memory mapped at 0x0000_0000. Only on devices with QUADSPI."]
+        Quadspi = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl MemMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> MemMode {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for MemMode {
+        #[inline(always)]
+        fn from(val: u8) -> MemMode {
+            MemMode::from_bits(val)
+        }
+    }
+    impl From<MemMode> for u8 {
+        #[inline(always)]
+        fn from(val: MemMode) -> u8 {
+            MemMode::to_bits(val)
         }
     }
 }

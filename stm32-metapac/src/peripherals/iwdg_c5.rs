@@ -410,7 +410,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Key(u16);
     impl Key {
-        #[doc = "Enable access to PR, RLR and WINR registers (0x5555)"]
+        #[doc = "Enable access to PR, RLR, WINR and EWCR registers (0x5555)"]
         pub const Enable: Self = Self(0x5555);
         #[doc = "Reset the watchdog value (0xAAAA)"]
         pub const Reset: Self = Self(0xaaaa);
@@ -480,7 +480,7 @@ pub mod vals {
         DivideBy256 = 0x06,
         #[doc = "Divider /512"]
         DivideBy512 = 0x07,
-        #[doc = "Divider /1024"]
+        #[doc = "Divider /1024 (values 9-15 also select /1024)"]
         DivideBy1024 = 0x08,
         _RESERVED_9 = 0x09,
         _RESERVED_a = 0x0a,

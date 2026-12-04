@@ -2095,6 +2095,10 @@
             "reset": {
               "register": "APB1RSTR",
               "field": "SPI3RST"
+            },
+            "stop_enable": {
+              "register": "APB1LPENR",
+              "field": "SPI3LPEN"
             }
           },
           "pins": [
@@ -2238,6 +2242,10 @@
               "register": "APB2ENR",
               "field": "TIM10EN"
             },
+            "reset": {
+              "register": "APB2RSTR",
+              "field": "TIM10RST"
+            },
             "stop_enable": {
               "register": "APB2LPENR",
               "field": "TIM10LPEN"
@@ -2309,6 +2317,10 @@
             "enable": {
               "register": "APB2ENR",
               "field": "TIM11EN"
+            },
+            "reset": {
+              "register": "APB2RSTR",
+              "field": "TIM11RST"
             },
             "stop_enable": {
               "register": "APB2LPENR",
@@ -2762,6 +2774,10 @@
             "reset": {
               "register": "APB1RSTR",
               "field": "TIM5RST"
+            },
+            "stop_enable": {
+              "register": "APB1LPENR",
+              "field": "TIM5LPEN"
             }
           },
           "pins": [
@@ -3395,6 +3411,10 @@
             "enable": {
               "register": "APB1ENR",
               "field": "WWDGEN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "WWDGRST"
             },
             "stop_enable": {
               "register": "APB1LPENR",

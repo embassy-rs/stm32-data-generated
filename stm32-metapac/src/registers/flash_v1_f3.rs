@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "latency",
-                    description: Some("LATENCY"),
+                    description: Some("Latency"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -113,7 +113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hlfcya",
-                    description: Some("Flash half cycle access enable"),
+                    description: Some("Flash half cycle access enable (not available on STM32F37x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -121,7 +121,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prftbe",
-                    description: Some("PRFTBE"),
+                    description: Some("Prefetch buffer enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prftbs",
-                    description: Some("PRFTBS"),
+                    description: Some("Prefetch buffer status"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -263,7 +263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rdprt",
-                    description: Some("Read protection Level status"),
+                    description: Some("Read protection level status"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
@@ -271,7 +271,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdg_sw",
-                    description: Some("WDG_SW"),
+                    description: Some("Watchdog hardware/software selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -279,23 +279,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("NRstStop"),
+                    enumm: None,
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("NRstStdby"),
+                    enumm: None,
                 },
                 Field {
                     name: "n_boot1",
-                    description: Some("BOOT1"),
+                    description: Some("nBOOT1 option bit (boot mode selection together with BOOT0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -303,15 +303,17 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vdda_monitor",
-                    description: Some("VDDA_MONITOR"),
+                    description: Some("VDDA power supply supervisor enabled"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "sram_parity_check",
-                    description: Some("SRAM_PARITY_CHECK"),
+                    name: "ram_parity_check",
+                    description: Some(
+                        "SRAM parity check disable (0: parity check enabled, 1: disabled). Not available on STM32F301/F318/F302x6/F302x8",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -319,7 +321,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdadc12_vdd_monitor",
-                    description: Some("SDADC12_VDD_MONITOR"),
+                    description: Some("SDADC12_VDD power supply supervisor enabled (STM32F37x only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -327,7 +329,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "data0",
-                    description: Some("Data0"),
+                    description: Some("User data byte 0"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -335,7 +337,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "data1",
-                    description: Some("Data1"),
+                    description: Some("User data byte 1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -418,40 +420,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Ws2",
                     description: Some("2 wait states, if 48 < HCLK <= 72 MHz"),
                     value: 2,
-                },
-            ],
-        },
-        Enum {
-            name: "NRstStdby",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("No reset generated"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("Reset generated when entering Standby mode"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "NRstStop",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("No reset generated"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("Reset generated when entering Stop mode"),
-                    value: 0,
                 },
             ],
         },

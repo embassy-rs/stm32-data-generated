@@ -29,28 +29,28 @@ impl Syscfg {
     pub const fn cfgr1(self) -> crate::common::Reg<regs::Cfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "external interrupt configuration register"]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 4usize) as _) }
     }
-    #[doc = "SCSR"]
+    #[doc = "SRAM control and status register"]
     #[inline(always)]
     pub const fn scsr(self) -> crate::common::Reg<regs::Scsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "CFGR2"]
+    #[doc = "configuration register 2"]
     #[inline(always)]
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
-    #[doc = "SWPR"]
+    #[doc = "SRAM2 write protection register"]
     #[inline(always)]
     pub const fn swpr(self) -> crate::common::Reg<regs::Swpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "SKR"]
+    #[doc = "SRAM2 key register"]
     #[inline(always)]
     pub const fn skr(self) -> crate::common::Reg<regs::Skr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
@@ -202,19 +202,19 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CFGR2"]
+    #[doc = "configuration register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
     impl Cfgr2 {
-        #[doc = "CPU1 LOCKUP (Hardfault) output enable bit"]
+        #[doc = "CPU LOCKUP (Hardfault) output enable bit"]
         #[must_use]
         #[inline(always)]
         pub const fn cll(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU1 LOCKUP (Hardfault) output enable bit"]
+        #[doc = "CPU LOCKUP (Hardfault) output enable bit"]
         #[inline(always)]
         pub const fn set_cll(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -300,12 +300,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "external interrupt configuration register 4"]
+    #[doc = "external interrupt configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI12 configuration bits"]
+        #[doc = "EXTI x configuration bits (port selection for EXTI line 4*n+x)"]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -314,7 +314,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "EXTI12 configuration bits"]
+        #[doc = "EXTI x configuration bits (port selection for EXTI line 4*n+x)"]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -360,14 +360,14 @@ pub mod regs {
         #[doc = "Memory mapping selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn mem_mode(&self) -> u8 {
+        pub const fn mem_mode(&self) -> super::vals::MemMode {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::MemMode::from_bits(val as u8)
         }
         #[doc = "Memory mapping selection"]
         #[inline(always)]
-        pub const fn set_mem_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_mem_mode(&mut self, val: super::vals::MemMode) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
     }
     impl Default for Memrmp {
@@ -385,7 +385,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Memrmp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Memrmp {{ mem_mode: {=u8:?} }}", self.mem_mode())
+            defmt::write!(f, "Memrmp {{ mem_mode: {:?} }}", self.mem_mode())
         }
     }
     #[doc = "radio debug control register"]
@@ -424,7 +424,7 @@ pub mod regs {
             defmt::write!(f, "Rfdcr {{ rftbsel: {=bool:?} }}", self.rftbsel())
         }
     }
-    #[doc = "SCSR"]
+    #[doc = "SRAM control and status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scsr(pub u32);
@@ -441,14 +441,14 @@ pub mod regs {
         pub const fn set_sram2er(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "SRAM1, SRAM2 and PKA SRAM busy by erase operation"]
+        #[doc = "SRAM1 or SRAM2 busy by erase operation"]
         #[must_use]
         #[inline(always)]
         pub const fn srambsy(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM1, SRAM2 and PKA SRAM busy by erase operation"]
+        #[doc = "SRAM1 or SRAM2 busy by erase operation"]
         #[inline(always)]
         pub const fn set_srambsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -494,7 +494,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SKR"]
+    #[doc = "SRAM2 key register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Skr(pub u32);
@@ -530,12 +530,12 @@ pub mod regs {
             defmt::write!(f, "Skr {{ key: {=u8:?} }}", self.key())
         }
     }
-    #[doc = "SWPR"]
+    #[doc = "SRAM2 write protection register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Swpr(pub u32);
     impl Swpr {
-        #[doc = "SRAM2 1Kbyte page 0 write protection"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 0 to 31)"]
         #[must_use]
         #[inline(always)]
         pub const fn pwp(&self, n: usize) -> bool {
@@ -544,7 +544,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SRAM2 1Kbyte page 0 write protection"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 0 to 31)"]
         #[inline(always)]
         pub const fn set_pwp(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
@@ -636,6 +636,47 @@ pub mod regs {
                 self.pwp(30usize),
                 self.pwp(31usize)
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum MemMode {
+        #[doc = "Main flash memory mapped at 0x0000 0000"]
+        MainFlash = 0x0,
+        #[doc = "System flash memory mapped at 0x0000 0000"]
+        SystemFlash = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "SRAM1 mapped at 0x0000 0000"]
+        Sram1 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl MemMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> MemMode {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for MemMode {
+        #[inline(always)]
+        fn from(val: u8) -> MemMode {
+            MemMode::from_bits(val)
+        }
+    }
+    impl From<MemMode> for u8 {
+        #[inline(always)]
+        fn from(val: MemMode) -> u8 {
+            MemMode::to_bits(val)
         }
     }
 }

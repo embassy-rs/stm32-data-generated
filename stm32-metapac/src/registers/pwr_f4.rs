@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "cr1",
-                description: Some("power control register"),
+                description: Some("power control register (PWR_CR)"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "csr1",
-                description: Some("power control/status register"),
+                description: Some("power control/status register (PWR_CSR)"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr1",
             extends: None,
-            description: Some("power control register"),
+            description: Some("power control register (PWR_CR)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -83,7 +83,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pls"),
                 },
                 Field {
                     name: "dbp",
@@ -103,7 +103,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lplvds",
-                    description: Some("Low-Power Regulator Low Voltage in deepsleep"),
+                    description: Some(
+                        "Low-power regulator Low Voltage in Deep Sleep (STM32F401/F410/F411/F412/F413/F423). On STM32F42x/F43x/F446/F469/F479 this bit is LPUDS, Low-power regulator in deepsleep under-drive mode.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -111,7 +113,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mrlvds",
-                    description: Some("Main regulator low voltage in deepsleep mode"),
+                    description: Some(
+                        "Main regulator Low Voltage in Deep Sleep (STM32F401/F410/F411/F412/F413/F423). On STM32F42x/F43x/F446/F469/F479 this bit is MRUDS, Main regulator in deepsleep under-drive mode.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -119,7 +123,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adcdc1",
-                    description: Some("ADCDC1"),
+                    description: Some(
+                        "ADC DC-coupling improvement, refer to AN4073. Can only be set at 2.7 to 3.6 V supply with the prefetch off.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -135,7 +141,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "oden",
-                    description: Some("Over-drive enable (STM32F4[23] ONLY)"),
+                    description: Some("Over-drive enable (STM32F42x/F43x/F446/F469/F479 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -143,7 +149,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "odswen",
-                    description: Some("Over-drive switching enabled (STM32F4[23] ONLY)"),
+                    description: Some("Over-drive switching enabled (STM32F42x/F43x/F446/F469/F479 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -151,15 +157,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "uden",
-                    description: Some("Under-drive enable in stop mode (STM32F4[23] ONLY)"),
+                    description: Some("Under-drive enable in stop mode (STM32F42x/F43x/F446/F469/F479 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Uden"),
                 },
                 Field {
                     name: "fmssr",
-                    description: Some("Flash Memory Stop while System Run"),
+                    description: Some("Flash Memory Stop while System Run (STM32F410/F411/F412/F413/F423/F446 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -167,7 +173,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fissr",
-                    description: Some("Flash Interface Stop while System Run"),
+                    description: Some(
+                        "Flash Interface Stop while System Run (STM32F410/F411/F412/F413/F423/F446 only)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -178,7 +186,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Csr1",
             extends: None,
-            description: Some("power control/status register"),
+            description: Some("power control/status register (PWR_CSR)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -214,19 +222,13 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ewup2",
-                    description: Some("Enable WKUP2 pin"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "ewup",
-                    description: Some("Enable WKUP pin"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    description: Some(
+                        "Enable WKUPx pin. EWUP1 is at bit 8, EWUP2 at bit 7 (STM32F410/F412/F413/F423/F446 only), EWUP3 at bit 6 (STM32F410/F412/F413/F423 only).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Cursed(CursedArray { offsets: &[2, 1, 0] })),
                     enumm: None,
                 },
                 Field {
@@ -239,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vosrdy",
-                    description: Some("Regulator voltage scaling output selection ready bit (STM32F4[23] ONLY)"),
+                    description: Some("Regulator voltage scaling output selection ready bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -247,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "odrdy",
-                    description: Some("Over-drive mode ready (STM32F4[23] ONLY)"),
+                    description: Some("Over-drive mode ready (STM32F42x/F43x/F446/F469/F479 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -255,7 +257,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "odswrdy",
-                    description: Some("Over-drive mode switching ready (STM32F4[23] ONLY)"),
+                    description: Some("Over-drive mode switching ready (STM32F42x/F43x/F446/F469/F479 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -263,11 +265,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "udrdy",
-                    description: Some("Under-drive ready flag"),
+                    description: Some(
+                        "Under-drive ready flag, cleared by writing 1s (STM32F42x/F43x/F446/F469/F479 only)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Udrdy"),
                 },
             ],
         },
@@ -291,23 +295,112 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some(
+                        "PVD threshold 0 (2.0 V on STM32F42x/F43x/F446/F469/F479, 2.2 V on STM32F401/F410/F411/F412/F413/F423)",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some(
+                        "PVD threshold 1 (2.1 V on STM32F42x/F43x/F446/F469/F479, 2.3 V on STM32F401/F410/F411/F412/F413/F423)",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some(
+                        "PVD threshold 2 (2.3 V on STM32F42x/F43x/F446/F469/F479, 2.4 V on STM32F401/F410/F411/F412/F413/F423)",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("PVD threshold 3 (2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("PVD threshold 4 (2.6 V)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("PVD threshold 5 (2.7 V)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("PVD threshold 6 (2.8 V)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Level7",
+                    description: Some("PVD threshold 7 (2.9 V)"),
+                    value: 7,
+                },
+            ],
+        },
+        Enum {
+            name: "Uden",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Under-drive disable"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Enable",
+                    description: Some("Under-drive enable"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Udrdy",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Activated",
+                    description: Some("Under-drive mode is activated in Stop mode"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Under-drive is disabled"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Vos",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "Scale1",
-                    description: Some("Scale 1 mode (reset value)"),
+                    description: Some(
+                        "Scale 1 mode (reset value on STM32F42x/F43x/F446/F469/F479). Reserved on STM32F401, where it selects Scale 2.",
+                    ),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Scale2",
-                    description: Some("Scale 2 mode"),
+                    description: Some("Scale 2 mode (reset value on STM32F401/F410/F411/F412/F413/F423)"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Scale3",
-                    description: Some("Scale 3 mode (STM32F4[23] ONLY)"),
+                    description: Some("Scale 3 mode"),
                     value: 1,
                 },
             ],

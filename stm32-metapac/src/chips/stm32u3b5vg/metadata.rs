@@ -1,4 +1,4 @@
-include!("../metadata_0953.rs");
+include!("../metadata_0947.rs");
 use crate::metadata::PeripheralRccKernelClock::{Clock, Mux};
 pub static METADATA: Metadata = Metadata {
     name: "STM32U3B5VG",

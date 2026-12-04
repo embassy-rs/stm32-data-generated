@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pres",
-                description: Some("Rx Data Register."),
+                description: Some("CEC prescaler register."),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -279,11 +279,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pres",
             extends: None,
-            description: Some("Rx Data Register."),
+            description: Some("CEC prescaler register."),
             bit_size: 32,
             fields: &[Field {
                 name: "presc",
-                description: Some("CEC Rx Data Register."),
+                description: Some(
+                    "Prescaler counter value, generating the 50 us time base (PRESC = 50 x f_PCLK(MHz) - 1).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 14,
                 array: None,

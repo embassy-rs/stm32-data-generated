@@ -80,7 +80,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Eccr2"),
+                    fieldset: Some("Eccr"),
                 }),
             },
             BlockItem {
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop1asr"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop1aer"),
                 }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x2c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp1ar"),
                 }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp1br"),
                 }),
@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop1bsr"),
                 }),
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop1ber"),
                 }),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop2asr"),
                 }),
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop2aer"),
                 }),
@@ -188,7 +188,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp2ar"),
                 }),
@@ -199,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp2br"),
                 }),
@@ -210,7 +210,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop2bsr"),
                 }),
@@ -221,7 +221,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcrop2ber"),
                 }),
@@ -232,7 +232,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Secr"),
                 }),
@@ -415,6 +415,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "sec_prot2",
+                    description: Some("Securable memory area protection enable, bank 2"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "optlock",
                     description: Some("Options Lock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
@@ -481,54 +489,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Eccr2",
-            extends: None,
-            description: Some("Flash ECC register 2"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "addr_ecc",
-                    description: Some("ECC fail address"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sysf_ecc",
-                    description: Some("ECC fail for Corrected ECC Error or Double ECC Error in info block"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "eccie",
-                    description: Some("ECC correction interrupt enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "eccc",
-                    description: Some("ECC correction"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "eccd",
-                    description: Some("ECC detection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Optr",
             extends: None,
             description: Some("Flash option register"),
@@ -543,32 +503,32 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Rdp"),
                 },
                 Field {
-                    name: "boren",
-                    description: Some("BOR reset Level"),
+                    name: "bor_en",
+                    description: Some("Brown out reset enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "borf_lev",
-                    description: Some("These bits contain the VDD supply level threshold that activates the reset"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("BorfLev"),
-                },
-                Field {
                     name: "borr_lev",
-                    description: Some("These bits contain the VDD supply level threshold that releases the reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    description: Some("BOR threshold at rising VDD supply (releases the reset)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 2,
                     array: None,
                     enumm: Some("BorrLev"),
                 },
                 Field {
+                    name: "borf_lev",
+                    description: Some("BOR threshold at falling VDD supply (activates the reset)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("BorfLev"),
+                },
+                Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -576,23 +536,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "n_rsts_hdw",
-                    description: Some("nRSTS_HDW"),
+                    name: "n_rst_shdw",
+                    description: Some("Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "idwg_sw",
-                    description: Some("Independent watchdog selection"),
+                    name: "iwdg_sw",
+                    description: Some("Independent watchdog selection (0: hardware, 1: software)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -640,7 +600,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ram_parity_check",
-                    description: Some("SRAM parity check control"),
+                    description: Some("SRAM parity check disable (0: parity check enabled, 1: disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -648,7 +608,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_boot_sel",
-                    description: Some("nBOOT_SEL"),
+                    description: Some("BOOT0 signal source selection (0: BOOT0 pin, 1: nBOOT0 option bit)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -672,7 +632,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nrst_mode",
-                    description: Some("NRST_MODE"),
+                    description: Some("NRST pin configuration"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 2,
                     array: None,
@@ -704,7 +664,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcrop_rdp",
-                    description: Some("PCROP area preserved when RDP level decreased"),
+                    description: Some("PCROP area erase upon RDP level regression (0: not erased, 1: erased)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -761,7 +721,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "pcrop2a_end",
-                description: Some("PCROP1A area end offset"),
+                description: Some("PCROP2A area end offset, bank 2"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 9,
                 array: None,
@@ -775,7 +735,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "pcrop2a_strt",
-                description: Some("PCROP1A area start offset"),
+                description: Some("PCROP2A area start offset, bank 2"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 9,
                 array: None,
@@ -789,7 +749,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "pcrop2b_end",
-                description: Some("PCROP1B area end offset"),
+                description: Some("PCROP2B area end offset, bank 2"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 9,
                 array: None,
@@ -803,7 +763,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "pcrop2b_strt",
-                description: Some("PCROP1B area start offset"),
+                description: Some("PCROP2B area start offset, bank 2"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 9,
                 array: None,
@@ -833,7 +793,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "sec_size_2",
+                    name: "sec_size2",
                     description: Some("Securable memory area size, bank 2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 8,
@@ -1066,22 +1026,22 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Falling0",
+                    name: "Level1",
                     description: Some("BOR falling level 1 with threshold around 2.0V"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Falling1",
+                    name: "Level2",
                     description: Some("BOR falling level 2 with threshold around 2.2V"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Falling2",
+                    name: "Level3",
                     description: Some("BOR falling level 3 with threshold around 2.5V"),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Falling3",
+                    name: "Level4",
                     description: Some("BOR falling level 4 with threshold around 2.8V"),
                     value: 3,
                 },
@@ -1093,22 +1053,22 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Rising0",
+                    name: "Level1",
                     description: Some("BOR rising level 1 with threshold around 2.1V"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Rising1",
+                    name: "Level2",
                     description: Some("BOR rising level 2 with threshold around 2.3V"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Rising2",
+                    name: "Level3",
                     description: Some("BOR rising level 3 with threshold around 2.6V"),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Rising3",
+                    name: "Level4",
                     description: Some("BOR rising level 4 with threshold around 2.9V"),
                     value: 3,
                 },
@@ -1153,7 +1113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "InputOutput",
-                    description: Some("Reset pin is in resety input and output mode"),
+                    description: Some("Reset pin is in reset input and output mode"),
                     value: 3,
                 },
             ],

@@ -29,7 +29,7 @@ impl Syscfg {
     pub const fn pmc(self) -> crate::common::Reg<regs::Pmc, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "external interrupt configuration register"]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
@@ -37,7 +37,7 @@ impl Syscfg {
     }
     #[doc = "Compensation cell control register"]
     #[inline(always)]
-    pub const fn cmpcr(self) -> crate::common::Reg<regs::Cmpcr, crate::common::R> {
+    pub const fn cmpcr(self) -> crate::common::Reg<regs::Cmpcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
 }
@@ -98,12 +98,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "external interrupt configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI x configuration (x = 0 to 3)"]
+        #[doc = "EXTI x configuration"]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -112,7 +112,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "EXTI x configuration (x = 0 to 3)"]
+        #[doc = "EXTI x configuration"]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);

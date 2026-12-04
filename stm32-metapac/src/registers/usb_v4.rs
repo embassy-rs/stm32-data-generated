@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dcden",
                     description: Some(
-                        "Data contact detection (DCD) mode enable Device mode This bit is set by the software to put the BCD into DCD mode. Only one detection mode (DCD, PD, SD or OFF) should be selected to work correctly.",
+                        "Data contact detection (DCD) mode enable Device mode This bit is set by the software to put the BCD into DCD mode. Only one detection mode (DCD, PD, SD or OFF) should be selected to work correctly. Not available on STM32C0, U0, G5 and WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -135,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dcdet",
                     description: Some(
-                        "Data contact detection (DCD) status Device mode This bit gives the result of DCD.",
+                        "Data contact detection (DCD) status Device mode This bit gives the result of DCD. Not available on STM32C0, U0, G5 and WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -188,7 +188,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "fres",
-                    description: Some("Force a reset of the USB peripheral, exactly like a RESET signaling on the USB"),
+                    description: Some(
+                        "Force a reset of the USB peripheral, exactly like a RESET signaling on the USB (RM name USBRST)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -207,7 +209,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpmode",
                     description: Some(
-                        "Suspend state effective This bit is set by hardware as soon as the suspend state entered through the SUSPEN control gets internally effective. In this state USB activity is suspended, USB clock is gated, transceiver is set in low power mode by disabling the differential receiver. Only asynchronous wakeup logic and single ended receiver is kept alive to detect remote wakeup or resume events. Software must poll this bit to confirm it to be set before any STOP mode entry. This bit is cleared by hardware simultaneously to the WAKEUP flag being set.",
+                        "Suspend state effective (RM name SUSPRDY; set by hardware here, unlike LPMODE on usb v1-v3) This bit is set by hardware as soon as the suspend state entered through the SUSPEN control gets internally effective. In this state USB activity is suspended, USB clock is gated, transceiver is set in low power mode by disabling the differential receiver. Only asynchronous wakeup logic and single ended receiver is kept alive to detect remote wakeup or resume events. Software must poll this bit to confirm it to be set before any STOP mode entry. This bit is cleared by hardware simultaneously to the WAKEUP flag being set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -217,7 +219,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fsusp",
                     description: Some(
-                        "Suspend state enable Device mode Software can set this bit when the SUSP interrupt is received, which is issued when no traffic is received by the USB peripheral for 3 ms. Software can also set this bit when the L1REQ interrupt is received with positive acknowledge sent. As soon as the suspend state is propagated internally all device activity is stopped, USB clock is gated, USB transceiver is set into low power mode and the SUSPRDY bit is set by hardware. In the case that device application wants to purse more aggressive power saving by stopping the USB clock source and by moving the microcontroller to stop mode, as in the case of bus powered device application, it must first wait few cycles to see the SUSPRDY=1 acknowledge the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set. Host mode Software can set this bit when Host application has nothing scheduled for the next frames and wants to enter long term power saving. When set, it stops immediately SOF generation and any other host activity, gates the USB clock and sets the transceiver in low power mode. If any USB transaction is on-going at the time SUSPEN is set, suspend is entered at the end of the current transaction. As soon as suspend state is propagated internally and gets effective the SUSPRDY bit is set. In the case that host application wants to purse more aggressive power saving by stopping the USB clock source and by moving the micro-controller to STOP mode, it must first wait few cycles to see SUSPRDY=1 acknowledge to the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set.",
+                        "Suspend state enable (RM name SUSPEN) Device mode Software can set this bit when the SUSP interrupt is received, which is issued when no traffic is received by the USB peripheral for 3 ms. Software can also set this bit when the L1REQ interrupt is received with positive acknowledge sent. As soon as the suspend state is propagated internally all device activity is stopped, USB clock is gated, USB transceiver is set into low power mode and the SUSPRDY bit is set by hardware. In the case that device application wants to purse more aggressive power saving by stopping the USB clock source and by moving the microcontroller to stop mode, as in the case of bus powered device application, it must first wait few cycles to see the SUSPRDY=1 acknowledge the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set. Host mode Software can set this bit when Host application has nothing scheduled for the next frames and wants to enter long term power saving. When set, it stops immediately SOF generation and any other host activity, gates the USB clock and sets the transceiver in low power mode. If any USB transaction is on-going at the time SUSPEN is set, suspend is entered at the end of the current transaction. As soon as suspend state is propagated internally and gets effective the SUSPRDY bit is set. In the case that host application wants to purse more aggressive power saving by stopping the USB clock source and by moving the micro-controller to STOP mode, it must first wait few cycles to see SUSPRDY=1 acknowledge to the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -227,7 +229,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "resume",
                     description: Some(
-                        "L2 Remote Wakeup / Resume driver Device mode The microcontroller can set this bit to send remote wake-up signaling to the Host. It must be activated, according to USB specifications, for no less than 1ms and no more than 15ms after which the Host PC is ready to drive the resume sequence up to its end. Host mode Software sets this bit to send resume signaling to the device. Software clears this bit to send end of resume to device and restart SOF generation. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt.",
+                        "L2 Remote Wakeup / Resume driver (RM name L2RES) Device mode The microcontroller can set this bit to send remote wake-up signaling to the Host. It must be activated, according to USB specifications, for no less than 1ms and no more than 15ms after which the Host PC is ready to drive the resume sequence up to its end. Host mode Software sets this bit to send resume signaling to the device. Software clears this bit to send end of resume to device and restart SOF generation. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -237,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "l1resume",
                     description: Some(
-                        "L1 Remote Wakeup / Resume driver Device mode Software sets this bit to send a LPM L1 50us remote wakeup signaling to the host. After the signaling ends, this bit is cleared by hardware. Host mode Software sets this bit to send L1 resume signaling to device. Resume duration and next SOF generation is automatically driven to set the restart of USB activity timely aligned with the programmed BESL value. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt. This bit is cleared by hardware at the end of resume.",
+                        "L1 remote wake-up / resume driver - Device mode. Software sets this bit to send a LPM L1 50 us remote wake-up signaling to the host. After the signaling ends, this bit is cleared by hardware.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -270,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "resetm",
-                    description: Some("reset interrupt mask"),
+                    description: Some("reset / device connection interrupt mask (RM name RST_DCONM)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -322,6 +324,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "thr512m",
                     description: Some("512 byte threshold interrupt mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ddiscm",
+                    description: Some("Device disconnection interrupt mask - Host mode (not documented on STM32G0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -522,6 +532,26 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "three_err_tx",
+                    description: Some(
+                        "Three errors for an OUT or SETUP transaction - Host mode. Software can only clear this field (reserved on STM32G0x0 per RM0454).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("ThreeErr"),
+                },
+                Field {
+                    name: "three_err_rx",
+                    description: Some(
+                        "Three errors for an IN transaction - Host mode. Not generated for isochronous transactions. Software can only clear this field (reserved on STM32G0x0 per RM0454).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("ThreeErr"),
+                },
             ],
         },
         FieldSet {
@@ -661,7 +691,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wkup",
                     description: Some(
-                        "Wakeup This bit is set to 1 by the hardware when, during suspend mode, activity is detected that wakes up the USB peripheral. This event asynchronously clears the LP_MODE bit in the CTLR register and activates the USB_WAKEUP line, which can be used to notify the rest of the device (e.g. wakeup unit) about the start of the resume process. This bit is read/write but only '0 can be written and writing '1 has no effect.",
+                        "Wakeup This bit is set to 1 by the hardware when, during suspend mode, activity is detected that wakes up the USB peripheral. This event asynchronously clears the SUSPRDY (LPMODE) bit in the CNTR register and activates the USB_WAKEUP line, which can be used to notify the rest of the device (e.g. wakeup unit) about the start of the resume process. This bit is read/write but only '0 can be written and writing '1 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -709,6 +739,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "ddisc",
+                    description: Some(
+                        "Device connection - Host mode. Set when a device connection is detected; only 0 can be written (not documented on STM32G0).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "dcon_stat",
                     description: Some(
                         "Device connection status Host mode: This bit contains information about device connection status. It is set by hardware when a LS/FS device is attached to the host while it is reset when the device is disconnected.",
@@ -739,7 +779,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpmen",
                     description: Some(
-                        "LPM support enable Device mode This bit is set by the software to enable the LPM support within the USB device. If this bit is at '0 no LPM transactions are handled. Host mode Software sets this bit to transmit an LPM transaction to device. This bit is cleared by hardware, simultaneous with L1REQ flag set, when device answer is received",
+                        "LPM support enable - Device mode. This bit is set by the software to enable the LPM support within the USB device. If this bit is at 0 no LPM transactions are handled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -749,7 +789,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpmack",
                     description: Some(
-                        "LPM Token acknowledge enable The NYET/ACK will be returned only on a successful LPM transaction: No errors in both the EXT token and the LPM token (else ERROR) A valid bLinkState = 0001B (L1) is received (else STALL) This bit contains the device answer to the LPM transaction. It mast be evaluated following the L1REQ interrupt.",
+                        "LPM token acknowledge enable - Device mode. The NYET/ACK is returned only on a successful LPM transaction: no errors in both the EXT token and the LPM token (else ERROR), and a valid bLinkState = 0001B (L1) is received (else STALL).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -759,7 +799,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "remwake",
                     description: Some(
-                        "bRemoteWake value Device mode This bit contains the bRemoteWake value received with last ACKed LPM Token Host mode This bit contains the bRemoteWake value transmitted with the LPM transaction",
+                        "bRemoteWake value - Device mode. This bit contains the bRemoteWake value received with last ACKed LPM Token",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -769,7 +809,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "besl",
                     description: Some(
-                        "BESL value Device mode These bits contain the BESL value received with last ACKed LPM Token Host mode These bits contain the BESL value transmitted with the LPM transaction",
+                        "BESL value - Device mode. These bits contain the BESL value received with last ACKed LPM Token",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -882,6 +922,35 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Valid",
                     description: Some("this endpoint is enabled, requests are ACKed"),
                     value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "ThreeErr",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Data",
+                    description: Some("More than 3 errors received, last error is data error (CRC error)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "LessThan3",
+                    description: Some("Less than 3 errors received"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Protocol",
+                    description: Some(
+                        "More than 3 errors received, last error is protocol error (invalid PID, false EOP, bitstuffing error, SYNC error)",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Timeout",
+                    description: Some("More than 3 errors received, last error is timeout error"),
+                    value: 1,
                 },
             ],
         },

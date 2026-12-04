@@ -2278,7 +2278,7 @@
           "address": 1342504960,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -3568,6 +3568,10 @@
               "register": "AHB2ENR",
               "field": "HASHEN"
             },
+            "reset": {
+              "register": "AHB2RSTR",
+              "field": "HASHRST"
+            },
             "stop_enable": {
               "register": "AHB2LPENR",
               "field": "HASHLPEN"
@@ -4326,7 +4330,7 @@
           "address": 1073887232,
           "registers": {
             "kind": "rcc",
-            "version": "f4",
+            "version": "f4_f429",
             "block": "RCC"
           },
           "pins": [
@@ -4405,29 +4409,6 @@
             "kind": "rtc",
             "version": "v2_f4",
             "block": "RTC"
-          },
-          "rcc": {
-            "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "BDCR",
-              "field": "RTCSEL"
-            },
-            "enable": {
-              "register": "APB1ENR",
-              "field": "RTCAPBEN"
-            },
-            "stop_enable": {
-              "register": "APB1LPENR",
-              "field": "RTCAPBLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "autonomous": true,
-              "wake_capable": true
-            }
           },
           "pins": [
             {

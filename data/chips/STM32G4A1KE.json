@@ -1249,6 +1249,10 @@
             "reset": {
               "register": "AHB2RSTR",
               "field": "AESRST"
+            },
+            "stop_enable": {
+              "register": "AHB2SMENR",
+              "field": "AESSMEN"
             }
           },
           "interrupts": [
@@ -3134,7 +3138,10 @@
           },
           "rcc": {
             "bus_clock": "HCLK3",
-            "kernel_clock": "HCLK3",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "QUADSPISEL"
+            },
             "enable": {
               "register": "AHB3ENR",
               "field": "QUADSPIEN"
@@ -3260,7 +3267,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "RNGEN"
+              "field": "RNGSMEN"
             }
           },
           "interrupts": [
@@ -3332,7 +3339,7 @@
           "address": 1073828864,
           "registers": {
             "kind": "sai",
-            "version": "v4_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -3650,7 +3657,7 @@
             },
             "stop_enable": {
               "register": "APB1SMENR1",
-              "field": "SP3SMEN"
+              "field": "SPI3SMEN"
             }
           },
           "pins": [

@@ -97,14 +97,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "key",
-                    description: Some("Cluster KEY%s, containing K?LR, K?RR."),
+                    description: Some("Key registers (KxLR/KxRR)."),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
                     byte_offset: 0x20,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Key" }),
                 },
                 BlockItem {
                     name: "init",
-                    description: Some("Cluster INIT%s, containing IV?LR, IV?RR."),
+                    description: Some("Initialization vector registers (IVxLR/IVxRR)."),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
                     byte_offset: 0x40,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Init" }),
@@ -114,7 +114,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Init",
             extends: None,
-            description: Some("Cluster INIT%s, containing IV?LR, IV?RR."),
+            description: Some("Initialization vector registers (IVxLR/IVxRR)."),
             items: &[
                 BlockItem {
                     name: "ivlr",
@@ -143,7 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Key",
             extends: None,
-            description: Some("Cluster KEY%s, containing K?LR, K?RR."),
+            description: Some("Key registers (KxLR/KxRR)."),
             items: &[
                 BlockItem {
                     name: "klr",
@@ -183,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Algodir"),
                 },
                 Field {
                     name: "algomode",
@@ -191,7 +191,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Algomode"),
                 },
                 Field {
                     name: "datatype",
@@ -199,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Datatype"),
                 },
                 Field {
                     name: "keysize",
@@ -207,7 +207,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Keysize"),
                 },
                 Field {
                     name: "fflush",
@@ -372,5 +372,119 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Algodir",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Decryption",
+                    description: Some("Decryption."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Encryption",
+                    description: Some("Encryption."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Algomode",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "AesCbc",
+                    description: Some("AES cipher block chaining."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "AesCtr",
+                    description: Some("AES counter mode."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "AesEcb",
+                    description: Some("AES electronic codebook."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "AesKey",
+                    description: Some("AES key preparation for ECB or CBC decryption."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "DesCbc",
+                    description: Some("Simple DES cipher block chaining."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "DesEcb",
+                    description: Some("Simple DES electronic codebook."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "TdesCbc",
+                    description: Some("Triple-DES cipher block chaining."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "TdesEcb",
+                    description: Some("Triple-DES electronic codebook."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Datatype",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bit",
+                    description: Some("Bit-level swapping."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Byte",
+                    description: Some("Byte swapping (8-bit data)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "HalfWord",
+                    description: Some("Half-word swapping (16-bit data)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No swapping (32-bit data)."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Keysize",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bits128",
+                    description: Some("128-bit key."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Bits192",
+                    description: Some("192-bit key."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Bits256",
+                    description: Some("256-bit key."),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

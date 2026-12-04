@@ -29,7 +29,8 @@ impl Afio {
     pub const fn mapr(self) -> crate::common::Reg<regs::Mapr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "External interrupt configuration register 1 (AFIO_EXTICR1)"]
+    #[doc = "External interrupt configuration registers (AFIO_EXTICR1..4). EXTICR\\[n\\]
+configures EXTI lines 4n..4n+3."]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
@@ -112,12 +113,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "External interrupt configuration register 3 (AFIO_EXTICR3)"]
+    #[doc = "External interrupt configuration register (AFIO_EXTICRx)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI12 configuration"]
+        #[doc = "EXTI x configuration (port index, 0 = PA)"]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -126,7 +127,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "EXTI12 configuration"]
+        #[doc = "EXTI x configuration (port index, 0 = PA)"]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -301,14 +302,14 @@ pub mod regs {
         pub const fn set_pd01_remap(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Set and cleared by software"]
+        #[doc = "TIM5 channel4 internal remap (LSI to TIM5_CH4 for calibration)"]
         #[must_use]
         #[inline(always)]
         pub const fn tim5ch4_iremap(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Set and cleared by software"]
+        #[doc = "TIM5 channel4 internal remap (LSI to TIM5_CH4 for calibration)"]
         #[inline(always)]
         pub const fn set_tim5ch4_iremap(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);

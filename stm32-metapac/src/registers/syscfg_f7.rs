@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("external interrupt configuration register 1"),
+                description: Some("external interrupt configuration register"),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -40,12 +40,23 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "cfgr2",
+                description: Some("Class B register (SYSCFG_CBR, only on STM32F76x/F77x)"),
+                array: None,
+                byte_offset: 0x1c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cfgr2"),
+                }),
+            },
+            BlockItem {
                 name: "cmpcr",
                 description: Some("Compensation cell control register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Cmpcr"),
                 }),
@@ -53,6 +64,34 @@ pub(crate) static REGISTERS: IR = IR {
         ],
     }],
     fieldsets: &[
+        FieldSet {
+            name: "Cfgr2",
+            extends: None,
+            description: Some("Class B register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "cll",
+                    description: Some(
+                        "Core lockup lock. Enables and locks the Cortex-M LOCKUP (HardFault) output connection to the TIM1/8 Break input.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pvdl",
+                    description: Some(
+                        "PVD lock. Enables and locks the PVD connection to the TIM1/8 Break input, and write-protects the PVDE and PVDS bits of PWR_CR.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
         FieldSet {
             name: "Cmpcr",
             extends: None,
@@ -69,7 +108,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ready",
-                    description: Some("READY"),
+                    description: Some("Compensation cell ready flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -80,11 +119,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 1"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI x configuration (x = 0 to 3)"),
+                description: Some("EXTI x configuration"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -99,7 +138,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "mem_boot",
-                    description: Some("Memory boot mapping"),
+                    description: Some(
+                        "Memory boot mapping (read-only). 0: boot memory base address defined by the BOOT_ADD0 option byte, 1: defined by BOOT_ADD1.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -107,7 +148,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fb_mode",
-                    description: Some("Flash bank mode selection"),
+                    description: Some(
+                        "Flash bank swap (SWP_FB in the reference manual). Only on dual-bank STM32F76x/F77x.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -119,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SwpFmc"),
                 },
             ],
         },
@@ -131,7 +174,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "i2c1_fmp",
-                    description: Some("I2C1_FMP I2C1 Fast Mode + Enable"),
+                    description: Some("I2C1 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -139,7 +182,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c2_fmp",
-                    description: Some("I2C2_FMP I2C2 Fast Mode + Enable"),
+                    description: Some("I2C2 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -147,7 +190,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c3_fmp",
-                    description: Some("I2C3_FMP I2C3 Fast Mode + Enable"),
+                    description: Some("I2C3 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -155,7 +198,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c4_fmp",
-                    description: Some("I2C4 Fast Mode + Enable"),
+                    description: Some("I2C4 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -163,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb6_fmp",
-                    description: Some("PB6_FMP Fast Mode"),
+                    description: Some("PB6 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -171,7 +214,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb7_fmp",
-                    description: Some("PB7_FMP Fast Mode + Enable"),
+                    description: Some("PB7 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -179,7 +222,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb8_fmp",
-                    description: Some("PB8_FMP Fast Mode + Enable"),
+                    description: Some("PB8 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -187,7 +230,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb9_fmp",
-                    description: Some("Fast Mode + Enable"),
+                    description: Some("PB9 Fast Mode + enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -195,7 +238,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc1dc2",
-                    description: Some("ADC3DC2"),
+                    description: Some("ADC1 DC2 mode. Refer to AN4073 on how to use this bit."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -203,7 +246,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc2dc2",
-                    description: Some("ADC2DC2"),
+                    description: Some("ADC2 DC2 mode. Refer to AN4073 on how to use this bit."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -211,7 +254,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc3dc2",
-                    description: Some("ADC3DC2"),
+                    description: Some("ADC3 DC2 mode. Refer to AN4073 on how to use this bit."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -228,5 +271,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "SwpFmc",
+        description: None,
+        bit_size: 2,
+        variants: &[
+            EnumVariant {
+                name: "NoSwap",
+                description: Some("No FMC memory mapping swap"),
+                value: 0,
+            },
+            EnumVariant {
+                name: "SdramSwap",
+                description: Some(
+                    "SDRAM banks swapped with NOR/PSRAM (F7, F446, F469) or NAND bank 2/PCCARD (F42x/F43x) in the memory map",
+                ),
+                value: 1,
+            },
+        ],
+    }],
 };

@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "latency",
-                    description: Some("LATENCY"),
+                    description: Some("Latency"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -230,7 +230,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "force_optload",
+                    name: "obl_launch",
                     description: Some("Force option byte loading"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -263,7 +263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdg_sw",
-                    description: Some("WDG_SW"),
+                    description: Some("Watchdog hardware/software selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -271,23 +271,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("NRstStop"),
+                    enumm: None,
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("NRstStdby"),
+                    enumm: None,
                 },
                 Field {
                     name: "n_boot0",
-                    description: Some("nBOOT0"),
+                    description: Some("nBOOT0 option bit, used when BOOT_SEL is 0 (STM32F04x/F09x only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -295,7 +295,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_boot1",
-                    description: Some("BOOT1"),
+                    description: Some("nBOOT1 option bit (boot mode selection together with BOOT0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -311,7 +311,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ram_parity_check",
-                    description: Some("RAM_PARITY_CHECK"),
+                    description: Some("RAM parity check disable (0: parity check enabled, 1: disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -319,7 +319,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "boot_sel",
-                    description: Some("BOOT_SEL"),
+                    description: Some(
+                        "BOOT0 signal source selection (STM32F04x/F09x only, considered as 1 on other devices)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -327,7 +329,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "data0",
-                    description: Some("Data0"),
+                    description: Some("User data byte 0"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -335,7 +337,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "data1",
-                    description: Some("Data1"),
+                    description: Some("User data byte 1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -405,14 +407,14 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Boot0",
-                    description: Some("BOOT0 signal is defined by BOOT0 pin value (legacy mode)"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NBoot0",
+                    name: "OptionBit",
                     description: Some("BOOT0 signal is defined by nBOOT0 option bit"),
                     value: 0,
+                },
+                EnumVariant {
+                    name: "Pin",
+                    description: Some("BOOT0 signal is defined by BOOT0 pin value (legacy mode)"),
+                    value: 1,
                 },
             ],
         },
@@ -430,40 +432,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Ws1",
                     description: Some("1 wait state"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "NRstStdby",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("No reset generated"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("Reset generated when entering Standby mode"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "NRstStop",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("No reset generated"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("Reset generated when entering Stop mode"),
-                    value: 0,
                 },
             ],
         },

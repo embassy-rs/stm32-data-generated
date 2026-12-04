@@ -629,8 +629,8 @@ pub const RAMCFG: ramcfg::Ramcfg = unsafe { ramcfg::Ramcfg::from_ptr(0x4002_6000
 pub const ETH: eth::Eth = unsafe { eth::Eth::from_ptr(0x4002_8000usize as _) };
 pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400usize as _) };
 pub const DCACHE1: dcache::Dcache = unsafe { dcache::Dcache::from_ptr(0x4003_1400usize as _) };
-pub const GTZC: gtzc::Gtzc1Tzsc = unsafe { gtzc::Gtzc1Tzsc::from_ptr(0x4003_2400usize as _) };
-pub const GTZC_TZSC: gtzc::Gtzc1Tzsc = unsafe { gtzc::Gtzc1Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_TZSC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
 pub const GTZC_TZIC: gtzc::Tzic = unsafe { gtzc::Tzic::from_ptr(0x4003_2800usize as _) };
 pub const GTZC_MPCBB1: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_2c00usize as _) };
 pub const GTZC_MPCBB2: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_3000usize as _) };
@@ -702,7 +702,7 @@ pub mod dac;
 pub mod dbgmcu;
 #[path = "../../peripherals/dcache_v1.rs"]
 pub mod dcache;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dlyb_v1.rs"]
 pub mod dlyb;
@@ -728,7 +728,7 @@ pub mod gpio;
 pub mod gtzc;
 #[path = "../../peripherals/hash_v3.rs"]
 pub mod hash;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/i3c_v1.rs"]
 pub mod i3c;
@@ -756,7 +756,7 @@ pub mod rng;
 pub mod rtc;
 #[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
-#[path = "../../peripherals/sdmmc_v2.rs"]
+#[path = "../../peripherals/sdmmc_v3_u5.rs"]
 pub mod sdmmc;
 #[path = "../../peripherals/spi_v5_i2s.rs"]
 pub mod spi;

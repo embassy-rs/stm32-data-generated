@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "idcode",
-                description: Some("MCU Device ID Code Register"),
+                description: Some("MCU device ID code"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr",
-                description: Some("Debug MCU Configuration Register"),
+                description: Some("Debug MCU configuration register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1lfzr",
-                description: Some("APB Low Freeze Register 1"),
+                description: Some("Debug MCU APB1 freeze register 1"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1hfzr",
-                description: Some("APB Low Freeze Register 2"),
+                description: Some("Debug MCU APB1 freeze register 2"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2fzr",
-                description: Some("APB High Freeze Register"),
+                description: Some("Debug MCU APB2 freeze register"),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -67,11 +67,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hfzr",
             extends: None,
-            description: Some("APB Low Freeze Register 2"),
+            description: Some("Debug MCU APB1 freeze register 2"),
             bit_size: 32,
             fields: &[Field {
                 name: "i2c4",
-                description: Some("I2C4"),
+                description: Some("I2C4 SMBUS timeout mode stopped when core is halted"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                 bit_size: 1,
                 array: None,
@@ -81,12 +81,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1lfzr",
             extends: None,
-            description: Some("APB Low Freeze Register 1"),
+            description: Some("Debug MCU APB1 freeze register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim2",
-                    description: Some("Debug Timer 2 stopped when Core is halted"),
+                    description: Some("TIM2 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -118,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim6",
-                    description: Some("Debug Timer 6 stopped when Core is halted"),
+                    description: Some("TIM6 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -134,7 +134,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtc",
-                    description: Some("Debug RTC stopped when Core is halted"),
+                    description: Some("RTC stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -142,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wwdg",
-                    description: Some("Debug Window Wachdog stopped when Core is halted"),
+                    description: Some("Window watchdog stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -150,7 +150,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iwdg",
-                    description: Some("Debug Independent Wachdog stopped when Core is halted"),
+                    description: Some("Independent watchdog stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -181,7 +181,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "lptimer",
+                    name: "lptim1",
                     description: Some("LPTIM1 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -193,7 +193,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2fzr",
             extends: None,
-            description: Some("APB High Freeze Register"),
+            description: Some("Debug MCU APB2 freeze register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -238,40 +238,16 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim20",
-                    description: Some("TIM20counter stopped when core is halted"),
+                    description: Some("TIM20 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "hrtim0",
-                    description: Some("HRTIM0"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "hrtim1",
-                    description: Some("HRTIM0"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hrtim2",
-                    description: Some("HRTIM0"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hrtim3",
-                    description: Some("HRTIM0"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    description: Some("HRTIM1 counter stopped when core is halted"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -281,12 +257,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("Debug MCU Configuration Register"),
+            description: Some("Debug MCU configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dbg_sleep",
-                    description: Some("Debug Sleep Mode"),
+                    description: Some("Debug Sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -294,7 +270,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_stop",
-                    description: Some("Debug Stop Mode"),
+                    description: Some("Debug Stop mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -302,7 +278,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_standby",
-                    description: Some("Debug Standby Mode"),
+                    description: Some("Debug Standby mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -310,7 +286,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_ioen",
-                    description: Some("Trace pin assignment control"),
+                    description: Some("Trace pin assignment enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -318,31 +294,31 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_mode",
-                    description: Some("Trace pin assignment control"),
+                    description: Some("Trace pin assignment mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("TraceMode"),
                 },
             ],
         },
         FieldSet {
             name: "Idcode",
             extends: None,
-            description: Some("MCU Device ID Code Register"),
+            description: Some("MCU device ID code"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dev_id",
-                    description: Some("Device Identifier"),
+                    description: Some("Device identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "rev_id",
-                    description: Some("Revision Identifier"),
+                    description: Some("Revision identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
@@ -351,5 +327,31 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "TraceMode",
+        description: None,
+        bit_size: 2,
+        variants: &[
+            EnumVariant {
+                name: "Async",
+                description: Some("TRACE pin assignment for asynchronous mode."),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sync1",
+                description: Some("TRACE pin assignment for synchronous mode with a TRACEDATA size of 1."),
+                value: 1,
+            },
+            EnumVariant {
+                name: "Sync2",
+                description: Some("TRACE pin assignment for synchronous mode with a TRACEDATA size of 2."),
+                value: 2,
+            },
+            EnumVariant {
+                name: "Sync4",
+                description: Some("TRACE pin assignment for synchronous mode with a TRACEDATA size of 4."),
+                value: 3,
+            },
+        ],
+    }],
 };

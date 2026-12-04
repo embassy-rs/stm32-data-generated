@@ -19,7 +19,7 @@ impl AdcCommon {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Common status register"]
+    #[doc = "Common status register. Only the master bits exist on STM32WB, not present on STM32H503."]
     #[inline(always)]
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
@@ -29,14 +29,14 @@ impl AdcCommon {
     pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "Common regular data register for dual mode"]
+    #[doc = "Common regular data register for dual mode. Not present on single-ADC devices (STM32F301/F302x6-8/F318, WB, H503)."]
     #[inline(always)]
     pub const fn cdr(self) -> crate::common::Reg<regs::Cdr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "Common control register"]
+    #[doc = "Common control register. On single-ADC devices (STM32F301/F302x6-8/F318, WB, H503) and STM32H5 ADC3_COMMON the dual-mode fields (DUAL, DELAY, DMACFG, MDMA) are reserved."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -101,14 +101,14 @@ pub mod regs {
         pub const fn set_ckmode(&mut self, val: super::vals::Ckmode) {
             self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
-        #[doc = "ADC prescaler (asynchronous clock only)"]
+        #[doc = "ADC prescaler (asynchronous clock only). Not on STM32F3, whose ADC prescaler is in RCC."]
         #[must_use]
         #[inline(always)]
         pub const fn presc(&self) -> super::vals::Presc {
             let val = (self.0 >> 18usize) & 0x0f;
             super::vals::Presc::from_bits(val as u8)
         }
-        #[doc = "ADC prescaler (asynchronous clock only)"]
+        #[doc = "ADC prescaler (asynchronous clock only). Not on STM32F3, whose ADC prescaler is in RCC."]
         #[inline(always)]
         pub const fn set_presc(&mut self, val: super::vals::Presc) {
             self.0 = (self.0 & !(0x0f << 18usize)) | (((val.to_bits() as u32) & 0x0f) << 18usize);
@@ -125,26 +125,26 @@ pub mod regs {
         pub const fn set_vrefen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Temperature sensor enable"]
+        #[doc = "Temperature sensor enable (CH17SEL on L4/L5/WB, VSENSESEL on G4 in the RM)"]
         #[must_use]
         #[inline(always)]
         pub const fn tsen(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Temperature sensor enable"]
+        #[doc = "Temperature sensor enable (CH17SEL on L4/L5/WB, VSENSESEL on G4 in the RM)"]
         #[inline(always)]
         pub const fn set_tsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (CH18SEL on L4/L5/WB, VBATSEL on G4 in the RM)"]
         #[must_use]
         #[inline(always)]
         pub const fn vbaten(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (CH18SEL on L4/L5/WB, VBATSEL on G4 in the RM)"]
         #[inline(always)]
         pub const fn set_vbaten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
@@ -687,7 +687,8 @@ pub mod vals {
     pub enum Mdma {
         #[doc = "MDMA mode disabled"]
         Disabled = 0x0,
-        _RESERVED_1 = 0x01,
+        #[doc = "Dual interleaved mode, both master and slave results output to the master channel of the DFSDM interface (16-bit data width). STM32L4/L4+/L5 only."]
+        Dfsdm = 0x01,
         #[doc = "MDMA mode enabled for 12 and 10-bit resolution"]
         Bits12and10 = 0x02,
         #[doc = "MDMA mode enabled for 8 and 6-bit resolution"]

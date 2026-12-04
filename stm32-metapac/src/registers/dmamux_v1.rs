@@ -8,7 +8,9 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "ccr",
-                description: Some("DMAMux - DMA request line multiplexer channel x control register"),
+                description: Some(
+                    "DMAMux - DMA request line multiplexer channel x control register (STM32WB0 has only CCR[0..7] with DMAREQ_ID[4:0])",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +21,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "csr",
-                description: Some("DMAMUX request line multiplexer interrupt channel status register"),
+                description: Some(
+                    "DMAMUX request line multiplexer interrupt channel status register (not on STM32WB0)",
+                ),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -30,18 +34,18 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfr",
-                description: Some("DMAMUX request line multiplexer interrupt clear flag register"),
+                description: Some("DMAMUX request line multiplexer interrupt clear flag register (not on STM32WB0)"),
                 array: None,
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Write,
                     bit_size: 32,
-                    fieldset: Some("Csr"),
+                    fieldset: Some("Cfr"),
                 }),
             },
             BlockItem {
                 name: "rgcr",
-                description: Some("DMAMux - DMA request generator channel x control register"),
+                description: Some("DMAMux - DMA request generator channel x control register (not on STM32WB0)"),
                 array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +56,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rgsr",
-                description: Some("DMAMux - DMA request generator status register"),
+                description: Some("DMAMux - DMA request generator status register (not on STM32WB0)"),
                 array: None,
                 byte_offset: 0x140,
                 inner: BlockItemInner::Register(Register {
@@ -63,13 +67,13 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rgcfr",
-                description: Some("DMAMux - DMA request generator clear flag register"),
+                description: Some("DMAMux - DMA request generator clear flag register (not on STM32WB0)"),
                 array: None,
                 byte_offset: 0x144,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Write,
                     bit_size: 32,
-                    fieldset: Some("Rgsr"),
+                    fieldset: Some("Rgcfr"),
                 }),
             },
         ],
@@ -91,7 +95,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "soie",
-                    description: Some("Interrupt enable at synchronization event overrun"),
+                    description: Some("Interrupt enable at synchronization event overrun (not on STM32WB0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -99,7 +103,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ege",
-                    description: Some("Event generation enable/disable"),
+                    description: Some("Event generation enable/disable (not on STM32WB0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -107,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "se",
-                    description: Some("Synchronous operating mode enable/disable"),
+                    description: Some("Synchronous operating mode enable/disable (not on STM32WB0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -116,7 +120,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spol",
                     description: Some(
-                        "Synchronization event type selector Defines the synchronization event on the selected synchronization input:",
+                        "Synchronization event type selector. Defines the synchronization event on the selected synchronization input (not on STM32WB0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 2,
@@ -126,7 +130,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "nbreq",
                     description: Some(
-                        "Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset.",
+                        "Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset. Not on STM32WB0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 5,
@@ -135,13 +139,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sync_id",
-                    description: Some("Synchronization input selected"),
+                    description: Some("Synchronization input selected (not on STM32WB0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 5,
                     array: None,
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Cfr",
+            extends: None,
+            description: Some("DMAMUX request line multiplexer interrupt clear flag register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "csof",
+                description: Some(
+                    "Clear synchronization overrun event flag. Writing 1 clears the corresponding overrun flag SOFx in the DMAMUX_CSR register.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Csr",
@@ -154,6 +174,22 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Rgcfr",
+            extends: None,
+            description: Some("DMAMux - DMA request generator clear flag register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "cof",
+                description: Some(
+                    "Clear trigger event overrun flag. Writing 1 clears the corresponding overrun flag OFx in the DMAMUX_RGSR register.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },

@@ -26,15 +26,15 @@ impl Pka {
     }
     #[doc = "PKA status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "PKA clear flag register."]
     #[inline(always)]
-    pub const fn clrfr(self) -> crate::common::Reg<regs::Clrfr, crate::common::RW> {
+    pub const fn clrfr(self) -> crate::common::Reg<regs::Clrfr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "PKA internal memeory."]
+    #[doc = "PKA internal memory."]
     #[inline(always)]
     pub const fn ram(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 894usize);
@@ -117,41 +117,41 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "PKA enable. When an illegal operation is selected while EN=1 OPERRF bit is set in PKA_SR. See PKA_CR.MODE bitfield for details. When EN=0 PKA RAM can still be accessed by the application."]
+        #[doc = "PKA enable. When EN=0 PKA RAM can still be accessed by the application."]
         #[must_use]
         #[inline(always)]
         pub const fn en(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "PKA enable. When an illegal operation is selected while EN=1 OPERRF bit is set in PKA_SR. See PKA_CR.MODE bitfield for details. When EN=0 PKA RAM can still be accessed by the application."]
+        #[doc = "PKA enable. When EN=0 PKA RAM can still be accessed by the application."]
         #[inline(always)]
         pub const fn set_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "start the operation Writing 1 to this bit starts the operation which is selected by MODE\\[5:0\\], using the operands and data already written to the PKA RAM. This bit is always read as 0. When an illegal operation is selected while START bit is set no operation is started, and OPERRF bit is set in PKA_SR. START is ignored if PKA is busy."]
+        #[doc = "Start the operation Writing 1 to this bit starts the operation which is selected by MODE\\[5:0\\], using the operands and data already written to the PKA RAM. This bit is always read as 0. START is ignored if PKA is busy."]
         #[must_use]
         #[inline(always)]
         pub const fn start(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "start the operation Writing 1 to this bit starts the operation which is selected by MODE\\[5:0\\], using the operands and data already written to the PKA RAM. This bit is always read as 0. When an illegal operation is selected while START bit is set no operation is started, and OPERRF bit is set in PKA_SR. START is ignored if PKA is busy."]
+        #[doc = "Start the operation Writing 1 to this bit starts the operation which is selected by MODE\\[5:0\\], using the operands and data already written to the PKA RAM. This bit is always read as 0. START is ignored if PKA is busy."]
         #[inline(always)]
         pub const fn set_start(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "PKA operation code When an operation not listed here is written by the application with EN bit set, OPERRF bit is set in PKA_SR register, and the write to MODE bitfield is ignored. When PKA is configured in limited mode (LMF = 1 in PKA_SR), writing a MODE different from 0x26 with EN bit to 1 triggers OPERRF bit to be set and write to MODE bit is ignored."]
+        #[doc = "PKA operation code. If PKA is started with a wrong opcode, it is busy for a couple of cycles, then aborts the operation."]
         #[must_use]
         #[inline(always)]
-        pub const fn mode(&self) -> u8 {
+        pub const fn mode(&self) -> super::vals::Mode {
             let val = (self.0 >> 8usize) & 0x3f;
-            val as u8
+            super::vals::Mode::from_bits(val as u8)
         }
-        #[doc = "PKA operation code When an operation not listed here is written by the application with EN bit set, OPERRF bit is set in PKA_SR register, and the write to MODE bitfield is ignored. When PKA is configured in limited mode (LMF = 1 in PKA_SR), writing a MODE different from 0x26 with EN bit to 1 triggers OPERRF bit to be set and write to MODE bit is ignored."]
+        #[doc = "PKA operation code. If PKA is started with a wrong opcode, it is busy for a couple of cycles, then aborts the operation."]
         #[inline(always)]
-        pub const fn set_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
+        pub const fn set_mode(&mut self, val: super::vals::Mode) {
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
         }
         #[doc = "End of operation interrupt enable."]
         #[must_use]
@@ -214,7 +214,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, start: {=bool:?}, mode: {=u8:?}, procendie: {=bool:?}, ramerrie: {=bool:?}, addrerrie: {=bool:?} }}",
+                "Cr {{ en: {=bool:?}, start: {=bool:?}, mode: {:?}, procendie: {=bool:?}, ramerrie: {=bool:?}, addrerrie: {=bool:?} }}",
                 self.en(),
                 self.start(),
                 self.mode(),
@@ -306,6 +306,118 @@ pub mod regs {
                 self.ramerrf(),
                 self.addrerrf()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Mode {
+        #[doc = "Montgomery parameter computation then modular exponentiation."]
+        MontgomeryParamModularExp = 0x0,
+        #[doc = "Montgomery parameter computation only."]
+        MontgomeryParam = 0x01,
+        #[doc = "Modular exponentiation only (Montgomery parameter must be loaded first)."]
+        ModularExpFast = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        #[doc = "RSA CRT exponentiation."]
+        RsaCrtExp = 0x07,
+        #[doc = "Modular inversion."]
+        ModularInv = 0x08,
+        #[doc = "Arithmetic addition."]
+        ArithmeticAdd = 0x09,
+        #[doc = "Arithmetic subtraction."]
+        ArithmeticSub = 0x0a,
+        #[doc = "Arithmetic multiplication."]
+        ArithmeticMul = 0x0b,
+        #[doc = "Arithmetic comparison."]
+        Comparison = 0x0c,
+        #[doc = "Modular reduction."]
+        ModularRed = 0x0d,
+        #[doc = "Modular addition."]
+        ModularAdd = 0x0e,
+        #[doc = "Modular subtraction."]
+        ModularSub = 0x0f,
+        #[doc = "Montgomery multiplication."]
+        MontgomeryMul = 0x10,
+        _RESERVED_11 = 0x11,
+        _RESERVED_12 = 0x12,
+        _RESERVED_13 = 0x13,
+        _RESERVED_14 = 0x14,
+        _RESERVED_15 = 0x15,
+        _RESERVED_16 = 0x16,
+        _RESERVED_17 = 0x17,
+        _RESERVED_18 = 0x18,
+        _RESERVED_19 = 0x19,
+        _RESERVED_1a = 0x1a,
+        _RESERVED_1b = 0x1b,
+        _RESERVED_1c = 0x1c,
+        _RESERVED_1d = 0x1d,
+        _RESERVED_1e = 0x1e,
+        _RESERVED_1f = 0x1f,
+        #[doc = "Montgomery parameter computation then ECC scalar multiplication."]
+        EccMul = 0x20,
+        _RESERVED_21 = 0x21,
+        #[doc = "ECC scalar multiplication only (Montgomery parameter must be loaded first)."]
+        EccMulFast = 0x22,
+        _RESERVED_23 = 0x23,
+        #[doc = "ECDSA sign."]
+        EcdsaSign = 0x24,
+        _RESERVED_25 = 0x25,
+        #[doc = "ECDSA verification."]
+        EcdsaVerification = 0x26,
+        _RESERVED_27 = 0x27,
+        #[doc = "Point on elliptic curve Fp check."]
+        PointCheck = 0x28,
+        _RESERVED_29 = 0x29,
+        _RESERVED_2a = 0x2a,
+        _RESERVED_2b = 0x2b,
+        _RESERVED_2c = 0x2c,
+        _RESERVED_2d = 0x2d,
+        _RESERVED_2e = 0x2e,
+        _RESERVED_2f = 0x2f,
+        _RESERVED_30 = 0x30,
+        _RESERVED_31 = 0x31,
+        _RESERVED_32 = 0x32,
+        _RESERVED_33 = 0x33,
+        _RESERVED_34 = 0x34,
+        _RESERVED_35 = 0x35,
+        _RESERVED_36 = 0x36,
+        _RESERVED_37 = 0x37,
+        _RESERVED_38 = 0x38,
+        _RESERVED_39 = 0x39,
+        _RESERVED_3a = 0x3a,
+        _RESERVED_3b = 0x3b,
+        _RESERVED_3c = 0x3c,
+        _RESERVED_3d = 0x3d,
+        _RESERVED_3e = 0x3e,
+        _RESERVED_3f = 0x3f,
+    }
+    impl Mode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Mode {
+            unsafe { core::mem::transmute(val & 0x3f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Mode {
+        #[inline(always)]
+        fn from(val: u8) -> Mode {
+            Mode::from_bits(val)
+        }
+    }
+    impl From<Mode> for u8 {
+        #[inline(always)]
+        fn from(val: Mode) -> u8 {
+            Mode::to_bits(val)
         }
     }
 }

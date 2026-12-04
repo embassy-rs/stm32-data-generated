@@ -29,7 +29,7 @@ impl Syscfg {
     pub const fn pmc(self) -> crate::common::Reg<regs::Pmc, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "external interrupt configuration register"]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
@@ -37,12 +37,12 @@ impl Syscfg {
     }
 }
 pub mod regs {
-    #[doc = "external interrupt configuration register 3"]
+    #[doc = "external interrupt configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI x configuration (x = 8 to 11)"]
+        #[doc = "EXTI x configuration"]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -51,7 +51,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "EXTI x configuration (x = 8 to 11)"]
+        #[doc = "EXTI x configuration"]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -94,29 +94,29 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memrmp(pub u32);
     impl Memrmp {
-        #[doc = "MEM_MODE"]
+        #[doc = "Memory mapping selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn mem_mode(&self) -> u8 {
+        pub const fn mem_mode(&self) -> super::vals::MemMode {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::MemMode::from_bits(val as u8)
         }
-        #[doc = "MEM_MODE"]
+        #[doc = "Memory mapping selection"]
         #[inline(always)]
-        pub const fn set_mem_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_mem_mode(&mut self, val: super::vals::MemMode) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "BOOT_MODE"]
+        #[doc = "Boot mode selected by the boot pins (read-only)"]
         #[must_use]
         #[inline(always)]
-        pub const fn boot_mode(&self) -> u8 {
+        pub const fn boot_mode(&self) -> super::vals::BootMode {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::BootMode::from_bits(val as u8)
         }
-        #[doc = "BOOT_MODE"]
+        #[doc = "Boot mode selected by the boot pins (read-only)"]
         #[inline(always)]
-        pub const fn set_boot_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_boot_mode(&mut self, val: super::vals::BootMode) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
     }
     impl Default for Memrmp {
@@ -139,7 +139,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memrmp {{ mem_mode: {=u8:?}, boot_mode: {=u8:?} }}",
+                "Memrmp {{ mem_mode: {:?}, boot_mode: {:?} }}",
                 self.mem_mode(),
                 self.boot_mode()
             )
@@ -162,14 +162,14 @@ pub mod regs {
         pub const fn set_usb_pu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "USB pull-up enable on DP line"]
+        #[doc = "LCD decoupling capacitance connection. Bit 1: VLCDrail2 on PB2, bit 2: VLCDrail1 on PB12, bit 3: VLCDrail3 on PB0, bit 4: VLCDrail1 on PE11, bit 5: VLCDrail3 on PE12."]
         #[must_use]
         #[inline(always)]
         pub const fn lcd_capa(&self) -> u8 {
             let val = (self.0 >> 1usize) & 0x1f;
             val as u8
         }
-        #[doc = "USB pull-up enable on DP line"]
+        #[doc = "LCD decoupling capacitance connection. Bit 1: VLCDrail2 on PB2, bit 2: VLCDrail1 on PB12, bit 3: VLCDrail3 on PB0, bit 4: VLCDrail1 on PE11, bit 5: VLCDrail3 on PE12."]
         #[inline(always)]
         pub const fn set_lcd_capa(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 1usize)) | (((val as u32) & 0x1f) << 1usize);
@@ -199,6 +199,79 @@ pub mod regs {
                 self.usb_pu(),
                 self.lcd_capa()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum BootMode {
+        #[doc = "Main Flash memory boot mode"]
+        MainFlash = 0x0,
+        #[doc = "System Flash memory boot mode"]
+        SystemFlash = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Embedded SRAM boot mode"]
+        Sram = 0x03,
+    }
+    impl BootMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> BootMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for BootMode {
+        #[inline(always)]
+        fn from(val: u8) -> BootMode {
+            BootMode::from_bits(val)
+        }
+    }
+    impl From<BootMode> for u8 {
+        #[inline(always)]
+        fn from(val: BootMode) -> u8 {
+            BootMode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum MemMode {
+        #[doc = "Main Flash memory mapped at 0x0000 0000"]
+        MainFlash = 0x0,
+        #[doc = "System Flash memory mapped at 0x0000 0000"]
+        SystemFlash = 0x01,
+        #[doc = "FSMC mapped at 0x0000 0000 (only on devices with FSMC)"]
+        Fsmc = 0x02,
+        #[doc = "SRAM mapped at 0x0000 0000"]
+        Sram = 0x03,
+    }
+    impl MemMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> MemMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for MemMode {
+        #[inline(always)]
+        fn from(val: u8) -> MemMode {
+            MemMode::from_bits(val)
+        }
+    }
+    impl From<MemMode> for u8 {
+        #[inline(always)]
+        fn from(val: MemMode) -> u8 {
+            MemMode::to_bits(val)
         }
     }
 }

@@ -110,21 +110,9 @@
         "bit_size": 1
       },
       {
-        "name": "FMCEN",
-        "description": "FMC clock enable",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
         "name": "CRCEN",
         "description": "CRC clock enable",
         "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "GPIOHEN",
-        "description": "IO port H clock enable",
-        "bit_offset": 16,
         "bit_size": 1
       },
       {
@@ -164,12 +152,6 @@
         "bit_size": 1
       },
       {
-        "name": "GPIOGEN",
-        "description": "IO port G clock enable",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
         "name": "TSCEN",
         "description": "Touch sensing controller clock enable",
         "bit_offset": 24,
@@ -192,18 +174,6 @@
   "fieldset/AHBRSTR": {
     "description": "AHB peripheral reset register",
     "fields": [
-      {
-        "name": "FMCRST",
-        "description": "FMC reset",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "GPIOHRST",
-        "description": "IO port H reset",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
       {
         "name": "GPIOARST",
         "description": "I/O port A reset",
@@ -238,12 +208,6 @@
         "name": "GPIOFRST",
         "description": "I/O port F reset",
         "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "GPIOGRST",
-        "description": "IO port G reset",
-        "bit_offset": 23,
         "bit_size": 1
       },
       {
@@ -366,27 +330,15 @@
         "bit_size": 1
       },
       {
-        "name": "DAC2EN",
-        "description": "DAC2 interface clock enable",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
         "name": "PWREN",
         "description": "Power interface clock enable",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
-        "name": "DACEN",
-        "description": "DAC interface clock enable",
+        "name": "DAC1EN",
+        "description": "DAC1 interface clock enable",
         "bit_offset": 29,
-        "bit_size": 1
-      },
-      {
-        "name": "I2C3EN",
-        "description": "I2C3 clock enable",
-        "bit_offset": 30,
         "bit_size": 1
       }
     ]
@@ -408,7 +360,7 @@
       },
       {
         "name": "TIM4RST",
-        "description": "Timer 14 reset",
+        "description": "Timer 4 reset",
         "bit_offset": 2,
         "bit_size": 1
       },
@@ -491,27 +443,15 @@
         "bit_size": 1
       },
       {
-        "name": "DAC2RST",
-        "description": "DAC2 interface reset",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
         "name": "PWRRST",
         "description": "Power interface reset",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
-        "name": "DACRST",
-        "description": "DAC interface reset",
+        "name": "DAC1RST",
+        "description": "DAC1 interface reset",
         "bit_offset": 29,
-        "bit_size": 1
-      },
-      {
-        "name": "I2C3RST",
-        "description": "I2C3 reset",
-        "bit_offset": 30,
         "bit_size": 1
       }
     ]
@@ -550,12 +490,6 @@
         "bit_size": 1
       },
       {
-        "name": "SPI4EN",
-        "description": "SPI4 clock enable",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
         "name": "TIM15EN",
         "description": "TIM15 timer clock enable",
         "bit_offset": 16,
@@ -571,30 +505,6 @@
         "name": "TIM17EN",
         "description": "TIM17 timer clock enable",
         "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM19EN",
-        "description": "TIM19 timer clock enable",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM20EN",
-        "description": "TIM20 timer clock enable",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "DBGMCUEN",
-        "description": "MCU debug module clock enable",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "HRTIM1EN",
-        "description": "High Resolution Timer 1 clock enable",
-        "bit_offset": 29,
         "bit_size": 1
       }
     ]
@@ -633,12 +543,6 @@
         "bit_size": 1
       },
       {
-        "name": "SPI4RST",
-        "description": "SPI4 reset",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
         "name": "TIM15RST",
         "description": "TIM15 timer reset",
         "bit_offset": 16,
@@ -654,30 +558,6 @@
         "name": "TIM17RST",
         "description": "TIM17 timer reset",
         "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM19RST",
-        "description": "TIM19 timer reset",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM20RST",
-        "description": "TIM20 timer reset",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "DBGMCURST",
-        "description": "Debug MCU reset",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "HRTIM1RST",
-        "description": "High Resolution Timer1 reset",
-        "bit_offset": 29,
         "bit_size": 1
       }
     ]
@@ -770,13 +650,6 @@
         "enum": "PPRE"
       },
       {
-        "name": "ADCPRE",
-        "description": "ADC prescaler",
-        "bit_offset": 14,
-        "bit_size": 2,
-        "enum": "ADCPRE"
-      },
-      {
         "name": "PLLSRC",
         "description": "PLL entry clock source",
         "bit_offset": 16,
@@ -792,7 +665,7 @@
       },
       {
         "name": "PLLMUL",
-        "description": "PLL Multiplication Factor",
+        "description": "PLL multiplication factor. Value 0b1111 also selects x16.",
         "bit_offset": 18,
         "bit_size": 4,
         "enum": "PLLMUL"
@@ -809,7 +682,7 @@
         "description": "I2S external clock source selection",
         "bit_offset": 23,
         "bit_size": 1,
-        "enum": "ISSRC"
+        "enum": "I2SSRC"
       },
       {
         "name": "MCOSEL",
@@ -839,13 +712,6 @@
       {
         "name": "ADC12PRES",
         "description": "ADC1 and ADC2 prescaler",
-        "bit_offset": 4,
-        "bit_size": 5,
-        "enum": "ADCPRES"
-      },
-      {
-        "name": "ADC1PRES",
-        "description": "ADC1 prescaler",
         "bit_offset": 4,
         "bit_size": 5,
         "enum": "ADCPRES"
@@ -884,20 +750,6 @@
         "enum": "ICSW"
       },
       {
-        "name": "CECSW",
-        "description": "HDMI CEC clock source selection",
-        "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "CECSW"
-      },
-      {
-        "name": "I2C3SW",
-        "description": "I2C3 clock source selection",
-        "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "ICSW"
-      },
-      {
         "name": "TIM1SW",
         "description": "Timer1 clock source selection",
         "bit_offset": 8,
@@ -906,43 +758,8 @@
       },
       {
         "name": "TIM8SW",
-        "description": "Timer8 clock source selection",
+        "description": "Timer8 clock source selection (not on STM32F302xB/C)",
         "bit_offset": 9,
-        "bit_size": 1,
-        "enum": "TIMSW"
-      },
-      {
-        "name": "TIM15SW",
-        "description": "Timer15 clock source selection",
-        "bit_offset": 10,
-        "bit_size": 1,
-        "enum": "TIMSW"
-      },
-      {
-        "name": "TIM16SW",
-        "description": "Timer16 clock source selection",
-        "bit_offset": 11,
-        "bit_size": 1,
-        "enum": "TIMSW"
-      },
-      {
-        "name": "HRTIM1SW",
-        "description": "Hrtim1 clock source selection",
-        "bit_offset": 12,
-        "bit_size": 1,
-        "enum": "TIMSW"
-      },
-      {
-        "name": "TIM17SW",
-        "description": "Timer17 clock source selection",
-        "bit_offset": 13,
-        "bit_size": 1,
-        "enum": "TIMSW"
-      },
-      {
-        "name": "TIM20SW",
-        "description": "Timer20 clock source selection",
-        "bit_offset": 15,
         "bit_size": 1,
         "enum": "TIMSW"
       },
@@ -973,20 +790,6 @@
         "bit_offset": 22,
         "bit_size": 2,
         "enum": "USARTSW"
-      },
-      {
-        "name": "TIM2SW",
-        "description": "Timer2 clock source selection",
-        "bit_offset": 24,
-        "bit_size": 1,
-        "enum": "TIM2SW"
-      },
-      {
-        "name": "TIM34SW",
-        "description": "Timer34 clock source selection",
-        "bit_offset": 25,
-        "bit_size": 1,
-        "enum": "TIMSW"
       }
     ]
   },
@@ -1179,7 +982,7 @@
       },
       {
         "name": "V18PWRRSTF",
-        "description": "Reset flag of the 1.8 V domain",
+        "description": "1.8 V domain reset flag (reserved on STM32F358xC)",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -1233,34 +1036,14 @@
       }
     ]
   },
-  "enum/ADCPRE": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "Div2",
-        "description": "PCLK divided by 2",
-        "value": 0
-      },
-      {
-        "name": "Div4",
-        "description": "PCLK divided by 4",
-        "value": 1
-      },
-      {
-        "name": "Div6",
-        "description": "PCLK divided by 6",
-        "value": 2
-      },
-      {
-        "name": "Div8",
-        "description": "PCLK divided by 8",
-        "value": 3
-      }
-    ]
-  },
   "enum/ADCPRES": {
     "bit_size": 5,
     "variants": [
+      {
+        "name": "DISABLE",
+        "description": "ADC clock disabled, the ADC can use the AHB clock (ADC_CCR.CKMODE)",
+        "value": 0
+      },
       {
         "name": "Div1",
         "description": "PLL clock not divided",
@@ -1323,21 +1106,6 @@
       }
     ]
   },
-  "enum/CECSW": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "HSI_DIV_244",
-        "description": "HSI clock divided by 244 selected as CEC clock source",
-        "value": 0
-      },
-      {
-        "name": "LSE",
-        "description": "LSE clock selected as CEC clock source",
-        "value": 1
-      }
-    ]
-  },
   "enum/HPRE": {
     "bit_size": 4,
     "variants": [
@@ -1388,6 +1156,21 @@
       }
     ]
   },
+  "enum/I2SSRC": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "SYS",
+        "description": "System clock used as I2S clock source",
+        "value": 0
+      },
+      {
+        "name": "I2S_CKIN",
+        "description": "External clock mapped on the I2S_CKIN pin used as I2S clock source",
+        "value": 1
+      }
+    ]
+  },
   "enum/ICSW": {
     "bit_size": 1,
     "variants": [
@@ -1399,21 +1182,6 @@
       {
         "name": "SYS",
         "description": "SYSCLK clock selected as I2C clock source",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ISSRC": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "SYS",
-        "description": "System clock used as I2S clock source",
-        "value": 0
-      },
-      {
-        "name": "CKIN",
-        "description": "External clock mapped on the I2S_CKIN pin used as I2S clock source",
         "value": 1
       }
     ]
@@ -1727,8 +1495,8 @@
         "value": 2
       },
       {
-        "name": "HSE",
-        "description": "HSE oscillator clock divided by a prescaler used as RTC clock",
+        "name": "HSE_DIV_32",
+        "description": "HSE oscillator clock divided by 32 used as RTC clock",
         "value": 3
       }
     ]
@@ -1753,21 +1521,6 @@
       }
     ]
   },
-  "enum/TIM2SW": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "PCLK1_TIM",
-        "description": "PCLK2 clock (doubled frequency when prescaled)",
-        "value": 0
-      },
-      {
-        "name": "PLL1_P",
-        "description": "PLL vco output (running up to 144 MHz)",
-        "value": 1
-      }
-    ]
-  },
   "enum/TIMSW": {
     "bit_size": 1,
     "variants": [
@@ -1777,7 +1530,7 @@
         "value": 0
       },
       {
-        "name": "PLL1_P",
+        "name": "PLL1_P_MUL_2",
         "description": "PLL vco output (running up to 144 MHz)",
         "value": 1
       }

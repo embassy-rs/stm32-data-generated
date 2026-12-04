@@ -7,6 +7,28 @@ pub(crate) static REGISTERS: IR = IR {
         description: None,
         items: &[
             BlockItem {
+                name: "id",
+                description: Some("RRM identification register (only on STM32WB06/WB07)."),
+                array: None,
+                byte_offset: 0x0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Id"),
+                }),
+            },
+            BlockItem {
+                name: "ctrl",
+                description: Some("RRM control register (only on STM32WB06/WB07)."),
+                array: None,
+                byte_offset: 0x4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Ctrl"),
+                }),
+            },
+            BlockItem {
                 name: "udra_ctrl0",
                 description: Some("UDRA_CTRL0 register."),
                 array: None,
@@ -164,8 +186,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "port_preempt",
+                    description: Some("IP_BLE port preempt interrupt enable (only on STM32WB06/WB07)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "port_cmd_start",
-                    description: Some("IP_BLE Port command start interrup enable."),
+                    description: Some("IP_BLE Port command start interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -173,7 +203,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "port_cmd_end",
-                    description: Some("IP_BLE Port command end interrup enable."),
+                    description: Some("IP_BLE Port command end interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -189,7 +219,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "port_grant",
-                    description: Some("IP_BLE hardware port granted interrupt status:."),
+                    description: Some("IP_BLE hardware port granted interrupt status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -199,6 +229,16 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "port_release",
                     description: Some("IP_BLE hardware port released interrupt status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "port_preempt",
+                    description: Some(
+                        "IP_BLE hardware port preemption (at semaphore level) interrupt status (only on STM32WB06/WB07).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -220,6 +260,36 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Ctrl",
+            extends: None,
+            description: Some("RRM control register (only on STM32WB06/WB07)."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "priority",
+                description: Some(
+                    "Priority between direct register or UDRA for radio register access (3 = round-robin).",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 2,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Id",
+            extends: None,
+            description: Some("RRM identification register (only on STM32WB06/WB07)."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "identification",
+                description: Some("RRM identification."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 4,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "SemaIrqEnable",
@@ -313,6 +383,16 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "cmd_number_error",
+                    description: Some(
+                        "UDRA interrupt enable (error in the number of commands) (only on STM32WB06/WB07).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -330,7 +410,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "cmd_stard",
+                    name: "cmd_start",
                     description: Some("On read, returns the UDRA command start interrupt status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -341,6 +421,16 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "cmd_end",
                     description: Some("On read, returns the UDRA command end interrupt status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cmd_number_error",
+                    description: Some(
+                        "On read, returns the UDRA command number error interrupt status. Write 1 to clear (only on STM32WB06/WB07).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -377,7 +467,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "command_req",
-                    description: Some("CPU Virtual port command request:."),
+                    description: Some("CPU virtual port command request (cleared by hardware when the command ends)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -408,8 +498,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "port_preempt",
+                    description: Some("CPU virtual port preempt interrupt enable (only on STM32WB06/WB07)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "port_cmd_start",
-                    description: Some("CPU virtual port command start interrup enable."),
+                    description: Some("CPU virtual port command start interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -417,7 +515,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "port_cmd_end",
-                    description: Some("CPU virtual port command end interrup enable."),
+                    description: Some("CPU virtual port command end interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -449,7 +547,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "port_preempt",
-                    description: Some("CPU virtual port preemption (at semaphore level) interrupt status."),
+                    description: Some(
+                        "CPU virtual port preemption (at semaphore level) interrupt status (documented only for STM32WB06/WB07; reserved in the WB05/WB09 RM register descriptions).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -489,8 +589,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "take_req",
-                    description: Some("semaphore token request:."),
+                    description: Some("Semaphore token request."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "take_preempt",
+                    description: Some(
+                        "Semaphore token preemption request by the CPU virtual port (only on STM32WB06/WB07).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,

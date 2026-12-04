@@ -21,7 +21,7 @@ impl Syscfg {
     }
     #[doc = "SBS boot status register."]
     #[inline(always)]
-    pub const fn bootsr(self) -> crate::common::Reg<regs::Bootsr, crate::common::RW> {
+    pub const fn bootsr(self) -> crate::common::Reg<regs::Bootsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "SBS hide protection control register."]
@@ -31,7 +31,7 @@ impl Syscfg {
     }
     #[doc = "SBS hide protection status register."]
     #[inline(always)]
-    pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::RW> {
+    pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "SBS debug control register."]
@@ -61,7 +61,7 @@ impl Syscfg {
     }
     #[doc = "SBS memory erase status register."]
     #[inline(always)]
-    pub const fn mesr(self) -> crate::common::Reg<regs::Mesr, crate::common::RW> {
+    pub const fn mesr(self) -> crate::common::Reg<regs::Mesr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0108usize) as _) }
     }
     #[doc = "SBS I/O compensation cell control and status register."]
@@ -71,7 +71,7 @@ impl Syscfg {
     }
     #[doc = "SBS compensation cell for I/Os value register."]
     #[inline(always)]
-    pub const fn ccvalr(self) -> crate::common::Reg<regs::Ccvalr, crate::common::RW> {
+    pub const fn ccvalr(self) -> crate::common::Reg<regs::Ccvalr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0114usize) as _) }
     }
     #[doc = "SBS compensation cell for I/Os software value register."]
@@ -290,14 +290,14 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         #[doc = "Compensation cell code selection This bit selects the code to be applied for the I/O compensation cell."]
         #[must_use]
         #[inline(always)]
-        pub const fn comp_codesel(&self) -> bool {
+        pub const fn comp_codesel(&self) -> super::vals::Cs {
             let val = (self.0 >> 1usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "Compensation cell code selection This bit selects the code to be applied for the I/O compensation cell."]
         #[inline(always)]
-        pub const fn set_comp_codesel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_comp_codesel(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
         #[doc = "XSPIM_P1 compensation cell enable Set this bit to enable the XSPIM_P1 compensation cell."]
         #[must_use]
@@ -314,14 +314,14 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         #[doc = "XSPIM_P1 compensation cell code selection This bit selects the code to be applied for the XSPIM_P1 I/O compensation cell."]
         #[must_use]
         #[inline(always)]
-        pub const fn octo1_comp_codesel(&self) -> bool {
+        pub const fn octo1_comp_codesel(&self) -> super::vals::Cs {
             let val = (self.0 >> 3usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "XSPIM_P1 compensation cell code selection This bit selects the code to be applied for the XSPIM_P1 I/O compensation cell."]
         #[inline(always)]
-        pub const fn set_octo1_comp_codesel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_octo1_comp_codesel(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
         }
         #[doc = "XSPIM_P2 compensation cell enable Set this bit to enable the XSPIM_P2 compensation cell."]
         #[must_use]
@@ -338,14 +338,14 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         #[doc = "XSPIM_P2 compensation cell code selection This bit selects the code to be applied for the XSPIM_P2 I/O compensation cell."]
         #[must_use]
         #[inline(always)]
-        pub const fn octo2_comp_codesel(&self) -> bool {
+        pub const fn octo2_comp_codesel(&self) -> super::vals::Cs {
             let val = (self.0 >> 5usize) & 0x01;
-            val != 0
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "XSPIM_P2 compensation cell code selection This bit selects the code to be applied for the XSPIM_P2 I/O compensation cell."]
         #[inline(always)]
-        pub const fn set_octo2_comp_codesel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_octo2_comp_codesel(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
         }
         #[doc = "Compensation cell ready This bit provides the status of the compensation cell."]
         #[must_use]
@@ -450,7 +450,7 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cccsr {{ comp_en: {=bool:?}, comp_codesel: {=bool:?}, octo1_comp_en: {=bool:?}, octo1_comp_codesel: {=bool:?}, octo2_comp_en: {=bool:?}, octo2_comp_codesel: {=bool:?}, comp_rdy: {=bool:?}, octo1_comp_rdy: {=bool:?}, octo2_comp_rdy: {=bool:?}, iohslv: {=bool:?}, octo1_iohslv: {=bool:?}, octo2_iohslv: {=bool:?} }}",
+                "Cccsr {{ comp_en: {=bool:?}, comp_codesel: {:?}, octo1_comp_en: {=bool:?}, octo1_comp_codesel: {:?}, octo2_comp_en: {=bool:?}, octo2_comp_codesel: {:?}, comp_rdy: {=bool:?}, octo1_comp_rdy: {=bool:?}, octo2_comp_rdy: {=bool:?}, iohslv: {=bool:?}, octo1_iohslv: {=bool:?}, octo2_iohslv: {=bool:?} }}",
                 self.comp_en(),
                 self.comp_codesel(),
                 self.octo1_comp_en(),
@@ -798,12 +798,12 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
             defmt::write!(f, "Dbglockr {{ dbgcfg_lock: {:?} }}", self.dbgcfg_lock())
         }
     }
-    #[doc = "external interrupt configuration register 2"]
+    #[doc = "external interrupt configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI x configuration (x = 4 to 7)"]
+        #[doc = "EXTI x configuration"]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -812,7 +812,7 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
             let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "EXTI x configuration (x = 4 to 7)"]
+        #[doc = "EXTI x configuration"]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -894,14 +894,14 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         #[doc = "increment HDPL Write 0x6A to increment device HDPL by one. After a write, the register value reverts to its default value (0xB4)."]
         #[must_use]
         #[inline(always)]
-        pub const fn incr_hdpl(&self) -> u8 {
+        pub const fn incr_hdpl(&self) -> super::vals::IncrHdpl {
             let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+            super::vals::IncrHdpl::from_bits(val as u8)
         }
         #[doc = "increment HDPL Write 0x6A to increment device HDPL by one. After a write, the register value reverts to its default value (0xB4)."]
         #[inline(always)]
-        pub const fn set_incr_hdpl(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_incr_hdpl(&mut self, val: super::vals::IncrHdpl) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Hdplcr {
@@ -919,7 +919,7 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
     #[cfg(feature = "defmt")]
     impl defmt::Format for Hdplcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Hdplcr {{ incr_hdpl: {=u8:?} }}", self.incr_hdpl())
+            defmt::write!(f, "Hdplcr {{ incr_hdpl: {:?} }}", self.incr_hdpl())
         }
     }
     #[doc = "SBS hide protection status register."]
@@ -963,14 +963,14 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Mesr(pub u32);
     impl Mesr {
-        #[doc = "memory erase flag This bit is set by hardware when BKPRAM and PKA SRAM erase is ongoing after a POWER ON reset or one tamper event (see Section 50: Tamper and backup registers (TAMP) for details). This bit is cleared when the erase is done."]
+        #[doc = "memory erase flag. 0: automatic erase of BKPRAM and PKA SRAM (after a power-on reset or a tamper event) ongoing. 1: automatic erase done."]
         #[must_use]
         #[inline(always)]
         pub const fn mef(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "memory erase flag This bit is set by hardware when BKPRAM and PKA SRAM erase is ongoing after a POWER ON reset or one tamper event (see Section 50: Tamper and backup registers (TAMP) for details). This bit is cleared when the erase is done."]
+        #[doc = "memory erase flag. 0: automatic erase of BKPRAM and PKA SRAM (after a power-on reset or a tamper event) ongoing. 1: automatic erase done."]
         #[inline(always)]
         pub const fn set_mef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -999,54 +999,6 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pmcr(pub u32);
     impl Pmcr {
-        #[doc = "Fast-mode Plus on PB(6)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmplus_pb6(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus on PB(6)."]
-        #[inline(always)]
-        pub const fn set_fmplus_pb6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Fast-mode Plus on PB(7)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmplus_pb7(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus on PB(7)."]
-        #[inline(always)]
-        pub const fn set_fmplus_pb7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Fast-mode Plus on PB(8)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmplus_pb8(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus on PB(8)."]
-        #[inline(always)]
-        pub const fn set_fmplus_pb8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Fast-mode Plus on PB(9)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmplus_pb9(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus on PB(9)."]
-        #[inline(always)]
-        pub const fn set_fmplus_pb9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
         #[doc = "booster enable Set this bit to reduce the THD of the analog switches when the supply voltage is below 2.7 V. guaranteeing the same performance as with the full voltage range. To avoid current consumption due to booster activation when V<sub>DDA</sub> < 2.7 V and V<sub>DD</sub> > 2.7 V, V<sub>DD</sub> can be selected as supply voltage for analog switches by setting BOOSTVDDSEL bit in SBS_PMCR. In this case, the BOOSTEN bit must be cleared to avoid unwanted power consumption."]
         #[must_use]
         #[inline(always)]
@@ -1083,14 +1035,14 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         pub const fn set_eth_sel_phy(&mut self, val: super::vals::EthSelPhy) {
             self.0 = (self.0 & !(0x07 << 21usize)) | (((val.to_bits() as u32) & 0x07) << 21usize);
         }
-        #[doc = "AXIRAM wait state Set this bit to add one wait state to all AXIRAMs when ECC = 0. When ECC = 1 there is one wait state by default."]
+        #[doc = "AXISRAM wait state. Set this bit (default) to add one wait state when accessing AXISRAM4 with ECC = 0."]
         #[must_use]
         #[inline(always)]
         pub const fn axiram_ws(&self) -> super::vals::AxiramWs {
             let val = (self.0 >> 28usize) & 0x01;
             super::vals::AxiramWs::from_bits(val as u8)
         }
-        #[doc = "AXIRAM wait state Set this bit to add one wait state to all AXIRAMs when ECC = 0. When ECC = 1 there is one wait state by default."]
+        #[doc = "AXISRAM wait state. Set this bit (default) to add one wait state when accessing AXISRAM4 with ECC = 0."]
         #[inline(always)]
         pub const fn set_axiram_ws(&mut self, val: super::vals::AxiramWs) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val.to_bits() as u32) & 0x01) << 28usize);
@@ -1106,10 +1058,6 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
     impl core::fmt::Debug for Pmcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pmcr")
-                .field("fmplus_pb6", &self.fmplus_pb6())
-                .field("fmplus_pb7", &self.fmplus_pb7())
-                .field("fmplus_pb8", &self.fmplus_pb8())
-                .field("fmplus_pb9", &self.fmplus_pb9())
                 .field("boosten", &self.boosten())
                 .field("boostvddsel", &self.boostvddsel())
                 .field("eth_sel_phy", &self.eth_sel_phy())
@@ -1122,11 +1070,7 @@ bitfields in the PWR_CR1 register. Once set, this bit is cleared only by a syste
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pmcr {{ fmplus_pb6: {=bool:?}, fmplus_pb7: {=bool:?}, fmplus_pb8: {=bool:?}, fmplus_pb9: {=bool:?}, boosten: {=bool:?}, boostvddsel: {=bool:?}, eth_sel_phy: {:?}, axiram_ws: {:?} }}",
-                self.fmplus_pb6(),
-                self.fmplus_pb7(),
-                self.fmplus_pb8(),
-                self.fmplus_pb9(),
+                "Pmcr {{ boosten: {=bool:?}, boostvddsel: {=bool:?}, eth_sel_phy: {:?}, axiram_ws: {:?} }}",
                 self.boosten(),
                 self.boostvddsel(),
                 self.eth_sel_phy(),
@@ -1177,9 +1121,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum AxiramWs {
-        #[doc = "No wait state added when accessing any AXIRAM with ECC = 0."]
+        #[doc = "No wait state added when accessing AXISRAM4 with ECC = 0."]
         Ws0 = 0x0,
-        #[doc = "One wait state added when accessing any AXIRAM with ECC = 0. In this case, Fmax = 500 MHz is not guaranteed. (TBC)."]
+        #[doc = "One wait state added when accessing AXISRAM4 with ECC = 0."]
         Ws1 = 0x01,
     }
     impl AxiramWs {
@@ -1202,6 +1146,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: AxiramWs) -> u8 {
             AxiramWs::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cs {
+        #[doc = "Code from the cell (available in SBS_CCVALR)"]
+        Cell = 0x0,
+        #[doc = "Code from the SBS software value register (SBS_CCSWVALR)"]
+        Software = 0x01,
+    }
+    impl Cs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cs {
+        #[inline(always)]
+        fn from(val: u8) -> Cs {
+            Cs::from_bits(val)
+        }
+    }
+    impl From<Cs> for u8 {
+        #[inline(always)]
+        fn from(val: Cs) -> u8 {
+            Cs::to_bits(val)
         }
     }
     #[repr(transparent)]
@@ -1262,7 +1238,9 @@ pub mod vals {
     pub struct DbgcfgLock(u8);
     impl DbgcfgLock {
         #[doc = "Writes to SBS_DBGCR allowed (default)."]
-        pub const Unlock: Self = Self(0xb4);
+        pub const Allowed: Self = Self(0xb4);
+        #[doc = "Recommended value to lock the debug configuration (any value other than 0xB4 locks it)."]
+        pub const Locked: Self = Self(0xc3);
     }
     impl DbgcfgLock {
         pub const fn from_bits(val: u8) -> DbgcfgLock {
@@ -1276,7 +1254,8 @@ pub mod vals {
     impl core::fmt::Debug for DbgcfgLock {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0xb4 => f.write_str("Unlock"),
+                0xb4 => f.write_str("Allowed"),
+                0xc3 => f.write_str("Locked"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -1285,7 +1264,8 @@ pub mod vals {
     impl defmt::Format for DbgcfgLock {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0xb4 => defmt::write!(f, "Unlock"),
+                0xb4 => defmt::write!(f, "Allowed"),
+                0xc3 => defmt::write!(f, "Locked"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -1346,6 +1326,8 @@ pub mod vals {
     impl Hdpl {
         #[doc = "HDPL1."]
         pub const Hdpl1: Self = Self(0x51);
+        #[doc = "HDPL3, non-boot application (any code other than 0x51/0x8A/0xB4 also means HDPL3)."]
+        pub const Hdpl3: Self = Self(0x6f);
         #[doc = "HDPL2."]
         pub const Hdpl2: Self = Self(0x8a);
         #[doc = "HDPL0, corresponding to ST-RSS (default when device is close)."]
@@ -1364,6 +1346,7 @@ pub mod vals {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0x51 => f.write_str("Hdpl1"),
+                0x6f => f.write_str("Hdpl3"),
                 0x8a => f.write_str("Hdpl2"),
                 0xb4 => f.write_str("Hdpl0"),
                 other => core::write!(f, "0x{:02X}", other),
@@ -1375,6 +1358,7 @@ pub mod vals {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0x51 => defmt::write!(f, "Hdpl1"),
+                0x6f => defmt::write!(f, "Hdpl3"),
                 0x8a => defmt::write!(f, "Hdpl2"),
                 0xb4 => defmt::write!(f, "Hdpl0"),
                 other => defmt::write!(f, "0x{:02X}", other),
@@ -1391,6 +1375,55 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Hdpl) -> u8 {
             Hdpl::to_bits(val)
+        }
+    }
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct IncrHdpl(u8);
+    impl IncrHdpl {
+        #[doc = "Write this value to increment HDPL by one."]
+        pub const Increment: Self = Self(0x6a);
+        #[doc = "Default value, no increment."]
+        pub const NoIncrement: Self = Self(0xb4);
+    }
+    impl IncrHdpl {
+        pub const fn from_bits(val: u8) -> IncrHdpl {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for IncrHdpl {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0x6a => f.write_str("Increment"),
+                0xb4 => f.write_str("NoIncrement"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for IncrHdpl {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0x6a => defmt::write!(f, "Increment"),
+                0xb4 => defmt::write!(f, "NoIncrement"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for IncrHdpl {
+        #[inline(always)]
+        fn from(val: u8) -> IncrHdpl {
+            IncrHdpl::from_bits(val)
+        }
+    }
+    impl From<IncrHdpl> for u8 {
+        #[inline(always)]
+        fn from(val: IncrHdpl) -> u8 {
+            IncrHdpl::to_bits(val)
         }
     }
 }

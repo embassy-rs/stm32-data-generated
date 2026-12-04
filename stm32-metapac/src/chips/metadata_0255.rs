@@ -293,11 +293,38 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50060000,
         registers: Some(PeripheralRegisters {
             kind: "aes",
-            version: "v1",
+            version: "f7",
             block: "AES",
             ir: &aes::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK2",
+            kernel_clock: Clock("HCLK2"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB2ENR",
+                field: "AESEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "AHB2RSTR",
+                field: "AESRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB2LPENR",
+                field: "AESLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -752,7 +779,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         registers: Some(PeripheralRegisters {
             kind: "dfsdm",
             version: "v1",
-            block: "DFSDM_4CH_2FLT_DLY_TRG3",
+            block: "DFSDM_4CH_2FLT_TRG3",
             ir: &dfsdm::REGISTERS,
         }),
         rcc: Some(PeripheralRcc {
@@ -760,15 +787,15 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Clock("PCLK2"),
             enable: Some(PeripheralRccRegister {
                 register: "APB2ENR",
-                field: "DFSDMEN",
+                field: "DFSDM1EN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "APB2RSTR",
-                field: "DFSDMRST",
+                field: "DFSDM1RST",
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB2LPENR",
-                field: "DFSDMLPEN",
+                field: "DFSDM1LPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -977,7 +1004,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         registers: Some(PeripheralRegisters {
             kind: "dfsdm",
             version: "v1",
-            block: "DFSDM_8CH_4FLT_DLY_TRG3",
+            block: "DFSDM_8CH_4FLT_TRG3",
             ir: &dfsdm::REGISTERS,
         }),
         rcc: Some(PeripheralRcc {
@@ -1756,7 +1783,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0xa0000000,
         registers: Some(PeripheralRegisters {
             kind: "fsmc",
-            version: "v1x0",
+            version: "v3x0",
             block: "FSMC",
             ir: &fsmc::REGISTERS,
         }),
@@ -3309,7 +3336,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40023800,
         registers: Some(PeripheralRegisters {
             kind: "rcc",
-            version: "f4",
+            version: "f4_f413",
             block: "RCC",
             ir: &rcc::REGISTERS,
         }),
@@ -3368,7 +3395,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             bus_clock: "HCLK2",
             kernel_clock: Mux(PeripheralRccMux {
                 clock: None,
-                register: Some("DCKCFGR"),
+                register: Some("DCKCFGR2"),
                 field: Some("CLK48SEL"),
                 prescaler: None,
             }),
@@ -3651,7 +3678,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             bus_clock: "PCLK2",
             kernel_clock: Mux(PeripheralRccMux {
                 clock: None,
-                register: Some("DCKCFGR"),
+                register: Some("DCKCFGR2"),
                 field: Some("SDIOSEL"),
                 prescaler: None,
             }),
@@ -7882,7 +7909,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             bus_clock: "HCLK2",
             kernel_clock: Mux(PeripheralRccMux {
                 clock: None,
-                register: Some("DCKCFGR"),
+                register: Some("DCKCFGR2"),
                 field: Some("CLK48SEL"),
                 prescaler: None,
             }),
@@ -8626,7 +8653,7 @@ pub(crate) static PINS: &[Pin] = &[
 pub mod adc;
 #[path = "../registers/adccommon_v2.rs"]
 pub mod adccommon;
-#[path = "../registers/aes_v1.rs"]
+#[path = "../registers/aes_f7.rs"]
 pub mod aes;
 #[path = "../registers/can_bxcan.rs"]
 pub mod can;
@@ -8646,7 +8673,7 @@ pub mod exti;
 pub mod flash;
 #[path = "../registers/fmpi2c_v2.rs"]
 pub mod fmpi2c;
-#[path = "../registers/fsmc_v1x0.rs"]
+#[path = "../registers/fsmc_v3x0.rs"]
 pub mod fsmc;
 #[path = "../registers/gpio_v2.rs"]
 pub mod gpio;
@@ -8662,7 +8689,7 @@ pub mod otg;
 pub mod pwr;
 #[path = "../registers/quadspi_v1.rs"]
 pub mod quadspi;
-#[path = "../registers/rcc_f4.rs"]
+#[path = "../registers/rcc_f4_f413.rs"]
 pub mod rcc;
 #[path = "../registers/rng_v1.rs"]
 pub mod rng;

@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Saes",
         extends: None,
-        description: Some("Secure advanced encryption standard hardware accelerator."),
+        description: Some("Secure AES coprocessor."),
         items: &[
             BlockItem {
                 name: "cr",
@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -45,40 +45,29 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: None,
                 }),
             },
             BlockItem {
                 name: "keyr",
-                description: Some("SAES key register 0."),
+                description: Some("SAES key registers."),
                 array: Some(Array::Cursed(CursedArray {
                     offsets: &[0, 4, 8, 12, 32, 36, 40, 44],
                 })),
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
             },
             BlockItem {
                 name: "ivr",
-                description: Some("SAES initialization vector register 0."),
+                description: Some("SAES initialization vector registers."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x20,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: None,
-                }),
-            },
-            BlockItem {
-                name: "suspr",
-                description: Some("SAES suspend registers."),
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
-                byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
@@ -102,7 +91,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x304,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Isr"),
                 }),
@@ -113,7 +102,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x308,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Icr"),
                 }),
@@ -406,7 +395,7 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some(
                         "Computation completed flag. This bit mirrors the CCF bit of the SAES_ISR register.",
                     ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -414,7 +403,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rderr",
                     description: Some(
-                        "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected read returns zero.",
+                        "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected read returns zero.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -424,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wrerr",
                     description: Some(
-                        "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected write is ignored.",
+                        "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected write is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -466,24 +455,9 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Ccm",
-                    description: Some("Counter with CBC-MAC"),
-                    value: 4,
-                },
-                EnumVariant {
-                    name: "Ctr",
-                    description: Some("Counter mode"),
-                    value: 2,
-                },
-                EnumVariant {
                     name: "Ecb",
                     description: Some("Electronic codebook"),
                     value: 0,
-                },
-                EnumVariant {
-                    name: "GcmGmac",
-                    description: Some("Galois counter mode and Galois message authentication code"),
-                    value: 3,
                 },
             ],
         },
@@ -535,6 +509,11 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
+                    name: "TestKey",
+                    description: Some("Test mode key (256-bit hardware constant 0xA5A5...A5A5)"),
+                    value: 7,
+                },
+                EnumVariant {
                     name: "XorDhukBhk",
                     description: Some("XOR of DHUK and BHK"),
                     value: 4,
@@ -565,7 +544,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Normal",
-                    description: Some("AES peripheral"),
+                    description: Some("Normal key mode. Key registers are freely usable."),
                     value: 0,
                 },
                 EnumVariant {

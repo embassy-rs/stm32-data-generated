@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Embedded Flash memory."]
+#[doc = "Flash"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Flash {
     ptr: *mut u8,
@@ -38,11 +38,6 @@ impl Flash {
     #[inline(always)]
     pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-    #[doc = "FLASH status register."]
-    #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "FLASH interrupt enable register."]
     #[inline(always)]
@@ -91,7 +86,7 @@ impl Flash {
     }
     #[doc = "FLASH options key register."]
     #[inline(always)]
-    pub const fn optkeyr(self) -> crate::common::Reg<regs::Optkeyr, crate::common::RW> {
+    pub const fn optkeyr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
     }
     #[doc = "FLASH options control register."]
@@ -435,13 +430,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn crc_sect(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
+            let val = (self.0 >> 0usize) & 0x07;
             val as u8
         }
         #[doc = "CRC sector number CRC_SECT is used to select one user Flash sectors to be added to the list of sectors on which the CRC is calculated. The CRC can be computed either between two addresses (using registers FLASH_CRCSADDR and FLASH_CRCEADDR) or on a list of sectors using this register. If this latter option is selected, it is possible to add a sector to the list of sectors by programming the sector number in CRC_SECT and then setting ADD_SECT bit. The list of sectors can be erased either by setting CLEAN_SECT bit or by disabling the CRC computation. ..."]
         #[inline(always)]
         pub const fn set_crc_sect(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
         }
         #[doc = "CRC sector mode select bit When this bit is set the CRC calculation is performed at sector level, on the sectors present in the list of sectors. To add a sector to this list, use ADD_SECT and CRC_SECT bits. To clean the list, use CLEAN_SECT bit. When CRC_BY_SECT is cleared the CRC calculation is performed on all addresses defined between start and end addresses defined in FLASH_CRCSADDR and FLASH_CRCEADDR registers."]
         #[must_use]
@@ -824,42 +819,6 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
     impl defmt::Format for Epochsrp {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Epochsrp {{ epoch: {=u32:?} }}", self.epoch())
-        }
-    }
-    #[doc = "FLASH status register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Fcr(pub u32);
-    impl Fcr {
-        #[doc = "Root code check flag clear Set this bit to clear RCHECKF bit in FLASH_SR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rcheckf(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Root code check flag clear Set this bit to clear RCHECKF bit in FLASH_SR."]
-        #[inline(always)]
-        pub const fn set_rcheckf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-    }
-    impl Default for Fcr {
-        #[inline(always)]
-        fn default() -> Fcr {
-            Fcr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Fcr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Fcr").field("rcheckf", &self.rcheckf()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Fcr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Fcr {{ rcheckf: {=bool:?} }}", self.rcheckf())
         }
     }
     #[doc = "FLASH hide protection status register."]
@@ -1528,13 +1487,13 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         #[doc = "Non-volatile state others: invalid configuration."]
         #[must_use]
         #[inline(always)]
-        pub const fn nvstate(&self) -> super::vals::NvsrNvstate {
+        pub const fn nvstate(&self) -> super::vals::Nvstate {
             let val = (self.0 >> 0usize) & 0xff;
-            super::vals::NvsrNvstate::from_bits(val as u8)
+            super::vals::Nvstate::from_bits(val as u8)
         }
         #[doc = "Non-volatile state others: invalid configuration."]
         #[inline(always)]
-        pub const fn set_nvstate(&mut self, val: super::vals::NvsrNvstate) {
+        pub const fn set_nvstate(&mut self, val: super::vals::Nvstate) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
     }
@@ -1564,13 +1523,13 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         #[doc = "Non-volatile state programming Write to change corresponding bits in FLASH_NVSR register: Actual option byte change from close to open is triggered only after memory clear hardware process is confirmed. When NVSTATE=0xB4 (resp. 0x51) writing any other value than 0x51 (resp. 0xB4) triggers an option byte change error (OPTERRF)."]
         #[must_use]
         #[inline(always)]
-        pub const fn nvstate(&self) -> super::vals::NvsrpNvstate {
+        pub const fn nvstate(&self) -> super::vals::Nvstate {
             let val = (self.0 >> 0usize) & 0xff;
-            super::vals::NvsrpNvstate::from_bits(val as u8)
+            super::vals::Nvstate::from_bits(val as u8)
         }
         #[doc = "Non-volatile state programming Write to change corresponding bits in FLASH_NVSR register: Actual option byte change from close to open is triggered only after memory clear hardware process is confirmed. When NVSTATE=0xB4 (resp. 0x51) writing any other value than 0x51 (resp. 0xB4) triggers an option byte change error (OPTERRF)."]
         #[inline(always)]
-        pub const fn set_nvstate(&mut self, val: super::vals::NvsrpNvstate) {
+        pub const fn set_nvstate(&mut self, val: super::vals::Nvstate) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
     }
@@ -1707,16 +1666,16 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
             self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
-        #[doc = "Independent watchdog HW Control."]
+        #[doc = "Independent watchdog control (0: controlled by hardware, 1: controlled by software)."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg_hw(&self) -> bool {
+        pub const fn iwdg_sw(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Independent watchdog HW Control."]
+        #[doc = "Independent watchdog control (0: controlled by hardware, 1: controlled by software)."]
         #[inline(always)]
-        pub const fn set_iwdg_hw(&mut self, val: bool) {
+        pub const fn set_iwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Reset on stop mode."]
@@ -1827,7 +1786,7 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Obw1sr")
                 .field("bor_lev", &self.bor_lev())
-                .field("iwdg_hw", &self.iwdg_hw())
+                .field("iwdg_sw", &self.iwdg_sw())
                 .field("nrst_stop", &self.nrst_stop())
                 .field("nrst_stby", &self.nrst_stby())
                 .field("octo1_hslv", &self.octo1_hslv())
@@ -1844,9 +1803,9 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Obw1sr {{ bor_lev: {:?}, iwdg_hw: {=bool:?}, nrst_stop: {=bool:?}, nrst_stby: {=bool:?}, octo1_hslv: {=bool:?}, octo2_hslv: {=bool:?}, iwdg_fz_stop: {=bool:?}, iwdg_fz_sdby: {=bool:?}, perso_ok: {=bool:?}, vddio_hslv: {=bool:?} }}",
+                "Obw1sr {{ bor_lev: {:?}, iwdg_sw: {=bool:?}, nrst_stop: {=bool:?}, nrst_stby: {=bool:?}, octo1_hslv: {=bool:?}, octo2_hslv: {=bool:?}, iwdg_fz_stop: {=bool:?}, iwdg_fz_sdby: {=bool:?}, perso_ok: {=bool:?}, vddio_hslv: {=bool:?} }}",
                 self.bor_lev(),
-                self.iwdg_hw(),
+                self.iwdg_sw(),
                 self.nrst_stop(),
                 self.nrst_stby(),
                 self.octo1_hslv(),
@@ -1866,25 +1825,25 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         #[doc = "Brownout level Write to change corresponding bits in FLASH_OBW1SR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn bor_lev(&self) -> u8 {
+        pub const fn bor_lev(&self) -> super::vals::BorLev {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::BorLev::from_bits(val as u8)
         }
         #[doc = "Brownout level Write to change corresponding bits in FLASH_OBW1SR register."]
         #[inline(always)]
-        pub const fn set_bor_lev(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
-        #[doc = "Independent watchdog HW Control Write to change corresponding bit in FLASH_OBW1SR register."]
+        #[doc = "Independent watchdog control (0: controlled by hardware, 1: controlled by software)."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg_hw(&self) -> bool {
+        pub const fn iwdg_sw(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Independent watchdog HW Control Write to change corresponding bit in FLASH_OBW1SR register."]
+        #[doc = "Independent watchdog control (0: controlled by hardware, 1: controlled by software)."]
         #[inline(always)]
-        pub const fn set_iwdg_hw(&mut self, val: bool) {
+        pub const fn set_iwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Reset on stop mode programming Write to change corresponding bit in FLASH_OBW1SR register."]
@@ -1983,7 +1942,7 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Obw1srp")
                 .field("bor_lev", &self.bor_lev())
-                .field("iwdg_hw", &self.iwdg_hw())
+                .field("iwdg_sw", &self.iwdg_sw())
                 .field("nrst_stop", &self.nrst_stop())
                 .field("nrst_stby", &self.nrst_stby())
                 .field("octo1_hslv", &self.octo1_hslv())
@@ -1999,9 +1958,9 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Obw1srp {{ bor_lev: {=u8:?}, iwdg_hw: {=bool:?}, nrst_stop: {=bool:?}, nrst_stby: {=bool:?}, octo1_hslv: {=bool:?}, octo2_hslv: {=bool:?}, iwdg_fz_stop: {=bool:?}, iwdg_fz_sdby: {=bool:?}, vddio_hslv: {=bool:?} }}",
+                "Obw1srp {{ bor_lev: {:?}, iwdg_sw: {=bool:?}, nrst_stop: {=bool:?}, nrst_stby: {=bool:?}, octo1_hslv: {=bool:?}, octo2_hslv: {=bool:?}, iwdg_fz_stop: {=bool:?}, iwdg_fz_sdby: {=bool:?}, vddio_hslv: {=bool:?} }}",
                 self.bor_lev(),
-                self.iwdg_hw(),
+                self.iwdg_sw(),
                 self.nrst_stop(),
                 self.nrst_stby(),
                 self.octo1_hslv(),
@@ -2286,37 +2245,37 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         #[doc = "key valid error flag Set this bit to clear KVEF flag in FLASH_OPTISR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn kvef(&self) -> bool {
+        pub const fn clr_kvef(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
         #[doc = "key valid error flag Set this bit to clear KVEF flag in FLASH_OPTISR register."]
         #[inline(always)]
-        pub const fn set_kvef(&mut self, val: bool) {
+        pub const fn set_clr_kvef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
         #[doc = "key transfer error flag Set this bit to clear KTEF flag in FLASH_OPTISR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn ktef(&self) -> bool {
+        pub const fn clr_ktef(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
         #[doc = "key transfer error flag Set this bit to clear KTEF flag in FLASH_OPTISR register."]
         #[inline(always)]
-        pub const fn set_ktef(&mut self, val: bool) {
+        pub const fn set_clr_ktef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
         #[doc = "Option byte change error flag Set this bit to clear OPTERRF flag in FLASH_OPTISR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn opterrf(&self) -> bool {
+        pub const fn clr_opterrf(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
         #[doc = "Option byte change error flag Set this bit to clear OPTERRF flag in FLASH_OPTISR register."]
         #[inline(always)]
-        pub const fn set_opterrf(&mut self, val: bool) {
+        pub const fn set_clr_opterrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
     }
@@ -2330,9 +2289,9 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
     impl core::fmt::Debug for Opticr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Opticr")
-                .field("kvef", &self.kvef())
-                .field("ktef", &self.ktef())
-                .field("opterrf", &self.opterrf())
+                .field("clr_kvef", &self.clr_kvef())
+                .field("clr_ktef", &self.clr_ktef())
+                .field("clr_opterrf", &self.clr_opterrf())
                 .finish()
         }
     }
@@ -2341,10 +2300,10 @@ of the address are set by hardware to 0 (minimum burst size= 64 bytes). The addr
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Opticr {{ kvef: {=bool:?}, ktef: {=bool:?}, opterrf: {=bool:?} }}",
-                self.kvef(),
-                self.ktef(),
-                self.opterrf()
+                "Opticr {{ clr_kvef: {=bool:?}, clr_ktef: {=bool:?}, clr_opterrf: {=bool:?} }}",
+                self.clr_kvef(),
+                self.clr_ktef(),
+                self.clr_opterrf()
             )
         }
     }
@@ -2422,42 +2381,6 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
             )
         }
     }
-    #[doc = "FLASH options key register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Optkeyr(pub u32);
-    impl Optkeyr {
-        #[doc = "Options configuration unlock key Following values must be written to FLASH_OPTKEYR consecutively to unlock FLASH_OPTCR register: 1st key = 0x0819 2A3B 2nd key = 0x4C5D 6E7F Reads to this register returns zero. If above sequence is performed twice locks up the corresponding register/bit until the next system reset, and generates a bus error."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ocukey(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Options configuration unlock key Following values must be written to FLASH_OPTKEYR consecutively to unlock FLASH_OPTCR register: 1st key = 0x0819 2A3B 2nd key = 0x4C5D 6E7F Reads to this register returns zero. If above sequence is performed twice locks up the corresponding register/bit until the next system reset, and generates a bus error."]
-        #[inline(always)]
-        pub const fn set_ocukey(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Optkeyr {
-        #[inline(always)]
-        fn default() -> Optkeyr {
-            Optkeyr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Optkeyr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Optkeyr").field("ocukey", &self.ocukey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Optkeyr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Optkeyr {{ ocukey: {=u32:?} }}", self.ocukey())
-        }
-    }
     #[doc = "FLASH OTP lock status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -2468,16 +2391,20 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
 = 0 indicates that all OTP 16-bit words in OTP Block n are not locked and can still be modified."]
         #[must_use]
         #[inline(always)]
-        pub const fn otpl(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn otpl(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
         #[doc = "OTP lock n Block n corresponds to OTP 16-bit word 32 x n to 32 x n + 31. OTPL\\[n\\]
 = 1 indicates that all OTP 16-bit words in OTP Block n are locked and can no longer be programmed. OTPL\\[n\\]
 = 0 indicates that all OTP 16-bit words in OTP Block n are not locked and can still be modified."]
         #[inline(always)]
-        pub const fn set_otpl(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_otpl(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Otplsr {
@@ -2489,13 +2416,49 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Otplsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Otplsr").field("otpl", &self.otpl()).finish()
+            f.debug_struct("Otplsr")
+                .field("otpl[0]", &self.otpl(0usize))
+                .field("otpl[1]", &self.otpl(1usize))
+                .field("otpl[2]", &self.otpl(2usize))
+                .field("otpl[3]", &self.otpl(3usize))
+                .field("otpl[4]", &self.otpl(4usize))
+                .field("otpl[5]", &self.otpl(5usize))
+                .field("otpl[6]", &self.otpl(6usize))
+                .field("otpl[7]", &self.otpl(7usize))
+                .field("otpl[8]", &self.otpl(8usize))
+                .field("otpl[9]", &self.otpl(9usize))
+                .field("otpl[10]", &self.otpl(10usize))
+                .field("otpl[11]", &self.otpl(11usize))
+                .field("otpl[12]", &self.otpl(12usize))
+                .field("otpl[13]", &self.otpl(13usize))
+                .field("otpl[14]", &self.otpl(14usize))
+                .field("otpl[15]", &self.otpl(15usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Otplsr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Otplsr {{ otpl: {=u16:?} }}", self.otpl())
+            defmt::write!(
+                f,
+                "Otplsr {{ otpl[0]: {=bool:?}, otpl[1]: {=bool:?}, otpl[2]: {=bool:?}, otpl[3]: {=bool:?}, otpl[4]: {=bool:?}, otpl[5]: {=bool:?}, otpl[6]: {=bool:?}, otpl[7]: {=bool:?}, otpl[8]: {=bool:?}, otpl[9]: {=bool:?}, otpl[10]: {=bool:?}, otpl[11]: {=bool:?}, otpl[12]: {=bool:?}, otpl[13]: {=bool:?}, otpl[14]: {=bool:?}, otpl[15]: {=bool:?} }}",
+                self.otpl(0usize),
+                self.otpl(1usize),
+                self.otpl(2usize),
+                self.otpl(3usize),
+                self.otpl(4usize),
+                self.otpl(5usize),
+                self.otpl(6usize),
+                self.otpl(7usize),
+                self.otpl(8usize),
+                self.otpl(9usize),
+                self.otpl(10usize),
+                self.otpl(11usize),
+                self.otpl(12usize),
+                self.otpl(13usize),
+                self.otpl(14usize),
+                self.otpl(15usize)
+            )
         }
     }
     #[doc = "FLASH OTP lock status register programming."]
@@ -2506,14 +2469,18 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         #[doc = "OTP lock n programming Write to change corresponding option byte bit in FLASH_OTPLSR. OTPL bits can be only be set, not cleared."]
         #[must_use]
         #[inline(always)]
-        pub const fn otpl(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn otpl(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
         #[doc = "OTP lock n programming Write to change corresponding option byte bit in FLASH_OTPLSR. OTPL bits can be only be set, not cleared."]
         #[inline(always)]
-        pub const fn set_otpl(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_otpl(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Otplsrp {
@@ -2525,13 +2492,49 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Otplsrp {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Otplsrp").field("otpl", &self.otpl()).finish()
+            f.debug_struct("Otplsrp")
+                .field("otpl[0]", &self.otpl(0usize))
+                .field("otpl[1]", &self.otpl(1usize))
+                .field("otpl[2]", &self.otpl(2usize))
+                .field("otpl[3]", &self.otpl(3usize))
+                .field("otpl[4]", &self.otpl(4usize))
+                .field("otpl[5]", &self.otpl(5usize))
+                .field("otpl[6]", &self.otpl(6usize))
+                .field("otpl[7]", &self.otpl(7usize))
+                .field("otpl[8]", &self.otpl(8usize))
+                .field("otpl[9]", &self.otpl(9usize))
+                .field("otpl[10]", &self.otpl(10usize))
+                .field("otpl[11]", &self.otpl(11usize))
+                .field("otpl[12]", &self.otpl(12usize))
+                .field("otpl[13]", &self.otpl(13usize))
+                .field("otpl[14]", &self.otpl(14usize))
+                .field("otpl[15]", &self.otpl(15usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Otplsrp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Otplsrp {{ otpl: {=u16:?} }}", self.otpl())
+            defmt::write!(
+                f,
+                "Otplsrp {{ otpl[0]: {=bool:?}, otpl[1]: {=bool:?}, otpl[2]: {=bool:?}, otpl[3]: {=bool:?}, otpl[4]: {=bool:?}, otpl[5]: {=bool:?}, otpl[6]: {=bool:?}, otpl[7]: {=bool:?}, otpl[8]: {=bool:?}, otpl[9]: {=bool:?}, otpl[10]: {=bool:?}, otpl[11]: {=bool:?}, otpl[12]: {=bool:?}, otpl[13]: {=bool:?}, otpl[14]: {=bool:?}, otpl[15]: {=bool:?} }}",
+                self.otpl(0usize),
+                self.otpl(1usize),
+                self.otpl(2usize),
+                self.otpl(3usize),
+                self.otpl(4usize),
+                self.otpl(5usize),
+                self.otpl(6usize),
+                self.otpl(7usize),
+                self.otpl(8usize),
+                self.otpl(9usize),
+                self.otpl(10usize),
+                self.otpl(11usize),
+                self.otpl(12usize),
+                self.otpl(13usize),
+                self.otpl(14usize),
+                self.otpl(15usize)
+            )
         }
     }
     #[doc = "FLASH RoT status register."]
@@ -2612,38 +2615,38 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         #[doc = "OEM provisioned device Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 1."]
         #[must_use]
         #[inline(always)]
-        pub const fn oem_provd(&self) -> u8 {
+        pub const fn oem_provd(&self) -> super::vals::OemProvd {
             let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+            super::vals::OemProvd::from_bits(val as u8)
         }
         #[doc = "OEM provisioned device Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 1."]
         #[inline(always)]
-        pub const fn set_oem_provd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_oem_provd(&mut self, val: super::vals::OemProvd) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
         #[doc = "Debug authentication method programming Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 0."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_auth(&self) -> u8 {
+        pub const fn dbg_auth(&self) -> super::vals::DbgAuth {
             let val = (self.0 >> 8usize) & 0xff;
-            val as u8
+            super::vals::DbgAuth::from_bits(val as u8)
         }
         #[doc = "Debug authentication method programming Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 0."]
         #[inline(always)]
-        pub const fn set_dbg_auth(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+        pub const fn set_dbg_auth(&mut self, val: super::vals::DbgAuth) {
+            self.0 = (self.0 & !(0xff << 8usize)) | (((val.to_bits() as u32) & 0xff) << 8usize);
         }
         #[doc = "iRoT selection This option is ignored for STM32H7R devices. Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 1 and if NVSTATE is not 0xB4 (OPEN)."]
         #[must_use]
         #[inline(always)]
-        pub const fn irot_select(&self) -> u8 {
+        pub const fn irot_select(&self) -> super::vals::IrotSelect {
             let val = (self.0 >> 24usize) & 0xff;
-            val as u8
+            super::vals::IrotSelect::from_bits(val as u8)
         }
         #[doc = "iRoT selection This option is ignored for STM32H7R devices. Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 1 and if NVSTATE is not 0xB4 (OPEN)."]
         #[inline(always)]
-        pub const fn set_irot_select(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
+        pub const fn set_irot_select(&mut self, val: super::vals::IrotSelect) {
+            self.0 = (self.0 & !(0xff << 24usize)) | (((val.to_bits() as u32) & 0xff) << 24usize);
         }
     }
     impl Default for Rotsrp {
@@ -2667,7 +2670,7 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Rotsrp {{ oem_provd: {=u8:?}, dbg_auth: {=u8:?}, irot_select: {=u8:?} }}",
+                "Rotsrp {{ oem_provd: {:?}, dbg_auth: {:?}, irot_select: {:?} }}",
                 self.oem_provd(),
                 self.dbg_auth(),
                 self.irot_select()
@@ -2682,13 +2685,13 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         #[doc = "Busy flag This bit is set when an effective write, erase or option byte change operation is ongoing. It is possible to know what type of operation is being executed reading the flags IS_PROGRAM, IS_ERASE and IS_OPTCHANGE. BUSY cannot be cleared by application. It is automatically reset by hardware every time a step in a write, erase or option byte change operation completes. It is not recommended to do software polling on BUSY to know when one operation completed because, depending of operation, more pulses are possible for one only operation. For software polling it is therefore better to use QW flag or to check the EOPF flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn busy(&self) -> bool {
+        pub const fn bsy(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Busy flag This bit is set when an effective write, erase or option byte change operation is ongoing. It is possible to know what type of operation is being executed reading the flags IS_PROGRAM, IS_ERASE and IS_OPTCHANGE. BUSY cannot be cleared by application. It is automatically reset by hardware every time a step in a write, erase or option byte change operation completes. It is not recommended to do software polling on BUSY to know when one operation completed because, depending of operation, more pulses are possible for one only operation. For software polling it is therefore better to use QW flag or to check the EOPF flag."]
         #[inline(always)]
-        pub const fn set_busy(&mut self, val: bool) {
+        pub const fn set_bsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Write buffer not empty flag This bit is set when the embedded Flash memory is waiting for new data to complete the write buffer. In this state, the write buffer is not empty. WBNE is reset by hardware each time the write buffer is complete or the write buffer is emptied following one of the event below: the application software forces the write operation using FW bit in FLASH_CR the embedded Flash memory detects an error that involves data loss the application software has disabled write operations This bit cannot be forced to 0. To reset it, clear the write buffer by performing any of the above listed actions, or send the missing data."]
@@ -2763,18 +2766,6 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         pub const fn set_is_optchange(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Root code check flag This bit returns the status of the root code check performed following the first access to the Flash. This bit is cleared with RCHECKF bit in FLASH_FCR (optional)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rcheckf(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Root code check flag This bit returns the status of the root code check performed following the first access to the Flash. This bit is cleared with RCHECKF bit in FLASH_FCR (optional)."]
-        #[inline(always)]
-        pub const fn set_rcheckf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
     }
     impl Default for Sr {
         #[inline(always)]
@@ -2786,14 +2777,13 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
     impl core::fmt::Debug for Sr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sr")
-                .field("busy", &self.busy())
+                .field("bsy", &self.bsy())
                 .field("wbne", &self.wbne())
                 .field("qw", &self.qw())
                 .field("crc_busy", &self.crc_busy())
                 .field("is_program", &self.is_program())
                 .field("is_erase", &self.is_erase())
                 .field("is_optchange", &self.is_optchange())
-                .field("rcheckf", &self.rcheckf())
                 .finish()
         }
     }
@@ -2802,15 +2792,14 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ busy: {=bool:?}, wbne: {=bool:?}, qw: {=bool:?}, crc_busy: {=bool:?}, is_program: {=bool:?}, is_erase: {=bool:?}, is_optchange: {=bool:?}, rcheckf: {=bool:?} }}",
-                self.busy(),
+                "Sr {{ bsy: {=bool:?}, wbne: {=bool:?}, qw: {=bool:?}, crc_busy: {=bool:?}, is_program: {=bool:?}, is_erase: {=bool:?}, is_optchange: {=bool:?} }}",
+                self.bsy(),
                 self.wbne(),
                 self.qw(),
                 self.crc_busy(),
                 self.is_program(),
                 self.is_erase(),
-                self.is_optchange(),
-                self.rcheckf()
+                self.is_optchange()
             )
         }
     }
@@ -2822,14 +2811,18 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         #[doc = "Write protection for sector n This bit reflects the write protection status of user Flash sector n."]
         #[must_use]
         #[inline(always)]
-        pub const fn wrps(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+        pub const fn wrps(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
         #[doc = "Write protection for sector n This bit reflects the write protection status of user Flash sector n."]
         #[inline(always)]
-        pub const fn set_wrps(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_wrps(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wrpsr {
@@ -2841,13 +2834,33 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Wrpsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Wrpsr").field("wrps", &self.wrps()).finish()
+            f.debug_struct("Wrpsr")
+                .field("wrps[0]", &self.wrps(0usize))
+                .field("wrps[1]", &self.wrps(1usize))
+                .field("wrps[2]", &self.wrps(2usize))
+                .field("wrps[3]", &self.wrps(3usize))
+                .field("wrps[4]", &self.wrps(4usize))
+                .field("wrps[5]", &self.wrps(5usize))
+                .field("wrps[6]", &self.wrps(6usize))
+                .field("wrps[7]", &self.wrps(7usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Wrpsr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Wrpsr {{ wrps: {=u8:?} }}", self.wrps())
+            defmt::write!(
+                f,
+                "Wrpsr {{ wrps[0]: {=bool:?}, wrps[1]: {=bool:?}, wrps[2]: {=bool:?}, wrps[3]: {=bool:?}, wrps[4]: {=bool:?}, wrps[5]: {=bool:?}, wrps[6]: {=bool:?}, wrps[7]: {=bool:?} }}",
+                self.wrps(0usize),
+                self.wrps(1usize),
+                self.wrps(2usize),
+                self.wrps(3usize),
+                self.wrps(4usize),
+                self.wrps(5usize),
+                self.wrps(6usize),
+                self.wrps(7usize)
+            )
         }
     }
     #[doc = "FLASH write protection status register programming."]
@@ -2858,14 +2871,18 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
         #[doc = "Write protection for sector n programming Write to change corresponding bit in FLASH_WRPSR."]
         #[must_use]
         #[inline(always)]
-        pub const fn wrps(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+        pub const fn wrps(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
         #[doc = "Write protection for sector n programming Write to change corresponding bit in FLASH_WRPSR."]
         #[inline(always)]
-        pub const fn set_wrps(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_wrps(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wrpsrp {
@@ -2877,13 +2894,33 @@ and KEYSIZE bit in SAES_CR register. It also happen when an ECC dual error detec
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Wrpsrp {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Wrpsrp").field("wrps", &self.wrps()).finish()
+            f.debug_struct("Wrpsrp")
+                .field("wrps[0]", &self.wrps(0usize))
+                .field("wrps[1]", &self.wrps(1usize))
+                .field("wrps[2]", &self.wrps(2usize))
+                .field("wrps[3]", &self.wrps(3usize))
+                .field("wrps[4]", &self.wrps(4usize))
+                .field("wrps[5]", &self.wrps(5usize))
+                .field("wrps[6]", &self.wrps(6usize))
+                .field("wrps[7]", &self.wrps(7usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Wrpsrp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Wrpsrp {{ wrps: {=u8:?} }}", self.wrps())
+            defmt::write!(
+                f,
+                "Wrpsrp {{ wrps[0]: {=bool:?}, wrps[1]: {=bool:?}, wrps[2]: {=bool:?}, wrps[3]: {=bool:?}, wrps[4]: {=bool:?}, wrps[5]: {=bool:?}, wrps[6]: {=bool:?}, wrps[7]: {=bool:?} }}",
+                self.wrps(0usize),
+                self.wrps(1usize),
+                self.wrps(2usize),
+                self.wrps(3usize),
+                self.wrps(4usize),
+                self.wrps(5usize),
+                self.wrps(6usize),
+                self.wrps(7usize)
+            )
         }
     }
 }
@@ -2966,8 +3003,6 @@ pub mod vals {
     impl DbgAuth {
         #[doc = "Authentication method using ECDSA signature (NIST P256)."]
         pub const Ecdsa: Self = Self(0x51);
-        #[doc = "Delegated debug (to OEM iRoT code in user Flash)."]
-        pub const Delegated: Self = Self(0x6f);
         #[doc = "Authentication method using password."]
         pub const Password: Self = Self(0x8a);
         #[doc = "Locked device (no debug allowed)."]
@@ -2986,7 +3021,6 @@ pub mod vals {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0x51 => f.write_str("Ecdsa"),
-                0x6f => f.write_str("Delegated"),
                 0x8a => f.write_str("Password"),
                 0xb4 => f.write_str("Locked"),
                 other => core::write!(f, "0x{:02X}", other),
@@ -2998,7 +3032,6 @@ pub mod vals {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0x51 => defmt::write!(f, "Ecdsa"),
-                0x6f => defmt::write!(f, "Delegated"),
                 0x8a => defmt::write!(f, "Password"),
                 0xb4 => defmt::write!(f, "Locked"),
                 other => defmt::write!(f, "0x{:02X}", other),
@@ -3021,8 +3054,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct IrotSelect(u8);
     impl IrotSelect {
-        #[doc = "ST iRoT is selected at boot."]
-        pub const Selected: Self = Self(0xb4);
+        #[doc = "OEM iRoT is selected at boot (default). Ignored on STM32H7R devices."]
+        pub const OemIrot: Self = Self(0x6a);
+        #[doc = "ST iRoT is selected at boot. Ignored on STM32H7R devices."]
+        pub const StIrot: Self = Self(0xb4);
     }
     impl IrotSelect {
         pub const fn from_bits(val: u8) -> IrotSelect {
@@ -3036,7 +3071,8 @@ pub mod vals {
     impl core::fmt::Debug for IrotSelect {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0xb4 => f.write_str("Selected"),
+                0x6a => f.write_str("OemIrot"),
+                0xb4 => f.write_str("StIrot"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -3045,7 +3081,8 @@ pub mod vals {
     impl defmt::Format for IrotSelect {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0xb4 => defmt::write!(f, "Selected"),
+                0x6a => defmt::write!(f, "OemIrot"),
+                0xb4 => defmt::write!(f, "StIrot"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -3098,15 +3135,15 @@ pub mod vals {
     }
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct NvsrNvstate(u8);
-    impl NvsrNvstate {
+    pub struct Nvstate(u8);
+    impl Nvstate {
         #[doc = "CLOSED device."]
         pub const Closed: Self = Self(0x51);
         #[doc = "OPEN device."]
         pub const Open: Self = Self(0xb4);
     }
-    impl NvsrNvstate {
-        pub const fn from_bits(val: u8) -> NvsrNvstate {
+    impl Nvstate {
+        pub const fn from_bits(val: u8) -> Nvstate {
             Self(val & 0xff)
         }
         pub const fn to_bits(self) -> u8 {
@@ -3114,7 +3151,7 @@ pub mod vals {
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for NvsrNvstate {
+    impl core::fmt::Debug for Nvstate {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0x51 => f.write_str("Closed"),
@@ -3124,7 +3161,7 @@ pub mod vals {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for NvsrNvstate {
+    impl defmt::Format for Nvstate {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0x51 => defmt::write!(f, "Closed"),
@@ -3133,65 +3170,16 @@ pub mod vals {
             }
         }
     }
-    impl From<u8> for NvsrNvstate {
+    impl From<u8> for Nvstate {
         #[inline(always)]
-        fn from(val: u8) -> NvsrNvstate {
-            NvsrNvstate::from_bits(val)
+        fn from(val: u8) -> Nvstate {
+            Nvstate::from_bits(val)
         }
     }
-    impl From<NvsrNvstate> for u8 {
+    impl From<Nvstate> for u8 {
         #[inline(always)]
-        fn from(val: NvsrNvstate) -> u8 {
-            NvsrNvstate::to_bits(val)
-        }
-    }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct NvsrpNvstate(u8);
-    impl NvsrpNvstate {
-        #[doc = "CLOSE."]
-        pub const Close: Self = Self(0x51);
-        #[doc = "OPEN."]
-        pub const Open: Self = Self(0xb4);
-    }
-    impl NvsrpNvstate {
-        pub const fn from_bits(val: u8) -> NvsrpNvstate {
-            Self(val & 0xff)
-        }
-        pub const fn to_bits(self) -> u8 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for NvsrpNvstate {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x51 => f.write_str("Close"),
-                0xb4 => f.write_str("Open"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for NvsrpNvstate {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x51 => defmt::write!(f, "Close"),
-                0xb4 => defmt::write!(f, "Open"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u8> for NvsrpNvstate {
-        #[inline(always)]
-        fn from(val: u8) -> NvsrpNvstate {
-            NvsrpNvstate::from_bits(val)
-        }
-    }
-    impl From<NvsrpNvstate> for u8 {
-        #[inline(always)]
-        fn from(val: NvsrpNvstate) -> u8 {
-            NvsrpNvstate::to_bits(val)
+        fn from(val: Nvstate) -> u8 {
+            Nvstate::to_bits(val)
         }
     }
     #[repr(u8)]

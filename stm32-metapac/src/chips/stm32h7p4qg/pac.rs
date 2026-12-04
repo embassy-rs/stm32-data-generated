@@ -734,8 +734,8 @@ mod _vectors {
 }
 pub const UID: uid::Uid = unsafe { uid::Uid::from_ptr(0x08ff_f800usize as _) };
 pub const TIM2: timer::TimGp32 = unsafe { timer::TimGp32::from_ptr(0x4000_0000usize as _) };
-pub const TIM3: *mut () = 0x4000_0400usize as _;
-pub const TIM4: *mut () = 0x4000_0800usize as _;
+pub const TIM3: timer::TimGp16 = unsafe { timer::TimGp16::from_ptr(0x4000_0400usize as _) };
+pub const TIM4: timer::TimGp16 = unsafe { timer::TimGp16::from_ptr(0x4000_0800usize as _) };
 pub const TIM5: timer::TimGp32 = unsafe { timer::TimGp32::from_ptr(0x4000_0c00usize as _) };
 pub const TIM6: timer::TimBasic = unsafe { timer::TimBasic::from_ptr(0x4000_1000usize as _) };
 pub const TIM7: timer::TimBasic = unsafe { timer::TimBasic::from_ptr(0x4000_1400usize as _) };
@@ -743,9 +743,9 @@ pub const TIM12: timer::Tim2ch = unsafe { timer::Tim2ch::from_ptr(0x4000_1800usi
 pub const TIM13: timer::Tim1ch = unsafe { timer::Tim1ch::from_ptr(0x4000_1c00usize as _) };
 pub const TIM14: timer::Tim1ch = unsafe { timer::Tim1ch::from_ptr(0x4000_2000usize as _) };
 pub const LPTIM1: lptim::Lptim = unsafe { lptim::Lptim::from_ptr(0x4000_2400usize as _) };
-pub const WWDG: *mut () = 0x4000_2c00usize as _;
-pub const TIM10: *mut () = 0x4000_3000usize as _;
-pub const TIM11: *mut () = 0x4000_3400usize as _;
+pub const WWDG: wwdg::Wwdg = unsafe { wwdg::Wwdg::from_ptr(0x4000_2c00usize as _) };
+pub const TIM10: timer::Tim1ch = unsafe { timer::Tim1ch::from_ptr(0x4000_3000usize as _) };
+pub const TIM11: timer::Tim1ch = unsafe { timer::Tim1ch::from_ptr(0x4000_3400usize as _) };
 pub const SPI2: spi::Spi = unsafe { spi::Spi::from_ptr(0x4000_3800usize as _) };
 pub const SPI3: spi::Spi = unsafe { spi::Spi::from_ptr(0x4000_3c00usize as _) };
 pub const USART2: *mut () = 0x4000_4400usize as _;
@@ -766,7 +766,7 @@ pub const FDCANRAM: fdcanram::Fdcanram = unsafe { fdcanram::Fdcanram::from_ptr(0
 pub const FDCANRAM1: fdcanram::Fdcanram = unsafe { fdcanram::Fdcanram::from_ptr(0x4000_ac00usize as _) };
 pub const FDCANRAM2: fdcanram::Fdcanram = unsafe { fdcanram::Fdcanram::from_ptr(0x4000_af50usize as _) };
 pub const FDCANRAM3: fdcanram::Fdcanram = unsafe { fdcanram::Fdcanram::from_ptr(0x4000_b2a0usize as _) };
-pub const UCPD1: *mut () = 0x4000_ec00usize as _;
+pub const UCPD1: ucpd::Ucpd = unsafe { ucpd::Ucpd::from_ptr(0x4000_ec00usize as _) };
 pub const HSP1: *mut () = 0x4002_0c00usize as _;
 pub const GPDMA1: gpdma::Gpdma = unsafe { gpdma::Gpdma::from_ptr(0x4002_1000usize as _) };
 pub const ADF1: *mut () = 0x4002_f000usize as _;
@@ -788,8 +788,8 @@ pub const HRTIM1: hrtim::Hrtim = unsafe { hrtim::Hrtim::from_ptr(0x4200_6000usiz
 pub const HRTIM2: hrtim::Hrtim = unsafe { hrtim::Hrtim::from_ptr(0x4200_7000usize as _) };
 pub const CORDIC: cordic::Cordic = unsafe { cordic::Cordic::from_ptr(0x4800_4400usize as _) };
 pub const FMAC1: *mut () = 0x4800_4800usize as _;
-pub const RNG: *mut () = 0x4802_0000usize as _;
-pub const HASH: *mut () = 0x4802_0400usize as _;
+pub const RNG: rng::Rng = unsafe { rng::Rng::from_ptr(0x4802_0000usize as _) };
+pub const HASH: hash::Hash = unsafe { hash::Hash::from_ptr(0x4802_0400usize as _) };
 pub const ADC1: *mut () = 0x4802_6000usize as _;
 pub const ADC2: *mut () = 0x4802_6100usize as _;
 pub const ADC12_COMMON: adccommon::AdcCommon = unsafe { adccommon::AdcCommon::from_ptr(0x4802_6300usize as _) };
@@ -817,7 +817,7 @@ pub const LPTIM5: lptim::Lptim = unsafe { lptim::Lptim::from_ptr(0x5800_3000usiz
 pub const VREFBUF: vrefbuf::Vrefbuf = unsafe { vrefbuf::Vrefbuf::from_ptr(0x5800_3c00usize as _) };
 pub const RTC: *mut () = 0x5800_4000usize as _;
 pub const TAMP: *mut () = 0x5800_4400usize as _;
-pub const IWDG: *mut () = 0x5800_4800usize as _;
+pub const IWDG: iwdg::Iwdg = unsafe { iwdg::Iwdg::from_ptr(0x5800_4800usize as _) };
 pub const DTS: dts::Dts = unsafe { dts::Dts::from_ptr(0x5800_6800usize as _) };
 pub const COMP1: *mut () = 0x5800_7000usize as _;
 pub const COMP2: *mut () = 0x5800_7200usize as _;
@@ -852,19 +852,19 @@ pub use cortex_m_rt::interrupt;
 pub mod adccommon;
 #[path = "../../peripherals/cordic_v1.rs"]
 pub mod cordic;
-#[path = "../../peripherals/crc_v3.rs"]
+#[path = "../../peripherals/crc_v3_h5_ef.rs"]
 pub mod crc;
 #[path = "../../peripherals/crs_v1.rs"]
 pub mod crs;
-#[path = "../../peripherals/dbgmcu_h7.rs"]
+#[path = "../../peripherals/dbgmcu_h7rs.rs"]
 pub mod dbgmcu;
 #[path = "../../peripherals/dts_v1.rs"]
 pub mod dts;
 #[path = "../../peripherals/exti_h7.rs"]
 pub mod exti;
-#[path = "../../peripherals/fdcanram_v2.rs"]
+#[path = "../../peripherals/fdcanram_v1.rs"]
 pub mod fdcanram;
-#[path = "../../peripherals/flash_v5_h7.rs"]
+#[path = "../../peripherals/flash_v5_h7p.rs"]
 pub mod flash;
 #[path = "../../peripherals/fmc_v3x1.rs"]
 pub mod fmc;
@@ -872,23 +872,33 @@ pub mod fmc;
 pub mod gpdma;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/hrtim_v1.rs"]
+#[path = "../../peripherals/hash_v3.rs"]
+pub mod hash;
+#[path = "../../peripherals/hrtim_g5.rs"]
 pub mod hrtim;
 #[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
-#[path = "../../peripherals/lptim_v1b_h7.rs"]
+#[path = "../../peripherals/iwdg_v3.rs"]
+pub mod iwdg;
+#[path = "../../peripherals/lptim_v2a.rs"]
 pub mod lptim;
 #[path = "../../peripherals/pwr_h7p.rs"]
 pub mod pwr;
 #[path = "../../peripherals/rcc_h7p.rs"]
 pub mod rcc;
-#[path = "../../peripherals/spi_v4_i2s.rs"]
+#[path = "../../peripherals/rng_v4.rs"]
+pub mod rng;
+#[path = "../../peripherals/spi_v5_i2s.rs"]
 pub mod spi;
-#[path = "../../peripherals/syscfg_h7.rs"]
+#[path = "../../peripherals/syscfg_h7p.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/timer_v3.rs"]
+#[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;
+#[path = "../../peripherals/ucpd_h5.rs"]
+pub mod ucpd;
 #[path = "../../peripherals/uid_v1.rs"]
 pub mod uid;
 #[path = "../../peripherals/vrefbuf_v2a1.rs"]
 pub mod vrefbuf;
+#[path = "../../peripherals/wwdg_v2.rs"]
+pub mod wwdg;

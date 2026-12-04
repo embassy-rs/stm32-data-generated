@@ -195,17 +195,29 @@ pub mod regs {
         pub const fn set_i2c3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "bxCAN stopped when core is halted"]
+        #[doc = "bxCAN1 stopped when core is halted"]
         #[must_use]
         #[inline(always)]
-        pub const fn can(&self) -> bool {
+        pub const fn can1(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "bxCAN stopped when core is halted"]
+        #[doc = "bxCAN1 stopped when core is halted"]
         #[inline(always)]
-        pub const fn set_can(&mut self, val: bool) {
+        pub const fn set_can1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        }
+        #[doc = "bxCAN2 stopped when core is halted (only on STM32L49x/L4Ax)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn can2(&self) -> bool {
+            let val = (self.0 >> 26usize) & 0x01;
+            val != 0
+        }
+        #[doc = "bxCAN2 stopped when core is halted (only on STM32L49x/L4Ax)"]
+        #[inline(always)]
+        pub const fn set_can2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
         #[doc = "LPTIM1 counter stopped when core is halted"]
         #[must_use]
@@ -242,7 +254,8 @@ pub mod regs {
                 .field("i2c1", &self.i2c1())
                 .field("i2c2", &self.i2c2())
                 .field("i2c3", &self.i2c3())
-                .field("can", &self.can())
+                .field("can1", &self.can1())
+                .field("can2", &self.can2())
                 .field("lptim1", &self.lptim1())
                 .finish()
         }
@@ -252,7 +265,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1fzr1 {{ tim2: {=bool:?}, tim3: {=bool:?}, tim4: {=bool:?}, tim5: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, i2c3: {=bool:?}, can: {=bool:?}, lptim1: {=bool:?} }}",
+                "Apb1fzr1 {{ tim2: {=bool:?}, tim3: {=bool:?}, tim4: {=bool:?}, tim5: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, i2c3: {=bool:?}, can1: {=bool:?}, can2: {=bool:?}, lptim1: {=bool:?} }}",
                 self.tim2(),
                 self.tim3(),
                 self.tim4(),
@@ -265,7 +278,8 @@ pub mod regs {
                 self.i2c1(),
                 self.i2c2(),
                 self.i2c3(),
-                self.can(),
+                self.can1(),
+                self.can2(),
                 self.lptim1()
             )
         }
@@ -275,6 +289,18 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1fzr2(pub u32);
     impl Apb1fzr2 {
+        #[doc = "I2C4 SMBUS timeout counter stopped when core is halted (reserved on STM32L47x/L48x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c4(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C4 SMBUS timeout counter stopped when core is halted (reserved on STM32L47x/L48x)"]
+        #[inline(always)]
+        pub const fn set_i2c4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
         #[doc = "LPTIM2 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
@@ -297,13 +323,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Apb1fzr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Apb1fzr2").field("lptim2", &self.lptim2()).finish()
+            f.debug_struct("Apb1fzr2")
+                .field("i2c4", &self.i2c4())
+                .field("lptim2", &self.lptim2())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Apb1fzr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Apb1fzr2 {{ lptim2: {=bool:?} }}", self.lptim2())
+            defmt::write!(
+                f,
+                "Apb1fzr2 {{ i2c4: {=bool:?}, lptim2: {=bool:?} }}",
+                self.i2c4(),
+                self.lptim2()
+            )
         }
     }
     #[doc = "Debug MCU APB2 freeze register"]
@@ -445,14 +479,14 @@ pub mod regs {
         pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Trace pin assignment control"]
+        #[doc = "Trace pin enable"]
         #[must_use]
         #[inline(always)]
         pub const fn trace_ioen(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Trace pin assignment control"]
+        #[doc = "Trace pin enable"]
         #[inline(always)]
         pub const fn set_trace_ioen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -460,14 +494,14 @@ pub mod regs {
         #[doc = "Trace pin assignment control"]
         #[must_use]
         #[inline(always)]
-        pub const fn trace_mode(&self) -> u8 {
+        pub const fn trace_mode(&self) -> super::vals::TraceMode {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::TraceMode::from_bits(val as u8)
         }
         #[doc = "Trace pin assignment control"]
         #[inline(always)]
-        pub const fn set_trace_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_trace_mode(&mut self, val: super::vals::TraceMode) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
     }
     impl Default for Cr {
@@ -493,7 +527,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ dbg_sleep: {=bool:?}, dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_mode: {=u8:?} }}",
+                "Cr {{ dbg_sleep: {=bool:?}, dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_mode: {:?} }}",
                 self.dbg_sleep(),
                 self.dbg_stop(),
                 self.dbg_standby(),
@@ -511,22 +545,22 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn dev_id(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
+            let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
         #[doc = "Device identifier"]
         #[inline(always)]
         pub const fn set_dev_id(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "Revision identifie"]
+        #[doc = "Revision identifier"]
         #[must_use]
         #[inline(always)]
         pub const fn rev_id(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Revision identifie"]
+        #[doc = "Revision identifier"]
         #[inline(always)]
         pub const fn set_rev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -556,6 +590,44 @@ pub mod regs {
                 self.dev_id(),
                 self.rev_id()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum TraceMode {
+        #[doc = "TRACE pin assignment for asynchronous mode."]
+        Async = 0x0,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 1."]
+        Sync1 = 0x01,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 2."]
+        Sync2 = 0x02,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 4."]
+        Sync4 = 0x03,
+    }
+    impl TraceMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> TraceMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for TraceMode {
+        #[inline(always)]
+        fn from(val: u8) -> TraceMode {
+            TraceMode::from_bits(val)
+        }
+    }
+    impl From<TraceMode> for u8 {
+        #[inline(always)]
+        fn from(val: TraceMode) -> u8 {
+            TraceMode::to_bits(val)
         }
     }
 }

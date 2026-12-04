@@ -51,7 +51,7 @@ impl I2c {
     }
     #[doc = "Status register 2"]
     #[inline(always)]
-    pub const fn sr2(self) -> crate::common::Reg<regs::Sr2, crate::common::RW> {
+    pub const fn sr2(self) -> crate::common::Reg<regs::Sr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "Clock control register"]
@@ -64,7 +64,7 @@ impl I2c {
     pub const fn trise(self) -> crate::common::Reg<regs::Trise, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "FLTR register"]
+    #[doc = "Filter register. Only on STM32F401/410/411/412/413/423/427/429/437/439/446/469/479; reserved on STM32F1, F2, L1 and F405/407/415/417."]
     #[inline(always)]
     pub const fn fltr(self) -> crate::common::Reg<regs::Fltr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
@@ -513,7 +513,7 @@ pub mod regs {
             defmt::write!(f, "Dr {{ dr: {=u8:?} }}", self.dr())
         }
     }
-    #[doc = "FLTR register"]
+    #[doc = "Filter register. Only on STM32F401/410/411/412/413/423/427/429/437/439/446/469/479; reserved on STM32F1, F2, L1 and F405/407/415/417."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fltr(pub u32);
@@ -530,14 +530,14 @@ pub mod regs {
         pub const fn set_dnf(&mut self, val: super::vals::Dnf) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
         }
-        #[doc = "Analog noise filter"]
+        #[doc = "Analog noise filter OFF"]
         #[must_use]
         #[inline(always)]
         pub const fn anoff(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Analog noise filter"]
+        #[doc = "Analog noise filter OFF"]
         #[inline(always)]
         pub const fn set_anoff(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -564,7 +564,7 @@ pub mod regs {
             defmt::write!(f, "Fltr {{ dnf: {:?}, anoff: {=bool:?} }}", self.dnf(), self.anoff())
         }
     }
-    #[doc = "Own address register 1"]
+    #[doc = "Own address register 1. Bit 14 should always be kept at 1 by software."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Oar1(pub u32);
@@ -623,14 +623,14 @@ pub mod regs {
         #[doc = "Dual addressing mode enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn endual(&self) -> super::vals::Endual {
+        pub const fn endual(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Endual::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Dual addressing mode enable"]
         #[inline(always)]
-        pub const fn set_endual(&mut self, val: super::vals::Endual) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_endual(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Interface address"]
         #[must_use]
@@ -663,7 +663,12 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Oar2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Oar2 {{ endual: {:?}, add2: {=u8:?} }}", self.endual(), self.add2())
+            defmt::write!(
+                f,
+                "Oar2 {{ endual: {=bool:?}, add2: {=u8:?} }}",
+                self.endual(),
+                self.add2()
+            )
         }
     }
     #[doc = "Status register 1"]
@@ -1107,35 +1112,35 @@ pub mod vals {
     pub enum Dnf {
         #[doc = "Digital filter disabled"]
         NoFilter = 0x0,
-        #[doc = "Digital filter enabled and filtering capability up to 1 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 1 tPCLK1"]
         Filter1 = 0x01,
-        #[doc = "Digital filter enabled and filtering capability up to 2 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 2 tPCLK1"]
         Filter2 = 0x02,
-        #[doc = "Digital filter enabled and filtering capability up to 3 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 3 tPCLK1"]
         Filter3 = 0x03,
-        #[doc = "Digital filter enabled and filtering capability up to 4 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 4 tPCLK1"]
         Filter4 = 0x04,
-        #[doc = "Digital filter enabled and filtering capability up to 5 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 5 tPCLK1"]
         Filter5 = 0x05,
-        #[doc = "Digital filter enabled and filtering capability up to 6 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 6 tPCLK1"]
         Filter6 = 0x06,
-        #[doc = "Digital filter enabled and filtering capability up to 7 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 7 tPCLK1"]
         Filter7 = 0x07,
-        #[doc = "Digital filter enabled and filtering capability up to 8 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 8 tPCLK1"]
         Filter8 = 0x08,
-        #[doc = "Digital filter enabled and filtering capability up to 9 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 9 tPCLK1"]
         Filter9 = 0x09,
-        #[doc = "Digital filter enabled and filtering capability up to 10 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 10 tPCLK1"]
         Filter10 = 0x0a,
-        #[doc = "Digital filter enabled and filtering capability up to 11 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 11 tPCLK1"]
         Filter11 = 0x0b,
-        #[doc = "Digital filter enabled and filtering capability up to 12 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 12 tPCLK1"]
         Filter12 = 0x0c,
-        #[doc = "Digital filter enabled and filtering capability up to 13 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 13 tPCLK1"]
         Filter13 = 0x0d,
-        #[doc = "Digital filter enabled and filtering capability up to 14 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 14 tPCLK1"]
         Filter14 = 0x0e,
-        #[doc = "Digital filter enabled and filtering capability up to 15 tI2CCLK"]
+        #[doc = "Digital filter enabled, suppressing spikes with a length of up to 15 tPCLK1"]
         Filter15 = 0x0f,
     }
     impl Dnf {
@@ -1190,38 +1195,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Duty) -> u8 {
             Duty::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Endual {
-        #[doc = "Single addressing mode"]
-        Single = 0x0,
-        #[doc = "Dual addressing mode"]
-        Dual = 0x01,
-    }
-    impl Endual {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Endual {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Endual {
-        #[inline(always)]
-        fn from(val: u8) -> Endual {
-            Endual::from_bits(val)
-        }
-    }
-    impl From<Endual> for u8 {
-        #[inline(always)]
-        fn from(val: Endual) -> u8 {
-            Endual::to_bits(val)
         }
     }
     #[repr(u8)]

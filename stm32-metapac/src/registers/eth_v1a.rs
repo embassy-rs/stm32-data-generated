@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ethernet_dma",
-                    description: Some("Ethernet: DMA mode register (DMA)"),
+                    description: Some("Ethernet: DMA controller"),
                     array: None,
                     byte_offset: 0x1000,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "EthernetDma" }),
@@ -59,7 +59,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "dmarpdr",
-                    description: Some("EHERNET DMA receive poll demand register"),
+                    description: Some("Ethernet DMA receive poll demand register"),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -296,17 +296,6 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "macdbgr",
-                    description: Some("Ethernet MAC debug register"),
-                    array: None,
-                    byte_offset: 0x34,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::Read,
-                        bit_size: 32,
-                        fieldset: Some("Macdbgr"),
-                    }),
-                },
-                BlockItem {
                     name: "macsr",
                     description: Some("Ethernet MAC interrupt status register"),
                     array: None,
@@ -352,7 +341,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "macahr",
-                    description: Some("Ethernet MAC address 1/2/3 high register"),
+                    description: Some("Ethernet MAC address 1/2/3 high register (index 0 = ETH_MACA1HR)"),
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
                     byte_offset: 0x48,
                     inner: BlockItemInner::Register(Register {
@@ -363,7 +352,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "macalr",
-                    description: Some("Ethernet MAC address 1/2/3 low register"),
+                    description: Some("Ethernet MAC address 1/2/3 low register (index 0 = ETH_MACA1LR)"),
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
                     byte_offset: 0x4c,
                     inner: BlockItemInner::Register(Register {
@@ -389,7 +378,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x104,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Mmcrir"),
                     }),
@@ -599,28 +588,6 @@ pub(crate) static REGISTERS: IR = IR {
                         fieldset: Some("Ptpttlr"),
                     }),
                 },
-                BlockItem {
-                    name: "ptptssr",
-                    description: Some("Ethernet PTP time stamp status register"),
-                    array: None,
-                    byte_offset: 0x28,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::Read,
-                        bit_size: 32,
-                        fieldset: Some("Ptptssr"),
-                    }),
-                },
-                BlockItem {
-                    name: "ptpppscr",
-                    description: Some("Ethernet PTP PPS control register"),
-                    array: None,
-                    byte_offset: 0x2c,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::Read,
-                        bit_size: 32,
-                        fieldset: Some("Ptpppscr"),
-                    }),
-                },
             ],
         },
     ],
@@ -669,7 +636,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("PriorityRxOverTx"),
+                    enumm: Some("Pm"),
                 },
                 Field {
                     name: "fb",
@@ -949,7 +916,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("DmaomrSr"),
+                    enumm: None,
                 },
                 Field {
                     name: "osf",
@@ -973,7 +940,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fugf"),
+                    enumm: None,
                 },
                 Field {
                     name: "fef",
@@ -981,7 +948,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fef"),
+                    enumm: None,
                 },
                 Field {
                     name: "st",
@@ -989,7 +956,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("St"),
+                    enumm: None,
                 },
                 Field {
                     name: "ttc",
@@ -1005,7 +972,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ftf"),
+                    enumm: None,
                 },
                 Field {
                     name: "tsf",
@@ -1066,7 +1033,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
-                enumm: Some("Rpd"),
+                enumm: None,
             }],
         },
         FieldSet {
@@ -1148,8 +1115,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pwts",
-                    description: Some("PWTS"),
+                    name: "rwts",
+                    description: Some("Receive watchdog timeout status"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -1270,7 +1237,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
-                enumm: Some("Tpd"),
+                enumm: None,
             }],
         },
         FieldSet {
@@ -1327,7 +1294,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mbc",
-                    description: Some("MBC"),
+                    description: Some("Mask byte control"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 6,
                     array: None,
@@ -1335,7 +1302,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sa",
-                    description: Some("SA"),
+                    description: Some("Source address"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1343,7 +1310,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ae",
-                    description: Some("AE"),
+                    description: Some("Address enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1409,7 +1376,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apcs"),
+                    enumm: None,
                 },
                 Field {
                     name: "rd",
@@ -1425,7 +1392,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ipco"),
+                    enumm: None,
                 },
                 Field {
                     name: "dm",
@@ -1441,7 +1408,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lm"),
+                    enumm: None,
                 },
                 Field {
                     name: "rod",
@@ -1494,110 +1461,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Macdbgr",
-            extends: None,
-            description: Some("Ethernet MAC debug register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "mmrpea",
-                    description: Some("MAC MII receive protocol engine active"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msfrwcs",
-                    description: Some("MAC small FIFO read/write controllers status"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rfwra",
-                    description: Some("Rx FIFO write controller active"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rfrcs",
-                    description: Some("Rx FIFO read controller status"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rffl",
-                    description: Some("Rx FIFO fill level"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "mmtea",
-                    description: Some("MAC MII transmit engine active"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "mtfcs",
-                    description: Some("MAC transmit frame controller status"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "mtp",
-                    description: Some("MAC transmitter in pause"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tfrs",
-                    description: Some("Tx FIFO read status"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tfwa",
-                    description: Some("Tx FIFO write active"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tfne",
-                    description: Some("Tx FIFO not empty"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tff",
-                    description: Some("Tx FIFO full"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Macfcr",
             extends: None,
             description: Some("Ethernet MAC flow control register"),
@@ -1609,7 +1472,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fcb"),
+                    enumm: None,
                 },
                 Field {
                     name: "tfce",
@@ -1697,7 +1560,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Daif"),
+                    enumm: None,
                 },
                 Field {
                     name: "pam",
@@ -1726,15 +1589,15 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "saif",
                     description: Some("Source address inverse filtering"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Saif"),
+                    enumm: None,
                 },
                 Field {
                     name: "saf",
                     description: Some("Source address filter"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1742,7 +1605,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hpf",
                     description: Some("Hash or perfect filter"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
                     enumm: Some("Hpf"),
@@ -1797,7 +1660,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Pmtim"),
+                    enumm: None,
                 },
                 Field {
                     name: "tstim",
@@ -1805,7 +1668,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Tstim"),
+                    enumm: None,
                 },
             ],
         },
@@ -1821,7 +1684,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("MbProgress"),
+                    enumm: None,
                 },
                 Field {
                     name: "mw",
@@ -1883,7 +1746,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Pd"),
+                    enumm: None,
                 },
                 Field {
                     name: "mpe",
@@ -1931,7 +1794,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Wffrpr"),
+                    enumm: None,
                 },
             ],
         },
@@ -2019,7 +1882,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("CounterReset"),
+                    enumm: None,
                 },
                 Field {
                     name: "csr",
@@ -2027,7 +1890,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Csr"),
+                    enumm: None,
                 },
                 Field {
                     name: "ror",
@@ -2054,7 +1917,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "rfaec",
-                description: Some("RFAEC"),
+                description: Some("Received frames alignment error counter"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2067,8 +1930,8 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("Ethernet MMC received frames with CRC error counter register"),
             bit_size: 32,
             fields: &[Field {
-                name: "rfcfc",
-                description: Some("RFCFC"),
+                name: "rfcec",
+                description: Some("Received frames CRC error counter"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2082,7 +1945,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "rgufc",
-                description: Some("RGUFC"),
+                description: Some("Received good unicast frames counter"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2101,7 +1964,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rfcem"),
+                    enumm: None,
                 },
                 Field {
                     name: "rfaem",
@@ -2109,7 +1972,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rfaem"),
+                    enumm: None,
                 },
                 Field {
                     name: "rgufm",
@@ -2117,7 +1980,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rgufm"),
+                    enumm: None,
                 },
             ],
         },
@@ -2160,7 +2023,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "tgfc",
-                description: Some("HTL"),
+                description: Some("Transmitted good frames counter"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2174,7 +2037,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "tgfmscc",
-                description: Some("TGFMSCC"),
+                description: Some("Transmitted good frames more than single collision counter"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2207,7 +2070,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Tgfscm"),
+                    enumm: None,
                 },
                 Field {
                     name: "tgfmscm",
@@ -2215,15 +2078,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Tgfmscm"),
+                    enumm: None,
                 },
                 Field {
                     name: "tgfm",
                     description: Some("Transmitted good frames mask"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Tgfm"),
+                    enumm: None,
                 },
             ],
         },
@@ -2260,37 +2123,13 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Ptpppscr",
-            extends: None,
-            description: Some("Ethernet PTP PPS control register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "tsso",
-                    description: Some("TSSO"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tsttr",
-                    description: Some("TSTTR"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Ptpssir",
             extends: None,
             description: Some("Ethernet PTP subsecond increment register"),
             bit_size: 32,
             fields: &[Field {
                 name: "stssi",
-                description: Some("STSSI"),
+                description: Some("System time subsecond increment"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -2304,7 +2143,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "tsa",
-                description: Some("TSA"),
+                description: Some("Time stamp addend"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2319,7 +2158,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tse",
-                    description: Some("TSE"),
+                    description: Some("Time stamp enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2327,7 +2166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsfcu",
-                    description: Some("TSFCU"),
+                    description: Some("Time stamp fine or coarse update"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2335,7 +2174,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tssti",
-                    description: Some("TSSTI"),
+                    description: Some("Time stamp system time initialize"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2343,7 +2182,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsstu",
-                    description: Some("TSSTU"),
+                    description: Some("Time stamp system time update"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2351,7 +2190,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsite",
-                    description: Some("TSITE"),
+                    description: Some("Time stamp interrupt trigger enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -2359,88 +2198,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ttsaru",
-                    description: Some("TTSARU"),
+                    description: Some("Time stamp addend register update"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tssarfe",
-                    description: Some("TSSARFE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tsssr",
-                    description: Some("TSSSR"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tsptppsv2e",
-                    description: Some("TSPTPPSV2E"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tssptpoefe",
-                    description: Some("TSSPTPOEFE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tssipv6fe",
-                    description: Some("TSSIPV6FE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tssipv4fe",
-                    description: Some("TSSIPV4FE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tsseme",
-                    description: Some("TSSEME"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tssmrme",
-                    description: Some("TSSMRME"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tscnt",
-                    description: Some("TSCNT"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tspffmae",
-                    description: Some("TSPFFMAE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -2454,7 +2213,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "sts",
-                description: Some("STS"),
+                description: Some("System time second"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2468,7 +2227,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "tsus",
-                description: Some("TSUS"),
+                description: Some("Time stamp update second"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2483,7 +2242,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "stss",
-                    description: Some("STSS"),
+                    description: Some("System time subseconds"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 31,
                     array: None,
@@ -2491,7 +2250,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stpns",
-                    description: Some("STPNS"),
+                    description: Some("System time positive or negative sign"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -2507,7 +2266,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tsuss",
-                    description: Some("TSUSS"),
+                    description: Some("Time stamp update subseconds"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 31,
                     array: None,
@@ -2515,32 +2274,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsupns",
-                    description: Some("TSUPNS"),
+                    description: Some("Time stamp update positive or negative sign"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Ptptssr",
-            extends: None,
-            description: Some("Ethernet PTP time stamp status register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "tsso",
-                    description: Some("TSSO"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tsttr",
-                    description: Some("TSSO"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -2554,7 +2289,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "ttsh",
-                description: Some("0"),
+                description: Some("Target time stamp high"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2568,7 +2303,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "ttsl",
-                description: Some("TTSL"),
+                description: Some("Target time stamp low"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -2577,25 +2312,6 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
-        Enum {
-            name: "Apcs",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("MAC passes all incoming frames unmodified"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Strip",
-                    description: Some(
-                        "MAC strips the Pad/FCS field on incoming frames only for lengths less than or equal to 1500 bytes",
-                    ),
-                    value: 1,
-                },
-            ],
-        },
         Enum {
             name: "Bl",
             description: None,
@@ -2624,61 +2340,34 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "CounterReset",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Reset",
-                description: Some("Reset all counters. Cleared automatically"),
-                value: 1,
-            }],
-        },
-        Enum {
             name: "Cr",
             description: None,
             bit_size: 3,
             variants: &[
                 EnumVariant {
                     name: "Div102",
-                    description: Some("150-168MHz HCLK/102"),
+                    description: Some("HCLK/102 (reserved on STM32F107)"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Div16",
-                    description: Some("20-35MHz HCLK/16"),
+                    description: Some("20-35 MHz HCLK/16"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div26",
-                    description: Some("35-60MHz HCLK/26"),
+                    description: Some("35-60 MHz HCLK/26"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Div42",
-                    description: Some("60-100MHz HCLK/42"),
+                    description: Some("60-72 MHz HCLK/42"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Div62",
-                    description: Some("100-150 MHz HCLK/62"),
+                    description: Some("HCLK/62 (reserved on STM32F107)"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Csr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotRollover",
-                    description: Some("Counters do not roll over to zero after reaching the maximum value"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Rollover",
-                    description: Some("Counters roll over to zero after reaching the maximum value"),
-                    value: 0,
                 },
             ],
         },
@@ -2700,25 +2389,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Daif",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Invert",
-                    description: Some(
-                        "Address check block operates in inverse filtering mode for the DA address comparison",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Normal",
-                    description: Some("Normal filtering of frames"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Dm",
             description: None,
             bit_size: 1,
@@ -2731,23 +2401,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "HalfDuplex",
                     description: Some("MAC operates in half-duplex mode"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "DmaomrSr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Started",
-                    description: Some("Reception is placed in the Running state"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Stopped",
-                    description: Some("Reception is stopped after transfer of the current frame"),
                     value: 0,
                 },
             ],
@@ -2766,42 +2419,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Variable",
                     description: Some("AHB uses SINGLE and INCR burst transfers"),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Fcb",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "DisableBackPressure",
-                    description: Some("In half duplex only, deasserts back pressure"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "PauseOrBackPressure",
-                    description: Some(
-                        "In full duplex, initiate a Pause control frame. In half duplex, assert back pressure",
-                    ),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Fef",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Drop",
-                    description: Some("Rx FIFO drops frames with error status"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Forward",
-                    description: Some("All frames except runt error frames are forwarded to the DMA"),
-                    value: 1,
                 },
             ],
         },
@@ -2835,35 +2452,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "X4",
                     description: Some("PBL values multiplied by 4"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ftf",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Flush",
-                description: Some(
-                    "Transmit FIFO controller logic is reset to its default values. Cleared automatically",
-                ),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Fugf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Drop",
-                    description: Some("Rx FIFO drops all frames of less than 64 bytes"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Forward",
-                    description: Some("Rx FIFO forwards undersized frames"),
                     value: 1,
                 },
             ],
@@ -2973,40 +2561,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Ipco",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("IPv4 checksum offload disabled"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Offload",
-                    description: Some("IPv4 checksums are checked in received frames"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Loopback",
-                    description: Some("MAC operates in loopback mode at the MII"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Normal",
-                    description: Some("Normal mode"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "MacahrSa",
             description: None,
             bit_size: 1,
@@ -3022,18 +2576,6 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
             ],
-        },
-        Enum {
-            name: "MbProgress",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Busy",
-                description: Some(
-                    "This bit is set to 1 by the application to indicate that a read or write access is in progress",
-                ),
-                value: 1,
-            }],
         },
         Enum {
             name: "Mw",
@@ -3103,7 +2645,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "ForwardAllExceptPause",
-                    description: Some("MAC forwards all control frames to application except Pause"),
+                    description: Some(
+                        "On STM32F107, same as PreventAll: MAC prevents all control frames from reaching the application",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
@@ -3117,18 +2661,6 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
             ],
-        },
-        Enum {
-            name: "Pd",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Enabled",
-                description: Some(
-                    "All received frames will be dropped. Cleared automatically when a magic packet or wakeup frame is received",
-                ),
-                value: 1,
-            }],
         },
         Enum {
             name: "Plt",
@@ -3158,46 +2690,29 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Pmtim",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("PMT Status interrupt generation disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("PMT Status interrupt generation enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "PriorityRxOverTx",
+            name: "Pm",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "FourToOne",
-                    description: Some("RxDMA priority over TxDMA is 4:1"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "OneToOne",
+                    name: "Ratio1_1",
                     description: Some("RxDMA priority over TxDMA is 1:1"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "ThreeToOne",
+                    name: "Ratio2_1",
+                    description: Some("RxDMA priority over TxDMA is 2:1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Ratio3_1",
                     description: Some("RxDMA priority over TxDMA is 3:1"),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "TwoToOne",
-                    description: Some("RxDMA priority over TxDMA is 2:1"),
-                    value: 1,
+                    name: "Ratio4_1",
+                    description: Some("RxDMA priority over TxDMA is 4:1"),
+                    value: 3,
                 },
             ],
         },
@@ -3239,71 +2754,15 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Rfaem",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Received-alignment-error counter half-full interrupt disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Received-alignment-error counter half-full interrupt enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Rfcem",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Received-crc-error counter half-full interrupt disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Received-crc-error counter half-full interrupt enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Rgufm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Received-good-unicast counter half-full interrupt disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Received-good-unicast counter half-full interrupt enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Rpd",
-            description: None,
-            bit_size: 32,
-            variants: &[EnumVariant {
-                name: "Poll",
-                description: Some("Poll the receive descriptor list"),
-                value: 0,
-            }],
-        },
-        Enum {
             name: "Rps",
             description: None,
             bit_size: 3,
             variants: &[
+                EnumVariant {
+                    name: "RunningClosing",
+                    description: Some("Running: closing receive descriptor"),
+                    value: 5,
+                },
                 EnumVariant {
                     name: "RunningFetching",
                     description: Some("Running, fetching receive transfer descriptor"),
@@ -3376,107 +2835,12 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Saif",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Invert",
-                    description: Some("Source address filter operation inverted"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Normal",
-                    description: Some("Source address filter operates normally"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "St",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Started",
-                    description: Some("Transmission is placed in Running state"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Stopped",
-                    description: Some("Transmission is placed in the Stopped state"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Tgfm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Transmitted-good counter half-full interrupt disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Transmitted-good counter half-full interrupt enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Tgfmscm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Transmitted-good-multiple-collision half-full interrupt disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Transmitted-good-multiple-collision half-full interrupt enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Tgfscm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Transmitted-good-single-collision half-full interrupt disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Transmitted-good-single-collision half-full interrupt enabled"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Tpd",
-            description: None,
-            bit_size: 32,
-            variants: &[EnumVariant {
-                name: "Poll",
-                description: Some("Poll the transmit descriptor list"),
-                value: 0,
-            }],
-        },
-        Enum {
             name: "Tps",
             description: None,
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "Running",
+                    name: "RunningClosing",
                     description: Some("Running, closing transmit descriptor"),
                     value: 7,
                 },
@@ -3521,23 +2885,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "StoreForward",
                     description: Some("Transmission starts when a full frame is in the Tx FIFO"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Tstim",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Masked",
-                    description: Some("Time stamp interrupt generation disabled"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Unmasked",
-                    description: Some("Time stamp interrupt generation enabled"),
-                    value: 0,
                 },
             ],
         },
@@ -3621,16 +2968,6 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
             ],
-        },
-        Enum {
-            name: "Wffrpr",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Reset",
-                description: Some("Reset wakeup frame filter register point to 0b000. Automatically cleared"),
-                value: 1,
-            }],
         },
     ],
 };

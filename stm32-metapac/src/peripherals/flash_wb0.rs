@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "4kb addressable space."]
+#[doc = "Flash controller."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Flash {
     ptr: *mut u8,
@@ -19,79 +19,61 @@ impl Flash {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "COMMAND register."]
+    #[doc = "Command register."]
     #[inline(always)]
     pub const fn command(self) -> crate::common::Reg<regs::Command, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "CONFIG register."]
+    #[doc = "Configuration register."]
     #[inline(always)]
     pub const fn config(self) -> crate::common::Reg<regs::Config, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "IRQSTAT register."]
+    #[doc = "Interrupt status register (masked)."]
     #[inline(always)]
     pub const fn irqstat(self) -> crate::common::Reg<regs::Irqstat, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "IRQMASK register."]
+    #[doc = "Interrupt mask register."]
     #[inline(always)]
     pub const fn irqmask(self) -> crate::common::Reg<regs::Irqmask, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "IRQRAW register."]
+    #[doc = "Raw interrupt status register."]
     #[inline(always)]
     pub const fn irqraw(self) -> crate::common::Reg<regs::Irqraw, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "SIZE register."]
+    #[doc = "Flash and RAM size register."]
     #[inline(always)]
     pub const fn size(self) -> crate::common::Reg<regs::Size, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "ADDRESS register."]
+    #[doc = "Address register."]
     #[inline(always)]
     pub const fn address(self) -> crate::common::Reg<regs::Address, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "LFSRVAL register."]
+    #[doc = "Mass-read LFSR signature register."]
     #[inline(always)]
     pub const fn lfsrval(self) -> crate::common::Reg<regs::Lfsrval, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "PAGEPROT0 register."]
+    #[doc = "Main flash page write protection register."]
     #[inline(always)]
-    pub const fn pageprot0(self) -> crate::common::Reg<regs::Pageprot0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
+    pub const fn pageprot(self, n: usize) -> crate::common::Reg<regs::Pageprot, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize + n * 4usize) as _) }
     }
-    #[doc = "PAGEPROT1 register."]
+    #[doc = "Program data register."]
     #[inline(always)]
-    pub const fn pageprot1(self) -> crate::common::Reg<regs::Pageprot1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "DATA0 register."]
-    #[inline(always)]
-    pub const fn data0(self) -> crate::common::Reg<regs::Data0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
-    }
-    #[doc = "DATA1 register."]
-    #[inline(always)]
-    pub const fn data1(self) -> crate::common::Reg<regs::Data1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
-    }
-    #[doc = "DATA2 register."]
-    #[inline(always)]
-    pub const fn data2(self) -> crate::common::Reg<regs::Data2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
-    }
-    #[doc = "DATA3 register."]
-    #[inline(always)]
-    pub const fn data3(self) -> crate::common::Reg<regs::Data3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
+    pub const fn data(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 4usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "ADDRESS register."]
+    #[doc = "Address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Address(pub u32);
@@ -108,17 +90,17 @@ pub mod regs {
         pub const fn set_yaddr(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
         }
-        #[doc = "Flash row address offset to be used with some COMMAND."]
+        #[doc = "Flash row address (XADDR\\[10:3\\]: page number, XADDR\\[2:0\\]: row number). Bit 10 only on STM32WB09."]
         #[must_use]
         #[inline(always)]
         pub const fn xaddr(&self) -> u16 {
-            let val = (self.0 >> 6usize) & 0x03ff;
+            let val = (self.0 >> 6usize) & 0x07ff;
             val as u16
         }
-        #[doc = "Flash row address offset to be used with some COMMAND."]
+        #[doc = "Flash row address (XADDR\\[10:3\\]: page number, XADDR\\[2:0\\]: row number). Bit 10 only on STM32WB09."]
         #[inline(always)]
         pub const fn set_xaddr(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 6usize)) | (((val as u32) & 0x03ff) << 6usize);
+            self.0 = (self.0 & !(0x07ff << 6usize)) | (((val as u32) & 0x07ff) << 6usize);
         }
     }
     impl Default for Address {
@@ -147,22 +129,22 @@ pub mod regs {
             )
         }
     }
-    #[doc = "COMMAND register."]
+    #[doc = "Command register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Command(pub u32);
     impl Command {
-        #[doc = "Macro commands for flash operations (may require DATA0...DATA3 to be set): - 0x11 : ERASE - 0x22 : MASSERASE - 0x33 : WRITE - 0x55 : MASSREAD - 0xAA : SLEEP - 0xBB : WAKEUP - 0xCC : BURSTWRITE - 0xEE : OTPWRITE - 0xFF : KEYWRITE."]
+        #[doc = "Command opcode to launch an operation on the flash memory (may require ADDRESS and DATA to be set)."]
         #[must_use]
         #[inline(always)]
-        pub const fn command(&self) -> u8 {
+        pub const fn command(&self) -> super::vals::Command {
             let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+            super::vals::Command::from_bits(val as u8)
         }
-        #[doc = "Macro commands for flash operations (may require DATA0...DATA3 to be set): - 0x11 : ERASE - 0x22 : MASSERASE - 0x33 : WRITE - 0x55 : MASSREAD - 0xAA : SLEEP - 0xBB : WAKEUP - 0xCC : BURSTWRITE - 0xEE : OTPWRITE - 0xFF : KEYWRITE."]
+        #[doc = "Command opcode to launch an operation on the flash memory (may require ADDRESS and DATA to be set)."]
         #[inline(always)]
-        pub const fn set_command(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_command(&mut self, val: super::vals::Command) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Command {
@@ -180,10 +162,10 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Command {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Command {{ command: {=u8:?} }}", self.command())
+            defmt::write!(f, "Command {{ command: {:?} }}", self.command())
         }
     }
-    #[doc = "CONFIG register."]
+    #[doc = "Configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Config(pub u32);
@@ -253,151 +235,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "DATA0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Data0(pub u32);
-    impl Data0 {
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE and compare value for MASSREAD."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data0(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE and compare value for MASSREAD."]
-        #[inline(always)]
-        pub const fn set_data0(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Data0 {
-        #[inline(always)]
-        fn default() -> Data0 {
-            Data0(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Data0 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Data0").field("data0", &self.data0()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Data0 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Data0 {{ data0: {=u32:?} }}", self.data0())
-        }
-    }
-    #[doc = "DATA1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Data1(pub u32);
-    impl Data1 {
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data1(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE."]
-        #[inline(always)]
-        pub const fn set_data1(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Data1 {
-        #[inline(always)]
-        fn default() -> Data1 {
-            Data1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Data1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Data1").field("data1", &self.data1()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Data1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Data1 {{ data1: {=u32:?} }}", self.data1())
-        }
-    }
-    #[doc = "DATA2 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Data2(pub u32);
-    impl Data2 {
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data2(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE."]
-        #[inline(always)]
-        pub const fn set_data2(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Data2 {
-        #[inline(always)]
-        fn default() -> Data2 {
-            Data2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Data2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Data2").field("data2", &self.data2()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Data2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Data2 {{ data2: {=u32:?} }}", self.data2())
-        }
-    }
-    #[doc = "DATA3 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Data3(pub u32);
-    impl Data3 {
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data3(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Value to be used as DATA for any COMMAND of type WRITE."]
-        #[inline(always)]
-        pub const fn set_data3(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Data3 {
-        #[inline(always)]
-        fn default() -> Data3 {
-            Data3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Data3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Data3").field("data3", &self.data3()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Data3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Data3 {{ data3: {=u32:?} }}", self.data3())
-        }
-    }
-    #[doc = "IRQMASK register."]
+    #[doc = "Interrupt mask register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Irqmask(pub u32);
@@ -462,18 +300,6 @@ pub mod regs {
         pub const fn set_readokm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "(1: mask, 0: inactive) FNREADY_MIS mask."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fnreadym(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "(1: mask, 0: inactive) FNREADY_MIS mask."]
-        #[inline(always)]
-        pub const fn set_fnreadym(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
     }
     impl Default for Irqmask {
         #[inline(always)]
@@ -490,7 +316,6 @@ pub mod regs {
                 .field("cmderrm", &self.cmderrm())
                 .field("illcmdm", &self.illcmdm())
                 .field("readokm", &self.readokm())
-                .field("fnreadym", &self.fnreadym())
                 .finish()
         }
     }
@@ -499,17 +324,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Irqmask {{ cmddonem: {=bool:?}, cmdstartm: {=bool:?}, cmderrm: {=bool:?}, illcmdm: {=bool:?}, readokm: {=bool:?}, fnreadym: {=bool:?} }}",
+                "Irqmask {{ cmddonem: {=bool:?}, cmdstartm: {=bool:?}, cmderrm: {=bool:?}, illcmdm: {=bool:?}, readokm: {=bool:?} }}",
                 self.cmddonem(),
                 self.cmdstartm(),
                 self.cmderrm(),
                 self.illcmdm(),
-                self.readokm(),
-                self.fnreadym()
+                self.readokm()
             )
         }
     }
-    #[doc = "IRQRAW register."]
+    #[doc = "Raw interrupt status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Irqraw(pub u32);
@@ -574,18 +398,6 @@ pub mod regs {
         pub const fn set_readok_ris(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "(1: active, 0: inactive) COMMAND issued while flash in sleep-mode (SLM=1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmdsleeperr_ris(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "(1: active, 0: inactive) COMMAND issued while flash in sleep-mode (SLM=1)."]
-        #[inline(always)]
-        pub const fn set_cmdsleeperr_ris(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
     }
     impl Default for Irqraw {
         #[inline(always)]
@@ -602,7 +414,6 @@ pub mod regs {
                 .field("cmderr_ris", &self.cmderr_ris())
                 .field("illcmd_ris", &self.illcmd_ris())
                 .field("readok_ris", &self.readok_ris())
-                .field("cmdsleeperr_ris", &self.cmdsleeperr_ris())
                 .finish()
         }
     }
@@ -611,17 +422,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Irqraw {{ cmddone_ris: {=bool:?}, cmdstart_ris: {=bool:?}, cmderr_ris: {=bool:?}, illcmd_ris: {=bool:?}, readok_ris: {=bool:?}, cmdsleeperr_ris: {=bool:?} }}",
+                "Irqraw {{ cmddone_ris: {=bool:?}, cmdstart_ris: {=bool:?}, cmderr_ris: {=bool:?}, illcmd_ris: {=bool:?}, readok_ris: {=bool:?} }}",
                 self.cmddone_ris(),
                 self.cmdstart_ris(),
                 self.cmderr_ris(),
                 self.illcmd_ris(),
-                self.readok_ris(),
-                self.cmdsleeperr_ris()
+                self.readok_ris()
             )
         }
     }
-    #[doc = "IRQSTAT register."]
+    #[doc = "Interrupt status register (masked)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Irqstat(pub u32);
@@ -686,18 +496,6 @@ pub mod regs {
         pub const fn set_readok_mis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "(1: clear, 0: inactive) FNREADY_MIS flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fnready_mis(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "(1: clear, 0: inactive) FNREADY_MIS flag."]
-        #[inline(always)]
-        pub const fn set_fnready_mis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
     }
     impl Default for Irqstat {
         #[inline(always)]
@@ -714,7 +512,6 @@ pub mod regs {
                 .field("cmderr_mis", &self.cmderr_mis())
                 .field("illcmd_mis", &self.illcmd_mis())
                 .field("readok_mis", &self.readok_mis())
-                .field("fnready_mis", &self.fnready_mis())
                 .finish()
         }
     }
@@ -723,17 +520,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Irqstat {{ cmddone_mis: {=bool:?}, cmdstart_mis: {=bool:?}, cmderr_mis: {=bool:?}, illcmd_mis: {=bool:?}, readok_mis: {=bool:?}, fnready_mis: {=bool:?} }}",
+                "Irqstat {{ cmddone_mis: {=bool:?}, cmdstart_mis: {=bool:?}, cmderr_mis: {=bool:?}, illcmd_mis: {=bool:?}, readok_mis: {=bool:?} }}",
                 self.cmddone_mis(),
                 self.cmdstart_mis(),
                 self.cmderr_mis(),
                 self.illcmd_mis(),
-                self.readok_mis(),
-                self.fnready_mis()
+                self.readok_mis()
             )
         }
     }
-    #[doc = "LFSRVAL register."]
+    #[doc = "Mass-read LFSR signature register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lfsrval(pub u32);
@@ -769,140 +565,90 @@ pub mod regs {
             defmt::write!(f, "Lfsrval {{ lfsrval: {=u32:?} }}", self.lfsrval())
         }
     }
-    #[doc = "PAGEPROT0 register."]
+    #[doc = "Main flash page write protection register (two segments per register)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pageprot0(pub u32);
-    impl Pageprot0 {
-        #[doc = "First segment definition."]
+    pub struct Pageprot(pub u32);
+    impl Pageprot {
+        #[doc = "Segment size: number of 2-Kbyte pages to protect, including the starting page. Bit 7 only on STM32WB09."]
         #[must_use]
         #[inline(always)]
-        pub const fn seg0(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn size(&self, n: usize) -> u8 {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 16usize;
+            let val = (self.0 >> offs) & 0xff;
+            val as u8
         }
-        #[doc = "First segment definition."]
+        #[doc = "Segment size: number of 2-Kbyte pages to protect, including the starting page. Bit 7 only on STM32WB09."]
         #[inline(always)]
-        pub const fn set_seg0(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_size(&mut self, n: usize, val: u8) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 16usize;
+            self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
         }
-        #[doc = "Second segment definition. See SEG0 description for details on SEG1\\[31:16\\]
-content."]
+        #[doc = "Segment offset: page number to start the write protection. Bit 15 only on STM32WB09."]
         #[must_use]
         #[inline(always)]
-        pub const fn seg1(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
+        pub const fn offset(&self, n: usize) -> u8 {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 16usize;
+            let val = (self.0 >> offs) & 0xff;
+            val as u8
         }
-        #[doc = "Second segment definition. See SEG0 description for details on SEG1\\[31:16\\]
-content."]
+        #[doc = "Segment offset: page number to start the write protection. Bit 15 only on STM32WB09."]
         #[inline(always)]
-        pub const fn set_seg1(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
+        pub const fn set_offset(&mut self, n: usize, val: u8) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 16usize;
+            self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
         }
     }
-    impl Default for Pageprot0 {
+    impl Default for Pageprot {
         #[inline(always)]
-        fn default() -> Pageprot0 {
-            Pageprot0(0)
+        fn default() -> Pageprot {
+            Pageprot(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pageprot0 {
+    impl core::fmt::Debug for Pageprot {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pageprot0")
-                .field("seg0", &self.seg0())
-                .field("seg1", &self.seg1())
+            f.debug_struct("Pageprot")
+                .field("size[0]", &self.size(0usize))
+                .field("size[1]", &self.size(1usize))
+                .field("offset[0]", &self.offset(0usize))
+                .field("offset[1]", &self.offset(1usize))
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Pageprot0 {
+    impl defmt::Format for Pageprot {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pageprot0 {{ seg0: {=u16:?}, seg1: {=u16:?} }}",
-                self.seg0(),
-                self.seg1()
+                "Pageprot {{ size[0]: {=u8:?}, size[1]: {=u8:?}, offset[0]: {=u8:?}, offset[1]: {=u8:?} }}",
+                self.size(0usize),
+                self.size(1usize),
+                self.offset(0usize),
+                self.offset(1usize)
             )
         }
     }
-    #[doc = "PAGEPROT1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pageprot1(pub u32);
-    impl Pageprot1 {
-        #[doc = "Third segment definition. See PAGEPROT0 SEG0 description for details on SEG2\\[15:0\\]
-content."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn seg2(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Third segment definition. See PAGEPROT0 SEG0 description for details on SEG2\\[15:0\\]
-content."]
-        #[inline(always)]
-        pub const fn set_seg2(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Fourth segment definition. See PAGEPROT0 SEG0 description for details on SEG3\\[15:0\\]
-content."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn seg3(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Fourth segment definition. See PAGEPROT0 SEG0 description for details on SEG3\\[15:0\\]
-content."]
-        #[inline(always)]
-        pub const fn set_seg3(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for Pageprot1 {
-        #[inline(always)]
-        fn default() -> Pageprot1 {
-            Pageprot1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pageprot1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pageprot1")
-                .field("seg2", &self.seg2())
-                .field("seg3", &self.seg3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pageprot1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pageprot1 {{ seg2: {=u16:?}, seg3: {=u16:?} }}",
-                self.seg2(),
-                self.seg3()
-            )
-        }
-    }
-    #[doc = "SIZE register."]
+    #[doc = "Flash and RAM size register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Size(pub u32);
     impl Size {
-        #[doc = "Maximum valid address for flash memory: - 00 : 0x0BFFF (192kb) - 01 : 0x0FFFF (256kb) - 10 : 0x17FFF (384kb) - 11 : 0x1FFFF (512kb)."]
+        #[doc = "Last usable main flash address in flash component (32-bit word) address format, e.g. 0xBFFF = 192 Kbytes, 0xFFFF = 256 Kbytes, 0x17FFF = 384 Kbytes, 0x1FFFF = 512 Kbytes. Bit 16 only on STM32WB09."]
         #[must_use]
         #[inline(always)]
-        pub const fn flash_size(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn flash_size(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            val as u32
         }
-        #[doc = "Maximum valid address for flash memory: - 00 : 0x0BFFF (192kb) - 01 : 0x0FFFF (256kb) - 10 : 0x17FFF (384kb) - 11 : 0x1FFFF (512kb)."]
+        #[doc = "Last usable main flash address in flash component (32-bit word) address format, e.g. 0xBFFF = 192 Kbytes, 0xFFFF = 256 Kbytes, 0x17FFF = 384 Kbytes, 0x1FFFF = 512 Kbytes. Bit 16 only on STM32WB09."]
         #[inline(always)]
-        pub const fn set_flash_size(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_flash_size(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
         }
         #[doc = "RAM memory size selection: - 00 : 32kb - 01 : 32kb - 10 : 48kb - 11 : 64kb."]
         #[must_use]
@@ -940,18 +686,6 @@ content."]
         pub const fn set_swd_disable(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Package selection: - 0- : CSP - 10 : 32pins - 11 : 48pins."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn package_size(&self) -> u8 {
-            let val = (self.0 >> 21usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Package selection: - 0- : CSP - 10 : 32pins - 11 : 48pins."]
-        #[inline(always)]
-        pub const fn set_package_size(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 21usize)) | (((val as u32) & 0x03) << 21usize);
-        }
     }
     impl Default for Size {
         #[inline(always)]
@@ -967,7 +701,6 @@ content."]
                 .field("ram_size", &self.ram_size())
                 .field("flash_secure", &self.flash_secure())
                 .field("swd_disable", &self.swd_disable())
-                .field("package_size", &self.package_size())
                 .finish()
         }
     }
@@ -976,13 +709,91 @@ content."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Size {{ flash_size: {=u16:?}, ram_size: {=u8:?}, flash_secure: {=bool:?}, swd_disable: {=bool:?}, package_size: {=u8:?} }}",
+                "Size {{ flash_size: {=u32:?}, ram_size: {=u8:?}, flash_secure: {=bool:?}, swd_disable: {=bool:?} }}",
                 self.flash_size(),
                 self.ram_size(),
                 self.flash_secure(),
-                self.swd_disable(),
-                self.package_size()
+                self.swd_disable()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Command(u8);
+    impl Command {
+        #[doc = "Erase the page defined by ADDRESS."]
+        pub const Erase: Self = Self(0x11);
+        #[doc = "Mass erase of the main flash memory."]
+        pub const Masserase: Self = Self(0x22);
+        #[doc = "Program one location (defined by DATA0 and ADDRESS)."]
+        pub const Write: Self = Self(0x33);
+        #[doc = "Read all locations and compare with DATA0 or produce the LFSR signature."]
+        pub const Massread: Self = Self(0x55);
+        #[doc = "Put the flash in sleep mode."]
+        pub const Sleep: Self = Self(0xaa);
+        #[doc = "Get the flash out of sleep mode."]
+        pub const Wakeup: Self = Self(0xbb);
+        #[doc = "Program 4 locations (ADDRESS to ADDRESS+3) with DATA0 to DATA3."]
+        pub const Burstwrite: Self = Self(0xcc);
+        #[doc = "Program the user OTP area."]
+        pub const Otpwrite: Self = Self(0xee);
+        #[doc = "Write the customer key used to protect the main flash."]
+        pub const Keywrite: Self = Self(0xff);
+    }
+    impl Command {
+        pub const fn from_bits(val: u8) -> Command {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Command {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0x11 => f.write_str("Erase"),
+                0x22 => f.write_str("Masserase"),
+                0x33 => f.write_str("Write"),
+                0x55 => f.write_str("Massread"),
+                0xaa => f.write_str("Sleep"),
+                0xbb => f.write_str("Wakeup"),
+                0xcc => f.write_str("Burstwrite"),
+                0xee => f.write_str("Otpwrite"),
+                0xff => f.write_str("Keywrite"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Command {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0x11 => defmt::write!(f, "Erase"),
+                0x22 => defmt::write!(f, "Masserase"),
+                0x33 => defmt::write!(f, "Write"),
+                0x55 => defmt::write!(f, "Massread"),
+                0xaa => defmt::write!(f, "Sleep"),
+                0xbb => defmt::write!(f, "Wakeup"),
+                0xcc => defmt::write!(f, "Burstwrite"),
+                0xee => defmt::write!(f, "Otpwrite"),
+                0xff => defmt::write!(f, "Keywrite"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Command {
+        #[inline(always)]
+        fn from(val: u8) -> Command {
+            Command::from_bits(val)
+        }
+    }
+    impl From<Command> for u8 {
+        #[inline(always)]
+        fn from(val: Command) -> u8 {
+            Command::to_bits(val)
         }
     }
 }

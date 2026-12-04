@@ -21,7 +21,7 @@ impl Dsihost {
     }
     #[doc = "DSI Host version register."]
     #[inline(always)]
-    pub const fn vr(self) -> crate::common::Reg<regs::Vr, crate::common::RW> {
+    pub const fn vr(self) -> crate::common::Reg<regs::Vr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "DSI Host control register."]
@@ -146,7 +146,7 @@ impl Dsihost {
     }
     #[doc = "DSI Host generic packet status register."]
     #[inline(always)]
-    pub const fn gpsr(self) -> crate::common::Reg<regs::Gpsr, crate::common::RW> {
+    pub const fn gpsr(self) -> crate::common::Reg<regs::Gpsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
     }
     #[doc = "DSI Host timeout counter configuration register 0."]
@@ -216,17 +216,17 @@ impl Dsihost {
     }
     #[doc = "DSI Host PHY status register."]
     #[inline(always)]
-    pub const fn psr(self) -> crate::common::Reg<regs::Psr, crate::common::RW> {
+    pub const fn psr(self) -> crate::common::Reg<regs::Psr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb0usize) as _) }
     }
     #[doc = "DSI Host interrupt and status register 0."]
     #[inline(always)]
-    pub const fn isr0(self) -> crate::common::Reg<regs::Isr0, crate::common::RW> {
+    pub const fn isr0(self) -> crate::common::Reg<regs::Isr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xbcusize) as _) }
     }
     #[doc = "DSI Host interrupt and status register 1."]
     #[inline(always)]
-    pub const fn isr1(self) -> crate::common::Reg<regs::Isr1, crate::common::RW> {
+    pub const fn isr1(self) -> crate::common::Reg<regs::Isr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc0usize) as _) }
     }
     #[doc = "DSI Host interrupt enable register 0."]
@@ -241,12 +241,12 @@ impl Dsihost {
     }
     #[doc = "DSI Host force interrupt register 0."]
     #[inline(always)]
-    pub const fn fir0(self) -> crate::common::Reg<regs::Fir0, crate::common::RW> {
+    pub const fn fir0(self) -> crate::common::Reg<regs::Fir0, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xd8usize) as _) }
     }
     #[doc = "DSI Host force interrupt register 1."]
     #[inline(always)]
-    pub const fn fir1(self) -> crate::common::Reg<regs::Fir1, crate::common::RW> {
+    pub const fn fir1(self) -> crate::common::Reg<regs::Fir1, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xdcusize) as _) }
     }
     #[doc = "DSI Host data lane timer read configuration register."]
@@ -261,77 +261,77 @@ impl Dsihost {
     }
     #[doc = "DSI Host LTDC current VCID register."]
     #[inline(always)]
-    pub const fn lcvcidr(self) -> crate::common::Reg<regs::Lcvcidr, crate::common::RW> {
+    pub const fn lcvcidr(self) -> crate::common::Reg<regs::Lcvcidr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x010cusize) as _) }
     }
     #[doc = "DSI Host LTDC current color coding register."]
     #[inline(always)]
-    pub const fn lcccr(self) -> crate::common::Reg<regs::Lcccr, crate::common::RW> {
+    pub const fn lcccr(self) -> crate::common::Reg<regs::Lcccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0110usize) as _) }
     }
     #[doc = "DSI Host low-power mode current configuration register."]
     #[inline(always)]
-    pub const fn lpmccr(self) -> crate::common::Reg<regs::Lpmccr, crate::common::RW> {
+    pub const fn lpmccr(self) -> crate::common::Reg<regs::Lpmccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0118usize) as _) }
     }
     #[doc = "DSI Host video mode current configuration register."]
     #[inline(always)]
-    pub const fn vmccr(self) -> crate::common::Reg<regs::Vmccr, crate::common::RW> {
+    pub const fn vmccr(self) -> crate::common::Reg<regs::Vmccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0138usize) as _) }
     }
     #[doc = "DSI Host video packet current configuration register."]
     #[inline(always)]
-    pub const fn vpccr(self) -> crate::common::Reg<regs::Vpccr, crate::common::RW> {
+    pub const fn vpccr(self) -> crate::common::Reg<regs::Vpccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x013cusize) as _) }
     }
     #[doc = "DSI Host video chunks current configuration register."]
     #[inline(always)]
-    pub const fn vcccr(self) -> crate::common::Reg<regs::Vcccr, crate::common::RW> {
+    pub const fn vcccr(self) -> crate::common::Reg<regs::Vcccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
     }
     #[doc = "DSI Host video null packet current configuration register."]
     #[inline(always)]
-    pub const fn vnpccr(self) -> crate::common::Reg<regs::Vnpccr, crate::common::RW> {
+    pub const fn vnpccr(self) -> crate::common::Reg<regs::Vnpccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0144usize) as _) }
     }
     #[doc = "DSI Host video HSA current configuration register."]
     #[inline(always)]
-    pub const fn vhsaccr(self) -> crate::common::Reg<regs::Vhsaccr, crate::common::RW> {
+    pub const fn vhsaccr(self) -> crate::common::Reg<regs::Vhsaccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0148usize) as _) }
     }
     #[doc = "DSI Host video HBP current configuration register."]
     #[inline(always)]
-    pub const fn vhbpccr(self) -> crate::common::Reg<regs::Vhbpccr, crate::common::RW> {
+    pub const fn vhbpccr(self) -> crate::common::Reg<regs::Vhbpccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x014cusize) as _) }
     }
     #[doc = "DSI Host video line current configuration register."]
     #[inline(always)]
-    pub const fn vlccr(self) -> crate::common::Reg<regs::Vlccr, crate::common::RW> {
+    pub const fn vlccr(self) -> crate::common::Reg<regs::Vlccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0150usize) as _) }
     }
     #[doc = "DSI Host video VSA current configuration register."]
     #[inline(always)]
-    pub const fn vvsaccr(self) -> crate::common::Reg<regs::Vvsaccr, crate::common::RW> {
+    pub const fn vvsaccr(self) -> crate::common::Reg<regs::Vvsaccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0154usize) as _) }
     }
     #[doc = "DSI Host video VBP current configuration register."]
     #[inline(always)]
-    pub const fn vvbpccr(self) -> crate::common::Reg<regs::Vvbpccr, crate::common::RW> {
+    pub const fn vvbpccr(self) -> crate::common::Reg<regs::Vvbpccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0158usize) as _) }
     }
     #[doc = "DSI Host video VFP current configuration register."]
     #[inline(always)]
-    pub const fn vvfpccr(self) -> crate::common::Reg<regs::Vvfpccr, crate::common::RW> {
+    pub const fn vvfpccr(self) -> crate::common::Reg<regs::Vvfpccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x015cusize) as _) }
     }
     #[doc = "DSI Host video VA current configuration register."]
     #[inline(always)]
-    pub const fn vvaccr(self) -> crate::common::Reg<regs::Vvaccr, crate::common::RW> {
+    pub const fn vvaccr(self) -> crate::common::Reg<regs::Vvaccr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0160usize) as _) }
     }
     #[doc = "DSI Host FIFO and buffer status register."]
     #[inline(always)]
-    pub const fn fbsr(self) -> crate::common::Reg<regs::Fbsr, crate::common::RW> {
+    pub const fn fbsr(self) -> crate::common::Reg<regs::Fbsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0168usize) as _) }
     }
     #[doc = "DSI Wrapper configuration register."]
@@ -351,12 +351,12 @@ impl Dsihost {
     }
     #[doc = "DSI Wrapper interrupt and status register."]
     #[inline(always)]
-    pub const fn wisr(self) -> crate::common::Reg<regs::Wisr, crate::common::RW> {
+    pub const fn wisr(self) -> crate::common::Reg<regs::Wisr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x040cusize) as _) }
     }
     #[doc = "DSI Wrapper interrupt flag clear register."]
     #[inline(always)]
-    pub const fn wifcr(self) -> crate::common::Reg<regs::Wifcr, crate::common::RW> {
+    pub const fn wifcr(self) -> crate::common::Reg<regs::Wifcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0410usize) as _) }
     }
     #[doc = "DSI Wrapper PHY configuration register 0."]
@@ -364,10 +364,15 @@ impl Dsihost {
     pub const fn wpcr0(self) -> crate::common::Reg<regs::Wpcr0, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0418usize) as _) }
     }
-    #[doc = "DSI Wrapper regulator and PLL control register."]
+    #[doc = "DSI Wrapper PLL control register."]
     #[inline(always)]
     pub const fn wrpcr(self) -> crate::common::Reg<regs::Wrpcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0430usize) as _) }
+    }
+    #[doc = "DSI Wrapper PLL tuning register."]
+    #[inline(always)]
+    pub const fn wptr(self) -> crate::common::Reg<regs::Wptr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0434usize) as _) }
     }
     #[doc = "DSI bias configuration register."]
     #[inline(always)]
@@ -384,25 +389,29 @@ impl Dsihost {
     pub const fn dpcsrcr(self) -> crate::common::Reg<regs::Dpcsrcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0c34usize) as _) }
     }
-    #[doc = "DSI D-PHY data lane 0 band control register."]
+    #[doc = "DSI D-PHY data lane x HS offset control register."]
     #[inline(always)]
-    pub const fn dpdl0bcr(self) -> crate::common::Reg<regs::Dpdl0bcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0c70usize) as _) }
+    pub const fn dpdlhsocr(self, n: usize) -> crate::common::Reg<regs::Dpdlhsocr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0c5cusize + n * 152usize) as _) }
     }
-    #[doc = "DSI D-PHY data lane 0 skew rate control register."]
+    #[doc = "DSI D-PHY data lane x LPX offset control register."]
     #[inline(always)]
-    pub const fn dpdl0srcr(self) -> crate::common::Reg<regs::Dpdl0srcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ca0usize) as _) }
+    pub const fn dpdllpxocr(self, n: usize) -> crate::common::Reg<regs::Dpdllpxocr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0c60usize + n * 152usize) as _) }
     }
-    #[doc = "DSI D-PHY data lane 1 band control register."]
+    #[doc = "DSI D-PHY data lane x band control register."]
     #[inline(always)]
-    pub const fn dpdl1bcr(self) -> crate::common::Reg<regs::Dpdl1bcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0d08usize) as _) }
+    pub const fn dpdlbcr(self, n: usize) -> crate::common::Reg<regs::Dpdlbcr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0c70usize + n * 152usize) as _) }
     }
-    #[doc = "DSI D-PHY data lane 1 skew rate control register."]
+    #[doc = "DSI D-PHY data lane x skew rate control register."]
     #[inline(always)]
-    pub const fn dpdl1srcr(self) -> crate::common::Reg<regs::Dpdl1srcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0d38usize) as _) }
+    pub const fn dpdlsrcr(self, n: usize) -> crate::common::Reg<regs::Dpdlsrcr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ca0usize + n * 152usize) as _) }
     }
 }
 pub mod regs {
@@ -634,77 +643,37 @@ pub mod regs {
         pub const fn set_are(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Generic short write zero parameters transmission This bit configures the generic short write packet with zero parameters command transmission type:."]
+        #[doc = "Generic short write x parameters transmission (x = 0, 1, 2). Configures the transmission type (0: high-speed, 1: low-power) of generic short write packets with x parameters."]
         #[must_use]
         #[inline(always)]
-        pub const fn gsw0tx(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn gswtx(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Generic short write zero parameters transmission This bit configures the generic short write packet with zero parameters command transmission type:."]
+        #[doc = "Generic short write x parameters transmission (x = 0, 1, 2). Configures the transmission type (0: high-speed, 1: low-power) of generic short write packets with x parameters."]
         #[inline(always)]
-        pub const fn set_gsw0tx(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_gswtx(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Generic short write one parameters transmission This bit configures the generic short write packet with one parameters command transmission type:."]
+        #[doc = "Generic short read x parameters transmission (x = 0, 1, 2). Configures the transmission type (0: high-speed, 1: low-power) of generic short read packets with x parameters."]
         #[must_use]
         #[inline(always)]
-        pub const fn gsw1tx(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn gsrtx(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 11usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Generic short write one parameters transmission This bit configures the generic short write packet with one parameters command transmission type:."]
+        #[doc = "Generic short read x parameters transmission (x = 0, 1, 2). Configures the transmission type (0: high-speed, 1: low-power) of generic short read packets with x parameters."]
         #[inline(always)]
-        pub const fn set_gsw1tx(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Generic short write two parameters transmission This bit configures the generic short write packet with two parameters command transmission type:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn gsw2tx(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Generic short write two parameters transmission This bit configures the generic short write packet with two parameters command transmission type:."]
-        #[inline(always)]
-        pub const fn set_gsw2tx(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Generic short read zero parameters transmission This bit configures the generic short read packet with zero parameters command transmission type:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn gsr0tx(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Generic short read zero parameters transmission This bit configures the generic short read packet with zero parameters command transmission type:."]
-        #[inline(always)]
-        pub const fn set_gsr0tx(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Generic short read one parameters transmission This bit configures the generic short read packet with one parameters command transmission type:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn gsr1tx(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Generic short read one parameters transmission This bit configures the generic short read packet with one parameters command transmission type:."]
-        #[inline(always)]
-        pub const fn set_gsr1tx(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Generic short read two parameters transmission This bit configures the generic short read packet with two parameters command transmission type:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn gsr2tx(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Generic short read two parameters transmission This bit configures the generic short read packet with two parameters command transmission type:."]
-        #[inline(always)]
-        pub const fn set_gsr2tx(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+        pub const fn set_gsrtx(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 11usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Generic long write transmission This bit configures the generic long write packet command transmission type :."]
         #[must_use]
@@ -730,14 +699,14 @@ pub mod regs {
         pub const fn set_dsw0tx(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "DCS short read one parameter transmission This bit configures the DCS short read packet with one parameter command transmission type:."]
+        #[doc = "DCS short write one parameter transmission This bit configures the DCS short write packet with one parameter command transmission type:."]
         #[must_use]
         #[inline(always)]
         pub const fn dsw1tx(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "DCS short read one parameter transmission This bit configures the DCS short read packet with one parameter command transmission type:."]
+        #[doc = "DCS short write one parameter transmission This bit configures the DCS short write packet with one parameter command transmission type:."]
         #[inline(always)]
         pub const fn set_dsw1tx(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -791,12 +760,12 @@ pub mod regs {
             f.debug_struct("Cmcr")
                 .field("teare", &self.teare())
                 .field("are", &self.are())
-                .field("gsw0tx", &self.gsw0tx())
-                .field("gsw1tx", &self.gsw1tx())
-                .field("gsw2tx", &self.gsw2tx())
-                .field("gsr0tx", &self.gsr0tx())
-                .field("gsr1tx", &self.gsr1tx())
-                .field("gsr2tx", &self.gsr2tx())
+                .field("gswtx[0]", &self.gswtx(0usize))
+                .field("gswtx[1]", &self.gswtx(1usize))
+                .field("gswtx[2]", &self.gswtx(2usize))
+                .field("gsrtx[0]", &self.gsrtx(0usize))
+                .field("gsrtx[1]", &self.gsrtx(1usize))
+                .field("gsrtx[2]", &self.gsrtx(2usize))
                 .field("glwtx", &self.glwtx())
                 .field("dsw0tx", &self.dsw0tx())
                 .field("dsw1tx", &self.dsw1tx())
@@ -811,15 +780,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cmcr {{ teare: {=bool:?}, are: {=bool:?}, gsw0tx: {=bool:?}, gsw1tx: {=bool:?}, gsw2tx: {=bool:?}, gsr0tx: {=bool:?}, gsr1tx: {=bool:?}, gsr2tx: {=bool:?}, glwtx: {=bool:?}, dsw0tx: {=bool:?}, dsw1tx: {=bool:?}, dsr0tx: {=bool:?}, dlwtx: {=bool:?}, mrdps: {=bool:?} }}",
+                "Cmcr {{ teare: {=bool:?}, are: {=bool:?}, gswtx[0]: {=bool:?}, gswtx[1]: {=bool:?}, gswtx[2]: {=bool:?}, gsrtx[0]: {=bool:?}, gsrtx[1]: {=bool:?}, gsrtx[2]: {=bool:?}, glwtx: {=bool:?}, dsw0tx: {=bool:?}, dsw1tx: {=bool:?}, dsr0tx: {=bool:?}, dlwtx: {=bool:?}, mrdps: {=bool:?} }}",
                 self.teare(),
                 self.are(),
-                self.gsw0tx(),
-                self.gsw1tx(),
-                self.gsw2tx(),
-                self.gsr0tx(),
-                self.gsr1tx(),
-                self.gsr2tx(),
+                self.gswtx(0usize),
+                self.gswtx(1usize),
+                self.gswtx(2usize),
+                self.gsrtx(0usize),
+                self.gsrtx(1usize),
+                self.gsrtx(2usize),
                 self.glwtx(),
                 self.dsw0tx(),
                 self.dsw1tx(),
@@ -962,17 +931,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dpcbcr(pub u32);
     impl Dpcbcr {
-        #[doc = "Band control This field selects the frequency band used by the D-PHY. Others: Reserved."]
+        #[doc = "Band control. This field selects the frequency band used by the D-PHY."]
         #[must_use]
         #[inline(always)]
-        pub const fn bc(&self) -> u8 {
+        pub const fn bc(&self) -> super::vals::DphyBand {
             let val = (self.0 >> 3usize) & 0x1f;
-            val as u8
+            super::vals::DphyBand::from_bits(val as u8)
         }
-        #[doc = "Band control This field selects the frequency band used by the D-PHY. Others: Reserved."]
+        #[doc = "Band control. This field selects the frequency band used by the D-PHY."]
         #[inline(always)]
-        pub const fn set_bc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 3usize)) | (((val as u32) & 0x1f) << 3usize);
+        pub const fn set_bc(&mut self, val: super::vals::DphyBand) {
+            self.0 = (self.0 & !(0x1f << 3usize)) | (((val.to_bits() as u32) & 0x1f) << 3usize);
         }
     }
     impl Default for Dpcbcr {
@@ -990,7 +959,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Dpcbcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dpcbcr {{ bc: {=u8:?} }}", self.bc())
+            defmt::write!(f, "Dpcbcr {{ bc: {:?} }}", self.bc())
         }
     }
     #[doc = "DSI D-PHY clock skew rate control register."]
@@ -998,14 +967,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dpcsrcr(pub u32);
     impl Dpcsrcr {
-        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved."]
+        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed."]
         #[must_use]
         #[inline(always)]
         pub const fn src(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved."]
+        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed."]
         #[inline(always)]
         pub const fn set_src(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -1029,148 +998,148 @@ pub mod regs {
             defmt::write!(f, "Dpcsrcr {{ src: {=u8:?} }}", self.src())
         }
     }
-    #[doc = "DSI D-PHY data lane 0 band control register."]
+    #[doc = "DSI D-PHY data lane x band control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Dpdl0bcr(pub u32);
-    impl Dpdl0bcr {
-        #[doc = "Band control This field selects the frequency band used by the D-PHY. Others: Reserved."]
+    pub struct Dpdlbcr(pub u32);
+    impl Dpdlbcr {
+        #[doc = "Band control. This field selects the frequency band used by the D-PHY."]
         #[must_use]
         #[inline(always)]
-        pub const fn bc(&self) -> u8 {
+        pub const fn bc(&self) -> super::vals::DphyBand {
             let val = (self.0 >> 0usize) & 0x1f;
-            val as u8
+            super::vals::DphyBand::from_bits(val as u8)
         }
-        #[doc = "Band control This field selects the frequency band used by the D-PHY. Others: Reserved."]
+        #[doc = "Band control. This field selects the frequency band used by the D-PHY."]
         #[inline(always)]
-        pub const fn set_bc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        pub const fn set_bc(&mut self, val: super::vals::DphyBand) {
+            self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
         }
     }
-    impl Default for Dpdl0bcr {
+    impl Default for Dpdlbcr {
         #[inline(always)]
-        fn default() -> Dpdl0bcr {
-            Dpdl0bcr(0)
+        fn default() -> Dpdlbcr {
+            Dpdlbcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Dpdl0bcr {
+    impl core::fmt::Debug for Dpdlbcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Dpdl0bcr").field("bc", &self.bc()).finish()
+            f.debug_struct("Dpdlbcr").field("bc", &self.bc()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Dpdl0bcr {
+    impl defmt::Format for Dpdlbcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dpdl0bcr {{ bc: {=u8:?} }}", self.bc())
+            defmt::write!(f, "Dpdlbcr {{ bc: {:?} }}", self.bc())
         }
     }
-    #[doc = "DSI D-PHY data lane 0 skew rate control register."]
+    #[doc = "DSI D-PHY data lane x HS offset control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Dpdl0srcr(pub u32);
-    impl Dpdl0srcr {
-        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved."]
+    pub struct Dpdlhsocr(pub u32);
+    impl Dpdlhsocr {
+        #[doc = "HS prepare offset. Offset in lane byte clock cycles added to the HS prepare timing; depends on the D-PHY frequency band (0: 100-160 and 240-320 MHz, 1: 80-100, 160-240 and 320-390 MHz, 2: 390-510 MHz)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hsprpo(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "HS prepare offset. Offset in lane byte clock cycles added to the HS prepare timing; depends on the D-PHY frequency band (0: 100-160 and 240-320 MHz, 1: 80-100, 160-240 and 320-390 MHz, 2: 390-510 MHz)."]
+        #[inline(always)]
+        pub const fn set_hsprpo(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Dpdlhsocr {
+        #[inline(always)]
+        fn default() -> Dpdlhsocr {
+            Dpdlhsocr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Dpdlhsocr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Dpdlhsocr").field("hsprpo", &self.hsprpo()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Dpdlhsocr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Dpdlhsocr {{ hsprpo: {=u8:?} }}", self.hsprpo())
+        }
+    }
+    #[doc = "DSI D-PHY data lane x LPX offset control register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Dpdllpxocr(pub u32);
+    impl Dpdllpxocr {
+        #[doc = "LPX offset. 4-bit signed (two's complement, -8 to +7) offset in lane byte clock periods added to the band-dependent LPX timing."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpxo(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "LPX offset. 4-bit signed (two's complement, -8 to +7) offset in lane byte clock periods added to the band-dependent LPX timing."]
+        #[inline(always)]
+        pub const fn set_lpxo(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+    }
+    impl Default for Dpdllpxocr {
+        #[inline(always)]
+        fn default() -> Dpdllpxocr {
+            Dpdllpxocr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Dpdllpxocr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Dpdllpxocr").field("lpxo", &self.lpxo()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Dpdllpxocr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Dpdllpxocr {{ lpxo: {=u8:?} }}", self.lpxo())
+        }
+    }
+    #[doc = "DSI D-PHY data lane x skew rate control register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Dpdlsrcr(pub u32);
+    impl Dpdlsrcr {
+        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed."]
         #[must_use]
         #[inline(always)]
         pub const fn src(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved."]
+        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed."]
         #[inline(always)]
         pub const fn set_src(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
-    impl Default for Dpdl0srcr {
+    impl Default for Dpdlsrcr {
         #[inline(always)]
-        fn default() -> Dpdl0srcr {
-            Dpdl0srcr(0)
+        fn default() -> Dpdlsrcr {
+            Dpdlsrcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Dpdl0srcr {
+    impl core::fmt::Debug for Dpdlsrcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Dpdl0srcr").field("src", &self.src()).finish()
+            f.debug_struct("Dpdlsrcr").field("src", &self.src()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Dpdl0srcr {
+    impl defmt::Format for Dpdlsrcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dpdl0srcr {{ src: {=u8:?} }}", self.src())
-        }
-    }
-    #[doc = "DSI D-PHY data lane 1 band control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Dpdl1bcr(pub u32);
-    impl Dpdl1bcr {
-        #[doc = "Band control This field selects the frequency band used by the D-PHY. Others: Reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bc(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Band control This field selects the frequency band used by the D-PHY. Others: Reserved."]
-        #[inline(always)]
-        pub const fn set_bc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
-        }
-    }
-    impl Default for Dpdl1bcr {
-        #[inline(always)]
-        fn default() -> Dpdl1bcr {
-            Dpdl1bcr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Dpdl1bcr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Dpdl1bcr").field("bc", &self.bc()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Dpdl1bcr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dpdl1bcr {{ bc: {=u8:?} }}", self.bc())
-        }
-    }
-    #[doc = "DSI D-PHY data lane 1 skew rate control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Dpdl1srcr(pub u32);
-    impl Dpdl1srcr {
-        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn src(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved."]
-        #[inline(always)]
-        pub const fn set_src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Dpdl1srcr {
-        #[inline(always)]
-        fn default() -> Dpdl1srcr {
-            Dpdl1srcr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Dpdl1srcr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Dpdl1srcr").field("src", &self.src()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Dpdl1srcr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dpdl1srcr {{ src: {=u8:?} }}", self.src())
+            defmt::write!(f, "Dpdlsrcr {{ src: {=u8:?} }}", self.src())
         }
     }
     #[doc = "DSI Host FIFO and buffer status register."]
@@ -1402,257 +1371,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fir0(pub u32);
     impl Fir0 {
-        #[doc = "Force acknowledge error 0 Writing one to this bit forces an acknowledge error 0."]
+        #[doc = "Force acknowledge error x Writing one to this bit forces an acknowledge error x."]
         #[must_use]
         #[inline(always)]
-        pub const fn fae0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn fae(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Force acknowledge error 0 Writing one to this bit forces an acknowledge error 0."]
+        #[doc = "Force acknowledge error x Writing one to this bit forces an acknowledge error x."]
         #[inline(always)]
-        pub const fn set_fae0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_fae(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Force acknowledge error 1 Writing one to this bit forces an acknowledge error 1."]
+        #[doc = "Force PHY error x Writing one to this bit forces a PHY error x."]
         #[must_use]
         #[inline(always)]
-        pub const fn fae1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn fpe(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Force acknowledge error 1 Writing one to this bit forces an acknowledge error 1."]
+        #[doc = "Force PHY error x Writing one to this bit forces a PHY error x."]
         #[inline(always)]
-        pub const fn set_fae1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Force acknowledge error 2 Writing one to this bit forces an acknowledge error 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 2 Writing one to this bit forces an acknowledge error 2."]
-        #[inline(always)]
-        pub const fn set_fae2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Force acknowledge error 3 Writing one to this bit forces an acknowledge error 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 3 Writing one to this bit forces an acknowledge error 3."]
-        #[inline(always)]
-        pub const fn set_fae3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Force acknowledge error 4 Writing one to this bit forces an acknowledge error 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 4 Writing one to this bit forces an acknowledge error 4."]
-        #[inline(always)]
-        pub const fn set_fae4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Force acknowledge error 5 Writing one to this bit forces an acknowledge error 5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 5 Writing one to this bit forces an acknowledge error 5."]
-        #[inline(always)]
-        pub const fn set_fae5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Force acknowledge error 6 Writing one to this bit forces an acknowledge error 6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 6 Writing one to this bit forces an acknowledge error 6."]
-        #[inline(always)]
-        pub const fn set_fae6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Force acknowledge error 7 Writing one to this bit forces an acknowledge error 7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 7 Writing one to this bit forces an acknowledge error 7."]
-        #[inline(always)]
-        pub const fn set_fae7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Force acknowledge error 8 Writing one to this bit forces an acknowledge error 8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 8 Writing one to this bit forces an acknowledge error 8."]
-        #[inline(always)]
-        pub const fn set_fae8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Force acknowledge error 9 Writing one to this bit forces an acknowledge error 9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 9 Writing one to this bit forces an acknowledge error 9."]
-        #[inline(always)]
-        pub const fn set_fae9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Force acknowledge error 10 Writing one to this bit forces an acknowledge error 10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 10 Writing one to this bit forces an acknowledge error 10."]
-        #[inline(always)]
-        pub const fn set_fae10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Force acknowledge error 11 Writing one to this bit forces an acknowledge error 11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 11 Writing one to this bit forces an acknowledge error 11."]
-        #[inline(always)]
-        pub const fn set_fae11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Force acknowledge error 12 Writing one to this bit forces an acknowledge error 12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 12 Writing one to this bit forces an acknowledge error 12."]
-        #[inline(always)]
-        pub const fn set_fae12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Force acknowledge error 13 Writing one to this bit forces an acknowledge error 13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 13 Writing one to this bit forces an acknowledge error 13."]
-        #[inline(always)]
-        pub const fn set_fae13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Force acknowledge error 14 Writing one to this bit forces an acknowledge error 14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 14 Writing one to this bit forces an acknowledge error 14."]
-        #[inline(always)]
-        pub const fn set_fae14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Force acknowledge error 15 Writing one to this bit forces an acknowledge error 15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fae15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force acknowledge error 15 Writing one to this bit forces an acknowledge error 15."]
-        #[inline(always)]
-        pub const fn set_fae15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Force PHY error 0 Writing one to this bit forces a PHY error 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpe0(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force PHY error 0 Writing one to this bit forces a PHY error 0."]
-        #[inline(always)]
-        pub const fn set_fpe0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Force PHY error 1 Writing one to this bit forces a PHY error 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpe1(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force PHY error 1 Writing one to this bit forces a PHY error 1."]
-        #[inline(always)]
-        pub const fn set_fpe1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Force PHY error 2 Writing one to this bit forces a PHY error 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpe2(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force PHY error 2 Writing one to this bit forces a PHY error 2."]
-        #[inline(always)]
-        pub const fn set_fpe2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Force PHY error 3 Writing one to this bit forces a PHY error 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpe3(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force PHY error 3 Writing one to this bit forces a PHY error 3."]
-        #[inline(always)]
-        pub const fn set_fpe3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Force PHY error 4 Writing one to this bit forces a PHY error 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpe4(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force PHY error 4 Writing one to this bit forces a PHY error 4."]
-        #[inline(always)]
-        pub const fn set_fpe4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        pub const fn set_fpe(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Fir0 {
@@ -1665,27 +1414,27 @@ pub mod regs {
     impl core::fmt::Debug for Fir0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Fir0")
-                .field("fae0", &self.fae0())
-                .field("fae1", &self.fae1())
-                .field("fae2", &self.fae2())
-                .field("fae3", &self.fae3())
-                .field("fae4", &self.fae4())
-                .field("fae5", &self.fae5())
-                .field("fae6", &self.fae6())
-                .field("fae7", &self.fae7())
-                .field("fae8", &self.fae8())
-                .field("fae9", &self.fae9())
-                .field("fae10", &self.fae10())
-                .field("fae11", &self.fae11())
-                .field("fae12", &self.fae12())
-                .field("fae13", &self.fae13())
-                .field("fae14", &self.fae14())
-                .field("fae15", &self.fae15())
-                .field("fpe0", &self.fpe0())
-                .field("fpe1", &self.fpe1())
-                .field("fpe2", &self.fpe2())
-                .field("fpe3", &self.fpe3())
-                .field("fpe4", &self.fpe4())
+                .field("fae[0]", &self.fae(0usize))
+                .field("fae[1]", &self.fae(1usize))
+                .field("fae[2]", &self.fae(2usize))
+                .field("fae[3]", &self.fae(3usize))
+                .field("fae[4]", &self.fae(4usize))
+                .field("fae[5]", &self.fae(5usize))
+                .field("fae[6]", &self.fae(6usize))
+                .field("fae[7]", &self.fae(7usize))
+                .field("fae[8]", &self.fae(8usize))
+                .field("fae[9]", &self.fae(9usize))
+                .field("fae[10]", &self.fae(10usize))
+                .field("fae[11]", &self.fae(11usize))
+                .field("fae[12]", &self.fae(12usize))
+                .field("fae[13]", &self.fae(13usize))
+                .field("fae[14]", &self.fae(14usize))
+                .field("fae[15]", &self.fae(15usize))
+                .field("fpe[0]", &self.fpe(0usize))
+                .field("fpe[1]", &self.fpe(1usize))
+                .field("fpe[2]", &self.fpe(2usize))
+                .field("fpe[3]", &self.fpe(3usize))
+                .field("fpe[4]", &self.fpe(4usize))
                 .finish()
         }
     }
@@ -1694,28 +1443,28 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fir0 {{ fae0: {=bool:?}, fae1: {=bool:?}, fae2: {=bool:?}, fae3: {=bool:?}, fae4: {=bool:?}, fae5: {=bool:?}, fae6: {=bool:?}, fae7: {=bool:?}, fae8: {=bool:?}, fae9: {=bool:?}, fae10: {=bool:?}, fae11: {=bool:?}, fae12: {=bool:?}, fae13: {=bool:?}, fae14: {=bool:?}, fae15: {=bool:?}, fpe0: {=bool:?}, fpe1: {=bool:?}, fpe2: {=bool:?}, fpe3: {=bool:?}, fpe4: {=bool:?} }}",
-                self.fae0(),
-                self.fae1(),
-                self.fae2(),
-                self.fae3(),
-                self.fae4(),
-                self.fae5(),
-                self.fae6(),
-                self.fae7(),
-                self.fae8(),
-                self.fae9(),
-                self.fae10(),
-                self.fae11(),
-                self.fae12(),
-                self.fae13(),
-                self.fae14(),
-                self.fae15(),
-                self.fpe0(),
-                self.fpe1(),
-                self.fpe2(),
-                self.fpe3(),
-                self.fpe4()
+                "Fir0 {{ fae[0]: {=bool:?}, fae[1]: {=bool:?}, fae[2]: {=bool:?}, fae[3]: {=bool:?}, fae[4]: {=bool:?}, fae[5]: {=bool:?}, fae[6]: {=bool:?}, fae[7]: {=bool:?}, fae[8]: {=bool:?}, fae[9]: {=bool:?}, fae[10]: {=bool:?}, fae[11]: {=bool:?}, fae[12]: {=bool:?}, fae[13]: {=bool:?}, fae[14]: {=bool:?}, fae[15]: {=bool:?}, fpe[0]: {=bool:?}, fpe[1]: {=bool:?}, fpe[2]: {=bool:?}, fpe[3]: {=bool:?}, fpe[4]: {=bool:?} }}",
+                self.fae(0usize),
+                self.fae(1usize),
+                self.fae(2usize),
+                self.fae(3usize),
+                self.fae(4usize),
+                self.fae(5usize),
+                self.fae(6usize),
+                self.fae(7usize),
+                self.fae(8usize),
+                self.fae(9usize),
+                self.fae(10usize),
+                self.fae(11usize),
+                self.fae(12usize),
+                self.fae(13usize),
+                self.fae(14usize),
+                self.fae(15usize),
+                self.fpe(0usize),
+                self.fpe(1usize),
+                self.fpe(2usize),
+                self.fpe(3usize),
+                self.fpe(4usize)
             )
         }
     }
@@ -2032,53 +1781,23 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Gpdr(pub u32);
     impl Gpdr {
-        #[doc = "Payload byte 1 This field indicates the byte 1 of the packet payload."]
+        #[doc = "Payload byte x+1 (DATA\\[0\\]
+is the RM's DATA1, the first byte)."]
         #[must_use]
         #[inline(always)]
-        pub const fn data1(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
+        pub const fn data(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "Payload byte 1 This field indicates the byte 1 of the packet payload."]
+        #[doc = "Payload byte x+1 (DATA\\[0\\]
+is the RM's DATA1, the first byte)."]
         #[inline(always)]
-        pub const fn set_data1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-        #[doc = "Payload byte 2 This field indicates the byte 2 of the packet payload."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data2(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Payload byte 2 This field indicates the byte 2 of the packet payload."]
-        #[inline(always)]
-        pub const fn set_data2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-        }
-        #[doc = "Payload byte 3 This field indicates the byte 3 of the packet payload."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data3(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Payload byte 3 This field indicates the byte 3 of the packet payload."]
-        #[inline(always)]
-        pub const fn set_data3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-        }
-        #[doc = "Payload byte 4 This field indicates the byte 4 of the packet payload."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data4(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Payload byte 4 This field indicates the byte 4 of the packet payload."]
-        #[inline(always)]
-        pub const fn set_data4(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
+        pub const fn set_data(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
         }
     }
     impl Default for Gpdr {
@@ -2091,10 +1810,10 @@ pub mod regs {
     impl core::fmt::Debug for Gpdr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Gpdr")
-                .field("data1", &self.data1())
-                .field("data2", &self.data2())
-                .field("data3", &self.data3())
-                .field("data4", &self.data4())
+                .field("data[0]", &self.data(0usize))
+                .field("data[1]", &self.data(1usize))
+                .field("data[2]", &self.data(2usize))
+                .field("data[3]", &self.data(3usize))
                 .finish()
         }
     }
@@ -2103,11 +1822,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Gpdr {{ data1: {=u8:?}, data2: {=u8:?}, data3: {=u8:?}, data4: {=u8:?} }}",
-                self.data1(),
-                self.data2(),
-                self.data3(),
-                self.data4()
+                "Gpdr {{ data[0]: {=u8:?}, data[1]: {=u8:?}, data[2]: {=u8:?}, data[3]: {=u8:?} }}",
+                self.data(0usize),
+                self.data(1usize),
+                self.data(2usize),
+                self.data(3usize)
             )
         }
     }
@@ -2354,257 +2073,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier0(pub u32);
     impl Ier0 {
-        #[doc = "Acknowledge error 0 interrupt enable This bit enables the interrupt generation on acknowledge error 0."]
+        #[doc = "Acknowledge error x interrupt enable This bit enables the interrupt generation on acknowledge error x."]
         #[must_use]
         #[inline(always)]
-        pub const fn ae0ie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn aeie(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Acknowledge error 0 interrupt enable This bit enables the interrupt generation on acknowledge error 0."]
+        #[doc = "Acknowledge error x interrupt enable This bit enables the interrupt generation on acknowledge error x."]
         #[inline(always)]
-        pub const fn set_ae0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_aeie(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Acknowledge error 1 interrupt enable This bit enables the interrupt generation on acknowledge error 1."]
+        #[doc = "PHY error x interrupt enable This bit enables the interrupt generation on PHY error x."]
         #[must_use]
         #[inline(always)]
-        pub const fn ae1ie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn peie(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Acknowledge error 1 interrupt enable This bit enables the interrupt generation on acknowledge error 1."]
+        #[doc = "PHY error x interrupt enable This bit enables the interrupt generation on PHY error x."]
         #[inline(always)]
-        pub const fn set_ae1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Acknowledge error 2 interrupt enable This bit enables the interrupt generation on acknowledge error 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae2ie(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 2 interrupt enable This bit enables the interrupt generation on acknowledge error 2."]
-        #[inline(always)]
-        pub const fn set_ae2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Acknowledge error 3 interrupt enable This bit enables the interrupt generation on acknowledge error 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae3ie(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 3 interrupt enable This bit enables the interrupt generation on acknowledge error 3."]
-        #[inline(always)]
-        pub const fn set_ae3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Acknowledge error 4 interrupt enable This bit enables the interrupt generation on acknowledge error 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae4ie(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 4 interrupt enable This bit enables the interrupt generation on acknowledge error 4."]
-        #[inline(always)]
-        pub const fn set_ae4ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Acknowledge error 5 interrupt enable This bit enables the interrupt generation on acknowledge error 5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae5ie(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 5 interrupt enable This bit enables the interrupt generation on acknowledge error 5."]
-        #[inline(always)]
-        pub const fn set_ae5ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Acknowledge error 6 interrupt enable This bit enables the interrupt generation on acknowledge error 6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae6ie(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 6 interrupt enable This bit enables the interrupt generation on acknowledge error 6."]
-        #[inline(always)]
-        pub const fn set_ae6ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Acknowledge error 7 interrupt enable This bit enables the interrupt generation on acknowledge error 7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae7ie(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 7 interrupt enable This bit enables the interrupt generation on acknowledge error 7."]
-        #[inline(always)]
-        pub const fn set_ae7ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Acknowledge error 8 interrupt enable This bit enables the interrupt generation on acknowledge error 8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae8ie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 8 interrupt enable This bit enables the interrupt generation on acknowledge error 8."]
-        #[inline(always)]
-        pub const fn set_ae8ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Acknowledge error 9 interrupt enable This bit enables the interrupt generation on acknowledge error 9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae9ie(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 9 interrupt enable This bit enables the interrupt generation on acknowledge error 9."]
-        #[inline(always)]
-        pub const fn set_ae9ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Acknowledge error 10 interrupt enable This bit enables the interrupt generation on acknowledge error 10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae10ie(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 10 interrupt enable This bit enables the interrupt generation on acknowledge error 10."]
-        #[inline(always)]
-        pub const fn set_ae10ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Acknowledge error 11 interrupt enable This bit enables the interrupt generation on acknowledge error 11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae11ie(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 11 interrupt enable This bit enables the interrupt generation on acknowledge error 11."]
-        #[inline(always)]
-        pub const fn set_ae11ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Acknowledge error 12 interrupt enable This bit enables the interrupt generation on acknowledge error 12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae12ie(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 12 interrupt enable This bit enables the interrupt generation on acknowledge error 12."]
-        #[inline(always)]
-        pub const fn set_ae12ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Acknowledge error 13 interrupt enable This bit enables the interrupt generation on acknowledge error 13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae13ie(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 13 interrupt enable This bit enables the interrupt generation on acknowledge error 13."]
-        #[inline(always)]
-        pub const fn set_ae13ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Acknowledge error 14 interrupt enable This bit enables the interrupt generation on acknowledge error 14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae14ie(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 14 interrupt enable This bit enables the interrupt generation on acknowledge error 14."]
-        #[inline(always)]
-        pub const fn set_ae14ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Acknowledge error 15 interrupt enable This bit enables the interrupt generation on acknowledge error 15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae15ie(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 15 interrupt enable This bit enables the interrupt generation on acknowledge error 15."]
-        #[inline(always)]
-        pub const fn set_ae15ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "PHY error 0 interrupt enable This bit enables the interrupt generation on PHY error 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe0ie(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 0 interrupt enable This bit enables the interrupt generation on PHY error 0."]
-        #[inline(always)]
-        pub const fn set_pe0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "PHY error 1 interrupt enable This bit enables the interrupt generation on PHY error 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe1ie(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 1 interrupt enable This bit enables the interrupt generation on PHY error 1."]
-        #[inline(always)]
-        pub const fn set_pe1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "PHY error 2 interrupt enable This bit enables the interrupt generation on PHY error 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe2ie(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 2 interrupt enable This bit enables the interrupt generation on PHY error 2."]
-        #[inline(always)]
-        pub const fn set_pe2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "PHY error 3 interrupt enable This bit enables the interrupt generation on PHY error 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe3ie(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 3 interrupt enable This bit enables the interrupt generation on PHY error 4."]
-        #[inline(always)]
-        pub const fn set_pe3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "PHY error 4 interrupt enable This bit enables the interrupt generation on PHY error 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe4ie(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 4 interrupt enable This bit enables the interrupt generation on PHY error 4."]
-        #[inline(always)]
-        pub const fn set_pe4ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        pub const fn set_peie(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Ier0 {
@@ -2617,27 +2116,27 @@ pub mod regs {
     impl core::fmt::Debug for Ier0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ier0")
-                .field("ae0ie", &self.ae0ie())
-                .field("ae1ie", &self.ae1ie())
-                .field("ae2ie", &self.ae2ie())
-                .field("ae3ie", &self.ae3ie())
-                .field("ae4ie", &self.ae4ie())
-                .field("ae5ie", &self.ae5ie())
-                .field("ae6ie", &self.ae6ie())
-                .field("ae7ie", &self.ae7ie())
-                .field("ae8ie", &self.ae8ie())
-                .field("ae9ie", &self.ae9ie())
-                .field("ae10ie", &self.ae10ie())
-                .field("ae11ie", &self.ae11ie())
-                .field("ae12ie", &self.ae12ie())
-                .field("ae13ie", &self.ae13ie())
-                .field("ae14ie", &self.ae14ie())
-                .field("ae15ie", &self.ae15ie())
-                .field("pe0ie", &self.pe0ie())
-                .field("pe1ie", &self.pe1ie())
-                .field("pe2ie", &self.pe2ie())
-                .field("pe3ie", &self.pe3ie())
-                .field("pe4ie", &self.pe4ie())
+                .field("aeie[0]", &self.aeie(0usize))
+                .field("aeie[1]", &self.aeie(1usize))
+                .field("aeie[2]", &self.aeie(2usize))
+                .field("aeie[3]", &self.aeie(3usize))
+                .field("aeie[4]", &self.aeie(4usize))
+                .field("aeie[5]", &self.aeie(5usize))
+                .field("aeie[6]", &self.aeie(6usize))
+                .field("aeie[7]", &self.aeie(7usize))
+                .field("aeie[8]", &self.aeie(8usize))
+                .field("aeie[9]", &self.aeie(9usize))
+                .field("aeie[10]", &self.aeie(10usize))
+                .field("aeie[11]", &self.aeie(11usize))
+                .field("aeie[12]", &self.aeie(12usize))
+                .field("aeie[13]", &self.aeie(13usize))
+                .field("aeie[14]", &self.aeie(14usize))
+                .field("aeie[15]", &self.aeie(15usize))
+                .field("peie[0]", &self.peie(0usize))
+                .field("peie[1]", &self.peie(1usize))
+                .field("peie[2]", &self.peie(2usize))
+                .field("peie[3]", &self.peie(3usize))
+                .field("peie[4]", &self.peie(4usize))
                 .finish()
         }
     }
@@ -2646,28 +2145,28 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ier0 {{ ae0ie: {=bool:?}, ae1ie: {=bool:?}, ae2ie: {=bool:?}, ae3ie: {=bool:?}, ae4ie: {=bool:?}, ae5ie: {=bool:?}, ae6ie: {=bool:?}, ae7ie: {=bool:?}, ae8ie: {=bool:?}, ae9ie: {=bool:?}, ae10ie: {=bool:?}, ae11ie: {=bool:?}, ae12ie: {=bool:?}, ae13ie: {=bool:?}, ae14ie: {=bool:?}, ae15ie: {=bool:?}, pe0ie: {=bool:?}, pe1ie: {=bool:?}, pe2ie: {=bool:?}, pe3ie: {=bool:?}, pe4ie: {=bool:?} }}",
-                self.ae0ie(),
-                self.ae1ie(),
-                self.ae2ie(),
-                self.ae3ie(),
-                self.ae4ie(),
-                self.ae5ie(),
-                self.ae6ie(),
-                self.ae7ie(),
-                self.ae8ie(),
-                self.ae9ie(),
-                self.ae10ie(),
-                self.ae11ie(),
-                self.ae12ie(),
-                self.ae13ie(),
-                self.ae14ie(),
-                self.ae15ie(),
-                self.pe0ie(),
-                self.pe1ie(),
-                self.pe2ie(),
-                self.pe3ie(),
-                self.pe4ie()
+                "Ier0 {{ aeie[0]: {=bool:?}, aeie[1]: {=bool:?}, aeie[2]: {=bool:?}, aeie[3]: {=bool:?}, aeie[4]: {=bool:?}, aeie[5]: {=bool:?}, aeie[6]: {=bool:?}, aeie[7]: {=bool:?}, aeie[8]: {=bool:?}, aeie[9]: {=bool:?}, aeie[10]: {=bool:?}, aeie[11]: {=bool:?}, aeie[12]: {=bool:?}, aeie[13]: {=bool:?}, aeie[14]: {=bool:?}, aeie[15]: {=bool:?}, peie[0]: {=bool:?}, peie[1]: {=bool:?}, peie[2]: {=bool:?}, peie[3]: {=bool:?}, peie[4]: {=bool:?} }}",
+                self.aeie(0usize),
+                self.aeie(1usize),
+                self.aeie(2usize),
+                self.aeie(3usize),
+                self.aeie(4usize),
+                self.aeie(5usize),
+                self.aeie(6usize),
+                self.aeie(7usize),
+                self.aeie(8usize),
+                self.aeie(9usize),
+                self.aeie(10usize),
+                self.aeie(11usize),
+                self.aeie(12usize),
+                self.aeie(13usize),
+                self.aeie(14usize),
+                self.aeie(15usize),
+                self.peie(0usize),
+                self.peie(1usize),
+                self.peie(2usize),
+                self.peie(3usize),
+                self.peie(4usize)
             )
         }
     }
@@ -2900,257 +2399,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr0(pub u32);
     impl Isr0 {
-        #[doc = "Acknowledge error 0 This bit retrieves the SoT error from the acknowledge error report."]
+        #[doc = "Acknowledge error x This bit retrieves the SoT error from the acknowledge error report."]
         #[must_use]
         #[inline(always)]
-        pub const fn ae0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ae(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Acknowledge error 0 This bit retrieves the SoT error from the acknowledge error report."]
+        #[doc = "Acknowledge error x This bit retrieves the SoT error from the acknowledge error report."]
         #[inline(always)]
-        pub const fn set_ae0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_ae(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Acknowledge error 1 This bit retrieves the SoT sync error from the acknowledge error report."]
+        #[doc = "PHY error x This bit indicates the ErrEsc escape entry error from lane x."]
         #[must_use]
         #[inline(always)]
-        pub const fn ae1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn pe(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Acknowledge error 1 This bit retrieves the SoT sync error from the acknowledge error report."]
+        #[doc = "PHY error x This bit indicates the ErrEsc escape entry error from lane x."]
         #[inline(always)]
-        pub const fn set_ae1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Acknowledge error 2 This bit retrieves the EoT sync error from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 2 This bit retrieves the EoT sync error from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Acknowledge error 3 This bit retrieves the escape mode entry command error from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 3 This bit retrieves the escape mode entry command error from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Acknowledge error 4 This bit retrieves the LP transmit sync error from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 4 This bit retrieves the LP transmit sync error from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Acknowledge error 5 This bit retrieves the peripheral timeout error from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 5 This bit retrieves the peripheral timeout error from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Acknowledge error 6 This bit retrieves the false control error from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 6 This bit retrieves the false control error from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Acknowledge error 7 This bit retrieves the reserved (specific to the device) from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 7 This bit retrieves the reserved (specific to the device) from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Acknowledge error 8 This bit retrieves the ECC error, single-bit (detected and corrected) from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 8 This bit retrieves the ECC error, single-bit (detected and corrected) from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Acknowledge error 9 This bit retrieves the ECC error, multi-bit (detected, not corrected) from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 9 This bit retrieves the ECC error, multi-bit (detected, not corrected) from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Acknowledge error 10 This bit retrieves the checksum error (long packet only) from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 10 This bit retrieves the checksum error (long packet only) from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Acknowledge error 11 This bit retrieves the not recognized DSI data type from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 11 This bit retrieves the not recognized DSI data type from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Acknowledge error 12 This bit retrieves the DSI VC ID Invalid from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 12 This bit retrieves the DSI VC ID Invalid from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Acknowledge error 13 This bit retrieves the invalid transmission length from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 13 This bit retrieves the invalid transmission length from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Acknowledge error 14 This bit retrieves the reserved (specific to the device) from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 14 This bit retrieves the reserved (specific to the device) from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Acknowledge error 15 This bit retrieves the DSI protocol violation from the acknowledge error report."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ae15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Acknowledge error 15 This bit retrieves the DSI protocol violation from the acknowledge error report."]
-        #[inline(always)]
-        pub const fn set_ae15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "PHY error 0 This bit indicates the ErrEsc escape entry error from lane 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe0(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 0 This bit indicates the ErrEsc escape entry error from lane 0."]
-        #[inline(always)]
-        pub const fn set_pe0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "PHY error 1 This bit indicates the ErrSyncEsc low-power transmission synchronization error from lane 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe1(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 1 This bit indicates the ErrSyncEsc low-power transmission synchronization error from lane 0."]
-        #[inline(always)]
-        pub const fn set_pe1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "PHY error 2 This bit indicates the ErrControl error from lane 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe2(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 2 This bit indicates the ErrControl error from lane 0."]
-        #[inline(always)]
-        pub const fn set_pe2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "PHY error 3 This bit indicates the LP0 contention error ErrContentionLP0 from lane 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe3(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 3 This bit indicates the LP0 contention error ErrContentionLP0 from lane 0."]
-        #[inline(always)]
-        pub const fn set_pe3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "PHY error 4 This bit indicates the LP1 contention error ErrContentionLP1 from lane 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pe4(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY error 4 This bit indicates the LP1 contention error ErrContentionLP1 from lane 0."]
-        #[inline(always)]
-        pub const fn set_pe4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        pub const fn set_pe(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Isr0 {
@@ -3163,27 +2442,27 @@ pub mod regs {
     impl core::fmt::Debug for Isr0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Isr0")
-                .field("ae0", &self.ae0())
-                .field("ae1", &self.ae1())
-                .field("ae2", &self.ae2())
-                .field("ae3", &self.ae3())
-                .field("ae4", &self.ae4())
-                .field("ae5", &self.ae5())
-                .field("ae6", &self.ae6())
-                .field("ae7", &self.ae7())
-                .field("ae8", &self.ae8())
-                .field("ae9", &self.ae9())
-                .field("ae10", &self.ae10())
-                .field("ae11", &self.ae11())
-                .field("ae12", &self.ae12())
-                .field("ae13", &self.ae13())
-                .field("ae14", &self.ae14())
-                .field("ae15", &self.ae15())
-                .field("pe0", &self.pe0())
-                .field("pe1", &self.pe1())
-                .field("pe2", &self.pe2())
-                .field("pe3", &self.pe3())
-                .field("pe4", &self.pe4())
+                .field("ae[0]", &self.ae(0usize))
+                .field("ae[1]", &self.ae(1usize))
+                .field("ae[2]", &self.ae(2usize))
+                .field("ae[3]", &self.ae(3usize))
+                .field("ae[4]", &self.ae(4usize))
+                .field("ae[5]", &self.ae(5usize))
+                .field("ae[6]", &self.ae(6usize))
+                .field("ae[7]", &self.ae(7usize))
+                .field("ae[8]", &self.ae(8usize))
+                .field("ae[9]", &self.ae(9usize))
+                .field("ae[10]", &self.ae(10usize))
+                .field("ae[11]", &self.ae(11usize))
+                .field("ae[12]", &self.ae(12usize))
+                .field("ae[13]", &self.ae(13usize))
+                .field("ae[14]", &self.ae(14usize))
+                .field("ae[15]", &self.ae(15usize))
+                .field("pe[0]", &self.pe(0usize))
+                .field("pe[1]", &self.pe(1usize))
+                .field("pe[2]", &self.pe(2usize))
+                .field("pe[3]", &self.pe(3usize))
+                .field("pe[4]", &self.pe(4usize))
                 .finish()
         }
     }
@@ -3192,28 +2471,28 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Isr0 {{ ae0: {=bool:?}, ae1: {=bool:?}, ae2: {=bool:?}, ae3: {=bool:?}, ae4: {=bool:?}, ae5: {=bool:?}, ae6: {=bool:?}, ae7: {=bool:?}, ae8: {=bool:?}, ae9: {=bool:?}, ae10: {=bool:?}, ae11: {=bool:?}, ae12: {=bool:?}, ae13: {=bool:?}, ae14: {=bool:?}, ae15: {=bool:?}, pe0: {=bool:?}, pe1: {=bool:?}, pe2: {=bool:?}, pe3: {=bool:?}, pe4: {=bool:?} }}",
-                self.ae0(),
-                self.ae1(),
-                self.ae2(),
-                self.ae3(),
-                self.ae4(),
-                self.ae5(),
-                self.ae6(),
-                self.ae7(),
-                self.ae8(),
-                self.ae9(),
-                self.ae10(),
-                self.ae11(),
-                self.ae12(),
-                self.ae13(),
-                self.ae14(),
-                self.ae15(),
-                self.pe0(),
-                self.pe1(),
-                self.pe2(),
-                self.pe3(),
-                self.pe4()
+                "Isr0 {{ ae[0]: {=bool:?}, ae[1]: {=bool:?}, ae[2]: {=bool:?}, ae[3]: {=bool:?}, ae[4]: {=bool:?}, ae[5]: {=bool:?}, ae[6]: {=bool:?}, ae[7]: {=bool:?}, ae[8]: {=bool:?}, ae[9]: {=bool:?}, ae[10]: {=bool:?}, ae[11]: {=bool:?}, ae[12]: {=bool:?}, ae[13]: {=bool:?}, ae[14]: {=bool:?}, ae[15]: {=bool:?}, pe[0]: {=bool:?}, pe[1]: {=bool:?}, pe[2]: {=bool:?}, pe[3]: {=bool:?}, pe[4]: {=bool:?} }}",
+                self.ae(0usize),
+                self.ae(1usize),
+                self.ae(2usize),
+                self.ae(3usize),
+                self.ae(4usize),
+                self.ae(5usize),
+                self.ae(6usize),
+                self.ae(7usize),
+                self.ae(8usize),
+                self.ae(9usize),
+                self.ae(10usize),
+                self.ae(11usize),
+                self.ae(12usize),
+                self.ae(13usize),
+                self.ae(14usize),
+                self.ae(15usize),
+                self.pe(0usize),
+                self.pe(1usize),
+                self.pe(2usize),
+                self.pe(3usize),
+                self.pe(4usize)
             )
         }
     }
@@ -3449,14 +2728,14 @@ pub mod regs {
         #[doc = "Color coding This field returns the current LTDC interface color coding. 0110-1111: reserved If LTDC interface in command mode is chosen and currently works in the command mode (CMDM=1), then 0110-1111: 24-bit."]
         #[must_use]
         #[inline(always)]
-        pub const fn colc(&self) -> u8 {
+        pub const fn colc(&self) -> super::vals::ColorCoding {
             let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
+            super::vals::ColorCoding::from_bits(val as u8)
         }
         #[doc = "Color coding This field returns the current LTDC interface color coding. 0110-1111: reserved If LTDC interface in command mode is chosen and currently works in the command mode (CMDM=1), then 0110-1111: 24-bit."]
         #[inline(always)]
-        pub const fn set_colc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        pub const fn set_colc(&mut self, val: super::vals::ColorCoding) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
         }
         #[doc = "Loosely packed enable This bit returns the current state of the loosely packed variant to 18-bit configurations."]
         #[must_use]
@@ -3489,7 +2768,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Lcccr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Lcccr {{ colc: {=u8:?}, lpe: {=bool:?} }}", self.colc(), self.lpe())
+            defmt::write!(f, "Lcccr {{ colc: {:?}, lpe: {=bool:?} }}", self.colc(), self.lpe())
         }
     }
     #[doc = "DSI Host LTDC command configuration register."]
@@ -3533,17 +2812,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lcolcr(pub u32);
     impl Lcolcr {
-        #[doc = "Color coding This field configures the DPI color coding. Others: Reserved."]
+        #[doc = "Color coding This field configures the DPI color coding."]
         #[must_use]
         #[inline(always)]
-        pub const fn colc(&self) -> u8 {
+        pub const fn colc(&self) -> super::vals::ColorCoding {
             let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
+            super::vals::ColorCoding::from_bits(val as u8)
         }
-        #[doc = "Color coding This field configures the DPI color coding. Others: Reserved."]
+        #[doc = "Color coding This field configures the DPI color coding."]
         #[inline(always)]
-        pub const fn set_colc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        pub const fn set_colc(&mut self, val: super::vals::ColorCoding) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
         }
         #[doc = "Loosely packet enable This bit enables the loosely packed variant to 18-bit configuration."]
         #[must_use]
@@ -3576,7 +2855,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Lcolcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Lcolcr {{ colc: {=u8:?}, lpe: {=bool:?} }}", self.colc(), self.lpe())
+            defmt::write!(f, "Lcolcr {{ colc: {:?}, lpe: {=bool:?} }}", self.colc(), self.lpe())
         }
     }
     #[doc = "DSI Host LTDC current VCID register."]
@@ -3874,17 +3153,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pconfr(pub u32);
     impl Pconfr {
-        #[doc = "Number of lanes This field configures the number of active data lanes: Others: Reserved."]
+        #[doc = "Number of lanes This field configures the number of active data lanes:"]
         #[must_use]
         #[inline(always)]
-        pub const fn nl(&self) -> u8 {
+        pub const fn nl(&self) -> super::vals::NumberOfLanes {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::NumberOfLanes::from_bits(val as u8)
         }
-        #[doc = "Number of lanes This field configures the number of active data lanes: Others: Reserved."]
+        #[doc = "Number of lanes This field configures the number of active data lanes:"]
         #[inline(always)]
-        pub const fn set_nl(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_nl(&mut self, val: super::vals::NumberOfLanes) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Stop wait time This field configures the minimum wait period to request a high-speed transmission after the Stop state."]
         #[must_use]
@@ -3917,12 +3196,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Pconfr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pconfr {{ nl: {=u8:?}, sw_time: {=u8:?} }}",
-                self.nl(),
-                self.sw_time()
-            )
+            defmt::write!(f, "Pconfr {{ nl: {:?}, sw_time: {=u8:?} }}", self.nl(), self.sw_time())
         }
     }
     #[doc = "DSI Host protocol configuration register."]
@@ -4129,29 +3403,37 @@ pub mod regs {
         pub const fn set_uanc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "PHY stop state lane 0 This bit indicates the status of phystopstate0lane D-PHY signal."]
+        #[doc = "PHY stop state lane x This bit indicates the status of phystopstate0lane D-PHY signal."]
         #[must_use]
         #[inline(always)]
-        pub const fn pss0(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
+        pub const fn pss(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 3usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PHY stop state lane 0 This bit indicates the status of phystopstate0lane D-PHY signal."]
+        #[doc = "PHY stop state lane x This bit indicates the status of phystopstate0lane D-PHY signal."]
         #[inline(always)]
-        pub const fn set_pss0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_pss(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 3usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ULPS active not lane 1 This bit indicates the status of ulpsactivenot0lane D-PHY signal."]
+        #[doc = "ULPS active not lane x This bit indicates the status of ulpsactivenot0lane D-PHY signal."]
         #[must_use]
         #[inline(always)]
-        pub const fn uan0(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
+        pub const fn uan(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 5usize + n * 3usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ULPS active not lane 1 This bit indicates the status of ulpsactivenot0lane D-PHY signal."]
+        #[doc = "ULPS active not lane x This bit indicates the status of ulpsactivenot0lane D-PHY signal."]
         #[inline(always)]
-        pub const fn set_uan0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_uan(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 5usize + n * 3usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "RX ULPS escape lane 0 This bit indicates the status of rxulpsesc0lane D-PHY signal."]
         #[must_use]
@@ -4164,30 +3446,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_rue0(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "PHY stop state lane 1 This bit indicates the status of phystopstate1lane D-PHY signal."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pss1(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PHY stop state lane 1 This bit indicates the status of phystopstate1lane D-PHY signal."]
-        #[inline(always)]
-        pub const fn set_pss1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "ULPS active not lane 1 This bit indicates the status of ulpsactivenot1lane D-PHY signal."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn uan1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ULPS active not lane 1 This bit indicates the status of ulpsactivenot1lane D-PHY signal."]
-        #[inline(always)]
-        pub const fn set_uan1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
     }
     impl Default for Psr {
@@ -4203,11 +3461,11 @@ pub mod regs {
                 .field("pd", &self.pd())
                 .field("pssc", &self.pssc())
                 .field("uanc", &self.uanc())
-                .field("pss0", &self.pss0())
-                .field("uan0", &self.uan0())
+                .field("pss[0]", &self.pss(0usize))
+                .field("pss[1]", &self.pss(1usize))
+                .field("uan[0]", &self.uan(0usize))
+                .field("uan[1]", &self.uan(1usize))
                 .field("rue0", &self.rue0())
-                .field("pss1", &self.pss1())
-                .field("uan1", &self.uan1())
                 .finish()
         }
     }
@@ -4216,15 +3474,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Psr {{ pd: {=bool:?}, pssc: {=bool:?}, uanc: {=bool:?}, pss0: {=bool:?}, uan0: {=bool:?}, rue0: {=bool:?}, pss1: {=bool:?}, uan1: {=bool:?} }}",
+                "Psr {{ pd: {=bool:?}, pssc: {=bool:?}, uanc: {=bool:?}, pss[0]: {=bool:?}, pss[1]: {=bool:?}, uan[0]: {=bool:?}, uan[1]: {=bool:?}, rue0: {=bool:?} }}",
                 self.pd(),
                 self.pssc(),
                 self.uanc(),
-                self.pss0(),
-                self.uan0(),
-                self.rue0(),
-                self.pss1(),
-                self.uan1()
+                self.pss(0usize),
+                self.pss(1usize),
+                self.uan(0usize),
+                self.uan(1usize),
+                self.rue0()
             )
         }
     }
@@ -4897,17 +4155,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Vmccr(pub u32);
     impl Vmccr {
-        #[doc = "Video mode type This field returns the current video mode transmission type: 1x: Burst mode."]
+        #[doc = "Video mode type This field returns the current video mode transmission type:"]
         #[must_use]
         #[inline(always)]
-        pub const fn vmt(&self) -> u8 {
+        pub const fn vmt(&self) -> super::vals::VideoModeType {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::VideoModeType::from_bits(val as u8)
         }
-        #[doc = "Video mode type This field returns the current video mode transmission type: 1x: Burst mode."]
+        #[doc = "Video mode type This field returns the current video mode transmission type:"]
         #[inline(always)]
-        pub const fn set_vmt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_vmt(&mut self, val: super::vals::VideoModeType) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Low-power vertical sync time enable This bit returns the current state of return to low-power inside the vertical sync time (VSA) period when timing allows."]
         #[must_use]
@@ -4972,13 +4230,13 @@ pub mod regs {
         #[doc = "Low-power horizontal front-porch enable This bit returns the current state of return to low-power inside the horizontal front-porch (HFP) period when timing allows."]
         #[must_use]
         #[inline(always)]
-        pub const fn lphfe(&self) -> bool {
+        pub const fn lphfpe(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "Low-power horizontal front-porch enable This bit returns the current state of return to low-power inside the horizontal front-porch (HFP) period when timing allows."]
         #[inline(always)]
-        pub const fn set_lphfe(&mut self, val: bool) {
+        pub const fn set_lphfpe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Frame BTA acknowledge enable This bit returns the current state of request for an acknowledge response at the end of a frame."]
@@ -5022,7 +4280,7 @@ pub mod regs {
                 .field("lpvfpe", &self.lpvfpe())
                 .field("lpvae", &self.lpvae())
                 .field("lphbpe", &self.lphbpe())
-                .field("lphfe", &self.lphfe())
+                .field("lphfpe", &self.lphfpe())
                 .field("fbtaae", &self.fbtaae())
                 .field("lpce", &self.lpce())
                 .finish()
@@ -5033,14 +4291,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vmccr {{ vmt: {=u8:?}, lpvsae: {=bool:?}, lpvbpe: {=bool:?}, lpvfpe: {=bool:?}, lpvae: {=bool:?}, lphbpe: {=bool:?}, lphfe: {=bool:?}, fbtaae: {=bool:?}, lpce: {=bool:?} }}",
+                "Vmccr {{ vmt: {:?}, lpvsae: {=bool:?}, lpvbpe: {=bool:?}, lpvfpe: {=bool:?}, lpvae: {=bool:?}, lphbpe: {=bool:?}, lphfpe: {=bool:?}, fbtaae: {=bool:?}, lpce: {=bool:?} }}",
                 self.vmt(),
                 self.lpvsae(),
                 self.lpvbpe(),
                 self.lpvfpe(),
                 self.lpvae(),
                 self.lphbpe(),
-                self.lphfe(),
+                self.lphfpe(),
                 self.fbtaae(),
                 self.lpce()
             )
@@ -5051,17 +4309,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Vmcr(pub u32);
     impl Vmcr {
-        #[doc = "Video mode type This field configures the video mode transmission type : 1x: Burst mode."]
+        #[doc = "Video mode type This field configures the video mode transmission type :"]
         #[must_use]
         #[inline(always)]
-        pub const fn vmt(&self) -> u8 {
+        pub const fn vmt(&self) -> super::vals::VideoModeType {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::VideoModeType::from_bits(val as u8)
         }
-        #[doc = "Video mode type This field configures the video mode transmission type : 1x: Burst mode."]
+        #[doc = "Video mode type This field configures the video mode transmission type :"]
         #[inline(always)]
-        pub const fn set_vmt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_vmt(&mut self, val: super::vals::VideoModeType) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Low-power vertical sync active enable This bit enables to return to low-power inside the vertical sync time (VSA) period when timing allows."]
         #[must_use]
@@ -5226,7 +4484,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vmcr {{ vmt: {=u8:?}, lpvsae: {=bool:?}, lpvbpe: {=bool:?}, lpvfpe: {=bool:?}, lpvae: {=bool:?}, lphbpe: {=bool:?}, lphfpe: {=bool:?}, fbtaae: {=bool:?}, lpce: {=bool:?}, pge: {=bool:?}, pgm: {=bool:?}, pgo: {=bool:?} }}",
+                "Vmcr {{ vmt: {:?}, lpvsae: {=bool:?}, lpvbpe: {=bool:?}, lpvfpe: {=bool:?}, lpvae: {=bool:?}, lphbpe: {=bool:?}, lphfpe: {=bool:?}, fbtaae: {=bool:?}, lpce: {=bool:?}, pge: {=bool:?}, pgm: {=bool:?}, pgo: {=bool:?} }}",
                 self.vmt(),
                 self.lpvsae(),
                 self.lpvbpe(),
@@ -5781,14 +5039,14 @@ pub mod regs {
         #[doc = "Color multiplexing This bit selects the color multiplexing used by DSI Host. This field must only be changed when DSI is stopped (WCR.DSIEN = 0 and CR.ENÂ =Â 0)."]
         #[must_use]
         #[inline(always)]
-        pub const fn colmux(&self) -> u8 {
+        pub const fn colmux(&self) -> super::vals::ColorMux {
             let val = (self.0 >> 1usize) & 0x07;
-            val as u8
+            super::vals::ColorMux::from_bits(val as u8)
         }
         #[doc = "Color multiplexing This bit selects the color multiplexing used by DSI Host. This field must only be changed when DSI is stopped (WCR.DSIEN = 0 and CR.ENÂ =Â 0)."]
         #[inline(always)]
-        pub const fn set_colmux(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 1usize)) | (((val as u32) & 0x07) << 1usize);
+        pub const fn set_colmux(&mut self, val: super::vals::ColorMux) {
+            self.0 = (self.0 & !(0x07 << 1usize)) | (((val.to_bits() as u32) & 0x07) << 1usize);
         }
         #[doc = "TE source This bit selects the tearing effect (TE) source. This bit must only be changed when DSI Host is stopped (CR.EN = 0)."]
         #[must_use]
@@ -5863,7 +5121,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wcfgr {{ dsim: {=bool:?}, colmux: {=u8:?}, tesrc: {=bool:?}, tepol: {=bool:?}, ar: {=bool:?}, vspol: {=bool:?} }}",
+                "Wcfgr {{ dsim: {=bool:?}, colmux: {:?}, tesrc: {=bool:?}, tepol: {=bool:?}, ar: {=bool:?}, vspol: {=bool:?} }}",
                 self.dsim(),
                 self.colmux(),
                 self.tesrc(),
@@ -6254,29 +5512,21 @@ pub mod regs {
         pub const fn set_swcl(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Swap data lane 0 pins This bit swaps the pins on data lane 0."]
+        #[doc = "Swap data lane x pins. This bit swaps the pins on data lane x."]
         #[must_use]
         #[inline(always)]
-        pub const fn swdl0(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn swdl(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Swap data lane 0 pins This bit swaps the pins on data lane 0."]
+        #[doc = "Swap data lane x pins. This bit swaps the pins on data lane x."]
         #[inline(always)]
-        pub const fn set_swdl0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Swap data lane 1 pins This bit swaps the pins on clock lane."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swdl1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap data lane 1 pins This bit swaps the pins on clock lane."]
-        #[inline(always)]
-        pub const fn set_swdl1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_swdl(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Force in TX Stop mode the clock lane This bit forces the clock lane in TX stop mode. It is used to initialize a lane module in transmit mode. It causes the lane module to immediately jump to transmit control mode and to begin transmitting a stop state (LP-11). It can be used to go back in TX mode after a wrong BTA sequence."]
         #[must_use]
@@ -6314,8 +5564,8 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wpcr0")
                 .field("swcl", &self.swcl())
-                .field("swdl0", &self.swdl0())
-                .field("swdl1", &self.swdl1())
+                .field("swdl[0]", &self.swdl(0usize))
+                .field("swdl[1]", &self.swdl(1usize))
                 .field("ftxsmcl", &self.ftxsmcl())
                 .field("ftxsmdl", &self.ftxsmdl())
                 .finish()
@@ -6326,16 +5576,67 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wpcr0 {{ swcl: {=bool:?}, swdl0: {=bool:?}, swdl1: {=bool:?}, ftxsmcl: {=bool:?}, ftxsmdl: {=bool:?} }}",
+                "Wpcr0 {{ swcl: {=bool:?}, swdl[0]: {=bool:?}, swdl[1]: {=bool:?}, ftxsmcl: {=bool:?}, ftxsmdl: {=bool:?} }}",
                 self.swcl(),
-                self.swdl0(),
-                self.swdl1(),
+                self.swdl(0usize),
+                self.swdl(1usize),
                 self.ftxsmcl(),
                 self.ftxsmdl()
             )
         }
     }
-    #[doc = "DSI Wrapper regulator and PLL control register."]
+    #[doc = "DSI Wrapper PLL tuning register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Wptr(pub u32);
+    impl Wptr {
+        #[doc = "Charge pump. Controls the PLL charge pump; must be configured according to the PFD frequency range and the LPF value."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cp(&self) -> super::vals::PllChargePump {
+            let val = (self.0 >> 8usize) & 0x0f;
+            super::vals::PllChargePump::from_bits(val as u8)
+        }
+        #[doc = "Charge pump. Controls the PLL charge pump; must be configured according to the PFD frequency range and the LPF value."]
+        #[inline(always)]
+        pub const fn set_cp(&mut self, val: super::vals::PllChargePump) {
+            self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
+        }
+        #[doc = "Loop filter. Controls the PLL loop filter; must be configured according to the PFD frequency range."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpf(&self) -> super::vals::PllLoopFilter {
+            let val = (self.0 >> 12usize) & 0x0f;
+            super::vals::PllLoopFilter::from_bits(val as u8)
+        }
+        #[doc = "Loop filter. Controls the PLL loop filter; must be configured according to the PFD frequency range."]
+        #[inline(always)]
+        pub const fn set_lpf(&mut self, val: super::vals::PllLoopFilter) {
+            self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
+        }
+    }
+    impl Default for Wptr {
+        #[inline(always)]
+        fn default() -> Wptr {
+            Wptr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Wptr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Wptr")
+                .field("cp", &self.cp())
+                .field("lpf", &self.lpf())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Wptr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Wptr {{ cp: {:?}, lpf: {:?} }}", self.cp(), self.lpf())
+        }
+    }
+    #[doc = "DSI Wrapper PLL control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wrpcr(pub u32);
@@ -6388,6 +5689,18 @@ pub mod regs {
         pub const fn set_odf(&mut self, val: u16) {
             self.0 = (self.0 & !(0x01ff << 20usize)) | (((val as u32) & 0x01ff) << 20usize);
         }
+        #[doc = "Band control. This field selects the VCO frequency band."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bc(&self) -> super::vals::VcoBand {
+            let val = (self.0 >> 29usize) & 0x03;
+            super::vals::VcoBand::from_bits(val as u8)
+        }
+        #[doc = "Band control. This field selects the VCO frequency band."]
+        #[inline(always)]
+        pub const fn set_bc(&mut self, val: super::vals::VcoBand) {
+            self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
+        }
     }
     impl Default for Wrpcr {
         #[inline(always)]
@@ -6403,6 +5716,7 @@ pub mod regs {
                 .field("ndiv", &self.ndiv())
                 .field("idf", &self.idf())
                 .field("odf", &self.odf())
+                .field("bc", &self.bc())
                 .finish()
         }
     }
@@ -6411,12 +5725,374 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wrpcr {{ pllen: {=bool:?}, ndiv: {=u16:?}, idf: {=u16:?}, odf: {=u16:?} }}",
+                "Wrpcr {{ pllen: {=bool:?}, ndiv: {=u16:?}, idf: {=u16:?}, odf: {=u16:?}, bc: {:?} }}",
                 self.pllen(),
                 self.ndiv(),
                 self.idf(),
-                self.odf()
+                self.odf(),
+                self.bc()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum ColorCoding {
+        #[doc = "16-bit configuration 1 (RGB565)"]
+        Rgb565config1 = 0x0,
+        #[doc = "16-bit configuration 2 (RGB565)"]
+        Rgb565config2 = 0x01,
+        #[doc = "16-bit configuration 3 (RGB565)"]
+        Rgb565config3 = 0x02,
+        #[doc = "18-bit configuration 1 (RGB666)"]
+        Rgb666config1 = 0x03,
+        #[doc = "18-bit configuration 2 (RGB666)"]
+        Rgb666config2 = 0x04,
+        #[doc = "24-bit (RGB888)"]
+        Rgb888 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl ColorCoding {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> ColorCoding {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for ColorCoding {
+        #[inline(always)]
+        fn from(val: u8) -> ColorCoding {
+            ColorCoding::from_bits(val)
+        }
+    }
+    impl From<ColorCoding> for u8 {
+        #[inline(always)]
+        fn from(val: ColorCoding) -> u8 {
+            ColorCoding::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum ColorMux {
+        #[doc = "16-bit configuration 1 (RGB565)"]
+        Rgb565config1 = 0x0,
+        #[doc = "16-bit configuration 2 (RGB565)"]
+        Rgb565config2 = 0x01,
+        #[doc = "16-bit configuration 3 (RGB565)"]
+        Rgb565config3 = 0x02,
+        #[doc = "18-bit configuration 1 (RGB666)"]
+        Rgb666config1 = 0x03,
+        #[doc = "18-bit configuration 2 (RGB666)"]
+        Rgb666config2 = 0x04,
+        #[doc = "24-bit (RGB888)"]
+        Rgb888 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl ColorMux {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> ColorMux {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for ColorMux {
+        #[inline(always)]
+        fn from(val: u8) -> ColorMux {
+            ColorMux::from_bits(val)
+        }
+    }
+    impl From<ColorMux> for u8 {
+        #[inline(always)]
+        fn from(val: ColorMux) -> u8 {
+            ColorMux::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum DphyBand {
+        #[doc = "80 to 100 MHz"]
+        Mhz80to100 = 0x0,
+        #[doc = "100 to 120 MHz"]
+        Mhz100to120 = 0x01,
+        #[doc = "120 to 160 MHz"]
+        Mhz120to160 = 0x02,
+        #[doc = "160 to 200 MHz"]
+        Mhz160to200 = 0x03,
+        #[doc = "200 to 240 MHz"]
+        Mhz200to240 = 0x04,
+        #[doc = "240 to 320 MHz"]
+        Mhz240to320 = 0x05,
+        #[doc = "320 to 390 MHz"]
+        Mhz320to390 = 0x06,
+        #[doc = "390 to 450 MHz"]
+        Mhz390to450 = 0x07,
+        #[doc = "450 to 510 MHz"]
+        Mhz450to510 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+        _RESERVED_10 = 0x10,
+        _RESERVED_11 = 0x11,
+        _RESERVED_12 = 0x12,
+        _RESERVED_13 = 0x13,
+        _RESERVED_14 = 0x14,
+        _RESERVED_15 = 0x15,
+        _RESERVED_16 = 0x16,
+        _RESERVED_17 = 0x17,
+        _RESERVED_18 = 0x18,
+        _RESERVED_19 = 0x19,
+        _RESERVED_1a = 0x1a,
+        _RESERVED_1b = 0x1b,
+        _RESERVED_1c = 0x1c,
+        _RESERVED_1d = 0x1d,
+        _RESERVED_1e = 0x1e,
+        _RESERVED_1f = 0x1f,
+    }
+    impl DphyBand {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> DphyBand {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for DphyBand {
+        #[inline(always)]
+        fn from(val: u8) -> DphyBand {
+            DphyBand::from_bits(val)
+        }
+    }
+    impl From<DphyBand> for u8 {
+        #[inline(always)]
+        fn from(val: DphyBand) -> u8 {
+            DphyBand::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum NumberOfLanes {
+        #[doc = "One data lane (lane 0)"]
+        OneLane = 0x0,
+        #[doc = "Two data lanes (lanes 0 and 1)"]
+        TwoLanes = 0x01,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl NumberOfLanes {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> NumberOfLanes {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for NumberOfLanes {
+        #[inline(always)]
+        fn from(val: u8) -> NumberOfLanes {
+            NumberOfLanes::from_bits(val)
+        }
+    }
+    impl From<NumberOfLanes> for u8 {
+        #[inline(always)]
+        fn from(val: NumberOfLanes) -> u8 {
+            NumberOfLanes::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PllChargePump {
+        #[doc = "PFD 2.0 to 4.4 MHz and 14.1 to 30.9 MHz"]
+        Mhz2to4_4and14_1to30_9 = 0x0,
+        #[doc = "PFD 4.4 to 14.1 MHz"]
+        Mhz4_4to14_1 = 0x01,
+        #[doc = "PFD 45.7 to 50 MHz"]
+        Mhz45_7to50 = 0x02,
+        #[doc = "PFD 30.9 to 45.7 MHz"]
+        Mhz30_9to45_7 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl PllChargePump {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PllChargePump {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for PllChargePump {
+        #[inline(always)]
+        fn from(val: u8) -> PllChargePump {
+            PllChargePump::from_bits(val)
+        }
+    }
+    impl From<PllChargePump> for u8 {
+        #[inline(always)]
+        fn from(val: PllChargePump) -> u8 {
+            PllChargePump::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PllLoopFilter {
+        #[doc = "PFD 2.0 to 4.4 MHz"]
+        Mhz2to4_4 = 0x0,
+        #[doc = "PFD 4.4 to 30.9 MHz"]
+        Mhz4_4to30_9 = 0x01,
+        #[doc = "PFD 30.9 to 50 MHz"]
+        Mhz30_9to50 = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl PllLoopFilter {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PllLoopFilter {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for PllLoopFilter {
+        #[inline(always)]
+        fn from(val: u8) -> PllLoopFilter {
+            PllLoopFilter::from_bits(val)
+        }
+    }
+    impl From<PllLoopFilter> for u8 {
+        #[inline(always)]
+        fn from(val: PllLoopFilter) -> u8 {
+            PllLoopFilter::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum VcoBand {
+        #[doc = "500 to 800 MHz"]
+        Mhz500to800 = 0x0,
+        #[doc = "800 to 1000 MHz"]
+        Mhz800to1000 = 0x01,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl VcoBand {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> VcoBand {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for VcoBand {
+        #[inline(always)]
+        fn from(val: u8) -> VcoBand {
+            VcoBand::from_bits(val)
+        }
+    }
+    impl From<VcoBand> for u8 {
+        #[inline(always)]
+        fn from(val: VcoBand) -> u8 {
+            VcoBand::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum VideoModeType {
+        #[doc = "Non-burst with sync pulses"]
+        NonBurstSyncPulses = 0x0,
+        #[doc = "Non-burst with sync events"]
+        NonBurstSyncEvents = 0x01,
+        #[doc = "Burst mode"]
+        Burst = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl VideoModeType {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> VideoModeType {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for VideoModeType {
+        #[inline(always)]
+        fn from(val: u8) -> VideoModeType {
+            VideoModeType::from_bits(val)
+        }
+    }
+    impl From<VideoModeType> for u8 {
+        #[inline(always)]
+        fn from(val: VideoModeType) -> u8 {
+            VideoModeType::to_bits(val)
         }
     }
 }

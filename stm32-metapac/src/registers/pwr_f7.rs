@@ -97,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pls"),
                 },
                 Field {
                     name: "dbp",
@@ -133,7 +133,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adcdc1",
-                    description: Some("ADCDC1"),
+                    description: Some(
+                        "ADC DC-coupling improvement, refer to AN4073. Can only be set at 2.7 to 3.6 V supply with the prefetch off.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -169,7 +171,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Uden"),
                 },
             ],
         },
@@ -181,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "cwupf",
-                    description: Some("Clear Wakeup Pin flag for PA0"),
+                    description: Some("Clear Wakeup Pin flag for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -189,11 +191,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wupp",
-                    description: Some("Wakeup pin polarity bit for PA0"),
+                    description: Some("Wakeup pin polarity bit for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
-                    enumm: None,
+                    enumm: Some("Wupp"),
                 },
             ],
         },
@@ -237,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eiwup",
-                    description: Some("Enable internal wakeup"),
+                    description: Some("Enable internal wakeup (not available on STM32F76x/F77x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -277,11 +279,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "udrdy",
-                    description: Some("Under-drive ready flag"),
+                    description: Some("Under-drive ready flag, cleared by writing 1s"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Udrdy"),
                 },
             ],
         },
@@ -293,7 +295,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "wupf",
-                    description: Some("Wakeup Pin flag for PA0"),
+                    description: Some("Wakeup Pin flag for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -301,7 +303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewup",
-                    description: Some("Enable Wakeup pin for PA0"),
+                    description: Some("Enable Wakeup pin WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -329,6 +331,87 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("PVD threshold 0 (2.0 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("PVD threshold 1 (2.1 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("PVD threshold 2 (2.3 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("PVD threshold 3 (2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("PVD threshold 4 (2.6 V)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("PVD threshold 5 (2.7 V)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("PVD threshold 6 (2.8 V)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Level7",
+                    description: Some("PVD threshold 7 (2.9 V)"),
+                    value: 7,
+                },
+            ],
+        },
+        Enum {
+            name: "Uden",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Under-drive disable"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Enable",
+                    description: Some("Under-drive enable"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Udrdy",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Activated",
+                    description: Some("Under-drive mode is activated in Stop mode"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Under-drive is disabled"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Vos",
             description: None,
             bit_size: 2,
@@ -346,6 +429,23 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Scale3",
                     description: Some("Scale 3 mode"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Wupp",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "High",
+                    description: Some("Detection on rising edge"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Low",
+                    description: Some("Detection on falling edge"),
                     value: 1,
                 },
             ],

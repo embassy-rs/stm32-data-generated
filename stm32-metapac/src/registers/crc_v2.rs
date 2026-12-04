@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "idr",
-                description: Some("Independent Data register"),
+                description: Some("Independent Data register (8-bit, bits 31:8 reserved)"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -89,14 +89,6 @@ pub(crate) static REGISTERS: IR = IR {
                 enumm: None,
             },
             Field {
-                name: "polysize",
-                description: Some("Polynomial size"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                bit_size: 2,
-                array: None,
-                enumm: Some("Polysize"),
-            },
-            Field {
                 name: "rev_in",
                 description: Some("Reverse input data"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
@@ -115,33 +107,6 @@ pub(crate) static REGISTERS: IR = IR {
         ],
     }],
     enums: &[
-        Enum {
-            name: "Polysize",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Polysize16",
-                    description: Some("16-bit polynomial"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Polysize32",
-                    description: Some("32-bit polynomial"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Polysize7",
-                    description: Some("7-bit polynomial"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Polysize8",
-                    description: Some("8-bit polynomial"),
-                    value: 2,
-                },
-            ],
-        },
         Enum {
             name: "RevIn",
             description: None,

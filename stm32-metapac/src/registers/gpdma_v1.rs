@@ -9,7 +9,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "lbar",
-                    description: Some("GPDMA channel 15 linked-list base address register"),
+                    description: Some("GPDMA channel x linked-list base address register"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -19,30 +19,52 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
+                    name: "cidcfgr",
+                    description: Some("GPDMA channel x CID register (only on STM32N6 HPDMA)"),
+                    array: None,
+                    byte_offset: 0x4,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("ChCidcfgr"),
+                    }),
+                },
+                BlockItem {
+                    name: "semcr",
+                    description: Some("GPDMA channel x semaphore control register (only on STM32N6 HPDMA)"),
+                    array: None,
+                    byte_offset: 0x8,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("ChSemcr"),
+                    }),
+                },
+                BlockItem {
                     name: "fcr",
-                    description: Some("GPDMA channel 15 flag clear register"),
+                    description: Some("GPDMA channel x flag clear register"),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("ChFcr"),
                     }),
                 },
                 BlockItem {
                     name: "sr",
-                    description: Some("GPDMA channel 15 status register"),
+                    description: Some("GPDMA channel x status register"),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("ChSr"),
                     }),
                 },
                 BlockItem {
                     name: "cr",
-                    description: Some("GPDMA channel 15 control register"),
+                    description: Some("GPDMA channel x control register"),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
@@ -53,7 +75,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "tr1",
-                    description: Some("GPDMA channel 15 transfer register 1"),
+                    description: Some("GPDMA channel x transfer register 1"),
                     array: None,
                     byte_offset: 0x40,
                     inner: BlockItemInner::Register(Register {
@@ -64,7 +86,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "tr2",
-                    description: Some("GPDMA channel 15 transfer register 2"),
+                    description: Some("GPDMA channel x transfer register 2"),
                     array: None,
                     byte_offset: 0x44,
                     inner: BlockItemInner::Register(Register {
@@ -75,7 +97,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "br1",
-                    description: Some("GPDMA channel 15 alternate block register 1"),
+                    description: Some(
+                        "GPDMA channel x block register 1 (BRC/SDEC/DDEC/BRSDEC/BRDDEC only on 2D channels)",
+                    ),
                     array: None,
                     byte_offset: 0x48,
                     inner: BlockItemInner::Register(Register {
@@ -86,7 +110,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "sar",
-                    description: Some("GPDMA channel 15 source address register"),
+                    description: Some("GPDMA channel x source address register"),
                     array: None,
                     byte_offset: 0x4c,
                     inner: BlockItemInner::Register(Register {
@@ -97,7 +121,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "dar",
-                    description: Some("GPDMA channel 15 destination address register"),
+                    description: Some("GPDMA channel x destination address register"),
                     array: None,
                     byte_offset: 0x50,
                     inner: BlockItemInner::Register(Register {
@@ -108,7 +132,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "tr3",
-                    description: Some("GPDMA channel 15 transfer register 3"),
+                    description: Some("GPDMA channel x transfer register 3 (only on 2D channels)"),
                     array: None,
                     byte_offset: 0x54,
                     inner: BlockItemInner::Register(Register {
@@ -119,7 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "br2",
-                    description: Some("GPDMA channel 15 block register 2"),
+                    description: Some("GPDMA channel x block register 2 (only on 2D channels)"),
                     array: None,
                     byte_offset: 0x58,
                     inner: BlockItemInner::Register(Register {
@@ -130,7 +154,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "llr",
-                    description: Some("GPDMA channel 15 alternate linked-list address register"),
+                    description: Some("GPDMA channel x linked-list address register (UB2/UT3 only on 2D channels)"),
                     array: None,
                     byte_offset: 0x7c,
                     inner: BlockItemInner::Register(Register {
@@ -148,7 +172,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "seccfgr",
-                    description: Some("GPDMA secure configuration register"),
+                    description: Some("GPDMA secure configuration register (not on STM32H503, STM32H7R/S, STM32H7P)"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -170,7 +194,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "rcfglockr",
-                    description: Some("GPDMA configuration lock register"),
+                    description: Some("GPDMA configuration lock register (not on STM32H503)"),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -185,18 +209,20 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Misr"),
                     }),
                 },
                 BlockItem {
                     name: "smisr",
-                    description: Some("GPDMA secure masked interrupt status register"),
+                    description: Some(
+                        "GPDMA secure masked interrupt status register (not on STM32H503, STM32H7R/S, STM32H7P)",
+                    ),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Misr"),
                     }),
@@ -215,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChBr1",
             extends: None,
-            description: Some("GPDMA channel 15 alternate block register 1"),
+            description: Some("GPDMA channel x block register 1 (BRC/SDEC/DDEC/BRSDEC/BRDDEC only on 2D channels)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -279,7 +305,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChBr2",
             extends: None,
-            description: Some("GPDMA channel 12 block register 2"),
+            description: Some("GPDMA channel x block register 2 (only on 2D channels)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -305,9 +331,53 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "ChCidcfgr",
+            extends: None,
+            description: Some("GPDMA channel x CID register (only on STM32N6 HPDMA)"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "cfen",
+                    description: Some("CID filtering enable of the channel x."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sem_en",
+                    description: Some("Semaphore mode enable (for the CID allocation policy to the channel x)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "scid",
+                    description: Some(
+                        "Allocation of a static/single CID to the channel x (for when the channel x CID configuration is not in semaphore mode). 0-6 = CID0-CID6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sem_wlist_cid",
+                    description: Some(
+                        "White-listed CIDn in the CID allocation pool (for when the channel x is in semaphore mode).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 7, stride: 1 })),
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "ChCr",
             extends: None,
-            description: Some("GPDMA channel 11 control register"),
+            description: Some("GPDMA channel x control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -336,6 +406,16 @@ pub(crate) static REGISTERS: IR = IR {
                         "suspend. Writing 1 into the field RESET (bit 1) causes the hardware to de-assert this bit, whatever is written into this bit 2. Else: Software must write 1 in order to suspend an active channel i.e. a channel with an on-going GPDMA transfer over its master ports. The software must write 0 in order to resume a suspended channel, following the programming sequence detailed in .",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "drainfifo",
+                    description: Some(
+                        "empty FIFO (write-only). Writing 1 drains the channel FIFO. Only on STM32G5 GPDMA and STM32H7P GPDMA/HPDMA (from SVD).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -431,7 +511,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChFcr",
             extends: None,
-            description: Some("GPDMA channel 7 flag clear register"),
+            description: Some("GPDMA channel x flag clear register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -495,7 +575,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChLbar",
             extends: None,
-            description: Some("GPDMA channel 14 linked-list base address register"),
+            description: Some("GPDMA channel x linked-list base address register"),
             bit_size: 32,
             fields: &[Field {
                 name: "lba",
@@ -509,13 +589,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChLlr",
             extends: None,
-            description: Some("GPDMA channel 15 alternate linked-list address register"),
+            description: Some("GPDMA channel x linked-list address register (UB2/UT3 only on 2D channels)"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "la",
                     description: Some(
-                        "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA[15:20] = 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list GPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list GPDMA internal register file (CH[x].CTR1, CH[x].TR2, CH[x].BR1, CH[x].SAR, CH[x].DAR and CH[x].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored.",
+                        "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA[15:2] = 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list GPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list GPDMA internal register file (CH[x].TR1, CH[x].TR2, CH[x].BR1, CH[x].SAR, CH[x].DAR and CH[x].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 14,
@@ -605,9 +685,35 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "ChSemcr",
+            extends: None,
+            description: Some("GPDMA channel x semaphore control register (only on STM32N6 HPDMA)"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sem_mutex",
+                    description: Some(
+                        "Mutual exclusion semaphore for the CID allocation of the channel x (in semaphore mode). Write: 0 = release, 1 = take the control of the channel. Read: 0 = channel CID-free, 1 = channel CID-allocated.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sem_ccid",
+                    description: Some("Current CID allocated to the channel x (in semaphore mode). Read-only."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "ChSr",
             extends: None,
-            description: Some("GPDMA channel 15 status register"),
+            description: Some("GPDMA channel x status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -616,6 +722,14 @@ pub(crate) static REGISTERS: IR = IR {
                         "idle flag. This idle flag is de-asserted by hardware when the channel is enabled (CH[x].CR.EN = 1) with a valid channel configuration (no USEF to be immediately reported). This idle flag is asserted after hard reset or by hardware when the channel is back in idle state (in suspended or disabled state).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "drainingf",
+                    description: Some("FIFO draining flag. Only on STM32G5 GPDMA and STM32H7P GPDMA/HPDMA (from SVD)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -683,10 +797,10 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fifol",
                     description: Some(
-                        "monitored FIFO level. Number of available write beats in the FIFO, in units of the programmed destination data width (see CH[x].TR1.DDW[1:0], in units of bytes, half-words, or words). Note: After having suspended an active transfer, the user may need to read FIFOL[7:0], additionally to CH[x].BR1.BDNT[15:0] and CH[x].BR1.BRC[10:0], to know how many data have been transferred to the destination. Before reading, the user may wait for the transfer to be suspended (CH[x].SR.SUSPF = 1).",
+                        "monitored FIFO level. Number of available write beats in the FIFO, in units of the programmed destination data width (see CH[x].TR1.DDW[1:0], in units of bytes, half-words, or words). Note: After having suspended an active transfer, the user may need to read FIFOL[7:0], additionally to CH[x].BR1.BDNT[15:0] and CH[x].BR1.BRC[10:0], to know how many data have been transferred to the destination. Before reading, the user may wait for the transfer to be suspended (CH[x].SR.SUSPF = 1). FIFOL[8] only on HPDMA (FIFOL[8:0]); GPDMA has FIFOL[7:0].",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
+                    bit_size: 9,
                     array: None,
                     enumm: None,
                 },
@@ -695,13 +809,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChTr1",
             extends: None,
-            description: Some("GPDMA channel 8 transfer register 1"),
+            description: Some("GPDMA channel x transfer register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "sdw",
                     description: Some(
-                        "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued. A source block size must be a multiple of the source data width (CH[x].BR1.BNDT[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and no transfer is issued. A source single transfer must have an aligned address with its data width (start address CH[x].SAR[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and none transfer is issued.",
+                        "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued (except on HPDMA with a 64-bit port). A source block size must be a multiple of the source data width (CH[x].BR1.BNDT[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and no transfer is issued. A source single transfer must have an aligned address with its data width (start address CH[x].SAR[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and none transfer is issued.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -761,7 +875,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ssec",
                     description: Some(
-                        "security attribute of the GPDMA transfer from the source. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer from the source is non-secure.",
+                        "security attribute of the GPDMA transfer from the source (not on STM32H503, STM32H7R/S, STM32H7P). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer from the source is non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -771,7 +885,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ddw",
                     description: Some(
-                        "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued. A destination burst transfer must have an aligned address with its data width (start address CH[x].DAR[2:0] and address offset CH[x].TR3.DAO[2:0], versus DDW[1:0]). Otherwise a user setting error is reported and no transfer is issued.",
+                        "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued (except on HPDMA with a 64-bit port). A destination burst transfer must have an aligned address with its data width (start address CH[x].DAR[2:0] and address offset CH[x].TR3.DAO[2:0], versus DDW[1:0]). Otherwise a user setting error is reported and no transfer is issued.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
@@ -819,6 +933,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "dwx",
+                    description: Some(
+                        "destination word exchange. If set, the two consecutive (post PAM) words are exchanged in each destination double-word. Ignored if the destination data size is not a double-word. Only on HPDMA with a 64-bit (AXI) destination port.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "dap",
                     description: Some(
                         "destination allocated port. This bit is used to allocate the master port for the destination transfer. Note: This bit must be written when EN = 0. This bit is read-only when EN = 1.",
@@ -831,7 +955,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsec",
                     description: Some(
-                        "security attribute of the GPDMA transfer to the destination. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer to the destination is non-secure.",
+                        "security attribute of the GPDMA transfer to the destination (not on STM32H503, STM32H7R/S, STM32H7P). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer to the destination is non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -843,16 +967,16 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChTr2",
             extends: None,
-            description: Some("GPDMA channel 10 transfer register 2"),
+            description: Some("GPDMA channel x transfer register 2"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "reqsel",
                     description: Some(
-                        "GPDMA hardware request selection. These bits are ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL[6:0] value) to different active GPDMA channels (CH[x].CR.EN = 1 and CH[x].TR2.SWREQ = 0 for these channels). GPDMA is not intended to hardware support the case of simultaneous enabled channels incorrectly configured with a same hardware peripheral request signal, and there is no user setting error reporting.",
+                        "GPDMA hardware request selection. These bits are ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL[7:0] value) to different active GPDMA channels (CH[x].CR.EN = 1 and CH[x].TR2.SWREQ = 0 for these channels). GPDMA is not intended to hardware support the case of simultaneous enabled channels incorrectly configured with a same hardware peripheral request signal, and there is no user setting error reporting.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 7,
+                    bit_size: 8,
                     array: None,
                     enumm: None,
                 },
@@ -869,7 +993,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dreq",
                     description: Some(
-                        "destination hardware request. This bit is ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else: Note:",
+                        "destination hardware request. This bit is ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -879,7 +1003,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "breq",
                     description: Some(
-                        "Block hardware request. If the channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored. Else:",
+                        "Block hardware request. If the channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -887,9 +1011,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Breq"),
                 },
                 Field {
+                    name: "pfreq",
+                    description: Some(
+                        "Hardware request in peripheral flow control mode. Set to 1 to select peripheral flow control, where the peripheral can request an early termination of the block transfer. Not on STM32U5, STM32WBA5, STM32WBA6. Only on the channels that support peripheral flow control.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "trigm",
                     description: Some(
-                        "trigger mode. These bits define the transfer granularity for its conditioning by the trigger. If the channel x is enabled (CH[x].CR.EN asserted) with TRIGPOL[1:0] = 00 or 11, these TRIGM[1:0] bits are ignored. Else, a GPDMA transfer is conditioned by at least one trigger hit: first burst read of a 2D/repeated block transfer is conditioned by one hit trigger. – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The GPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL[1:0] = 01 or respectively TRIGPOL[1:0] = 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL[5:0] is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH[x].TR2 with a new value for any of TRIGSEL[5:0] or TRIGPOL[1:0], resets the monitoring, trashing the memorized hit of the formerly defined LLIn trigger. After a first new trigger hitn+1 is memorized, if another second trigger hitn+2 is detected and if the hitn triggered transfer is still not completed, hitn+2 is lost and not memorized.memorized. A trigger overrun flag is reported (CH[x].SR.TOF =1 ), and an interrupt is generated if enabled (CH[x].CR.TOIE = 1). The channel is not automatically disabled by hardware due to a trigger overrun. Note: When the source block size is not a multiple of the source burst size and is a multiple of the source data width, then the last programmed source burst is not completed and is internally shorten to match the block size. In this case, if TRIGM[1:0] = 11 and (SWREQ =1  or (SWREQ = 0 and DREQ =0 )), the shortened burst transfer (by singles or/and by bursts of lower length) is conditioned once by the trigger. When the programmed destination burst is internally shortened by singles or/and by bursts of lower length (versus FIFO size, versus block size, 1-Kbyte boundary address crossing): if the trigger is conditioning the programmed destination burst (if TRIGM[1:0] = 11 and SWREQ = 0 and DREQ = 1), this shortened destination burst transfer is conditioned once by the trigger.",
+                        "trigger mode. These bits define the transfer granularity for its conditioning by the trigger. If the channel x is enabled (CH[x].CR.EN asserted) with TRIGPOL[1:0] = 00 or 11, these TRIGM[1:0] bits are ignored. Else, a GPDMA transfer is conditioned by at least one trigger hit: – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The GPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL[1:0] = 01 or respectively TRIGPOL[1:0] = 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL[6:0] is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH[x].TR2 with a new value for any of TRIGSEL[6:0] or TRIGPOL[1:0], resets the monitoring, trashing the memorized hit of the formerly defined LLIn trigger. After a first new trigger hitn+1 is memorized, if another second trigger hitn+2 is detected and if the hitn triggered transfer is still not completed, hitn+2 is lost and not memorized.memorized. A trigger overrun flag is reported (CH[x].SR.TOF =1 ), and an interrupt is generated if enabled (CH[x].CR.TOIE = 1). The channel is not automatically disabled by hardware due to a trigger overrun. Note: When the source block size is not a multiple of the source burst size and is a multiple of the source data width, then the last programmed source burst is not completed and is internally shorten to match the block size. In this case, if TRIGM[1:0] = 11 and (SWREQ =1  or (SWREQ = 0 and DREQ =0 )), the shortened burst transfer (by singles or/and by bursts of lower length) is conditioned once by the trigger. When the programmed destination burst is internally shortened by singles or/and by bursts of lower length (versus FIFO size, versus block size, 1-Kbyte boundary address crossing): if the trigger is conditioning the programmed destination burst (if TRIGM[1:0] = 11 and SWREQ = 0 and DREQ = 1), this shortened destination burst transfer is conditioned once by the trigger.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
@@ -902,14 +1036,14 @@ pub(crate) static REGISTERS: IR = IR {
                         "trigger event input selection. These bits select the trigger event input of the GPDMA transfer (as per ), with an active trigger event if TRIGPOL[1:0] ≠ 00.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 6,
+                    bit_size: 7,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "trigpol",
                     description: Some(
-                        "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL[5:0].",
+                        "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL[6:0].",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
@@ -931,7 +1065,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChTr3",
             extends: None,
-            description: Some("GPDMA channel 14 transfer register 3"),
+            description: Some("GPDMA channel x transfer register 3 (only on 2D channels)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -959,11 +1093,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Misr",
             extends: None,
-            description: Some("GPDMA secure masked interrupt status register"),
+            description: Some("GPDMA (secure / nonsecure) masked interrupt status register"),
             bit_size: 32,
             fields: &[Field {
                 name: "mis",
-                description: Some("MIS0"),
+                description: Some("masked interrupt status of channel x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
@@ -977,7 +1111,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "priv_",
-                description: Some("PRIV0"),
+                description: Some("privileged state of channel x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
@@ -991,7 +1125,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "lock",
-                description: Some("LOCK0"),
+                description: Some("lock the configuration of SECx and PRIVx (channel x), until a global reset"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
@@ -1005,7 +1139,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "sec",
-                description: Some("SEC0"),
+                description: Some("secure state of channel x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
@@ -1021,7 +1155,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Port0",
-                    description: Some("port 0 (AHB) allocated"),
+                    description: Some("port 0 allocated (AHB on GPDMA, AXI on HPDMA)"),
                     value: 0,
                 },
                 EnumVariant {
@@ -1101,6 +1235,13 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
+                    name: "DoubleWord",
+                    description: Some(
+                        "double-word (8 bytes). Only on HPDMA with a 64-bit port; a user setting error on GPDMA.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
                     name: "HalfWord",
                     description: Some("half-word (2 bytes)"),
                     value: 1,
@@ -1144,6 +1285,11 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 2,
                 },
                 EnumVariant {
+                    name: "PackAlt",
+                    description: Some("same as 10 (Pack)"),
+                    value: 3,
+                },
+                EnumVariant {
                     name: "SignExtendOrRightTruncate",
                     description: Some(
                         "If destination is wider: source data is transferred as right aligned, sign extended up to the destination data width\nIf source is wider: source data is transferred as left-aligned, right-truncated down to the destination data width",
@@ -1175,7 +1321,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 2,
                 },
                 EnumVariant {
-                    name: "LowWithLowhWeight",
+                    name: "LowWithLowWeight",
                     description: Some("low priority, low weight"),
                     value: 0,
                 },
@@ -1215,7 +1361,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Each2dBlock",
                     description: Some(
-                        "channel x = 0 to 11, same as 00; channel x=12 to 15, at 2D/repeated block level (when CH[x].BR1.BRC[10:0] =  0 and CH[x].BR1.BNDT[15:0] =  0), the complete (and the half) transfer event is generated at the end (respectively half of the end) of the 2D/repeated block.",
+                        "on 2D channels, at 2D/repeated block level (when CH[x].BR1.BRC[10:0] = 0 and CH[x].BR1.BNDT[15:0] = 0), the complete (and the half) transfer event is generated at the end (respectively half of the end) of the 2D/repeated block. On linear channels, same as 00.",
                     ),
                     value: 1,
                 },
@@ -1229,7 +1375,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "EachLinkedListItem",
                     description: Some(
-                        "at LLI level: the complete transfer event is generated at the end of the LLI transfer, including the update of the LLI if any. The half transfer event is generated at the half of the LLI data transfer (the LLI data transfer being a block transfer or a 2D/repeated block transfer for channel x = 12 to 15), if any data transfer.",
+                        "at LLI level: the complete transfer event is generated at the end of the LLI transfer, including the update of the LLI if any. The half transfer event is generated at the half of the LLI data transfer (the LLI data transfer being a block transfer, or a 2D/repeated block transfer on 2D channels), if any data transfer.",
                     ),
                     value: 2,
                 },
@@ -1250,9 +1396,16 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Block",
                     description: Some(
-                        "at block level: the first burst read of each block transfer is conditioned by one hit trigger (channel x = 12 to 15, for each block if a 2D/repeated block is configured with CH[x].BR1.BRC[10:0] ≠ 0).",
+                        "at block level: the first burst read of each block transfer is conditioned by one hit trigger (on 2D channels, for each block if a 2D/repeated block is configured with CH[x].BR1.BRC[10:0] ≠ 0).",
                     ),
                     value: 0,
+                },
+                EnumVariant {
+                    name: "Block2d",
+                    description: Some(
+                        "on 2D channels, at 2D/repeated block level, the first burst read of a 2D/repeated block transfer is conditioned by one hit trigger. On linear channels, same as 00.",
+                    ),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "Burst",
@@ -1267,13 +1420,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "at link level: a LLI link transfer is conditioned by one hit trigger. The LLI data transfer (if any) is not conditioned.",
                     ),
                     value: 2,
-                },
-                EnumVariant {
-                    name: "_2dBlock",
-                    description: Some(
-                        "channel x = 0 to 11, same as 00; channel x=12 to 15, at 2D/repeated block level, the",
-                    ),
-                    value: 1,
                 },
             ],
         },

@@ -8,7 +8,9 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "csr",
-                description: Some("Common status register"),
+                description: Some(
+                    "Common status register. Only the ADC1 bits exist on STM32F410/F412/F413/F423; not present on STM32F401/F411.",
+                ),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +32,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cdr",
-                description: Some("Common regular data register for dual and triple modes"),
+                description: Some(
+                    "Common regular data register for dual and triple modes. Not present on single-ADC devices (STM32F401/F410/F411/F412/F413/F423).",
+                ),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -45,7 +49,9 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("Common control register"),
+            description: Some(
+                "Common control register. On single-ADC devices (STM32F401/F410/F411/F412/F413/F423) only ADCPRE, VBATEN and TSVREFE exist.",
+            ),
             bit_size: 32,
             fields: &[
                 Field {
@@ -90,7 +96,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbaten",
-                    description: Some("VBAT enable"),
+                    description: Some("VBAT enable (VBATE in the RM)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,

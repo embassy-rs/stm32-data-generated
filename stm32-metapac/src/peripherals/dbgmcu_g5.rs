@@ -61,12 +61,12 @@ impl Dbgmcu {
     }
     #[doc = "DBGMCU debug authentication mailbox host register."]
     #[inline(always)]
-    pub const fn auth_host(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn auth_host(self) -> crate::common::Reg<regs::AuthHost, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
     }
     #[doc = "DBGMCU debug authentication mailbox device register."]
     #[inline(always)]
-    pub const fn auth_device(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn auth_device(self) -> crate::common::Reg<regs::AuthDevice, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize) as _) }
     }
     #[doc = "DBGMCU debug authentication mailbox acknowledge register."]
@@ -126,34 +126,34 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1fzr(pub u32);
     impl Ahb1fzr {
-        #[doc = "GPDMA1 channel x stop in debug."]
+        #[doc = "GPDMA1 channel n stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn gpdma1_stop(&self, n: usize) -> bool {
+        pub const fn gpdma1(&self, n: usize) -> bool {
             assert!(n < 8usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "GPDMA1 channel x stop in debug."]
+        #[doc = "GPDMA1 channel n stop in debug."]
         #[inline(always)]
-        pub const fn set_gpdma1_stop(&mut self, n: usize, val: bool) {
+        pub const fn set_gpdma1(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "GPDMA2 channel x stop in debug."]
+        #[doc = "GPDMA2 channel n stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn gpdma2_stop(&self, n: usize) -> bool {
+        pub const fn gpdma2(&self, n: usize) -> bool {
             assert!(n < 8usize);
             let offs = 16usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "GPDMA2 channel x stop in debug."]
+        #[doc = "GPDMA2 channel n stop in debug."]
         #[inline(always)]
-        pub const fn set_gpdma2_stop(&mut self, n: usize, val: bool) {
+        pub const fn set_gpdma2(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 16usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -169,22 +169,22 @@ pub mod regs {
     impl core::fmt::Debug for Ahb1fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ahb1fzr")
-                .field("gpdma1_stop[0]", &self.gpdma1_stop(0usize))
-                .field("gpdma1_stop[1]", &self.gpdma1_stop(1usize))
-                .field("gpdma1_stop[2]", &self.gpdma1_stop(2usize))
-                .field("gpdma1_stop[3]", &self.gpdma1_stop(3usize))
-                .field("gpdma1_stop[4]", &self.gpdma1_stop(4usize))
-                .field("gpdma1_stop[5]", &self.gpdma1_stop(5usize))
-                .field("gpdma1_stop[6]", &self.gpdma1_stop(6usize))
-                .field("gpdma1_stop[7]", &self.gpdma1_stop(7usize))
-                .field("gpdma2_stop[0]", &self.gpdma2_stop(0usize))
-                .field("gpdma2_stop[1]", &self.gpdma2_stop(1usize))
-                .field("gpdma2_stop[2]", &self.gpdma2_stop(2usize))
-                .field("gpdma2_stop[3]", &self.gpdma2_stop(3usize))
-                .field("gpdma2_stop[4]", &self.gpdma2_stop(4usize))
-                .field("gpdma2_stop[5]", &self.gpdma2_stop(5usize))
-                .field("gpdma2_stop[6]", &self.gpdma2_stop(6usize))
-                .field("gpdma2_stop[7]", &self.gpdma2_stop(7usize))
+                .field("gpdma1[0]", &self.gpdma1(0usize))
+                .field("gpdma1[1]", &self.gpdma1(1usize))
+                .field("gpdma1[2]", &self.gpdma1(2usize))
+                .field("gpdma1[3]", &self.gpdma1(3usize))
+                .field("gpdma1[4]", &self.gpdma1(4usize))
+                .field("gpdma1[5]", &self.gpdma1(5usize))
+                .field("gpdma1[6]", &self.gpdma1(6usize))
+                .field("gpdma1[7]", &self.gpdma1(7usize))
+                .field("gpdma2[0]", &self.gpdma2(0usize))
+                .field("gpdma2[1]", &self.gpdma2(1usize))
+                .field("gpdma2[2]", &self.gpdma2(2usize))
+                .field("gpdma2[3]", &self.gpdma2(3usize))
+                .field("gpdma2[4]", &self.gpdma2(4usize))
+                .field("gpdma2[5]", &self.gpdma2(5usize))
+                .field("gpdma2[6]", &self.gpdma2(6usize))
+                .field("gpdma2[7]", &self.gpdma2(7usize))
                 .finish()
         }
     }
@@ -193,23 +193,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1fzr {{ gpdma1_stop[0]: {=bool:?}, gpdma1_stop[1]: {=bool:?}, gpdma1_stop[2]: {=bool:?}, gpdma1_stop[3]: {=bool:?}, gpdma1_stop[4]: {=bool:?}, gpdma1_stop[5]: {=bool:?}, gpdma1_stop[6]: {=bool:?}, gpdma1_stop[7]: {=bool:?}, gpdma2_stop[0]: {=bool:?}, gpdma2_stop[1]: {=bool:?}, gpdma2_stop[2]: {=bool:?}, gpdma2_stop[3]: {=bool:?}, gpdma2_stop[4]: {=bool:?}, gpdma2_stop[5]: {=bool:?}, gpdma2_stop[6]: {=bool:?}, gpdma2_stop[7]: {=bool:?} }}",
-                self.gpdma1_stop(0usize),
-                self.gpdma1_stop(1usize),
-                self.gpdma1_stop(2usize),
-                self.gpdma1_stop(3usize),
-                self.gpdma1_stop(4usize),
-                self.gpdma1_stop(5usize),
-                self.gpdma1_stop(6usize),
-                self.gpdma1_stop(7usize),
-                self.gpdma2_stop(0usize),
-                self.gpdma2_stop(1usize),
-                self.gpdma2_stop(2usize),
-                self.gpdma2_stop(3usize),
-                self.gpdma2_stop(4usize),
-                self.gpdma2_stop(5usize),
-                self.gpdma2_stop(6usize),
-                self.gpdma2_stop(7usize)
+                "Ahb1fzr {{ gpdma1[0]: {=bool:?}, gpdma1[1]: {=bool:?}, gpdma1[2]: {=bool:?}, gpdma1[3]: {=bool:?}, gpdma1[4]: {=bool:?}, gpdma1[5]: {=bool:?}, gpdma1[6]: {=bool:?}, gpdma1[7]: {=bool:?}, gpdma2[0]: {=bool:?}, gpdma2[1]: {=bool:?}, gpdma2[2]: {=bool:?}, gpdma2[3]: {=bool:?}, gpdma2[4]: {=bool:?}, gpdma2[5]: {=bool:?}, gpdma2[6]: {=bool:?}, gpdma2[7]: {=bool:?} }}",
+                self.gpdma1(0usize),
+                self.gpdma1(1usize),
+                self.gpdma1(2usize),
+                self.gpdma1(3usize),
+                self.gpdma1(4usize),
+                self.gpdma1(5usize),
+                self.gpdma1(6usize),
+                self.gpdma1(7usize),
+                self.gpdma2(0usize),
+                self.gpdma2(1usize),
+                self.gpdma2(2usize),
+                self.gpdma2(3usize),
+                self.gpdma2(4usize),
+                self.gpdma2(5usize),
+                self.gpdma2(6usize),
+                self.gpdma2(7usize)
             )
         }
     }
@@ -221,181 +221,181 @@ pub mod regs {
         #[doc = "TIM2 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim2_stop(&self) -> bool {
+        pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "TIM2 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim2_stop(&mut self, val: bool) {
+        pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "TIM3 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim3_stop(&self) -> bool {
+        pub const fn tim3(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "TIM3 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim3_stop(&mut self, val: bool) {
+        pub const fn set_tim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "TIM6 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim6_stop(&self) -> bool {
+        pub const fn tim6(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "TIM6 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim6_stop(&mut self, val: bool) {
+        pub const fn set_tim6(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "TIM7 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim7_stop(&self) -> bool {
+        pub const fn tim7(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "TIM7 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim7_stop(&mut self, val: bool) {
+        pub const fn set_tim7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "TIM9 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim9_stop(&self) -> bool {
+        pub const fn tim9(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "TIM9 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim9_stop(&mut self, val: bool) {
+        pub const fn set_tim9(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "TIM10 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim10_stop(&self) -> bool {
+        pub const fn tim10(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "TIM10 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim10_stop(&mut self, val: bool) {
+        pub const fn set_tim10(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "TIM11 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim11_stop(&self) -> bool {
+        pub const fn tim11(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "TIM11 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim11_stop(&mut self, val: bool) {
+        pub const fn set_tim11(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "TIM12 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim12_stop(&self) -> bool {
+        pub const fn tim12(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "TIM12 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim12_stop(&mut self, val: bool) {
+        pub const fn set_tim12(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "TIM13 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim13_stop(&self) -> bool {
+        pub const fn tim13(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "TIM13 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim13_stop(&mut self, val: bool) {
+        pub const fn set_tim13(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "TIM14 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim14_stop(&self) -> bool {
+        pub const fn tim14(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "TIM14 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim14_stop(&mut self, val: bool) {
+        pub const fn set_tim14(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "WWDG stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn wwdg_stop(&self) -> bool {
+        pub const fn wwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
         #[doc = "WWDG stop in debug."]
         #[inline(always)]
-        pub const fn set_wwdg_stop(&mut self, val: bool) {
+        pub const fn set_wwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "IWDG stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg_stop(&self) -> bool {
+        pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
         #[doc = "IWDG stop in debug."]
         #[inline(always)]
-        pub const fn set_iwdg_stop(&mut self, val: bool) {
+        pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
         #[doc = "I2C1 SMBUS timeout stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c1_stop(&self) -> bool {
+        pub const fn i2c1(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
         #[doc = "I2C1 SMBUS timeout stop in debug."]
         #[inline(always)]
-        pub const fn set_i2c1_stop(&mut self, val: bool) {
+        pub const fn set_i2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "I2C2 SMBUS timeout stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c2_stop(&self) -> bool {
+        pub const fn i2c2(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
         #[doc = "I2C2 SMBUS timeout stop in debug."]
         #[inline(always)]
-        pub const fn set_i2c2_stop(&mut self, val: bool) {
+        pub const fn set_i2c2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
         #[doc = "I3C1 SCL stall counter stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn i3c1_stop(&self) -> bool {
+        pub const fn i3c1(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
         #[doc = "I3C1 SCL stall counter stop in debug."]
         #[inline(always)]
-        pub const fn set_i3c1_stop(&mut self, val: bool) {
+        pub const fn set_i3c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
     }
@@ -409,21 +409,21 @@ pub mod regs {
     impl core::fmt::Debug for Apb1fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb1fzr")
-                .field("tim2_stop", &self.tim2_stop())
-                .field("tim3_stop", &self.tim3_stop())
-                .field("tim6_stop", &self.tim6_stop())
-                .field("tim7_stop", &self.tim7_stop())
-                .field("tim9_stop", &self.tim9_stop())
-                .field("tim10_stop", &self.tim10_stop())
-                .field("tim11_stop", &self.tim11_stop())
-                .field("tim12_stop", &self.tim12_stop())
-                .field("tim13_stop", &self.tim13_stop())
-                .field("tim14_stop", &self.tim14_stop())
-                .field("wwdg_stop", &self.wwdg_stop())
-                .field("iwdg_stop", &self.iwdg_stop())
-                .field("i2c1_stop", &self.i2c1_stop())
-                .field("i2c2_stop", &self.i2c2_stop())
-                .field("i3c1_stop", &self.i3c1_stop())
+                .field("tim2", &self.tim2())
+                .field("tim3", &self.tim3())
+                .field("tim6", &self.tim6())
+                .field("tim7", &self.tim7())
+                .field("tim9", &self.tim9())
+                .field("tim10", &self.tim10())
+                .field("tim11", &self.tim11())
+                .field("tim12", &self.tim12())
+                .field("tim13", &self.tim13())
+                .field("tim14", &self.tim14())
+                .field("wwdg", &self.wwdg())
+                .field("iwdg", &self.iwdg())
+                .field("i2c1", &self.i2c1())
+                .field("i2c2", &self.i2c2())
+                .field("i3c1", &self.i3c1())
                 .finish()
         }
     }
@@ -432,22 +432,22 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1fzr {{ tim2_stop: {=bool:?}, tim3_stop: {=bool:?}, tim6_stop: {=bool:?}, tim7_stop: {=bool:?}, tim9_stop: {=bool:?}, tim10_stop: {=bool:?}, tim11_stop: {=bool:?}, tim12_stop: {=bool:?}, tim13_stop: {=bool:?}, tim14_stop: {=bool:?}, wwdg_stop: {=bool:?}, iwdg_stop: {=bool:?}, i2c1_stop: {=bool:?}, i2c2_stop: {=bool:?}, i3c1_stop: {=bool:?} }}",
-                self.tim2_stop(),
-                self.tim3_stop(),
-                self.tim6_stop(),
-                self.tim7_stop(),
-                self.tim9_stop(),
-                self.tim10_stop(),
-                self.tim11_stop(),
-                self.tim12_stop(),
-                self.tim13_stop(),
-                self.tim14_stop(),
-                self.wwdg_stop(),
-                self.iwdg_stop(),
-                self.i2c1_stop(),
-                self.i2c2_stop(),
-                self.i3c1_stop()
+                "Apb1fzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, tim9: {=bool:?}, tim10: {=bool:?}, tim11: {=bool:?}, tim12: {=bool:?}, tim13: {=bool:?}, tim14: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, i3c1: {=bool:?} }}",
+                self.tim2(),
+                self.tim3(),
+                self.tim6(),
+                self.tim7(),
+                self.tim9(),
+                self.tim10(),
+                self.tim11(),
+                self.tim12(),
+                self.tim13(),
+                self.tim14(),
+                self.wwdg(),
+                self.iwdg(),
+                self.i2c1(),
+                self.i2c2(),
+                self.i3c1()
             )
         }
     }
@@ -459,97 +459,97 @@ pub mod regs {
         #[doc = "HRTIM1 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn hrtim1_stop(&self) -> bool {
+        pub const fn hrtim1(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "HRTIM1 stop in debug."]
         #[inline(always)]
-        pub const fn set_hrtim1_stop(&mut self, val: bool) {
+        pub const fn set_hrtim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "TIM1 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim1_stop(&self) -> bool {
+        pub const fn tim1(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "TIM1 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim1_stop(&mut self, val: bool) {
+        pub const fn set_tim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "TIM8 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim8_stop(&self) -> bool {
+        pub const fn tim8(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
         #[doc = "TIM8 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim8_stop(&mut self, val: bool) {
+        pub const fn set_tim8(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
         #[doc = "TIM15 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim15_stop(&self) -> bool {
+        pub const fn tim15(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
         #[doc = "TIM15 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim15_stop(&mut self, val: bool) {
+        pub const fn set_tim15(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "TIM16 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim16_stop(&self) -> bool {
+        pub const fn tim16(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "TIM16 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim16_stop(&mut self, val: bool) {
+        pub const fn set_tim16(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "TIM17 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim17_stop(&self) -> bool {
+        pub const fn tim17(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
         #[doc = "TIM17 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim17_stop(&mut self, val: bool) {
+        pub const fn set_tim17(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "TIM4 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim4_stop(&self) -> bool {
+        pub const fn tim4(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
         #[doc = "TIM4 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim4_stop(&mut self, val: bool) {
+        pub const fn set_tim4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
         #[doc = "TIM5 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim5_stop(&self) -> bool {
+        pub const fn tim5(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
         #[doc = "TIM5 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim5_stop(&mut self, val: bool) {
+        pub const fn set_tim5(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
     }
@@ -563,14 +563,14 @@ pub mod regs {
     impl core::fmt::Debug for Apb2fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb2fzr")
-                .field("hrtim1_stop", &self.hrtim1_stop())
-                .field("tim1_stop", &self.tim1_stop())
-                .field("tim8_stop", &self.tim8_stop())
-                .field("tim15_stop", &self.tim15_stop())
-                .field("tim16_stop", &self.tim16_stop())
-                .field("tim17_stop", &self.tim17_stop())
-                .field("tim4_stop", &self.tim4_stop())
-                .field("tim5_stop", &self.tim5_stop())
+                .field("hrtim1", &self.hrtim1())
+                .field("tim1", &self.tim1())
+                .field("tim8", &self.tim8())
+                .field("tim15", &self.tim15())
+                .field("tim16", &self.tim16())
+                .field("tim17", &self.tim17())
+                .field("tim4", &self.tim4())
+                .field("tim5", &self.tim5())
                 .finish()
         }
     }
@@ -579,15 +579,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb2fzr {{ hrtim1_stop: {=bool:?}, tim1_stop: {=bool:?}, tim8_stop: {=bool:?}, tim15_stop: {=bool:?}, tim16_stop: {=bool:?}, tim17_stop: {=bool:?}, tim4_stop: {=bool:?}, tim5_stop: {=bool:?} }}",
-                self.hrtim1_stop(),
-                self.tim1_stop(),
-                self.tim8_stop(),
-                self.tim15_stop(),
-                self.tim16_stop(),
-                self.tim17_stop(),
-                self.tim4_stop(),
-                self.tim5_stop()
+                "Apb2fzr {{ hrtim1: {=bool:?}, tim1: {=bool:?}, tim8: {=bool:?}, tim15: {=bool:?}, tim16: {=bool:?}, tim17: {=bool:?}, tim4: {=bool:?}, tim5: {=bool:?} }}",
+                self.hrtim1(),
+                self.tim1(),
+                self.tim8(),
+                self.tim15(),
+                self.tim16(),
+                self.tim17(),
+                self.tim4(),
+                self.tim5()
             )
         }
     }
@@ -599,85 +599,85 @@ pub mod regs {
         #[doc = "TIM20 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim20_stop(&self) -> bool {
+        pub const fn tim20(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "TIM20 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim20_stop(&mut self, val: bool) {
+        pub const fn set_tim20(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "TIM26 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim26_stop(&self) -> bool {
+        pub const fn tim26(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "TIM26 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim26_stop(&mut self, val: bool) {
+        pub const fn set_tim26(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "TIM27 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn tim27_stop(&self) -> bool {
+        pub const fn tim27(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "TIM27 stop in debug."]
         #[inline(always)]
-        pub const fn set_tim27_stop(&mut self, val: bool) {
+        pub const fn set_tim27(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "I2C3 SMBUS timeout stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c3_stop(&self) -> bool {
+        pub const fn i2c3(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "I2C3 SMBUS timeout stop in debug."]
         #[inline(always)]
-        pub const fn set_i2c3_stop(&mut self, val: bool) {
+        pub const fn set_i2c3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "I2C4 SMBUS timeout stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c4_stop(&self) -> bool {
+        pub const fn i2c4(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "I2C4 SMBUS timeout stop in debug."]
         #[inline(always)]
-        pub const fn set_i2c4_stop(&mut self, val: bool) {
+        pub const fn set_i2c4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "LPTIM1 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim1_stop(&self) -> bool {
+        pub const fn lptim1(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "LPTIM1 stop in debug."]
         #[inline(always)]
-        pub const fn set_lptim1_stop(&mut self, val: bool) {
+        pub const fn set_lptim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "RTC stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn rtc_stop(&self) -> bool {
+        pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
         #[doc = "RTC stop in debug."]
         #[inline(always)]
-        pub const fn set_rtc_stop(&mut self, val: bool) {
+        pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
     }
@@ -691,13 +691,13 @@ pub mod regs {
     impl core::fmt::Debug for Apb3fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb3fzr")
-                .field("tim20_stop", &self.tim20_stop())
-                .field("tim26_stop", &self.tim26_stop())
-                .field("tim27_stop", &self.tim27_stop())
-                .field("i2c3_stop", &self.i2c3_stop())
-                .field("i2c4_stop", &self.i2c4_stop())
-                .field("lptim1_stop", &self.lptim1_stop())
-                .field("rtc_stop", &self.rtc_stop())
+                .field("tim20", &self.tim20())
+                .field("tim26", &self.tim26())
+                .field("tim27", &self.tim27())
+                .field("i2c3", &self.i2c3())
+                .field("i2c4", &self.i2c4())
+                .field("lptim1", &self.lptim1())
+                .field("rtc", &self.rtc())
                 .finish()
         }
     }
@@ -706,14 +706,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb3fzr {{ tim20_stop: {=bool:?}, tim26_stop: {=bool:?}, tim27_stop: {=bool:?}, i2c3_stop: {=bool:?}, i2c4_stop: {=bool:?}, lptim1_stop: {=bool:?}, rtc_stop: {=bool:?} }}",
-                self.tim20_stop(),
-                self.tim26_stop(),
-                self.tim27_stop(),
-                self.i2c3_stop(),
-                self.i2c4_stop(),
-                self.lptim1_stop(),
-                self.rtc_stop()
+                "Apb3fzr {{ tim20: {=bool:?}, tim26: {=bool:?}, tim27: {=bool:?}, i2c3: {=bool:?}, i2c4: {=bool:?}, lptim1: {=bool:?}, rtc: {=bool:?} }}",
+                self.tim20(),
+                self.tim26(),
+                self.tim27(),
+                self.i2c3(),
+                self.i2c4(),
+                self.lptim1(),
+                self.rtc()
             )
         }
     }
@@ -722,26 +722,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct AuthAck(pub u32);
     impl AuthAck {
-        #[doc = "Host to device acknowledge."]
+        #[doc = "Host to device acknowledge. Set by hardware when the host (debugger) writes a message in the AUTH_HOST register, reset automatically when the device (CPU) reads the message."]
         #[must_use]
         #[inline(always)]
         pub const fn host_ack(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Host to device acknowledge."]
+        #[doc = "Host to device acknowledge. Set by hardware when the host (debugger) writes a message in the AUTH_HOST register, reset automatically when the device (CPU) reads the message."]
         #[inline(always)]
         pub const fn set_host_ack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Device to host acknowledge."]
+        #[doc = "Device to host acknowledge. Set by hardware when the device (CPU) writes a message in the AUTH_DEVICE register, reset automatically when the host (debugger) reads the message."]
         #[must_use]
         #[inline(always)]
         pub const fn dev_ack(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Device to host acknowledge."]
+        #[doc = "Device to host acknowledge. Set by hardware when the device (CPU) writes a message in the AUTH_DEVICE register, reset automatically when the host (debugger) reads the message."]
         #[inline(always)]
         pub const fn set_dev_ack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -771,6 +771,78 @@ pub mod regs {
                 self.host_ack(),
                 self.dev_ack()
             )
+        }
+    }
+    #[doc = "DBGMCU debug authentication mailbox device register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthDevice(pub u32);
+    impl AuthDevice {
+        #[doc = "Device to debug host mailbox message. Written by the CPU, read-only for the debugger."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn message(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Device to debug host mailbox message. Written by the CPU, read-only for the debugger."]
+        #[inline(always)]
+        pub const fn set_message(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for AuthDevice {
+        #[inline(always)]
+        fn default() -> AuthDevice {
+            AuthDevice(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthDevice {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthDevice").field("message", &self.message()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthDevice {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "AuthDevice {{ message: {=u32:?} }}", self.message())
+        }
+    }
+    #[doc = "DBGMCU debug authentication mailbox host register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthHost(pub u32);
+    impl AuthHost {
+        #[doc = "Debug host to device mailbox message. Read-only for the CPU, written by the debugger."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn message(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Debug host to device mailbox message. Read-only for the CPU, written by the debugger."]
+        #[inline(always)]
+        pub const fn set_message(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for AuthHost {
+        #[inline(always)]
+        fn default() -> AuthHost {
+            AuthHost(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthHost {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthHost").field("message", &self.message()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthHost {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "AuthHost {{ message: {=u32:?} }}", self.message())
         }
     }
     #[doc = "DBGMCU CoreSight component identity register 0."]
@@ -947,25 +1019,25 @@ pub mod regs {
         #[doc = "Allows debug in Stop mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn stop(&self) -> bool {
+        pub const fn dbg_stop(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Allows debug in Stop mode."]
         #[inline(always)]
-        pub const fn set_stop(&mut self, val: bool) {
+        pub const fn set_dbg_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Allows debug in Standby mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn standby(&self) -> bool {
+        pub const fn dbg_standby(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Allows debug in Standby mode."]
         #[inline(always)]
-        pub const fn set_standby(&mut self, val: bool) {
+        pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Trace pin enable."]
@@ -995,26 +1067,26 @@ pub mod regs {
         #[doc = "Trace pin assignment."]
         #[must_use]
         #[inline(always)]
-        pub const fn trace_mode(&self) -> u8 {
+        pub const fn trace_mode(&self) -> super::vals::TraceMode {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::TraceMode::from_bits(val as u8)
         }
         #[doc = "Trace pin assignment."]
         #[inline(always)]
-        pub const fn set_trace_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_trace_mode(&mut self, val: super::vals::TraceMode) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
         #[doc = "Debug credentials reset type."]
         #[must_use]
         #[inline(always)]
-        pub const fn dcrt(&self) -> bool {
+        pub const fn dcrt(&self) -> super::vals::Dcrt {
             let val = (self.0 >> 16usize) & 0x01;
-            val != 0
+            super::vals::Dcrt::from_bits(val as u8)
         }
         #[doc = "Debug credentials reset type."]
         #[inline(always)]
-        pub const fn set_dcrt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        pub const fn set_dcrt(&mut self, val: super::vals::Dcrt) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
     }
     impl Default for Cr {
@@ -1027,8 +1099,8 @@ pub mod regs {
     impl core::fmt::Debug for Cr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr")
-                .field("stop", &self.stop())
-                .field("standby", &self.standby())
+                .field("dbg_stop", &self.dbg_stop())
+                .field("dbg_standby", &self.dbg_standby())
                 .field("trace_ioen", &self.trace_ioen())
                 .field("trace_en", &self.trace_en())
                 .field("trace_mode", &self.trace_mode())
@@ -1041,9 +1113,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ stop: {=bool:?}, standby: {=bool:?}, trace_ioen: {=bool:?}, trace_en: {=bool:?}, trace_mode: {=u8:?}, dcrt: {=bool:?} }}",
-                self.stop(),
-                self.standby(),
+                "Cr {{ dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_en: {=bool:?}, trace_mode: {:?}, dcrt: {:?} }}",
+                self.dbg_stop(),
+                self.dbg_standby(),
                 self.trace_ioen(),
                 self.trace_en(),
                 self.trace_mode(),
@@ -1471,6 +1543,76 @@ pub mod regs {
                 self.ap_present(),
                 self.ap_enabled()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dcrt {
+        #[doc = "System reset revokes the debug authentication credentials."]
+        SystemReset = 0x0,
+        #[doc = "Power reset revokes the debug authentication credentials."]
+        PowerReset = 0x01,
+    }
+    impl Dcrt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dcrt {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dcrt {
+        #[inline(always)]
+        fn from(val: u8) -> Dcrt {
+            Dcrt::from_bits(val)
+        }
+    }
+    impl From<Dcrt> for u8 {
+        #[inline(always)]
+        fn from(val: Dcrt) -> u8 {
+            Dcrt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum TraceMode {
+        #[doc = "TRACE pin assignment for asynchronous mode."]
+        Async = 0x0,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 1."]
+        Sync1 = 0x01,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 2."]
+        Sync2 = 0x02,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 4."]
+        Sync4 = 0x03,
+    }
+    impl TraceMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> TraceMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for TraceMode {
+        #[inline(always)]
+        fn from(val: u8) -> TraceMode {
+            TraceMode::from_bits(val)
+        }
+    }
+    impl From<TraceMode> for u8 {
+        #[inline(always)]
+        fn from(val: TraceMode) -> u8 {
+            TraceMode::to_bits(val)
         }
     }
 }

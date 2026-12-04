@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -40,8 +40,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "hr",
-                description: Some("digest registers."),
+                name: "hra",
+                description: Some("aliased digest registers."),
                 array: Some(Array::Regular(RegularArray { len: 5, stride: 4 })),
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -83,6 +83,17 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: None,
                 }),
             },
+            BlockItem {
+                name: "hr",
+                description: Some("digest registers."),
+                array: Some(Array::Regular(RegularArray { len: 5, stride: 4 })),
+                byte_offset: 0x310,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: None,
+                }),
+            },
         ],
     }],
     fieldsets: &[
@@ -114,7 +125,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Datatype"),
                 },
                 Field {
                     name: "mode",
@@ -122,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mode"),
                 },
                 Field {
                     name: "algo",
@@ -130,7 +141,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Algo"),
                 },
                 Field {
                     name: "nbw",
@@ -247,5 +258,67 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Algo",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Md5",
+                    description: Some("MD5."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Sha1",
+                    description: Some("SHA-1."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Datatype",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bit",
+                    description: Some("Bit swapping (bit-string data)."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Byte",
+                    description: Some("Byte swapping (8-bit data)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "HalfWord",
+                    description: Some("Half-word swapping (16-bit data)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No swapping (32-bit data)."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Mode",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Hash",
+                    description: Some("Hash mode."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Hmac",
+                    description: Some("HMAC mode."),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

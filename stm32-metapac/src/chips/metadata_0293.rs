@@ -3221,12 +3221,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
-                field: "RTCEN",
+                field: "RTCAPBEN",
             }),
             reset: None,
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
-                field: "RTCLPEN",
+                field: "RTCAPBLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {

@@ -24,6 +24,7 @@
         "name": "TDR",
         "description": "GFXTIM timers disable register.",
         "byte_offset": 12,
+        "access": "Write",
         "fieldset": "TDR"
       },
       {
@@ -48,12 +49,14 @@
         "name": "ISR",
         "description": "GFXTIM interrupt status register.",
         "byte_offset": 48,
+        "access": "Read",
         "fieldset": "ISR"
       },
       {
         "name": "ICR",
         "description": "GFXTIM interrupt clear register.",
         "byte_offset": 52,
+        "access": "Write",
         "fieldset": "ICR"
       },
       {
@@ -66,6 +69,7 @@
         "name": "TSR",
         "description": "GFXTIM timers status register.",
         "byte_offset": 60,
+        "access": "Read",
         "fieldset": "TSR"
       },
       {
@@ -84,6 +88,7 @@
         "name": "ATR",
         "description": "GFXTIM absolute time register.",
         "byte_offset": 80,
+        "access": "Read",
         "fieldset": "ATR"
       },
       {
@@ -105,45 +110,41 @@
         "fieldset": "AFCC1R"
       },
       {
-        "name": "ALCC1R",
-        "description": "GFXTIM absolute line counter compare 1 register.",
+        "name": "ALCCR",
+        "description": "GFXTIM absolute line counter compare x register.",
+        "array": {
+          "len": 2,
+          "stride": 4
+        },
         "byte_offset": 112,
-        "fieldset": "ALCC1R"
+        "fieldset": "ALCCR"
       },
       {
-        "name": "ALCC2R",
-        "description": "GFXTIM absolute line counter compare 2 register.",
-        "byte_offset": 116,
-        "fieldset": "ALCC2R"
-      },
-      {
-        "name": "RFC1R",
-        "description": "GFXTIM relative frame counter 1 register.",
+        "name": "RFCR",
+        "description": "GFXTIM relative frame counter x register.",
+        "array": {
+          "len": 2,
+          "stride": 8
+        },
         "byte_offset": 128,
-        "fieldset": "RFC1R"
+        "access": "Read",
+        "fieldset": "RFCR"
       },
       {
-        "name": "RFC1RR",
-        "description": "GFXTIM relative frame counter 1 reload register.",
+        "name": "RFCRR",
+        "description": "GFXTIM relative frame counter x reload register.",
+        "array": {
+          "len": 2,
+          "stride": 8
+        },
         "byte_offset": 132,
-        "fieldset": "RFC1RR"
-      },
-      {
-        "name": "RFC2R",
-        "description": "GFXTIM relative frame counter 2 register.",
-        "byte_offset": 136,
-        "fieldset": "RFC2R"
-      },
-      {
-        "name": "RFC2RR",
-        "description": "GFXTIM relative frame counter 2 reload register.",
-        "byte_offset": 140,
-        "fieldset": "RFC2RR"
+        "fieldset": "RFCRR"
       },
       {
         "name": "WDGCR",
         "description": "GFXTIM watchdog counter register.",
         "byte_offset": 160,
+        "access": "Read",
         "fieldset": "WDGCR"
       },
       {
@@ -182,23 +183,12 @@
       }
     ]
   },
-  "fieldset/ALCC1R": {
-    "description": "GFXTIM absolute line counter compare 1 register.",
+  "fieldset/ALCCR": {
+    "description": "GFXTIM absolute line counter compare x register.",
     "fields": [
       {
         "name": "LINE",
-        "description": "line number Compare value 1 for the absolute line counter.",
-        "bit_offset": 0,
-        "bit_size": 12
-      }
-    ]
-  },
-  "fieldset/ALCC2R": {
-    "description": "GFXTIM absolute line counter compare 2 register.",
-    "fields": [
-      {
-        "name": "LINE",
-        "description": "line number Compare value 2 for the absolute line counter.",
+        "description": "line number Compare value x for the absolute line counter.",
         "bit_offset": 0,
         "bit_size": 12
       }
@@ -209,7 +199,7 @@
     "fields": [
       {
         "name": "LINE",
-        "description": "line number Current value of the absolute line counter. Note: This field can only be written when the absolute frame counter is disabled.",
+        "description": "line number Current value of the absolute line counter. Note: This field can only be written when the absolute line counter is disabled.",
         "bit_offset": 0,
         "bit_size": 12
       }
@@ -226,7 +216,7 @@
       },
       {
         "name": "FRAME",
-        "description": "fame number Current value of the absolute frame counter.",
+        "description": "frame number Current value of the absolute frame counter.",
         "bit_offset": 12,
         "bit_size": 20
       }
@@ -283,7 +273,7 @@
       },
       {
         "name": "FCCHRS",
-        "description": "frame- -clock counter hardware reload source This field configures the hardware reload source for the frame- -clock counter.",
+        "description": "frame-clock counter hardware reload source This field configures the hardware reload source for the frame-clock counter.",
         "bit_offset": 28,
         "bit_size": 3,
         "enum": "FCCHRS"
@@ -331,28 +321,14 @@
     "description": "GFXTIM events control register.",
     "fields": [
       {
-        "name": "EV1EN",
-        "description": "event 1 enable This bit enables the complex event 1 generation.",
+        "name": "EVEN",
+        "description": "event x enable This bit enables the complex event x generation.",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "EV2EN",
-        "description": "event 2 enable This bit enables the complex event 2 generation.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "EV3EN",
-        "description": "event 3 enable This bit enables the complex event 3 generation.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "EV4EN",
-        "description": "event 4 enable This bit enables the complex event 4 generation.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       }
     ]
   },
@@ -360,60 +336,26 @@
     "description": "GFXTIM events selection register.",
     "fields": [
       {
-        "name": "LES1",
-        "description": "line-event selection 1 This field defines the line-event selection for complex event 1 generation. others: reserved.",
+        "name": "LES",
+        "description": "line-event selection x This field defines the line-event selection for complex event x generation.",
         "bit_offset": 0,
         "bit_size": 3,
-        "enum": "LES1"
+        "array": {
+          "len": 4,
+          "stride": 8
+        },
+        "enum": "LES"
       },
       {
-        "name": "FES1",
-        "description": "frame-event selection 1 This field defines the frame-event selection for complex event 1 generation. others: reserved.",
+        "name": "FES",
+        "description": "frame-event selection x This field defines the frame-event selection for complex event x generation.",
         "bit_offset": 4,
         "bit_size": 3,
-        "enum": "FES1"
-      },
-      {
-        "name": "LES2",
-        "description": "line-event selection 2 This field defines the line-event selection for complex event 2 generation. others: reserved.",
-        "bit_offset": 8,
-        "bit_size": 3,
-        "enum": "LES2"
-      },
-      {
-        "name": "FES2",
-        "description": "frame-event selection 2 This field defines the frame-event selection for complex event 2 generation. others: reserved.",
-        "bit_offset": 12,
-        "bit_size": 3,
-        "enum": "FES2"
-      },
-      {
-        "name": "LES3",
-        "description": "line-event selection 3 This field defines the line-event selection for complex event 3 generation. others: reserved.",
-        "bit_offset": 16,
-        "bit_size": 3,
-        "enum": "LES3"
-      },
-      {
-        "name": "FES3",
-        "description": "frame-event selection 3 This field defines the frame-event selection for complex event 3 generation. others: reserved.",
-        "bit_offset": 20,
-        "bit_size": 3,
-        "enum": "FES3"
-      },
-      {
-        "name": "LES4",
-        "description": "line-event selection 4 This field defines the line-event selection for complex event 4 generation. others: Reserved.",
-        "bit_offset": 24,
-        "bit_size": 3,
-        "enum": "LES4"
-      },
-      {
-        "name": "FES4",
-        "description": "frame-event selection 4 This field defines the frame-event selection for complex event 4 generation. others: reserved.",
-        "bit_offset": 28,
-        "bit_size": 3,
-        "enum": "FES4"
+        "array": {
+          "len": 4,
+          "stride": 8
+        },
+        "enum": "FES"
       }
     ]
   },
@@ -433,85 +375,67 @@
     "fields": [
       {
         "name": "CAFCOF",
-        "description": "clear absolute frame counter overflow flag This bit clears AFCOF in GXTIM_ISR.",
+        "description": "clear absolute frame counter overflow flag This bit clears AFCOF in GFXTIM_ISR.",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "CALCOF",
-        "description": "clear absolute line counter overflow flag This bit clears ALCOF in GXTIM_ISR.",
+        "description": "clear absolute line counter overflow flag This bit clears ALCOF in GFXTIM_ISR.",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "CTEF",
-        "description": "clear tearing-effect flag This bit clears TEF in GXTIM_ISR.",
+        "description": "clear tearing-effect flag This bit clears TEF in GFXTIM_ISR.",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
         "name": "CAFCC1F",
-        "description": "clear absolute frame counter compare 1 flag This bit clears AFCC1F in GXTIM_ISR.",
+        "description": "clear absolute frame counter compare 1 flag This bit clears AFCC1F in GFXTIM_ISR.",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
-        "name": "CALCC1F",
-        "description": "clear absolute line counter compare 1 flag This bit clears ALCC1F in GXTIM_ISR.",
+        "name": "CALCCF",
+        "description": "clear absolute line counter compare x flag This bit clears ALCCF[x] in GFXTIM_ISR.",
         "bit_offset": 8,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "CALCC2F",
-        "description": "clear absolute line counter compare 2 flag This bit clears ALCC2F in GXTIM_ISR.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "CRFC1RF",
-        "description": "clear relative frame counter 1 reload flag This bit clears RFC1RF in GXTIM_ISR.",
+        "name": "CRFCRF",
+        "description": "clear relative frame counter x reload flag This bit clears RFCRF[x] in GFXTIM_ISR.",
         "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "CRFC2RF",
-        "description": "clear relative frame counter 2 reload flag This bit clears RFC2RF in GXFXTIM_ISR.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "CEV1F",
-        "description": "clear event 1 flag This bit EV1F in GXFXTIM_ISR.",
+        "name": "CEVF",
+        "description": "clear event x flag This bit clears EVF[x] in GFXTIM_ISR.",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "CEV2F",
-        "description": "clear event 2 flag This bit clears EV2F in GXFXTIM_ISR.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "CEV3F",
-        "description": "clear event 3 flag This bit clears EV3F in GXFXTIM_ISR.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "CEV4F",
-        "description": "clear event 4 flag This bit clears EV4F in GXFXTIM_ISR.",
-        "bit_offset": 19,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "CWDGAF",
-        "description": "clear watchdog alarm flag This bit clears WDGAF in GXFXTIM_ISR.",
+        "description": "clear watchdog alarm flag This bit clears WDGAF in GFXTIM_ISR.",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "CWDGPF",
-        "description": "clear watchdog pre-alarm flag This bit clears WDGPF in GXFXTIM_ISR.",
+        "description": "clear watchdog pre-alarm flag This bit clears WDGPF in GFXTIM_ISR.",
         "bit_offset": 25,
         "bit_size": 1
       }
@@ -545,52 +469,34 @@
         "bit_size": 1
       },
       {
-        "name": "ALCC1IE",
-        "description": "absolute line counter compare 1 interrupt enable This bit enables the absolute line counter compare 1 interrupt generation.",
+        "name": "ALCCIE",
+        "description": "absolute line counter compare x interrupt enable This bit enables the absolute line counter compare x interrupt generation.",
         "bit_offset": 8,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "ALCC2IE",
-        "description": "absolute line counter compare 2 interrupt enable This bit enables the absolute line counter compare 2 interrupt generation.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "RFC1RIE",
-        "description": "relative frame counter 1 reload interrupt enable This bit enables the relative frame counter 1 reload interrupt generation.",
+        "name": "RFCRIE",
+        "description": "relative frame counter x reload interrupt enable This bit enables the relative frame counter x reload interrupt generation.",
         "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "RFC2RIE",
-        "description": "relative frame counter 2 reload interrupt enable This bit enables the relative frame counter 2 reload interrupt generation.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "EV1IE",
-        "description": "event 1 interrupt enable This bit enables the complex event 1 interrupt generation.",
+        "name": "EVIE",
+        "description": "event x interrupt enable This bit enables the complex event x interrupt generation.",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "EV2IE",
-        "description": "event 2 interrupt enable This bit enables the complex event 2 interrupt generation.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "EV3IE",
-        "description": "event 3 interrupt enable This bit enables the complex event 3 interrupt generation.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "EV4IE",
-        "description": "event 4 interrupt enable This bit enables the complex event 4 interrupt generation.",
-        "bit_offset": 19,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "WDGAIE",
@@ -634,52 +540,34 @@
         "bit_size": 1
       },
       {
-        "name": "ALCC1F",
-        "description": "absolute line counter compare 1 flag This bit indicates match on compare 1 of the absolute line counter.",
+        "name": "ALCCF",
+        "description": "absolute line counter compare x flag This bit indicates match on compare x of the absolute line counter.",
         "bit_offset": 8,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "ALCC2F",
-        "description": "absolute line counter compare 2 flag This bit indicates match on compare 2 of the absolute line counter.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "RFC1RF",
-        "description": "relative frame counter 1 reload flag This bit indicates relative frame counter 1 has been reloaded.",
+        "name": "RFCRF",
+        "description": "relative frame counter x reload flag This bit indicates relative frame counter x has been reloaded.",
         "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "RFC2RF",
-        "description": "relative frame counter 2 reload flag This bit indicates relative frame counter 2 has been reloaded.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "EV1F",
-        "description": "event 1 flag This bit indicates a complex event 1 occurred.",
+        "name": "EVF",
+        "description": "event x flag This bit indicates a complex event x occurred.",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "EV2F",
-        "description": "event 2 flag This bit indicates a complex event 2 occurred.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "EV3F",
-        "description": "event 3 flag This bit indicates a complex event 3 occurred.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "EV4F",
-        "description": "event 4 flag This bit indicates a complex event 4 occurred.",
-        "bit_offset": 19,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "WDGAF",
@@ -706,45 +594,23 @@
       }
     ]
   },
-  "fieldset/RFC1R": {
-    "description": "GFXTIM relative frame counter 1 register.",
+  "fieldset/RFCR": {
+    "description": "GFXTIM relative frame counter x register.",
     "fields": [
       {
         "name": "FRAME",
-        "description": "frame number Current value of the relative frame counter 1.",
+        "description": "frame number Current value of the relative frame counter x.",
         "bit_offset": 0,
         "bit_size": 12
       }
     ]
   },
-  "fieldset/RFC1RR": {
-    "description": "GFXTIM relative frame counter 1 reload register.",
+  "fieldset/RFCRR": {
+    "description": "GFXTIM relative frame counter x reload register.",
     "fields": [
       {
         "name": "FRAME",
-        "description": "frame reload value Reload value for the relative frame counter 1.",
-        "bit_offset": 0,
-        "bit_size": 12
-      }
-    ]
-  },
-  "fieldset/RFC2R": {
-    "description": "GFXTIM relative frame counter 2 register.",
-    "fields": [
-      {
-        "name": "FRAME",
-        "description": "frame number Current value of the relative frame counter 2.",
-        "bit_offset": 0,
-        "bit_size": 12
-      }
-    ]
-  },
-  "fieldset/RFC2RR": {
-    "description": "GFXTIM relative frame counter 2 reload register.",
-    "fields": [
-      {
-        "name": "FRAME",
-        "description": "frame reload value Reload value for the relative frame counter 2.",
+        "description": "frame reload value Reload value for the relative frame counter x.",
         "bit_offset": 0,
         "bit_size": 12
       }
@@ -778,40 +644,34 @@
         "bit_size": 1
       },
       {
-        "name": "RFC1EN",
-        "description": "relative frame counter 1 enable This bit enables the relative frame counter 1.",
+        "name": "RFCEN",
+        "description": "relative frame counter x enable This bit enables the relative frame counter x.",
         "bit_offset": 16,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 4
+        }
       },
       {
-        "name": "RFC1CM",
-        "description": "relative frame counter 1 continuous mode This bit enables the continuous mode of the relative frame counter 1.",
+        "name": "RFCCM",
+        "description": "relative frame counter x continuous mode This bit enables the continuous mode of the relative frame counter x.",
         "bit_offset": 17,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 4
+        }
       },
       {
-        "name": "FRFC1R",
-        "description": "force relative frame counter 1 reload This bit forces the reload of the relative frame counter 1.",
+        "name": "FRFCR",
+        "description": "force relative frame counter x reload This bit forces the reload of the relative frame counter x.",
         "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "RFC2EN",
-        "description": "relative frame counter 2 enable This bit enables the relative frame counter 2.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "RFC2CM",
-        "description": "relative frame counter 2 continuous mode This bit enables the continuous mode of the relative frame counter 2.",
-        "bit_offset": 21,
-        "bit_size": 1
-      },
-      {
-        "name": "FRFC2R",
-        "description": "force relative frame counter 2 reload This bit forces the reload of the relative frame counter 2.",
-        "bit_offset": 22,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 4
+        }
       }
     ]
   },
@@ -831,16 +691,14 @@
         "bit_size": 1
       },
       {
-        "name": "RFC1DIS",
-        "description": "relative frame counter 1 disable This bit disables the relative frame counter 1.",
+        "name": "RFCDIS",
+        "description": "relative frame counter x disable This bit disables the relative frame counter x.",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "RFC2DIS",
-        "description": "relative frame counter 2 disable This bit disables the relative frame counter 2.",
-        "bit_offset": 20,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 4
+        }
       }
     ]
   },
@@ -860,16 +718,14 @@
         "bit_size": 1
       },
       {
-        "name": "RFC1S",
-        "description": "relative frame counter 1 status This bit returns the status of the relative frame counter 1.",
+        "name": "RFCS",
+        "description": "relative frame counter x status This bit returns the status of the relative frame counter x.",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "RFC2S",
-        "description": "relative frame counter 2 status This bit returns the status of the relative frame counter 2.",
-        "bit_offset": 20,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 4
+        }
       }
     ]
   },
@@ -1004,7 +860,7 @@
       },
       {
         "name": "LineClockCounterUnderflow",
-        "description": "line- -clock counter underflow.",
+        "description": "line-clock counter underflow.",
         "value": 1
       },
       {
@@ -1084,97 +940,7 @@
       }
     ]
   },
-  "enum/FES1": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "NoFrameEvent",
-        "description": "no frame event.",
-        "value": 0
-      },
-      {
-        "name": "AbsoluteFrameCounterOverflow",
-        "description": "absolute frame counter overflow.",
-        "value": 1
-      },
-      {
-        "name": "AbsoluteFrameCounterCompare",
-        "description": "absolute frame counter compare.",
-        "value": 2
-      },
-      {
-        "name": "RelativeFrameCounter1Reload",
-        "description": "relative frame counter 1 reload.",
-        "value": 4
-      },
-      {
-        "name": "RelativeFrameCounter2Reload",
-        "description": "relative frame counter 2 reload.",
-        "value": 5
-      }
-    ]
-  },
-  "enum/FES2": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "NoFrameEvent",
-        "description": "no frame event.",
-        "value": 0
-      },
-      {
-        "name": "AbsoluteFrameCounterOverflow",
-        "description": "absolute frame counter overflow.",
-        "value": 1
-      },
-      {
-        "name": "AbsoluteFrameCounterCompare",
-        "description": "absolute frame counter compare.",
-        "value": 2
-      },
-      {
-        "name": "RelativeFrameCounter1Reload",
-        "description": "relative frame counter 1 reload.",
-        "value": 4
-      },
-      {
-        "name": "RelativeFrameCounter2Reload",
-        "description": "relative frame counter 2 reload.",
-        "value": 5
-      }
-    ]
-  },
-  "enum/FES3": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "NoFrameEvent",
-        "description": "no frame event.",
-        "value": 0
-      },
-      {
-        "name": "AbsoluteFrameCounterOverflow",
-        "description": "absolute frame counter overflow.",
-        "value": 1
-      },
-      {
-        "name": "AbsoluteFrameCounterCompare",
-        "description": "absolute frame counter compare.",
-        "value": 2
-      },
-      {
-        "name": "RelativeFrameCounter1Reload",
-        "description": "relative frame counter 1 reload.",
-        "value": 4
-      },
-      {
-        "name": "RelativeFrameCounter2Reload",
-        "description": "relative frame counter 2 reload.",
-        "value": 5
-      }
-    ]
-  },
-  "enum/FES4": {
+  "enum/FES": {
     "bit_size": 3,
     "variants": [
       {
@@ -1294,97 +1060,7 @@
       }
     ]
   },
-  "enum/LES1": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "NoLineEvent",
-        "description": "no line event.",
-        "value": 0
-      },
-      {
-        "name": "AbsoluteLineCounterOverflow",
-        "description": "absolute line counter overflow.",
-        "value": 1
-      },
-      {
-        "name": "TearingEffect",
-        "description": "tearing effect.",
-        "value": 2
-      },
-      {
-        "name": "AbsoluteLineCounter1Compare",
-        "description": "absolute line counter 1 compare.",
-        "value": 4
-      },
-      {
-        "name": "AbsoluteLineCounter2Compare",
-        "description": "absolute line counter 2 compare.",
-        "value": 5
-      }
-    ]
-  },
-  "enum/LES2": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "NoLineEvent",
-        "description": "no line event.",
-        "value": 0
-      },
-      {
-        "name": "AbsoluteLineCounterOverflow",
-        "description": "absolute line counter overflow.",
-        "value": 1
-      },
-      {
-        "name": "TearingEffect",
-        "description": "tearing effect.",
-        "value": 2
-      },
-      {
-        "name": "AbsoluteLineCounter1Compare",
-        "description": "absolute line counter 1 compare.",
-        "value": 4
-      },
-      {
-        "name": "AbsoluteLineCounter2Compare",
-        "description": "absolute line counter 2 compare.",
-        "value": 5
-      }
-    ]
-  },
-  "enum/LES3": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "NoLineEvent",
-        "description": "no line event.",
-        "value": 0
-      },
-      {
-        "name": "AbsoluteLineCounterOverflow",
-        "description": "absolute line counter overflow.",
-        "value": 1
-      },
-      {
-        "name": "TearingEffect",
-        "description": "tearing effect.",
-        "value": 2
-      },
-      {
-        "name": "AbsoluteLineCounter1Compare",
-        "description": "absolute line counter 1 compare.",
-        "value": 4
-      },
-      {
-        "name": "AbsoluteLineCounter2Compare",
-        "description": "absolute line counter 2 compare.",
-        "value": 5
-      }
-    ]
-  },
-  "enum/LES4": {
+  "enum/LES": {
     "bit_size": 3,
     "variants": [
       {

@@ -1,10 +1,10 @@
 {
   "block/EXTI": {
-    "description": "External interrupt/event controller",
+    "description": "Extended interrupts and event controller",
     "items": [
       {
         "name": "RTSR",
-        "description": "Rising Trigger selection register",
+        "description": "Rising trigger selection register. Index 1 (lines 32-63) not on STM32G031/G041/G051/G061 and STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 40
@@ -14,7 +14,7 @@
       },
       {
         "name": "FTSR",
-        "description": "Falling Trigger selection register",
+        "description": "Falling trigger selection register. Index 1 (lines 32-63) not on STM32G031/G041/G051/G061 and STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 40
@@ -24,7 +24,7 @@
       },
       {
         "name": "SWIER",
-        "description": "Software interrupt event register",
+        "description": "Software interrupt event register. Index 1 (lines 32-63) not on STM32G031/G041/G051/G061 and STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 40
@@ -34,7 +34,7 @@
       },
       {
         "name": "RPR",
-        "description": "Rising pending register",
+        "description": "Rising edge pending register. Index 1 (lines 32-63) not on STM32G031/G041/G051/G061 and STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 40
@@ -44,7 +44,7 @@
       },
       {
         "name": "FPR",
-        "description": "Falling pending register",
+        "description": "Falling edge pending register. Index 1 (lines 32-63) not on STM32G031/G041/G051/G061 and STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 40
@@ -54,7 +54,7 @@
       },
       {
         "name": "EXTICR",
-        "description": "Configuration register",
+        "description": "External interrupt selection register.",
         "array": {
           "len": 4,
           "stride": 4
@@ -64,7 +64,7 @@
       },
       {
         "name": "IMR",
-        "description": "Interrupt mask register",
+        "description": "CPU wake-up with interrupt mask register. Index 1 (lines 32-63) not on STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 16
@@ -74,7 +74,7 @@
       },
       {
         "name": "EMR",
-        "description": "Event mask register",
+        "description": "CPU wake-up with event mask register. Index 1 (lines 32-63) not on STM32G0x0.",
         "array": {
           "len": 2,
           "stride": 16
@@ -85,11 +85,11 @@
     ]
   },
   "fieldset/EXTICR": {
-    "description": "external interrupt configuration register 1",
+    "description": "External interrupt selection register.",
     "fields": [
       {
         "name": "EXTI",
-        "description": "EXTI configuration bits",
+        "description": "EXTI GPIO port selection.",
         "bit_offset": 0,
         "bit_size": 8,
         "array": {

@@ -44,7 +44,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cr",
-                    description: Some("This register is used to control the concerned channel."),
+                    description: Some("MDMA channel x control register"),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -55,7 +55,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "tcr",
-                    description: Some("This register is used to configure the concerned channel."),
+                    description: Some(
+                        "MDMA channel x transfer configuration register. In linked-list mode, at the end of a block (single or last block in repeated block transfer mode), this register is loaded from memory (from address given by current LAR[31:0] + 0x00).",
+                    ),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
@@ -191,7 +193,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "bndt",
-                    description: Some("block number of data to transfer."),
+                    description: Some("Block number of data bytes to transfer (0 up to 65536) in the current block."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 17,
                     array: None,
@@ -237,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "suv",
-                    description: Some("source adresse update value."),
+                    description: Some("source address update value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
                     array: None,
@@ -256,7 +258,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("This register is used to control the concerned channel."),
+            description: Some("MDMA channel x control register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -333,7 +335,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hex",
-                    description: Some("Half word Endianes exchange."),
+                    description: Some("Half-word endianness exchange."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -660,7 +662,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbus",
                     description: Some(
-                        "Destination BUS slect This bit is protected and can be written only if EN is 0.",
+                        "Destination bus select. This bit is protected and can be written only if EN is 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -672,13 +674,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Tcr",
             extends: None,
-            description: Some("This register is used to configure the concerned channel."),
+            description: Some("MDMA channel x transfer configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "sinc",
                     description: Some(
-                        "Source increment mode These bits are set and cleared by software. These bits are protected and can be written only if EN is 0 Note: When source is AHB (SBUS=1), SINC = 00 is forbidden. In Linked List Mode, at the end of a block (single or last block in repeated block transfer mode), this register will be loaded from memory (from address given by current LAR[31:0] + 0x00).",
+                        "Source increment mode These bits are set and cleared by software. These bits are protected and can be written only if EN is 0 Note: When source is AHB (SBUS=1), SINC = 00 is forbidden.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -749,7 +751,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tlen",
-                    description: Some("buffer transfer lengh."),
+                    description: Some("Buffer transfer length (number of bytes - 1)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 7,
                     array: None,
@@ -758,7 +760,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pke",
                     description: Some(
-                        "PacK Enable These bit is set and cleared by software. If the Source Size is smaller than the destination, it will be padded according to the PAM value. If the Source data size is larger than the destination one, it will be truncated. The alignment will be done according to the PAM[0] value. This bit is protected and can be written only if EN is 0.",
+                        "PacK Enable These bit is set and cleared by software. If the Source Size is smaller than the destination, it will be padded according to the PAM value. If the Source data size is larger than the destination one, it will be truncated. The alignment will be done according to the PAM[1:0] value. When set, the source data is packed/unpacked into the destination data size; all data are right aligned, in little-endian mode. This bit is protected and can be written only if EN is 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -817,37 +819,37 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Incr128",
                     description: Some("Incremental burst of 128 beats"),
-                    value: 6,
+                    value: 7,
                 },
                 EnumVariant {
                     name: "Incr16",
                     description: Some("Incremental burst of 16 beats"),
-                    value: 3,
+                    value: 4,
                 },
                 EnumVariant {
-                    name: "Incr256",
-                    description: Some("Incremental burst of 256 beats"),
-                    value: 7,
+                    name: "Incr2",
+                    description: Some("Incremental burst of 2 beats"),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "Incr32",
                     description: Some("Incremental burst of 32 beats"),
-                    value: 4,
+                    value: 5,
                 },
                 EnumVariant {
                     name: "Incr4",
                     description: Some("Incremental burst of 4 beats"),
-                    value: 1,
+                    value: 2,
                 },
                 EnumVariant {
                     name: "Incr64",
                     description: Some("Incremental burst of 64 beats"),
-                    value: 5,
+                    value: 6,
                 },
                 EnumVariant {
                     name: "Incr8",
                     description: Some("Incremental burst of 8 beats"),
-                    value: 2,
+                    value: 3,
                 },
                 EnumVariant {
                     name: "Single",
@@ -892,11 +894,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Increment",
                     description: Some("Address pointer is incremented after each data transfer"),
                     value: 2,
-                },
-                EnumVariant {
-                    name: "Reserved",
-                    description: Some("Reserved"),
-                    value: 1,
                 },
             ],
         },

@@ -112,12 +112,14 @@
         "name": "ODISR",
         "description": "High Resolution Timer: Output Disable Register",
         "byte_offset": 920,
+        "access": "Write",
         "fieldset": "HRTIM_ODISR"
       },
       {
         "name": "ODSR",
         "description": "High Resolution Timer: Output Disable Status Register",
         "byte_offset": 924,
+        "access": "Read",
         "fieldset": "HRTIM_ODSR"
       },
       {
@@ -188,7 +190,7 @@
       },
       {
         "name": "DLLCR",
-        "description": "High Resolution Timer: DLL Control Register",
+        "description": "High Resolution Timer: DLL Control Register (not available on STM32H7)",
         "byte_offset": 972,
         "fieldset": "HRTIM_DLLCR"
       },
@@ -201,7 +203,7 @@
       {
         "name": "FLTINR2",
         "description": "High Resolution Timer: Fault Input Register 2",
-        "byte_offset": 976,
+        "byte_offset": 980,
         "fieldset": "HRTIM_FLTINR2"
       },
       {
@@ -340,7 +342,7 @@
           ]
         },
         "byte_offset": 64,
-        "fieldset": "TIMXRSTR"
+        "fieldset": "TIMXSETR"
       },
       {
         "name": "EEF",
@@ -393,11 +395,11 @@
     ]
   },
   "fieldset/HRTIM_ADC1R": {
-    "description": "High Resolution Timer: ADC Trigger 1 Register",
+    "description": "High Resolution Timer: ADC Trigger 1 and 3 Register",
     "fields": [
       {
         "name": "ADCMC",
-        "description": "ADC trigger X on Master Compare Y",
+        "description": "ADC trigger 1/3 on master compare X",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -407,13 +409,13 @@
       },
       {
         "name": "ADCMPER",
-        "description": "ADC trigger X on Master Period",
+        "description": "ADC trigger 1/3 on master period",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "ADCEEV",
-        "description": "ADC trigger X on External Event Y",
+        "description": "ADC trigger 1/3 on external event X+1 (X = 0..4)",
         "bit_offset": 5,
         "bit_size": 1,
         "array": {
@@ -422,85 +424,145 @@
         }
       },
       {
-        "name": "ADCTC2",
-        "description": "ADC trigger X on Timer Y Compare 2",
+        "name": "ADCTAC2",
+        "description": "ADC trigger 1/3 on timer A compare 2",
         "bit_offset": 10,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            5,
-            10,
-            14,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTC3",
-        "description": "ADC trigger X on Timer Y Compare 3",
+        "name": "ADCTAC3",
+        "description": "ADC trigger 1/3 on timer A compare 3",
         "bit_offset": 11,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            5,
-            10,
-            14,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTC4",
-        "description": "ADC trigger X on Timer Y Compare 3",
+        "name": "ADCTAC4",
+        "description": "ADC trigger 1/3 on timer A compare 4",
         "bit_offset": 12,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            5,
-            10,
-            14,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTPER",
-        "description": "ADC trigger X on Timer Y Period",
+        "name": "ADCTAPER",
+        "description": "ADC trigger 1/3 on timer A period",
         "bit_offset": 13,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            5,
-            10,
-            14,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTRST",
-        "description": "ADC trigger X on Timer Y Reset",
+        "name": "ADCTARST",
+        "description": "ADC trigger 1/3 on timer A reset and counter roll-over",
         "bit_offset": 14,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            5
-          ]
-        }
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBC2",
+        "description": "ADC trigger 1/3 on timer B compare 2",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBC3",
+        "description": "ADC trigger 1/3 on timer B compare 3",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBC4",
+        "description": "ADC trigger 1/3 on timer B compare 4",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBPER",
+        "description": "ADC trigger 1/3 on timer B period",
+        "bit_offset": 18,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBRST",
+        "description": "ADC trigger 1/3 on timer B reset and counter roll-over",
+        "bit_offset": 19,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCC2",
+        "description": "ADC trigger 1/3 on timer C compare 2",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCC3",
+        "description": "ADC trigger 1/3 on timer C compare 3",
+        "bit_offset": 21,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCC4",
+        "description": "ADC trigger 1/3 on timer C compare 4",
+        "bit_offset": 22,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCPER",
+        "description": "ADC trigger 1/3 on timer C period",
+        "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDC2",
+        "description": "ADC trigger 1/3 on timer D compare 2",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDC3",
+        "description": "ADC trigger 1/3 on timer D compare 3",
+        "bit_offset": 25,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDC4",
+        "description": "ADC trigger 1/3 on timer D compare 4",
+        "bit_offset": 26,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDPER",
+        "description": "ADC trigger 1/3 on timer D period",
+        "bit_offset": 27,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEC2",
+        "description": "ADC trigger 1/3 on timer E compare 2",
+        "bit_offset": 28,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEC3",
+        "description": "ADC trigger 1/3 on timer E compare 3",
+        "bit_offset": 29,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEC4",
+        "description": "ADC trigger 1/3 on timer E compare 4",
+        "bit_offset": 30,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEPER",
+        "description": "ADC trigger 1/3 on timer E period",
+        "bit_offset": 31,
+        "bit_size": 1
       }
     ]
   },
   "fieldset/HRTIM_ADC2R": {
-    "description": "High Resolution Timer: ADC Trigger 2 Register",
+    "description": "High Resolution Timer: ADC Trigger 2 and 4 Register",
     "fields": [
       {
         "name": "ADCMC",
-        "description": "ADC trigger X on Master Compare Y",
+        "description": "ADC trigger 2/4 on master compare X",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -510,13 +572,13 @@
       },
       {
         "name": "ADCMPER",
-        "description": "ADC trigger X on Master Period",
+        "description": "ADC trigger 2/4 on master period",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "ADCEEV",
-        "description": "ADC trigger X on External Event Y",
+        "description": "ADC trigger 2/4 on external event X+6 (X = 0..4)",
         "bit_offset": 5,
         "bit_size": 1,
         "array": {
@@ -525,76 +587,136 @@
         }
       },
       {
-        "name": "ADCTC2",
-        "description": "ADC trigger X on Timer Y Compare 2",
+        "name": "ADCTAC2",
+        "description": "ADC trigger 2/4 on timer A compare 2",
         "bit_offset": 10,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            13,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTC3",
-        "description": "ADC trigger X on Timer Y Compare 3",
+        "name": "ADCTAC3",
+        "description": "ADC trigger 2/4 on timer A compare 3",
         "bit_offset": 11,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            13,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTC4",
-        "description": "ADC trigger X on Timer Y Compare 3",
+        "name": "ADCTAC4",
+        "description": "ADC trigger 2/4 on timer A compare 4",
         "bit_offset": 12,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            13,
-            18
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTPER",
-        "description": "ADC trigger X on Timer Y Period",
+        "name": "ADCTAPER",
+        "description": "ADC trigger 2/4 on timer A period",
         "bit_offset": 13,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            13
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "ADCTRST",
-        "description": "ADC trigger X on Timer Y Reset",
+        "name": "ADCTBC2",
+        "description": "ADC trigger 2/4 on timer B compare 2",
+        "bit_offset": 14,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBC3",
+        "description": "ADC trigger 2/4 on timer B compare 3",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBC4",
+        "description": "ADC trigger 2/4 on timer B compare 4",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTBPER",
+        "description": "ADC trigger 2/4 on timer B period",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCC2",
+        "description": "ADC trigger 2/4 on timer C compare 2",
+        "bit_offset": 18,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCC3",
+        "description": "ADC trigger 2/4 on timer C compare 3",
+        "bit_offset": 19,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCC4",
+        "description": "ADC trigger 2/4 on timer C compare 4",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCPER",
+        "description": "ADC trigger 2/4 on timer C period",
+        "bit_offset": 21,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTCRST",
+        "description": "ADC trigger 2/4 on timer C reset and counter roll-over",
         "bit_offset": 22,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            5,
-            9
-          ]
-        }
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDC2",
+        "description": "ADC trigger 2/4 on timer D compare 2",
+        "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDC3",
+        "description": "ADC trigger 2/4 on timer D compare 3",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDC4",
+        "description": "ADC trigger 2/4 on timer D compare 4",
+        "bit_offset": 25,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDPER",
+        "description": "ADC trigger 2/4 on timer D period",
+        "bit_offset": 26,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTDRST",
+        "description": "ADC trigger 2/4 on timer D reset and counter roll-over",
+        "bit_offset": 27,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEC2",
+        "description": "ADC trigger 2/4 on timer E compare 2",
+        "bit_offset": 28,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEC3",
+        "description": "ADC trigger 2/4 on timer E compare 3",
+        "bit_offset": 29,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTEC4",
+        "description": "ADC trigger 2/4 on timer E compare 4",
+        "bit_offset": 30,
+        "bit_size": 1
+      },
+      {
+        "name": "ADCTERST",
+        "description": "ADC trigger 2/4 on timer E reset and counter roll-over",
+        "bit_offset": 31,
+        "bit_size": 1
       }
     ]
   },
@@ -605,7 +727,7 @@
         "name": "BDMADR",
         "description": "Burst DMA Data register",
         "bit_offset": 0,
-        "bit_size": 31
+        "bit_size": 32
       }
     ]
   },
@@ -661,7 +783,7 @@
     ]
   },
   "fieldset/HRTIM_BDTUPR": {
-    "description": "High Resolution Timer: Burst DMA Master timer update Register",
+    "description": "High Resolution Timer: Burst DMA Timer X update Register",
     "fields": [
       {
         "name": "CR",
@@ -708,6 +830,72 @@
           "len": 4,
           "stride": 1
         }
+      },
+      {
+        "name": "TIMDTR",
+        "description": "DTxR register update enable",
+        "bit_offset": 10,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMSET1R",
+        "description": "SET1xR register update enable",
+        "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMRST1R",
+        "description": "RST1xR register update enable",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMSET2R",
+        "description": "SET2xR register update enable",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMRST2R",
+        "description": "RST2xR register update enable",
+        "bit_offset": 14,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMEEFR1",
+        "description": "EEFxR1 register update enable",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMEEFR2",
+        "description": "EEFxR2 register update enable",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMRSTR",
+        "description": "RSTxR register update enable",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMCHPR",
+        "description": "CHPxR register update enable",
+        "bit_offset": 18,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMOUTR",
+        "description": "OUTxR register update enable",
+        "bit_offset": 19,
+        "bit_size": 1
+      },
+      {
+        "name": "TIMFLTR",
+        "description": "FLTxR register update enable",
+        "bit_offset": 20,
+        "bit_size": 1
       }
     ]
   },
@@ -741,13 +929,15 @@
         "name": "BMCLK",
         "description": "Burst Mode Clock source",
         "bit_offset": 2,
-        "bit_size": 3
+        "bit_size": 4,
+        "enum": "BMCLK"
       },
       {
         "name": "BMPRSC",
         "description": "Burst Mode Prescaler",
         "bit_offset": 6,
-        "bit_size": 3
+        "bit_size": 4,
+        "enum": "BMPRSC"
       },
       {
         "name": "BMPREN",
@@ -773,6 +963,7 @@
       },
       {
         "name": "BMSTAT",
+        "description": "Burst Mode Status",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -821,64 +1012,154 @@
         }
       },
       {
-        "name": "TRST",
-        "description": "Timer X reset or roll-over",
+        "name": "TARST",
+        "description": "Timer A reset or roll-over",
         "bit_offset": 7,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            12,
-            16
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "TREP",
-        "description": "Timer X repetition",
+        "name": "TAREP",
+        "description": "Timer A repetition",
         "bit_offset": 8,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            12,
-            16
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "TCMP1",
-        "description": "Timer X compare 1 event",
+        "name": "TACMP1",
+        "description": "Timer A compare 1 event",
         "bit_offset": 9,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            12,
-            16
-          ]
-        }
+        "bit_size": 1
       },
       {
-        "name": "TCMP2",
-        "description": "Timer X compare 2 event",
+        "name": "TACMP2",
+        "description": "Timer A compare 2 event",
         "bit_offset": 10,
-        "bit_size": 1,
-        "array": {
-          "offsets": [
-            0,
-            4,
-            8,
-            12,
-            16
-          ]
-        }
+        "bit_size": 1
+      },
+      {
+        "name": "TBRST",
+        "description": "Timer B reset or roll-over",
+        "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
+        "name": "TBREP",
+        "description": "Timer B repetition",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "TBCMP1",
+        "description": "Timer B compare 1 event",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
+        "name": "TBCMP2",
+        "description": "Timer B compare 2 event",
+        "bit_offset": 14,
+        "bit_size": 1
+      },
+      {
+        "name": "TCRST",
+        "description": "Timer C reset or roll-over",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
+        "name": "TCREP",
+        "description": "Timer C repetition",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "TCCMP1",
+        "description": "Timer C compare 1 event",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "TCCMP2",
+        "description": "Timer C compare 2 event",
+        "bit_offset": 18,
+        "bit_size": 1
+      },
+      {
+        "name": "TDRST",
+        "description": "Timer D reset or roll-over",
+        "bit_offset": 19,
+        "bit_size": 1
+      },
+      {
+        "name": "TDREP",
+        "description": "Timer D repetition",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
+        "name": "TDCMP1",
+        "description": "Timer D compare 1 event",
+        "bit_offset": 21,
+        "bit_size": 1
+      },
+      {
+        "name": "TDCMP2",
+        "description": "Timer D compare 2 event",
+        "bit_offset": 22,
+        "bit_size": 1
+      },
+      {
+        "name": "TERST",
+        "description": "Timer E reset or roll-over",
+        "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "TEREP",
+        "description": "Timer E repetition",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "TECMP1",
+        "description": "Timer E compare 1 event",
+        "bit_offset": 25,
+        "bit_size": 1
+      },
+      {
+        "name": "TECMP2",
+        "description": "Timer E compare 2 event",
+        "bit_offset": 26,
+        "bit_size": 1
+      },
+      {
+        "name": "TAEEV7",
+        "description": "Timer A period following external event 7",
+        "bit_offset": 27,
+        "bit_size": 1
+      },
+      {
+        "name": "TDEEV8",
+        "description": "Timer D period following external event 8",
+        "bit_offset": 28,
+        "bit_size": 1
+      },
+      {
+        "name": "EEV7",
+        "description": "External event 7 (TIMA filters applied)",
+        "bit_offset": 29,
+        "bit_size": 1
+      },
+      {
+        "name": "EEV8",
+        "description": "External event 8 (TIMD filters applied)",
+        "bit_offset": 30,
+        "bit_size": 1
+      },
+      {
+        "name": "OCHPEV",
+        "description": "On-chip event",
+        "bit_offset": 31,
+        "bit_size": 1
       }
     ]
   },
@@ -908,8 +1189,9 @@
         "bit_size": 3,
         "array": {
           "len": 4,
-          "stride": 2
-        }
+          "stride": 3
+        },
+        "enum": "ADUSRC"
       }
     ]
   },
@@ -969,7 +1251,8 @@
         "name": "CALRTE",
         "description": "DLL Calibration Rate",
         "bit_offset": 2,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "CALRTE"
       }
     ]
   },
@@ -1019,13 +1302,14 @@
             18,
             24
           ]
-        }
+        },
+        "enum": "EESNS"
       },
       {
         "name": "EEFAST",
         "description": "External Event X Fast Mode",
         "bit_offset": 5,
-        "bit_size": 2,
+        "bit_size": 1,
         "array": {
           "offsets": [
             0,
@@ -1084,18 +1368,19 @@
             18,
             24
           ]
-        }
+        },
+        "enum": "EESNS"
       }
     ]
   },
   "fieldset/HRTIM_EECR3": {
-    "description": "High Resolution Timer: External Events Control Register 2",
+    "description": "High Resolution Timer: External Events Control Register 3",
     "fields": [
       {
         "name": "EEF",
         "description": "External Event X filter",
         "bit_offset": 0,
-        "bit_size": 3,
+        "bit_size": 4,
         "array": {
           "offsets": [
             0,
@@ -1104,13 +1389,15 @@
             18,
             24
           ]
-        }
+        },
+        "enum": "FILTER"
       },
       {
         "name": "EEVSD",
         "description": "External Event Sampling Clock Division",
         "bit_offset": 30,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "SAMPLINGDIV"
       }
     ]
   },
@@ -1171,7 +1458,8 @@
             16,
             24
           ]
-        }
+        },
+        "enum": "FILTER"
       },
       {
         "name": "FLTLCK",
@@ -1234,7 +1522,8 @@
           "offsets": [
             0
           ]
-        }
+        },
+        "enum": "FILTER"
       },
       {
         "name": "FLTLCK",
@@ -1251,7 +1540,8 @@
         "name": "FLTSD",
         "description": "Fault Sampling clock division",
         "bit_offset": 24,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "SAMPLINGDIV"
       }
     ]
   },
@@ -1276,7 +1566,7 @@
       },
       {
         "name": "DLLRDY",
-        "description": "DLL Ready Interrupt Flag Clear",
+        "description": "DLL Ready Interrupt Flag Clear (not available on STM32H7)",
         "bit_offset": 16,
         "bit_size": 1
       },
@@ -1309,7 +1599,7 @@
       },
       {
         "name": "DLLRDY",
-        "description": "DLL Ready Interrupt Flag Enable",
+        "description": "DLL Ready Interrupt Flag Enable (not available on STM32H7)",
         "bit_offset": 16,
         "bit_size": 1
       },
@@ -1342,7 +1632,7 @@
       },
       {
         "name": "DLLRDY",
-        "description": "DLL Ready Interrupt Flag",
+        "description": "DLL Ready Interrupt Flag (not available on STM32H7)",
         "bit_offset": 16,
         "bit_size": 1
       },
@@ -1486,7 +1776,7 @@
     "fields": [
       {
         "name": "CKPSC",
-        "description": "HRTIM Master Clock prescaler",
+        "description": "Master Clock prescaler (STM32H7: values 0..4 reserved, ratio is 2^(CKPSC-5))",
         "bit_offset": 0,
         "bit_size": 3
       },
@@ -1559,7 +1849,7 @@
       },
       {
         "name": "DACSYNC",
-        "description": "AC Synchronization",
+        "description": "DAC Synchronization",
         "bit_offset": 25,
         "bit_size": 2,
         "enum": "DACSYNC"
@@ -1735,7 +2025,7 @@
     ]
   },
   "fieldset/TIMXCCR": {
-    "description": "Timerx Capture 2 Control Register",
+    "description": "Timerx Capture X Control Register",
     "fields": [
       {
         "name": "SWCPT",
@@ -1760,20 +2050,42 @@
         }
       },
       {
+        "name": "TWSET",
+        "description": "Timer A output 1 set (reserved in timer A)",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "TWRST",
+        "description": "Timer A output 1 reset (reserved in timer A)",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
+        "name": "TWCMP",
+        "description": "Timer A compare X (reserved in timer A)",
+        "bit_offset": 14,
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
+      },
+      {
         "name": "TXSET",
-        "description": "Timer X output Set",
+        "description": "Timer B output 1 set (reserved in timer B)",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "TXRST",
-        "description": "Timer X output Reset",
+        "description": "Timer B output 1 reset (reserved in timer B)",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "TXCMP",
-        "description": "Timer X Compare X",
+        "description": "Timer B compare X (reserved in timer B)",
         "bit_offset": 18,
         "bit_size": 1,
         "array": {
@@ -1783,19 +2095,19 @@
       },
       {
         "name": "TYSET",
-        "description": "Timer Y output Set",
+        "description": "Timer C output 1 set (reserved in timer C)",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "TYRST",
-        "description": "Timer Y output Reset",
+        "description": "Timer C output 1 reset (reserved in timer C)",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
         "name": "TYCMP",
-        "description": "Timer Y Compare X",
+        "description": "Timer C compare X (reserved in timer C)",
         "bit_offset": 22,
         "bit_size": 1,
         "array": {
@@ -1805,19 +2117,19 @@
       },
       {
         "name": "TZSET",
-        "description": "Timer Z output Set",
+        "description": "Timer D output 1 set (reserved in timer D)",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "TZRST",
-        "description": "Timer Z output Reset",
+        "description": "Timer D output 1 reset (reserved in timer D)",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
         "name": "TZCMP",
-        "description": "Timer Z Compare X",
+        "description": "Timer D compare X (reserved in timer D)",
         "bit_offset": 26,
         "bit_size": 1,
         "array": {
@@ -1827,19 +2139,19 @@
       },
       {
         "name": "TTSET",
-        "description": "Timer T output Set",
+        "description": "Timer E output 1 set (reserved in timer E)",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
         "name": "TTRST",
-        "description": "Timer T output Reset",
+        "description": "Timer E output 1 reset (reserved in timer E)",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
         "name": "TTCMP",
-        "description": "Timer T Compare X",
+        "description": "Timer E compare X (reserved in timer E)",
         "bit_offset": 30,
         "bit_size": 1,
         "array": {
@@ -1927,7 +2239,7 @@
     "fields": [
       {
         "name": "CKPSC",
-        "description": "HRTIM Timer x Clock prescaler",
+        "description": "HRTIM Timer x Clock prescaler (STM32H7: values 0..4 reserved, ratio is 2^(CKPSC-5))",
         "bit_offset": 0,
         "bit_size": 3
       },
@@ -2011,7 +2323,7 @@
       },
       {
         "name": "DACSYNC",
-        "description": "AC Synchronization",
+        "description": "DAC Synchronization",
         "bit_offset": 25,
         "bit_size": 2,
         "enum": "DACSYNC"
@@ -2465,7 +2777,7 @@
     "fields": [
       {
         "name": "POL",
-        "description": "Output 1 polarity",
+        "description": "Output X polarity",
         "bit_offset": 1,
         "bit_size": 1,
         "array": {
@@ -2591,7 +2903,7 @@
       },
       {
         "name": "CMP",
-        "description": "Timer X compare X reset",
+        "description": "Timer X compare 2 (index 0) / compare 4 (index 1) reset",
         "bit_offset": 2,
         "bit_size": 1,
         "array": {
@@ -2669,18 +2981,18 @@
       }
     ]
   },
-  "fieldset/TIMXRSTR": {
-    "description": "Timerx OutputX Reset Register",
+  "fieldset/TIMXSETR": {
+    "description": "Timerx OutputX Set/Reset Register",
     "fields": [
       {
-        "name": "SRT",
-        "description": "Software Reset trigger",
+        "name": "ST",
+        "description": "Software trigger",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "RESYNC",
-        "description": "Timer X resynchronizaton",
+        "description": "Timer X resynchronization",
         "bit_offset": 1,
         "bit_size": 1
       },
@@ -2744,78 +3056,186 @@
       }
     ]
   },
-  "fieldset/TIMXSETR": {
-    "description": "Timerx OutputX Set Register",
-    "fields": [
+  "enum/ADUSRC": {
+    "description": "ADC trigger update source",
+    "bit_size": 3,
+    "variants": [
       {
-        "name": "SST",
-        "description": "Software Set trigger",
-        "bit_offset": 0,
-        "bit_size": 1
+        "name": "MASTER",
+        "description": "Master timer",
+        "value": 0
       },
       {
-        "name": "RESYNC",
-        "description": "Timer X resynchronizaton",
-        "bit_offset": 1,
-        "bit_size": 1
+        "name": "TIMER_A",
+        "description": "Timer A",
+        "value": 1
       },
       {
-        "name": "PER",
-        "description": "Timer X Period",
-        "bit_offset": 2,
-        "bit_size": 1
+        "name": "TIMER_B",
+        "description": "Timer B",
+        "value": 2
       },
       {
-        "name": "CMP",
-        "description": "Timer X compare X",
-        "bit_offset": 3,
-        "bit_size": 1,
-        "array": {
-          "len": 4,
-          "stride": 1
-        }
+        "name": "TIMER_C",
+        "description": "Timer C",
+        "value": 3
       },
       {
-        "name": "MSTPER",
-        "description": "Master Period",
-        "bit_offset": 7,
-        "bit_size": 1
+        "name": "TIMER_D",
+        "description": "Timer D",
+        "value": 4
       },
       {
-        "name": "MSTCMP",
-        "description": "Master Compare X",
-        "bit_offset": 8,
-        "bit_size": 1,
-        "array": {
-          "len": 4,
-          "stride": 1
-        }
+        "name": "TIMER_E",
+        "description": "Timer E",
+        "value": 5
+      }
+    ]
+  },
+  "enum/BMCLK": {
+    "description": "Burst mode clock source",
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "MASTER",
+        "description": "Master timer counter reset/roll-over",
+        "value": 0
       },
       {
-        "name": "TIMEVNT",
-        "description": "Timer Event X",
-        "bit_offset": 12,
-        "bit_size": 1,
-        "array": {
-          "len": 9,
-          "stride": 1
-        }
+        "name": "TIMER_A",
+        "description": "Timer A counter reset/roll-over",
+        "value": 1
       },
       {
-        "name": "EXTEVNT",
-        "description": "External Event X",
-        "bit_offset": 21,
-        "bit_size": 1,
-        "array": {
-          "len": 10,
-          "stride": 1
-        }
+        "name": "TIMER_B",
+        "description": "Timer B counter reset/roll-over",
+        "value": 2
       },
       {
-        "name": "UPDATE",
-        "description": "Registers update (transfer preload to active)",
-        "bit_offset": 31,
-        "bit_size": 1
+        "name": "TIMER_C",
+        "description": "Timer C counter reset/roll-over",
+        "value": 3
+      },
+      {
+        "name": "TIMER_D",
+        "description": "Timer D counter reset/roll-over",
+        "value": 4
+      },
+      {
+        "name": "TIMER_E",
+        "description": "Timer E counter reset/roll-over",
+        "value": 5
+      },
+      {
+        "name": "ON_CHIP_EVENT1",
+        "description": "On-chip event 1 (hrtim_bm_ck1), acting as a burst mode counter clock",
+        "value": 6
+      },
+      {
+        "name": "ON_CHIP_EVENT2",
+        "description": "On-chip event 2 (hrtim_bm_ck2), acting as a burst mode counter clock",
+        "value": 7
+      },
+      {
+        "name": "ON_CHIP_EVENT3",
+        "description": "On-chip event 3 (hrtim_bm_ck3), acting as a burst mode counter clock",
+        "value": 8
+      },
+      {
+        "name": "ON_CHIP_EVENT4",
+        "description": "On-chip event 4 (hrtim_bm_ck4), acting as a burst mode counter clock",
+        "value": 9
+      },
+      {
+        "name": "PRESCALED",
+        "description": "Prescaled f_HRTIM clock (as per BMPRSC setting)",
+        "value": 10
+      }
+    ]
+  },
+  "enum/BMPRSC": {
+    "description": "Burst mode prescaler",
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Div1",
+        "description": "Clock not divided",
+        "value": 0
+      },
+      {
+        "name": "Div2",
+        "description": "Division by 2",
+        "value": 1
+      },
+      {
+        "name": "Div4",
+        "description": "Division by 4",
+        "value": 2
+      },
+      {
+        "name": "Div8",
+        "description": "Division by 8",
+        "value": 3
+      },
+      {
+        "name": "Div16",
+        "description": "Division by 16",
+        "value": 4
+      },
+      {
+        "name": "Div32",
+        "description": "Division by 32",
+        "value": 5
+      },
+      {
+        "name": "Div64",
+        "description": "Division by 64",
+        "value": 6
+      },
+      {
+        "name": "Div128",
+        "description": "Division by 128",
+        "value": 7
+      },
+      {
+        "name": "Div256",
+        "description": "Division by 256",
+        "value": 8
+      },
+      {
+        "name": "Div512",
+        "description": "Division by 512",
+        "value": 9
+      },
+      {
+        "name": "Div1024",
+        "description": "Division by 1024",
+        "value": 10
+      },
+      {
+        "name": "Div2048",
+        "description": "Division by 2048",
+        "value": 11
+      },
+      {
+        "name": "Div4096",
+        "description": "Division by 4096",
+        "value": 12
+      },
+      {
+        "name": "Div8192",
+        "description": "Division by 8192",
+        "value": 13
+      },
+      {
+        "name": "Div16384",
+        "description": "Division by 16384",
+        "value": 14
+      },
+      {
+        "name": "Div32768",
+        "description": "Division by 32768",
+        "value": 15
       }
     ]
   },
@@ -2836,6 +3256,32 @@
         "name": "Rollover",
         "description": "Update done on master timer roll-over following a DMA burst transfer completion",
         "value": 2
+      }
+    ]
+  },
+  "enum/CALRTE": {
+    "description": "DLL calibration rate",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Cycles1048576",
+        "description": "1048576 * t_HRTIM",
+        "value": 0
+      },
+      {
+        "name": "Cycles131072",
+        "description": "131072 * t_HRTIM",
+        "value": 1
+      },
+      {
+        "name": "Cycles16384",
+        "description": "16384 * t_HRTIM",
+        "value": 2
+      },
+      {
+        "name": "Cycles2048",
+        "description": "2048 * t_HRTIM",
+        "value": 3
       }
     ]
   },
@@ -2888,18 +3334,18 @@
         "value": 0
       },
       {
-        "name": "Capture1",
-        "description": "CMP is recomputed and is active following a capture 1 event",
+        "name": "CaptureX",
+        "description": "Compare value recomputed and active following a capture event (capture 1 for DELCMP2, capture 2 for DELCMP4)",
         "value": 1
       },
       {
         "name": "CaptureX_Compare1",
-        "description": "CMP is recomputed and is active following a capture 1 event or a Compare 1 match",
+        "description": "Compare value recomputed and active following a capture event, or after compare 1 match (timeout)",
         "value": 2
       },
       {
         "name": "CaptureX_Compare3",
-        "description": "CMP is recomputed and is active following a capture 1 event or a Compare 3 match",
+        "description": "Compare value recomputed and active following a capture event, or after compare 3 match (timeout)",
         "value": 3
       }
     ]
@@ -2908,43 +3354,43 @@
     "bit_size": 3,
     "variants": [
       {
-        "name": "Output1_EE6",
-        "description": "Output 1 delayed idle on external event 6",
+        "name": "Output1_Eev1st",
+        "description": "Output 1 delayed idle on EEV6 for timers A..C, EEV8 for timers D..E",
         "value": 0
       },
       {
-        "name": "Output2_EE6",
-        "description": "Output 2 delayed idle on external event 6",
+        "name": "Output2_Eev1st",
+        "description": "Output 2 delayed idle on EEV6 for timers A..C, EEV8 for timers D..E",
         "value": 1
       },
       {
-        "name": "Output1And2_EE6",
-        "description": "Output 1 and 2 delayed idle on external event 6",
+        "name": "Output1And2_Eev1st",
+        "description": "Output 1 and 2 delayed idle on EEV6 for timers A..C, EEV8 for timers D..E",
         "value": 2
       },
       {
-        "name": "Balanced_EE6",
-        "description": "Balanced idle on external event 6",
+        "name": "Balanced_Eev1st",
+        "description": "Balanced idle on EEV6 for timers A..C, EEV8 for timers D..E",
         "value": 3
       },
       {
-        "name": "Output1_EE7",
-        "description": "Output 1 delayed idle on external event 7",
+        "name": "Output1_Eev2nd",
+        "description": "Output 1 delayed idle on EEV7 for timers A..C, EEV9 for timers D..E",
         "value": 4
       },
       {
-        "name": "Output2_EE7",
-        "description": "Output 2 delayed idle on external event 7",
+        "name": "Output2_Eev2nd",
+        "description": "Output 2 delayed idle on EEV7 for timers A..C, EEV9 for timers D..E",
         "value": 5
       },
       {
-        "name": "Output1And2_EE7",
-        "description": "Output 1 and 2 delayed idle on external event 7",
+        "name": "Output1And2_Eev2nd",
+        "description": "Output 1 and 2 delayed idle on EEV7 for timers A..C, EEV9 for timers D..E",
         "value": 6
       },
       {
-        "name": "Balanced_EE7",
-        "description": "Balanced idle on external event 7",
+        "name": "Balanced_Eev2nd",
+        "description": "Balanced idle on EEV7 for timers A..C, EEV9 for timers D..E",
         "value": 7
       }
     ]
@@ -3034,6 +3480,32 @@
       }
     ]
   },
+  "enum/EESNS": {
+    "description": "External event sensitivity",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Level",
+        "description": "On active level defined by EExPOL bit",
+        "value": 0
+      },
+      {
+        "name": "RisingEdge",
+        "description": "Rising edge, whatever EExPOL bit value",
+        "value": 1
+      },
+      {
+        "name": "FallingEdge",
+        "description": "Falling edge, whatever EExPOL bit value",
+        "value": 2
+      },
+      {
+        "name": "BothEdges",
+        "description": "Both edges, whatever EExPOL bit value",
+        "value": 3
+      }
+    ]
+  },
   "enum/FAULT": {
     "bit_size": 2,
     "variants": [
@@ -3056,6 +3528,92 @@
         "name": "SetHighZ",
         "description": "Output goes to high-z state after a fault event",
         "value": 3
+      }
+    ]
+  },
+  "enum/FILTER": {
+    "description": "Digital filter (external events and faults)",
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Disabled",
+        "description": "Filter disabled",
+        "value": 0
+      },
+      {
+        "name": "FhrtimN2",
+        "description": "f_SAMPLING = f_HRTIM, N=2",
+        "value": 1
+      },
+      {
+        "name": "FhrtimN4",
+        "description": "f_SAMPLING = f_HRTIM, N=4",
+        "value": 2
+      },
+      {
+        "name": "FhrtimN8",
+        "description": "f_SAMPLING = f_HRTIM, N=8",
+        "value": 3
+      },
+      {
+        "name": "Div2N6",
+        "description": "f_SAMPLING = f_EEVS/2 (f_FLTS/2 for faults), N=6",
+        "value": 4
+      },
+      {
+        "name": "Div2N8",
+        "description": "f_SAMPLING = f_EEVS/2 (f_FLTS/2 for faults), N=8",
+        "value": 5
+      },
+      {
+        "name": "Div4N6",
+        "description": "f_SAMPLING = f_EEVS/4 (f_FLTS/4 for faults), N=6",
+        "value": 6
+      },
+      {
+        "name": "Div4N8",
+        "description": "f_SAMPLING = f_EEVS/4 (f_FLTS/4 for faults), N=8",
+        "value": 7
+      },
+      {
+        "name": "Div8N6",
+        "description": "f_SAMPLING = f_EEVS/8 (f_FLTS/8 for faults), N=6",
+        "value": 8
+      },
+      {
+        "name": "Div8N8",
+        "description": "f_SAMPLING = f_EEVS/8 (f_FLTS/8 for faults), N=8",
+        "value": 9
+      },
+      {
+        "name": "Div16N5",
+        "description": "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=5",
+        "value": 10
+      },
+      {
+        "name": "Div16N6",
+        "description": "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=6",
+        "value": 11
+      },
+      {
+        "name": "Div16N8",
+        "description": "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=8",
+        "value": 12
+      },
+      {
+        "name": "Div32N5",
+        "description": "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=5",
+        "value": 13
+      },
+      {
+        "name": "Div32N6",
+        "description": "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=6",
+        "value": 14
+      },
+      {
+        "name": "Div32N8",
+        "description": "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=8",
+        "value": 15
       }
     ]
   },
@@ -3086,6 +3644,32 @@
         "name": "ActiveLow",
         "description": "Negative polarity (output active low)",
         "value": 1
+      }
+    ]
+  },
+  "enum/SAMPLINGDIV": {
+    "description": "Sampling clock division",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Div1",
+        "description": "f_SAMPLING = f_HRTIM",
+        "value": 0
+      },
+      {
+        "name": "Div2",
+        "description": "f_SAMPLING = f_HRTIM / 2",
+        "value": 1
+      },
+      {
+        "name": "Div4",
+        "description": "f_SAMPLING = f_HRTIM / 4",
+        "value": 2
+      },
+      {
+        "name": "Div8",
+        "description": "f_SAMPLING = f_HRTIM / 8",
+        "value": 3
       }
     ]
   },

@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Gfxmmu",
         extends: None,
-        description: Some("Chrom-GRC."),
+        description: Some("GFXMMU."),
         items: &[
             BlockItem {
                 name: "cr",
@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Fcr"),
                 }),
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "bcr",
-                description: Some("GFXMMU buffer 0 configuration register."),
+                description: Some("GFXMMU buffer x configuration register."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lutl",
-                description: Some("GFXMMU LUT entry 0 low."),
+                description: Some("GFXMMU LUT entry x low."),
                 array: Some(Array::Regular(RegularArray { len: 1024, stride: 8 })),
                 byte_offset: 0x1000,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "luth",
-                description: Some("GFXMMU LUT entry 0 high."),
+                description: Some("GFXMMU LUT entry x high."),
                 array: Some(Array::Regular(RegularArray { len: 1024, stride: 8 })),
                 byte_offset: 0x1004,
                 inner: BlockItemInner::Register(Register {
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bcr",
             extends: None,
-            description: Some("GFXMMU buffer 0 configuration register."),
+            description: Some("GFXMMU buffer x configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "boie",
-                    description: Some("Buffer 0 overflow interrupt enable."),
+                    description: Some("Buffer x overflow interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -149,7 +149,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Bs"),
                 },
                 Field {
                     name: "ate",
@@ -161,7 +161,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bpe",
-                    description: Some("Buffer 0 packing enable."),
+                    description: Some("Buffer x packing enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 2 })),
@@ -169,11 +169,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bpm",
-                    description: Some("Buffer 0 packing mode."),
+                    description: Some("Buffer x packing mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 2 })),
-                    enumm: None,
+                    enumm: Some("Bpm"),
                 },
             ],
         },
@@ -213,7 +213,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "cbof",
-                    description: Some("Clear buffer 0 overflow flag."),
+                    description: Some("Clear buffer x overflow flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -232,7 +232,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Luth",
             extends: None,
-            description: Some("GFXMMU LUT entry 0 high."),
+            description: Some("GFXMMU LUT entry x high."),
             bit_size: 32,
             fields: &[Field {
                 name: "lo",
@@ -246,7 +246,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Lutl",
             extends: None,
-            description: Some("GFXMMU LUT entry 0 low."),
+            description: Some("GFXMMU LUT entry x low."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -283,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "bof",
-                    description: Some("Buffer 0 overflow flag."),
+                    description: Some("Buffer x overflow flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -300,5 +300,40 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Bpm",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "RemoveLsb",
+                    description: Some("LSB is removed."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "RemoveMsb",
+                    description: Some("MSB is removed."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Bs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Bytes12",
+                    description: Some("12-byte blocks."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Bytes16",
+                    description: Some("16-byte blocks."),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

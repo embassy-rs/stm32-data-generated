@@ -46,9 +46,9 @@ holds the sample times of channels 10*i to 10*i+9."]
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 4usize) as _) }
     }
-    #[doc = "Analog watchdog threshold register. TR\\[1\\]
+    #[doc = "Analog watchdog threshold register. For TR\\[1\\]
 and TR\\[2\\]
-(watchdogs 2 and 3) only use the 8 most significant bits of each threshold."]
+(watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4)."]
     #[inline(always)]
     pub const fn tr(self, n: usize) -> crate::common::Reg<regs::Tr, crate::common::RW> {
         assert!(n < 3usize);
@@ -451,18 +451,6 @@ pub mod regs {
         pub const fn set_autdly(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Auto-off mode"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn autoff(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Auto-off mode"]
-        #[inline(always)]
-        pub const fn set_autoff(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
         #[doc = "Discontinuous mode for regular channels"]
         #[must_use]
         #[inline(always)]
@@ -591,7 +579,6 @@ pub mod regs {
                 .field("ovrmod", &self.ovrmod())
                 .field("cont", &self.cont())
                 .field("autdly", &self.autdly())
-                .field("autoff", &self.autoff())
                 .field("discen", &self.discen())
                 .field("discnum", &self.discnum())
                 .field("jdiscen", &self.jdiscen())
@@ -609,7 +596,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr {{ dmaen: {=bool:?}, dmacfg: {:?}, res: {:?}, align: {:?}, extsel: {=u8:?}, exten: {:?}, ovrmod: {=bool:?}, cont: {=bool:?}, autdly: {=bool:?}, autoff: {=bool:?}, discen: {=bool:?}, discnum: {=u8:?}, jdiscen: {=bool:?}, jqm: {=bool:?}, awd1sgl: {=bool:?}, awd1en: {=bool:?}, jawd1en: {=bool:?}, jauto: {=bool:?}, awd1ch: {=u8:?} }}",
+                "Cfgr {{ dmaen: {=bool:?}, dmacfg: {:?}, res: {:?}, align: {:?}, extsel: {=u8:?}, exten: {:?}, ovrmod: {=bool:?}, cont: {=bool:?}, autdly: {=bool:?}, discen: {=bool:?}, discnum: {=u8:?}, jdiscen: {=bool:?}, jqm: {=bool:?}, awd1sgl: {=bool:?}, awd1en: {=bool:?}, jawd1en: {=bool:?}, jauto: {=bool:?}, awd1ch: {=u8:?} }}",
                 self.dmaen(),
                 self.dmacfg(),
                 self.res(),
@@ -619,7 +606,6 @@ pub mod regs {
                 self.ovrmod(),
                 self.cont(),
                 self.autdly(),
-                self.autoff(),
                 self.discen(),
                 self.discnum(),
                 self.jdiscen(),
@@ -709,29 +695,17 @@ pub mod regs {
         pub const fn set_jadstp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "ADC voltage regulator enable"]
+        #[doc = "ADC voltage regulator enable. Enabling and disabling must go through the Intermediate state."]
         #[must_use]
         #[inline(always)]
-        pub const fn advregen(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
+        pub const fn advregen(&self) -> super::vals::Advregen {
+            let val = (self.0 >> 28usize) & 0x03;
+            super::vals::Advregen::from_bits(val as u8)
         }
-        #[doc = "ADC voltage regulator enable"]
+        #[doc = "ADC voltage regulator enable. Enabling and disabling must go through the Intermediate state."]
         #[inline(always)]
-        pub const fn set_advregen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-        #[doc = "Deep-power-down enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn deeppwd(&self) -> bool {
-            let val = (self.0 >> 29usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Deep-power-down enable"]
-        #[inline(always)]
-        pub const fn set_deeppwd(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+        pub const fn set_advregen(&mut self, val: super::vals::Advregen) {
+            self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
         }
         #[doc = "Differential mode for calibration (0: single-ended, 1: differential)"]
         #[must_use]
@@ -775,7 +749,6 @@ pub mod regs {
                 .field("adstp", &self.adstp())
                 .field("jadstp", &self.jadstp())
                 .field("advregen", &self.advregen())
-                .field("deeppwd", &self.deeppwd())
                 .field("adcaldif", &self.adcaldif())
                 .field("adcal", &self.adcal())
                 .finish()
@@ -786,7 +759,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ aden: {=bool:?}, addis: {=bool:?}, adstart: {=bool:?}, jadstart: {=bool:?}, adstp: {=bool:?}, jadstp: {=bool:?}, advregen: {=bool:?}, deeppwd: {=bool:?}, adcaldif: {=bool:?}, adcal: {=bool:?} }}",
+                "Cr {{ aden: {=bool:?}, addis: {=bool:?}, adstart: {=bool:?}, jadstart: {=bool:?}, adstp: {=bool:?}, jadstp: {=bool:?}, advregen: {:?}, adcaldif: {=bool:?}, adcal: {=bool:?} }}",
                 self.aden(),
                 self.addis(),
                 self.adstart(),
@@ -794,7 +767,6 @@ pub mod regs {
                 self.adstp(),
                 self.jadstp(),
                 self.advregen(),
-                self.deeppwd(),
                 self.adcaldif(),
                 self.adcal()
             )
@@ -805,7 +777,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Difsel(pub u32);
     impl Difsel {
-        #[doc = "Differential mode for channel x (0: single-ended, 1: differential)"]
+        #[doc = "Differential mode for channel x (0: single-ended, 1: differential). Channel 0 does not exist on STM32F3."]
         #[must_use]
         #[inline(always)]
         pub const fn difsel(&self, n: usize) -> bool {
@@ -814,7 +786,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Differential mode for channel x (0: single-ended, 1: differential)"]
+        #[doc = "Differential mode for channel x (0: single-ended, 1: differential). Channel 0 does not exist on STM32F3."]
         #[inline(always)]
         pub const fn set_difsel(&mut self, n: usize, val: bool) {
             assert!(n < 19usize);
@@ -1447,7 +1419,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Smpr(pub u32);
     impl Smpr {
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (channel 0 does not exist on STM32F3)"]
         #[must_use]
         #[inline(always)]
         pub const fn smp(&self, n: usize) -> super::vals::SampleTime {
@@ -1456,7 +1428,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x07;
             super::vals::SampleTime::from_bits(val as u8)
         }
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (channel 0 does not exist on STM32F3)"]
         #[inline(always)]
         pub const fn set_smp(&mut self, n: usize, val: super::vals::SampleTime) {
             assert!(n < 10usize);
@@ -1781,6 +1753,41 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Advregen {
+        #[doc = "Intermediate state required when moving the ADC voltage regulator between the enabled and disabled states"]
+        Intermediate = 0x0,
+        #[doc = "ADC voltage regulator enabled"]
+        Enabled = 0x01,
+        #[doc = "ADC voltage regulator disabled (reset state)"]
+        Disabled = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Advregen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Advregen {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Advregen {
+        #[inline(always)]
+        fn from(val: u8) -> Advregen {
+            Advregen::from_bits(val)
+        }
+    }
+    impl From<Advregen> for u8 {
+        #[inline(always)]
+        fn from(val: Advregen) -> u8 {
+            Advregen::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

@@ -162,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "c2acr",
-                description: Some("CPU2 cortex M0 access control register"),
+                description: Some("CPU2 access control register"),
                 array: None,
                 byte_offset: 0x5c,
                 inner: BlockItemInner::Register(Register {
@@ -173,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "c2sr",
-                description: Some("CPU2 cortex M0 status register"),
+                description: Some("CPU2 status register"),
                 array: None,
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "c2cr",
-                description: Some("CPU2 cortex M0 control register"),
+                description: Some("CPU2 control register"),
                 array: None,
                 byte_offset: 0x64,
                 inner: BlockItemInner::Register(Register {
@@ -206,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "srrvr",
-                description: Some("Secure SRAM2 start address and cortex M0 reset vector register"),
+                description: Some("Secure SRAM2 start address and CPU2 reset vector register"),
                 array: None,
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
@@ -274,7 +274,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pes",
-                    description: Some("CPU1 CortexM4 program erase suspend request"),
+                    description: Some("CPU1 program erase suspend request"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -293,12 +293,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "C2acr",
             extends: None,
-            description: Some("CPU2 cortex M0 access control register"),
+            description: Some("CPU2 access control register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "prften",
-                    description: Some("CPU2 cortex M0 prefetch enable"),
+                    description: Some("CPU2 prefetch enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -306,7 +306,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "icen",
-                    description: Some("CPU2 cortex M0 instruction cache enable"),
+                    description: Some("CPU2 instruction cache enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -314,7 +314,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "icrst",
-                    description: Some("CPU2 cortex M0 instruction cache reset"),
+                    description: Some("CPU2 instruction cache reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -322,7 +322,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pes",
-                    description: Some("CPU2 cortex M0 program erase suspend request"),
+                    description: Some("CPU2 program erase suspend request"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -333,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "C2cr",
             extends: None,
-            description: Some("CPU2 cortex M0 control register"),
+            description: Some("CPU2 control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -413,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "C2sr",
             extends: None,
-            description: Some("CPU2 cortex M0 status register"),
+            description: Some("CPU2 status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -473,7 +473,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "misserr",
+                    name: "miserr",
                     description: Some("Fast programming data miss error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -642,7 +642,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "addr_ecc",
-                    description: Some("ECC fail address"),
+                    description: Some("ECC fail double-word address (bit 16 not available on STM32WB10/WB15)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 17,
                     array: None,
@@ -657,7 +657,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ecccie",
+                    name: "eccie",
                     description: Some("ECC correction interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -670,7 +670,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cpuid"),
                 },
                 Field {
                     name: "eccc",
@@ -716,7 +716,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rdp"),
                 },
                 Field {
                     name: "ese",
@@ -728,15 +728,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bor_lev",
-                    description: Some("BOR reset Level"),
+                    description: Some("BOR reset level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -744,7 +744,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -752,14 +752,22 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_shdw",
-                    description: Some("nRST_SHDW"),
+                    description: Some("Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "idwg_sw",
+                    name: "irhen",
+                    description: Some("Internal reset holder enable bit (only on STM32WB10/WB15)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "iwdg_sw",
                     description: Some("Independent watchdog selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -791,6 +799,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "n_rst_mode_1",
+                    description: Some("PB11 reset mode (only on STM32WB10/WB15)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "n_boot1",
                     description: Some("Boot configuration"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
@@ -800,7 +816,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2_pe",
-                    description: Some("SRAM2 parity check enable"),
+                    description: Some("SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -808,7 +824,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2_rst",
-                    description: Some("SRAM2 Erase when system reset"),
+                    description: Some("SRAM2 and PKA RAM erase when system reset (0: erased, 1: not erased)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -826,6 +842,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "n_boot0",
                     description: Some("nBoot0 option bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "n_rst_mode_0",
+                    description: Some("PB11 GPIO mode (only on STM32WB10/WB15)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1069,12 +1093,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Srrvr",
             extends: None,
-            description: Some("Secure SRAM2 start address and cortex M0 reset vector register"),
+            description: Some("Secure SRAM2 start address and CPU2 reset vector register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "sbrv",
-                    description: Some("cortex M0 access control register"),
+                    description: Some("CPU2 boot reset vector (bit 17 not available on STM32WB10/WB15)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 18,
                     array: None,
@@ -1082,7 +1106,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sbrsa",
-                    description: Some("Secure backup SRAM2a start address"),
+                    description: Some("Secure backup SRAM2a start address (SBRSA_A on STM32WB10/WB15)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 5,
                     array: None,
@@ -1090,7 +1114,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "brsd",
-                    description: Some("backup SRAM2a security disable"),
+                    description: Some("Backup SRAM2a security disable (BRSD_A on STM32WB10/WB15)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1098,7 +1122,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "snbrsa",
-                    description: Some("Secure non backup SRAM2a start address"),
+                    description: Some(
+                        "Secure non-backup SRAM2b start address. On STM32WB10/WB15 this is SBRSA_B, the secure backup SRAM2b start address, and only bits 26:25 exist",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 5,
                     array: None,
@@ -1106,7 +1132,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nbrsd",
-                    description: Some("non-backup SRAM2b security disable"),
+                    description: Some(
+                        "Non-backup SRAM2b security disable (BRSD_B, backup SRAM2b security disable, on STM32WB10/WB15)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1114,7 +1142,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c2opt",
-                    description: Some("CPU2 cortex M0 boot reset vector memory selection"),
+                    description: Some("CPU2 boot reset vector memory selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1153,7 +1181,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "wrp1b_end",
+                    name: "wrp1b_strt",
                     description: Some("Bank 1 WRP second area B start offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
@@ -1161,7 +1189,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "wrp1b_strt",
+                    name: "wrp1b_end",
                     description: Some("Bank 1 WRP second area B end offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
@@ -1171,5 +1199,79 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("BOR level 0 (reset level threshold around 1.7 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (reset level threshold around 2.0 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (reset level threshold around 2.2 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (reset level threshold around 2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("BOR level 4 (reset level threshold around 2.8 V)"),
+                    value: 4,
+                },
+            ],
+        },
+        Enum {
+            name: "Cpuid",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Cpu1",
+                    description: Some("CPU1 (Cortex-M4) access"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Cpu2",
+                    description: Some("CPU2 (Cortex-M0+) access"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Rdp",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("Level 0 (readout protection not active)"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some(
+                        "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1",
+                    ),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("Level 2 (chip readout protection active)"),
+                    value: 204,
+                },
+            ],
+        },
+    ],
 };

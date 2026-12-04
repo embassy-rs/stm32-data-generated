@@ -12,7 +12,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Bootsr"),
                 }),
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Hdplsr"),
                 }),
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x108,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Mesr"),
                 }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x114,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Ccvalr"),
                 }),
@@ -289,7 +289,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "octo1_comp_en",
@@ -309,7 +309,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "octo2_comp_en",
@@ -329,7 +329,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "comp_rdy",
@@ -582,11 +582,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 2"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI x configuration (x = 4 to 7)"),
+                description: Some("EXTI x configuration"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -622,7 +622,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
-                enumm: None,
+                enumm: Some("IncrHdpl"),
             }],
         },
         FieldSet {
@@ -649,7 +649,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "mef",
                 description: Some(
-                    "memory erase flag This bit is set by hardware when BKPRAM and PKA SRAM erase is ongoing after a POWER ON reset or one tamper event (see Section 50: Tamper and backup registers (TAMP) for details). This bit is cleared when the erase is done.",
+                    "memory erase flag. 0: automatic erase of BKPRAM and PKA SRAM (after a power-on reset or a tamper event) ongoing. 1: automatic erase done.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -663,38 +663,6 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("SBS product mode and configuration register."),
             bit_size: 32,
             fields: &[
-                Field {
-                    name: "fmplus_pb6",
-                    description: Some("Fast-mode Plus on PB(6)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fmplus_pb7",
-                    description: Some("Fast-mode Plus on PB(7)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fmplus_pb8",
-                    description: Some("Fast-mode Plus on PB(8)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fmplus_pb9",
-                    description: Some("Fast-mode Plus on PB(9)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
                 Field {
                     name: "boosten",
                     description: Some(
@@ -726,7 +694,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "axiram_ws",
                     description: Some(
-                        "AXIRAM wait state Set this bit to add one wait state to all AXIRAMs when ECC = 0. When ECC = 1 there is one wait state by default.",
+                        "AXISRAM wait state. Set this bit (default) to add one wait state when accessing AXISRAM4 with ECC = 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -760,14 +728,29 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Ws0",
-                    description: Some("No wait state added when accessing any AXIRAM with ECC = 0."),
+                    description: Some("No wait state added when accessing AXISRAM4 with ECC = 0."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Ws1",
-                    description: Some(
-                        "One wait state added when accessing any AXIRAM with ECC = 0. In this case, Fmax = 500 MHz is not guaranteed. (TBC).",
-                    ),
+                    description: Some("One wait state added when accessing AXISRAM4 with ECC = 0."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Cs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Cell",
+                    description: Some("Code from the cell (available in SBS_CCVALR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("Code from the SBS software value register (SBS_CCSWVALR)"),
                     value: 1,
                 },
             ],
@@ -798,11 +781,20 @@ pub(crate) static REGISTERS: IR = IR {
             name: "DbgcfgLock",
             description: None,
             bit_size: 8,
-            variants: &[EnumVariant {
-                name: "Unlock",
-                description: Some("Writes to SBS_DBGCR allowed (default)."),
-                value: 180,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "Allowed",
+                    description: Some("Writes to SBS_DBGCR allowed (default)."),
+                    value: 180,
+                },
+                EnumVariant {
+                    name: "Locked",
+                    description: Some(
+                        "Recommended value to lock the debug configuration (any value other than 0xB4 locks it).",
+                    ),
+                    value: 195,
+                },
+            ],
         },
         Enum {
             name: "EthSelPhy",
@@ -840,6 +832,30 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Hdpl2",
                     description: Some("HDPL2."),
                     value: 138,
+                },
+                EnumVariant {
+                    name: "Hdpl3",
+                    description: Some(
+                        "HDPL3, non-boot application (any code other than 0x51/0x8A/0xB4 also means HDPL3).",
+                    ),
+                    value: 111,
+                },
+            ],
+        },
+        Enum {
+            name: "IncrHdpl",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Increment",
+                    description: Some("Write this value to increment HDPL by one."),
+                    value: 106,
+                },
+                EnumVariant {
+                    name: "NoIncrement",
+                    description: Some("Default value, no increment."),
+                    value: 180,
                 },
             ],
         },

@@ -91,12 +91,12 @@ impl Spi {
     }
     #[doc = "Transmitter CRC Register"]
     #[inline(always)]
-    pub const fn txcrc(self) -> crate::common::Reg<regs::Txcrc, crate::common::RW> {
+    pub const fn txcrc(self) -> crate::common::Reg<regs::Txcrc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
     #[doc = "Receiver CRC Register"]
     #[inline(always)]
-    pub const fn rxcrc(self) -> crate::common::Reg<regs::Rxcrc, crate::common::RW> {
+    pub const fn rxcrc(self) -> crate::common::Reg<regs::Rxcrc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
     #[doc = "Underrun Data Register"]
@@ -144,13 +144,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn udrcfg(&self) -> super::vals::Udrcfg {
-            let val = (self.0 >> 9usize) & 0x03;
+            let val = (self.0 >> 9usize) & 0x01;
             super::vals::Udrcfg::from_bits(val as u8)
         }
         #[doc = "Behavior of slave transmitter at underrun condition"]
         #[inline(always)]
         pub const fn set_udrcfg(&mut self, val: super::vals::Udrcfg) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val.to_bits() as u32) & 0x03) << 9usize);
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
         #[doc = "Rx DMA stream enable"]
         #[must_use]
@@ -200,6 +200,18 @@ pub mod regs {
         pub const fn set_crcen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
+        #[doc = "Data sampling delay on master input (MISO) (not available on STM32H503/H523/H533/H562/H563/H573, STM32H7Rx/7Sx and STM32N6)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn drds(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Data sampling delay on master input (MISO) (not available on STM32H503/H523/H533/H562/H563/H573, STM32H7Rx/7Sx and STM32N6)"]
+        #[inline(always)]
+        pub const fn set_drds(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        }
         #[doc = "Master baud rate"]
         #[must_use]
         #[inline(always)]
@@ -242,6 +254,7 @@ pub mod regs {
                 .field("txdmaen", &self.txdmaen())
                 .field("crcsize", &self.crcsize())
                 .field("crcen", &self.crcen())
+                .field("drds", &self.drds())
                 .field("mbr", &self.mbr())
                 .field("bpass", &self.bpass())
                 .finish()
@@ -252,7 +265,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfg1 {{ dsize: {=u8:?}, fthlv: {:?}, udrcfg: {:?}, rxdmaen: {=bool:?}, txdmaen: {=bool:?}, crcsize: {=u8:?}, crcen: {=bool:?}, mbr: {:?}, bpass: {=bool:?} }}",
+                "Cfg1 {{ dsize: {=u8:?}, fthlv: {:?}, udrcfg: {:?}, rxdmaen: {=bool:?}, txdmaen: {=bool:?}, crcsize: {=u8:?}, crcen: {=bool:?}, drds: {=bool:?}, mbr: {:?}, bpass: {=bool:?} }}",
                 self.dsize(),
                 self.fthlv(),
                 self.udrcfg(),
@@ -260,6 +273,7 @@ pub mod regs {
                 self.txdmaen(),
                 self.crcsize(),
                 self.crcen(),
+                self.drds(),
                 self.mbr(),
                 self.bpass()
             )
@@ -1376,14 +1390,14 @@ pub mod regs {
         pub const fn set_txtf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Underrun at slave transmission mode"]
+        #[doc = "Underrun"]
         #[must_use]
         #[inline(always)]
         pub const fn udr(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Underrun at slave transmission mode"]
+        #[doc = "Underrun"]
         #[inline(always)]
         pub const fn set_udr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -1859,7 +1873,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Fixch {
-        #[doc = "The channel length in slave mode is different from 16 or 32 bits (CHLEN not taken into account)"]
+        #[doc = "The channel length in slave mode is different from 16 or 32 bits (CHLEN must be set)"]
         NotFixed = 0x0,
         #[doc = "The channel length in slave mode is supposed to be 16 or 32 bits (according to CHLEN)"]
         Fixed = 0x01,
@@ -2365,9 +2379,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Rxwne {
-        #[doc = "Less than 32-bit data frame received"]
+        #[doc = "Less than four bytes of RxFIFO space is occupied by data"]
         LessThan32 = 0x0,
-        #[doc = "At least 32-bit data frame received"]
+        #[doc = "At least four bytes of RxFIFO space is occupied by data"]
         AtLeast32 = 0x01,
     }
     impl Rxwne {
@@ -2535,14 +2549,11 @@ pub mod vals {
         Constant = 0x0,
         #[doc = "Slave repeats last received data frame from master"]
         RepeatReceived = 0x01,
-        #[doc = "Slave repeats last transmitted data frame"]
-        RepeatTransmitted = 0x02,
-        _RESERVED_3 = 0x03,
     }
     impl Udrcfg {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> Udrcfg {
-            unsafe { core::mem::transmute(val & 0x03) }
+            unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {

@@ -2625,7 +2625,7 @@
           "address": 1073917952,
           "registers": {
             "kind": "dma2d",
-            "version": "v1",
+            "version": "v2",
             "block": "DMA2D"
           },
           "rcc": {
@@ -3710,6 +3710,11 @@
         {
           "name": "LTDC",
           "address": 1073833984,
+          "registers": {
+            "kind": "ltdc",
+            "version": "v1",
+            "block": "LTDC"
+          },
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": "PCLK2",
@@ -4345,7 +4350,7 @@
           "address": 1073828864,
           "registers": {
             "kind": "sai",
-            "version": "v1",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -4502,7 +4507,7 @@
           "address": 1073829888,
           "registers": {
             "kind": "sai",
-            "version": "v1",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -4861,7 +4866,7 @@
             },
             "stop_enable": {
               "register": "APB1SMENR1",
-              "field": "SP3SMEN"
+              "field": "SPI3SMEN"
             }
           },
           "pins": [

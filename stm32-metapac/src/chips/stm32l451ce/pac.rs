@@ -444,7 +444,7 @@ pub mod opamp;
 pub mod pwr;
 #[path = "../../peripherals/quadspi_v1.rs"]
 pub mod quadspi;
-#[path = "../../peripherals/rcc_l4.rs"]
+#[path = "../../peripherals/rcc_l4rm0394.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rng_v1.rs"]
 pub mod rng;
@@ -458,7 +458,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../../peripherals/timer_v1.rs"]
 pub mod timer;
-#[path = "../../peripherals/tsc_v3.rs"]
+#[path = "../../peripherals/tsc_v2.rs"]
 pub mod tsc;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

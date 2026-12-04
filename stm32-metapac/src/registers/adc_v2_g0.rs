@@ -239,16 +239,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbaten",
-                    description: Some("VBAT enable"),
+                    description: Some("VBAT enable (not available on STM32C0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "lfmen",
-                    description: Some("Low frequency mode enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -427,13 +419,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tovs",
-                    description: Some(
-                        "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)",
-                    ),
+                    description: Some("Triggered oversampling"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Trovs"),
                 },
                 Field {
                     name: "lftrig",
@@ -460,7 +450,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "chsel",
-                description: Some("Channel-x selection"),
+                description: Some(
+                    "Channel-x selection (channels above the device channel count are reserved; WL has 18, G0 19, U0 20, C0 23)",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 23, stride: 1 })),
@@ -1035,6 +1027,25 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Upward",
                     description: Some("Upward scan (from channel 0 to the highest channel)"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Trovs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Automatic",
+                    description: Some(
+                        "All oversampled conversions for a channel are done consecutively after a trigger",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Triggered",
+                    description: Some("Each oversampled conversion for a channel needs a trigger"),
+                    value: 1,
                 },
             ],
         },

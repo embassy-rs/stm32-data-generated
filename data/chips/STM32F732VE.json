@@ -3256,11 +3256,11 @@
             },
             "enable": {
               "register": "APB1ENR",
-              "field": "RTCEN"
+              "field": "RTCAPBEN"
             },
             "stop_enable": {
               "register": "APB1LPENR",
-              "field": "RTCLPEN"
+              "field": "RTCAPBLPEN"
             },
             "low_power": {
               "modes": {

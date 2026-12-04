@@ -36,7 +36,7 @@ impl Fmc {
         assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[inline(always)]
     pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
@@ -916,7 +916,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pcr(pub u32);
@@ -1967,7 +1967,7 @@ pub mod vals {
         Pall = 0x02,
         #[doc = "Auto-refresh command"]
         AutoRefreshCommand = 0x03,
-        #[doc = "Load Mode Resgier"]
+        #[doc = "Load Mode Register"]
         LoadModeRegister = 0x04,
         #[doc = "Self-refresh command"]
         SelfRefreshCommand = 0x05,
@@ -2311,7 +2311,7 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Sdclk {
         #[doc = "SDCLK clock disabled"]
-        Disabled = 0x0,
+        Disable = 0x0,
         _RESERVED_1 = 0x01,
         #[doc = "SDCLK period = 2 x HCLK period"]
         Div2 = 0x02,

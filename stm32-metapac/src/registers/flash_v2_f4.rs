@@ -189,8 +189,10 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Psize"),
                 },
                 Field {
-                    name: "mer1",
-                    description: Some("Mass erase of bank 2 sectors (dual-bank devices)"),
+                    name: "mer2",
+                    description: Some(
+                        "Mass erase of bank 2 sectors (dual-bank devices). Named MER1 in the reference manual",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -254,11 +256,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bor_lev",
-                    description: Some("BOR reset Level"),
+                    description: Some("BOR reset level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "bfb2",
@@ -270,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdg_sw",
-                    description: Some("WDG_SW User option bytes"),
+                    description: Some("Watchdog selection (0: hardware watchdog, 1: software watchdog)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -278,7 +280,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP User option bytes"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -286,7 +288,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY User option bytes"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -294,23 +296,27 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rdp",
-                    description: Some("Read protect"),
+                    description: Some("Read protection level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rdp"),
                 },
                 Field {
                     name: "n_wrp",
-                    description: Some("Not write protect"),
+                    description: Some(
+                        "Not write protect, one bit per sector (bits 13:12 for sectors 12 and 13 on STM32F413/423 only)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 12,
+                    bit_size: 14,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "db1m",
-                    description: Some("Dual-bank enable on 1 Mbyte Flash memory devices"),
+                    description: Some(
+                        "Dual-bank enable on 1 Mbyte Flash memory devices. On STM32F413/423 this bit is nWRP14_15 (not write protect of sectors 14 and 15)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -414,6 +420,33 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("BOR off, POR/PDR reset threshold level is applied"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (VBOR1)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (VBOR2)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (VBOR3)"),
+                    value: 0,
+                },
+            ],
+        },
         Enum {
             name: "Latency",
             description: None,
@@ -525,6 +558,28 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Psize8",
                     description: Some("Program x8"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Rdp",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("Level 0, no protection"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("Level 1, read protection (any value other than 0xAA and 0xCC)"),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("Level 2, chip protection"),
+                    value: 204,
                 },
             ],
         },

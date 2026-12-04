@@ -294,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hlcr",
-                description: Some("OCTOSPI HyperBus latency configuration register"),
+                description: Some("HyperBus latency configuration register"),
                 array: None,
                 byte_offset: 0x200,
                 inner: BlockItemInner::Register(Register {
@@ -328,7 +328,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "address",
                 description: Some(
-                    "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR[0] is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode).",
+                    "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR[0] is forced to 0. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -523,7 +523,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fsel",
                     description: Some(
-                        "Flash select. This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected.",
+                        "Flash select (called MSEL, external memory select, in RM0456). This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -533,12 +533,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fthres",
                     description: Some(
-                        "FIFO threshold level. This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES[4:0] value.",
+                        "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES[4:0] value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
                     array: None,
-                    enumm: Some("Threshold"),
+                    enumm: None,
                 },
                 Field {
                     name: "teie",
@@ -653,7 +653,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "csht",
                     description: Some(
-                        "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ...",
+                        "Chip-select high time. CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ... Only bits 10:8 (CSHT[2:0], up to 8 cycles) are implemented on STM32L4R/L4S and STM32H7A3/7B3/7B0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
@@ -673,7 +673,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mtyp",
                     description: Some(
-                        "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP[2:0] for memories different from Micron. Others: Reserved",
+                        "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP[2:0] for memories different from Micron.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
@@ -701,12 +701,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wrapsize",
                     description: Some(
-                        "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the OCTOSPI1_WPIR register. 110-111: Reserved",
+                        "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the WPIR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("WrapSize"),
                 },
             ],
         },
@@ -827,7 +827,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Hlcr",
             extends: None,
-            description: Some("OCTOSPI HyperBus latency configuration register"),
+            description: Some("HyperBus latency configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -938,7 +938,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "mask",
                 description: Some(
-                    "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n:",
+                    "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -1079,7 +1079,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wccr",
             extends: None,
-            description: Some("OCTOSPI write communication configuration register"),
+            description: Some("write communication configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1227,7 +1227,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wpccr",
             extends: None,
-            description: Some("OCTOSPI wrap communication configuration register"),
+            description: Some("wrap communication configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1500,11 +1500,6 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "BStandard",
-                    description: Some("Standard mode"),
-                    value: 2,
-                },
-                EnumVariant {
                     name: "HyperBusMemory",
                     description: Some(
                         "HyperBus memory mode, the protocol follows the HyperBus specification. 8-data-bit DTR mode must be selected.",
@@ -1539,6 +1534,13 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     value: 0,
                 },
+                EnumVariant {
+                    name: "Standard",
+                    description: Some(
+                        "Standard mode, D0/D1 ordering with DQS and CLK having the same polarity during read operation.",
+                    ),
+                    value: 2,
+                },
             ],
         },
         Enum {
@@ -1548,27 +1550,27 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "EightLines",
-                    description: Some("Alternate bytes on eight lines"),
+                    description: Some("Eight lines"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "FourLines",
-                    description: Some("Alternate bytes on four lines"),
+                    description: Some("Four lines"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "None",
-                    description: Some("No alternate bytes"),
+                    description: Some("No phase (instruction/address/alternate bytes/data phase skipped)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "OneLine",
-                    description: Some("Alternate bytes on a single line"),
+                    description: Some("Single line"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "TwoLines",
-                    description: Some("Alternate bytes on two lines"),
+                    description: Some("Two lines"),
                     value: 2,
                 },
             ],
@@ -1597,51 +1599,55 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "_16bit",
-                    description: Some("16-bit alternate bytes"),
+                    description: Some("16-bit"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "_24bit",
-                    description: Some("24-bit alternate bytes"),
+                    description: Some("24-bit"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "_32bit",
-                    description: Some("32-bit alternate bytes"),
+                    description: Some("32-bit"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "_8bit",
-                    description: Some("8-bit alternate bytes"),
+                    description: Some("8-bit"),
                     value: 0,
                 },
             ],
         },
         Enum {
-            name: "Threshold",
-            description: None,
-            bit_size: 5,
+            name: "WrapSize",
+            description: Some("Wrap size"),
+            bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "NeedOneByte",
-                    description: Some(
-                        "FTF is set if there are one or more free bytes available to be written to in the FIFO in Indirect-write mode, or if there are one or more valid bytes can be read from the FIFO in Indirect-read mode.",
-                    ),
+                    name: "Bytes128",
+                    description: Some("External memory supports wrap size of 128 bytes"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Bytes16",
+                    description: Some("External memory supports wrap size of 16 bytes"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bytes32",
+                    description: Some("External memory supports wrap size of 32 bytes"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Bytes64",
+                    description: Some("External memory supports wrap size of 64 bytes"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "NotSupported",
+                    description: Some("Wrapped reads are not supported by the memory"),
                     value: 0,
-                },
-                EnumVariant {
-                    name: "NeedThirtyTwoBytes",
-                    description: Some(
-                        "FTF is set if there are 32 free bytes available to be written to in the FIFO in Indirect-write mode, or if there are 32 valid bytes can be read from the FIFO in Indirect-read mode.",
-                    ),
-                    value: 31,
-                },
-                EnumVariant {
-                    name: "NeedTwoBytes",
-                    description: Some(
-                        "FTF is set if there are two or more free bytes available to be written to in the FIFO in Indirect‑write mode, or if there are two or more valid bytes can be read from the FIFO in Indirect-read mode.",
-                    ),
-                    value: 1,
                 },
             ],
         },

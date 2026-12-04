@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Opamp",
         extends: None,
-        description: Some("OPAMP register block."),
+        description: Some("Operational amplifier"),
         items: &[
             BlockItem {
                 name: "csr",
@@ -135,7 +135,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tstref",
-                    description: Some("OPAMP calibration reference voltage output control."),
+                    description: Some(
+                        "OPAMP calibration reference voltage output control (reserved for test) (not present in the STM32G5 SVDs)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -151,7 +153,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some("OPAMP_CSR register lock."),
+                    description: Some("CSR lock (write-once, makes CSR read-only until system reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -167,11 +169,13 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "vms_sel",
-                    description: Some("OPAMP inverting input secondary selection."),
+                    description: Some(
+                        "Inverting input secondary selection. If VM_SEL = 00 or 01: 0 = VINM0, 1 = VINM1. If VM_SEL = 10 or 11: 0 = internal resistor divider middle point (PGA mode), 1 = opamp output (follower mode)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("VmsSel"),
+                    enumm: None,
                 },
                 Field {
                     name: "vps_sel",
@@ -179,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("VpsSel"),
+                    enumm: Some("VpSel"),
                 },
                 Field {
                     name: "timcm_sel",
@@ -195,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
                     array: None,
-                    enumm: Some("PgasGain"),
+                    enumm: Some("PgaGain"),
                 },
                 Field {
                     name: "timpga_sel",
@@ -207,11 +211,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some("OPAMP_TCMR register lock."),
+                    description: Some("TCMR lock (write-once, makes TCMR read-only until system reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OpampTcmrLock"),
+                    enumm: None,
                 },
             ],
         },
@@ -224,40 +228,23 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Percent10",
-                    description: Some("0."),
+                    description: Some("0.1 x VDDA (for PMOS calibration)"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Percent3_3",
-                    description: Some("0."),
+                    description: Some("0.033 x VDDA"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Percent50",
-                    description: Some("0."),
+                    description: Some("0.5 x VDDA"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Percent90",
-                    description: Some("0."),
+                    description: Some("0.9 x VDDA (for NMOS calibration)"),
                     value: 3,
-                },
-            ],
-        },
-        Enum {
-            name: "OpampTcmrLock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "ReadOnly",
-                    description: Some("Read-only (OPAMP_TCMR locked)."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "ReadWrite",
-                    description: Some("Read-write."),
-                    value: 0,
                 },
             ],
         },
@@ -284,93 +271,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Gain16InputVinm0filteringVinm1",
                     description: Some("gain -15 / gain 16 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."),
-                    value: 27,
-                },
-                EnumVariant {
-                    name: "Gain2",
-                    description: Some("gain 2."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Gain2FilteringVinm0",
-                    description: Some("gain 2 with filtering on OPAMP_VINM0."),
-                    value: 16,
-                },
-                EnumVariant {
-                    name: "Gain2InputVinm0",
-                    description: Some("gain -1 / gain 2 with bias on OPAMP_VINM0."),
-                    value: 8,
-                },
-                EnumVariant {
-                    name: "Gain2InputVinm0filteringVinm1",
-                    description: Some("gain -1 / gain 2 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."),
-                    value: 24,
-                },
-                EnumVariant {
-                    name: "Gain4",
-                    description: Some("gain 4."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Gain4FilteringVinm0",
-                    description: Some("gain 4 with filtering on OPAMP_VINM0."),
-                    value: 17,
-                },
-                EnumVariant {
-                    name: "Gain4InputVinm0",
-                    description: Some("gain -3 / gain 4 with bias on OPAMP_VINM0."),
-                    value: 9,
-                },
-                EnumVariant {
-                    name: "Gain4InputVinm0filteringVinm1",
-                    description: Some("gain -3 / gain 4 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."),
-                    value: 25,
-                },
-                EnumVariant {
-                    name: "Gain8",
-                    description: Some("gain 8."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Gain8FilteringVinm0",
-                    description: Some("gain 8 with filtering on OPAMP_VINM0."),
-                    value: 18,
-                },
-                EnumVariant {
-                    name: "Gain8InputVinm0",
-                    description: Some("gain -7 / gain 8 with bias on OPAMP_VINM0."),
-                    value: 10,
-                },
-                EnumVariant {
-                    name: "Gain8InputVinm0filteringVinm1",
-                    description: Some("gain -7 / gain 8 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."),
-                    value: 26,
-                },
-            ],
-        },
-        Enum {
-            name: "PgasGain",
-            description: None,
-            bit_size: 5,
-            variants: &[
-                EnumVariant {
-                    name: "Gain16",
-                    description: Some("gain 16."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Gain16FilteringVinm0",
-                    description: Some("gain 16 with filtering on OPAMP_VINM0."),
-                    value: 19,
-                },
-                EnumVariant {
-                    name: "Gain16InputVinm0",
-                    description: Some("gain -15 / gain 16 with bias on OPAMP_VINM0."),
-                    value: 11,
-                },
-                EnumVariant {
-                    name: "Gain16InputVinm0filteringVinm1",
-                    description: Some("gain -15 / gain of 16 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."),
                     value: 27,
                 },
                 EnumVariant {
@@ -537,41 +437,24 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Output",
-                    description: Some("Operational amplifier output."),
+                    name: "Follower",
+                    description: Some("Opamp output connected to VINM (follower mode)"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Pga",
-                    description: Some("Internal resistor divider middle point."),
+                    description: Some("Feedback resistor connected to VINM (PGA mode)"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Vinm0",
-                    description: Some("OPAMP_VINM0 pin."),
+                    description: Some("OPAMP_VINM0 pin"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Vinm1",
-                    description: Some("OPAMP_VINM1 pin."),
+                    description: Some("OPAMP_VINM1 pin"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "VmsSel",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Follower",
-                    description: Some("Operational amplifier output (operation as follower)."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Pga",
-                    description: Some("Internal resistor divider middle point (operation as PGA)."),
-                    value: 0,
                 },
             ],
         },
@@ -593,33 +476,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Vinp2",
                     description: Some("OPAMP_VINP2 pin."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Vinp3OrDac",
-                    description: Some("OPAMP_VINP3 pin or DAC output channel."),
-                    value: 3,
-                },
-            ],
-        },
-        Enum {
-            name: "VpsSel",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Vinp0",
-                    description: Some("OPAMP_VINP0."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Vinp1",
-                    description: Some("OPAMP_VINP1."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Vinp2",
-                    description: Some("OPAMP_VINP2."),
                     value: 2,
                 },
                 EnumVariant {

@@ -41,7 +41,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "htcr",
-                description: Some("health test control register"),
+                description: Some(
+                    "health test control register. The magic number 0x17590ABC must be written immediately before every read or write of this register",
+                ),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -93,7 +95,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nistc",
-                    description: Some("Non NIST compliant"),
+                    description: Some("NIST custom"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -296,18 +298,13 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Htcfg",
             description: None,
             bit_size: 32,
-            variants: &[
-                EnumVariant {
-                    name: "Magic",
-                    description: Some("Magic number to be written before any write (0x1759_0ABC)"),
-                    value: 391711420,
-                },
-                EnumVariant {
-                    name: "Recommended",
-                    description: Some("Recommended value for RNG certification (0x0000_AA74)"),
-                    value: 43636,
-                },
-            ],
+            variants: &[EnumVariant {
+                name: "Magic",
+                description: Some(
+                    "Magic number to be written immediately before any read or write of HTCR (0x1759_0ABC). The recommended HTCR value is product-specific (0x0000_AA74 on STM32L4P5/Q5, STM32H72x/73x and STM32WL, 0x0000_A2B3 on STM32L5, 0x0000_72AC on STM32H7A3/B3/B0)",
+                ),
+                value: 391711420,
+            }],
         },
         Enum {
             name: "Nistc",
@@ -334,14 +331,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 6,
             variants: &[
                 EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for config A (NIST certifiable)"),
-                    value: 15,
+                    name: "ConfigB",
+                    description: Some("Recommended value for configuration B (NISTC = 1, not NIST certifiable)"),
+                    value: 24,
                 },
                 EnumVariant {
-                    name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
-                    value: 24,
+                    name: "ConfigC",
+                    description: Some(
+                        "Recommended value for configuration C (NISTC = 0, not NIST certifiable). Labeled configuration A in RM0432 (STM32L4P5/Q5) and RM0468 (STM32H72x/73x)",
+                    ),
+                    value: 15,
                 },
             ],
         },
@@ -349,11 +348,20 @@ pub(crate) static REGISTERS: IR = IR {
             name: "RngConfig2",
             description: None,
             bit_size: 3,
-            variants: &[EnumVariant {
-                name: "ConfigAB",
-                description: Some("Recommended value for config A and B"),
-                value: 0,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "ConfigBC",
+                    description: Some("Recommended value for configurations B and C"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "LowPower",
+                    description: Some(
+                        "Recommended instead of 0 when RNG power consumption is critical (not documented in RM0432 for STM32L4P5/Q5 nor in RM0468 for STM32H72x/73x)",
+                    ),
+                    value: 1,
+                },
+            ],
         },
         Enum {
             name: "RngConfig3",
@@ -361,14 +369,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for config A (NIST certifiable)"),
-                    value: 13,
+                    name: "ConfigB",
+                    description: Some("Recommended value for configuration B (not NIST certifiable)"),
+                    value: 0,
                 },
                 EnumVariant {
-                    name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
-                    value: 0,
+                    name: "ConfigC",
+                    description: Some(
+                        "Recommended value for configuration C (not NIST certifiable). Ignored by the RNG since configuration C uses NISTC = 0",
+                    ),
+                    value: 13,
                 },
             ],
         },

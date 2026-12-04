@@ -143,17 +143,23 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Brr(pub u32);
     impl Brr {
-        #[doc = "USARTDIV"]
+        #[doc = "USARTDIV (USART, bits 15:0; with OVER8=1, BRR\\[3\\]
+must be kept cleared and BRR\\[2:0\\]
+= USARTDIV\\[3:0\\]
+>> 1) or LPUARTDIV (LPUART, bits 19:0). Bits 19:16 are reserved on USART."]
         #[must_use]
         #[inline(always)]
-        pub const fn brr(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn brr(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x000f_ffff;
+            val as u32
         }
-        #[doc = "USARTDIV"]
+        #[doc = "USARTDIV (USART, bits 15:0; with OVER8=1, BRR\\[3\\]
+must be kept cleared and BRR\\[2:0\\]
+= USARTDIV\\[3:0\\]
+>> 1) or LPUARTDIV (LPUART, bits 19:0). Bits 19:16 are reserved on USART."]
         #[inline(always)]
-        pub const fn set_brr(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_brr(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x000f_ffff << 0usize)) | (((val as u32) & 0x000f_ffff) << 0usize);
         }
     }
     impl Default for Brr {
@@ -171,7 +177,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Brr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Brr {{ brr: {=u16:?} }}", self.brr())
+            defmt::write!(f, "Brr {{ brr: {=u32:?} }}", self.brr())
         }
     }
     #[doc = "Control register 1"]
@@ -359,14 +365,14 @@ pub mod regs {
         pub const fn set_cmie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Oversampling mode"]
+        #[doc = "Oversampling mode (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn over8(&self) -> super::vals::Over8 {
             let val = (self.0 >> 15usize) & 0x01;
             super::vals::Over8::from_bits(val as u8)
         }
-        #[doc = "Oversampling mode"]
+        #[doc = "Oversampling mode (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_over8(&mut self, val: super::vals::Over8) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
@@ -395,26 +401,26 @@ pub mod regs {
         pub const fn set_deat(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 21usize)) | (((val as u32) & 0x1f) << 21usize);
         }
-        #[doc = "Receiver timeout interrupt enable"]
+        #[doc = "Receiver timeout interrupt enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtoie(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "Receiver timeout interrupt enable"]
+        #[doc = "Receiver timeout interrupt enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_rtoie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "End of Block interrupt enable"]
+        #[doc = "End of Block interrupt enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn eobie(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "End of Block interrupt enable"]
+        #[doc = "End of Block interrupt enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_eobie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
@@ -513,74 +519,74 @@ pub mod regs {
         pub const fn set_addm(&mut self, val: super::vals::Addm) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
-        #[doc = "Line break detection length"]
+        #[doc = "Line break detection length (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn lbdl(&self) -> super::vals::Lbdl {
             let val = (self.0 >> 5usize) & 0x01;
             super::vals::Lbdl::from_bits(val as u8)
         }
-        #[doc = "Line break detection length"]
+        #[doc = "Line break detection length (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_lbdl(&mut self, val: super::vals::Lbdl) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
         }
-        #[doc = "LIN break detection interrupt enable"]
+        #[doc = "LIN break detection interrupt enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn lbdie(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "LIN break detection interrupt enable"]
+        #[doc = "LIN break detection interrupt enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_lbdie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Last bit clock pulse"]
+        #[doc = "Last bit clock pulse (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn lbcl(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Last bit clock pulse"]
+        #[doc = "Last bit clock pulse (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_lbcl(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Clock phase"]
+        #[doc = "Clock phase (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn cpha(&self) -> super::vals::Cpha {
             let val = (self.0 >> 9usize) & 0x01;
             super::vals::Cpha::from_bits(val as u8)
         }
-        #[doc = "Clock phase"]
+        #[doc = "Clock phase (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_cpha(&mut self, val: super::vals::Cpha) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "Clock polarity"]
+        #[doc = "Clock polarity (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn cpol(&self) -> super::vals::Cpol {
             let val = (self.0 >> 10usize) & 0x01;
             super::vals::Cpol::from_bits(val as u8)
         }
-        #[doc = "Clock polarity"]
+        #[doc = "Clock polarity (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_cpol(&mut self, val: super::vals::Cpol) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
         }
-        #[doc = "Clock enable"]
+        #[doc = "Clock enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn clken(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Clock enable"]
+        #[doc = "Clock enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_clken(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
@@ -597,14 +603,14 @@ pub mod regs {
         pub const fn set_stop(&mut self, val: super::vals::Stop) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
-        #[doc = "LIN mode enable"]
+        #[doc = "LIN mode enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn linen(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "LIN mode enable"]
+        #[doc = "LIN mode enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_linen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -669,38 +675,38 @@ pub mod regs {
         pub const fn set_msbfirst(&mut self, val: super::vals::Msbfirst) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
         }
-        #[doc = "Auto baud rate enable"]
+        #[doc = "Auto baud rate enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn abren(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Auto baud rate enable"]
+        #[doc = "Auto baud rate enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_abren(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Auto baud rate mode"]
+        #[doc = "Auto baud rate mode (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn abrmod(&self) -> super::vals::Abrmod {
             let val = (self.0 >> 21usize) & 0x03;
             super::vals::Abrmod::from_bits(val as u8)
         }
-        #[doc = "Auto baud rate mode"]
+        #[doc = "Auto baud rate mode (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_abrmod(&mut self, val: super::vals::Abrmod) {
             self.0 = (self.0 & !(0x03 << 21usize)) | (((val.to_bits() as u32) & 0x03) << 21usize);
         }
-        #[doc = "Receiver timeout enable"]
+        #[doc = "Receiver timeout enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtoen(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Receiver timeout enable"]
+        #[doc = "Receiver timeout enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_rtoen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
@@ -793,26 +799,26 @@ pub mod regs {
         pub const fn set_eie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "IrDA mode enable"]
+        #[doc = "IrDA mode enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn iren(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "IrDA mode enable"]
+        #[doc = "IrDA mode enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_iren(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "IrDA low-power"]
+        #[doc = "IrDA low-power (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn irlp(&self) -> super::vals::Irlp {
             let val = (self.0 >> 2usize) & 0x01;
             super::vals::Irlp::from_bits(val as u8)
         }
-        #[doc = "IrDA low-power"]
+        #[doc = "IrDA low-power (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_irlp(&mut self, val: super::vals::Irlp) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
@@ -829,26 +835,26 @@ pub mod regs {
         pub const fn set_hdsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Smartcard NACK enable"]
+        #[doc = "Smartcard NACK enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn nack(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Smartcard NACK enable"]
+        #[doc = "Smartcard NACK enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_nack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Smartcard mode enable"]
+        #[doc = "Smartcard mode enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn scen(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Smartcard mode enable"]
+        #[doc = "Smartcard mode enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_scen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -913,14 +919,14 @@ pub mod regs {
         pub const fn set_ctsie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "One sample bit method enable"]
+        #[doc = "One sample bit method enable (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn onebit(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "One sample bit method enable"]
+        #[doc = "One sample bit method enable (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_onebit(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
@@ -973,14 +979,14 @@ pub mod regs {
         pub const fn set_dep(&mut self, val: super::vals::Dep) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
         }
-        #[doc = "Smartcard auto-retry count"]
+        #[doc = "Smartcard auto-retry count (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn scarcnt(&self) -> u8 {
             let val = (self.0 >> 17usize) & 0x07;
             val as u8
         }
-        #[doc = "Smartcard auto-retry count"]
+        #[doc = "Smartcard auto-retry count (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_scarcnt(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 17usize)) | (((val as u32) & 0x07) << 17usize);
@@ -1008,6 +1014,30 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_wufie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+        #[doc = "USART clock enable in Stop mode (only on STM32L0, L4 and F76x/77x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ucesm(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "USART clock enable in Stop mode (only on STM32L0, L4 and F76x/77x)"]
+        #[inline(always)]
+        pub const fn set_ucesm(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
+        #[doc = "Transmission complete before guard time interrupt enable (only on STM32F301/318, F72x/73x, F76x/77x, L0x0, L0x1 and L4; not available on LPUART)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tcbgtie(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Transmission complete before guard time interrupt enable (only on STM32F301/318, F72x/73x, F76x/77x, L0x0, L0x1 and L4; not available on LPUART)"]
+        #[inline(always)]
+        pub const fn set_tcbgtie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
     }
     impl Default for Cr3 {
@@ -1039,6 +1069,8 @@ pub mod regs {
                 .field("scarcnt", &self.scarcnt())
                 .field("wus", &self.wus())
                 .field("wufie", &self.wufie())
+                .field("ucesm", &self.ucesm())
+                .field("tcbgtie", &self.tcbgtie())
                 .finish()
         }
     }
@@ -1047,7 +1079,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ eie: {=bool:?}, iren: {=bool:?}, irlp: {:?}, hdsel: {=bool:?}, nack: {=bool:?}, scen: {=bool:?}, dmar: {=bool:?}, dmat: {=bool:?}, rtse: {=bool:?}, ctse: {=bool:?}, ctsie: {=bool:?}, onebit: {=bool:?}, ovrdis: {=bool:?}, ddre: {=bool:?}, dem: {=bool:?}, dep: {:?}, scarcnt: {=u8:?}, wus: {:?}, wufie: {=bool:?} }}",
+                "Cr3 {{ eie: {=bool:?}, iren: {=bool:?}, irlp: {:?}, hdsel: {=bool:?}, nack: {=bool:?}, scen: {=bool:?}, dmar: {=bool:?}, dmat: {=bool:?}, rtse: {=bool:?}, ctse: {=bool:?}, ctsie: {=bool:?}, onebit: {=bool:?}, ovrdis: {=bool:?}, ddre: {=bool:?}, dem: {=bool:?}, dep: {:?}, scarcnt: {=u8:?}, wus: {:?}, wufie: {=bool:?}, ucesm: {=bool:?}, tcbgtie: {=bool:?} }}",
                 self.eie(),
                 self.iren(),
                 self.irlp(),
@@ -1066,7 +1098,9 @@ pub mod regs {
                 self.dep(),
                 self.scarcnt(),
                 self.wus(),
-                self.wufie()
+                self.wufie(),
+                self.ucesm(),
+                self.tcbgtie()
             )
         }
     }
@@ -1234,14 +1268,26 @@ pub mod regs {
         pub const fn set_tc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "LIN break detection clear flag"]
+        #[doc = "Transmission complete before guard time clear flag (only on STM32F301/318, F72x/73x, F76x/77x, L0x0, L0x1 and L4; not available on LPUART)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tcbgt(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Transmission complete before guard time clear flag (only on STM32F301/318, F72x/73x, F76x/77x, L0x0, L0x1 and L4; not available on LPUART)"]
+        #[inline(always)]
+        pub const fn set_tcbgt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+        #[doc = "LIN break detection clear flag (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn lbd(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "LIN break detection clear flag"]
+        #[doc = "LIN break detection clear flag (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_lbd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -1258,26 +1304,26 @@ pub mod regs {
         pub const fn set_cts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Receiver timeout clear flag"]
+        #[doc = "Receiver timeout clear flag (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtof(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Receiver timeout clear flag"]
+        #[doc = "Receiver timeout clear flag (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_rtof(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "End of block clear flag"]
+        #[doc = "End of block clear flag (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn eobf(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "End of block clear flag"]
+        #[doc = "End of block clear flag (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_eobf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
@@ -1323,6 +1369,7 @@ pub mod regs {
                 .field("ore", &self.ore())
                 .field("idle", &self.idle())
                 .field("tc", &self.tc())
+                .field("tcbgt", &self.tcbgt())
                 .field("lbd", &self.lbd())
                 .field("cts", &self.cts())
                 .field("rtof", &self.rtof())
@@ -1337,13 +1384,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icr {{ pe: {=bool:?}, fe: {=bool:?}, ne: {=bool:?}, ore: {=bool:?}, idle: {=bool:?}, tc: {=bool:?}, lbd: {=bool:?}, cts: {=bool:?}, rtof: {=bool:?}, eobf: {=bool:?}, cmf: {=bool:?}, wuf: {=bool:?} }}",
+                "Icr {{ pe: {=bool:?}, fe: {=bool:?}, ne: {=bool:?}, ore: {=bool:?}, idle: {=bool:?}, tc: {=bool:?}, tcbgt: {=bool:?}, lbd: {=bool:?}, cts: {=bool:?}, rtof: {=bool:?}, eobf: {=bool:?}, cmf: {=bool:?}, wuf: {=bool:?} }}",
                 self.pe(),
                 self.fe(),
                 self.ne(),
                 self.ore(),
                 self.idle(),
                 self.tc(),
+                self.tcbgt(),
                 self.lbd(),
                 self.cts(),
                 self.rtof(),
@@ -1454,14 +1502,14 @@ pub mod regs {
         pub const fn set_txe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "LIN break detection flag"]
+        #[doc = "LIN break detection flag (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn lbd(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "LIN break detection flag"]
+        #[doc = "LIN break detection flag (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_lbd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -1490,50 +1538,50 @@ pub mod regs {
         pub const fn set_cts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Receiver timeout"]
+        #[doc = "Receiver timeout (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtof(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Receiver timeout"]
+        #[doc = "Receiver timeout (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_rtof(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "End of block flag"]
+        #[doc = "End of block flag (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn eobf(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "End of block flag"]
+        #[doc = "End of block flag (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_eobf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Auto baud rate error"]
+        #[doc = "Auto baud rate error (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn abre(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Auto baud rate error"]
+        #[doc = "Auto baud rate error (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_abre(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Auto baud rate flag"]
+        #[doc = "Auto baud rate flag (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn abrf(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Auto baud rate flag"]
+        #[doc = "Auto baud rate flag (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_abrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -1622,6 +1670,18 @@ pub mod regs {
         pub const fn set_reack(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
+        #[doc = "Transmission complete before guard time completion (only on STM32F301/318, F72x/73x, F76x/77x, L0x0, L0x1 and L4; not available on LPUART)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tcbgt(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Transmission complete before guard time completion (only on STM32F301/318, F72x/73x, F76x/77x, L0x0, L0x1 and L4; not available on LPUART)"]
+        #[inline(always)]
+        pub const fn set_tcbgt(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        }
     }
     impl Default for Isr {
         #[inline(always)]
@@ -1655,6 +1715,7 @@ pub mod regs {
                 .field("wuf", &self.wuf())
                 .field("teack", &self.teack())
                 .field("reack", &self.reack())
+                .field("tcbgt", &self.tcbgt())
                 .finish()
         }
     }
@@ -1663,7 +1724,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Isr {{ pe: {=bool:?}, fe: {=bool:?}, ne: {=bool:?}, ore: {=bool:?}, idle: {=bool:?}, rxne: {=bool:?}, tc: {=bool:?}, txe: {=bool:?}, lbd: {=bool:?}, ctsif: {=bool:?}, cts: {=bool:?}, rtof: {=bool:?}, eobf: {=bool:?}, abre: {=bool:?}, abrf: {=bool:?}, busy: {=bool:?}, cmf: {=bool:?}, sbkf: {=bool:?}, rwu: {:?}, wuf: {=bool:?}, teack: {=bool:?}, reack: {=bool:?} }}",
+                "Isr {{ pe: {=bool:?}, fe: {=bool:?}, ne: {=bool:?}, ore: {=bool:?}, idle: {=bool:?}, rxne: {=bool:?}, tc: {=bool:?}, txe: {=bool:?}, lbd: {=bool:?}, ctsif: {=bool:?}, cts: {=bool:?}, rtof: {=bool:?}, eobf: {=bool:?}, abre: {=bool:?}, abrf: {=bool:?}, busy: {=bool:?}, cmf: {=bool:?}, sbkf: {=bool:?}, rwu: {:?}, wuf: {=bool:?}, teack: {=bool:?}, reack: {=bool:?}, tcbgt: {=bool:?} }}",
                 self.pe(),
                 self.fe(),
                 self.ne(),
@@ -1685,7 +1746,8 @@ pub mod regs {
                 self.rwu(),
                 self.wuf(),
                 self.teack(),
-                self.reack()
+                self.reack(),
+                self.tcbgt()
             )
         }
     }
@@ -1694,14 +1756,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rqr(pub u32);
     impl Rqr {
-        #[doc = "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame."]
+        #[doc = "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame. (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn abrrq(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame."]
+        #[doc = "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame. (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_abrrq(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -1742,14 +1804,14 @@ pub mod regs {
         pub const fn set_rxfrq(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Transmit data flush request. Sets the TXE flags. This allows to discard the transmit data."]
+        #[doc = "Transmit data flush request. Sets the TXE flags. This allows to discard the transmit data. (not available on LPUART)"]
         #[must_use]
         #[inline(always)]
         pub const fn txfrq(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Transmit data flush request. Sets the TXE flags. This allows to discard the transmit data."]
+        #[doc = "Transmit data flush request. Sets the TXE flags. This allows to discard the transmit data. (not available on LPUART)"]
         #[inline(always)]
         pub const fn set_txfrq(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -2105,7 +2167,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum M1 {
-        #[doc = "Use M0 to set the data bits"]
+        #[doc = "Use M0 to set the data bits (M\\[1:0\\]
+= 0b00 8 data bits, 0b01 9 data bits)"]
         M0 = 0x0,
         #[doc = "1 start bit, 7 data bits, n stop bits"]
         Bit7 = 0x01,
@@ -2267,7 +2330,7 @@ pub mod vals {
     pub enum Stop {
         #[doc = "1 stop bit"]
         Stop1 = 0x0,
-        #[doc = "0.5 stop bits"]
+        #[doc = "0.5 stop bits (reserved on LPUART)"]
         Stop0_5 = 0x01,
         #[doc = "2 stop bits"]
         Stop2 = 0x02,
@@ -2336,7 +2399,7 @@ pub mod vals {
         #[doc = "WUF active on address match"]
         Address = 0x0,
         _RESERVED_1 = 0x01,
-        #[doc = "WuF active on Start bit detection"]
+        #[doc = "WUF active on Start bit detection"]
         Start = 0x02,
         #[doc = "WUF active on RXNE"]
         Rxne = 0x03,

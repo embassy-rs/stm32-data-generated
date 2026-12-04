@@ -97,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "value",
-                description: Some("Comparator output status. (READ ONLY)"),
+                description: Some("Comparator output status (read-only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                 bit_size: 1,
                 array: None,
@@ -121,27 +121,27 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Blank1",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM1 OC4."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Blank2",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM1 OC5."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Blank3",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM2 OC3."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Blank4",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM3 OC3."),
                     value: 8,
                 },
                 EnumVariant {
                     name: "Blank5",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM15 OC2."),
                     value: 16,
                 },
                 EnumVariant {
@@ -185,47 +185,47 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Dac1",
-                    description: Some("Inverting input set to DAC1 output"),
+                    description: Some("DAC channel 1."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Dac2",
-                    description: Some("Inverting input set to DAC2 output"),
+                    description: Some("DAC channel 2."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "HalfVRef",
-                    description: Some("Inverting input set to 1/2 VRef"),
+                    description: Some("1/2 VREFINT."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Inm1",
-                    description: Some("Inverting input set to IO1"),
+                    description: Some("COMPx_INM1 GPIO."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Inm2",
-                    description: Some("Inverting input set to IO2"),
+                    description: Some("COMPx_INM2 GPIO."),
                     value: 7,
                 },
                 EnumVariant {
                     name: "Inm3",
-                    description: Some("Inverting input set to IO3"),
+                    description: Some("COMPx_INM3 GPIO."),
                     value: 8,
                 },
                 EnumVariant {
                     name: "QuarterVRef",
-                    description: Some("Inverting input set to 1/4 VRef"),
+                    description: Some("1/4 VREFINT."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "ThreeQuarterVRef",
-                    description: Some("Inverting input set to 3/4 VRef"),
+                    description: Some("3/4 VREFINT."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "VRef",
-                    description: Some("Inverting input set to VRef"),
+                    description: Some("VREFINT."),
                     value: 3,
                 },
             ],
@@ -271,14 +271,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "OtherInpsel",
-                    description: Some(
-                        "Signal selected with INPSEL[1:0] bitfield of the other register (required for window mode).",
-                    ),
+                    description: Some("INP signal of the other comparator of the pair (required for window mode)."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ThisInpsel",
-                    description: Some("Signal selected with INPSEL[1:0] bitfield of this register."),
+                    description: Some("Signal selected with the INPSEL bitfield of this register."),
                     value: 0,
                 },
             ],
@@ -289,13 +287,15 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Comp1Value",
-                    description: Some("Comparator 1 value."),
+                    name: "OwnValue",
+                    description: Some("This comparator's VALUE."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Comp1ValueXorComp2Value",
-                    description: Some("Comparator 1 value XOR comparator 2 value (required for window mode)."),
+                    name: "XorValue",
+                    description: Some(
+                        "This comparator's VALUE XOR the other comparator's VALUE of the pair (COMP1/COMP2 or COMP2/COMP3) (required for window mode).",
+                    ),
                     value: 1,
                 },
             ],

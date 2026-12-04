@@ -1661,6 +1661,10 @@
               "register": "APB1ENR",
               "field": "CECEN"
             },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "CECRST"
+            },
             "stop_enable": {
               "register": "APB1LPENR",
               "field": "CECLPEN"
@@ -1807,7 +1811,7 @@
           "address": 1342504960,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -2935,7 +2939,7 @@
           "address": 1073887232,
           "registers": {
             "kind": "rcc",
-            "version": "f4",
+            "version": "f4_f446",
             "block": "RCC"
           },
           "pins": [
@@ -2981,29 +2985,6 @@
             "version": "v2_f4",
             "block": "RTC"
           },
-          "rcc": {
-            "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "BDCR",
-              "field": "RTCSEL"
-            },
-            "enable": {
-              "register": "APB1ENR",
-              "field": "RTCAPBEN"
-            },
-            "stop_enable": {
-              "register": "APB1LPENR",
-              "field": "RTCAPBLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "autonomous": true,
-              "wake_capable": true
-            }
-          },
           "pins": [
             {
               "pin": "PA0",
@@ -3048,7 +3029,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "DCKCFGR",
+              "field": "SAI1SEL"
+            },
             "enable": {
               "register": "APB2ENR",
               "field": "SAI1EN"
@@ -3162,7 +3146,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "DCKCFGR",
+              "field": "SAI2SEL"
+            },
             "enable": {
               "register": "APB2ENR",
               "field": "SAI2EN"
@@ -3247,7 +3234,7 @@
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": {
-              "register": "DCKCFGR",
+              "register": "DCKCFGR2",
               "field": "SDIOSEL"
             },
             "enable": {
@@ -3393,7 +3380,7 @@
             },
             "stop_enable": {
               "register": "APB1LPENR",
-              "field": "SPDIFLPEN"
+              "field": "SPDIFRXLPEN"
             }
           },
           "pins": [
@@ -5989,7 +5976,7 @@
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": {
-              "register": "DCKCFGR",
+              "register": "DCKCFGR2",
               "field": "CLK48SEL"
             },
             "enable": {
@@ -6069,7 +6056,7 @@
           "rcc": {
             "bus_clock": "HCLK1",
             "kernel_clock": {
-              "register": "DCKCFGR",
+              "register": "DCKCFGR2",
               "field": "CLK48SEL"
             },
             "enable": {

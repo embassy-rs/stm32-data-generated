@@ -23,8 +23,7 @@
         "name": "LPSDSR",
         "description": "Low-power deepsleep/Sleep/Low-power run",
         "bit_offset": 0,
-        "bit_size": 1,
-        "enum": "MODE"
+        "bit_size": 1
       },
       {
         "name": "PDDS",
@@ -47,13 +46,13 @@
       },
       {
         "name": "PVDE",
-        "description": "Power voltage detector enable",
+        "description": "Power voltage detector enable (not available on STM32L0x0)",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "PLS",
-        "description": "PVD level selection",
+        "description": "PVD level selection (not available on STM32L0x0)",
         "bit_offset": 5,
         "bit_size": 3,
         "enum": "PLS"
@@ -94,15 +93,13 @@
         "name": "LPRUN",
         "description": "Low power run mode",
         "bit_offset": 14,
-        "bit_size": 1,
-        "enum": "MODE"
+        "bit_size": 1
       },
       {
         "name": "LPDS",
-        "description": "Regulator in Low-power deepsleep mode",
+        "description": "Regulator in Low-power deepsleep mode (category 1 devices only)",
         "bit_offset": 16,
-        "bit_size": 1,
-        "enum": "MODE"
+        "bit_size": 1
       }
     ]
   },
@@ -123,7 +120,7 @@
       },
       {
         "name": "PVDO",
-        "description": "PVD output",
+        "description": "PVD output (not available on STM32L0x0)",
         "bit_offset": 2,
         "bit_size": 1
       },
@@ -146,22 +143,14 @@
         "bit_size": 1
       },
       {
-        "name": "EWUP1",
-        "description": "Enable WKUP pin 1",
+        "name": "EWUP",
+        "description": "Enable WKUP pin x",
         "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "EWUP2",
-        "description": "Enable WKUP pin 2",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "EWUP3",
-        "description": "Enable WKUP pin 3",
-        "bit_offset": 10,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 3,
+          "stride": 1
+        }
       }
     ]
   },
@@ -169,28 +158,13 @@
     "bit_size": 1,
     "variants": [
       {
-        "name": "NVMWakeUp",
+        "name": "NVM_WAKE_UP",
         "description": "NVM woken up when exiting from Deepsleep mode even if the bit RUN_PD is set",
         "value": 0
       },
       {
-        "name": "NVMSleep",
+        "name": "NVM_SLEEP",
         "description": "NVM not woken up when exiting from low-power mode (if the bit RUN_PD is set)",
-        "value": 1
-      }
-    ]
-  },
-  "enum/MODE": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "MAIN_MODE",
-        "description": "Voltage regulator in Main mode",
-        "value": 0
-      },
-      {
-        "name": "LOW_POWER_MODE",
-        "description": "Voltage regulator switches to low-power mode",
         "value": 1
       }
     ]

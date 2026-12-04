@@ -3,137 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "BCH error correction code."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Bch {
-    ptr: *mut u8,
-}
-unsafe impl Send for Bch {}
-unsafe impl Sync for Bch {}
-impl Bch {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "BCH interrupt enable register."]
-    #[inline(always)]
-    pub const fn ier(self) -> crate::common::Reg<regs::Bchier, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "BCH interrupt status register."]
-    #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Bchisr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "BCH interrupt clear register."]
-    #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Bchicr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "BCH parity bits registers."]
-    #[inline(always)]
-    pub const fn pbr(self, n: usize) -> crate::common::Reg<regs::Bchpbr, crate::common::R> {
-        assert!(n < 4usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
-    }
-    #[doc = "BCH decoder status register 0."]
-    #[inline(always)]
-    pub const fn dsr0(self) -> crate::common::Reg<regs::Bchdsr0, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
-    }
-    #[doc = "BCH decoder status register 1."]
-    #[inline(always)]
-    pub const fn dsr1(self) -> crate::common::Reg<regs::Bchdsr1, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "BCH decoder status register 2."]
-    #[inline(always)]
-    pub const fn dsr2(self) -> crate::common::Reg<regs::Bchdsr2, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "BCH decoder status register 3."]
-    #[inline(always)]
-    pub const fn dsr3(self) -> crate::common::Reg<regs::Bchdsr3, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "BCH decoder status register 4."]
-    #[inline(always)]
-    pub const fn dsr4(self) -> crate::common::Reg<regs::Bchdsr4, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
-    }
-}
-#[doc = "NAND Command Sequencer."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Csq {
-    ptr: *mut u8,
-}
-unsafe impl Send for Csq {}
-unsafe impl Sync for Csq {}
-impl Csq {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "Command Sequencer control register."]
-    #[inline(always)]
-    pub const fn cr(self) -> crate::common::Reg<regs::Csqcr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "Command Sequencer configuration register 1."]
-    #[inline(always)]
-    pub const fn cfgr1(self) -> crate::common::Reg<regs::Csqcfgr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "Command Sequencer configuration register 2."]
-    #[inline(always)]
-    pub const fn cfgr2(self) -> crate::common::Reg<regs::Csqcfgr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Command Sequencer configuration register 3."]
-    #[inline(always)]
-    pub const fn cfgr3(self) -> crate::common::Reg<regs::Csqcfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "Command Sequencer address register 1."]
-    #[inline(always)]
-    pub const fn ar1(self) -> crate::common::Reg<regs::Csqar1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Command Sequencer address register 2."]
-    #[inline(always)]
-    pub const fn ar2(self) -> crate::common::Reg<regs::Csqar2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-    #[doc = "Command Sequencer interrupt enable register."]
-    #[inline(always)]
-    pub const fn ier(self) -> crate::common::Reg<regs::Csqier, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "Command Sequencer interrupt status register."]
-    #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Csqisr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "Command Sequencer interrupt clear register."]
-    #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Csqicr, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
-    }
-    #[doc = "Command Sequencer error mapping status register."]
-    #[inline(always)]
-    pub const fn emsr(self) -> crate::common::Reg<regs::Csqemsr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-}
-#[doc = "Flexible memory controller."]
+#[doc = "Flexible memory controller"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Fmc {
     ptr: *mut u8,
@@ -149,21 +19,174 @@ impl Fmc {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
+    #[doc = "SRAM/NOR-Flash chip-select control register 1"]
     #[inline(always)]
-    pub const fn nor_psram(self) -> NorPsram {
-        unsafe { NorPsram::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    pub const fn bcr1(self) -> crate::common::Reg<regs::Bcr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
+    #[doc = "SRAM/NOR-Flash chip-select timing registers 1-4"]
     #[inline(always)]
-    pub const fn nand(self) -> Nand {
-        unsafe { Nand::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
+    pub const fn btr(self, n: usize) -> crate::common::Reg<regs::Btr, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 8usize) as _) }
     }
+    #[doc = "SRAM/NOR-Flash chip-select control registers 2-4"]
     #[inline(always)]
-    pub const fn csq(self) -> Csq {
-        unsafe { Csq::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
+    pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
     }
+    #[doc = "PSRAM chip select counter register."]
     #[inline(always)]
-    pub const fn bch(self) -> Bch {
-        unsafe { Bch::from_ptr(self.ptr.wrapping_add(0x0250usize) as _) }
+    pub const fn pcscntr(self) -> crate::common::Reg<regs::Pcscntr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
+    }
+    #[doc = "NAND Flash control register."]
+    #[inline(always)]
+    pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
+    }
+    #[doc = "Status and interrupt register."]
+    #[inline(always)]
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
+    }
+    #[doc = "Common memory space timing register."]
+    #[inline(always)]
+    pub const fn pmem(self) -> crate::common::Reg<regs::Pmem, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
+    }
+    #[doc = "Attribute memory space timing register."]
+    #[inline(always)]
+    pub const fn patt(self) -> crate::common::Reg<regs::Patt, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
+    }
+    #[doc = "Hamming parity result register."]
+    #[inline(always)]
+    pub const fn hpr(self) -> crate::common::Reg<regs::Hpr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
+    }
+    #[doc = "Hamming ECC result register (HECCR in the reference manual)"]
+    #[inline(always)]
+    pub const fn eccr(self) -> crate::common::Reg<regs::Eccr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
+    }
+    #[doc = "SRAM/NOR-Flash write timing registers 1-4"]
+    #[inline(always)]
+    pub const fn bwtr(self, n: usize) -> crate::common::Reg<regs::Bwtr, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize + n * 8usize) as _) }
+    }
+    #[doc = "NAND interrupt enable register"]
+    #[inline(always)]
+    pub const fn ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0180usize) as _) }
+    }
+    #[doc = "NAND interrupt status register"]
+    #[inline(always)]
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0184usize) as _) }
+    }
+    #[doc = "NAND interrupt clear register"]
+    #[inline(always)]
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0188usize) as _) }
+    }
+    #[doc = "Command Sequencer control register."]
+    #[inline(always)]
+    pub const fn csqcr(self) -> crate::common::Reg<regs::Csqcr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
+    }
+    #[doc = "Command Sequencer configuration register 1."]
+    #[inline(always)]
+    pub const fn csqcfgr1(self) -> crate::common::Reg<regs::Csqcfgr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
+    }
+    #[doc = "Command Sequencer configuration register 2."]
+    #[inline(always)]
+    pub const fn csqcfgr2(self) -> crate::common::Reg<regs::Csqcfgr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
+    }
+    #[doc = "Command Sequencer configuration register 3."]
+    #[inline(always)]
+    pub const fn csqcfgr3(self) -> crate::common::Reg<regs::Csqcfgr3, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x020cusize) as _) }
+    }
+    #[doc = "Command Sequencer address register 1."]
+    #[inline(always)]
+    pub const fn csqar1(self) -> crate::common::Reg<regs::Csqar1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
+    }
+    #[doc = "Command Sequencer address register 2."]
+    #[inline(always)]
+    pub const fn csqar2(self) -> crate::common::Reg<regs::Csqar2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0214usize) as _) }
+    }
+    #[doc = "Command Sequencer interrupt enable register."]
+    #[inline(always)]
+    pub const fn csqier(self) -> crate::common::Reg<regs::Csqier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0220usize) as _) }
+    }
+    #[doc = "Command Sequencer interrupt status register."]
+    #[inline(always)]
+    pub const fn csqisr(self) -> crate::common::Reg<regs::Csqisr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0224usize) as _) }
+    }
+    #[doc = "Command Sequencer interrupt clear register."]
+    #[inline(always)]
+    pub const fn csqicr(self) -> crate::common::Reg<regs::Csqicr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0228usize) as _) }
+    }
+    #[doc = "Command Sequencer error mapping status register."]
+    #[inline(always)]
+    pub const fn csqemsr(self) -> crate::common::Reg<regs::Csqemsr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0230usize) as _) }
+    }
+    #[doc = "BCH interrupt enable register."]
+    #[inline(always)]
+    pub const fn bchier(self) -> crate::common::Reg<regs::Bchier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0250usize) as _) }
+    }
+    #[doc = "BCH interrupt status register."]
+    #[inline(always)]
+    pub const fn bchisr(self) -> crate::common::Reg<regs::Bchisr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0254usize) as _) }
+    }
+    #[doc = "BCH interrupt clear register."]
+    #[inline(always)]
+    pub const fn bchicr(self) -> crate::common::Reg<regs::Bchicr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0258usize) as _) }
+    }
+    #[doc = "BCH parity bits registers 1-4 (only bits 7:0 of BCHPBR4 are valid, BCHPB\\[103:96\\])"]
+    #[inline(always)]
+    pub const fn bchpbr(self, n: usize) -> crate::common::Reg<regs::Bchpbr, crate::common::R> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0260usize + n * 4usize) as _) }
+    }
+    #[doc = "BCH decoder status register 0."]
+    #[inline(always)]
+    pub const fn bchdsr0(self) -> crate::common::Reg<regs::Bchdsr0, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x027cusize) as _) }
+    }
+    #[doc = "BCH decoder status register 1."]
+    #[inline(always)]
+    pub const fn bchdsr1(self) -> crate::common::Reg<regs::Bchdsr1, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0280usize) as _) }
+    }
+    #[doc = "BCH decoder status register 2."]
+    #[inline(always)]
+    pub const fn bchdsr2(self) -> crate::common::Reg<regs::Bchdsr2, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0284usize) as _) }
+    }
+    #[doc = "BCH decoder status register 3."]
+    #[inline(always)]
+    pub const fn bchdsr3(self) -> crate::common::Reg<regs::Bchdsr3, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0288usize) as _) }
+    }
+    #[doc = "BCH decoder status register 4."]
+    #[inline(always)]
+    pub const fn bchdsr4(self) -> crate::common::Reg<regs::Bchdsr4, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x028cusize) as _) }
     }
     #[doc = "Hardware configuration register 2."]
     #[inline(always)]
@@ -189,96 +212,6 @@ impl Fmc {
     #[inline(always)]
     pub const fn sidr(self) -> crate::common::Reg<regs::Sidr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03fcusize) as _) }
-    }
-}
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Nand {
-    ptr: *mut u8,
-}
-unsafe impl Send for Nand {}
-unsafe impl Sync for Nand {}
-impl Nand {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "NAND Flash control register."]
-    #[inline(always)]
-    pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "Status and interrupt register."]
-    #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "Common memory space timing register."]
-    #[inline(always)]
-    pub const fn pmem(self) -> crate::common::Reg<regs::Pmem, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Attribute memory space timing register."]
-    #[inline(always)]
-    pub const fn patt(self) -> crate::common::Reg<regs::Patt, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "Hamming parity result register."]
-    #[inline(always)]
-    pub const fn hpr(self) -> crate::common::Reg<regs::Hpr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Hamming ECC result register."]
-    #[inline(always)]
-    pub const fn heccr(self) -> crate::common::Reg<regs::Heccr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-}
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct NorPsram {
-    ptr: *mut u8,
-}
-unsafe impl Send for NorPsram {}
-unsafe impl Sync for NorPsram {}
-impl NorPsram {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "SRAM/NOR-Flash chip-select control register 1."]
-    #[inline(always)]
-    pub const fn bcr1(self) -> crate::common::Reg<regs::Bcr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "SRAM/NOR-Flash chip-select timing registers 1-4."]
-    #[inline(always)]
-    pub const fn btr(self, n: usize) -> crate::common::Reg<regs::Btr, crate::common::RW> {
-        assert!(n < 4usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 8usize) as _) }
-    }
-    #[doc = "SRAM/NOR-Flash chip-select control registers 2-4."]
-    #[inline(always)]
-    pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
-        assert!(n < 3usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
-    }
-    #[doc = "PSRAM chip select counter register."]
-    #[inline(always)]
-    pub const fn pcscntr(self) -> crate::common::Reg<regs::Pcscntr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "SRAM/NOR-Flash write timing registers 1-4."]
-    #[inline(always)]
-    pub const fn bwtr(self, n: usize) -> crate::common::Reg<regs::Bwtr, crate::common::RW> {
-        assert!(n < 4usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize + n * 8usize) as _) }
     }
 }
 pub mod regs {
@@ -906,7 +839,7 @@ pub mod regs {
             defmt::write!(f, "Bchpbr {{ bchpb: {=u32:?} }}", self.bchpb())
         }
     }
-    #[doc = "SRAM/NOR-Flash chip-select control registers 2-4."]
+    #[doc = "SRAM/NOR-Flash chip-select control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bcr(pub u32);
@@ -959,14 +892,14 @@ pub mod regs {
         pub const fn set_mwid(&mut self, val: super::vals::Mwid) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "Flash access enable."]
+        #[doc = "Flash memory hardware reset. Selects the level of the NOR flash memory reset output (0: low, 1: high)."]
         #[must_use]
         #[inline(always)]
         pub const fn faccen(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash access enable."]
+        #[doc = "Flash memory hardware reset. Selects the level of the NOR flash memory reset output (0: low, 1: high)."]
         #[inline(always)]
         pub const fn set_faccen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
@@ -994,18 +927,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_waitpol(&mut self, val: super::vals::Waitpol) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Wrapped burst mode support."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wrapmod(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wrapped burst mode support."]
-        #[inline(always)]
-        pub const fn set_wrapmod(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Wait timing configuration."]
         #[must_use]
@@ -1082,14 +1003,14 @@ pub mod regs {
         #[doc = "Write burst enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn cburstrw(&self) -> super::vals::Cburstrw {
+        pub const fn cburstrw(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Cburstrw::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Write burst enable."]
         #[inline(always)]
-        pub const fn set_cburstrw(&mut self, val: super::vals::Cburstrw) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_cburstrw(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
         #[doc = "Byte lane (NBL) setup."]
         #[must_use]
@@ -1121,7 +1042,6 @@ pub mod regs {
                 .field("faccen", &self.faccen())
                 .field("bursten", &self.bursten())
                 .field("waitpol", &self.waitpol())
-                .field("wrapmod", &self.wrapmod())
                 .field("waitcfg", &self.waitcfg())
                 .field("wren", &self.wren())
                 .field("waiten", &self.waiten())
@@ -1138,7 +1058,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bcr {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, wrapmod: {=bool:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {:?}, nblset: {=u8:?} }}",
+                "Bcr {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, nblset: {=u8:?} }}",
                 self.mbken(),
                 self.muxen(),
                 self.mtyp(),
@@ -1146,7 +1066,6 @@ pub mod regs {
                 self.faccen(),
                 self.bursten(),
                 self.waitpol(),
-                self.wrapmod(),
                 self.waitcfg(),
                 self.wren(),
                 self.waiten(),
@@ -1158,7 +1077,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SRAM/NOR-Flash chip-select control register 1."]
+    #[doc = "SRAM/NOR-Flash chip-select control register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bcr1(pub u32);
@@ -1211,14 +1130,14 @@ pub mod regs {
         pub const fn set_mwid(&mut self, val: super::vals::Mwid) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "Flash access enable."]
+        #[doc = "Flash memory hardware reset. Selects the level of the NOR flash memory reset output (0: low, 1: high)."]
         #[must_use]
         #[inline(always)]
         pub const fn faccen(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash access enable."]
+        #[doc = "Flash memory hardware reset. Selects the level of the NOR flash memory reset output (0: low, 1: high)."]
         #[inline(always)]
         pub const fn set_faccen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
@@ -1246,18 +1165,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_waitpol(&mut self, val: super::vals::Waitpol) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Wrapped burst mode support."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wrapmod(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wrapped burst mode support."]
-        #[inline(always)]
-        pub const fn set_wrapmod(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Wait timing configuration."]
         #[must_use]
@@ -1334,14 +1241,14 @@ pub mod regs {
         #[doc = "Write burst enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn cburstrw(&self) -> super::vals::Cburstrw {
+        pub const fn cburstrw(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Cburstrw::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Write burst enable."]
         #[inline(always)]
-        pub const fn set_cburstrw(&mut self, val: super::vals::Cburstrw) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_cburstrw(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
         #[doc = "Continuous clock enable."]
         #[must_use]
@@ -1397,7 +1304,6 @@ pub mod regs {
                 .field("faccen", &self.faccen())
                 .field("bursten", &self.bursten())
                 .field("waitpol", &self.waitpol())
-                .field("wrapmod", &self.wrapmod())
                 .field("waitcfg", &self.waitcfg())
                 .field("wren", &self.wren())
                 .field("waiten", &self.waiten())
@@ -1416,7 +1322,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, wrapmod: {=bool:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {:?}, cclken: {=bool:?}, nblset: {=u8:?}, fmcen: {=bool:?} }}",
+                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, cclken: {=bool:?}, nblset: {=u8:?}, fmcen: {=bool:?} }}",
                 self.mbken(),
                 self.muxen(),
                 self.mtyp(),
@@ -1424,7 +1330,6 @@ pub mod regs {
                 self.faccen(),
                 self.bursten(),
                 self.waitpol(),
-                self.wrapmod(),
                 self.waitcfg(),
                 self.wren(),
                 self.waiten(),
@@ -1438,7 +1343,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SRAM/NOR-Flash chip-select timing register."]
+    #[doc = "SRAM/NOR-Flash chip-select timing register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Btr(pub u32);
@@ -1578,7 +1483,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SRAM/NOR-Flash write timing registers."]
+    #[doc = "SRAM/NOR-Flash write timing register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bwtr(pub u32);
@@ -1791,29 +1696,17 @@ pub mod regs {
         pub const fn set_addc5(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "NAND Flash chip enable 0."]
+        #[doc = "NAND flash chip enable number"]
         #[must_use]
         #[inline(always)]
-        pub const fn nandcen0(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
+        pub const fn nandcen(&self) -> super::vals::Nandcen {
+            let val = (self.0 >> 10usize) & 0x03;
+            super::vals::Nandcen::from_bits(val as u8)
         }
-        #[doc = "NAND Flash chip enable 0."]
+        #[doc = "NAND flash chip enable number"]
         #[inline(always)]
-        pub const fn set_nandcen0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "NAND Flash chip enable 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn nandcen1(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "NAND Flash chip enable 1."]
-        #[inline(always)]
-        pub const fn set_nandcen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        pub const fn set_nandcen(&mut self, val: super::vals::Nandcen) {
+            self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
         #[doc = "Spare area address offset."]
         #[must_use]
@@ -1839,8 +1732,7 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Csqar2")
                 .field("addc5", &self.addc5())
-                .field("nandcen0", &self.nandcen0())
-                .field("nandcen1", &self.nandcen1())
+                .field("nandcen", &self.nandcen())
                 .field("sao", &self.sao())
                 .finish()
         }
@@ -1850,10 +1742,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csqar2 {{ addc5: {=u8:?}, nandcen0: {=bool:?}, nandcen1: {=bool:?}, sao: {=u16:?} }}",
+                "Csqar2 {{ addc5: {=u8:?}, nandcen: {:?}, sao: {=u16:?} }}",
                 self.addc5(),
-                self.nandcen0(),
-                self.nandcen1(),
+                self.nandcen(),
                 self.sao()
             )
         }
@@ -2630,40 +2521,40 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Hamming ECC result register."]
+    #[doc = "Hamming ECC result register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Heccr(pub u32);
-    impl Heccr {
-        #[doc = "Hamming ECC result value."]
+    pub struct Eccr(pub u32);
+    impl Eccr {
+        #[doc = "Hamming ECC result (HECC in the reference manual)"]
         #[must_use]
         #[inline(always)]
-        pub const fn hecc(&self) -> u32 {
+        pub const fn ecc(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Hamming ECC result value."]
+        #[doc = "Hamming ECC result (HECC in the reference manual)"]
         #[inline(always)]
-        pub const fn set_hecc(&mut self, val: u32) {
+        pub const fn set_ecc(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for Heccr {
+    impl Default for Eccr {
         #[inline(always)]
-        fn default() -> Heccr {
-            Heccr(0)
+        fn default() -> Eccr {
+            Eccr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Heccr {
+    impl core::fmt::Debug for Eccr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Heccr").field("hecc", &self.hecc()).finish()
+            f.debug_struct("Eccr").field("ecc", &self.ecc()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Heccr {
+    impl defmt::Format for Eccr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Heccr {{ hecc: {=u32:?} }}", self.hecc())
+            defmt::write!(f, "Eccr {{ ecc: {=u32:?} }}", self.ecc())
         }
     }
     #[doc = "Hamming parity result register."]
@@ -2954,6 +2845,146 @@ pub mod regs {
             )
         }
     }
+    #[doc = "NAND interrupt clear register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Icr(pub u32);
+    impl Icr {
+        #[doc = "Clear interrupt rising edge flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ciref(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear interrupt rising edge flag"]
+        #[inline(always)]
+        pub const fn set_ciref(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Clear interrupt high-level flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cihlf(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear interrupt high-level flag"]
+        #[inline(always)]
+        pub const fn set_cihlf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Clear interrupt falling edge flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cifef(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear interrupt falling edge flag"]
+        #[inline(always)]
+        pub const fn set_cifef(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+    }
+    impl Default for Icr {
+        #[inline(always)]
+        fn default() -> Icr {
+            Icr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Icr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Icr")
+                .field("ciref", &self.ciref())
+                .field("cihlf", &self.cihlf())
+                .field("cifef", &self.cifef())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Icr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Icr {{ ciref: {=bool:?}, cihlf: {=bool:?}, cifef: {=bool:?} }}",
+                self.ciref(),
+                self.cihlf(),
+                self.cifef()
+            )
+        }
+    }
+    #[doc = "NAND interrupt enable register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Ier(pub u32);
+    impl Ier {
+        #[doc = "Interrupt rising edge detection enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn iree(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt rising edge detection enable"]
+        #[inline(always)]
+        pub const fn set_iree(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Interrupt high-level detection enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ihle(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt high-level detection enable"]
+        #[inline(always)]
+        pub const fn set_ihle(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Interrupt falling edge detection enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ifee(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt falling edge detection enable"]
+        #[inline(always)]
+        pub const fn set_ifee(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+    }
+    impl Default for Ier {
+        #[inline(always)]
+        fn default() -> Ier {
+            Ier(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Ier {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Ier")
+                .field("iree", &self.iree())
+                .field("ihle", &self.ihle())
+                .field("ifee", &self.ifee())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Ier {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Ier {{ iree: {=bool:?}, ihle: {=bool:?}, ifee: {=bool:?} }}",
+                self.iree(),
+                self.ihle(),
+                self.ifee()
+            )
+        }
+    }
     #[doc = "Identification register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -2988,6 +3019,76 @@ pub mod regs {
     impl defmt::Format for Ipidr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Ipidr {{ id: {=u32:?} }}", self.id())
+        }
+    }
+    #[doc = "NAND interrupt status register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Isr(pub u32);
+    impl Isr {
+        #[doc = "Interrupt rising edge flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn iref(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt rising edge flag"]
+        #[inline(always)]
+        pub const fn set_iref(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Interrupt high-level flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ihlf(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt high-level flag"]
+        #[inline(always)]
+        pub const fn set_ihlf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Interrupt falling edge flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ifef(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Interrupt falling edge flag"]
+        #[inline(always)]
+        pub const fn set_ifef(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+    }
+    impl Default for Isr {
+        #[inline(always)]
+        fn default() -> Isr {
+            Isr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Isr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Isr")
+                .field("iref", &self.iref())
+                .field("ihlf", &self.ihlf())
+                .field("ifef", &self.ifef())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Isr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Isr {{ iref: {=bool:?}, ihlf: {=bool:?}, ifef: {=bool:?} }}",
+                self.iref(),
+                self.ihlf(),
+                self.ifef()
+            )
         }
     }
     #[doc = "Attribute memory space timing register."]
@@ -3163,53 +3264,41 @@ pub mod regs {
         pub const fn set_tar(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 13usize)) | (((val as u32) & 0x0f) << 13usize);
         }
-        #[doc = "ECC sector size."]
+        #[doc = "ECC sector size (ECCSS in the reference manual)"]
         #[must_use]
         #[inline(always)]
-        pub const fn eccss(&self) -> super::vals::Eccss {
+        pub const fn eccps(&self) -> super::vals::Eccps {
             let val = (self.0 >> 17usize) & 0x07;
-            super::vals::Eccss::from_bits(val as u8)
+            super::vals::Eccps::from_bits(val as u8)
         }
-        #[doc = "ECC sector size."]
+        #[doc = "ECC sector size (ECCSS in the reference manual)"]
         #[inline(always)]
-        pub const fn set_eccss(&mut self, val: super::vals::Eccss) {
+        pub const fn set_eccps(&mut self, val: super::vals::Eccps) {
             self.0 = (self.0 & !(0x07 << 17usize)) | (((val.to_bits() as u32) & 0x07) << 17usize);
         }
-        #[doc = "CLE to RE/CE hold timing."]
+        #[doc = "BCH error correction capability"]
         #[must_use]
         #[inline(always)]
-        pub const fn tceh(&self) -> u8 {
-            let val = (self.0 >> 20usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "CLE to RE/CE hold timing."]
-        #[inline(always)]
-        pub const fn set_tceh(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 20usize)) | (((val as u32) & 0x0f) << 20usize);
-        }
-        #[doc = "BCH error correction capability enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bchecc(&self) -> bool {
+        pub const fn bchecc(&self) -> super::vals::Bchecc {
             let val = (self.0 >> 24usize) & 0x01;
-            val != 0
+            super::vals::Bchecc::from_bits(val as u8)
         }
-        #[doc = "BCH error correction capability enable."]
+        #[doc = "BCH error correction capability"]
         #[inline(always)]
-        pub const fn set_bchecc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        pub const fn set_bchecc(&mut self, val: super::vals::Bchecc) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
         }
-        #[doc = "Wait feature enable during write access."]
+        #[doc = "Write enable. Selects read or write access for the command sequencer / BCH ECC. Only modifiable when ECCEN is 0."]
         #[must_use]
         #[inline(always)]
-        pub const fn wen(&self) -> bool {
+        pub const fn wen(&self) -> super::vals::Wen {
             let val = (self.0 >> 25usize) & 0x01;
-            val != 0
+            super::vals::Wen::from_bits(val as u8)
         }
-        #[doc = "Wait feature enable during write access."]
+        #[doc = "Write enable. Selects read or write access for the command sequencer / BCH ECC. Only modifiable when ECCEN is 0."]
         #[inline(always)]
-        pub const fn set_wen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        pub const fn set_wen(&mut self, val: super::vals::Wen) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
     }
     impl Default for Pcr {
@@ -3229,8 +3318,7 @@ pub mod regs {
                 .field("eccalg", &self.eccalg())
                 .field("tclr", &self.tclr())
                 .field("tar", &self.tar())
-                .field("eccss", &self.eccss())
-                .field("tceh", &self.tceh())
+                .field("eccps", &self.eccps())
                 .field("bchecc", &self.bchecc())
                 .field("wen", &self.wen())
                 .finish()
@@ -3241,7 +3329,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pcr {{ pwaiten: {=bool:?}, pbken: {=bool:?}, pwid: {:?}, eccen: {=bool:?}, eccalg: {:?}, tclr: {=u8:?}, tar: {=u8:?}, eccss: {:?}, tceh: {=u8:?}, bchecc: {=bool:?}, wen: {=bool:?} }}",
+                "Pcr {{ pwaiten: {=bool:?}, pbken: {=bool:?}, pwid: {:?}, eccen: {=bool:?}, eccalg: {:?}, tclr: {=u8:?}, tar: {=u8:?}, eccps: {:?}, bchecc: {:?}, wen: {:?} }}",
                 self.pwaiten(),
                 self.pbken(),
                 self.pwid(),
@@ -3249,8 +3337,7 @@ pub mod regs {
                 self.eccalg(),
                 self.tclr(),
                 self.tar(),
-                self.eccss(),
-                self.tceh(),
+                self.eccps(),
                 self.bchecc(),
                 self.wen()
             )
@@ -3450,14 +3537,14 @@ pub mod regs {
         #[doc = "Isolation state with respect to the AXI interface."]
         #[must_use]
         #[inline(always)]
-        pub const fn isost(&self) -> u8 {
+        pub const fn isost(&self) -> super::vals::Isost {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Isost::from_bits(val as u8)
         }
         #[doc = "Isolation state with respect to the AXI interface."]
         #[inline(always)]
-        pub const fn set_isost(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_isost(&mut self, val: super::vals::Isost) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Pipe Empty Flag."]
         #[must_use]
@@ -3505,7 +3592,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ isost: {=u8:?}, pef: {=bool:?}, nwrf: {=bool:?} }}",
+                "Sr {{ isost: {:?}, pef: {=bool:?}, nwrf: {=bool:?} }}",
                 self.isost(),
                 self.pef(),
                 self.nwrf()
@@ -3610,15 +3697,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cburstrw {
-        #[doc = "Write operations are always performed in Asynchronous mode."]
-        Asynchronous = 0x0,
-        #[doc = "Write operations are performed in Synchronous mode."]
-        Synchronous = 0x01,
+    pub enum Bchecc {
+        #[doc = "4-bit BCH (4-bit error correction and 8-bit error detection per 512 bytes)"]
+        Bch4 = 0x0,
+        #[doc = "8-bit BCH (8-bit error correction and 16-bit error detection per 512 bytes)"]
+        Bch8 = 0x01,
     }
-    impl Cburstrw {
+    impl Bchecc {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cburstrw {
+        pub const fn from_bits(val: u8) -> Bchecc {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -3626,16 +3713,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Cburstrw {
+    impl From<u8> for Bchecc {
         #[inline(always)]
-        fn from(val: u8) -> Cburstrw {
-            Cburstrw::from_bits(val)
+        fn from(val: u8) -> Bchecc {
+            Bchecc::from_bits(val)
         }
     }
-    impl From<Cburstrw> for u8 {
+    impl From<Bchecc> for u8 {
         #[inline(always)]
-        fn from(val: Cburstrw) -> u8 {
-            Cburstrw::to_bits(val)
+        fn from(val: Bchecc) -> u8 {
+            Bchecc::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3715,25 +3802,24 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Eccss {
-        #[doc = "ECC page size 256 bytes"]
+    pub enum Eccps {
+        #[doc = "ECC sector size 256 bytes"]
         Bytes256 = 0x0,
-        #[doc = "ECC page size 512 bytes"]
+        #[doc = "ECC sector size 512 bytes"]
         Bytes512 = 0x01,
-        #[doc = "ECC page size 1024 bytes"]
+        #[doc = "ECC sector size 1024 bytes"]
         Bytes1024 = 0x02,
-        #[doc = "ECC page size 2048 bytes"]
+        #[doc = "ECC sector size 2048 bytes"]
         Bytes2048 = 0x03,
-        #[doc = "ECC page size 4096 bytes"]
+        #[doc = "ECC sector size 4096 bytes"]
         Bytes4096 = 0x04,
-        #[doc = "ECC page size 8192 bytes"]
-        Bytes8192 = 0x05,
+        _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Eccss {
+    impl Eccps {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Eccss {
+        pub const fn from_bits(val: u8) -> Eccps {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -3741,16 +3827,52 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Eccss {
+    impl From<u8> for Eccps {
         #[inline(always)]
-        fn from(val: u8) -> Eccss {
-            Eccss::from_bits(val)
+        fn from(val: u8) -> Eccps {
+            Eccps::from_bits(val)
         }
     }
-    impl From<Eccss> for u8 {
+    impl From<Eccps> for u8 {
         #[inline(always)]
-        fn from(val: Eccss) -> u8 {
-            Eccss::to_bits(val)
+        fn from(val: Eccps) -> u8 {
+            Eccps::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Isost {
+        #[doc = "FMC is not isolated, AXI transactions are handled"]
+        NotIsolated = 0x0,
+        #[doc = "FMC has been enabled (FMCEN = 1) and waits for the end of pending AXI transactions before going to non-isolated state"]
+        Enabling = 0x01,
+        #[doc = "FMC has been disabled (FMCEN = 0) and waits for the end of pending AXI transactions before going to isolated state"]
+        Disabling = 0x02,
+        #[doc = "FMC is isolated from its AXI interface, all AXI requests lead to error responses"]
+        Isolated = 0x03,
+    }
+    impl Isost {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Isost {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Isost {
+        #[inline(always)]
+        fn from(val: u8) -> Isost {
+            Isost::from_bits(val)
+        }
+    }
+    impl From<Isost> for u8 {
+        #[inline(always)]
+        fn from(val: Isost) -> u8 {
+            Isost::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3797,8 +3919,7 @@ pub mod vals {
         Bits8 = 0x0,
         #[doc = "Memory data bus width 16 bits"]
         Bits16 = 0x01,
-        #[doc = "Memory data bus width 32 bits"]
-        Bits32 = 0x02,
+        _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Mwid {
@@ -3821,6 +3942,40 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Mwid) -> u8 {
             Mwid::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Nandcen {
+        #[doc = "NCE1 chip enable selected"]
+        Nce1 = 0x0,
+        #[doc = "NCE2 chip enable selected"]
+        Nce2 = 0x01,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Nandcen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Nandcen {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Nandcen {
+        #[inline(always)]
+        fn from(val: u8) -> Nandcen {
+            Nandcen::from_bits(val)
+        }
+    }
+    impl From<Nandcen> for u8 {
+        #[inline(always)]
+        fn from(val: Nandcen) -> u8 {
+            Nandcen::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3919,6 +4074,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Waitpol) -> u8 {
             Waitpol::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Wen {
+        #[doc = "Read access enabled"]
+        Read = 0x0,
+        #[doc = "Write access enabled"]
+        Write = 0x01,
+    }
+    impl Wen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Wen {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Wen {
+        #[inline(always)]
+        fn from(val: u8) -> Wen {
+            Wen::from_bits(val)
+        }
+    }
+    impl From<Wen> for u8 {
+        #[inline(always)]
+        fn from(val: Wen) -> u8 {
+            Wen::to_bits(val)
         }
     }
 }

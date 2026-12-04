@@ -19,44 +19,138 @@ impl Exti {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Rising Trigger selection register"]
+    #[doc = "Rising Trigger selection register. Index 2 (lines 64-95) not on STM32H7R/S."]
     #[inline(always)]
     pub const fn rtsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 0usize) as _) }
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
     }
-    #[doc = "Falling Trigger selection register"]
+    #[doc = "Falling Trigger selection register. Index 2 (lines 64-95) not on STM32H7R/S."]
     #[inline(always)]
     pub const fn ftsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 0usize) as _) }
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 32usize) as _) }
     }
-    #[doc = "Software interrupt event register"]
+    #[doc = "Software interrupt event register. Index 2 (lines 64-95) not on STM32H7R/S."]
     #[inline(always)]
     pub const fn swier(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 0usize) as _) }
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 32usize) as _) }
+    }
+    #[doc = "D3 pending mask register (SRDPMR on STM32H7A3/7B3/7B0). Not on STM32H7R/S."]
+    #[inline(always)]
+    pub const fn d3pmr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 32usize) as _) }
+    }
+    #[doc = "D3 pending clear selection register low, lines 0-15 of the bank (SRDPCRxL on STM32H7A3/7B3/7B0). Not on STM32H7R/S."]
+    #[inline(always)]
+    pub const fn d3pcrl(self, n: usize) -> crate::common::Reg<regs::D3pcr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 32usize) as _) }
+    }
+    #[doc = "D3 pending clear selection register high, lines 16-31 of the bank (SRDPCRxH on STM32H7A3/7B3/7B0). Not on STM32H7R/S."]
+    #[inline(always)]
+    pub const fn d3pcrh(self, n: usize) -> crate::common::Reg<regs::D3pcr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 32usize) as _) }
     }
     #[doc = "Interrupt mask register"]
     #[inline(always)]
     pub const fn imr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 0usize) as _) }
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 16usize) as _) }
     }
     #[doc = "Event mask register"]
     #[inline(always)]
     pub const fn emr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize + n * 0usize) as _) }
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize + n * 16usize) as _) }
     }
-    #[doc = "Pending register"]
+    #[doc = "Pending register. Index 2 (lines 64-95) not on STM32H7R/S."]
     #[inline(always)]
     pub const fn pr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize + n * 0usize) as _) }
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize + n * 16usize) as _) }
     }
 }
 pub mod regs {
+    #[doc = "D3 pending clear selection register, 2 bits per line"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct D3pcr(pub u32);
+    impl D3pcr {
+        #[doc = "D3 pending request clear input signal selection. 0: DMA ch6 event, 1: DMA ch7 event, 2: LPTIM4 out (LPTIM2 on STM32H7A3/7B3/7B0), 3: LPTIM5 out (LPTIM3 on STM32H7A3/7B3/7B0)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pcs(&self, n: usize) -> u8 {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x03;
+            val as u8
+        }
+        #[doc = "D3 pending request clear input signal selection. 0: DMA ch6 event, 1: DMA ch7 event, 2: LPTIM4 out (LPTIM2 on STM32H7A3/7B3/7B0), 3: LPTIM5 out (LPTIM3 on STM32H7A3/7B3/7B0)."]
+        #[inline(always)]
+        pub const fn set_pcs(&mut self, n: usize, val: u8) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 2usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
+        }
+    }
+    impl Default for D3pcr {
+        #[inline(always)]
+        fn default() -> D3pcr {
+            D3pcr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for D3pcr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("D3pcr")
+                .field("pcs[0]", &self.pcs(0usize))
+                .field("pcs[1]", &self.pcs(1usize))
+                .field("pcs[2]", &self.pcs(2usize))
+                .field("pcs[3]", &self.pcs(3usize))
+                .field("pcs[4]", &self.pcs(4usize))
+                .field("pcs[5]", &self.pcs(5usize))
+                .field("pcs[6]", &self.pcs(6usize))
+                .field("pcs[7]", &self.pcs(7usize))
+                .field("pcs[8]", &self.pcs(8usize))
+                .field("pcs[9]", &self.pcs(9usize))
+                .field("pcs[10]", &self.pcs(10usize))
+                .field("pcs[11]", &self.pcs(11usize))
+                .field("pcs[12]", &self.pcs(12usize))
+                .field("pcs[13]", &self.pcs(13usize))
+                .field("pcs[14]", &self.pcs(14usize))
+                .field("pcs[15]", &self.pcs(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for D3pcr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "D3pcr {{ pcs[0]: {=u8:?}, pcs[1]: {=u8:?}, pcs[2]: {=u8:?}, pcs[3]: {=u8:?}, pcs[4]: {=u8:?}, pcs[5]: {=u8:?}, pcs[6]: {=u8:?}, pcs[7]: {=u8:?}, pcs[8]: {=u8:?}, pcs[9]: {=u8:?}, pcs[10]: {=u8:?}, pcs[11]: {=u8:?}, pcs[12]: {=u8:?}, pcs[13]: {=u8:?}, pcs[14]: {=u8:?}, pcs[15]: {=u8:?} }}",
+                self.pcs(0usize),
+                self.pcs(1usize),
+                self.pcs(2usize),
+                self.pcs(3usize),
+                self.pcs(4usize),
+                self.pcs(5usize),
+                self.pcs(6usize),
+                self.pcs(7usize),
+                self.pcs(8usize),
+                self.pcs(9usize),
+                self.pcs(10usize),
+                self.pcs(11usize),
+                self.pcs(12usize),
+                self.pcs(13usize),
+                self.pcs(14usize),
+                self.pcs(15usize)
+            )
+        }
+    }
     #[doc = "EXTI lines register, 1 bit per line"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]

@@ -242,7 +242,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wave",
-                    description: Some("channel noise/triangle wave generation enable"),
+                    description: Some("channel noise/triangle/sawtooth wave generation enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
@@ -456,7 +456,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Hfsel"),
                 },
             ],
         },
@@ -582,7 +582,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "rstdata",
-                    description: Some("channel sawtooth reset value."),
+                    description: Some("channel sawtooth reset value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -632,6 +632,28 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Hfsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("High frequency interface mode disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "More160mhz",
+                    description: Some("High frequency interface mode enabled for AHB clock frequency > 160 MHz"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "More80mhz",
+                    description: Some("High frequency interface mode enabled for AHB clock frequency > 80 MHz"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "Mode",
             description: None,

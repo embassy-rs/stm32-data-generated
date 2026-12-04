@@ -314,7 +314,7 @@ pub mod can;
 pub mod comp;
 #[path = "../../peripherals/crc_v3.rs"]
 pub mod crc;
-#[path = "../../peripherals/dac_v2.rs"]
+#[path = "../../peripherals/dac_v2_f334.rs"]
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_f3.rs"]
 pub mod dbgmcu;
@@ -342,7 +342,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../../peripherals/timer_v1.rs"]
 pub mod timer;
-#[path = "../../peripherals/tsc_v1.rs"]
+#[path = "../../peripherals/tsc_v3.rs"]
 pub mod tsc;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

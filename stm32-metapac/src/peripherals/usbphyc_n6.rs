@@ -89,26 +89,26 @@ pub mod regs {
         pub const fn set_fsel(&mut self, val: super::vals::Fsel) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
-        #[doc = "OTG disable control"]
+        #[doc = "OTG disable: power down the VBUS valid comparator (session valid comparator stays on). Must be kept at reset value in OTG1PHYCTL."]
         #[must_use]
         #[inline(always)]
         pub const fn otgdisable0(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "OTG disable control"]
+        #[doc = "OTG disable: power down the VBUS valid comparator (session valid comparator stays on). Must be kept at reset value in OTG1PHYCTL."]
         #[inline(always)]
         pub const fn set_otgdisable0(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "VBUS drive control"]
+        #[doc = "Keep the VBUS valid comparator on in Suspend and Sleep modes. Must be kept at reset value in OTG1PHYCTL."]
         #[must_use]
         #[inline(always)]
         pub const fn drvvbus0(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "VBUS drive control"]
+        #[doc = "Keep the VBUS valid comparator on in Suspend and Sleep modes. Must be kept at reset value in OTG1PHYCTL."]
         #[inline(always)]
         pub const fn set_drvvbus0(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -116,14 +116,14 @@ pub mod regs {
         #[doc = "High-speed PHY debug port selection. Only available in USBPHYC2."]
         #[must_use]
         #[inline(always)]
-        pub const fn selotgdbg(&self) -> bool {
+        pub const fn selotgdbg(&self) -> super::vals::Selotgdbg {
             let val = (self.0 >> 31usize) & 0x01;
-            val != 0
+            super::vals::Selotgdbg::from_bits(val as u8)
         }
         #[doc = "High-speed PHY debug port selection. Only available in USBPHYC2."]
         #[inline(always)]
-        pub const fn set_selotgdbg(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_selotgdbg(&mut self, val: super::vals::Selotgdbg) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Cr {
@@ -151,7 +151,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ retenablen1: {=bool:?}, autorsmenb1: {=bool:?}, cmn: {=bool:?}, fsel: {:?}, otgdisable0: {=bool:?}, drvvbus0: {=bool:?}, selotgdbg: {=bool:?} }}",
+                "Cr {{ retenablen1: {=bool:?}, autorsmenb1: {=bool:?}, cmn: {=bool:?}, fsel: {:?}, otgdisable0: {=bool:?}, drvvbus0: {=bool:?}, selotgdbg: {:?} }}",
                 self.retenablen1(),
                 self.autorsmenb1(),
                 self.cmn(),
@@ -167,134 +167,134 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Trim1cr(pub u32);
     impl Trim1cr {
-        #[doc = "PHY PLL integral tuning"]
+        #[doc = "PHY PLL integral path tuning (0: 0.5x, 1: 1.0x, 2: 1.5x, 3: 2.0x)"]
         #[must_use]
         #[inline(always)]
         pub const fn pllitune(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x03;
             val as u8
         }
-        #[doc = "PHY PLL integral tuning"]
+        #[doc = "PHY PLL integral path tuning (0: 0.5x, 1: 1.0x, 2: 1.5x, 3: 2.0x)"]
         #[inline(always)]
         pub const fn set_pllitune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
         }
-        #[doc = "PHY PLL proportional tuning"]
+        #[doc = "PHY PLL proportional path tuning"]
         #[must_use]
         #[inline(always)]
         pub const fn pllptune(&self) -> u8 {
             let val = (self.0 >> 2usize) & 0x0f;
             val as u8
         }
-        #[doc = "PHY PLL proportional tuning"]
+        #[doc = "PHY PLL proportional path tuning"]
         #[inline(always)]
         pub const fn set_pllptune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 2usize)) | (((val as u32) & 0x0f) << 2usize);
         }
-        #[doc = "Disconnect threshold adjustment"]
+        #[doc = "Disconnect threshold adjustment (3: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn compdistune(&self) -> u8 {
             let val = (self.0 >> 6usize) & 0x07;
             val as u8
         }
-        #[doc = "Disconnect threshold adjustment"]
+        #[doc = "Disconnect threshold adjustment (3: nominal)"]
         #[inline(always)]
         pub const fn set_compdistune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 6usize)) | (((val as u32) & 0x07) << 6usize);
         }
-        #[doc = "Squelch threshold adjustment"]
+        #[doc = "Squelch threshold adjustment (3: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn sqrxtune(&self) -> u8 {
             let val = (self.0 >> 9usize) & 0x07;
             val as u8
         }
-        #[doc = "Squelch threshold adjustment"]
+        #[doc = "Squelch threshold adjustment (3: nominal)"]
         #[inline(always)]
         pub const fn set_sqrxtune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 9usize)) | (((val as u32) & 0x07) << 9usize);
         }
-        #[doc = "Data voltage reference tuning"]
+        #[doc = "Data detect voltage adjustment (1: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn vdatreftune(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x03;
             val as u8
         }
-        #[doc = "Data voltage reference tuning"]
+        #[doc = "Data detect voltage adjustment (1: nominal)"]
         #[inline(always)]
         pub const fn set_vdatreftune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
         }
-        #[doc = "VBUS valid threshold adjustment"]
+        #[doc = "VBUS valid threshold adjustment (3: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn otgtune(&self) -> u8 {
             let val = (self.0 >> 14usize) & 0x07;
             val as u8
         }
-        #[doc = "VBUS valid threshold adjustment"]
+        #[doc = "VBUS valid threshold adjustment (3: nominal)"]
         #[inline(always)]
         pub const fn set_otgtune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 14usize)) | (((val as u32) & 0x07) << 14usize);
         }
-        #[doc = "High-speed transmitter crossover adjustment"]
+        #[doc = "High-speed transmitter crossover adjustment (3: nominal, 0: reserved)"]
         #[must_use]
         #[inline(always)]
         pub const fn txhsxvtune(&self) -> u8 {
             let val = (self.0 >> 17usize) & 0x03;
             val as u8
         }
-        #[doc = "High-speed transmitter crossover adjustment"]
+        #[doc = "High-speed transmitter crossover adjustment (3: nominal, 0: reserved)"]
         #[inline(always)]
         pub const fn set_txhsxvtune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 17usize)) | (((val as u32) & 0x03) << 17usize);
         }
-        #[doc = "Full-speed and low-speed transmitter tuning"]
+        #[doc = "FS/LS source impedance adjustment (3: nominal; only 0, 1, 3, 7 and 15 are valid)"]
         #[must_use]
         #[inline(always)]
         pub const fn txfslstune(&self) -> u8 {
             let val = (self.0 >> 19usize) & 0x0f;
             val as u8
         }
-        #[doc = "Full-speed and low-speed transmitter tuning"]
+        #[doc = "FS/LS source impedance adjustment (3: nominal; only 0, 1, 3, 7 and 15 are valid)"]
         #[inline(always)]
         pub const fn set_txfslstune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 19usize)) | (((val as u32) & 0x0f) << 19usize);
         }
-        #[doc = "Transmitter voltage reference tuning"]
+        #[doc = "HS DC voltage level adjustment (3: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn txvreftune(&self) -> u8 {
             let val = (self.0 >> 23usize) & 0x0f;
             val as u8
         }
-        #[doc = "Transmitter voltage reference tuning"]
+        #[doc = "HS DC voltage level adjustment (3: nominal)"]
         #[inline(always)]
         pub const fn set_txvreftune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 23usize)) | (((val as u32) & 0x0f) << 23usize);
         }
-        #[doc = "Transmitter rise-time tuning"]
+        #[doc = "HS transmitter rise/fall time adjustment (1: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn txrisetune(&self) -> u8 {
             let val = (self.0 >> 27usize) & 0x03;
             val as u8
         }
-        #[doc = "Transmitter rise-time tuning"]
+        #[doc = "HS transmitter rise/fall time adjustment (1: nominal)"]
         #[inline(always)]
         pub const fn set_txrisetune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 27usize)) | (((val as u32) & 0x03) << 27usize);
         }
-        #[doc = "Transmitter resistance tuning"]
+        #[doc = "USB source impedance adjustment (1: nominal)"]
         #[must_use]
         #[inline(always)]
         pub const fn txrestune(&self) -> u8 {
             let val = (self.0 >> 29usize) & 0x03;
             val as u8
         }
-        #[doc = "Transmitter resistance tuning"]
+        #[doc = "USB source impedance adjustment (1: nominal)"]
         #[inline(always)]
         pub const fn set_txrestune(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 29usize)) | (((val as u32) & 0x03) << 29usize);
@@ -352,26 +352,26 @@ pub mod regs {
         #[doc = "High-speed transmitter pre-emphasis current control"]
         #[must_use]
         #[inline(always)]
-        pub const fn txpreempamptune(&self) -> u8 {
+        pub const fn txpreempamptune(&self) -> super::vals::Txpreempamptune {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Txpreempamptune::from_bits(val as u8)
         }
         #[doc = "High-speed transmitter pre-emphasis current control"]
         #[inline(always)]
-        pub const fn set_txpreempamptune(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_txpreempamptune(&mut self, val: super::vals::Txpreempamptune) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "High-speed transmitter pre-emphasis pulse control"]
+        #[doc = "High-speed transmitter pre-emphasis duration control"]
         #[must_use]
         #[inline(always)]
-        pub const fn txpreemppulsetune(&self) -> bool {
+        pub const fn txpreemppulsetune(&self) -> super::vals::Txpreemppulsetune {
             let val = (self.0 >> 2usize) & 0x01;
-            val != 0
+            super::vals::Txpreemppulsetune::from_bits(val as u8)
         }
-        #[doc = "High-speed transmitter pre-emphasis pulse control"]
+        #[doc = "High-speed transmitter pre-emphasis duration control"]
         #[inline(always)]
-        pub const fn set_txpreemppulsetune(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_txpreemppulsetune(&mut self, val: super::vals::Txpreemppulsetune) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
         }
     }
     impl Default for Trim2cr {
@@ -394,7 +394,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Trim2cr {{ txpreempamptune: {=u8:?}, txpreemppulsetune: {=bool:?} }}",
+                "Trim2cr {{ txpreempamptune: {:?}, txpreemppulsetune: {:?} }}",
                 self.txpreempamptune(),
                 self.txpreemppulsetune()
             )
@@ -439,6 +439,106 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Fsel) -> u8 {
             Fsel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Selotgdbg {
+        #[doc = "Debug signals from OTGPHY1 are routed to the HDP"]
+        Otgphy1 = 0x0,
+        #[doc = "Debug signals from OTGPHY2 are routed to the HDP"]
+        Otgphy2 = 0x01,
+    }
+    impl Selotgdbg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Selotgdbg {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Selotgdbg {
+        #[inline(always)]
+        fn from(val: u8) -> Selotgdbg {
+            Selotgdbg::from_bits(val)
+        }
+    }
+    impl From<Selotgdbg> for u8 {
+        #[inline(always)]
+        fn from(val: Selotgdbg) -> u8 {
+            Selotgdbg::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Txpreempamptune {
+        #[doc = "HS transmitter pre-emphasis disabled"]
+        Disable = 0x0,
+        #[doc = "1x pre-emphasis current (approximately 600 uA)"]
+        X1 = 0x01,
+        #[doc = "2x pre-emphasis current"]
+        X2 = 0x02,
+        #[doc = "3x pre-emphasis current"]
+        X3 = 0x03,
+    }
+    impl Txpreempamptune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Txpreempamptune {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Txpreempamptune {
+        #[inline(always)]
+        fn from(val: u8) -> Txpreempamptune {
+            Txpreempamptune::from_bits(val)
+        }
+    }
+    impl From<Txpreempamptune> for u8 {
+        #[inline(always)]
+        fn from(val: Txpreempamptune) -> u8 {
+            Txpreempamptune::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Txpreemppulsetune {
+        #[doc = "2x, long pre-emphasis current duration"]
+        Long = 0x0,
+        #[doc = "1x, short pre-emphasis current duration"]
+        Short = 0x01,
+    }
+    impl Txpreemppulsetune {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Txpreemppulsetune {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Txpreemppulsetune {
+        #[inline(always)]
+        fn from(val: u8) -> Txpreemppulsetune {
+            Txpreemppulsetune::from_bits(val)
+        }
+    }
+    impl From<Txpreemppulsetune> for u8 {
+        #[inline(always)]
+        fn from(val: Txpreemppulsetune) -> u8 {
+            Txpreemppulsetune::to_bits(val)
         }
     }
 }

@@ -357,16 +357,16 @@ pub mod regs {
         pub const fn set_usb_otg_hsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "USB OTG HSULPI clock enable"]
+        #[doc = "USB OTG HS ULPI clock enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn usb_otg_hsulpien(&self) -> bool {
+        pub const fn usb_otg_hs_ulpien(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "USB OTG HSULPI clock enable"]
+        #[doc = "USB OTG HS ULPI clock enable"]
         #[inline(always)]
-        pub const fn set_usb_otg_hsulpien(&mut self, val: bool) {
+        pub const fn set_usb_otg_hs_ulpien(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
     }
@@ -398,7 +398,7 @@ pub mod regs {
                 .field("ethrxen", &self.ethrxen())
                 .field("ethptpen", &self.ethptpen())
                 .field("usb_otg_hsen", &self.usb_otg_hsen())
-                .field("usb_otg_hsulpien", &self.usb_otg_hsulpien())
+                .field("usb_otg_hs_ulpien", &self.usb_otg_hs_ulpien())
                 .finish()
         }
     }
@@ -407,7 +407,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpioeen: {=bool:?}, gpiofen: {=bool:?}, gpiogen: {=bool:?}, gpiohen: {=bool:?}, gpioien: {=bool:?}, crcen: {=bool:?}, bkpsramen: {=bool:?}, dma1en: {=bool:?}, dma2en: {=bool:?}, ethen: {=bool:?}, ethtxen: {=bool:?}, ethrxen: {=bool:?}, ethptpen: {=bool:?}, usb_otg_hsen: {=bool:?}, usb_otg_hsulpien: {=bool:?} }}",
+                "Ahb1enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpioeen: {=bool:?}, gpiofen: {=bool:?}, gpiogen: {=bool:?}, gpiohen: {=bool:?}, gpioien: {=bool:?}, crcen: {=bool:?}, bkpsramen: {=bool:?}, dma1en: {=bool:?}, dma2en: {=bool:?}, ethen: {=bool:?}, ethtxen: {=bool:?}, ethrxen: {=bool:?}, ethptpen: {=bool:?}, usb_otg_hsen: {=bool:?}, usb_otg_hs_ulpien: {=bool:?} }}",
                 self.gpioaen(),
                 self.gpioben(),
                 self.gpiocen(),
@@ -426,7 +426,7 @@ pub mod regs {
                 self.ethrxen(),
                 self.ethptpen(),
                 self.usb_otg_hsen(),
-                self.usb_otg_hsulpien()
+                self.usb_otg_hs_ulpien()
             )
         }
     }
@@ -690,13 +690,13 @@ pub mod regs {
         #[doc = "USB OTG HS ULPI clock enable during Sleep mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn usb_otg_hsulpilpen(&self) -> bool {
+        pub const fn usb_otg_hs_ulpilpen(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
         #[doc = "USB OTG HS ULPI clock enable during Sleep mode"]
         #[inline(always)]
-        pub const fn set_usb_otg_hsulpilpen(&mut self, val: bool) {
+        pub const fn set_usb_otg_hs_ulpilpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
     }
@@ -731,7 +731,7 @@ pub mod regs {
                 .field("ethrxlpen", &self.ethrxlpen())
                 .field("ethptplpen", &self.ethptplpen())
                 .field("usb_otg_hslpen", &self.usb_otg_hslpen())
-                .field("usb_otg_hsulpilpen", &self.usb_otg_hsulpilpen())
+                .field("usb_otg_hs_ulpilpen", &self.usb_otg_hs_ulpilpen())
                 .finish()
         }
     }
@@ -740,7 +740,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1lpenr {{ gpioalpen: {=bool:?}, gpioblpen: {=bool:?}, gpioclpen: {=bool:?}, gpiodlpen: {=bool:?}, gpioelpen: {=bool:?}, gpioflpen: {=bool:?}, gpioglpen: {=bool:?}, gpiohlpen: {=bool:?}, gpioilpen: {=bool:?}, crclpen: {=bool:?}, flashlpen: {=bool:?}, sram1lpen: {=bool:?}, sram2lpen: {=bool:?}, bkpsramlpen: {=bool:?}, dma1lpen: {=bool:?}, dma2lpen: {=bool:?}, ethlpen: {=bool:?}, ethtxlpen: {=bool:?}, ethrxlpen: {=bool:?}, ethptplpen: {=bool:?}, usb_otg_hslpen: {=bool:?}, usb_otg_hsulpilpen: {=bool:?} }}",
+                "Ahb1lpenr {{ gpioalpen: {=bool:?}, gpioblpen: {=bool:?}, gpioclpen: {=bool:?}, gpiodlpen: {=bool:?}, gpioelpen: {=bool:?}, gpioflpen: {=bool:?}, gpioglpen: {=bool:?}, gpiohlpen: {=bool:?}, gpioilpen: {=bool:?}, crclpen: {=bool:?}, flashlpen: {=bool:?}, sram1lpen: {=bool:?}, sram2lpen: {=bool:?}, bkpsramlpen: {=bool:?}, dma1lpen: {=bool:?}, dma2lpen: {=bool:?}, ethlpen: {=bool:?}, ethtxlpen: {=bool:?}, ethrxlpen: {=bool:?}, ethptplpen: {=bool:?}, usb_otg_hslpen: {=bool:?}, usb_otg_hs_ulpilpen: {=bool:?} }}",
                 self.gpioalpen(),
                 self.gpioblpen(),
                 self.gpioclpen(),
@@ -762,7 +762,7 @@ pub mod regs {
                 self.ethrxlpen(),
                 self.ethptplpen(),
                 self.usb_otg_hslpen(),
-                self.usb_otg_hsulpilpen()
+                self.usb_otg_hs_ulpilpen()
             )
         }
     }
@@ -891,14 +891,14 @@ pub mod regs {
         pub const fn set_crcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "DMA2 reset"]
+        #[doc = "DMA1 reset"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1rst(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2 reset"]
+        #[doc = "DMA1 reset"]
         #[inline(always)]
         pub const fn set_dma1rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
@@ -1218,13 +1218,13 @@ pub mod regs {
         #[doc = "Hash module reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn hsahrst(&self) -> bool {
+        pub const fn hashrst(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "Hash module reset"]
         #[inline(always)]
-        pub const fn set_hsahrst(&mut self, val: bool) {
+        pub const fn set_hashrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Random number generator module reset"]
@@ -1264,7 +1264,7 @@ pub mod regs {
             f.debug_struct("Ahb2rstr")
                 .field("dcmirst", &self.dcmirst())
                 .field("cryprst", &self.cryprst())
-                .field("hsahrst", &self.hsahrst())
+                .field("hashrst", &self.hashrst())
                 .field("rngrst", &self.rngrst())
                 .field("usb_otg_fsrst", &self.usb_otg_fsrst())
                 .finish()
@@ -1275,10 +1275,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb2rstr {{ dcmirst: {=bool:?}, cryprst: {=bool:?}, hsahrst: {=bool:?}, rngrst: {=bool:?}, usb_otg_fsrst: {=bool:?} }}",
+                "Ahb2rstr {{ dcmirst: {=bool:?}, cryprst: {=bool:?}, hashrst: {=bool:?}, rngrst: {=bool:?}, usb_otg_fsrst: {=bool:?} }}",
                 self.dcmirst(),
                 self.cryprst(),
-                self.hsahrst(),
+                self.hashrst(),
                 self.rngrst(),
                 self.usb_otg_fsrst()
             )
@@ -2241,28 +2241,28 @@ pub mod regs {
         pub const fn set_spi3rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "USART 2 reset"]
+        #[doc = "USART2 reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn uart2rst(&self) -> bool {
+        pub const fn usart2rst(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "USART 2 reset"]
+        #[doc = "USART2 reset"]
         #[inline(always)]
-        pub const fn set_uart2rst(&mut self, val: bool) {
+        pub const fn set_usart2rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "USART 3 reset"]
+        #[doc = "USART3 reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn uart3rst(&self) -> bool {
+        pub const fn usart3rst(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "USART 3 reset"]
+        #[doc = "USART3 reset"]
         #[inline(always)]
-        pub const fn set_uart3rst(&mut self, val: bool) {
+        pub const fn set_usart3rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "USART 4 reset"]
@@ -2396,8 +2396,8 @@ pub mod regs {
                 .field("wwdgrst", &self.wwdgrst())
                 .field("spi2rst", &self.spi2rst())
                 .field("spi3rst", &self.spi3rst())
-                .field("uart2rst", &self.uart2rst())
-                .field("uart3rst", &self.uart3rst())
+                .field("usart2rst", &self.usart2rst())
+                .field("usart3rst", &self.usart3rst())
                 .field("uart4rst", &self.uart4rst())
                 .field("uart5rst", &self.uart5rst())
                 .field("i2c1rst", &self.i2c1rst())
@@ -2415,7 +2415,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1rstr {{ tim2rst: {=bool:?}, tim3rst: {=bool:?}, tim4rst: {=bool:?}, tim5rst: {=bool:?}, tim6rst: {=bool:?}, tim7rst: {=bool:?}, tim12rst: {=bool:?}, tim13rst: {=bool:?}, tim14rst: {=bool:?}, wwdgrst: {=bool:?}, spi2rst: {=bool:?}, spi3rst: {=bool:?}, uart2rst: {=bool:?}, uart3rst: {=bool:?}, uart4rst: {=bool:?}, uart5rst: {=bool:?}, i2c1rst: {=bool:?}, i2c2rst: {=bool:?}, i2c3rst: {=bool:?}, can1rst: {=bool:?}, can2rst: {=bool:?}, pwrrst: {=bool:?}, dacrst: {=bool:?} }}",
+                "Apb1rstr {{ tim2rst: {=bool:?}, tim3rst: {=bool:?}, tim4rst: {=bool:?}, tim5rst: {=bool:?}, tim6rst: {=bool:?}, tim7rst: {=bool:?}, tim12rst: {=bool:?}, tim13rst: {=bool:?}, tim14rst: {=bool:?}, wwdgrst: {=bool:?}, spi2rst: {=bool:?}, spi3rst: {=bool:?}, usart2rst: {=bool:?}, usart3rst: {=bool:?}, uart4rst: {=bool:?}, uart5rst: {=bool:?}, i2c1rst: {=bool:?}, i2c2rst: {=bool:?}, i2c3rst: {=bool:?}, can1rst: {=bool:?}, can2rst: {=bool:?}, pwrrst: {=bool:?}, dacrst: {=bool:?} }}",
                 self.tim2rst(),
                 self.tim3rst(),
                 self.tim4rst(),
@@ -2428,8 +2428,8 @@ pub mod regs {
                 self.wwdgrst(),
                 self.spi2rst(),
                 self.spi3rst(),
-                self.uart2rst(),
-                self.uart3rst(),
+                self.usart2rst(),
+                self.usart3rst(),
                 self.uart4rst(),
                 self.uart5rst(),
                 self.i2c1rst(),
@@ -3221,14 +3221,14 @@ pub mod regs {
         pub const fn set_ppre2(&mut self, val: super::vals::Ppre) {
             self.0 = (self.0 & !(0x07 << 13usize)) | (((val.to_bits() as u32) & 0x07) << 13usize);
         }
-        #[doc = "HSE division factor for RTC clock"]
+        #[doc = "HSE division factor for RTC clock (HSE/RTCPRE; values 0 and 1 give no clock)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcpre(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x1f;
             val as u8
         }
-        #[doc = "HSE division factor for RTC clock"]
+        #[doc = "HSE division factor for RTC clock (HSE/RTCPRE; values 0 and 1 give no clock)"]
         #[inline(always)]
         pub const fn set_rtcpre(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
@@ -3248,13 +3248,13 @@ pub mod regs {
         #[doc = "I2S clock selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2ssrc(&self) -> super::vals::Issrc {
+        pub const fn i2ssrc(&self) -> super::vals::I2ssrc {
             let val = (self.0 >> 23usize) & 0x01;
-            super::vals::Issrc::from_bits(val as u8)
+            super::vals::I2ssrc::from_bits(val as u8)
         }
         #[doc = "I2S clock selection"]
         #[inline(always)]
-        pub const fn set_i2ssrc(&mut self, val: super::vals::Issrc) {
+        pub const fn set_i2ssrc(&mut self, val: super::vals::I2ssrc) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
         }
         #[doc = "MCO1 prescaler"]
@@ -4302,15 +4302,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Issrc {
+    pub enum I2ssrc {
         #[doc = "PLLI2S clock used as I2S clock source"]
-        Plli2s = 0x0,
+        Plli2s1R = 0x0,
         #[doc = "External clock mapped on the I2S_CKIN pin used as I2S clock source"]
-        Ckin = 0x01,
+        I2sCkin = 0x01,
     }
-    impl Issrc {
+    impl I2ssrc {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Issrc {
+        pub const fn from_bits(val: u8) -> I2ssrc {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -4318,16 +4318,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Issrc {
+    impl From<u8> for I2ssrc {
         #[inline(always)]
-        fn from(val: u8) -> Issrc {
-            Issrc::from_bits(val)
+        fn from(val: u8) -> I2ssrc {
+            I2ssrc::from_bits(val)
         }
     }
-    impl From<Issrc> for u8 {
+    impl From<I2ssrc> for u8 {
         #[inline(always)]
-        fn from(val: Issrc) -> u8 {
-            Issrc::to_bits(val)
+        fn from(val: I2ssrc) -> u8 {
+            I2ssrc::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -5500,7 +5500,7 @@ pub mod vals {
         #[doc = "LSI oscillator clock used as RTC clock"]
         Lsi = 0x02,
         #[doc = "HSE oscillator clock divided by a prescaler used as RTC clock"]
-        Hse = 0x03,
+        HseDivRtcpre = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]

@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Cicr"),
                 }),
@@ -406,7 +406,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "flitfen",
+                    name: "flashen",
                     description: Some("Flash interface clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -510,7 +510,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "flitflpen",
+                    name: "flashlpen",
                     description: Some("Flash interface clock enable during Sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -726,7 +726,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adcen",
+                    name: "adc12en",
                     description: Some("ADC1 and ADC2 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -870,7 +870,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adclpen",
+                    name: "adc12lpen",
                     description: Some("ADC1 and ADC2 clock enable during Sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -1014,7 +1014,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adcrst",
+                    name: "adc12rst",
                     description: Some("ADC1 and ADC2 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -1944,7 +1944,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "sbsen",
+                    name: "syscfgen",
                     description: Some("SBS clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -1984,7 +1984,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "sbslpen",
+                    name: "syscfglpen",
                     description: Some("SBS clock enable during Sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -2024,7 +2024,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "sbsrst",
+                    name: "syscfgrst",
                     description: Some("SBS reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -2061,7 +2061,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Usartsel"),
+                    enumm: Some("Usart1sel"),
                 },
                 Field {
                     name: "usart2sel",
@@ -2073,7 +2073,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart3sel",
-                    description: Some("UART3 kernel clock source selection"),
+                    description: Some("USART3 kernel clock source selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
@@ -2085,7 +2085,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "uart5sel",
@@ -2093,7 +2093,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "usart6sel",
@@ -2109,7 +2109,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "lpuart1sel",
@@ -2125,7 +2125,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Spisel"),
+                    enumm: Some("Spi1sel"),
                 },
                 Field {
                     name: "spi2sel",
@@ -2133,7 +2133,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Spisel"),
+                    enumm: Some("Spi23sel"),
                 },
                 Field {
                     name: "spi3sel",
@@ -2141,7 +2141,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Spisel"),
+                    enumm: Some("Spi23sel"),
                 },
                 Field {
                     name: "fdcansel",
@@ -2165,7 +2165,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Icsel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i2c2sel",
@@ -2173,7 +2173,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Icsel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i3c1sel",
@@ -2181,7 +2181,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Icsel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "adcdacsel",
@@ -2221,15 +2221,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Clksel"),
+                    enumm: Some("Clk48sel"),
                 },
                 Field {
-                    name: "systiclksel",
+                    name: "systicksel",
                     description: Some("SYSTICK clock source selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Systiclksel"),
+                    enumm: Some("Systicksel"),
                 },
             ],
         },
@@ -2341,7 +2341,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Mcosel"),
+                    enumm: Some("Mco1sel"),
                 },
                 Field {
                     name: "mco2pre",
@@ -2357,7 +2357,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Mcosel"),
+                    enumm: Some("Mco2sel"),
                 },
             ],
         },
@@ -2707,6 +2707,16 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "hsecssf",
                     description: Some("HSE clock security system interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lsecssf",
+                    description: Some(
+                        "LSE clock security system interrupt flag Reset by software by writing LSECSSC bit. Set by hardware in case of LSE clock failure.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -3185,7 +3195,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Psi",
-                    description: Some("psi_ck selected as kernel clock (default after reset)"),
+                    description: Some("psis_ck selected as kernel clock (default after reset)"),
                     value: 1,
                 },
                 EnumVariant {
@@ -3196,7 +3206,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Clksel",
+            name: "Clk48sel",
             description: None,
             bit_size: 2,
             variants: &[
@@ -3268,7 +3278,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Psi",
-                    description: Some("psi_ck selected as kernel clock"),
+                    description: Some("psis_ck selected as kernel clock"),
                     value: 1,
                 },
                 EnumVariant {
@@ -3290,7 +3300,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Psi",
-                    description: Some("psi_ck selected as kernel clock"),
+                    description: Some("psis_ck selected as kernel clock"),
                     value: 2,
                 },
                 EnumVariant {
@@ -3421,7 +3431,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Psi",
-                    description: Some("psi_ck selected as kernel clock"),
+                    description: Some("psis_ck selected as kernel clock"),
                     value: 1,
                 },
                 EnumVariant {
@@ -3583,7 +3593,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Icsel",
+            name: "I2csel",
             description: None,
             bit_size: 2,
             variants: &[
@@ -3720,12 +3730,106 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Mco1sel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Hse",
+                    description: Some("HSE clock selected (hse_ck)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Hsi",
+                    description: Some("HSIS clock selected (hsis_ck)"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Hsik",
+                    description: Some("HSIK clock selected (hsik_ck)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("LSE clock selected (lse_ck)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Lsi",
+                    description: Some("LSI clock selected (lsi_ck)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Psi",
+                    description: Some("PSIS clock selected (psis_ck)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Psik",
+                    description: Some("PSIK clock selected (psik_ck)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Sys",
+                    description: Some("System clock selected (sys_ck) (default after reset)"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Mco2sel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Hse",
+                    description: Some("HSE clock selected (hse_ck)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Hsidiv3",
+                    description: Some("HSIDIV3 clock selected (hsidiv3_ck)"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Hsik",
+                    description: Some("HSIK clock selected (hsik_ck)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("LSE clock selected (lse_ck)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Lsi",
+                    description: Some("LSI clock selected (lsi_ck)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Psidiv3",
+                    description: Some("PSIDIV3 clock selected (psidiv3_ck)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Psik",
+                    description: Some("PSIK clock selected (psik_ck)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Sys",
+                    description: Some("System clock selected (sys_ck) (default after reset)"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Mcopre",
             description: None,
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
+                    name: "Disable",
                     description: Some("Prescaler disabled (default after reset)"),
                     value: 0,
                 },
@@ -3803,53 +3907,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Div9",
                     description: Some("Division by 9"),
                     value: 9,
-                },
-            ],
-        },
-        Enum {
-            name: "Mcosel",
-            description: None,
-            bit_size: 3,
-            variants: &[
-                EnumVariant {
-                    name: "Hse",
-                    description: Some("HSE clock selected (hse_ck)"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Hsi",
-                    description: Some("HSI clock selected (hsi_ck)"),
-                    value: 7,
-                },
-                EnumVariant {
-                    name: "Hsik",
-                    description: Some("HSIK clock selected (hsik_ck)"),
-                    value: 5,
-                },
-                EnumVariant {
-                    name: "Lse",
-                    description: Some("LSE clock selected (lse_ck)"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Lsi",
-                    description: Some("LSI clock selected (lsi_ck)"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Psi",
-                    description: Some("PSI clock selected (psi_ck)"),
-                    value: 6,
-                },
-                EnumVariant {
-                    name: "Psik",
-                    description: Some("PSIK clock selected (psik_ck)"),
-                    value: 4,
-                },
-                EnumVariant {
-                    name: "Sys",
-                    description: Some("System clock selected (sys_ck) (default after reset)"),
-                    value: 0,
                 },
             ],
         },
@@ -4047,7 +4104,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hsi",
+                    name: "HsiDiv18",
                     description: Some("HSI clock divided by 18 used as reference for PSI"),
                     value: 2,
                 },
@@ -4086,7 +4143,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Spisel",
+            name: "Spi1sel",
             description: None,
             bit_size: 2,
             variants: &[
@@ -4103,6 +4160,33 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Pclk2",
                     description: Some("rcc_pclk2 selected as kernel clock (default after reset)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Psik",
+                    description: Some("psik_ck selected as kernel clock"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Spi23sel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Audioclk",
+                    description: Some("AUDIOCLK selected as kernel clock"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Hsik",
+                    description: Some("hsik_ck selected as kernel clock"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Pclk1",
+                    description: Some("rcc_pclk1 selected as kernel clock (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {
@@ -4141,7 +4225,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Hsi",
-                    description: Some("HSI selected as system clock (hsi_ck)"),
+                    description: Some("HSI selected as system clock (hsis_ck)"),
                     value: 1,
                 },
                 EnumVariant {
@@ -4151,13 +4235,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Psi",
-                    description: Some("PSI selected as system clock (psi_ck)"),
+                    description: Some("PSI selected as system clock (psis_ck)"),
                     value: 3,
                 },
             ],
         },
         Enum {
-            name: "Systiclksel",
+            name: "Systicksel",
             description: None,
             bit_size: 2,
             variants: &[
@@ -4179,7 +4263,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Uartsel",
+            name: "Usart1sel",
             description: None,
             bit_size: 2,
             variants: &[
@@ -4194,8 +4278,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Pclk1",
-                    description: Some("rcc_pclk1 selected as kernel clock (default after reset)"),
+                    name: "Pclk2",
+                    description: Some("rcc_pclk2 selected as kernel clock (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {
@@ -4221,8 +4305,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Pclk2",
-                    description: Some("rcc_pclk2 selected as kernel clock (default after reset)"),
+                    name: "Pclk1",
+                    description: Some("rcc_pclk1 selected as kernel clock (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {

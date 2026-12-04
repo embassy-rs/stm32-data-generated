@@ -55,7 +55,7 @@ impl Adc {
         assert!(n < 1usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
-    #[doc = "Channel selection register (CHSELRMOD = 0: one bit per channel)"]
+    #[doc = "Channel selection register: one bit per channel"]
     #[inline(always)]
     pub const fn chselr(self) -> crate::common::Reg<regs::Chselr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
@@ -142,26 +142,26 @@ pub mod regs {
         pub const fn set_vrefen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Temperature sensor enable"]
+        #[doc = "Temperature sensor enable (not available on STM32L0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn tsen(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Temperature sensor enable"]
+        #[doc = "Temperature sensor enable (not available on STM32L0x0)"]
         #[inline(always)]
         pub const fn set_tsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "VLCD enable"]
+        #[doc = "VLCD enable (STM32L0x3 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn vlcden(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "VLCD enable"]
+        #[doc = "VLCD enable (STM32L0x3 only)"]
         #[inline(always)]
         pub const fn set_vlcden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
@@ -490,17 +490,17 @@ pub mod regs {
         pub const fn set_ovss(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 5usize)) | (((val as u32) & 0x0f) << 5usize);
         }
-        #[doc = "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)"]
+        #[doc = "Triggered oversampling"]
         #[must_use]
         #[inline(always)]
-        pub const fn tovs(&self) -> bool {
+        pub const fn tovs(&self) -> super::vals::Trovs {
             let val = (self.0 >> 9usize) & 0x01;
-            val != 0
+            super::vals::Trovs::from_bits(val as u8)
         }
-        #[doc = "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)"]
+        #[doc = "Triggered oversampling"]
         #[inline(always)]
-        pub const fn set_tovs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_tovs(&mut self, val: super::vals::Trovs) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
         #[doc = "ADC clock mode"]
         #[must_use]
@@ -538,7 +538,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ ovse: {=bool:?}, ovsr: {:?}, ovss: {=u8:?}, tovs: {=bool:?}, ckmode: {:?} }}",
+                "Cfgr2 {{ ovse: {=bool:?}, ovsr: {:?}, ovss: {=u8:?}, tovs: {:?}, ckmode: {:?} }}",
                 self.ovse(),
                 self.ovsr(),
                 self.ovss(),
@@ -547,12 +547,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Channel selection register (CHSELRMOD = 0)"]
+    #[doc = "Channel selection register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Chselr(pub u32);
     impl Chselr {
-        #[doc = "Channel-x selection"]
+        #[doc = "Channel-x selection (channel 18 not available on STM32L0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn chsel(&self, n: usize) -> bool {
@@ -561,7 +561,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel-x selection"]
+        #[doc = "Channel-x selection (channel 18 not available on STM32L0x0)"]
         #[inline(always)]
         pub const fn set_chsel(&mut self, n: usize, val: bool) {
             assert!(n < 19usize);
@@ -1476,6 +1476,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Scandir) -> u8 {
             Scandir::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trovs {
+        #[doc = "All oversampled conversions for a channel are done consecutively after a trigger"]
+        Automatic = 0x0,
+        #[doc = "Each oversampled conversion for a channel needs a trigger"]
+        Triggered = 0x01,
+    }
+    impl Trovs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trovs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trovs {
+        #[inline(always)]
+        fn from(val: u8) -> Trovs {
+            Trovs::from_bits(val)
+        }
+    }
+    impl From<Trovs> for u8 {
+        #[inline(always)]
+        fn from(val: Trovs) -> u8 {
+            Trovs::to_bits(val)
         }
     }
 }

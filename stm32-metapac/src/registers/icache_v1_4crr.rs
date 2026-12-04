@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "crr",
-                description: Some("Cluster CRR%s, container region configuration registers."),
+                description: Some("ICACHE region configuration register."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -94,7 +94,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "en",
-                    description: Some("EN."),
+                    description: Some("Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -103,7 +103,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cacheinv",
                     description: Some(
-                        "Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect.",
+                        "Cache invalidation. Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -113,12 +113,20 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "waysel",
                     description: Some(
-                        "This bit allows user to choose ICACHE set-associativity. It can be written by software only when cache is disabled (EN = 0).",
+                        "Cache associativity mode selection. Can be written by software only when cache is disabled (EN = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: Some("Waysel"),
+                },
+                Field {
+                    name: "eccen",
+                    description: Some("ECC enable (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
                 },
                 Field {
                     name: "hitmen",
@@ -194,7 +202,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mstsel",
-                    description: Some("AHB cache master selection for region."),
+                    description: Some("AHB cache master selection for region (not on STM32G534/G544, reserved there)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -232,6 +240,22 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "cserrf",
+                    description: Some("Clear ECC single-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cderrf",
+                    description: Some("Clear ECC double-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -252,6 +276,22 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "errie",
                     description: Some("Error interrupt on cache error."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "serrie",
+                    description: Some("Interrupt enable on ECC single-bit error detection (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "derrie",
+                    description: Some("Interrupt enable on ECC double-bit error detection (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -298,6 +338,22 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "errf",
                     description: Some("an error occurred during the operation."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "serrf",
+                    description: Some("ECC single-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "derrf",
+                    description: Some("ECC double-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,

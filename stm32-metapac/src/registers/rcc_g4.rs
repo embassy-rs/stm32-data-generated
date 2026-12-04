@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1enr1",
-                description: Some("APB1ENR1"),
+                description: Some("APB1 peripheral clock enable register 1"),
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
@@ -206,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2enr",
-                description: Some("APB2ENR"),
+                description: Some("APB2 peripheral clock enable register"),
                 array: None,
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -250,7 +250,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1smenr1",
-                description: Some("APB1SMENR1"),
+                description: Some("APB1 peripheral clocks enable in Sleep and Stop modes register 1"),
                 array: None,
                 byte_offset: 0x78,
                 inner: BlockItemInner::Register(Register {
@@ -272,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2smenr",
-                description: Some("APB2SMENR"),
+                description: Some("APB2 peripheral clocks enable in Sleep and Stop modes register"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -283,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccipr",
-                description: Some("CCIPR"),
+                description: Some("Peripherals independent clock configuration register"),
                 array: None,
                 byte_offset: 0x88,
                 inner: BlockItemInner::Register(Register {
@@ -294,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "bdcr",
-                description: Some("BDCR"),
+                description: Some("RTC domain control register"),
                 array: None,
                 byte_offset: 0x90,
                 inner: BlockItemInner::Register(Register {
@@ -305,7 +305,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "csr",
-                description: Some("CSR"),
+                description: Some("Control/status register"),
                 array: None,
                 byte_offset: 0x94,
                 inner: BlockItemInner::Register(Register {
@@ -327,7 +327,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccipr2",
-                description: Some("Peripherals independent clock configuration register"),
+                description: Some("Peripherals independent clock configuration register 2"),
                 array: None,
                 byte_offset: 0x9c,
                 inner: BlockItemInner::Register(Register {
@@ -427,7 +427,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dmamux1rst",
-                    description: Some("DMAMUX1RST"),
+                    description: Some("DMAMUX1 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -531,7 +531,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcsmen",
-                    description: Some("CRCSMEN"),
+                    description: Some("CRC clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -603,7 +603,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc12en",
-                    description: Some("ADC clock enable"),
+                    description: Some("ADC12 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -611,7 +611,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc345en",
-                    description: Some("DCMI clock enable"),
+                    description: Some("ADC345 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -619,7 +619,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac1en",
-                    description: Some("AES accelerator clock enable"),
+                    description: Some("DAC1 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -627,7 +627,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac2en",
-                    description: Some("HASH clock enable"),
+                    description: Some("DAC2 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -635,7 +635,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac3en",
-                    description: Some("Random Number Generator clock enable"),
+                    description: Some("DAC3 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -731,7 +731,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc12rst",
-                    description: Some("ADC reset"),
+                    description: Some("ADC12 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -739,7 +739,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc345rst",
-                    description: Some("SAR ADC345 interface reset"),
+                    description: Some("ADC345 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -875,7 +875,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc12smen",
-                    description: Some("ADC clocks enable during Sleep and Stop modes"),
+                    description: Some("ADC12 clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -883,7 +883,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc345smen",
-                    description: Some("DCMI clock enable during Sleep and Stop modes"),
+                    description: Some("ADC345 clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -891,7 +891,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac1smen",
-                    description: Some("AES accelerator clocks enable during Sleep and Stop modes"),
+                    description: Some("DAC1 clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -899,7 +899,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac2smen",
-                    description: Some("HASH clock enable during Sleep and Stop modes"),
+                    description: Some("DAC2 clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -907,7 +907,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac3smen",
-                    description: Some("DAC3 clock enable during sleep mode"),
+                    description: Some("DAC3 clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -915,23 +915,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac4smen",
-                    description: Some("DAC4 clock enable during sleep mode"),
+                    description: Some("DAC4 clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "aesmen",
-                    description: Some("Cryptography clock enable during sleep mode"),
+                    name: "aessmen",
+                    description: Some("AES clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "rngen",
-                    description: Some("Random Number Generator clock enable during sleep mode"),
+                    name: "rngsmen",
+                    description: Some("RNG clock enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -979,7 +979,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "quadspirst",
-                    description: Some("Quad SPI 1 module reset"),
+                    description: Some("QUADSPI reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1014,7 +1014,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1enr1",
             extends: None,
-            description: Some("APB1ENR1"),
+            description: Some("APB1 peripheral clock enable register 1"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1067,7 +1067,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crsen",
-                    description: Some("CRSclock enable"),
+                    description: Some("CRS clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1251,7 +1251,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4rst",
-                    description: Some("TIM3 timer reset"),
+                    description: Some("TIM4 timer reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1430,7 +1430,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1smenr1",
             extends: None,
-            description: Some("APB1SMENR1"),
+            description: Some("APB1 peripheral clocks enable in Sleep and Stop modes register 1"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1514,7 +1514,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "sp3smen",
+                    name: "spi3smen",
                     description: Some("SPI3 clocks enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -1646,7 +1646,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2enr",
             extends: None,
-            description: Some("APB2ENR"),
+            description: Some("APB2 peripheral clock enable register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1683,7 +1683,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart1en",
-                    description: Some("USART1clock enable"),
+                    description: Some("USART1 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1854,7 +1854,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2smenr",
             extends: None,
-            description: Some("APB2SMENR"),
+            description: Some("APB2 peripheral clocks enable in Sleep and Stop modes register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1891,7 +1891,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart1smen",
-                    description: Some("USART1clocks enable during Sleep and Stop modes"),
+                    description: Some("USART1 clocks enable during Sleep and Stop modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1958,7 +1958,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bdcr",
             extends: None,
-            description: Some("BDCR"),
+            description: Some("RTC domain control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1987,7 +1987,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lsedrv",
-                    description: Some("SE oscillator drive capability"),
+                    description: Some("LSE oscillator drive capability"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
                     array: None,
@@ -1995,7 +1995,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lsecsson",
-                    description: Some("LSECSSON"),
+                    description: Some("CSS on LSE enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -2003,7 +2003,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lsecssd",
-                    description: Some("LSECSSD"),
+                    description: Some("CSS on LSE failure detection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -2054,7 +2054,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr",
             extends: None,
-            description: Some("CCIPR"),
+            description: Some("Peripherals independent clock configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2071,7 +2071,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "usart3sel",
@@ -2079,7 +2079,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "uart4sel",
@@ -2087,7 +2087,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "uart5sel",
@@ -2095,7 +2095,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Usartsel"),
                 },
                 Field {
                     name: "lpuart1sel",
@@ -2103,7 +2103,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Uartsel"),
+                    enumm: Some("Lpuartsel"),
                 },
                 Field {
                     name: "i2c1sel",
@@ -2190,7 +2190,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr2",
             extends: None,
-            description: Some("Peripherals independent clock configuration register"),
+            description: Some("Peripherals independent clock configuration register 2"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2202,12 +2202,12 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("I2csel"),
                 },
                 Field {
-                    name: "qspisel",
-                    description: Some("Octospi clock source selection."),
+                    name: "quadspisel",
+                    description: Some("QUADSPI clock source selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Qspisel"),
+                    enumm: Some("Quadspisel"),
                 },
             ],
         },
@@ -2598,7 +2598,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Csr",
             extends: None,
-            description: Some("CSR"),
+            description: Some("Control/status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2635,7 +2635,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pinrstf",
-                    description: Some("Pad reset flag"),
+                    description: Some("Pin reset flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -2690,8 +2690,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "hsical0",
-                    description: Some("Internal High Speed clock Calibration"),
+                    name: "hsical",
+                    description: Some("HSI16 clock calibration"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -2699,7 +2699,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hsitrim",
-                    description: Some("Internal High Speed clock trimming"),
+                    description: Some("HSI16 clock trimming"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 7,
                     array: None,
@@ -2715,7 +2715,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pllsrc",
-                    description: Some("Main PLL, PLLSAI1 and PLLSAI2 entry clock source"),
+                    description: Some("Main PLL entry clock source"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -2723,9 +2723,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllm",
-                    description: Some(
-                        "Division factor for the main PLL and audio PLL (PLLSAI1 and PLLSAI2) input clock",
-                    ),
+                    description: Some("Division factor for the main PLL input clock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -2741,7 +2739,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllpen",
-                    description: Some("Main PLL PLLSAI3CLK output enable"),
+                    description: Some("Main PLL \"P\" clock output enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -2749,7 +2747,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllpbit",
-                    description: Some("Main PLL division factor for PLLSAI3CLK (SAI1 and SAI2 clock)"),
+                    description: Some(
+                        "Main PLL division factor for PLL \"P\" clock (7 or 17), used when PLLP (PLLPDIV in the RM) is 0. RM name: PLLP",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -2757,7 +2757,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllqen",
-                    description: Some("Main PLL PLLUSB1CLK output enable"),
+                    description: Some("Main PLL \"Q\" clock output enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -2765,7 +2765,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllq",
-                    description: Some("Main PLL division factor for PLLUSB1CLK(48 MHz clock)"),
+                    description: Some("Main PLL division factor for PLL \"Q\" clock"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 2,
                     array: None,
@@ -2773,7 +2773,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllren",
-                    description: Some("Main PLL PLLCLK output enable"),
+                    description: Some("Main PLL \"R\" clock output enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -2781,7 +2781,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllr",
-                    description: Some("Main PLL division factor for PLLCLK (system clock)"),
+                    description: Some("Main PLL division factor for PLL \"R\" clock (system clock)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 2,
                     array: None,
@@ -2789,7 +2789,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllp",
-                    description: Some("Main PLL division factor for PLLSAI2CLK"),
+                    description: Some(
+                        "Main PLL division factor for PLL \"P\" clock. RM name: PLLPDIV. 0: PLL \"P\" divider is selected by PLLPBIT (RM: PLLP)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 5,
                     array: None,
@@ -2989,6 +2991,33 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Lpuartsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Hsi",
+                    description: Some("HSI16 clock selected as LPUART1 clock."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("LSE clock selected as LPUART1 clock."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Pclk1",
+                    description: Some("PCLK1 clock selected as LPUART1 clock."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sys",
+                    description: Some("System clock (SYSCLK) selected as LPUART1 clock."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "Lscosel",
             description: None,
             bit_size: 1,
@@ -3100,7 +3129,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 6,
                 },
                 EnumVariant {
-                    name: "Pllclk",
+                    name: "Pll1R",
                     description: Some("Main PLLCLK selected as MCO source"),
                     value: 5,
                 },
@@ -4088,7 +4117,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Qspisel",
+            name: "Quadspisel",
             description: None,
             bit_size: 2,
             variants: &[
@@ -4186,33 +4215,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Uartsel",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Hsi",
-                    description: Some("HSI16 clock selected as UART clock."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Lse",
-                    description: Some("LSE clock selected as UART clock."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Pclk1",
-                    description: Some("PCLK1 clock selected as UART clock."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Sys",
-                    description: Some("System clock (SYSCLK) selected as UART clock."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Usart1sel",
             description: None,
             bit_size: 2,
@@ -4230,6 +4232,33 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Pclk2",
                     description: Some("PCLK2 clock selected as UART clock."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sys",
+                    description: Some("System clock (SYSCLK) selected as UART clock."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Usartsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Hsi",
+                    description: Some("HSI16 clock selected as UART clock."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("LSE clock selected as UART clock."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Pclk1",
+                    description: Some("PCLK1 clock selected as UART clock."),
                     value: 0,
                 },
                 EnumVariant {

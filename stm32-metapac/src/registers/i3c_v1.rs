@@ -9,7 +9,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "dr",
-                    description: Some("I3C receive data byte register."),
+                    description: Some("I3C data byte register."),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -20,7 +20,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "dwr",
-                    description: Some("I3C receive data word register."),
+                    description: Some("I3C data word register."),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("Cr"),
                     }),
@@ -53,7 +53,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("CrAlternate"),
                     }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x30,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Sr"),
                     }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Ser"),
                     }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x40,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Rmr"),
                     }),
@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x50,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Evr"),
                     }),
@@ -166,9 +166,22 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x58,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("Cevr"),
+                    }),
+                },
+                BlockItem {
+                    name: "misr",
+                    description: Some(
+                        "I3C masked interrupt status register. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6).",
+                    ),
+                    array: None,
+                    byte_offset: 0x5c,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Read,
+                        bit_size: 32,
+                        fieldset: Some("Misr"),
                     }),
                 },
                 BlockItem {
@@ -184,7 +197,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "devr",
-                    description: Some("I3C device 1 characteristics register."),
+                    description: Some("I3C device x (x=1..4) characteristics register. Array index 0 is I3C_DEVR1."),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                     byte_offset: 0x64,
                     inner: BlockItemInner::Register(Register {
@@ -213,6 +226,19 @@ pub(crate) static REGISTERS: IR = IR {
                         access: Access::ReadWrite,
                         bit_size: 32,
                         fieldset: Some("Maxwlr"),
+                    }),
+                },
+                BlockItem {
+                    name: "i2ccfgr",
+                    description: Some(
+                        "I3C I2C target configuration register. Only on STM32H543/553, H7P and U356/366.",
+                    ),
+                    array: None,
+                    byte_offset: 0x98,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("I2ccfgr"),
                     }),
                 },
                 BlockItem {
@@ -294,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "getmxdsr",
-                    description: Some("I3C get capability register."),
+                    description: Some("I3C get max data speed register."),
                     array: None,
                     byte_offset: 0xd0,
                     inner: BlockItemInner::Register(Register {
@@ -705,6 +731,46 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "fcfdis",
+                    description: Some(
+                        "FCF generation disable (when I3C is acting as controller). Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trigsel",
+                    description: Some(
+                        "Hardware trigger signal selection (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trigpol",
+                    description: Some(
+                        "Hardware trigger signal polarity (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Trigpol"),
+                },
+                Field {
+                    name: "trighwen",
+                    description: Some(
+                        "Hardware trigger enable (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "tsfset",
                     description: Some(
                         "frame transfer set (a.k.a. software trigger) (when I3C is acting as controller) This bit can only be written. When I3C is acting as I3C controller: Note: If this bit is not set, the other alternative for the software to initiate a frame transfer is to directly write the first control word register (i.e. I3C_CR) while C-FIFO is empty (i.e. I3C_EVR.CFEF=1). Then, if the first written control word is not tagged as a message end (i.e I3C_CR.MEND=0), it causes the hardware to assert the flag I3C_EVR.CFNFF (C-FIFO not full and a next control word is needed).",
@@ -760,7 +826,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mtype"),
                 },
                 Field {
                     name: "mend",
@@ -806,7 +872,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mtype"),
                 },
                 Field {
                     name: "mend",
@@ -926,7 +992,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Dis"),
+                    enumm: None,
                 },
             ],
         },
@@ -989,12 +1055,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "as_",
                     description: Some(
-                        "activity state (when the I3C is acting as target) This read field is updated by hardware on the reception of a ENTASx CCC (enter activity state, with x=0-3):.",
+                        "activity state (when the I3C is acting as target) This read field is updated by hardware on the reception of a ENTASx CCC (enter activity state, with x=0-3).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("As"),
                 },
                 Field {
                     name: "rstact",
@@ -1021,11 +1087,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Dr",
             extends: None,
-            description: Some("I3C receive data byte register."),
+            description: Some("I3C data byte register."),
             bit_size: 32,
             fields: &[Field {
                 name: "db",
-                description: Some("8-bit received data on I3C bus."),
+                description: Some("8-bit data (received or to be transmitted) on I3C bus."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -1035,11 +1101,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Dwr",
             extends: None,
-            description: Some("I3C receive data word register."),
+            description: Some("I3C data word register."),
             bit_size: 32,
             fields: &[Field {
                 name: "db",
-                description: Some("8-bit received data (earliest byte on I3C bus)."),
+                description: Some(
+                    "8-bit data (received or to be transmitted, index 0 is the earliest byte on I3C bus).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
@@ -1392,7 +1460,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("As"),
                 },
                 Field {
                     name: "fmt",
@@ -1400,7 +1468,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fmt"),
                 },
                 Field {
                     name: "rdturn",
@@ -1418,6 +1486,62 @@ pub(crate) static REGISTERS: IR = IR {
                         "clock-to-data turnaround time (tSCO) This bit is written by software during bus initialization (i.e. I3C_CFGR.EN=0) and is used to specify the clock-to-data turnaround time tSCO (vs the value of 12 ns). This bit is used by the hardware in response to the GETMXDS CCC to return the encoded clock-to-data turnaround time via the returned MaxRd[5:3] bits.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "I2ccfgr",
+            extends: None,
+            description: Some(
+                "I3C I2C target configuration register. Only on STM32H543/553, H7P and U356/366. Can be written only when EN = 0.",
+            ),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "saval",
+                    description: Some("7-bit static address valid (when the I3C peripheral is initialized as target)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sa",
+                    description: Some("7-bit static address (when the I3C peripheral is initialized as target)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 7,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "maval",
+                    description: Some(
+                        "Minimum I3C target address 7'h01 is valid (when the I3C peripheral is initialized as target). When set, a direct SETDASA CCC with 7'h01 address is acknowledged.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "anfon",
+                    description: Some(
+                        "Analog filter enable (when the I3C peripheral is initialized as target), enables the 50 ns spike filter on SCL and SDA for I2C Fm/Fm+ buses.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "fmp",
+                    description: Some(
+                        "High drive enable for Fast-mode plus (when the I3C peripheral is initialized as target), enables the 20 mA drive on SCL and SDA.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1693,6 +1817,220 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Misr",
+            extends: None,
+            description: Some(
+                "I3C masked interrupt status register. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6).",
+            ),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "cfnfmis",
+                    description: Some("masked interrupt status for CFNFF (logical AND of CFNFIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sfnemis",
+                    description: Some("masked interrupt status for SFNEF (logical AND of SFNEIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "txfnfmis",
+                    description: Some(
+                        "masked interrupt status for TXFNFF (logical AND of TXFNFIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rxfnemis",
+                    description: Some(
+                        "masked interrupt status for RXFNEF (logical AND of RXFNEIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "fcmis",
+                    description: Some("masked interrupt status for FCF (logical AND of FCIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rxtgtendmis",
+                    description: Some(
+                        "masked interrupt status for RXTGTENDF (logical AND of RXTGTENDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "errmis",
+                    description: Some("masked interrupt status for ERRF (logical AND of ERRIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ibimis",
+                    description: Some("masked interrupt status for IBIF (logical AND of IBIIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ibiendmis",
+                    description: Some(
+                        "masked interrupt status for IBIENDF (logical AND of IBIENDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "crmis",
+                    description: Some("masked interrupt status for CRF (logical AND of CRIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "crupdmis",
+                    description: Some(
+                        "masked interrupt status for CRUPDF (logical AND of CRUPDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "hjmis",
+                    description: Some("masked interrupt status for HJF (logical AND of HJIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "wkpmis",
+                    description: Some("masked interrupt status for WKPF (logical AND of WKPIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "getmis",
+                    description: Some("masked interrupt status for GETF (logical AND of GETIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "stamis",
+                    description: Some("masked interrupt status for STAF (logical AND of STAIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "daupdmis",
+                    description: Some(
+                        "masked interrupt status for DAUPDF (logical AND of DAUPDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "mwlupdmis",
+                    description: Some(
+                        "masked interrupt status for MWLUPDF (logical AND of MWLUPDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "mrlupdmis",
+                    description: Some(
+                        "masked interrupt status for MRLUPDF (logical AND of MRLUPDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rstmis",
+                    description: Some("masked interrupt status for RSTF (logical AND of RSTIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "asupdmis",
+                    description: Some(
+                        "masked interrupt status for ASUPDF (logical AND of ASUPDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "intupdmis",
+                    description: Some(
+                        "masked interrupt status for INTUPDF (logical AND of INTUPDIE and the event flag).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "defmis",
+                    description: Some("masked interrupt status for DEFF (logical AND of DEFIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "grpmis",
+                    description: Some("masked interrupt status for GRPF (logical AND of GRPIE and the event flag)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Rmr",
             extends: None,
             description: Some("I3C received message register."),
@@ -1960,7 +2298,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Asncr"),
                 },
                 Field {
                     name: "free",
@@ -1975,10 +2313,10 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sda_hd",
                     description: Some(
-                        "SDA hold time (when the I3C is acting as controller), in number of kernel clocks cycles (refer to MIPI timing SDA hold time in push-pull tHD_PP):.",
+                        "SDA hold time (when the I3C is acting as controller), in number of kernel clocks cycles (refer to MIPI timing SDA hold time in push-pull tHD_PP): SDA hold time = (SDA_HD + 0.5) x tI3CCLK. Bit 29 (SDA_HD[1]) only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3; on H503, H7R/S and N6 only bit 28 exists (0.5 or 1.5 tI3CCLK).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
+                    bit_size: 2,
                     array: None,
                     enumm: None,
                 },
@@ -2031,6 +2369,36 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "stallr",
+                    description: Some(
+                        "Controller clock stall enable in the data ACK/NACK phase of a legacy I2C read message. This allows the I2C target to prepare the next data byte to send. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "stalls",
+                    description: Some(
+                        "Controller clock stall enable in the data ACK/NACK phase of a legacy I2C write message. This allows the I2C target to prepare the next data byte to receive. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "stalll",
+                    description: Some(
+                        "Controller clock stall enable in the address ACK/NACK phase (before the ninth bit) of a legacy I2C read/write message. This allows the I2C target to prepare the next data byte to send/receive. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "stall",
                     description: Some(
                         "controller clock stall time, in number of kernel clock cycles tSCLL_STALL = STALL x tI3CCLK.",
@@ -2058,6 +2426,60 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "MustNacKed",
                     description: None,
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "As",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "State0",
+                    description: Some("activity state 0"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "State1",
+                    description: Some("activity state 1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "State2",
+                    description: Some("activity state 2"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "State3",
+                    description: Some("activity state 3"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Asncr",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Mul1",
+                    description: Some("tNEWCRLOCK = (AVAL + 1) x tI3CCLK"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mul100",
+                    description: Some("tNEWCRLOCK = (AVAL + 1) x 100 x tI3CCLK"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mul2000",
+                    description: Some("tNEWCRLOCK = (AVAL + 1) x 2000 x tI3CCLK"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Mul50000",
+                    description: Some("tNEWCRLOCK = (AVAL + 1) x 50000 x tI3CCLK"),
+                    value: 3,
                 },
             ],
         },
@@ -2180,19 +2602,35 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Dis",
+            name: "Fmt",
             description: None,
-            bit_size: 1,
+            bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Allowed",
-                    description: Some("write to DA[7:0] and to IBIDEN in the I3C_DEVRx register is allowed"),
+                    name: "Format1",
+                    description: Some("format 1 (2 bytes, MaxWr and MaxRd)"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Locked",
-                    description: Some("write to DA[7:0] and to IBIDEN is disabled/locked"),
+                    name: "Format2lsb",
+                    description: Some(
+                        "format 2 (5 bytes), MaxRdTurn returned with LSB = RDTURN (max read turnaround time below 256 us)",
+                    ),
                     value: 1,
+                },
+                EnumVariant {
+                    name: "Format2mid",
+                    description: Some(
+                        "format 2 (5 bytes), MaxRdTurn returned with middle byte = RDTURN (max read turnaround time between 256 and 65535 us)",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Format2msb",
+                    description: Some(
+                        "format 2 (5 bytes), MaxRdTurn returned with MSB = RDTURN (max read turnaround time between 65535 us and 16 s)",
+                    ),
+                    value: 3,
                 },
             ],
         },
@@ -2214,6 +2652,58 @@ pub(crate) static REGISTERS: IR = IR {
                         "this message from controller ends with a stop (P), being the last message of a frame",
                     ),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Mtype",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Ccc",
+                    description: Some("broadcast/direct CCC command (controller, written via CR_ALTERNATE)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "ControllerRole",
+                    description: Some("controller-role request (target)"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Direct",
+                    description: Some("direct message, second part of an I3C SDR direct CCC command (controller)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Header",
+                    description: Some("header message (controller)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "HotJoin",
+                    description: Some("hot-join request (target)"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Ibi",
+                    description: Some("IBI (in-band interrupt) request (target)"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "LegacyI2c",
+                    description: Some("legacy I2C message (controller)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Private",
+                    description: Some("private message (controller)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "SclStop",
+                    description: Some("SCL clock is forced to stop until a next control word is executed (controller)"),
+                    value: 0,
                 },
             ],
         },
@@ -2242,7 +2732,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "FirstLevel",
                     description: Some(
-                        "first level of reset: the application software must either:\na) partially reset the peripheral, by a write and clear of the enable bit of the I3C\nconfiguration register (write EN = 0). This resets the I3C bus interface and the I3C kernel\nsub-parts, without modifying the content of the I3C APB registers (except the EN bit).\nb) fully reset the peripheral, including all its registers, via a write and set of the I3C reset\ncontrol bit of the RCC (reset and clock controller) register.",
+                        "first level of reset: the application software must either:\na) partially reset the peripheral, by a write and clear of the enable bit of the I3C\nconfiguration register (write EN = 0). This resets the I3C bus interface and the I3C kernel\nsub-parts, without modifying the content of the I3C APB registers (except the EN bit).\nb) fully reset the peripheral, including all its registers, via the I3C reset bit in RCC.",
                     ),
                     value: 1,
                 },
@@ -2259,7 +2749,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "SecondLevel",
                     description: Some(
-                        "second level of reset: the application software must issue a warm reset, also known as a\nsystem reset. This (see Section 11: Reset and clock control (RCC)) has the same impact as a\npin reset (NRST = 0):\n  – the software writes and sets the SYSRESETREQ control bit of the AITR register, when\n  the device is controlled by a Cortex®-M.\n  – the software writes and sets SYSRST = 1 in the RCC_GRSTCSETR register, when the\n  device is controlled by a Cortex®-A.",
+                        "second level of reset: the application software must issue a warm reset, also known as a\nsystem reset (writing SYSRESETREQ in the AIRCR register), which has the same impact as a\npin reset (NRST = 0).",
                     ),
                     value: 2,
                 },
@@ -2272,15 +2762,34 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Byte",
-                    description: Some("TXFNFF is set when 1 byte must be written in TX-FIFO (in I3C_TDR)."),
+                    description: Some(
+                        "byte threshold. TXFNFF is set when 1 byte must be written in TX-FIFO (in I3C_TDR); RXFNEF is set when 1 byte must be read from RX-FIFO (in I3C_RDR).",
+                    ),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Word",
                     description: Some(
-                        "TXFNFF is set when 1 word / 4 bytes must be written in TX-FIFO (in the I3C_TDWR\nregister). If the a number of the last transmitted data is not a multiple of 4 bytes\n(XDCNT[1:0] = 00 in the I3C_SR register), only the relevant 1, 2, or 3 valid LSB bytes of\nthe last word are taken into account by the hardware, and sent on the I3C bus.",
+                        "word threshold. TXFNFF is set when 1 word / 4 bytes must be written in TX-FIFO (in the I3C_TDWR\nregister); RXFNEF is set when 1 word / 4 bytes must be read from RX-FIFO (in the I3C_RDWR register).\nIf the number of the last transmitted data is not a multiple of 4 bytes\n(XDCNT[1:0] = 00 in the I3C_SR register), only the relevant 1, 2, or 3 valid LSB bytes of\nthe last word are taken into account by the hardware, and sent on the I3C bus.",
                     ),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Trigpol",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "FallingEdge",
+                    description: Some("Trigger active on falling edge"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "RisingEdge",
+                    description: Some("Trigger active on rising edge"),
+                    value: 0,
                 },
             ],
         },

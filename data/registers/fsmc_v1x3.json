@@ -3,12 +3,8 @@
     "description": "Flexible static memory controller",
     "items": [
       {
-        "name": "BCR",
-        "description": "SRAM/NOR-Flash chip-select control register 1-4",
-        "array": {
-          "len": 4,
-          "stride": 8
-        },
+        "name": "BCR1",
+        "description": "SRAM/NOR-Flash chip-select control register 1",
         "byte_offset": 0,
         "fieldset": "BCR"
       },
@@ -21,6 +17,16 @@
         },
         "byte_offset": 4,
         "fieldset": "BTR"
+      },
+      {
+        "name": "BCR",
+        "description": "SRAM/NOR-Flash chip-select control register 2-4",
+        "array": {
+          "len": 3,
+          "stride": 8
+        },
+        "byte_offset": 8,
+        "fieldset": "BCR"
       },
       {
         "name": "PCR",
@@ -141,7 +147,7 @@
       },
       {
         "name": "WRAPMOD",
-        "description": "WRAPMOD",
+        "description": "Wrapped burst mode support",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -375,26 +381,26 @@
     "description": "I/O space timing register 4",
     "fields": [
       {
-        "name": "IOSETx",
-        "description": "IOSETx",
+        "name": "IOSET",
+        "description": "I/O setup time",
         "bit_offset": 0,
         "bit_size": 8
       },
       {
-        "name": "IOWAITx",
-        "description": "IOWAITx",
+        "name": "IOWAIT",
+        "description": "I/O wait time",
         "bit_offset": 8,
         "bit_size": 8
       },
       {
-        "name": "IOHOLDx",
-        "description": "IOHOLDx",
+        "name": "IOHOLD",
+        "description": "I/O hold time",
         "bit_offset": 16,
         "bit_size": 8
       },
       {
-        "name": "IOHIZx",
-        "description": "IOHIZx",
+        "name": "IOHIZ",
+        "description": "I/O data bus Hi-Z time",
         "bit_offset": 24,
         "bit_size": 8
       }
@@ -598,17 +604,17 @@
         "name": "Bits16",
         "description": "Memory data bus width 16 bits",
         "value": 1
-      },
-      {
-        "name": "Bits32",
-        "description": "Memory data bus width 32 bits",
-        "value": 2
       }
     ]
   },
   "enum/PTYP": {
     "bit_size": 1,
     "variants": [
+      {
+        "name": "PCCard",
+        "description": "PC Card, CompactFlash, CF+ or PCMCIA",
+        "value": 0
+      },
       {
         "name": "NANDFlash",
         "description": "NAND Flash",

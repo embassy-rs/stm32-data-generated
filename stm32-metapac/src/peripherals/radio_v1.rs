@@ -18,25 +18,12 @@ impl Radio {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "AA0_DIG_USR register."]
+    #[doc = "Bluetooth LE Access Address byte n (AA0_DIG_USR..AA3_DIG_USR). Index 0 holds AA\\[7:0\\]
+(least significant byte), index 3 holds AA\\[31:24\\]."]
     #[inline(always)]
-    pub const fn aa0_dig_usr(self) -> crate::common::Reg<regs::Aa0DigUsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "AA1_DIG_USR register."]
-    #[inline(always)]
-    pub const fn aa1_dig_usr(self) -> crate::common::Reg<regs::Aa1DigUsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "AA2_DIG_USR register."]
-    #[inline(always)]
-    pub const fn aa2_dig_usr(self) -> crate::common::Reg<regs::Aa2DigUsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "AA3_DIG_USR register."]
-    #[inline(always)]
-    pub const fn aa3_dig_usr(self) -> crate::common::Reg<regs::Aa3DigUsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    pub const fn aa_dig_usr(self, n: usize) -> crate::common::Reg<regs::AaDigUsr, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 4usize) as _) }
     }
     #[doc = "DEM_MOD_DIG_USR register."]
     #[inline(always)]
@@ -53,10 +40,25 @@ impl Radio {
     pub const fn phyctrl_dig_usr(self) -> crate::common::Reg<regs::PhyctrlDigUsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
+    #[doc = "AFC0_DIG_ENG register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn afc0_dig_eng(self) -> crate::common::Reg<regs::Afc0DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
+    }
     #[doc = "AFC1_DIG_ENG register."]
     #[inline(always)]
     pub const fn afc1_dig_eng(self) -> crate::common::Reg<regs::Afc1DigEng, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
+    }
+    #[doc = "AFC2_DIG_ENG register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn afc2_dig_eng(self) -> crate::common::Reg<regs::Afc2DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
+    }
+    #[doc = "AFC3_DIG_ENG register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn afc3_dig_eng(self) -> crate::common::Reg<regs::Afc3DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
     #[doc = "CR0_DIG_ENG register."]
     #[inline(always)]
@@ -88,15 +90,40 @@ impl Radio {
     pub const fn lr_aac_thr_dig_eng(self) -> crate::common::Reg<regs::LrAacThrDigEng, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
     }
-    #[doc = "SYNTHCAL0_DIG_ENG register."]
+    #[doc = "SYNTHCAL0_DIG_ENG register (not on STM32WB06/WB07)."]
     #[inline(always)]
     pub const fn synthcal0_dig_eng(self) -> crate::common::Reg<regs::Synthcal0DigEng, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa8usize) as _) }
+    }
+    #[doc = "DTB0_DIG_ENG register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn dtb0_dig_eng(self) -> crate::common::Reg<regs::Dtb0DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xdcusize) as _) }
     }
     #[doc = "DTB5_DIG_ENG register."]
     #[inline(always)]
     pub const fn dtb5_dig_eng(self) -> crate::common::Reg<regs::Dtb5DigEng, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf0usize) as _) }
+    }
+    #[doc = "MOD0_DIG_TST register (test register, documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn mod0_dig_tst(self) -> crate::common::Reg<regs::Mod0DigTst, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0134usize) as _) }
+    }
+    #[doc = "MOD1_DIG_TST register (test register, documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn mod1_dig_tst(self) -> crate::common::Reg<regs::Mod1DigTst, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0138usize) as _) }
+    }
+    #[doc = "MOD2_DIG_TST register (test register, documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn mod2_dig_tst(self) -> crate::common::Reg<regs::Mod2DigTst, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x013cusize) as _) }
+    }
+    #[doc = "MOD3_DIG_TST register (test register, documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn mod3_dig_tst(self) -> crate::common::Reg<regs::Mod3DigTst, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
     }
     #[doc = "RXADC_ANA_USR register."]
     #[inline(always)]
@@ -117,6 +144,11 @@ impl Radio {
     #[inline(always)]
     pub const fn cbias1_ana_eng(self) -> crate::common::Reg<regs::Cbias1AnaEng, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0178usize) as _) }
+    }
+    #[doc = "CBIAS_ANA_TEST register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn cbias_ana_test(self) -> crate::common::Reg<regs::CbiasAnaTest, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x017cusize) as _) }
     }
     #[doc = "SYNTHCAL0_DIG_OUT register."]
     #[inline(always)]
@@ -173,6 +205,16 @@ impl Radio {
     pub const fn demod_dig_out(self) -> crate::common::Reg<regs::DemodDigOut, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01b0usize) as _) }
     }
+    #[doc = "AGC0_ANA_TST register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn agc0_ana_tst(self) -> crate::common::Reg<regs::Agc0AnaTst, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01b4usize) as _) }
+    }
+    #[doc = "AGC1_ANA_TST register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn agc1_ana_tst(self) -> crate::common::Reg<regs::Agc1AnaTst, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01b8usize) as _) }
+    }
     #[doc = "AGC2_ANA_TST register."]
     #[inline(always)]
     pub const fn agc2_ana_tst(self) -> crate::common::Reg<regs::Agc2AnaTst, crate::common::RW> {
@@ -188,55 +230,56 @@ impl Radio {
     pub const fn agc1_dig_eng(self) -> crate::common::Reg<regs::Agc1DigEng, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01c4usize) as _) }
     }
-    #[doc = "AGC10_DIG_ENG register."]
+    #[doc = "AGC2_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc10_dig_eng(self) -> crate::common::Reg<regs::Agc10DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01e8usize) as _) }
+    pub const fn agc2_dig_eng(self) -> crate::common::Reg<regs::Agc2DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01c8usize) as _) }
     }
-    #[doc = "AGC11_DIG_ENG register."]
+    #[doc = "AGC3_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc11_dig_eng(self) -> crate::common::Reg<regs::Agc11DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01ecusize) as _) }
+    pub const fn agc3_dig_eng(self) -> crate::common::Reg<regs::Agc3DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01ccusize) as _) }
     }
-    #[doc = "AGC12_DIG_ENG register."]
+    #[doc = "AGC4_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc12_dig_eng(self) -> crate::common::Reg<regs::Agc12DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01f0usize) as _) }
+    pub const fn agc4_dig_eng(self) -> crate::common::Reg<regs::Agc4DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01d0usize) as _) }
     }
-    #[doc = "AGC13_DIG_ENG register."]
+    #[doc = "AGC5_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc13_dig_eng(self) -> crate::common::Reg<regs::Agc13DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01f4usize) as _) }
+    pub const fn agc5_dig_eng(self) -> crate::common::Reg<regs::Agc5DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01d4usize) as _) }
     }
-    #[doc = "AGC14_DIG_ENG register."]
+    #[doc = "AGC6_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc14_dig_eng(self) -> crate::common::Reg<regs::Agc14DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01f8usize) as _) }
+    pub const fn agc6_dig_eng(self) -> crate::common::Reg<regs::Agc6DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01d8usize) as _) }
     }
-    #[doc = "AGC15_DIG_ENG register."]
+    #[doc = "AGC7_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc15_dig_eng(self) -> crate::common::Reg<regs::Agc15DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01fcusize) as _) }
+    pub const fn agc7_dig_eng(self) -> crate::common::Reg<regs::Agc7DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01dcusize) as _) }
     }
-    #[doc = "AGC16_DIG_ENG register."]
+    #[doc = "AGC8_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc16_dig_eng(self) -> crate::common::Reg<regs::Agc16DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
+    pub const fn agc8_dig_eng(self) -> crate::common::Reg<regs::Agc8DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01e0usize) as _) }
     }
-    #[doc = "AGC17_DIG_ENG register."]
+    #[doc = "AGC9_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc17_dig_eng(self) -> crate::common::Reg<regs::Agc17DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
+    pub const fn agc9_dig_eng(self) -> crate::common::Reg<regs::Agc9DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01e4usize) as _) }
     }
-    #[doc = "AGC18_DIG_ENG register."]
+    #[doc = "Attenuation mapping for AGC step n (AGC10_DIG_ENG..AGC19_DIG_ENG)."]
     #[inline(always)]
-    pub const fn agc18_dig_eng(self) -> crate::common::Reg<regs::Agc18DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
+    pub const fn agc_step_dig_eng(self, n: usize) -> crate::common::Reg<regs::AgcStepDigEng, crate::common::RW> {
+        assert!(n < 10usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01e8usize + n * 4usize) as _) }
     }
-    #[doc = "AGC19_DIG_ENG register."]
+    #[doc = "AGC20_DIG_ENG register (documented only for STM32WB06/WB07)."]
     #[inline(always)]
-    pub const fn agc19_dig_eng(self) -> crate::common::Reg<regs::Agc19DigEng, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x020cusize) as _) }
+    pub const fn agc20_dig_eng(self) -> crate::common::Reg<regs::Agc20DigEng, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
     }
     #[doc = "RXADC_HW_TRIM_OUT register."]
     #[inline(always)]
@@ -248,180 +291,128 @@ impl Radio {
     pub const fn cbias0_hw_trim_out(self) -> crate::common::Reg<regs::Cbias0HwTrimOut, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0228usize) as _) }
     }
+    #[doc = "CBIAS1_HW_TRIM_OUT register (documented only for STM32WB06/WB07)."]
+    #[inline(always)]
+    pub const fn cbias1_hw_trim_out(self) -> crate::common::Reg<regs::Cbias1HwTrimOut, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x022cusize) as _) }
+    }
     #[doc = "AGC_HW_TRIM_OUT register."]
     #[inline(always)]
     pub const fn agc_hw_trim_out(self) -> crate::common::Reg<regs::AgcHwTrimOut, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0230usize) as _) }
     }
-    #[doc = "DEMOD_IQ2_DIG_TST register."]
-    #[inline(always)]
-    pub const fn demod_iq2_dig_tst(self) -> crate::common::Reg<regs::DemodIq2DigTst, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x023cusize) as _) }
-    }
-    #[doc = "ANTSW0_DIG_USR register."]
+    #[doc = "ANTSW0_DIG_USR register (not on STM32WB06/WB07)."]
     #[inline(always)]
     pub const fn antsw0_dig_usr(self) -> crate::common::Reg<regs::Antsw0DigUsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0240usize) as _) }
     }
-    #[doc = "ANTSW1_DIG_USR register."]
+    #[doc = "ANTSW1_DIG_USR register (not on STM32WB06/WB07)."]
     #[inline(always)]
     pub const fn antsw1_dig_usr(self) -> crate::common::Reg<regs::Antsw1DigUsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0244usize) as _) }
     }
-    #[doc = "ANTSW2_DIG_USR register."]
+    #[doc = "ANTSW2_DIG_USR register (not on STM32WB06/WB07)."]
     #[inline(always)]
     pub const fn antsw2_dig_usr(self) -> crate::common::Reg<regs::Antsw2DigUsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0248usize) as _) }
     }
-    #[doc = "ANTSW3_DIG_USR register."]
+    #[doc = "ANTSW3_DIG_USR register (not on STM32WB06/WB07)."]
     #[inline(always)]
     pub const fn antsw3_dig_usr(self) -> crate::common::Reg<regs::Antsw3DigUsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x024cusize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "AA0_DIG_USR register."]
+    #[doc = "AAn_DIG_USR register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Aa0DigUsr(pub u32);
-    impl Aa0DigUsr {
-        #[doc = "Least significant byte of the Bluetooth LE Access Address code."]
+    pub struct AaDigUsr(pub u32);
+    impl AaDigUsr {
+        #[doc = "Access Address byte n (AA\\[8n+7:8n\\])."]
         #[must_use]
         #[inline(always)]
-        pub const fn aa_7_0(&self) -> u8 {
+        pub const fn aa(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Least significant byte of the Bluetooth LE Access Address code."]
+        #[doc = "Access Address byte n (AA\\[8n+7:8n\\])."]
         #[inline(always)]
-        pub const fn set_aa_7_0(&mut self, val: u8) {
+        pub const fn set_aa(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
-    impl Default for Aa0DigUsr {
+    impl Default for AaDigUsr {
         #[inline(always)]
-        fn default() -> Aa0DigUsr {
-            Aa0DigUsr(0)
+        fn default() -> AaDigUsr {
+            AaDigUsr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Aa0DigUsr {
+    impl core::fmt::Debug for AaDigUsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Aa0DigUsr").field("aa_7_0", &self.aa_7_0()).finish()
+            f.debug_struct("AaDigUsr").field("aa", &self.aa()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Aa0DigUsr {
+    impl defmt::Format for AaDigUsr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Aa0DigUsr {{ aa_7_0: {=u8:?} }}", self.aa_7_0())
+            defmt::write!(f, "AaDigUsr {{ aa: {=u8:?} }}", self.aa())
         }
     }
-    #[doc = "AA1_DIG_USR register."]
+    #[doc = "AFC0_DIG_ENG register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Aa1DigUsr(pub u32);
-    impl Aa1DigUsr {
-        #[doc = "Next byte of the Bluetooth LE Access Address code."]
+    pub struct Afc0DigEng(pub u32);
+    impl Afc0DigEng {
+        #[doc = "Gain of the AFC loop after AA detection, 2^-(AFC_GAIN_AFTER)."]
         #[must_use]
         #[inline(always)]
-        pub const fn aa_15_8(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
+        pub const fn afc_gain_after(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "Next byte of the Bluetooth LE Access Address code."]
+        #[doc = "Gain of the AFC loop after AA detection, 2^-(AFC_GAIN_AFTER)."]
         #[inline(always)]
-        pub const fn set_aa_15_8(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_afc_gain_after(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "Gain of the AFC loop before AA detection, 2^-(AFC_GAIN_BEFORE)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn afc_gain_before(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Gain of the AFC loop before AA detection, 2^-(AFC_GAIN_BEFORE)."]
+        #[inline(always)]
+        pub const fn set_afc_gain_before(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
     }
-    impl Default for Aa1DigUsr {
+    impl Default for Afc0DigEng {
         #[inline(always)]
-        fn default() -> Aa1DigUsr {
-            Aa1DigUsr(0)
+        fn default() -> Afc0DigEng {
+            Afc0DigEng(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Aa1DigUsr {
+    impl core::fmt::Debug for Afc0DigEng {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Aa1DigUsr").field("aa_15_8", &self.aa_15_8()).finish()
+            f.debug_struct("Afc0DigEng")
+                .field("afc_gain_after", &self.afc_gain_after())
+                .field("afc_gain_before", &self.afc_gain_before())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Aa1DigUsr {
+    impl defmt::Format for Afc0DigEng {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Aa1DigUsr {{ aa_15_8: {=u8:?} }}", self.aa_15_8())
-        }
-    }
-    #[doc = "AA2_DIG_USR register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Aa2DigUsr(pub u32);
-    impl Aa2DigUsr {
-        #[doc = "Next byte of the Bluetooth LE Access Address code."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn aa_23_16(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Next byte of the Bluetooth LE Access Address code."]
-        #[inline(always)]
-        pub const fn set_aa_23_16(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Aa2DigUsr {
-        #[inline(always)]
-        fn default() -> Aa2DigUsr {
-            Aa2DigUsr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Aa2DigUsr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Aa2DigUsr").field("aa_23_16", &self.aa_23_16()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Aa2DigUsr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Aa2DigUsr {{ aa_23_16: {=u8:?} }}", self.aa_23_16())
-        }
-    }
-    #[doc = "AA3_DIG_USR register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Aa3DigUsr(pub u32);
-    impl Aa3DigUsr {
-        #[doc = "Most significant byte of the Bluetooth LE Access Address code."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn aa_31_24(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Most significant byte of the Bluetooth LE Access Address code."]
-        #[inline(always)]
-        pub const fn set_aa_31_24(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Aa3DigUsr {
-        #[inline(always)]
-        fn default() -> Aa3DigUsr {
-            Aa3DigUsr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Aa3DigUsr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Aa3DigUsr").field("aa_31_24", &self.aa_31_24()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Aa3DigUsr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Aa3DigUsr {{ aa_31_24: {=u8:?} }}", self.aa_31_24())
+            defmt::write!(
+                f,
+                "Afc0DigEng {{ afc_gain_after: {=u8:?}, afc_gain_before: {=u8:?} }}",
+                self.afc_gain_after(),
+                self.afc_gain_before()
+            )
         }
     }
     #[doc = "AFC1_DIG_ENG register."]
@@ -477,6 +468,170 @@ pub mod regs {
                 "Afc1DigEng {{ afc_delay_after: {=u8:?}, afc_delay_before: {=u8:?} }}",
                 self.afc_delay_after(),
                 self.afc_delay_before()
+            )
+        }
+    }
+    #[doc = "AFC2_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Afc2DigEng(pub u32);
+    impl Afc2DigEng {
+        #[doc = "Max. (absolute value) of frequency correction."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn afc_freq_limit(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x7f;
+            val as u8
+        }
+        #[doc = "Max. (absolute value) of frequency correction."]
+        #[inline(always)]
+        pub const fn set_afc_freq_limit(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+        }
+        #[doc = "AFC loop enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn afc_enable(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "AFC loop enable."]
+        #[inline(always)]
+        pub const fn set_afc_enable(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+    }
+    impl Default for Afc2DigEng {
+        #[inline(always)]
+        fn default() -> Afc2DigEng {
+            Afc2DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Afc2DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Afc2DigEng")
+                .field("afc_freq_limit", &self.afc_freq_limit())
+                .field("afc_enable", &self.afc_enable())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Afc2DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Afc2DigEng {{ afc_freq_limit: {=u8:?}, afc_enable: {=bool:?} }}",
+                self.afc_freq_limit(),
+                self.afc_enable()
+            )
+        }
+    }
+    #[doc = "AFC3_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Afc3DigEng(pub u32);
+    impl Afc3DigEng {
+        #[doc = "Max. difference allowed on the min./max. peak detectors. Values above this limit are interpreted as noise and the current min./max. trackers are reset."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn afc_minmax_limit(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0xff;
+            val as u8
+        }
+        #[doc = "Max. difference allowed on the min./max. peak detectors. Values above this limit are interpreted as noise and the current min./max. trackers are reset."]
+        #[inline(always)]
+        pub const fn set_afc_minmax_limit(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        }
+    }
+    impl Default for Afc3DigEng {
+        #[inline(always)]
+        fn default() -> Afc3DigEng {
+            Afc3DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Afc3DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Afc3DigEng")
+                .field("afc_minmax_limit", &self.afc_minmax_limit())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Afc3DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Afc3DigEng {{ afc_minmax_limit: {=u8:?} }}", self.afc_minmax_limit())
+        }
+    }
+    #[doc = "AGC0_ANA_TST register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc0AnaTst(pub u32);
+    impl Agc0AnaTst {
+        #[doc = "Selection. 0: normal mode, 1: forced by this register (test mode)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn agc0_ana_tst_sel(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Selection. 0: normal mode, 1: forced by this register (test mode)."]
+        #[inline(always)]
+        pub const fn set_agc0_ana_tst_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "AGC on antenna."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn agc_ant(&self) -> u8 {
+            let val = (self.0 >> 1usize) & 0x07;
+            val as u8
+        }
+        #[doc = "AGC on antenna."]
+        #[inline(always)]
+        pub const fn set_agc_ant(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 1usize)) | (((val as u32) & 0x07) << 1usize);
+        }
+        #[doc = "AGC on LNA."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn agc_lna(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "AGC on LNA."]
+        #[inline(always)]
+        pub const fn set_agc_lna(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+    }
+    impl Default for Agc0AnaTst {
+        #[inline(always)]
+        fn default() -> Agc0AnaTst {
+            Agc0AnaTst(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc0AnaTst {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc0AnaTst")
+                .field("agc0_ana_tst_sel", &self.agc0_ana_tst_sel())
+                .field("agc_ant", &self.agc_ant())
+                .field("agc_lna", &self.agc_lna())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc0AnaTst {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Agc0AnaTst {{ agc0_ana_tst_sel: {=bool:?}, agc_ant: {=u8:?}, agc_lna: {=bool:?} }}",
+                self.agc0_ana_tst_sel(),
+                self.agc_ant(),
+                self.agc_lna()
             )
         }
     }
@@ -536,703 +691,59 @@ pub mod regs {
             )
         }
     }
-    #[doc = "AGC10_DIG_ENG register."]
+    #[doc = "AGC1_ANA_TST register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc10DigEng(pub u32);
-    impl Agc10DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 0:."]
+    pub struct Agc1AnaTst(pub u32);
+    impl Agc1AnaTst {
+        #[doc = "Selection. 0: normal mode, 1: forced by this register (test mode)."]
         #[must_use]
         #[inline(always)]
-        pub const fn att_if_0(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 0:."]
-        #[inline(always)]
-        pub const fn set_att_if_0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 0:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_0(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn agc1_ana_tst_sel(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Attenuation at LNA Level for the AGC step 0:."]
+        #[doc = "Selection. 0: normal mode, 1: forced by this register (test mode)."]
         #[inline(always)]
-        pub const fn set_att_lna_0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_agc1_ana_tst_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Attenuation at Antenna Level for the AGC step 0:."]
+        #[doc = "AGC on IF ATT."]
         #[must_use]
         #[inline(always)]
-        pub const fn att_ant_0(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
+        pub const fn agc_ifatt(&self) -> u8 {
+            let val = (self.0 >> 1usize) & 0x1f;
             val as u8
         }
-        #[doc = "Attenuation at Antenna Level for the AGC step 0:."]
+        #[doc = "AGC on IF ATT."]
         #[inline(always)]
-        pub const fn set_att_ant_0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_agc_ifatt(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 1usize)) | (((val as u32) & 0x1f) << 1usize);
         }
     }
-    impl Default for Agc10DigEng {
+    impl Default for Agc1AnaTst {
         #[inline(always)]
-        fn default() -> Agc10DigEng {
-            Agc10DigEng(0)
+        fn default() -> Agc1AnaTst {
+            Agc1AnaTst(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc10DigEng {
+    impl core::fmt::Debug for Agc1AnaTst {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc10DigEng")
-                .field("att_if_0", &self.att_if_0())
-                .field("att_lna_0", &self.att_lna_0())
-                .field("att_ant_0", &self.att_ant_0())
+            f.debug_struct("Agc1AnaTst")
+                .field("agc1_ana_tst_sel", &self.agc1_ana_tst_sel())
+                .field("agc_ifatt", &self.agc_ifatt())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc10DigEng {
+    impl defmt::Format for Agc1AnaTst {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Agc10DigEng {{ att_if_0: {=u8:?}, att_lna_0: {=bool:?}, att_ant_0: {=u8:?} }}",
-                self.att_if_0(),
-                self.att_lna_0(),
-                self.att_ant_0()
-            )
-        }
-    }
-    #[doc = "AGC11_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc11DigEng(pub u32);
-    impl Agc11DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_1(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 1."]
-        #[inline(always)]
-        pub const fn set_att_if_1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_1(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 1."]
-        #[inline(always)]
-        pub const fn set_att_lna_1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_1(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 1."]
-        #[inline(always)]
-        pub const fn set_att_ant_1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc11DigEng {
-        #[inline(always)]
-        fn default() -> Agc11DigEng {
-            Agc11DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc11DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc11DigEng")
-                .field("att_if_1", &self.att_if_1())
-                .field("att_lna_1", &self.att_lna_1())
-                .field("att_ant_1", &self.att_ant_1())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc11DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc11DigEng {{ att_if_1: {=u8:?}, att_lna_1: {=bool:?}, att_ant_1: {=u8:?} }}",
-                self.att_if_1(),
-                self.att_lna_1(),
-                self.att_ant_1()
-            )
-        }
-    }
-    #[doc = "AGC12_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc12DigEng(pub u32);
-    impl Agc12DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_2(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 2."]
-        #[inline(always)]
-        pub const fn set_att_if_2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_2(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 2."]
-        #[inline(always)]
-        pub const fn set_att_lna_2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_2(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 2."]
-        #[inline(always)]
-        pub const fn set_att_ant_2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc12DigEng {
-        #[inline(always)]
-        fn default() -> Agc12DigEng {
-            Agc12DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc12DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc12DigEng")
-                .field("att_if_2", &self.att_if_2())
-                .field("att_lna_2", &self.att_lna_2())
-                .field("att_ant_2", &self.att_ant_2())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc12DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc12DigEng {{ att_if_2: {=u8:?}, att_lna_2: {=bool:?}, att_ant_2: {=u8:?} }}",
-                self.att_if_2(),
-                self.att_lna_2(),
-                self.att_ant_2()
-            )
-        }
-    }
-    #[doc = "AGC13_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc13DigEng(pub u32);
-    impl Agc13DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 3."]
-        #[inline(always)]
-        pub const fn set_att_if_3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 3."]
-        #[inline(always)]
-        pub const fn set_att_lna_3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_3(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 3."]
-        #[inline(always)]
-        pub const fn set_att_ant_3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc13DigEng {
-        #[inline(always)]
-        fn default() -> Agc13DigEng {
-            Agc13DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc13DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc13DigEng")
-                .field("att_if_3", &self.att_if_3())
-                .field("att_lna_3", &self.att_lna_3())
-                .field("att_ant_3", &self.att_ant_3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc13DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc13DigEng {{ att_if_3: {=u8:?}, att_lna_3: {=bool:?}, att_ant_3: {=u8:?} }}",
-                self.att_if_3(),
-                self.att_lna_3(),
-                self.att_ant_3()
-            )
-        }
-    }
-    #[doc = "AGC14_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc14DigEng(pub u32);
-    impl Agc14DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_4(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 4."]
-        #[inline(always)]
-        pub const fn set_att_if_4(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 4."]
-        #[inline(always)]
-        pub const fn set_att_lna_4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_4(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 4."]
-        #[inline(always)]
-        pub const fn set_att_ant_4(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc14DigEng {
-        #[inline(always)]
-        fn default() -> Agc14DigEng {
-            Agc14DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc14DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc14DigEng")
-                .field("att_if_4", &self.att_if_4())
-                .field("att_lna_4", &self.att_lna_4())
-                .field("att_ant_4", &self.att_ant_4())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc14DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc14DigEng {{ att_if_4: {=u8:?}, att_lna_4: {=bool:?}, att_ant_4: {=u8:?} }}",
-                self.att_if_4(),
-                self.att_lna_4(),
-                self.att_ant_4()
-            )
-        }
-    }
-    #[doc = "AGC15_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc15DigEng(pub u32);
-    impl Agc15DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_5(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 5."]
-        #[inline(always)]
-        pub const fn set_att_if_5(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_5(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 5."]
-        #[inline(always)]
-        pub const fn set_att_lna_5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_5(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 5."]
-        #[inline(always)]
-        pub const fn set_att_ant_5(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc15DigEng {
-        #[inline(always)]
-        fn default() -> Agc15DigEng {
-            Agc15DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc15DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc15DigEng")
-                .field("att_if_5", &self.att_if_5())
-                .field("att_lna_5", &self.att_lna_5())
-                .field("att_ant_5", &self.att_ant_5())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc15DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc15DigEng {{ att_if_5: {=u8:?}, att_lna_5: {=bool:?}, att_ant_5: {=u8:?} }}",
-                self.att_if_5(),
-                self.att_lna_5(),
-                self.att_ant_5()
-            )
-        }
-    }
-    #[doc = "AGC16_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc16DigEng(pub u32);
-    impl Agc16DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_6(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 6."]
-        #[inline(always)]
-        pub const fn set_att_if_6(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_6(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 6."]
-        #[inline(always)]
-        pub const fn set_att_lna_6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_6(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 6."]
-        #[inline(always)]
-        pub const fn set_att_ant_6(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc16DigEng {
-        #[inline(always)]
-        fn default() -> Agc16DigEng {
-            Agc16DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc16DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc16DigEng")
-                .field("att_if_6", &self.att_if_6())
-                .field("att_lna_6", &self.att_lna_6())
-                .field("att_ant_6", &self.att_ant_6())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc16DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc16DigEng {{ att_if_6: {=u8:?}, att_lna_6: {=bool:?}, att_ant_6: {=u8:?} }}",
-                self.att_if_6(),
-                self.att_lna_6(),
-                self.att_ant_6()
-            )
-        }
-    }
-    #[doc = "AGC17_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc17DigEng(pub u32);
-    impl Agc17DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_7(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 7."]
-        #[inline(always)]
-        pub const fn set_att_if_7(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_7(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 7."]
-        #[inline(always)]
-        pub const fn set_att_lna_7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_7(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 7."]
-        #[inline(always)]
-        pub const fn set_att_ant_7(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc17DigEng {
-        #[inline(always)]
-        fn default() -> Agc17DigEng {
-            Agc17DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc17DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc17DigEng")
-                .field("att_if_7", &self.att_if_7())
-                .field("att_lna_7", &self.att_lna_7())
-                .field("att_ant_7", &self.att_ant_7())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc17DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc17DigEng {{ att_if_7: {=u8:?}, att_lna_7: {=bool:?}, att_ant_7: {=u8:?} }}",
-                self.att_if_7(),
-                self.att_lna_7(),
-                self.att_ant_7()
-            )
-        }
-    }
-    #[doc = "AGC18_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc18DigEng(pub u32);
-    impl Agc18DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_8(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 8."]
-        #[inline(always)]
-        pub const fn set_att_if_8(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_8(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 8."]
-        #[inline(always)]
-        pub const fn set_att_lna_8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_8(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 8."]
-        #[inline(always)]
-        pub const fn set_att_ant_8(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc18DigEng {
-        #[inline(always)]
-        fn default() -> Agc18DigEng {
-            Agc18DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc18DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc18DigEng")
-                .field("att_if_8", &self.att_if_8())
-                .field("att_lna_8", &self.att_lna_8())
-                .field("att_ant_8", &self.att_ant_8())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc18DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc18DigEng {{ att_if_8: {=u8:?}, att_lna_8: {=bool:?}, att_ant_8: {=u8:?} }}",
-                self.att_if_8(),
-                self.att_lna_8(),
-                self.att_ant_8()
-            )
-        }
-    }
-    #[doc = "AGC19_DIG_ENG register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Agc19DigEng(pub u32);
-    impl Agc19DigEng {
-        #[doc = "Attenuation at IF Level for the AGC step 9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_if_9(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Attenuation at IF Level for the AGC step 9."]
-        #[inline(always)]
-        pub const fn set_att_if_9(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_lna_9(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Attenuation at LNA Level for the AGC step 9."]
-        #[inline(always)]
-        pub const fn set_att_lna_9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn att_ant_9(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Attenuation at Antenna Level for the AGC step 9."]
-        #[inline(always)]
-        pub const fn set_att_ant_9(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
-        }
-    }
-    impl Default for Agc19DigEng {
-        #[inline(always)]
-        fn default() -> Agc19DigEng {
-            Agc19DigEng(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Agc19DigEng {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Agc19DigEng")
-                .field("att_if_9", &self.att_if_9())
-                .field("att_lna_9", &self.att_lna_9())
-                .field("att_ant_9", &self.att_ant_9())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Agc19DigEng {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Agc19DigEng {{ att_if_9: {=u8:?}, att_lna_9: {=bool:?}, att_ant_9: {=u8:?} }}",
-                self.att_if_9(),
-                self.att_lna_9(),
-                self.att_ant_9()
+                "Agc1AnaTst {{ agc1_ana_tst_sel: {=bool:?}, agc_ifatt: {=u8:?} }}",
+                self.agc1_ana_tst_sel(),
+                self.agc_ifatt()
             )
         }
     }
@@ -1306,19 +817,57 @@ pub mod regs {
             )
         }
     }
+    #[doc = "AGC20_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc20DigEng(pub u32);
+    impl Agc20DigEng {
+        #[doc = "Gain compensation for I branch."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i_gain_comp(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0xff;
+            val as u8
+        }
+        #[doc = "Gain compensation for I branch."]
+        #[inline(always)]
+        pub const fn set_i_gain_comp(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        }
+    }
+    impl Default for Agc20DigEng {
+        #[inline(always)]
+        fn default() -> Agc20DigEng {
+            Agc20DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc20DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc20DigEng")
+                .field("i_gain_comp", &self.i_gain_comp())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc20DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Agc20DigEng {{ i_gain_comp: {=u8:?} }}", self.i_gain_comp())
+        }
+    }
     #[doc = "AGC2_ANA_TST register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Agc2AnaTst(pub u32);
     impl Agc2AnaTst {
-        #[doc = "Selection:."]
+        #[doc = "Selection. 0: normal mode, the AGC antenna trimming value comes from the SoC (HW trimming), 1: test mode, the AGC antenna trimming value comes from AGC_ANTENNAE_USR_TRIM."]
         #[must_use]
         #[inline(always)]
         pub const fn agc2_ana_tst_sel(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Selection:."]
+        #[doc = "Selection. 0: normal mode, the AGC antenna trimming value comes from the SoC (HW trimming), 1: test mode, the AGC antenna trimming value comes from AGC_ANTENNAE_USR_TRIM."]
         #[inline(always)]
         pub const fn set_agc2_ana_tst_sel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -1359,6 +908,386 @@ pub mod regs {
                 "Agc2AnaTst {{ agc2_ana_tst_sel: {=bool:?}, agc_antennae_usr_trim: {=u8:?} }}",
                 self.agc2_ana_tst_sel(),
                 self.agc_antennae_usr_trim()
+            )
+        }
+    }
+    #[doc = "AGC2_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc2DigEng(pub u32);
+    impl Agc2DigEng {
+        #[doc = "Low AGC threshold for 12 dB steps."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn agc_thr_low_12(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x3f;
+            val as u8
+        }
+        #[doc = "Low AGC threshold for 12 dB steps."]
+        #[inline(always)]
+        pub const fn set_agc_thr_low_12(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
+        }
+    }
+    impl Default for Agc2DigEng {
+        #[inline(always)]
+        fn default() -> Agc2DigEng {
+            Agc2DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc2DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc2DigEng")
+                .field("agc_thr_low_12", &self.agc_thr_low_12())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc2DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Agc2DigEng {{ agc_thr_low_12: {=u8:?} }}", self.agc_thr_low_12())
+        }
+    }
+    #[doc = "AGC3_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc3DigEng(pub u32);
+    impl Agc3DigEng {
+        #[doc = "Threshold for autolock."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn autolock_thr(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x3f;
+            val as u8
+        }
+        #[doc = "Threshold for autolock."]
+        #[inline(always)]
+        pub const fn set_autolock_thr(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
+        }
+    }
+    impl Default for Agc3DigEng {
+        #[inline(always)]
+        fn default() -> Agc3DigEng {
+            Agc3DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc3DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc3DigEng")
+                .field("autolock_thr", &self.autolock_thr())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc3DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Agc3DigEng {{ autolock_thr: {=u8:?} }}", self.autolock_thr())
+        }
+    }
+    #[doc = "AGC4_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc4DigEng(pub u32);
+    impl Agc4DigEng {
+        #[doc = "AGC hold time for fast transitions."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn agc_hold_time_fast(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "AGC hold time for fast transitions."]
+        #[inline(always)]
+        pub const fn set_agc_hold_time_fast(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "AGC hold time for slow transitions."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn agc_hold_time_slow(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "AGC hold time for slow transitions."]
+        #[inline(always)]
+        pub const fn set_agc_hold_time_slow(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Agc4DigEng {
+        #[inline(always)]
+        fn default() -> Agc4DigEng {
+            Agc4DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc4DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc4DigEng")
+                .field("agc_hold_time_fast", &self.agc_hold_time_fast())
+                .field("agc_hold_time_slow", &self.agc_hold_time_slow())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc4DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Agc4DigEng {{ agc_hold_time_fast: {=u8:?}, agc_hold_time_slow: {=u8:?} }}",
+                self.agc_hold_time_fast(),
+                self.agc_hold_time_slow()
+            )
+        }
+    }
+    #[doc = "AGC5_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc5DigEng(pub u32);
+    impl Agc5DigEng {
+        #[doc = "Measurement time."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t_meas(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Measurement time."]
+        #[inline(always)]
+        pub const fn set_t_meas(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "Duration for AGC initial wait phase."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn t_int(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Duration for AGC initial wait phase."]
+        #[inline(always)]
+        pub const fn set_t_int(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Agc5DigEng {
+        #[inline(always)]
+        fn default() -> Agc5DigEng {
+            Agc5DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc5DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc5DigEng")
+                .field("t_meas", &self.t_meas())
+                .field("t_int", &self.t_int())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc5DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Agc5DigEng {{ t_meas: {=u8:?}, t_int: {=u8:?} }}",
+                self.t_meas(),
+                self.t_int()
+            )
+        }
+    }
+    #[doc = "AGC6_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc6DigEng(pub u32);
+    impl Agc6DigEng {
+        #[doc = "Hold time selection, bits 10:4."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hold_time_sel_10_4(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x7f;
+            val as u8
+        }
+        #[doc = "Hold time selection, bits 10:4."]
+        #[inline(always)]
+        pub const fn set_hold_time_sel_10_4(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+        }
+    }
+    impl Default for Agc6DigEng {
+        #[inline(always)]
+        fn default() -> Agc6DigEng {
+            Agc6DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc6DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc6DigEng")
+                .field("hold_time_sel_10_4", &self.hold_time_sel_10_4())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc6DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Agc6DigEng {{ hold_time_sel_10_4: {=u8:?} }}",
+                self.hold_time_sel_10_4()
+            )
+        }
+    }
+    #[doc = "AGC7_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc7DigEng(pub u32);
+    impl Agc7DigEng {
+        #[doc = "Low threshold selection, bits 10:4."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn th_low_sel_10_4(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x7f;
+            val as u8
+        }
+        #[doc = "Low threshold selection, bits 10:4."]
+        #[inline(always)]
+        pub const fn set_th_low_sel_10_4(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+        }
+    }
+    impl Default for Agc7DigEng {
+        #[inline(always)]
+        fn default() -> Agc7DigEng {
+            Agc7DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc7DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc7DigEng")
+                .field("th_low_sel_10_4", &self.th_low_sel_10_4())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc7DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Agc7DigEng {{ th_low_sel_10_4: {=u8:?} }}", self.th_low_sel_10_4())
+        }
+    }
+    #[doc = "AGC8_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc8DigEng(pub u32);
+    impl Agc8DigEng {
+        #[doc = "Hold time selection, bits 3:0."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hold_time_sel_3_0(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Hold time selection, bits 3:0."]
+        #[inline(always)]
+        pub const fn set_hold_time_sel_3_0(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "Low threshold selection, bits 3:0."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn th_low_sel_3_0(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Low threshold selection, bits 3:0."]
+        #[inline(always)]
+        pub const fn set_th_low_sel_3_0(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Agc8DigEng {
+        #[inline(always)]
+        fn default() -> Agc8DigEng {
+            Agc8DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc8DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc8DigEng")
+                .field("hold_time_sel_3_0", &self.hold_time_sel_3_0())
+                .field("th_low_sel_3_0", &self.th_low_sel_3_0())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc8DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Agc8DigEng {{ hold_time_sel_3_0: {=u8:?}, th_low_sel_3_0: {=u8:?} }}",
+                self.hold_time_sel_3_0(),
+                self.th_low_sel_3_0()
+            )
+        }
+    }
+    #[doc = "AGC9_DIG_ENG register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Agc9DigEng(pub u32);
+    impl Agc9DigEng {
+        #[doc = "Initial AGC value."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn start_seq(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Initial AGC value."]
+        #[inline(always)]
+        pub const fn set_start_seq(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "Maximum value for the AGC value."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn max_seq(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Maximum value for the AGC value."]
+        #[inline(always)]
+        pub const fn set_max_seq(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Agc9DigEng {
+        #[inline(always)]
+        fn default() -> Agc9DigEng {
+            Agc9DigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Agc9DigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Agc9DigEng")
+                .field("start_seq", &self.start_seq())
+                .field("max_seq", &self.max_seq())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Agc9DigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Agc9DigEng {{ start_seq: {=u8:?}, max_seq: {=u8:?} }}",
+                self.start_seq(),
+                self.max_seq()
             )
         }
     }
@@ -1442,22 +1371,98 @@ pub mod regs {
             )
         }
     }
+    #[doc = "AGC1n_DIG_ENG register, mapping for AGC step n."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AgcStepDigEng(pub u32);
+    impl AgcStepDigEng {
+        #[doc = "Attenuation at IF level for the AGC step. The RMs of STM32WB05/WB06/WB07 document bits 5:0 as a single ATT_n\\[5:0\\]
+field."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn att_if(&self) -> super::vals::AttIf {
+            let val = (self.0 >> 0usize) & 0x07;
+            super::vals::AttIf::from_bits(val as u8)
+        }
+        #[doc = "Attenuation at IF level for the AGC step. The RMs of STM32WB05/WB06/WB07 document bits 5:0 as a single ATT_n\\[5:0\\]
+field."]
+        #[inline(always)]
+        pub const fn set_att_if(&mut self, val: super::vals::AttIf) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        }
+        #[doc = "Attenuation at LNA level for the AGC step (0: 0 dB, 1: -6 dB). The RMs of STM32WB05/WB06/WB07 document bits 5:0 as a single ATT_n\\[5:0\\]
+field."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn att_lna(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Attenuation at LNA level for the AGC step (0: 0 dB, 1: -6 dB). The RMs of STM32WB05/WB06/WB07 document bits 5:0 as a single ATT_n\\[5:0\\]
+field."]
+        #[inline(always)]
+        pub const fn set_att_lna(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Attenuation at antenna level for the AGC step. The RMs of STM32WB05/WB06/WB07 document bits 5:0 as a single ATT_n\\[5:0\\]
+field."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn att_ant(&self) -> super::vals::AttAnt {
+            let val = (self.0 >> 4usize) & 0x03;
+            super::vals::AttAnt::from_bits(val as u8)
+        }
+        #[doc = "Attenuation at antenna level for the AGC step. The RMs of STM32WB05/WB06/WB07 document bits 5:0 as a single ATT_n\\[5:0\\]
+field."]
+        #[inline(always)]
+        pub const fn set_att_ant(&mut self, val: super::vals::AttAnt) {
+            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
+        }
+    }
+    impl Default for AgcStepDigEng {
+        #[inline(always)]
+        fn default() -> AgcStepDigEng {
+            AgcStepDigEng(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AgcStepDigEng {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AgcStepDigEng")
+                .field("att_if", &self.att_if())
+                .field("att_lna", &self.att_lna())
+                .field("att_ant", &self.att_ant())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AgcStepDigEng {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "AgcStepDigEng {{ att_if: {:?}, att_lna: {=bool:?}, att_ant: {:?} }}",
+                self.att_if(),
+                self.att_lna(),
+                self.att_ant()
+            )
+        }
+    }
     #[doc = "ANTSW0_DIG_USR register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Antsw0DigUsr(pub u32);
     impl Antsw0DigUsr {
-        #[doc = "specifies the exact timing of the first I/Q sampling in the reference period."]
+        #[doc = "specifies the exact timing of the first I/Q sampling in the reference period. 8 bits on STM32WB05, 7 bits on STM32WB09."]
         #[must_use]
         #[inline(always)]
         pub const fn rx_time_to_sample(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x7f;
+            let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "specifies the exact timing of the first I/Q sampling in the reference period."]
+        #[doc = "specifies the exact timing of the first I/Q sampling in the reference period. 8 bits on STM32WB05, 7 bits on STM32WB09."]
         #[inline(always)]
         pub const fn set_rx_time_to_sample(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Antsw0DigUsr {
@@ -1489,17 +1494,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Antsw1DigUsr(pub u32);
     impl Antsw1DigUsr {
-        #[doc = "specifies the exact timing of the antenna switching at receiver level (in AoA)."]
+        #[doc = "specifies the exact timing of the antenna switching at receiver level (in AoA). 8 bits on STM32WB05, 6 bits on STM32WB09."]
         #[must_use]
         #[inline(always)]
         pub const fn rx_time_to_switch(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
+            let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "specifies the exact timing of the antenna switching at receiver level (in AoA)."]
+        #[doc = "specifies the exact timing of the antenna switching at receiver level (in AoA). 8 bits on STM32WB05, 6 bits on STM32WB09."]
         #[inline(always)]
         pub const fn set_rx_time_to_switch(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Antsw1DigUsr {
@@ -1531,17 +1536,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Antsw2DigUsr(pub u32);
     impl Antsw2DigUsr {
-        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_1M baud rate (in AoD)."]
+        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_1M baud rate (in AoD). 8 bits on STM32WB05, 7 bits on STM32WB09."]
         #[must_use]
         #[inline(always)]
         pub const fn tx_time_to_switch(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x7f;
+            let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_1M baud rate (in AoD)."]
+        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_1M baud rate (in AoD). 8 bits on STM32WB05, 7 bits on STM32WB09."]
         #[inline(always)]
         pub const fn set_tx_time_to_switch(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Antsw2DigUsr {
@@ -1573,17 +1578,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Antsw3DigUsr(pub u32);
     impl Antsw3DigUsr {
-        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_2M baud rate (in AoD)."]
+        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_2M baud rate (in AoD). 8 bits on STM32WB05, 7 bits on STM32WB09."]
         #[must_use]
         #[inline(always)]
         pub const fn tx_time_to_switch_2m(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x7f;
+            let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_2M baud rate (in AoD)."]
+        #[doc = "specifies the exact timing of the antenna switching during transmission at LE_2M baud rate (in AoD). 8 bits on STM32WB05, 7 bits on STM32WB09."]
         #[inline(always)]
         pub const fn set_tx_time_to_switch_2m(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Antsw3DigUsr {
@@ -1727,6 +1732,54 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cbias1AnaEng(pub u32);
     impl Cbias1AnaEng {
+        #[doc = "Software value to overload HW VBG current trimming (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_vbg_trim(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Software value to overload HW VBG current trimming (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_vbg_trim(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+        #[doc = "Enable CB for ATB (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_ena_atb_curr(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable CB for ATB (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_ena_atb_curr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Select the moment to activate the current 2 section. 0: from ENA_LDO state, 1: from VBG_BOOST state of the radio FSM (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cbias_curr2_preboost(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Select the moment to activate the current 2 section. 0: from ENA_LDO state, 1: from VBG_BOOST state of the radio FSM (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_cbias_curr2_preboost(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "When set, RFD_CBIAS_VBG_TRIM is used instead of HW trimming (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cbias_vbg_trim_tst_sel(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "When set, RFD_CBIAS_VBG_TRIM is used instead of HW trimming (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_cbias_vbg_trim_tst_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
         #[doc = "When set, RFD_CBIAS_(IPTAT/IBIAS)_TRIM are used instead of HW trimmings."]
         #[must_use]
         #[inline(always)]
@@ -1750,6 +1803,10 @@ pub mod regs {
     impl core::fmt::Debug for Cbias1AnaEng {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cbias1AnaEng")
+                .field("rfd_cbias_vbg_trim", &self.rfd_cbias_vbg_trim())
+                .field("rfd_cbias_ena_atb_curr", &self.rfd_cbias_ena_atb_curr())
+                .field("cbias_curr2_preboost", &self.cbias_curr2_preboost())
+                .field("cbias_vbg_trim_tst_sel", &self.cbias_vbg_trim_tst_sel())
                 .field("cbias0_trim_tst_sel", &self.cbias0_trim_tst_sel())
                 .finish()
         }
@@ -1759,8 +1816,180 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cbias1AnaEng {{ cbias0_trim_tst_sel: {=bool:?} }}",
+                "Cbias1AnaEng {{ rfd_cbias_vbg_trim: {=u8:?}, rfd_cbias_ena_atb_curr: {=bool:?}, cbias_curr2_preboost: {=bool:?}, cbias_vbg_trim_tst_sel: {=bool:?}, cbias0_trim_tst_sel: {=bool:?} }}",
+                self.rfd_cbias_vbg_trim(),
+                self.rfd_cbias_ena_atb_curr(),
+                self.cbias_curr2_preboost(),
+                self.cbias_vbg_trim_tst_sel(),
                 self.cbias0_trim_tst_sel()
+            )
+        }
+    }
+    #[doc = "CBIAS1_HW_TRIM_OUT register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Cbias1HwTrimOut(pub u32);
+    impl Cbias1HwTrimOut {
+        #[doc = "VBG current (provided by the HW trimming, automatically loaded on POR)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hw_cbias_vbg_trim(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "VBG current (provided by the HW trimming, automatically loaded on POR)."]
+        #[inline(always)]
+        pub const fn set_hw_cbias_vbg_trim(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        }
+    }
+    impl Default for Cbias1HwTrimOut {
+        #[inline(always)]
+        fn default() -> Cbias1HwTrimOut {
+            Cbias1HwTrimOut(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Cbias1HwTrimOut {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Cbias1HwTrimOut")
+                .field("hw_cbias_vbg_trim", &self.hw_cbias_vbg_trim())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Cbias1HwTrimOut {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Cbias1HwTrimOut {{ hw_cbias_vbg_trim: {=u8:?} }}",
+                self.hw_cbias_vbg_trim()
+            )
+        }
+    }
+    #[doc = "CBIAS_ANA_TEST register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct CbiasAnaTest(pub u32);
+    impl CbiasAnaTest {
+        #[doc = "Selection. 0: default value, 1: forced by this register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cbias_ana_tst_sel(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Selection. 0: default value, 1: forced by this register."]
+        #[inline(always)]
+        pub const fn set_cbias_ana_tst_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Enable core central bias."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_ena_core(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable core central bias."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_ena_core(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "Enable the CBIAS current 1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_sel_curr_1(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable the CBIAS current 1."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_sel_curr_1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Enable the CBIAS current 2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_sel_curr_2(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable the CBIAS current 2."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_sel_curr_2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Disable the noise filter."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_ena_nf_off(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Disable the noise filter."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_ena_nf_off(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "VBG boost enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_ena_vbg_boost(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VBG boost enable."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_ena_vbg_boost(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
+        #[doc = "VBG enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_cbias_ena_vbg(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VBG enable."]
+        #[inline(always)]
+        pub const fn set_rfd_cbias_ena_vbg(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+    }
+    impl Default for CbiasAnaTest {
+        #[inline(always)]
+        fn default() -> CbiasAnaTest {
+            CbiasAnaTest(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for CbiasAnaTest {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("CbiasAnaTest")
+                .field("cbias_ana_tst_sel", &self.cbias_ana_tst_sel())
+                .field("rfd_cbias_ena_core", &self.rfd_cbias_ena_core())
+                .field("rfd_cbias_sel_curr_1", &self.rfd_cbias_sel_curr_1())
+                .field("rfd_cbias_sel_curr_2", &self.rfd_cbias_sel_curr_2())
+                .field("rfd_cbias_ena_nf_off", &self.rfd_cbias_ena_nf_off())
+                .field("rfd_cbias_ena_vbg_boost", &self.rfd_cbias_ena_vbg_boost())
+                .field("rfd_cbias_ena_vbg", &self.rfd_cbias_ena_vbg())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for CbiasAnaTest {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "CbiasAnaTest {{ cbias_ana_tst_sel: {=bool:?}, rfd_cbias_ena_core: {=bool:?}, rfd_cbias_sel_curr_1: {=bool:?}, rfd_cbias_sel_curr_2: {=bool:?}, rfd_cbias_ena_nf_off: {=bool:?}, rfd_cbias_ena_vbg_boost: {=bool:?}, rfd_cbias_ena_vbg: {=bool:?} }}",
+                self.cbias_ana_tst_sel(),
+                self.rfd_cbias_ena_core(),
+                self.rfd_cbias_sel_curr_1(),
+                self.rfd_cbias_sel_curr_2(),
+                self.rfd_cbias_ena_nf_off(),
+                self.rfd_cbias_ena_vbg_boost(),
+                self.rfd_cbias_ena_vbg()
             )
         }
     }
@@ -1769,26 +1998,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr0DigEng(pub u32);
     impl Cr0DigEng {
-        #[doc = "Set the gain of the clock recovery loop before Access Address detection to the value."]
+        #[doc = "Gain of the clock recovery loop after Access Address detection, 2^-(CR_GAIN_AFTER)."]
         #[must_use]
         #[inline(always)]
         pub const fn cr_gain_after(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "Set the gain of the clock recovery loop before Access Address detection to the value."]
+        #[doc = "Gain of the clock recovery loop after Access Address detection, 2^-(CR_GAIN_AFTER)."]
         #[inline(always)]
         pub const fn set_cr_gain_after(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
-        #[doc = "Set the gain of the clock recovery loop before Access Address detection to the value."]
+        #[doc = "Gain of the clock recovery loop before Access Address detection, 2^-(CR_GAIN_BEFORE)."]
         #[must_use]
         #[inline(always)]
         pub const fn cr_gain_before(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "Set the gain of the clock recovery loop before Access Address detection to the value."]
+        #[doc = "Gain of the clock recovery loop before Access Address detection, 2^-(CR_GAIN_BEFORE)."]
         #[inline(always)]
         pub const fn set_cr_gain_before(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
@@ -1998,59 +2227,59 @@ pub mod regs {
             )
         }
     }
-    #[doc = "DEMOD_IQ2_DIG_TST register."]
+    #[doc = "DTB0_DIG_ENG register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct DemodIq2DigTst(pub u32);
-    impl DemodIq2DigTst {
-        #[doc = "Defines the sampling time, when extended configuration is enabled:."]
+    pub struct Dtb0DigEng(pub u32);
+    impl Dtb0DigEng {
+        #[doc = "Enable DTB."]
         #[must_use]
         #[inline(always)]
-        pub const fn extcfg_sampling_time(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+        pub const fn dtb_en(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
         }
-        #[doc = "Defines the sampling time, when extended configuration is enabled:."]
+        #[doc = "Enable DTB."]
         #[inline(always)]
-        pub const fn set_extcfg_sampling_time(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_dtb_en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Defines the trigger/anchor point of the IQ sampling, when extended configuration is enabled:."]
+        #[doc = "DTB configuration."]
         #[must_use]
         #[inline(always)]
-        pub const fn extcfg_trig_selection(&self) -> u8 {
-            let val = (self.0 >> 2usize) & 0x03;
+        pub const fn dtb_cfg(&self) -> u8 {
+            let val = (self.0 >> 1usize) & 0x0f;
             val as u8
         }
-        #[doc = "Defines the trigger/anchor point of the IQ sampling, when extended configuration is enabled:."]
+        #[doc = "DTB configuration."]
         #[inline(always)]
-        pub const fn set_extcfg_trig_selection(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_dtb_cfg(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 1usize)) | (((val as u32) & 0x0f) << 1usize);
         }
     }
-    impl Default for DemodIq2DigTst {
+    impl Default for Dtb0DigEng {
         #[inline(always)]
-        fn default() -> DemodIq2DigTst {
-            DemodIq2DigTst(0)
+        fn default() -> Dtb0DigEng {
+            Dtb0DigEng(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for DemodIq2DigTst {
+    impl core::fmt::Debug for Dtb0DigEng {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("DemodIq2DigTst")
-                .field("extcfg_sampling_time", &self.extcfg_sampling_time())
-                .field("extcfg_trig_selection", &self.extcfg_trig_selection())
+            f.debug_struct("Dtb0DigEng")
+                .field("dtb_en", &self.dtb_en())
+                .field("dtb_cfg", &self.dtb_cfg())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for DemodIq2DigTst {
+    impl defmt::Format for Dtb0DigEng {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "DemodIq2DigTst {{ extcfg_sampling_time: {=u8:?}, extcfg_trig_selection: {=u8:?} }}",
-                self.extcfg_sampling_time(),
-                self.extcfg_trig_selection()
+                "Dtb0DigEng {{ dtb_en: {=bool:?}, dtb_cfg: {=u8:?} }}",
+                self.dtb_en(),
+                self.dtb_cfg()
             )
         }
     }
@@ -2059,14 +2288,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dtb5DigEng(pub u32);
     impl Dtb5DigEng {
-        #[doc = "enable the possibility to control some signals by the other register bits instead of system design:."]
+        #[doc = "Radio FSM control selection. 0: the Radio FSM is controlled by the signals generated by the RRM and sequencer, 1: the Radio FSM is controlled by the bits of this register."]
         #[must_use]
         #[inline(always)]
         pub const fn rxtx_start_sel(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "enable the possibility to control some signals by the other register bits instead of system design:."]
+        #[doc = "Radio FSM control selection. 0: the Radio FSM is controlled by the signals generated by the RRM and sequencer, 1: the Radio FSM is controlled by the bits of this register."]
         #[inline(always)]
         pub const fn set_rxtx_start_sel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -2173,17 +2402,17 @@ signal."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct FsmStatusDigOut(pub u32);
     impl FsmStatusDigOut {
-        #[doc = "RF FSM state:."]
+        #[doc = "RF FSM state."]
         #[must_use]
         #[inline(always)]
-        pub const fn status(&self) -> u8 {
+        pub const fn status(&self) -> super::vals::FsmStatus {
             let val = (self.0 >> 0usize) & 0x1f;
-            val as u8
+            super::vals::FsmStatus::from_bits(val as u8)
         }
-        #[doc = "RF FSM state:."]
+        #[doc = "RF FSM state."]
         #[inline(always)]
-        pub const fn set_status(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        pub const fn set_status(&mut self, val: super::vals::FsmStatus) {
+            self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
         }
         #[doc = "PLL calibration error."]
         #[must_use]
@@ -2218,7 +2447,7 @@ signal."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "FsmStatusDigOut {{ status: {=u8:?}, synth_cal_error: {=bool:?} }}",
+                "FsmStatusDigOut {{ status: {:?}, synth_cal_error: {=bool:?} }}",
                 self.status(),
                 self.synth_cal_error()
             )
@@ -2229,17 +2458,53 @@ signal."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct LdoAnaEng(pub u32);
     impl LdoAnaEng {
-        #[doc = "RF_REG Bypass mode:."]
+        #[doc = "RF_REG level bypass mode (only on STM32WB05/WB09)."]
         #[must_use]
         #[inline(always)]
         pub const fn rfd_rf_reg_bypass(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "RF_REG Bypass mode:."]
+        #[doc = "RF_REG level bypass mode (only on STM32WB05/WB09)."]
         #[inline(always)]
         pub const fn set_rfd_rf_reg_bypass(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "VDD level bypass mode for the LDO_TRANSFO (only on STM32WB05/WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_ldo_transfo_bypass(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDD level bypass mode for the LDO_TRANSFO (only on STM32WB05/WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_rfd_ldo_transfo_bypass(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "VDD level bypass mode for the RXADC LDO (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_ldo_rxadc_bypass(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDD level bypass mode for the RXADC LDO (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_rfd_ldo_rxadc_bypass(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "VDD level bypass mode for the RX/TX LDO (only on STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rfd_ldo_rx_tx_bypass(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDD level bypass mode for the RX/TX LDO (only on STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_rfd_ldo_rx_tx_bypass(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
     impl Default for LdoAnaEng {
@@ -2253,6 +2518,9 @@ signal."]
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("LdoAnaEng")
                 .field("rfd_rf_reg_bypass", &self.rfd_rf_reg_bypass())
+                .field("rfd_ldo_transfo_bypass", &self.rfd_ldo_transfo_bypass())
+                .field("rfd_ldo_rxadc_bypass", &self.rfd_ldo_rxadc_bypass())
+                .field("rfd_ldo_rx_tx_bypass", &self.rfd_ldo_rx_tx_bypass())
                 .finish()
         }
     }
@@ -2261,8 +2529,11 @@ signal."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "LdoAnaEng {{ rfd_rf_reg_bypass: {=bool:?} }}",
-                self.rfd_rf_reg_bypass()
+                "LdoAnaEng {{ rfd_rf_reg_bypass: {=bool:?}, rfd_ldo_transfo_bypass: {=bool:?}, rfd_ldo_rxadc_bypass: {=bool:?}, rfd_ldo_rx_tx_bypass: {=bool:?} }}",
+                self.rfd_rf_reg_bypass(),
+                self.rfd_ldo_transfo_bypass(),
+                self.rfd_ldo_rxadc_bypass(),
+                self.rfd_ldo_rx_tx_bypass()
             )
         }
     }
@@ -2380,6 +2651,208 @@ signal."]
             defmt::write!(f, "LrRssiThrDigEng {{ lr_rssi_thr: {=u8:?} }}", self.lr_rssi_thr())
         }
     }
+    #[doc = "MOD0_DIG_TST register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Mod0DigTst(pub u32);
+    impl Mod0DigTst {
+        #[doc = "Modulator test selection. 0: forced by modulator (normal mode), 1: forced by MODx_DIG_TST register values (test mode)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn mod_dig_test_sel(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Modulator test selection. 0: forced by modulator (normal mode), 1: forced by MODx_DIG_TST register values (test mode)."]
+        #[inline(always)]
+        pub const fn set_mod_dig_test_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Bypass modulation."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pmu_no_modultation(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Bypass modulation."]
+        #[inline(always)]
+        pub const fn set_pmu_no_modultation(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Fraction part, bits 3:0."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn kforce_3_0(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Fraction part, bits 3:0."]
+        #[inline(always)]
+        pub const fn set_kforce_3_0(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
+        }
+    }
+    impl Default for Mod0DigTst {
+        #[inline(always)]
+        fn default() -> Mod0DigTst {
+            Mod0DigTst(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Mod0DigTst {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Mod0DigTst")
+                .field("mod_dig_test_sel", &self.mod_dig_test_sel())
+                .field("pmu_no_modultation", &self.pmu_no_modultation())
+                .field("kforce_3_0", &self.kforce_3_0())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Mod0DigTst {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Mod0DigTst {{ mod_dig_test_sel: {=bool:?}, pmu_no_modultation: {=bool:?}, kforce_3_0: {=u8:?} }}",
+                self.mod_dig_test_sel(),
+                self.pmu_no_modultation(),
+                self.kforce_3_0()
+            )
+        }
+    }
+    #[doc = "MOD1_DIG_TST register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Mod1DigTst(pub u32);
+    impl Mod1DigTst {
+        #[doc = "Fraction part, bits 11:4."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn kforce_11_4(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0xff;
+            val as u8
+        }
+        #[doc = "Fraction part, bits 11:4."]
+        #[inline(always)]
+        pub const fn set_kforce_11_4(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        }
+    }
+    impl Default for Mod1DigTst {
+        #[inline(always)]
+        fn default() -> Mod1DigTst {
+            Mod1DigTst(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Mod1DigTst {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Mod1DigTst")
+                .field("kforce_11_4", &self.kforce_11_4())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Mod1DigTst {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Mod1DigTst {{ kforce_11_4: {=u8:?} }}", self.kforce_11_4())
+        }
+    }
+    #[doc = "MOD2_DIG_TST register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Mod2DigTst(pub u32);
+    impl Mod2DigTst {
+        #[doc = "Fraction part, bits 19:12."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn kforce_19_12(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0xff;
+            val as u8
+        }
+        #[doc = "Fraction part, bits 19:12."]
+        #[inline(always)]
+        pub const fn set_kforce_19_12(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        }
+    }
+    impl Default for Mod2DigTst {
+        #[inline(always)]
+        fn default() -> Mod2DigTst {
+            Mod2DigTst(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Mod2DigTst {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Mod2DigTst")
+                .field("kforce_19_12", &self.kforce_19_12())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Mod2DigTst {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Mod2DigTst {{ kforce_19_12: {=u8:?} }}", self.kforce_19_12())
+        }
+    }
+    #[doc = "MOD3_DIG_TST register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Mod3DigTst(pub u32);
+    impl Mod3DigTst {
+        #[doc = "Integer part."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn aforce(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Integer part."]
+        #[inline(always)]
+        pub const fn set_aforce(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        }
+        #[doc = "Integer part."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn mforce(&self) -> u8 {
+            let val = (self.0 >> 3usize) & 0x1f;
+            val as u8
+        }
+        #[doc = "Integer part."]
+        #[inline(always)]
+        pub const fn set_mforce(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 3usize)) | (((val as u32) & 0x1f) << 3usize);
+        }
+    }
+    impl Default for Mod3DigTst {
+        #[inline(always)]
+        fn default() -> Mod3DigTst {
+            Mod3DigTst(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Mod3DigTst {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Mod3DigTst")
+                .field("aforce", &self.aforce())
+                .field("mforce", &self.mforce())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Mod3DigTst {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Mod3DigTst {{ aforce: {=u8:?}, mforce: {=u8:?} }}",
+                self.aforce(),
+                self.mforce()
+            )
+        }
+    }
     #[doc = "PHYCTRL_DIG_USR register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -2388,14 +2861,14 @@ signal."]
         #[doc = "RXTXPHY selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn rxtxphy(&self) -> u8 {
+        pub const fn rxtxphy(&self) -> super::vals::Rxtxphy {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Rxtxphy::from_bits(val as u8)
         }
         #[doc = "RXTXPHY selection."]
         #[inline(always)]
-        pub const fn set_rxtxphy(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_rxtxphy(&mut self, val: super::vals::Rxtxphy) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
     }
     impl Default for PhyctrlDigUsr {
@@ -2415,7 +2888,7 @@ signal."]
     #[cfg(feature = "defmt")]
     impl defmt::Format for PhyctrlDigUsr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "PhyctrlDigUsr {{ rxtxphy: {=u8:?} }}", self.rxtxphy())
+            defmt::write!(f, "PhyctrlDigUsr {{ rxtxphy: {:?} }}", self.rxtxphy())
         }
     }
     #[doc = "RADIO_FSM_USR register."]
@@ -2423,6 +2896,18 @@ signal."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct RadioFsmUsr(pub u32);
     impl RadioFsmUsr {
+        #[doc = "Tx mode bit, written by the Bluetooth LE sequencer, not used by the hardware (documented only for STM32WB06/WB07)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn txmode(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Tx mode bit, written by the Bluetooth LE sequencer, not used by the hardware (documented only for STM32WB06/WB07)."]
+        #[inline(always)]
+        pub const fn set_txmode(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
         #[doc = "CBP calibration enable bit."]
         #[must_use]
         #[inline(always)]
@@ -2470,6 +2955,7 @@ signal."]
     impl core::fmt::Debug for RadioFsmUsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("RadioFsmUsr")
+                .field("txmode", &self.txmode())
                 .field("en_calib_cbp", &self.en_calib_cbp())
                 .field("en_calib_synth", &self.en_calib_synth())
                 .field("pa_power", &self.pa_power())
@@ -2481,7 +2967,8 @@ signal."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "RadioFsmUsr {{ en_calib_cbp: {=bool:?}, en_calib_synth: {=bool:?}, pa_power: {=u8:?} }}",
+                "RadioFsmUsr {{ txmode: {=bool:?}, en_calib_cbp: {=bool:?}, en_calib_synth: {=bool:?}, pa_power: {=u8:?} }}",
+                self.txmode(),
                 self.en_calib_cbp(),
                 self.en_calib_synth(),
                 self.pa_power()
@@ -2732,14 +3219,14 @@ signal."]
         #[doc = "Define the frequency applied on the PLL during calibration phase."]
         #[must_use]
         #[inline(always)]
-        pub const fn synth_if_freq_cal(&self) -> u8 {
+        pub const fn synth_if_freq_cal(&self) -> super::vals::SynthIfFreqCal {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::SynthIfFreqCal::from_bits(val as u8)
         }
         #[doc = "Define the frequency applied on the PLL during calibration phase."]
         #[inline(always)]
-        pub const fn set_synth_if_freq_cal(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_synth_if_freq_cal(&mut self, val: super::vals::SynthIfFreqCal) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
     }
     impl Default for Synthcal0DigEng {
@@ -2762,7 +3249,7 @@ signal."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Synthcal0DigEng {{ synthcal_debug_bus_sel: {=u8:?}, synth_if_freq_cal: {=u8:?} }}",
+                "Synthcal0DigEng {{ synthcal_debug_bus_sel: {=u8:?}, synth_if_freq_cal: {:?} }}",
                 self.synthcal_debug_bus_sel(),
                 self.synth_if_freq_cal()
             )
@@ -2899,14 +3386,14 @@ signal."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Synthcal3DigOut(pub u32);
     impl Synthcal3DigOut {
-        #[doc = "Calibration debug bus."]
+        #[doc = "Calibration debug bus (only bits 3:0 on STM32WB06/WB07)."]
         #[must_use]
         #[inline(always)]
         pub const fn synthcal_debug_bus(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Calibration debug bus."]
+        #[doc = "Calibration debug bus (only bits 3:0 on STM32WB06/WB07)."]
         #[inline(always)]
         pub const fn set_synthcal_debug_bus(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -3037,17 +3524,17 @@ signal."]
         pub const fn set_vit_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "spare."]
+        #[doc = "Preamble detection mode selection (only on STM32WB06/WB07)."]
         #[must_use]
         #[inline(always)]
-        pub const fn spare(&self) -> u8 {
-            let val = (self.0 >> 2usize) & 0x3f;
-            val as u8
+        pub const fn pd_detect_mode(&self) -> super::vals::PdDetectMode {
+            let val = (self.0 >> 1usize) & 0x01;
+            super::vals::PdDetectMode::from_bits(val as u8)
         }
-        #[doc = "spare."]
+        #[doc = "Preamble detection mode selection (only on STM32WB06/WB07)."]
         #[inline(always)]
-        pub const fn set_spare(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 2usize)) | (((val as u32) & 0x3f) << 2usize);
+        pub const fn set_pd_detect_mode(&mut self, val: super::vals::PdDetectMode) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
     }
     impl Default for VitConfDigEng {
@@ -3061,7 +3548,7 @@ signal."]
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("VitConfDigEng")
                 .field("vit_en", &self.vit_en())
-                .field("spare", &self.spare())
+                .field("pd_detect_mode", &self.pd_detect_mode())
                 .finish()
         }
     }
@@ -3070,10 +3557,275 @@ signal."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "VitConfDigEng {{ vit_en: {=bool:?}, spare: {=u8:?} }}",
+                "VitConfDigEng {{ vit_en: {=bool:?}, pd_detect_mode: {:?} }}",
                 self.vit_en(),
-                self.spare()
+                self.pd_detect_mode()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum AttAnt {
+        #[doc = "0 dB (no attenuation)."]
+        Db0 = 0x0,
+        #[doc = "-6 dB."]
+        DbMinus6 = 0x01,
+        #[doc = "-12 dB."]
+        DbMinus12 = 0x02,
+        #[doc = "-18 dB."]
+        DbMinus18 = 0x03,
+    }
+    impl AttAnt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> AttAnt {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for AttAnt {
+        #[inline(always)]
+        fn from(val: u8) -> AttAnt {
+            AttAnt::from_bits(val)
+        }
+    }
+    impl From<AttAnt> for u8 {
+        #[inline(always)]
+        fn from(val: AttAnt) -> u8 {
+            AttAnt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum AttIf {
+        #[doc = "0 dB (no attenuation)."]
+        Db0 = 0x0,
+        #[doc = "-6 dB."]
+        DbMinus6 = 0x01,
+        #[doc = "-12 dB."]
+        DbMinus12 = 0x02,
+        #[doc = "-18 dB."]
+        DbMinus18 = 0x03,
+        #[doc = "-24 dB."]
+        DbMinus24 = 0x04,
+        #[doc = "-30 dB."]
+        DbMinus30 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl AttIf {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> AttIf {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for AttIf {
+        #[inline(always)]
+        fn from(val: u8) -> AttIf {
+            AttIf::from_bits(val)
+        }
+    }
+    impl From<AttIf> for u8 {
+        #[inline(always)]
+        fn from(val: AttIf) -> u8 {
+            AttIf::to_bits(val)
+        }
+    }
+    #[doc = "RF FSM state."]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum FsmStatus {
+        #[doc = "IDLE."]
+        Idle = 0x0,
+        #[doc = "ACTIVE1."]
+        Active1 = 0x01,
+        #[doc = "ENA_RF_REG (VBG_BOOST on STM32WB06/WB07)."]
+        EnaRfReg = 0x02,
+        #[doc = "ENA_CURR."]
+        EnaCurr = 0x03,
+        #[doc = "ACTIVE2."]
+        Active2 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+        #[doc = "ENA_TRANSFO_LDO (ENA_LDO on STM32WB06/WB07)."]
+        EnaTransfoLdo = 0x10,
+        #[doc = "SYNTH_SETUP."]
+        SynthSetup = 0x11,
+        #[doc = "CALIB10."]
+        Calib10 = 0x12,
+        #[doc = "CALIB01."]
+        Calib01 = 0x13,
+        #[doc = "CALIB11."]
+        Calib11 = 0x14,
+        #[doc = "LOCKRXTX."]
+        Lockrxtx = 0x15,
+        _RESERVED_16 = 0x16,
+        _RESERVED_17 = 0x17,
+        #[doc = "EN_RX."]
+        EnRx = 0x18,
+        #[doc = "EN_PA."]
+        EnPa = 0x19,
+        #[doc = "RX."]
+        Rx = 0x1a,
+        #[doc = "RX_802_RESET (not on STM32WB09)."]
+        Rx802Reset = 0x1b,
+        #[doc = "TX."]
+        Tx = 0x1c,
+        _RESERVED_1d = 0x1d,
+        #[doc = "PA_DWN_ANA."]
+        PaDwnAna = 0x1e,
+        _RESERVED_1f = 0x1f,
+    }
+    impl FsmStatus {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> FsmStatus {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for FsmStatus {
+        #[inline(always)]
+        fn from(val: u8) -> FsmStatus {
+            FsmStatus::from_bits(val)
+        }
+    }
+    impl From<FsmStatus> for u8 {
+        #[inline(always)]
+        fn from(val: FsmStatus) -> u8 {
+            FsmStatus::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PdDetectMode {
+        #[doc = "Preamble detection by peak repetition."]
+        PeakRepetition = 0x0,
+        #[doc = "Preamble detection by RSSI."]
+        Rssi = 0x01,
+    }
+    impl PdDetectMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PdDetectMode {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for PdDetectMode {
+        #[inline(always)]
+        fn from(val: u8) -> PdDetectMode {
+            PdDetectMode::from_bits(val)
+        }
+    }
+    impl From<PdDetectMode> for u8 {
+        #[inline(always)]
+        fn from(val: PdDetectMode) -> u8 {
+            PdDetectMode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rxtxphy {
+        #[doc = "Uncoded PHY 1 Mb/s."]
+        Uncoded1m = 0x0,
+        #[doc = "Uncoded PHY 2 Mb/s."]
+        Uncoded2m = 0x01,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+        #[doc = "Coded PHY S=8 1 Mb/s."]
+        CodedS8 = 0x04,
+        _RESERVED_5 = 0x05,
+        #[doc = "Coded PHY S=2 1 Mb/s."]
+        CodedS2 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Rxtxphy {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rxtxphy {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rxtxphy {
+        #[inline(always)]
+        fn from(val: u8) -> Rxtxphy {
+            Rxtxphy::from_bits(val)
+        }
+    }
+    impl From<Rxtxphy> for u8 {
+        #[inline(always)]
+        fn from(val: Rxtxphy) -> u8 {
+            Rxtxphy::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum SynthIfFreqCal {
+        #[doc = "Calibration is done between RX and TX frequencies (at freq_channel - 0.8 MHz)."]
+        MidRxTx = 0x0,
+        #[doc = "Calibration is done at TX frequency (at freq_channel)."]
+        Tx = 0x01,
+        #[doc = "Calibration is done at RX frequency (at freq_channel - 1.6 MHz)."]
+        Rx = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl SynthIfFreqCal {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> SynthIfFreqCal {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for SynthIfFreqCal {
+        #[inline(always)]
+        fn from(val: u8) -> SynthIfFreqCal {
+            SynthIfFreqCal::from_bits(val)
+        }
+    }
+    impl From<SynthIfFreqCal> for u8 {
+        #[inline(always)]
+        fn from(val: SynthIfFreqCal) -> u8 {
+            SynthIfFreqCal::to_bits(val)
         }
     }
 }

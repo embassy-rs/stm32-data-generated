@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hra",
-                description: Some("digest registers."),
+                description: Some("aliased digest registers."),
                 array: Some(Array::Regular(RegularArray { len: 5, stride: 4 })),
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -85,8 +85,10 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hr",
-                description: Some("HASH digest register."),
-                array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
+                description: Some(
+                    "HASH digest registers. HR16 to HR41 only exist on the SHA-3 capable parts (STM32H543/553, STM32H5E4/5E5/5F4/5F5); the other parts have HR0 to HR15.",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 42, stride: 4 })),
                 byte_offset: 0x310,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
@@ -125,7 +127,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Datatype"),
                 },
                 Field {
                     name: "mode",
@@ -133,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mode"),
                 },
                 Field {
                     name: "nbw",
@@ -173,7 +175,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Algo"),
                 },
             ],
         },
@@ -241,9 +243,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nbwp",
-                    description: Some("Number of words already pushed."),
+                    description: Some(
+                        "Number of words already pushed. Bit 14 (NBWP[5]) only exists on the SHA-3 capable parts (STM32H543/553, STM32H5E4/5E5/5F4/5F5).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 5,
+                    bit_size: 6,
                     array: None,
                     enumm: None,
                 },
@@ -257,9 +261,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nbwe",
-                    description: Some("Number of words expected."),
+                    description: Some(
+                        "Number of words expected. Bit 21 (NBWE[5]) only exists on the SHA-3 capable parts (STM32H543/553, STM32H5E4/5E5/5F4/5F5).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 5,
+                    bit_size: 6,
                     array: None,
                     enumm: None,
                 },
@@ -290,5 +296,122 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Algo",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Sha1",
+                    description: Some("SHA-1."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sha224",
+                    description: Some("SHA2-224."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Sha256",
+                    description: Some("SHA2-256."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Sha384",
+                    description: Some("SHA2-384."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Sha3_224",
+                    description: Some("SHA3-224 (only on STM32H543/553 and STM32H5E4/5E5/5F4/5F5)."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Sha3_256",
+                    description: Some("SHA3-256 (only on STM32H543/553 and STM32H5E4/5E5/5F4/5F5)."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Sha3_384",
+                    description: Some("SHA3-384 (only on STM32H543/553 and STM32H5E4/5E5/5F4/5F5)."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Sha3_512",
+                    description: Some("SHA3-512 (only on STM32H543/553 and STM32H5E4/5E5/5F4/5F5)."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Sha512",
+                    description: Some("SHA2-512."),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Sha512_224",
+                    description: Some("SHA2-512/224."),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Sha512_256",
+                    description: Some("SHA2-512/256."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Shake128",
+                    description: Some("SHAKE128 (only on STM32H543/553 and STM32H5E4/5E5/5F4/5F5)."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Shake256",
+                    description: Some("SHAKE256 (only on STM32H543/553 and STM32H5E4/5E5/5F4/5F5)."),
+                    value: 9,
+                },
+            ],
+        },
+        Enum {
+            name: "Datatype",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bit",
+                    description: Some("Bit swapping (bit-string data)."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Byte",
+                    description: Some("Byte swapping (8-bit data)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "HalfWord",
+                    description: Some("Half-word swapping (16-bit data)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No swapping (32-bit data)."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Mode",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Hash",
+                    description: Some("Hash mode."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Hmac",
+                    description: Some("HMAC mode."),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

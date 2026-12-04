@@ -19,7 +19,7 @@ impl Uid {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Factory programmed 96-bit unique device identifier word 0"]
+    #[doc = "Factory programmed 96-bit unique device identifier (3 words)"]
     #[inline(always)]
     pub const fn uid(self, n: usize) -> crate::common::Reg<u32, crate::common::R> {
         assert!(n < 3usize);

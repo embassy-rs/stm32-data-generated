@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "csr",
-                description: Some("Common status register"),
+                description: Some("Common status register. Not present on STM32H72x/H73x ADC3_COMMON."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -56,7 +56,9 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("Common control register"),
+            description: Some(
+                "Common control register. On STM32H72x/H73x ADC3_COMMON only CKMODE, PRESC, VREFEN, TSEN and VBATEN exist.",
+            ),
             bit_size: 32,
             fields: &[
                 Field {
@@ -85,7 +87,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ckmode",
-                    description: Some("ADC clock mode"),
+                    description: Some("ADC clock mode (not on STM32U5/U3/C5/N6/G5/H7P)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
@@ -93,7 +95,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "presc",
-                    description: Some("ADC prescaler (asynchronous clock only)"),
+                    description: Some("ADC prescaler (asynchronous clock only). Not on STM32U3/C5/N6/G5/H7P."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 4,
                     array: None,
@@ -101,7 +103,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefen",
-                    description: Some("VREFINT enable"),
+                    description: Some("VREFINT enable. Not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -109,7 +111,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsen",
-                    description: Some("Temperature sensor enable"),
+                    description: Some(
+                        "Temperature sensor enable (VSENSESEL in RM0456). Not on STM32N6, and not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -117,7 +121,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbaten",
-                    description: Some("VBAT enable"),
+                    description: Some(
+                        "VBAT enable. Not on STM32C5/G5, and not in ADC12_COMMON of STM32H72x/H73x (only in ADC3_COMMON).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -235,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "jqovf_mst",
-                    description: Some("Injected context queue overflow flag of the master ADC"),
+                    description: Some("Injected context queue overflow flag of the master ADC (not on STM32U5/C5/N6)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -243,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ldordy_mst",
-                    description: Some("Voltage regulator ready flag of the master ADC"),
+                    description: Some("Voltage regulator ready flag of the master ADC (STM32U5/U3/C5/G5/H7P only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -315,7 +321,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "jqovf_slv",
-                    description: Some("Injected context queue overflow flag of the slave ADC"),
+                    description: Some("Injected context queue overflow flag of the slave ADC (not on STM32U5/C5/N6)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -323,7 +329,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ldordy_slv",
-                    description: Some("Voltage regulator ready flag of the slave ADC"),
+                    description: Some("Voltage regulator ready flag of the slave ADC (STM32U5/U3/C5/G5/H7P only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -345,17 +351,17 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "SyncDiv1",
-                    description: Some("Synchronous clock (HCLK/1)"),
+                    description: Some("Synchronous clock (adc_sclk/1)"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "SyncDiv2",
-                    description: Some("Synchronous clock (HCLK/2)"),
+                    description: Some("Synchronous clock (adc_sclk/2)"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "SyncDiv4",
-                    description: Some("Synchronous clock (HCLK/4)"),
+                    description: Some("Synchronous clock (adc_sclk/4)"),
                     value: 3,
                 },
             ],
@@ -367,12 +373,14 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Format32to10",
-                    description: Some("CDR formatted for 32-bit down to 10-bit resolution"),
+                    description: Some(
+                        "CDR formatted for 32-bit down to 10-bit resolution (data width over 8 bits; CDR2 used when wider than 16 bits)",
+                    ),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Format8",
-                    description: Some("CDR formatted for 8-bit data"),
+                    description: Some("CDR formatted for 8-bit data (data width of 8 bits or less)"),
                     value: 3,
                 },
                 EnumVariant {

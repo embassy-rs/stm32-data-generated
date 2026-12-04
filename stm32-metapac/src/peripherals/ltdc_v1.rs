@@ -161,7 +161,8 @@ impl Ltdc {
     pub const fn cdsr(self) -> crate::common::Reg<regs::Cdsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "Cluster LAYER%s, containing L?CR, L?WHPCR, L?WVPCR, L?CKCR, L?PFCR, L?CACR, L?DCCR, L?BFCR, L?CFBAR, L?CFBLR, L?CFBLNR, L?CLUTWR"]
+    #[doc = "Cluster LAYER%s, containing L?CR, L?WHPCR, L?WVPCR, L?CKCR, L?PFCR, L?CACR, L?DCCR, L?BFCR, L?CFBAR, L?CFBLR, L?CFBLNR, L?CLUTWR. LAYER\\[1\\]
+is not available on STM32L4P5/Q5 (single layer)."]
     #[inline(always)]
     pub const fn layer(self, n: usize) -> Layer {
         assert!(n < 2usize);
@@ -1166,50 +1167,50 @@ pub mod regs {
         #[doc = "Clears the Line Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn clif(&self) -> super::vals::Clif {
+        pub const fn clif(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Clif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clears the Line Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_clif(&mut self, val: super::vals::Clif) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_clif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Clears the FIFO Underrun Interrupt flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cfuif(&self) -> super::vals::Cfuif {
+        pub const fn cfuif(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Cfuif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clears the FIFO Underrun Interrupt flag"]
         #[inline(always)]
-        pub const fn set_cfuif(&mut self, val: super::vals::Cfuif) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_cfuif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Clears the Transfer Error Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cterrif(&self) -> super::vals::Cterrif {
+        pub const fn cterrif(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Cterrif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clears the Transfer Error Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_cterrif(&mut self, val: super::vals::Cterrif) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_cterrif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Clears Register Reload Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn crrif(&self) -> super::vals::Crrif {
+        pub const fn crrif(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Crrif::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clears Register Reload Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_crrif(&mut self, val: super::vals::Crrif) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_crrif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
     impl Default for Icr {
@@ -1234,7 +1235,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icr {{ clif: {:?}, cfuif: {:?}, cterrif: {:?}, crrif: {:?} }}",
+                "Icr {{ clif: {=bool:?}, cfuif: {=bool:?}, cterrif: {=bool:?}, crrif: {=bool:?} }}",
                 self.clif(),
                 self.cfuif(),
                 self.cterrif(),
@@ -1490,26 +1491,26 @@ pub mod regs {
         #[doc = "Immediate Reload"]
         #[must_use]
         #[inline(always)]
-        pub const fn imr(&self) -> super::vals::Imr {
+        pub const fn imr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Imr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Immediate Reload"]
         #[inline(always)]
-        pub const fn set_imr(&mut self, val: super::vals::Imr) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_imr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Vertical Blanking Reload"]
         #[must_use]
         #[inline(always)]
-        pub const fn vbr(&self) -> super::vals::Vbr {
+        pub const fn vbr(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Vbr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Vertical Blanking Reload"]
         #[inline(always)]
-        pub const fn set_vbr(&mut self, val: super::vals::Vbr) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_vbr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
     }
     impl Default for Srcr {
@@ -1530,7 +1531,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Srcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Srcr {{ imr: {:?}, vbr: {:?} }}", self.imr(), self.vbr())
+            defmt::write!(f, "Srcr {{ imr: {=bool:?}, vbr: {=bool:?} }}", self.imr(), self.vbr())
         }
     }
     #[doc = "Synchronization Size Configuration Register"]
@@ -1834,130 +1835,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cfuif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clears the FUIF flag in the ISR register"]
-        Clear = 0x01,
-    }
-    impl Cfuif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cfuif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cfuif {
-        #[inline(always)]
-        fn from(val: u8) -> Cfuif {
-            Cfuif::from_bits(val)
-        }
-    }
-    impl From<Cfuif> for u8 {
-        #[inline(always)]
-        fn from(val: Cfuif) -> u8 {
-            Cfuif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Clif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clears the LIF flag in the ISR register"]
-        Clear = 0x01,
-    }
-    impl Clif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Clif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Clif {
-        #[inline(always)]
-        fn from(val: u8) -> Clif {
-            Clif::from_bits(val)
-        }
-    }
-    impl From<Clif> for u8 {
-        #[inline(always)]
-        fn from(val: Clif) -> u8 {
-            Clif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Crrif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clears the RRIF flag in the ISR register"]
-        Clear = 0x01,
-    }
-    impl Crrif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Crrif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Crrif {
-        #[inline(always)]
-        fn from(val: u8) -> Crrif {
-            Crrif::from_bits(val)
-        }
-    }
-    impl From<Crrif> for u8 {
-        #[inline(always)]
-        fn from(val: Crrif) -> u8 {
-            Crrif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cterrif {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clears the TERRIF flag in the ISR register"]
-        Clear = 0x01,
-    }
-    impl Cterrif {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cterrif {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cterrif {
-        #[inline(always)]
-        fn from(val: u8) -> Cterrif {
-            Cterrif::from_bits(val)
-        }
-    }
-    impl From<Cterrif> for u8 {
-        #[inline(always)]
-        fn from(val: Cterrif) -> u8 {
-            Cterrif::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Depol {
         #[doc = "Data enable polarity is active low"]
         ActiveLow = 0x0,
@@ -2016,38 +1893,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Hspol) -> u8 {
             Hspol::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Imr {
-        #[doc = "This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)"]
-        NoEffect = 0x0,
-        #[doc = "The shadow registers are reloaded immediately. This bit is set by software and cleared only by hardware after reload"]
-        Reload = 0x01,
-    }
-    impl Imr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Imr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Imr {
-        #[inline(always)]
-        fn from(val: u8) -> Imr {
-            Imr::from_bits(val)
-        }
-    }
-    impl From<Imr> for u8 {
-        #[inline(always)]
-        fn from(val: Imr) -> u8 {
-            Imr::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2124,38 +1969,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pf) -> u8 {
             Pf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vbr {
-        #[doc = "This bit is set by software and cleared only by hardware after reload (it cannot be cleared through register write once it is set)"]
-        NoEffect = 0x0,
-        #[doc = "The shadow registers are reloaded during the vertical blanking period (at the beginning of the first line after the active display area)."]
-        Reload = 0x01,
-    }
-    impl Vbr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vbr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vbr {
-        #[inline(always)]
-        fn from(val: u8) -> Vbr {
-            Vbr::from_bits(val)
-        }
-    }
-    impl From<Vbr> for u8 {
-        #[inline(always)]
-        fn from(val: Vbr) -> u8 {
-            Vbr::to_bits(val)
         }
     }
     #[repr(u8)]

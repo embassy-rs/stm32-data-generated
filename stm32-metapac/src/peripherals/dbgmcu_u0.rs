@@ -21,7 +21,7 @@ impl Dbgmcu {
     }
     #[doc = "DBGMCU device ID code register."]
     #[inline(always)]
-    pub const fn idcode(self) -> crate::common::Reg<regs::Idcode, crate::common::RW> {
+    pub const fn idcode(self) -> crate::common::Reg<regs::Idcode, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "DBGMCU configuration register."]
@@ -41,62 +41,67 @@ impl Dbgmcu {
     }
     #[doc = "DBGMCU status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xfcusize) as _) }
     }
     #[doc = "DBGMCU debug authentication mailbox host register."]
     #[inline(always)]
-    pub const fn dbg_auth_host(self) -> crate::common::Reg<regs::DbgAuthHost, crate::common::RW> {
+    pub const fn auth_host(self) -> crate::common::Reg<regs::AuthHost, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
     }
     #[doc = "DBGMCU debug authentication mailbox device register."]
     #[inline(always)]
-    pub const fn dbg_auth_device(self) -> crate::common::Reg<regs::DbgAuthDevice, crate::common::RW> {
+    pub const fn auth_device(self) -> crate::common::Reg<regs::AuthDevice, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize) as _) }
+    }
+    #[doc = "DBGMCU debug authentication mailbox acknowledge register."]
+    #[inline(always)]
+    pub const fn auth_ack(self) -> crate::common::Reg<regs::AuthAck, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0108usize) as _) }
     }
     #[doc = "DBGMCU CoreSight peripheral identity register 4."]
     #[inline(always)]
-    pub const fn pidr4(self) -> crate::common::Reg<regs::Pidr4, crate::common::RW> {
+    pub const fn pidr4(self) -> crate::common::Reg<regs::Pidr4, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fd0usize) as _) }
     }
     #[doc = "DBGMCU CoreSight peripheral identity register 0."]
     #[inline(always)]
-    pub const fn pidr0(self) -> crate::common::Reg<regs::Pidr0, crate::common::RW> {
+    pub const fn pidr0(self) -> crate::common::Reg<regs::Pidr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fe0usize) as _) }
     }
     #[doc = "DBGMCU CoreSight peripheral identity register 1."]
     #[inline(always)]
-    pub const fn pidr1(self) -> crate::common::Reg<regs::Pidr1, crate::common::RW> {
+    pub const fn pidr1(self) -> crate::common::Reg<regs::Pidr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fe4usize) as _) }
     }
     #[doc = "DBGMCU CoreSight peripheral identity register 2."]
     #[inline(always)]
-    pub const fn pidr2(self) -> crate::common::Reg<regs::Pidr2, crate::common::RW> {
+    pub const fn pidr2(self) -> crate::common::Reg<regs::Pidr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fe8usize) as _) }
     }
     #[doc = "DBGMCU CoreSight peripheral identity register 3."]
     #[inline(always)]
-    pub const fn pidr3(self) -> crate::common::Reg<regs::Pidr3, crate::common::RW> {
+    pub const fn pidr3(self) -> crate::common::Reg<regs::Pidr3, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fecusize) as _) }
     }
     #[doc = "DBGMCU CoreSight component identity register 0."]
     #[inline(always)]
-    pub const fn cidr0(self) -> crate::common::Reg<regs::Cidr0, crate::common::RW> {
+    pub const fn cidr0(self) -> crate::common::Reg<regs::Cidr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ff0usize) as _) }
     }
     #[doc = "DBGMCU CoreSight component identity register 1."]
     #[inline(always)]
-    pub const fn cidr1(self) -> crate::common::Reg<regs::Cidr1, crate::common::RW> {
+    pub const fn cidr1(self) -> crate::common::Reg<regs::Cidr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ff4usize) as _) }
     }
     #[doc = "DBGMCU CoreSight component identity register 2."]
     #[inline(always)]
-    pub const fn cidr2(self) -> crate::common::Reg<regs::Cidr2, crate::common::RW> {
+    pub const fn cidr2(self) -> crate::common::Reg<regs::Cidr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ff8usize) as _) }
     }
     #[doc = "DBGMCU CoreSight component identity register 3."]
     #[inline(always)]
-    pub const fn cidr3(self) -> crate::common::Reg<regs::Cidr3, crate::common::RW> {
+    pub const fn cidr3(self) -> crate::common::Reg<regs::Cidr3, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ffcusize) as _) }
     }
 }
@@ -109,109 +114,109 @@ pub mod regs {
         #[doc = "TIM2 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim2_stop(&self) -> bool {
+        pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "TIM2 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim2_stop(&mut self, val: bool) {
+        pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "TIM3 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim3_stop(&self) -> bool {
+        pub const fn tim3(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "TIM3 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim3_stop(&mut self, val: bool) {
+        pub const fn set_tim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "TIM6 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim6_stop(&self) -> bool {
+        pub const fn tim6(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "TIM6 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim6_stop(&mut self, val: bool) {
+        pub const fn set_tim6(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "TIM7 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim7_stop(&self) -> bool {
+        pub const fn tim7(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "TIM7 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim7_stop(&mut self, val: bool) {
+        pub const fn set_tim7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "RTC stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_rtc_stop(&self) -> bool {
+        pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "RTC stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_rtc_stop(&mut self, val: bool) {
+        pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "WWDG stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_wwdg_stop(&self) -> bool {
+        pub const fn wwdg(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "WWDG stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_wwdg_stop(&mut self, val: bool) {
+        pub const fn set_wwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "IWDG stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_iwdg_stop(&self) -> bool {
+        pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
         #[doc = "IWDG stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_iwdg_stop(&mut self, val: bool) {
+        pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "LPTIM2 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_lptim2_stop(&self) -> bool {
+        pub const fn lptim2(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
         #[doc = "LPTIM2 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_lptim2_stop(&mut self, val: bool) {
+        pub const fn set_lptim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "LPTIM1 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_lptim1_stop(&self) -> bool {
+        pub const fn lptim1(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
         #[doc = "LPTIM1 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_lptim1_stop(&mut self, val: bool) {
+        pub const fn set_lptim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -225,15 +230,15 @@ pub mod regs {
     impl core::fmt::Debug for Apb1fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb1fzr")
-                .field("dbg_tim2_stop", &self.dbg_tim2_stop())
-                .field("dbg_tim3_stop", &self.dbg_tim3_stop())
-                .field("dbg_tim6_stop", &self.dbg_tim6_stop())
-                .field("dbg_tim7_stop", &self.dbg_tim7_stop())
-                .field("dbg_rtc_stop", &self.dbg_rtc_stop())
-                .field("dbg_wwdg_stop", &self.dbg_wwdg_stop())
-                .field("dbg_iwdg_stop", &self.dbg_iwdg_stop())
-                .field("dbg_lptim2_stop", &self.dbg_lptim2_stop())
-                .field("dbg_lptim1_stop", &self.dbg_lptim1_stop())
+                .field("tim2", &self.tim2())
+                .field("tim3", &self.tim3())
+                .field("tim6", &self.tim6())
+                .field("tim7", &self.tim7())
+                .field("rtc", &self.rtc())
+                .field("wwdg", &self.wwdg())
+                .field("iwdg", &self.iwdg())
+                .field("lptim2", &self.lptim2())
+                .field("lptim1", &self.lptim1())
                 .finish()
         }
     }
@@ -242,16 +247,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1fzr {{ dbg_tim2_stop: {=bool:?}, dbg_tim3_stop: {=bool:?}, dbg_tim6_stop: {=bool:?}, dbg_tim7_stop: {=bool:?}, dbg_rtc_stop: {=bool:?}, dbg_wwdg_stop: {=bool:?}, dbg_iwdg_stop: {=bool:?}, dbg_lptim2_stop: {=bool:?}, dbg_lptim1_stop: {=bool:?} }}",
-                self.dbg_tim2_stop(),
-                self.dbg_tim3_stop(),
-                self.dbg_tim6_stop(),
-                self.dbg_tim7_stop(),
-                self.dbg_rtc_stop(),
-                self.dbg_wwdg_stop(),
-                self.dbg_iwdg_stop(),
-                self.dbg_lptim2_stop(),
-                self.dbg_lptim1_stop()
+                "Apb1fzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, lptim2: {=bool:?}, lptim1: {=bool:?} }}",
+                self.tim2(),
+                self.tim3(),
+                self.tim6(),
+                self.tim7(),
+                self.rtc(),
+                self.wwdg(),
+                self.iwdg(),
+                self.lptim2(),
+                self.lptim1()
             )
         }
     }
@@ -263,49 +268,49 @@ pub mod regs {
         #[doc = "TIM1 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim1_stop(&self) -> bool {
+        pub const fn tim1(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "TIM1 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim1_stop(&mut self, val: bool) {
+        pub const fn set_tim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "TIM15 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim15_stop(&self) -> bool {
+        pub const fn tim15(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
         #[doc = "TIM15 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim15_stop(&mut self, val: bool) {
+        pub const fn set_tim15(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "TIM16 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim16_stop(&self) -> bool {
+        pub const fn tim16(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "TIM16 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_tim16_stop(&mut self, val: bool) {
+        pub const fn set_tim16(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "LPTIM3 stop in debug."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_lptim3_stop(&self) -> bool {
+        pub const fn lptim3(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
         #[doc = "LPTIM3 stop in debug."]
         #[inline(always)]
-        pub const fn set_dbg_lptim3_stop(&mut self, val: bool) {
+        pub const fn set_lptim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
     }
@@ -319,10 +324,10 @@ pub mod regs {
     impl core::fmt::Debug for Apb2fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb2fzr")
-                .field("dbg_tim1_stop", &self.dbg_tim1_stop())
-                .field("dbg_tim15_stop", &self.dbg_tim15_stop())
-                .field("dbg_tim16_stop", &self.dbg_tim16_stop())
-                .field("dbg_lptim3_stop", &self.dbg_lptim3_stop())
+                .field("tim1", &self.tim1())
+                .field("tim15", &self.tim15())
+                .field("tim16", &self.tim16())
+                .field("lptim3", &self.lptim3())
                 .finish()
         }
     }
@@ -331,12 +336,140 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb2fzr {{ dbg_tim1_stop: {=bool:?}, dbg_tim15_stop: {=bool:?}, dbg_tim16_stop: {=bool:?}, dbg_lptim3_stop: {=bool:?} }}",
-                self.dbg_tim1_stop(),
-                self.dbg_tim15_stop(),
-                self.dbg_tim16_stop(),
-                self.dbg_lptim3_stop()
+                "Apb2fzr {{ tim1: {=bool:?}, tim15: {=bool:?}, tim16: {=bool:?}, lptim3: {=bool:?} }}",
+                self.tim1(),
+                self.tim15(),
+                self.tim16(),
+                self.lptim3()
             )
+        }
+    }
+    #[doc = "DBGMCU debug authentication mailbox acknowledge register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthAck(pub u32);
+    impl AuthAck {
+        #[doc = "Access status to DBG_AUTH_HOST register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn host_ack(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Access status to DBG_AUTH_HOST register."]
+        #[inline(always)]
+        pub const fn set_host_ack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Access status to DBG_AUTH_DEVICE register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dev_ack(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Access status to DBG_AUTH_DEVICE register."]
+        #[inline(always)]
+        pub const fn set_dev_ack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+    }
+    impl Default for AuthAck {
+        #[inline(always)]
+        fn default() -> AuthAck {
+            AuthAck(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthAck {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthAck")
+                .field("host_ack", &self.host_ack())
+                .field("dev_ack", &self.dev_ack())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthAck {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "AuthAck {{ host_ack: {=bool:?}, dev_ack: {=bool:?} }}",
+                self.host_ack(),
+                self.dev_ack()
+            )
+        }
+    }
+    #[doc = "DBGMCU debug authentication mailbox device register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthDevice(pub u32);
+    impl AuthDevice {
+        #[doc = "Device to debug host mailbox message. During debug authentication the device communicates with the debug host via this register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn message(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Device to debug host mailbox message. During debug authentication the device communicates with the debug host via this register."]
+        #[inline(always)]
+        pub const fn set_message(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for AuthDevice {
+        #[inline(always)]
+        fn default() -> AuthDevice {
+            AuthDevice(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthDevice {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthDevice").field("message", &self.message()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthDevice {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "AuthDevice {{ message: {=u32:?} }}", self.message())
+        }
+    }
+    #[doc = "DBGMCU debug authentication mailbox host register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthHost(pub u32);
+    impl AuthHost {
+        #[doc = "Debug host to device mailbox message. During debug authentication the debug host communicates with the device via this register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn message(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Debug host to device mailbox message. During debug authentication the debug host communicates with the device via this register."]
+        #[inline(always)]
+        pub const fn set_message(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for AuthHost {
+        #[inline(always)]
+        fn default() -> AuthHost {
+            AuthHost(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthHost {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthHost").field("message", &self.message()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthHost {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "AuthHost {{ message: {=u32:?} }}", self.message())
         }
     }
     #[doc = "DBGMCU CoreSight component identity register 0."]
@@ -559,80 +692,6 @@ pub mod regs {
                 self.dbg_stop(),
                 self.dbg_standby()
             )
-        }
-    }
-    #[doc = "DBGMCU debug authentication mailbox device register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct DbgAuthDevice(pub u32);
-    impl DbgAuthDevice {
-        #[doc = "Device to debug host mailbox message. During debug authentication the device communicates with the debug host via this register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn message(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Device to debug host mailbox message. During debug authentication the device communicates with the debug host via this register."]
-        #[inline(always)]
-        pub const fn set_message(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for DbgAuthDevice {
-        #[inline(always)]
-        fn default() -> DbgAuthDevice {
-            DbgAuthDevice(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for DbgAuthDevice {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("DbgAuthDevice")
-                .field("message", &self.message())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for DbgAuthDevice {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "DbgAuthDevice {{ message: {=u32:?} }}", self.message())
-        }
-    }
-    #[doc = "DBGMCU debug authentication mailbox host register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct DbgAuthHost(pub u32);
-    impl DbgAuthHost {
-        #[doc = "Debug host to device mailbox message. During debug authentication the debug host communicates with the device via this register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn message(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Debug host to device mailbox message. During debug authentication the debug host communicates with the device via this register."]
-        #[inline(always)]
-        pub const fn set_message(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for DbgAuthHost {
-        #[inline(always)]
-        fn default() -> DbgAuthHost {
-            DbgAuthHost(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for DbgAuthHost {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("DbgAuthHost").field("message", &self.message()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for DbgAuthHost {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "DbgAuthHost {{ message: {=u32:?} }}", self.message())
         }
     }
     #[doc = "DBGMCU device ID code register."]
@@ -994,14 +1053,14 @@ pub mod regs {
         pub const fn set_ap0_present(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Identifies whether access port AP0 is open (can be accessed via the debug port) or locked (debug access to the AP is blocked)."]
+        #[doc = "Identifies whether access port AP1 is open (can be accessed via the debug port) or locked (debug access to the AP is blocked)."]
         #[must_use]
         #[inline(always)]
         pub const fn ap1_enabled(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Identifies whether access port AP0 is open (can be accessed via the debug port) or locked (debug access to the AP is blocked)."]
+        #[doc = "Identifies whether access port AP1 is open (can be accessed via the debug port) or locked (debug access to the AP is blocked)."]
         #[inline(always)]
         pub const fn set_ap1_enabled(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);

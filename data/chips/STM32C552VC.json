@@ -629,15 +629,15 @@
             },
             "enable": {
               "register": "AHB2ENR",
-              "field": "ADCEN"
+              "field": "ADC12EN"
             },
             "reset": {
               "register": "AHB2RSTR",
-              "field": "ADCRST"
+              "field": "ADC12RST"
             },
             "stop_enable": {
               "register": "AHB2LPENR",
-              "field": "ADCLPEN"
+              "field": "ADC12LPEN"
             }
           },
           "pins": [
@@ -738,15 +738,15 @@
             },
             "enable": {
               "register": "AHB2ENR",
-              "field": "ADCEN"
+              "field": "ADC12EN"
             },
             "reset": {
               "register": "AHB2RSTR",
-              "field": "ADCRST"
+              "field": "ADC12RST"
             },
             "stop_enable": {
               "register": "AHB2LPENR",
-              "field": "ADCLPEN"
+              "field": "ADC12LPEN"
             }
           },
           "pins": [
@@ -972,7 +972,7 @@
           "address": 1073885184,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -1028,7 +1028,7 @@
           "address": 1107461120,
           "registers": {
             "kind": "dac",
-            "version": "v9",
+            "version": "v8",
             "block": "DAC"
           },
           "rcc": {
@@ -1135,7 +1135,7 @@
           "address": 1140989952,
           "registers": {
             "kind": "exti",
-            "version": "u5",
+            "version": "h50",
             "block": "EXTI"
           },
           "interrupts": [
@@ -1354,6 +1354,18 @@
             "version": "v5_c5",
             "block": "FLASH"
           },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "FLASHEN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "FLASHLPEN"
+            }
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -1558,7 +1570,7 @@
           "address": 1108083712,
           "registers": {
             "kind": "hash",
-            "version": "c5",
+            "version": "v4",
             "block": "HASH"
           },
           "rcc": {
@@ -2615,7 +2627,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK3",
-            "kernel_clock": "PCLK3",
+            "kernel_clock": {
+              "register": "RTCCR",
+              "field": "RTCSEL"
+            },
             "enable": {
               "register": "APB3ENR",
               "field": "RTCAPBEN"
@@ -3425,15 +3440,15 @@
             "kernel_clock": "PCLK3",
             "enable": {
               "register": "APB3ENR",
-              "field": "SBSEN"
+              "field": "SYSCFGEN"
             },
             "reset": {
               "register": "APB3RSTR",
-              "field": "SBSRST"
+              "field": "SYSCFGRST"
             },
             "stop_enable": {
               "register": "APB3LPENR",
-              "field": "SBSLPEN"
+              "field": "SYSCFGLPEN"
             },
             "low_power": {
               "modes": {
@@ -3486,7 +3501,7 @@
           "address": 1073818624,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_ADV"
           },
           "rcc": {
@@ -3752,7 +3767,7 @@
           "address": 1073747968,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH"
           },
           "rcc": {
@@ -3831,7 +3846,7 @@
           "address": 1073823744,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH_CMP"
           },
           "rcc": {
@@ -4007,7 +4022,7 @@
           "address": 1073824768,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -4119,7 +4134,7 @@
           "address": 1073825792,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -4226,7 +4241,7 @@
           "address": 1073741824,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -4409,7 +4424,7 @@
           "address": 1073744896,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -4618,7 +4633,7 @@
           "address": 1073745920,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -4689,7 +4704,7 @@
           "address": 1073746944,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -4760,7 +4775,7 @@
           "address": 1073820672,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_ADV"
           },
           "rcc": {

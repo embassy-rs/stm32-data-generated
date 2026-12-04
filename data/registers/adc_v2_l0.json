@@ -50,7 +50,7 @@
       },
       {
         "name": "CHSELR",
-        "description": "Channel selection register (CHSELRMOD = 0: one bit per channel)",
+        "description": "Channel selection register: one bit per channel",
         "byte_offset": 40,
         "fieldset": "CHSELR"
       },
@@ -104,13 +104,13 @@
       },
       {
         "name": "TSEN",
-        "description": "Temperature sensor enable",
+        "description": "Temperature sensor enable (not available on STM32L0x0)",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
         "name": "VLCDEN",
-        "description": "VLCD enable",
+        "description": "VLCD enable (STM32L0x3 only)",
         "bit_offset": 24,
         "bit_size": 1
       },
@@ -246,9 +246,10 @@
       },
       {
         "name": "TOVS",
-        "description": "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)",
+        "description": "Triggered oversampling",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "TROVS"
       },
       {
         "name": "CKMODE",
@@ -260,11 +261,11 @@
     ]
   },
   "fieldset/CHSELR": {
-    "description": "Channel selection register (CHSELRMOD = 0)",
+    "description": "Channel selection register",
     "fields": [
       {
         "name": "CHSEL",
-        "description": "Channel-x selection",
+        "description": "Channel-x selection (channel 18 not available on STM32L0x0)",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -732,6 +733,21 @@
       {
         "name": "Backward",
         "description": "Backward scan (from the highest channel to channel 0)",
+        "value": 1
+      }
+    ]
+  },
+  "enum/TROVS": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Automatic",
+        "description": "All oversampled conversions for a channel are done consecutively after a trigger",
+        "value": 0
+      },
+      {
+        "name": "Triggered",
+        "description": "Each oversampled conversion for a channel needs a trigger",
         "value": 1
       }
     ]

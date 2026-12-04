@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+#[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Ch {
     ptr: *mut u8,
@@ -45,7 +45,7 @@ impl Ch {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
 }
-#[doc = "Basic timers"]
+#[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct ChDly {
     ptr: *mut u8,
@@ -86,6 +86,7 @@ impl ChDly {
     pub const fn datinr(self) -> crate::common::Reg<regs::Datinr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
+    #[doc = "DFSDM channel y delay register."]
     #[inline(always)]
     pub const fn dlyr(self) -> crate::common::Reg<regs::Dlyr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
@@ -107,7 +108,7 @@ impl Dfsdm2ch1fltTrg5 {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 2usize);
@@ -117,35 +118,6 @@ impl Dfsdm2ch1fltTrg5 {
     #[inline(always)]
     pub const fn flt(self, n: usize) -> Flt {
         assert!(n < 1usize);
-        unsafe { Flt::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 128usize) as _) }
-    }
-}
-#[doc = "Digital filter for sigma delta modulators."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dfsdm4ch2fltDlyTrg3 {
-    ptr: *mut u8,
-}
-unsafe impl Send for Dfsdm4ch2fltDlyTrg3 {}
-unsafe impl Sync for Dfsdm4ch2fltDlyTrg3 {}
-impl Dfsdm4ch2fltDlyTrg3 {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
-    #[inline(always)]
-    pub const fn ch(self, n: usize) -> ChDly {
-        assert!(n < 4usize);
-        unsafe { ChDly::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
-    }
-    #[doc = "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR."]
-    #[inline(always)]
-    pub const fn flt(self, n: usize) -> Flt {
-        assert!(n < 2usize);
         unsafe { Flt::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 128usize) as _) }
     }
 }
@@ -228,7 +200,7 @@ impl Dfsdm4ch2fltTrg3 {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 4usize);
@@ -261,35 +233,6 @@ impl Dfsdm4ch4fltDlyTrg5Adc {
     #[inline(always)]
     pub const fn ch(self, n: usize) -> ChDly {
         assert!(n < 4usize);
-        unsafe { ChDly::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
-    }
-    #[doc = "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR."]
-    #[inline(always)]
-    pub const fn flt(self, n: usize) -> Flt {
-        assert!(n < 4usize);
-        unsafe { Flt::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 128usize) as _) }
-    }
-}
-#[doc = "Digital filter for sigma delta modulators."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Dfsdm8ch4fltDlyTrg3 {
-    ptr: *mut u8,
-}
-unsafe impl Send for Dfsdm8ch4fltDlyTrg3 {}
-unsafe impl Sync for Dfsdm8ch4fltDlyTrg3 {}
-impl Dfsdm8ch4fltDlyTrg3 {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
-    #[inline(always)]
-    pub const fn ch(self, n: usize) -> ChDly {
-        assert!(n < 8usize);
         unsafe { ChDly::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
     }
     #[doc = "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR."]
@@ -344,7 +287,7 @@ impl Dfsdm8ch4fltTrg3 {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 8usize);
@@ -373,7 +316,7 @@ impl Dfsdm8ch4fltTrg3Adc {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 8usize);
@@ -402,7 +345,7 @@ impl Dfsdm8ch4fltTrg5 {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 8usize);
@@ -431,7 +374,7 @@ impl Dfsdm8ch4fltTrg5Adc {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR, CH?DLYR."]
+    #[doc = "Cluster CH%s, containing CH?CFGR1, CH?CFGR2, CH?AWSCDR, CH?WDATR, CH?DATINR."]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 8usize);
@@ -507,7 +450,7 @@ impl Dfsdm8ch8fltDlyTrg5Adc {
         unsafe { Flt::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 128usize) as _) }
     }
 }
-#[doc = "Digital filter for sigma delta modulators."]
+#[doc = "Digital filter for sigma delta modulators (superset of all variants, for HAL use)."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct DfsdmSuperset {
     ptr: *mut u8,
@@ -532,7 +475,7 @@ impl DfsdmSuperset {
     #[doc = "Cluster FLT%s, containing FLT?CR1, FLT?CR2, FLT?ISR, FLT?ICR, FLT?JCHGR, FLT?FCR, FLT?JDATAR, FLT?RDATAR, FLT?AWHTR, FLT?AWLTR, FLT?AWSR, FLT?AWCFR, FLT?EXMAX, FLT?EXMIN, FLT?CNVTIMR."]
     #[inline(always)]
     pub const fn flt(self, n: usize) -> Flt {
-        assert!(n < 6usize);
+        assert!(n < 8usize);
         unsafe { Flt::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 128usize) as _) }
     }
     #[doc = "Cluster HWID, containing version registers"]
@@ -557,67 +500,83 @@ impl Flt {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
+    #[doc = "DFSDM filter x control register 1."]
     #[inline(always)]
     pub const fn cr1(self) -> crate::common::Reg<regs::Cr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
+    #[doc = "DFSDM filter x control register 2."]
     #[inline(always)]
     pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
+    #[doc = "DFSDM filter x interrupt and status register."]
     #[inline(always)]
     pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
+    #[doc = "DFSDM filter x interrupt flag clear register."]
     #[inline(always)]
     pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
+    #[doc = "DFSDM filter x injected channel group selection register."]
     #[inline(always)]
     pub const fn jchgr(self) -> crate::common::Reg<regs::Jchgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
+    #[doc = "DFSDM filter x control register."]
     #[inline(always)]
     pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
+    #[doc = "DFSDM filter x data register for injected group."]
     #[inline(always)]
     pub const fn jdatar(self) -> crate::common::Reg<regs::Jdatar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
+    #[doc = "DFSDM filter x data register for the regular channel."]
     #[inline(always)]
     pub const fn rdatar(self) -> crate::common::Reg<regs::Rdatar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
+    #[doc = "DFSDM filter x analog watchdog high threshold register."]
     #[inline(always)]
     pub const fn awhtr(self) -> crate::common::Reg<regs::Awhtr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
+    #[doc = "DFSDM filter x analog watchdog low threshold register."]
     #[inline(always)]
     pub const fn awltr(self) -> crate::common::Reg<regs::Awltr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
+    #[doc = "DFSDM filter x analog watchdog status register."]
     #[inline(always)]
     pub const fn awsr(self) -> crate::common::Reg<regs::Awsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
+    #[doc = "DFSDM filter x analog watchdog clear flag register."]
     #[inline(always)]
     pub const fn awcfr(self) -> crate::common::Reg<regs::Awcfr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
+    #[doc = "DFSDM filter x extremes detector maximum register."]
     #[inline(always)]
     pub const fn exmax(self) -> crate::common::Reg<regs::Exmax, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
+    #[doc = "DFSDM filter x extremes detector minimum register."]
     #[inline(always)]
     pub const fn exmin(self) -> crate::common::Reg<regs::Exmin, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
+    #[doc = "DFSDM filter x conversion timer register."]
     #[inline(always)]
     pub const fn cnvtimr(self) -> crate::common::Reg<regs::Cnvtimr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
     }
 }
+#[doc = "DFSDM hardware configuration, version and identification registers."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Hwid {
     ptr: *mut u8,
@@ -884,14 +843,14 @@ are not taken into comparison in this case."]
         #[doc = "Analog watchdog Sinc filter order on channel y. This bit can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[must_use]
         #[inline(always)]
-        pub const fn awford(&self) -> u8 {
+        pub const fn awford(&self) -> super::vals::Awford {
             let val = (self.0 >> 22usize) & 0x03;
-            val as u8
+            super::vals::Awford::from_bits(val as u8)
         }
         #[doc = "Analog watchdog Sinc filter order on channel y. This bit can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[inline(always)]
-        pub const fn set_awford(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
+        pub const fn set_awford(&mut self, val: super::vals::Awford) {
+            self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
         }
     }
     impl Default for Awscdr {
@@ -916,7 +875,7 @@ are not taken into comparison in this case."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Awscdr {{ scdt: {=u8:?}, bkscd: {=u8:?}, awfosr: {=u8:?}, awford: {=u8:?} }}",
+                "Awscdr {{ scdt: {=u8:?}, bkscd: {=u8:?}, awfosr: {=u8:?}, awford: {:?} }}",
                 self.scdt(),
                 self.bkscd(),
                 self.awfosr(),
@@ -988,29 +947,29 @@ bit in the DFSDM_FLTxAWCFR register."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr1(pub u32);
     impl Cfgr1 {
-        #[doc = "Serial interface type for channel y This value can only be modified when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "Serial interface type for channel y. This value can only be modified when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[must_use]
         #[inline(always)]
-        pub const fn sitp(&self) -> u8 {
+        pub const fn sitp(&self) -> super::vals::Sitp {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Sitp::from_bits(val as u8)
         }
-        #[doc = "Serial interface type for channel y This value can only be modified when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "Serial interface type for channel y. This value can only be modified when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[inline(always)]
-        pub const fn set_sitp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_sitp(&mut self, val: super::vals::Sitp) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "SPI clock select for channel y 2: clock coming from internal CKOUT - sampling point on each second CKOUT falling edge. For connection to external sigma-delta modulator which divides its clock input (from CKOUT) by 2 to generate its output serial communication clock (and this output clock change is active on each clock input rising edge). 3: clock coming from internal CKOUT output - sampling point on each second CKOUT rising edge. For connection to external sigma-delta modulator which divides its clock input (from CKOUT) by 2 to generate its output serial communication clock (and this output clock change is active on each clock input falling edge). This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "SPI clock select for channel y. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[must_use]
         #[inline(always)]
-        pub const fn spicksel(&self) -> u8 {
+        pub const fn spicksel(&self) -> super::vals::Spicksel {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::Spicksel::from_bits(val as u8)
         }
-        #[doc = "SPI clock select for channel y 2: clock coming from internal CKOUT - sampling point on each second CKOUT falling edge. For connection to external sigma-delta modulator which divides its clock input (from CKOUT) by 2 to generate its output serial communication clock (and this output clock change is active on each clock input rising edge). 3: clock coming from internal CKOUT output - sampling point on each second CKOUT rising edge. For connection to external sigma-delta modulator which divides its clock input (from CKOUT) by 2 to generate its output serial communication clock (and this output clock change is active on each clock input falling edge). This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "SPI clock select for channel y. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[inline(always)]
-        pub const fn set_spicksel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_spicksel(&mut self, val: super::vals::Spicksel) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
         #[doc = "Short-circuit detector enable on channel y."]
         #[must_use]
@@ -1060,52 +1019,38 @@ bit in the DFSDM_FLTxAWCFR register."]
         pub const fn set_chinsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Input data multiplexer for channel y 2: Data to channel y are taken from internal DFSDM_CHyDATINR register by direct CPU/DMA write. There can be written one or two 16-bit data samples according DATPACK\\[1:0\\]
-bit field setting. 3: Reserved This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "Input data multiplexer for channel y. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[must_use]
         #[inline(always)]
-        pub const fn datmpx(&self) -> u8 {
+        pub const fn datmpx(&self) -> super::vals::Datmpx {
             let val = (self.0 >> 12usize) & 0x03;
-            val as u8
+            super::vals::Datmpx::from_bits(val as u8)
         }
-        #[doc = "Input data multiplexer for channel y 2: Data to channel y are taken from internal DFSDM_CHyDATINR register by direct CPU/DMA write. There can be written one or two 16-bit data samples according DATPACK\\[1:0\\]
-bit field setting. 3: Reserved This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "Input data multiplexer for channel y. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[inline(always)]
-        pub const fn set_datmpx(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
+        pub const fn set_datmpx(&mut self, val: super::vals::Datmpx) {
+            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
-        #[doc = "Data packing mode in DFSDM_CHyDATINR register. first sample in INDAT0\\[15:0\\]
-(assigned to channel y) second sample INDAT1\\[15:0\\]
-(assigned to channel y) To empty DFSDM_CHyDATINR register, two samples must be read by the digital filter from channel y (INDAT0\\[15:0\\]
-part is read as first sample and then INDAT1\\[15:0\\]
-part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register are stored as two samples: first sample INDAT0\\[15:0\\]
-(assigned to channel y) second sample INDAT1\\[15:0\\]
-(assigned to channel y+1) To empty DFSDM_CHyDATINR register first sample must be read by the digital filter from channel y and second sample must be read by another digital filter from channel y+1. Dual mode is available only on even channel numbers (y = 0, 2, 4, 6), for odd channel numbers (y = 1, 3, 5, 7) DFSDM_CHyDATINR is write protected. If an even channel is set to dual mode then the following odd channel must be set into standard mode (DATPACK\\[1:0\\]=0) for correct cooperation with even channel. 3: Reserved This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "Data packing mode in DFSDM_CHyDATINR register. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[must_use]
         #[inline(always)]
-        pub const fn datpack(&self) -> u8 {
+        pub const fn datpack(&self) -> super::vals::Datpack {
             let val = (self.0 >> 14usize) & 0x03;
-            val as u8
+            super::vals::Datpack::from_bits(val as u8)
         }
-        #[doc = "Data packing mode in DFSDM_CHyDATINR register. first sample in INDAT0\\[15:0\\]
-(assigned to channel y) second sample INDAT1\\[15:0\\]
-(assigned to channel y) To empty DFSDM_CHyDATINR register, two samples must be read by the digital filter from channel y (INDAT0\\[15:0\\]
-part is read as first sample and then INDAT1\\[15:0\\]
-part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register are stored as two samples: first sample INDAT0\\[15:0\\]
-(assigned to channel y) second sample INDAT1\\[15:0\\]
-(assigned to channel y+1) To empty DFSDM_CHyDATINR register first sample must be read by the digital filter from channel y and second sample must be read by another digital filter from channel y+1. Dual mode is available only on even channel numbers (y = 0, 2, 4, 6), for odd channel numbers (y = 1, 3, 5, 7) DFSDM_CHyDATINR is write protected. If an even channel is set to dual mode then the following odd channel must be set into standard mode (DATPACK\\[1:0\\]=0) for correct cooperation with even channel. 3: Reserved This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
+        #[doc = "Data packing mode in DFSDM_CHyDATINR register. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[inline(always)]
-        pub const fn set_datpack(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 14usize)) | (((val as u32) & 0x03) << 14usize);
+        pub const fn set_datpack(&mut self, val: super::vals::Datpack) {
+            self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
-        #[doc = "Output serial clock divider 256 (Divider = CKOUTDIV+1). CKOUTDIV also defines the threshold for a clock absence detection. This value can only be modified when DFSDMEN=0 (in DFSDM_CH0CFGR1 register). If DFSDMEN=0 (in DFSDM_CH0CFGR1 register) then CKOUT signal is set to low state (setting is performed one DFSDM clock cycle after DFSDMEN=0). Note: CKOUTDIV is present only in DFSDM_CH0CFGR1 register (channel y=0) 1- 255: Defines the division of system clock for the serial clock output for CKOUT signal in range 2 - 256."]
+        #[doc = "Output serial clock divider. 0: Output clock generation is disabled (CKOUT signal is set to low state). 1-255: Divider = CKOUTDIV+1 (2-256) for the serial clock output CKOUT. CKOUTDIV also defines the threshold for a clock absence detection. This value can only be modified when DFSDMEN=0 (in DFSDM_CH0CFGR1 register). Note: CKOUTDIV is present only in DFSDM_CH0CFGR1 register (channel y=0)."]
         #[must_use]
         #[inline(always)]
         pub const fn ckoutdiv(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0xff;
             val as u8
         }
-        #[doc = "Output serial clock divider 256 (Divider = CKOUTDIV+1). CKOUTDIV also defines the threshold for a clock absence detection. This value can only be modified when DFSDMEN=0 (in DFSDM_CH0CFGR1 register). If DFSDMEN=0 (in DFSDM_CH0CFGR1 register) then CKOUT signal is set to low state (setting is performed one DFSDM clock cycle after DFSDMEN=0). Note: CKOUTDIV is present only in DFSDM_CH0CFGR1 register (channel y=0) 1- 255: Defines the division of system clock for the serial clock output for CKOUT signal in range 2 - 256."]
+        #[doc = "Output serial clock divider. 0: Output clock generation is disabled (CKOUT signal is set to low state). 1-255: Divider = CKOUTDIV+1 (2-256) for the serial clock output CKOUT. CKOUTDIV also defines the threshold for a clock absence detection. This value can only be modified when DFSDMEN=0 (in DFSDM_CH0CFGR1 register). Note: CKOUTDIV is present only in DFSDM_CH0CFGR1 register (channel y=0)."]
         #[inline(always)]
         pub const fn set_ckoutdiv(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
@@ -1164,7 +1109,7 @@ part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register ar
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr1 {{ sitp: {=u8:?}, spicksel: {=u8:?}, scden: {=bool:?}, ckaben: {=bool:?}, chen: {=bool:?}, chinsel: {=bool:?}, datmpx: {=u8:?}, datpack: {=u8:?}, ckoutdiv: {=u8:?}, ckoutsrc: {=bool:?}, dfsdmen: {=bool:?} }}",
+                "Cfgr1 {{ sitp: {:?}, spicksel: {:?}, scden: {=bool:?}, ckaben: {=bool:?}, chen: {=bool:?}, chinsel: {=bool:?}, datmpx: {:?}, datpack: {:?}, ckoutdiv: {=u8:?}, ckoutsrc: {=bool:?}, dfsdmen: {=bool:?} }}",
                 self.sitp(),
                 self.spicksel(),
                 self.scden(),
@@ -1184,14 +1129,14 @@ part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register ar
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
     impl Cfgr2 {
-        #[doc = "Data right bit-shift for channel y will be performed to have final results. Bit-shift is performed before offset correction. The data shift is rounding the result to nearest integer value. The sign of shifted result is maintained (to have valid 24-bit signed format of result data). This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register). 0-31: Defines the shift of the data result coming from the integrator - how many bit shifts to the right."]
+        #[doc = "Data right bit-shift for channel y. 0-31 defines how many bit shifts to the right will be performed on the data result coming from the integrator. Bit-shift is performed before offset correction, rounding the result to the nearest integer and keeping the sign. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[must_use]
         #[inline(always)]
         pub const fn dtrbs(&self) -> u8 {
             let val = (self.0 >> 3usize) & 0x1f;
             val as u8
         }
-        #[doc = "Data right bit-shift for channel y will be performed to have final results. Bit-shift is performed before offset correction. The data shift is rounding the result to nearest integer value. The sign of shifted result is maintained (to have valid 24-bit signed format of result data). This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register). 0-31: Defines the shift of the data result coming from the integrator - how many bit shifts to the right."]
+        #[doc = "Data right bit-shift for channel y. 0-31 defines how many bit shifts to the right will be performed on the data result coming from the integrator. Bit-shift is performed before offset correction, rounding the result to the nearest integer and keeping the sign. This value can be modified only when CHEN=0 (in DFSDM_CHyCFGR1 register)."]
         #[inline(always)]
         pub const fn set_dtrbs(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 3usize)) | (((val as u32) & 0x1f) << 3usize);
@@ -1346,29 +1291,29 @@ part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register ar
         pub const fn set_jdmaen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Trigger signal selection for launching injected conversions This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1). Note: synchronous trigger has latency up to one fDFSDMCLK clock cycle (with deterministic jitter), asynchronous trigger has latency 2-3 fDFSDMCLK clock cycles (with jitter up to 1 cycle). DFSDM_FLTx 0x00 dfsdm_jtrg0 0x01 dfsdm_jtrg1 ... 0x1E dfsdm_jtrg30 0x1F dfsdm_jtrg31 Refer to . 0x0-0x1F: Trigger inputs selected by the following table (internal or external trigger)."]
+        #[doc = "Trigger signal selection for launching injected conversions (dfsdm_jtrgN, see the RM trigger table). Only bits 10:8 (JEXTSEL\\[2:0\\]) exist on STM32F412/F413/F423 and STM32L45x/L46x/L47x/L48x/L49x/L4Ax (TRG3 blocks); bits 12:11 are reserved there. This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1)."]
         #[must_use]
         #[inline(always)]
         pub const fn jextsel(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x1f;
             val as u8
         }
-        #[doc = "Trigger signal selection for launching injected conversions This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1). Note: synchronous trigger has latency up to one fDFSDMCLK clock cycle (with deterministic jitter), asynchronous trigger has latency 2-3 fDFSDMCLK clock cycles (with jitter up to 1 cycle). DFSDM_FLTx 0x00 dfsdm_jtrg0 0x01 dfsdm_jtrg1 ... 0x1E dfsdm_jtrg30 0x1F dfsdm_jtrg31 Refer to . 0x0-0x1F: Trigger inputs selected by the following table (internal or external trigger)."]
+        #[doc = "Trigger signal selection for launching injected conversions (dfsdm_jtrgN, see the RM trigger table). Only bits 10:8 (JEXTSEL\\[2:0\\]) exist on STM32F412/F413/F423 and STM32L45x/L46x/L47x/L48x/L49x/L4Ax (TRG3 blocks); bits 12:11 are reserved there. This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1)."]
         #[inline(always)]
         pub const fn set_jextsel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
-        #[doc = "Trigger enable and trigger edge selection for injected conversions This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1)."]
+        #[doc = "Trigger enable and trigger edge selection for injected conversions. This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn jexten(&self) -> u8 {
+        pub const fn jexten(&self) -> super::vals::Jexten {
             let val = (self.0 >> 13usize) & 0x03;
-            val as u8
+            super::vals::Jexten::from_bits(val as u8)
         }
-        #[doc = "Trigger enable and trigger edge selection for injected conversions This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1)."]
+        #[doc = "Trigger enable and trigger edge selection for injected conversions. This bit can be modified only when DFEN=0 (DFSDM_FLTxCR1)."]
         #[inline(always)]
-        pub const fn set_jexten(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 13usize)) | (((val as u32) & 0x03) << 13usize);
+        pub const fn set_jexten(&mut self, val: super::vals::Jexten) {
+            self.0 = (self.0 & !(0x03 << 13usize)) | (((val.to_bits() as u32) & 0x03) << 13usize);
         }
         #[doc = "Software start of a conversion on the regular channel This bit is always read as '0'."]
         #[must_use]
@@ -1418,14 +1363,14 @@ part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register ar
         pub const fn set_rdmaen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Regular channel selection ... 7: Channel 7 is selected as the regular channel Writing these bits when RCIP=1 takes effect when the next regular conversion begins. This is especially useful in continuous mode (when RCONT=1). It also affects regular conversions which are pending (due to ongoing injected conversion)."]
+        #[doc = "Regular channel selection (channel number selected as the regular channel). Writing these bits when RCIP=1 takes effect when the next regular conversion begins. This is especially useful in continuous mode (when RCONT=1). It also affects regular conversions which are pending (due to ongoing injected conversion)."]
         #[must_use]
         #[inline(always)]
         pub const fn rch(&self) -> u8 {
             let val = (self.0 >> 24usize) & 0x07;
             val as u8
         }
-        #[doc = "Regular channel selection ... 7: Channel 7 is selected as the regular channel Writing these bits when RCIP=1 takes effect when the next regular conversion begins. This is especially useful in continuous mode (when RCONT=1). It also affects regular conversions which are pending (due to ongoing injected conversion)."]
+        #[doc = "Regular channel selection (channel number selected as the regular channel). Writing these bits when RCIP=1 takes effect when the next regular conversion begins. This is especially useful in continuous mode (when RCONT=1). It also affects regular conversions which are pending (due to ongoing injected conversion)."]
         #[inline(always)]
         pub const fn set_rch(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val as u32) & 0x07) << 24usize);
@@ -1493,7 +1438,7 @@ part is read as next sample). 2: Dual: input data in DFSDM_CHyDATINR register ar
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ dfen: {=bool:?}, jswstart: {=bool:?}, jsync: {=bool:?}, jscan: {=bool:?}, jdmaen: {=bool:?}, jextsel: {=u8:?}, jexten: {=u8:?}, rswstart: {=bool:?}, rcont: {=bool:?}, rsync: {=bool:?}, rdmaen: {=bool:?}, rch: {=u8:?}, fast: {=bool:?}, awfsel: {=bool:?} }}",
+                "Cr1 {{ dfen: {=bool:?}, jswstart: {=bool:?}, jsync: {=bool:?}, jscan: {=bool:?}, jdmaen: {=bool:?}, jextsel: {=u8:?}, jexten: {:?}, rswstart: {=bool:?}, rcont: {=bool:?}, rsync: {=bool:?}, rdmaen: {=bool:?}, rch: {=u8:?}, fast: {=bool:?}, awfsel: {=bool:?} }}",
                 self.dfen(),
                 self.jswstart(),
                 self.jsync(),
@@ -1697,24 +1642,18 @@ is in the16-bit signed format."]
         pub const fn set_indat0(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "Input data for channel y or channel y+1 Input parallel channel data to be processed by the digital filter if DATMPX\\[1:0\\]=1 or DATMPX\\[1:0\\]=2. Data can be written by CPU/DMA (if DATMPX\\[1:0\\]=2) or directly by internal ADC (if DATMPX\\[1:0\\]=1). If DATPACK\\[1:0\\]=0 (standard mode) INDAT0\\[15:0\\]
-is write protected (not used for input sample). If DATPACK\\[1:0\\]=1 (interleaved mode) Second channel y data sample is stored into INDAT1\\[15:0\\]. First channel y data sample is stored into INDAT0\\[15:0\\]. Both samples are read sequentially by DFSDM_FLTx filter as two channel y data samples. If DATPACK\\[1:0\\]=2 (dual mode). For even y channels: sample in INDAT1\\[15:0\\]
-is automatically copied into INDAT0\\[15:0\\]
-of channel (y+1). For odd y channels: INDAT1\\[15:0\\]
-is write protected. See for more details. INDAT0\\[15:1\\]
-is in the16-bit signed format."]
+        #[doc = "Input data for channel y or channel y+1. Used if DATMPX\\[1:0\\]=1 or 2. DATPACK=0 (standard): write protected (not used). DATPACK=1 (interleaved): second channel y sample. DATPACK=2 (dual): for even y channels the sample is copied into INDAT0\\[15:0\\]
+of channel y+1, for odd y channels write protected. INDAT1\\[15:0\\]
+is in 16-bit signed format."]
         #[must_use]
         #[inline(always)]
         pub const fn indat1(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Input data for channel y or channel y+1 Input parallel channel data to be processed by the digital filter if DATMPX\\[1:0\\]=1 or DATMPX\\[1:0\\]=2. Data can be written by CPU/DMA (if DATMPX\\[1:0\\]=2) or directly by internal ADC (if DATMPX\\[1:0\\]=1). If DATPACK\\[1:0\\]=0 (standard mode) INDAT0\\[15:0\\]
-is write protected (not used for input sample). If DATPACK\\[1:0\\]=1 (interleaved mode) Second channel y data sample is stored into INDAT1\\[15:0\\]. First channel y data sample is stored into INDAT0\\[15:0\\]. Both samples are read sequentially by DFSDM_FLTx filter as two channel y data samples. If DATPACK\\[1:0\\]=2 (dual mode). For even y channels: sample in INDAT1\\[15:0\\]
-is automatically copied into INDAT0\\[15:0\\]
-of channel (y+1). For odd y channels: INDAT1\\[15:0\\]
-is write protected. See for more details. INDAT0\\[15:1\\]
-is in the16-bit signed format."]
+        #[doc = "Input data for channel y or channel y+1. Used if DATMPX\\[1:0\\]=1 or 2. DATPACK=0 (standard): write protected (not used). DATPACK=1 (interleaved): second channel y sample. DATPACK=2 (dual): for even y channels the sample is copied into INDAT0\\[15:0\\]
+of channel y+1, for odd y channels write protected. INDAT1\\[15:0\\]
+is in 16-bit signed format."]
         #[inline(always)]
         pub const fn set_indat1(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -1750,20 +1689,14 @@ is in the16-bit signed format."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dlyr(pub u32);
     impl Dlyr {
-        #[doc = "Pulses to skip for input data skipping function immediately after writing to this field. Reading of PLSSKP\\[5:0\\]
-returns current value of pulses which will be skipped. If PLSSKP\\[5:0\\]=0 then all required data samples were already skipped. Note: User can update PLSSKP\\[5:0\\]
-also when PLSSKP\\[5:0\\]
-is not zero. 0-63: Defines the number of serial input samples that will be skipped. Skipping is applied."]
+        #[doc = "Pulses to skip for input data skipping function. 0-63: number of serial input samples that will be skipped. Skipping is applied immediately after writing to this field. Reading returns the current value of pulses which will be skipped; 0 means all required data samples were already skipped. PLSSKP can also be updated when it is not zero."]
         #[must_use]
         #[inline(always)]
         pub const fn plsskp(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x3f;
             val as u8
         }
-        #[doc = "Pulses to skip for input data skipping function immediately after writing to this field. Reading of PLSSKP\\[5:0\\]
-returns current value of pulses which will be skipped. If PLSSKP\\[5:0\\]=0 then all required data samples were already skipped. Note: User can update PLSSKP\\[5:0\\]
-also when PLSSKP\\[5:0\\]
-is not zero. 0-63: Defines the number of serial input samples that will be skipped. Skipping is applied."]
+        #[doc = "Pulses to skip for input data skipping function. 0-63: number of serial input samples that will be skipped. Skipping is applied immediately after writing to this field. Reading returns the current value of pulses which will be skipped; 0 means all required data samples were already skipped. PLSSKP can also be updated when it is not zero."]
         #[inline(always)]
         pub const fn set_plsskp(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
@@ -1905,43 +1838,41 @@ bits are reset to value (0x7FFFFF) by reading of this register."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fcr(pub u32);
     impl Fcr {
-        #[doc = "Integrator oversampling ratio (averaging length) from Sinc filter will be summed into one output data sample from the integrator. The output data rate from the integrator will be decreased by this number (additional data decimation ratio). This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1) Note: If IOSR = 0, then the Integrator has no effect (Integrator bypass). 0- 255: The length of the Integrator in the range 1 - 256 (IOSR + 1). Defines how many samples."]
+        #[doc = "Integrator oversampling ratio (averaging length). 0-255: length of the integrator in the range 1-256 (IOSR+1), i.e. how many samples from the Sinc filter are summed into one output data sample. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1). Note: if IOSR = 0, the integrator has no effect (bypass)."]
         #[must_use]
         #[inline(always)]
         pub const fn iosr(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Integrator oversampling ratio (averaging length) from Sinc filter will be summed into one output data sample from the integrator. The output data rate from the integrator will be decreased by this number (additional data decimation ratio). This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1) Note: If IOSR = 0, then the Integrator has no effect (Integrator bypass). 0- 255: The length of the Integrator in the range 1 - 256 (IOSR + 1). Defines how many samples."]
+        #[doc = "Integrator oversampling ratio (averaging length). 0-255: length of the integrator in the range 1-256 (IOSR+1), i.e. how many samples from the Sinc filter are summed into one output data sample. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1). Note: if IOSR = 0, the integrator has no effect (bypass)."]
         #[inline(always)]
         pub const fn set_iosr(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "Sinc filter oversampling ratio (decimation rate) number is also the decimation ratio of the output data rate from filter. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1) Note: If FOSR = 0, then the filter has no effect (filter bypass). 0 - 1023: Defines the length of the Sinc type filter in the range 1 - 1024 (FOSR = FOSR\\[9:0\\]
-+1). This."]
+        #[doc = "Sinc filter oversampling ratio (decimation rate). 0-1023: length of the Sinc filter in the range 1-1024 (FOSR+1). This number is also the decimation ratio of the output data rate from the filter. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1). Note: if FOSR = 0, the filter has no effect (bypass)."]
         #[must_use]
         #[inline(always)]
         pub const fn fosr(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0x03ff;
             val as u16
         }
-        #[doc = "Sinc filter oversampling ratio (decimation rate) number is also the decimation ratio of the output data rate from filter. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1) Note: If FOSR = 0, then the filter has no effect (filter bypass). 0 - 1023: Defines the length of the Sinc type filter in the range 1 - 1024 (FOSR = FOSR\\[9:0\\]
-+1). This."]
+        #[doc = "Sinc filter oversampling ratio (decimation rate). 0-1023: length of the Sinc filter in the range 1-1024 (FOSR+1). This number is also the decimation ratio of the output data rate from the filter. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1). Note: if FOSR = 0, the filter has no effect (bypass)."]
         #[inline(always)]
         pub const fn set_fosr(&mut self, val: u16) {
             self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
         }
-        #[doc = "Sinc filter order 2: Sinc2 filter type 3: Sinc3 filter type 4: Sinc4 filter type 5: Sinc5 filter type 6-7: Reserved Sincx filter type transfer function: FastSinc filter type transfer function: This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1)."]
+        #[doc = "Sinc filter order. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ford(&self) -> u8 {
+        pub const fn ford(&self) -> super::vals::Ford {
             let val = (self.0 >> 29usize) & 0x07;
-            val as u8
+            super::vals::Ford::from_bits(val as u8)
         }
-        #[doc = "Sinc filter order 2: Sinc2 filter type 3: Sinc3 filter type 4: Sinc4 filter type 5: Sinc5 filter type 6-7: Reserved Sincx filter type transfer function: FastSinc filter type transfer function: This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1)."]
+        #[doc = "Sinc filter order. This bit can only be modified when DFEN=0 (DFSDM_FLTxCR1)."]
         #[inline(always)]
-        pub const fn set_ford(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 29usize)) | (((val as u32) & 0x07) << 29usize);
+        pub const fn set_ford(&mut self, val: super::vals::Ford) {
+            self.0 = (self.0 & !(0x07 << 29usize)) | (((val.to_bits() as u32) & 0x07) << 29usize);
         }
     }
     impl Default for Fcr {
@@ -1965,7 +1896,7 @@ bits are reset to value (0x7FFFFF) by reading of this register."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fcr {{ iosr: {=u8:?}, fosr: {=u16:?}, ford: {=u8:?} }}",
+                "Fcr {{ iosr: {=u8:?}, fosr: {=u16:?}, ford: {:?} }}",
                 self.iosr(),
                 self.fosr(),
                 self.ford()
@@ -2618,6 +2549,264 @@ was delayed due to an injected channel trigger during the conversion."]
     impl defmt::Format for Wdatr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Wdatr {{ wdata: {=u16:?} }}", self.wdata())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Awford {
+        #[doc = "FastSinc filter type."]
+        FastSinc = 0x0,
+        #[doc = "Sinc1 filter type."]
+        Sinc1 = 0x01,
+        #[doc = "Sinc2 filter type."]
+        Sinc2 = 0x02,
+        #[doc = "Sinc3 filter type."]
+        Sinc3 = 0x03,
+    }
+    impl Awford {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Awford {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Awford {
+        #[inline(always)]
+        fn from(val: u8) -> Awford {
+            Awford::from_bits(val)
+        }
+    }
+    impl From<Awford> for u8 {
+        #[inline(always)]
+        fn from(val: Awford) -> u8 {
+            Awford::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Datmpx {
+        #[doc = "Data to channel y are taken from external serial inputs as 1-bit values. DFSDM_CHyDATINR register is write protected."]
+        External = 0x0,
+        #[doc = "Data to channel y are taken from internal analog to digital converter ADCy+1 output register update as 16-bit values (if ADCy+1 is available)."]
+        Adc = 0x01,
+        #[doc = "Data to channel y are taken from internal DFSDM_CHyDATINR register by direct CPU/DMA write."]
+        Register = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Datmpx {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Datmpx {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Datmpx {
+        #[inline(always)]
+        fn from(val: u8) -> Datmpx {
+            Datmpx::from_bits(val)
+        }
+    }
+    impl From<Datmpx> for u8 {
+        #[inline(always)]
+        fn from(val: Datmpx) -> u8 {
+            Datmpx::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Datpack {
+        #[doc = "Standard: input data in DFSDM_CHyDATINR register are stored only in INDAT0\\[15:0\\]."]
+        Standard = 0x0,
+        #[doc = "Interleaved: input data in DFSDM_CHyDATINR register are stored as two samples, both assigned to channel y (INDAT0 first, then INDAT1)."]
+        Interleaved = 0x01,
+        #[doc = "Dual: input data in DFSDM_CHyDATINR register are stored as two samples, INDAT0 assigned to channel y and INDAT1 to channel y+1."]
+        Dual = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Datpack {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Datpack {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Datpack {
+        #[inline(always)]
+        fn from(val: u8) -> Datpack {
+            Datpack::from_bits(val)
+        }
+    }
+    impl From<Datpack> for u8 {
+        #[inline(always)]
+        fn from(val: Datpack) -> u8 {
+            Datpack::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ford {
+        #[doc = "FastSinc filter type."]
+        FastSinc = 0x0,
+        #[doc = "Sinc1 filter type."]
+        Sinc1 = 0x01,
+        #[doc = "Sinc2 filter type."]
+        Sinc2 = 0x02,
+        #[doc = "Sinc3 filter type."]
+        Sinc3 = 0x03,
+        #[doc = "Sinc4 filter type."]
+        Sinc4 = 0x04,
+        #[doc = "Sinc5 filter type."]
+        Sinc5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Ford {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ford {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ford {
+        #[inline(always)]
+        fn from(val: u8) -> Ford {
+            Ford::from_bits(val)
+        }
+    }
+    impl From<Ford> for u8 {
+        #[inline(always)]
+        fn from(val: Ford) -> u8 {
+            Ford::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Jexten {
+        #[doc = "Trigger detection is disabled."]
+        Disable = 0x0,
+        #[doc = "Each rising edge on the selected trigger makes a request to launch an injected conversion."]
+        RisingEdge = 0x01,
+        #[doc = "Each falling edge on the selected trigger makes a request to launch an injected conversion."]
+        FallingEdge = 0x02,
+        #[doc = "Both rising edges and falling edges on the selected trigger make requests to launch injected conversions."]
+        BothEdges = 0x03,
+    }
+    impl Jexten {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Jexten {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Jexten {
+        #[inline(always)]
+        fn from(val: u8) -> Jexten {
+            Jexten::from_bits(val)
+        }
+    }
+    impl From<Jexten> for u8 {
+        #[inline(always)]
+        fn from(val: Jexten) -> u8 {
+            Jexten::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sitp {
+        #[doc = "SPI with rising edge to strobe data."]
+        SpiRisingEdge = 0x0,
+        #[doc = "SPI with falling edge to strobe data."]
+        SpiFallingEdge = 0x01,
+        #[doc = "Manchester coded input on DATINy pin, rising edge = logic 0, falling edge = logic 1."]
+        ManchesterRising0 = 0x02,
+        #[doc = "Manchester coded input on DATINy pin, rising edge = logic 1, falling edge = logic 0."]
+        ManchesterRising1 = 0x03,
+    }
+    impl Sitp {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sitp {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sitp {
+        #[inline(always)]
+        fn from(val: u8) -> Sitp {
+            Sitp::from_bits(val)
+        }
+    }
+    impl From<Sitp> for u8 {
+        #[inline(always)]
+        fn from(val: Sitp) -> u8 {
+            Sitp::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Spicksel {
+        #[doc = "Clock coming from external CKINy input, sampling point according to SITP."]
+        Ckin = 0x0,
+        #[doc = "Clock coming from internal CKOUT output, sampling point according to SITP."]
+        Ckout = 0x01,
+        #[doc = "Clock coming from internal CKOUT, sampling point on each second CKOUT falling edge."]
+        CkoutDiv2Falling = 0x02,
+        #[doc = "Clock coming from internal CKOUT output, sampling point on each second CKOUT rising edge."]
+        CkoutDiv2Rising = 0x03,
+    }
+    impl Spicksel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Spicksel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Spicksel {
+        #[inline(always)]
+        fn from(val: u8) -> Spicksel {
+            Spicksel::from_bits(val)
+        }
+    }
+    impl From<Spicksel> for u8 {
+        #[inline(always)]
+        fn from(val: Spicksel) -> u8 {
+            Spicksel::to_bits(val)
         }
     }
 }

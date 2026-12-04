@@ -18,62 +18,72 @@ impl Channel {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "GPDMA channel 15 linked-list base address register"]
+    #[doc = "GPDMA channel x linked-list base address register"]
     #[inline(always)]
     pub const fn lbar(self) -> crate::common::Reg<regs::ChLbar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "GPDMA channel 15 flag clear register"]
+    #[doc = "GPDMA channel x CID register (only on STM32N6 HPDMA)"]
     #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::ChFcr, crate::common::RW> {
+    pub const fn cidcfgr(self) -> crate::common::Reg<regs::ChCidcfgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
+    #[doc = "GPDMA channel x semaphore control register (only on STM32N6 HPDMA)"]
+    #[inline(always)]
+    pub const fn semcr(self) -> crate::common::Reg<regs::ChSemcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
+    #[doc = "GPDMA channel x flag clear register"]
+    #[inline(always)]
+    pub const fn fcr(self) -> crate::common::Reg<regs::ChFcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "GPDMA channel 15 status register"]
+    #[doc = "GPDMA channel x status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::ChSr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::ChSr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "GPDMA channel 15 control register"]
+    #[doc = "GPDMA channel x control register"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::ChCr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "GPDMA channel 15 transfer register 1"]
+    #[doc = "GPDMA channel x transfer register 1"]
     #[inline(always)]
     pub const fn tr1(self) -> crate::common::Reg<regs::ChTr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "GPDMA channel 15 transfer register 2"]
+    #[doc = "GPDMA channel x transfer register 2"]
     #[inline(always)]
     pub const fn tr2(self) -> crate::common::Reg<regs::ChTr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
-    #[doc = "GPDMA channel 15 alternate block register 1"]
+    #[doc = "GPDMA channel x block register 1 (BRC/SDEC/DDEC/BRSDEC/BRDDEC only on 2D channels)"]
     #[inline(always)]
     pub const fn br1(self) -> crate::common::Reg<regs::ChBr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "GPDMA channel 15 source address register"]
+    #[doc = "GPDMA channel x source address register"]
     #[inline(always)]
     pub const fn sar(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
-    #[doc = "GPDMA channel 15 destination address register"]
+    #[doc = "GPDMA channel x destination address register"]
     #[inline(always)]
     pub const fn dar(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
-    #[doc = "GPDMA channel 15 transfer register 3"]
+    #[doc = "GPDMA channel x transfer register 3 (only on 2D channels)"]
     #[inline(always)]
     pub const fn tr3(self) -> crate::common::Reg<regs::ChTr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
-    #[doc = "GPDMA channel 15 block register 2"]
+    #[doc = "GPDMA channel x block register 2 (only on 2D channels)"]
     #[inline(always)]
     pub const fn br2(self) -> crate::common::Reg<regs::ChBr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
     }
-    #[doc = "GPDMA channel 15 alternate linked-list address register"]
+    #[doc = "GPDMA channel x linked-list address register (UB2/UT3 only on 2D channels)"]
     #[inline(always)]
     pub const fn llr(self) -> crate::common::Reg<regs::ChLlr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x7cusize) as _) }
@@ -95,7 +105,7 @@ impl Gpdma {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "GPDMA secure configuration register"]
+    #[doc = "GPDMA secure configuration register (not on STM32H503, STM32H7R/S, STM32H7P)"]
     #[inline(always)]
     pub const fn seccfgr(self) -> crate::common::Reg<regs::Seccfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
@@ -105,19 +115,19 @@ impl Gpdma {
     pub const fn privcfgr(self) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "GPDMA configuration lock register"]
+    #[doc = "GPDMA configuration lock register (not on STM32H503)"]
     #[inline(always)]
     pub const fn rcfglockr(self) -> crate::common::Reg<regs::Rcfglockr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "GPDMA non-secure masked interrupt status register"]
     #[inline(always)]
-    pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::RW> {
+    pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "GPDMA secure masked interrupt status register"]
+    #[doc = "GPDMA secure masked interrupt status register (not on STM32H503, STM32H7R/S, STM32H7P)"]
     #[inline(always)]
-    pub const fn smisr(self) -> crate::common::Reg<regs::Misr, crate::common::RW> {
+    pub const fn smisr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[inline(always)]
@@ -127,7 +137,7 @@ impl Gpdma {
     }
 }
 pub mod regs {
-    #[doc = "GPDMA channel 15 alternate block register 1"]
+    #[doc = "GPDMA channel x block register 1 (BRC/SDEC/DDEC/BRSDEC/BRDDEC only on 2D channels)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChBr1(pub u32);
@@ -255,7 +265,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
             )
         }
     }
-    #[doc = "GPDMA channel 12 block register 2"]
+    #[doc = "GPDMA channel x block register 2 (only on 2D channels)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChBr2(pub u32);
@@ -315,7 +325,107 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
             )
         }
     }
-    #[doc = "GPDMA channel 11 control register"]
+    #[doc = "GPDMA channel x CID register (only on STM32N6 HPDMA)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct ChCidcfgr(pub u32);
+    impl ChCidcfgr {
+        #[doc = "CID filtering enable of the channel x."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cfen(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CID filtering enable of the channel x."]
+        #[inline(always)]
+        pub const fn set_cfen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Semaphore mode enable (for the CID allocation policy to the channel x)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sem_en(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Semaphore mode enable (for the CID allocation policy to the channel x)."]
+        #[inline(always)]
+        pub const fn set_sem_en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Allocation of a static/single CID to the channel x (for when the channel x CID configuration is not in semaphore mode). 0-6 = CID0-CID6."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn scid(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Allocation of a static/single CID to the channel x (for when the channel x CID configuration is not in semaphore mode). 0-6 = CID0-CID6."]
+        #[inline(always)]
+        pub const fn set_scid(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        }
+        #[doc = "White-listed CIDn in the CID allocation pool (for when the channel x is in semaphore mode)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sem_wlist_cid(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "White-listed CIDn in the CID allocation pool (for when the channel x is in semaphore mode)."]
+        #[inline(always)]
+        pub const fn set_sem_wlist_cid(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for ChCidcfgr {
+        #[inline(always)]
+        fn default() -> ChCidcfgr {
+            ChCidcfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for ChCidcfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("ChCidcfgr")
+                .field("cfen", &self.cfen())
+                .field("sem_en", &self.sem_en())
+                .field("scid", &self.scid())
+                .field("sem_wlist_cid[0]", &self.sem_wlist_cid(0usize))
+                .field("sem_wlist_cid[1]", &self.sem_wlist_cid(1usize))
+                .field("sem_wlist_cid[2]", &self.sem_wlist_cid(2usize))
+                .field("sem_wlist_cid[3]", &self.sem_wlist_cid(3usize))
+                .field("sem_wlist_cid[4]", &self.sem_wlist_cid(4usize))
+                .field("sem_wlist_cid[5]", &self.sem_wlist_cid(5usize))
+                .field("sem_wlist_cid[6]", &self.sem_wlist_cid(6usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for ChCidcfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "ChCidcfgr {{ cfen: {=bool:?}, sem_en: {=bool:?}, scid: {=u8:?}, sem_wlist_cid[0]: {=bool:?}, sem_wlist_cid[1]: {=bool:?}, sem_wlist_cid[2]: {=bool:?}, sem_wlist_cid[3]: {=bool:?}, sem_wlist_cid[4]: {=bool:?}, sem_wlist_cid[5]: {=bool:?}, sem_wlist_cid[6]: {=bool:?} }}",
+                self.cfen(),
+                self.sem_en(),
+                self.scid(),
+                self.sem_wlist_cid(0usize),
+                self.sem_wlist_cid(1usize),
+                self.sem_wlist_cid(2usize),
+                self.sem_wlist_cid(3usize),
+                self.sem_wlist_cid(4usize),
+                self.sem_wlist_cid(5usize),
+                self.sem_wlist_cid(6usize)
+            )
+        }
+    }
+    #[doc = "GPDMA channel x control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChCr(pub u32);
@@ -355,6 +465,18 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
         #[inline(always)]
         pub const fn set_susp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "empty FIFO (write-only). Writing 1 drains the channel FIFO. Only on STM32G5 GPDMA and STM32H7P GPDMA/HPDMA (from SVD)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn drainfifo(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "empty FIFO (write-only). Writing 1 drains the channel FIFO. Only on STM32G5 GPDMA and STM32H7P GPDMA/HPDMA (from SVD)."]
+        #[inline(always)]
+        pub const fn set_drainfifo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "transfer complete interrupt enable"]
         #[must_use]
@@ -494,6 +616,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
                 .field("en", &self.en())
                 .field("reset", &self.reset())
                 .field("susp", &self.susp())
+                .field("drainfifo", &self.drainfifo())
                 .field("tcie", &self.tcie())
                 .field("htie", &self.htie())
                 .field("dteie", &self.dteie())
@@ -512,10 +635,11 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "ChCr {{ en: {=bool:?}, reset: {=bool:?}, susp: {=bool:?}, tcie: {=bool:?}, htie: {=bool:?}, dteie: {=bool:?}, uleie: {=bool:?}, useie: {=bool:?}, suspie: {=bool:?}, toie: {=bool:?}, lsm: {:?}, lap: {:?}, prio: {:?} }}",
+                "ChCr {{ en: {=bool:?}, reset: {=bool:?}, susp: {=bool:?}, drainfifo: {=bool:?}, tcie: {=bool:?}, htie: {=bool:?}, dteie: {=bool:?}, uleie: {=bool:?}, useie: {=bool:?}, suspie: {=bool:?}, toie: {=bool:?}, lsm: {:?}, lap: {:?}, prio: {:?} }}",
                 self.en(),
                 self.reset(),
                 self.susp(),
+                self.drainfifo(),
                 self.tcie(),
                 self.htie(),
                 self.dteie(),
@@ -529,7 +653,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
             )
         }
     }
-    #[doc = "GPDMA channel 7 flag clear register"]
+    #[doc = "GPDMA channel x flag clear register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChFcr(pub u32);
@@ -655,7 +779,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
             )
         }
     }
-    #[doc = "GPDMA channel 14 linked-list base address register"]
+    #[doc = "GPDMA channel x linked-list base address register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChLbar(pub u32);
@@ -691,21 +815,21 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else a user setting error is reported and no
             defmt::write!(f, "ChLbar {{ lba: {=u16:?} }}", self.lba())
         }
     }
-    #[doc = "GPDMA channel 15 alternate linked-list address register"]
+    #[doc = "GPDMA channel x linked-list address register (UB2/UT3 only on 2D channels)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChLlr(pub u32);
     impl ChLlr {
-        #[doc = "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA\\[15:20\\]
-= 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list GPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list GPDMA internal register file (CH\\[x\\].CTR1, CH\\[x\\].TR2, CH\\[x\\].BR1, CH\\[x\\].SAR, CH\\[x\\].DAR and CH\\[x\\].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored."]
+        #[doc = "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA\\[15:2\\]
+= 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list GPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list GPDMA internal register file (CH\\[x\\].TR1, CH\\[x\\].TR2, CH\\[x\\].BR1, CH\\[x\\].SAR, CH\\[x\\].DAR and CH\\[x\\].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored."]
         #[must_use]
         #[inline(always)]
         pub const fn la(&self) -> u16 {
             let val = (self.0 >> 2usize) & 0x3fff;
             val as u16
         }
-        #[doc = "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA\\[15:20\\]
-= 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list GPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list GPDMA internal register file (CH\\[x\\].CTR1, CH\\[x\\].TR2, CH\\[x\\].BR1, CH\\[x\\].SAR, CH\\[x\\].DAR and CH\\[x\\].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored."]
+        #[doc = "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA\\[15:2\\]
+= 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list GPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list GPDMA internal register file (CH\\[x\\].TR1, CH\\[x\\].TR2, CH\\[x\\].BR1, CH\\[x\\].SAR, CH\\[x\\].DAR and CH\\[x\\].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored."]
         #[inline(always)]
         pub const fn set_la(&mut self, val: u16) {
             self.0 = (self.0 & !(0x3fff << 2usize)) | (((val as u32) & 0x3fff) << 2usize);
@@ -849,7 +973,63 @@ is then restored to the programmed value after data transfer is completed and be
             )
         }
     }
-    #[doc = "GPDMA channel 15 status register"]
+    #[doc = "GPDMA channel x semaphore control register (only on STM32N6 HPDMA)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct ChSemcr(pub u32);
+    impl ChSemcr {
+        #[doc = "Mutual exclusion semaphore for the CID allocation of the channel x (in semaphore mode). Write: 0 = release, 1 = take the control of the channel. Read: 0 = channel CID-free, 1 = channel CID-allocated."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sem_mutex(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Mutual exclusion semaphore for the CID allocation of the channel x (in semaphore mode). Write: 0 = release, 1 = take the control of the channel. Read: 0 = channel CID-free, 1 = channel CID-allocated."]
+        #[inline(always)]
+        pub const fn set_sem_mutex(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Current CID allocated to the channel x (in semaphore mode). Read-only."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sem_ccid(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Current CID allocated to the channel x (in semaphore mode). Read-only."]
+        #[inline(always)]
+        pub const fn set_sem_ccid(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        }
+    }
+    impl Default for ChSemcr {
+        #[inline(always)]
+        fn default() -> ChSemcr {
+            ChSemcr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for ChSemcr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("ChSemcr")
+                .field("sem_mutex", &self.sem_mutex())
+                .field("sem_ccid", &self.sem_ccid())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for ChSemcr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "ChSemcr {{ sem_mutex: {=bool:?}, sem_ccid: {=u8:?} }}",
+                self.sem_mutex(),
+                self.sem_ccid()
+            )
+        }
+    }
+    #[doc = "GPDMA channel x status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChSr(pub u32);
@@ -865,6 +1045,18 @@ is then restored to the programmed value after data transfer is completed and be
         #[inline(always)]
         pub const fn set_idlef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "FIFO draining flag. Only on STM32G5 GPDMA and STM32H7P GPDMA/HPDMA (from SVD)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn drainingf(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FIFO draining flag. Only on STM32G5 GPDMA and STM32H7P GPDMA/HPDMA (from SVD)."]
+        #[inline(always)]
+        pub const fn set_drainingf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "transfer complete flag. A transfer complete event is either a block transfer complete, a 2D/repeated block transfer complete, a LLI transfer complete including the upload of the next LLI if any, or the full linked-list completion, depending on the transfer complete event mode (CH\\[x\\].TR2.TCEM\\[1:0\\])."]
         #[must_use]
@@ -951,18 +1143,20 @@ is then restored to the programmed value after data transfer is completed and be
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
         #[doc = "monitored FIFO level. Number of available write beats in the FIFO, in units of the programmed destination data width (see CH\\[x\\].TR1.DDW\\[1:0\\], in units of bytes, half-words, or words). Note: After having suspended an active transfer, the user may need to read FIFOL\\[7:0\\], additionally to CH\\[x\\].BR1.BDNT\\[15:0\\]
-and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to the destination. Before reading, the user may wait for the transfer to be suspended (CH\\[x\\].SR.SUSPF = 1)."]
+and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to the destination. Before reading, the user may wait for the transfer to be suspended (CH\\[x\\].SR.SUSPF = 1). FIFOL\\[8\\]
+only on HPDMA (FIFOL\\[8:0\\]); GPDMA has FIFOL\\[7:0\\]."]
         #[must_use]
         #[inline(always)]
-        pub const fn fifol(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0xff;
-            val as u8
+        pub const fn fifol(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0x01ff;
+            val as u16
         }
         #[doc = "monitored FIFO level. Number of available write beats in the FIFO, in units of the programmed destination data width (see CH\\[x\\].TR1.DDW\\[1:0\\], in units of bytes, half-words, or words). Note: After having suspended an active transfer, the user may need to read FIFOL\\[7:0\\], additionally to CH\\[x\\].BR1.BDNT\\[15:0\\]
-and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to the destination. Before reading, the user may wait for the transfer to be suspended (CH\\[x\\].SR.SUSPF = 1)."]
+and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to the destination. Before reading, the user may wait for the transfer to be suspended (CH\\[x\\].SR.SUSPF = 1). FIFOL\\[8\\]
+only on HPDMA (FIFOL\\[8:0\\]); GPDMA has FIFOL\\[7:0\\]."]
         #[inline(always)]
-        pub const fn set_fifol(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
+        pub const fn set_fifol(&mut self, val: u16) {
+            self.0 = (self.0 & !(0x01ff << 16usize)) | (((val as u32) & 0x01ff) << 16usize);
         }
     }
     impl Default for ChSr {
@@ -976,6 +1170,7 @@ and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to 
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("ChSr")
                 .field("idlef", &self.idlef())
+                .field("drainingf", &self.drainingf())
                 .field("tcf", &self.tcf())
                 .field("htf", &self.htf())
                 .field("dtef", &self.dtef())
@@ -992,8 +1187,9 @@ and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "ChSr {{ idlef: {=bool:?}, tcf: {=bool:?}, htf: {=bool:?}, dtef: {=bool:?}, ulef: {=bool:?}, usef: {=bool:?}, suspf: {=bool:?}, tof: {=bool:?}, fifol: {=u8:?} }}",
+                "ChSr {{ idlef: {=bool:?}, drainingf: {=bool:?}, tcf: {=bool:?}, htf: {=bool:?}, dtef: {=bool:?}, ulef: {=bool:?}, usef: {=bool:?}, suspf: {=bool:?}, tof: {=bool:?}, fifol: {=u16:?} }}",
                 self.idlef(),
+                self.drainingf(),
                 self.tcf(),
                 self.htf(),
                 self.dtef(),
@@ -1005,12 +1201,12 @@ and CH\\[x\\].BR1.BRC\\[10:0\\], to know how many data have been transferred to 
             )
         }
     }
-    #[doc = "GPDMA channel 8 transfer register 1"]
+    #[doc = "GPDMA channel x transfer register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChTr1(pub u32);
     impl ChTr1 {
-        #[doc = "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued. A source block size must be a multiple of the source data width (CH\\[x\\].BR1.BNDT\\[2:0\\]
+        #[doc = "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued (except on HPDMA with a 64-bit port). A source block size must be a multiple of the source data width (CH\\[x\\].BR1.BNDT\\[2:0\\]
 versus SDW_LOG2\\[1:0\\]). Otherwise, a user setting error is reported and no transfer is issued. A source single transfer must have an aligned address with its data width (start address CH\\[x\\].SAR\\[2:0\\]
 versus SDW_LOG2\\[1:0\\]). Otherwise, a user setting error is reported and none transfer is issued."]
         #[must_use]
@@ -1019,7 +1215,7 @@ versus SDW_LOG2\\[1:0\\]). Otherwise, a user setting error is reported and none 
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::Dw::from_bits(val as u8)
         }
-        #[doc = "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued. A source block size must be a multiple of the source data width (CH\\[x\\].BR1.BNDT\\[2:0\\]
+        #[doc = "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued (except on HPDMA with a 64-bit port). A source block size must be a multiple of the source data width (CH\\[x\\].BR1.BNDT\\[2:0\\]
 versus SDW_LOG2\\[1:0\\]). Otherwise, a user setting error is reported and no transfer is issued. A source single transfer must have an aligned address with its data width (start address CH\\[x\\].SAR\\[2:0\\]
 versus SDW_LOG2\\[1:0\\]). Otherwise, a user setting error is reported and none transfer is issued."]
         #[inline(always)]
@@ -1090,19 +1286,19 @@ versus SDW_LOG2\\[1:0\\]). Otherwise, a user setting error is reported and none 
         pub const fn set_sap(&mut self, val: super::vals::Ap) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
         }
-        #[doc = "security attribute of the GPDMA transfer from the source. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer from the source is non-secure."]
+        #[doc = "security attribute of the GPDMA transfer from the source (not on STM32H503, STM32H7R/S, STM32H7P). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer from the source is non-secure."]
         #[must_use]
         #[inline(always)]
         pub const fn ssec(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "security attribute of the GPDMA transfer from the source. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer from the source is non-secure."]
+        #[doc = "security attribute of the GPDMA transfer from the source (not on STM32H503, STM32H7R/S, STM32H7P). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer from the source is non-secure."]
         #[inline(always)]
         pub const fn set_ssec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued. A destination burst transfer must have an aligned address with its data width (start address CH\\[x\\].DAR\\[2:0\\]
+        #[doc = "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued (except on HPDMA with a 64-bit port). A destination burst transfer must have an aligned address with its data width (start address CH\\[x\\].DAR\\[2:0\\]
 and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a user setting error is reported and no transfer is issued."]
         #[must_use]
         #[inline(always)]
@@ -1110,7 +1306,7 @@ and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a
             let val = (self.0 >> 16usize) & 0x03;
             super::vals::Dw::from_bits(val as u8)
         }
-        #[doc = "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued. A destination burst transfer must have an aligned address with its data width (start address CH\\[x\\].DAR\\[2:0\\]
+        #[doc = "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued (except on HPDMA with a 64-bit port). A destination burst transfer must have an aligned address with its data width (start address CH\\[x\\].DAR\\[2:0\\]
 and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a user setting error is reported and no transfer is issued."]
         #[inline(always)]
         pub const fn set_ddw(&mut self, val: super::vals::Dw) {
@@ -1166,6 +1362,18 @@ and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a
         pub const fn set_dhx(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
+        #[doc = "destination word exchange. If set, the two consecutive (post PAM) words are exchanged in each destination double-word. Ignored if the destination data size is not a double-word. Only on HPDMA with a 64-bit (AXI) destination port."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dwx(&self) -> bool {
+            let val = (self.0 >> 28usize) & 0x01;
+            val != 0
+        }
+        #[doc = "destination word exchange. If set, the two consecutive (post PAM) words are exchanged in each destination double-word. Ignored if the destination data size is not a double-word. Only on HPDMA with a 64-bit (AXI) destination port."]
+        #[inline(always)]
+        pub const fn set_dwx(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
+        }
         #[doc = "destination allocated port. This bit is used to allocate the master port for the destination transfer. Note: This bit must be written when EN = 0. This bit is read-only when EN = 1."]
         #[must_use]
         #[inline(always)]
@@ -1178,14 +1386,14 @@ and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a
         pub const fn set_dap(&mut self, val: super::vals::Ap) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val.to_bits() as u32) & 0x01) << 30usize);
         }
-        #[doc = "security attribute of the GPDMA transfer to the destination. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer to the destination is non-secure."]
+        #[doc = "security attribute of the GPDMA transfer to the destination (not on STM32H503, STM32H7R/S, STM32H7P). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer to the destination is non-secure."]
         #[must_use]
         #[inline(always)]
         pub const fn dsec(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "security attribute of the GPDMA transfer to the destination. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer to the destination is non-secure."]
+        #[doc = "security attribute of the GPDMA transfer to the destination (not on STM32H503, STM32H7R/S, STM32H7P). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the GPDMA transfer to the destination is non-secure."]
         #[inline(always)]
         pub const fn set_dsec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1213,6 +1421,7 @@ and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a
                 .field("dbl_1", &self.dbl_1())
                 .field("dbx", &self.dbx())
                 .field("dhx", &self.dhx())
+                .field("dwx", &self.dwx())
                 .field("dap", &self.dap())
                 .field("dsec", &self.dsec())
                 .finish()
@@ -1223,7 +1432,7 @@ and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "ChTr1 {{ sdw: {:?}, sinc: {=bool:?}, sbl_1: {=u8:?}, pam: {:?}, sbx: {=bool:?}, sap: {:?}, ssec: {=bool:?}, ddw: {:?}, dinc: {=bool:?}, dbl_1: {=u8:?}, dbx: {=bool:?}, dhx: {=bool:?}, dap: {:?}, dsec: {=bool:?} }}",
+                "ChTr1 {{ sdw: {:?}, sinc: {=bool:?}, sbl_1: {=u8:?}, pam: {:?}, sbx: {=bool:?}, sap: {:?}, ssec: {=bool:?}, ddw: {:?}, dinc: {=bool:?}, dbl_1: {=u8:?}, dbx: {=bool:?}, dhx: {=bool:?}, dwx: {=bool:?}, dap: {:?}, dsec: {=bool:?} }}",
                 self.sdw(),
                 self.sinc(),
                 self.sbl_1(),
@@ -1236,29 +1445,30 @@ and address offset CH\\[x\\].TR3.DAO\\[2:0\\], versus DDW\\[1:0\\]). Otherwise a
                 self.dbl_1(),
                 self.dbx(),
                 self.dhx(),
+                self.dwx(),
                 self.dap(),
                 self.dsec()
             )
         }
     }
-    #[doc = "GPDMA channel 10 transfer register 2"]
+    #[doc = "GPDMA channel x transfer register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChTr2(pub u32);
     impl ChTr2 {
-        #[doc = "GPDMA hardware request selection. These bits are ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL\\[6:0\\]
+        #[doc = "GPDMA hardware request selection. These bits are ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL\\[7:0\\]
 value) to different active GPDMA channels (CH\\[x\\].CR.EN = 1 and CH\\[x\\].TR2.SWREQ = 0 for these channels). GPDMA is not intended to hardware support the case of simultaneous enabled channels incorrectly configured with a same hardware peripheral request signal, and there is no user setting error reporting."]
         #[must_use]
         #[inline(always)]
         pub const fn reqsel(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x7f;
+            let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "GPDMA hardware request selection. These bits are ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL\\[6:0\\]
+        #[doc = "GPDMA hardware request selection. These bits are ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL\\[7:0\\]
 value) to different active GPDMA channels (CH\\[x\\].CR.EN = 1 and CH\\[x\\].TR2.SWREQ = 0 for these channels). GPDMA is not intended to hardware support the case of simultaneous enabled channels incorrectly configured with a same hardware peripheral request signal, and there is no user setting error reporting."]
         #[inline(always)]
         pub const fn set_reqsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
         #[doc = "software request. This bit is internally taken into account when CH\\[x\\].CR.EN is asserted."]
         #[must_use]
@@ -1272,36 +1482,48 @@ value) to different active GPDMA channels (CH\\[x\\].CR.EN = 1 and CH\\[x\\].TR2
         pub const fn set_swreq(&mut self, val: super::vals::Swreq) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "destination hardware request. This bit is ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else: Note:"]
+        #[doc = "destination hardware request. This bit is ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer)."]
         #[must_use]
         #[inline(always)]
         pub const fn dreq(&self) -> super::vals::Dreq {
             let val = (self.0 >> 10usize) & 0x01;
             super::vals::Dreq::from_bits(val as u8)
         }
-        #[doc = "destination hardware request. This bit is ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else: Note:"]
+        #[doc = "destination hardware request. This bit is ignored if channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer)."]
         #[inline(always)]
         pub const fn set_dreq(&mut self, val: super::vals::Dreq) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
         }
-        #[doc = "Block hardware request. If the channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored. Else:"]
+        #[doc = "Block hardware request. If the channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored."]
         #[must_use]
         #[inline(always)]
         pub const fn breq(&self) -> super::vals::Breq {
             let val = (self.0 >> 11usize) & 0x01;
             super::vals::Breq::from_bits(val as u8)
         }
-        #[doc = "Block hardware request. If the channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored. Else:"]
+        #[doc = "Block hardware request. If the channel x is activated (CH\\[x\\].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored."]
         #[inline(always)]
         pub const fn set_breq(&mut self, val: super::vals::Breq) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
         }
+        #[doc = "Hardware request in peripheral flow control mode. Set to 1 to select peripheral flow control, where the peripheral can request an early termination of the block transfer. Not on STM32U5, STM32WBA5, STM32WBA6. Only on the channels that support peripheral flow control."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pfreq(&self) -> bool {
+            let val = (self.0 >> 12usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Hardware request in peripheral flow control mode. Set to 1 to select peripheral flow control, where the peripheral can request an early termination of the block transfer. Not on STM32U5, STM32WBA5, STM32WBA6. Only on the channels that support peripheral flow control."]
+        #[inline(always)]
+        pub const fn set_pfreq(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        }
         #[doc = "trigger mode. These bits define the transfer granularity for its conditioning by the trigger. If the channel x is enabled (CH\\[x\\].CR.EN asserted) with TRIGPOL\\[1:0\\]
 = 00 or 11, these TRIGM\\[1:0\\]
-bits are ignored. Else, a GPDMA transfer is conditioned by at least one trigger hit: first burst read of a 2D/repeated block transfer is conditioned by one hit trigger. – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The GPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL\\[1:0\\]
+bits are ignored. Else, a GPDMA transfer is conditioned by at least one trigger hit: – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The GPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL\\[1:0\\]
 = 01 or respectively TRIGPOL\\[1:0\\]
-= 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL\\[5:0\\]
-is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH\\[x\\].TR2 with a new value for any of TRIGSEL\\[5:0\\]
+= 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL\\[6:0\\]
+is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH\\[x\\].TR2 with a new value for any of TRIGSEL\\[6:0\\]
 or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the formerly defined LLIn trigger. After a first new trigger hitn+1 is memorized, if another second trigger hitn+2 is detected and if the hitn triggered transfer is still not completed, hitn+2 is lost and not memorized.memorized. A trigger overrun flag is reported (CH\\[x\\].SR.TOF =1 ), and an interrupt is generated if enabled (CH\\[x\\].CR.TOIE = 1). The channel is not automatically disabled by hardware due to a trigger overrun. Note: When the source block size is not a multiple of the source burst size and is a multiple of the source data width, then the last programmed source burst is not completed and is internally shorten to match the block size. In this case, if TRIGM\\[1:0\\]
 = 11 and (SWREQ =1 or (SWREQ = 0 and DREQ =0 )), the shortened burst transfer (by singles or/and by bursts of lower length) is conditioned once by the trigger. When the programmed destination burst is internally shortened by singles or/and by bursts of lower length (versus FIFO size, versus block size, 1-Kbyte boundary address crossing): if the trigger is conditioning the programmed destination burst (if TRIGM\\[1:0\\]
 = 11 and SWREQ = 0 and DREQ = 1), this shortened destination burst transfer is conditioned once by the trigger."]
@@ -1313,10 +1535,10 @@ or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the fo
         }
         #[doc = "trigger mode. These bits define the transfer granularity for its conditioning by the trigger. If the channel x is enabled (CH\\[x\\].CR.EN asserted) with TRIGPOL\\[1:0\\]
 = 00 or 11, these TRIGM\\[1:0\\]
-bits are ignored. Else, a GPDMA transfer is conditioned by at least one trigger hit: first burst read of a 2D/repeated block transfer is conditioned by one hit trigger. – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The GPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL\\[1:0\\]
+bits are ignored. Else, a GPDMA transfer is conditioned by at least one trigger hit: – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The GPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL\\[1:0\\]
 = 01 or respectively TRIGPOL\\[1:0\\]
-= 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL\\[5:0\\]
-is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH\\[x\\].TR2 with a new value for any of TRIGSEL\\[5:0\\]
+= 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL\\[6:0\\]
+is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH\\[x\\].TR2 with a new value for any of TRIGSEL\\[6:0\\]
 or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the formerly defined LLIn trigger. After a first new trigger hitn+1 is memorized, if another second trigger hitn+2 is detected and if the hitn triggered transfer is still not completed, hitn+2 is lost and not memorized.memorized. A trigger overrun flag is reported (CH\\[x\\].SR.TOF =1 ), and an interrupt is generated if enabled (CH\\[x\\].CR.TOIE = 1). The channel is not automatically disabled by hardware due to a trigger overrun. Note: When the source block size is not a multiple of the source burst size and is a multiple of the source data width, then the last programmed source burst is not completed and is internally shorten to match the block size. In this case, if TRIGM\\[1:0\\]
 = 11 and (SWREQ =1 or (SWREQ = 0 and DREQ =0 )), the shortened burst transfer (by singles or/and by bursts of lower length) is conditioned once by the trigger. When the programmed destination burst is internally shortened by singles or/and by bursts of lower length (versus FIFO size, versus block size, 1-Kbyte boundary address crossing): if the trigger is conditioning the programmed destination burst (if TRIGM\\[1:0\\]
 = 11 and SWREQ = 0 and DREQ = 1), this shortened destination burst transfer is conditioned once by the trigger."]
@@ -1329,23 +1551,23 @@ or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the fo
         #[must_use]
         #[inline(always)]
         pub const fn trigsel(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
+            let val = (self.0 >> 16usize) & 0x7f;
             val as u8
         }
         #[doc = "trigger event input selection. These bits select the trigger event input of the GPDMA transfer (as per ), with an active trigger event if TRIGPOL\\[1:0\\]
 ≠ 00."]
         #[inline(always)]
         pub const fn set_trigsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
+            self.0 = (self.0 & !(0x7f << 16usize)) | (((val as u32) & 0x7f) << 16usize);
         }
-        #[doc = "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL\\[5:0\\]."]
+        #[doc = "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL\\[6:0\\]."]
         #[must_use]
         #[inline(always)]
         pub const fn trigpol(&self) -> super::vals::Trigpol {
             let val = (self.0 >> 24usize) & 0x03;
             super::vals::Trigpol::from_bits(val as u8)
         }
-        #[doc = "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL\\[5:0\\]."]
+        #[doc = "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL\\[6:0\\]."]
         #[inline(always)]
         pub const fn set_trigpol(&mut self, val: super::vals::Trigpol) {
             self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
@@ -1383,6 +1605,7 @@ or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the fo
                 .field("swreq", &self.swreq())
                 .field("dreq", &self.dreq())
                 .field("breq", &self.breq())
+                .field("pfreq", &self.pfreq())
                 .field("trigm", &self.trigm())
                 .field("trigsel", &self.trigsel())
                 .field("trigpol", &self.trigpol())
@@ -1395,11 +1618,12 @@ or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the fo
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "ChTr2 {{ reqsel: {=u8:?}, swreq: {:?}, dreq: {:?}, breq: {:?}, trigm: {:?}, trigsel: {=u8:?}, trigpol: {:?}, tcem: {:?} }}",
+                "ChTr2 {{ reqsel: {=u8:?}, swreq: {:?}, dreq: {:?}, breq: {:?}, pfreq: {=bool:?}, trigm: {:?}, trigsel: {=u8:?}, trigpol: {:?}, tcem: {:?} }}",
                 self.reqsel(),
                 self.swreq(),
                 self.dreq(),
                 self.breq(),
+                self.pfreq(),
                 self.trigm(),
                 self.trigsel(),
                 self.trigpol(),
@@ -1407,7 +1631,7 @@ or TRIGPOL\\[1:0\\], resets the monitoring, trashing the memorized hit of the fo
             )
         }
     }
-    #[doc = "GPDMA channel 14 transfer register 3"]
+    #[doc = "GPDMA channel x transfer register 3 (only on 2D channels)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ChTr3(pub u32);
@@ -1468,12 +1692,12 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
             defmt::write!(f, "ChTr3 {{ sao: {=u16:?}, dao: {=u16:?} }}", self.sao(), self.dao())
         }
     }
-    #[doc = "GPDMA secure masked interrupt status register"]
+    #[doc = "GPDMA (secure / nonsecure) masked interrupt status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misr(pub u32);
     impl Misr {
-        #[doc = "MIS0"]
+        #[doc = "masked interrupt status of channel x"]
         #[must_use]
         #[inline(always)]
         pub const fn mis(&self, n: usize) -> bool {
@@ -1482,7 +1706,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "MIS0"]
+        #[doc = "masked interrupt status of channel x"]
         #[inline(always)]
         pub const fn set_mis(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -1549,7 +1773,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr(pub u32);
     impl Privcfgr {
-        #[doc = "PRIV0"]
+        #[doc = "privileged state of channel x"]
         #[must_use]
         #[inline(always)]
         pub const fn priv_(&self, n: usize) -> bool {
@@ -1558,7 +1782,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PRIV0"]
+        #[doc = "privileged state of channel x"]
         #[inline(always)]
         pub const fn set_priv_(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -1625,7 +1849,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rcfglockr(pub u32);
     impl Rcfglockr {
-        #[doc = "LOCK0"]
+        #[doc = "lock the configuration of SECx and PRIVx (channel x), until a global reset"]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self, n: usize) -> bool {
@@ -1634,7 +1858,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "LOCK0"]
+        #[doc = "lock the configuration of SECx and PRIVx (channel x), until a global reset"]
         #[inline(always)]
         pub const fn set_lock(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -1701,7 +1925,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "SEC0"]
+        #[doc = "secure state of channel x"]
         #[must_use]
         #[inline(always)]
         pub const fn sec(&self, n: usize) -> bool {
@@ -1710,7 +1934,7 @@ versus CH\\[x\\].TR1.DDW\\[1:0\\]). Else, a user setting error is reported and n
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SEC0"]
+        #[doc = "secure state of channel x"]
         #[inline(always)]
         pub const fn set_sec(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -1779,7 +2003,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ap {
-        #[doc = "port 0 (AHB) allocated"]
+        #[doc = "port 0 allocated (AHB on GPDMA, AXI on HPDMA)"]
         Port0 = 0x0,
         #[doc = "port 1 (AHB) allocated"]
         Port1 = 0x01,
@@ -1913,7 +2137,8 @@ pub mod vals {
         HalfWord = 0x01,
         #[doc = "word (4 bytes)"]
         Word = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "double-word (8 bytes). Only on HPDMA with a 64-bit port; a user setting error on GPDMA."]
+        DoubleWord = 0x03,
     }
     impl Dw {
         #[inline(always)]
@@ -1983,7 +2208,8 @@ pub mod vals {
         SignExtendOrRightTruncate = 0x01,
         #[doc = "source data is FIFO queued and packed/unpacked at the destination data width, to be transferred in a left (LSB) to right (MSB) order (named little endian) to the destination"]
         Pack = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "same as 10 (Pack)"]
+        PackAlt = 0x03,
     }
     impl Pam {
         #[inline(always)]
@@ -2013,7 +2239,7 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Prio {
         #[doc = "low priority, low weight"]
-        LowWithLowhWeight = 0x0,
+        LowWithLowWeight = 0x0,
         #[doc = "low priority, mid weight"]
         LowWithMidWeight = 0x01,
         #[doc = "low priority, high weight"]
@@ -2085,11 +2311,11 @@ is ignored."]
         #[doc = "at block level (when CH\\[x\\].BR1.BNDT\\[15:0\\]
 = 0): the complete (and the half) transfer event is generated at the (respectively half of the) end of a block."]
         EachBlock = 0x0,
-        #[doc = "channel x = 0 to 11, same as 00; channel x=12 to 15, at 2D/repeated block level (when CH\\[x\\].BR1.BRC\\[10:0\\]
+        #[doc = "on 2D channels, at 2D/repeated block level (when CH\\[x\\].BR1.BRC\\[10:0\\]
 = 0 and CH\\[x\\].BR1.BNDT\\[15:0\\]
-= 0), the complete (and the half) transfer event is generated at the end (respectively half of the end) of the 2D/repeated block."]
+= 0), the complete (and the half) transfer event is generated at the end (respectively half of the end) of the 2D/repeated block. On linear channels, same as 00."]
         Each2dBlock = 0x01,
-        #[doc = "at LLI level: the complete transfer event is generated at the end of the LLI transfer, including the update of the LLI if any. The half transfer event is generated at the half of the LLI data transfer (the LLI data transfer being a block transfer or a 2D/repeated block transfer for channel x = 12 to 15), if any data transfer."]
+        #[doc = "at LLI level: the complete transfer event is generated at the end of the LLI transfer, including the update of the LLI if any. The half transfer event is generated at the half of the LLI data transfer (the LLI data transfer being a block transfer, or a 2D/repeated block transfer on 2D channels), if any data transfer."]
         EachLinkedListItem = 0x02,
         #[doc = "at channel level: the complete transfer event is generated at the end of the last LLI transfer. The half transfer event is generated at the half of the data transfer of the last LLI. The last LLI updates the link address CH\\[x\\].LLR.LA\\[15:2\\]
 to zero and clears all the CH\\[x\\].LLR update bits (UT1, UT2, UB1, USA, UDA and ULL, plus UT3 and UB2 if present). If the channel transfer is continuous/infinite, no event is generated."]
@@ -2122,11 +2348,11 @@ to zero and clears all the CH\\[x\\].LLR update bits (UT1, UT2, UB1, USA, UDA an
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Trigm {
-        #[doc = "at block level: the first burst read of each block transfer is conditioned by one hit trigger (channel x = 12 to 15, for each block if a 2D/repeated block is configured with CH\\[x\\].BR1.BRC\\[10:0\\]
+        #[doc = "at block level: the first burst read of each block transfer is conditioned by one hit trigger (on 2D channels, for each block if a 2D/repeated block is configured with CH\\[x\\].BR1.BRC\\[10:0\\]
 ≠ 0)."]
         Block = 0x0,
-        #[doc = "channel x = 0 to 11, same as 00; channel x=12 to 15, at 2D/repeated block level, the"]
-        _2dBlock = 0x01,
+        #[doc = "on 2D channels, at 2D/repeated block level, the first burst read of a 2D/repeated block transfer is conditioned by one hit trigger. On linear channels, same as 00."]
+        Block2d = 0x01,
         #[doc = "at link level: a LLI link transfer is conditioned by one hit trigger. The LLI data transfer (if any) is not conditioned."]
         LinkedListItem = 0x02,
         #[doc = "at programmed burst level: If SWREQ = 1, each programmed burst read is conditioned by one hit trigger. If SWREQ = 0, each programmed burst that is requested by the selected peripheral, is conditioned by one hit trigger."]

@@ -36,7 +36,7 @@ impl Syscfg {
     }
     #[doc = "SYSCFG SRAM2 key register"]
     #[inline(always)]
-    pub const fn skr(self) -> crate::common::Reg<regs::Skr, crate::common::RW> {
+    pub const fn skr(self) -> crate::common::Reg<regs::Skr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "SYSCFG TSC comparator register"]
@@ -46,162 +46,162 @@ impl Syscfg {
     }
     #[doc = "SYSCFG interrupt line 0 status register"]
     #[inline(always)]
-    pub const fn itline0(self) -> crate::common::Reg<regs::Itline0, crate::common::RW> {
+    pub const fn itline0(self) -> crate::common::Reg<regs::Itline0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 1 status register"]
     #[inline(always)]
-    pub const fn itline1(self) -> crate::common::Reg<regs::Itline1, crate::common::RW> {
+    pub const fn itline1(self) -> crate::common::Reg<regs::Itline1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 2 status register"]
     #[inline(always)]
-    pub const fn itline2(self) -> crate::common::Reg<regs::Itline2, crate::common::RW> {
+    pub const fn itline2(self) -> crate::common::Reg<regs::Itline2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 3 status register"]
     #[inline(always)]
-    pub const fn itline3(self) -> crate::common::Reg<regs::Itline3, crate::common::RW> {
+    pub const fn itline3(self) -> crate::common::Reg<regs::Itline3, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 4 status register"]
     #[inline(always)]
-    pub const fn itline4(self) -> crate::common::Reg<regs::Itline4, crate::common::RW> {
+    pub const fn itline4(self) -> crate::common::Reg<regs::Itline4, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 5 status register"]
     #[inline(always)]
-    pub const fn itline5(self) -> crate::common::Reg<regs::Itline5, crate::common::RW> {
+    pub const fn itline5(self) -> crate::common::Reg<regs::Itline5, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 6 status register"]
     #[inline(always)]
-    pub const fn itline6(self) -> crate::common::Reg<regs::Itline6, crate::common::RW> {
+    pub const fn itline6(self) -> crate::common::Reg<regs::Itline6, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x98usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 7 status register"]
     #[inline(always)]
-    pub const fn itline7(self) -> crate::common::Reg<regs::Itline7, crate::common::RW> {
+    pub const fn itline7(self) -> crate::common::Reg<regs::Itline7, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 8 status register"]
     #[inline(always)]
-    pub const fn itline8(self) -> crate::common::Reg<regs::Itline8, crate::common::RW> {
+    pub const fn itline8(self) -> crate::common::Reg<regs::Itline8, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa0usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 9 status register"]
     #[inline(always)]
-    pub const fn itline9(self) -> crate::common::Reg<regs::Itline9, crate::common::RW> {
+    pub const fn itline9(self) -> crate::common::Reg<regs::Itline9, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 10 status register"]
     #[inline(always)]
-    pub const fn itline10(self) -> crate::common::Reg<regs::Itline10, crate::common::RW> {
+    pub const fn itline10(self) -> crate::common::Reg<regs::Itline10, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa8usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 11 status register"]
     #[inline(always)]
-    pub const fn itline11(self) -> crate::common::Reg<regs::Itline11, crate::common::RW> {
+    pub const fn itline11(self) -> crate::common::Reg<regs::Itline11, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xacusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 12 status register"]
     #[inline(always)]
-    pub const fn itline12(self) -> crate::common::Reg<regs::Itline12, crate::common::RW> {
+    pub const fn itline12(self) -> crate::common::Reg<regs::Itline12, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb0usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 13 status register"]
     #[inline(always)]
-    pub const fn itline13(self) -> crate::common::Reg<regs::Itline13, crate::common::RW> {
+    pub const fn itline13(self) -> crate::common::Reg<regs::Itline13, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb4usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 14 status register"]
     #[inline(always)]
-    pub const fn itline14(self) -> crate::common::Reg<regs::Itline14, crate::common::RW> {
+    pub const fn itline14(self) -> crate::common::Reg<regs::Itline14, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb8usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 15 status register"]
     #[inline(always)]
-    pub const fn itline15(self) -> crate::common::Reg<regs::Itline15, crate::common::RW> {
+    pub const fn itline15(self) -> crate::common::Reg<regs::Itline15, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xbcusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 16 status register"]
     #[inline(always)]
-    pub const fn itline16(self) -> crate::common::Reg<regs::Itline16, crate::common::RW> {
+    pub const fn itline16(self) -> crate::common::Reg<regs::Itline16, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc0usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 17 status register"]
     #[inline(always)]
-    pub const fn itline17(self) -> crate::common::Reg<regs::Itline17, crate::common::RW> {
+    pub const fn itline17(self) -> crate::common::Reg<regs::Itline17, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc4usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 18 status register"]
     #[inline(always)]
-    pub const fn itline18(self) -> crate::common::Reg<regs::Itline18, crate::common::RW> {
+    pub const fn itline18(self) -> crate::common::Reg<regs::Itline18, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc8usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 19 status register"]
     #[inline(always)]
-    pub const fn itline19(self) -> crate::common::Reg<regs::Itline19, crate::common::RW> {
+    pub const fn itline19(self) -> crate::common::Reg<regs::Itline19, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xccusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 20 status register"]
     #[inline(always)]
-    pub const fn itline20(self) -> crate::common::Reg<regs::Itline20, crate::common::RW> {
+    pub const fn itline20(self) -> crate::common::Reg<regs::Itline20, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xd0usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 21 status register"]
     #[inline(always)]
-    pub const fn itline21(self) -> crate::common::Reg<regs::Itline21, crate::common::RW> {
+    pub const fn itline21(self) -> crate::common::Reg<regs::Itline21, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xd4usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 22 status register"]
     #[inline(always)]
-    pub const fn itline22(self) -> crate::common::Reg<regs::Itline22, crate::common::RW> {
+    pub const fn itline22(self) -> crate::common::Reg<regs::Itline22, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xd8usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 23 status register"]
     #[inline(always)]
-    pub const fn itline23(self) -> crate::common::Reg<regs::Itline23, crate::common::RW> {
+    pub const fn itline23(self) -> crate::common::Reg<regs::Itline23, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xdcusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 24 status register"]
     #[inline(always)]
-    pub const fn itline24(self) -> crate::common::Reg<regs::Itline24, crate::common::RW> {
+    pub const fn itline24(self) -> crate::common::Reg<regs::Itline24, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xe0usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 25 status register"]
     #[inline(always)]
-    pub const fn itline25(self) -> crate::common::Reg<regs::Itline25, crate::common::RW> {
+    pub const fn itline25(self) -> crate::common::Reg<regs::Itline25, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xe4usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 26 status register"]
     #[inline(always)]
-    pub const fn itline26(self) -> crate::common::Reg<regs::Itline26, crate::common::RW> {
+    pub const fn itline26(self) -> crate::common::Reg<regs::Itline26, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xe8usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 27 status register"]
     #[inline(always)]
-    pub const fn itline27(self) -> crate::common::Reg<regs::Itline27, crate::common::RW> {
+    pub const fn itline27(self) -> crate::common::Reg<regs::Itline27, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xecusize) as _) }
     }
     #[doc = "SYSCFG interrupt line 28 status register"]
     #[inline(always)]
-    pub const fn itline28(self) -> crate::common::Reg<regs::Itline28, crate::common::RW> {
+    pub const fn itline28(self) -> crate::common::Reg<regs::Itline28, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf0usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 29 status register"]
     #[inline(always)]
-    pub const fn itline29(self) -> crate::common::Reg<regs::Itline29, crate::common::RW> {
+    pub const fn itline29(self) -> crate::common::Reg<regs::Itline29, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf4usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 30 status register"]
     #[inline(always)]
-    pub const fn itline30(self) -> crate::common::Reg<regs::Itline30, crate::common::RW> {
+    pub const fn itline30(self) -> crate::common::Reg<regs::Itline30, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf8usize) as _) }
     }
     #[doc = "SYSCFG interrupt line 31 status register"]
     #[inline(always)]
-    pub const fn itline31(self) -> crate::common::Reg<regs::Itline31, crate::common::RW> {
+    pub const fn itline31(self) -> crate::common::Reg<regs::Itline31, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xfcusize) as _) }
     }
 }
@@ -211,14 +211,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr1(pub u32);
     impl Cfgr1 {
-        #[doc = "Memory mapping selection bits These bits are set and cleared by software. They control the memory internal mapping at address 0x000010000. After reset these bits take on the value selected by the actual boot mode configuration. Refer to Section12.5: Boot configuration for more details. X0: Main flash memory mapped at 0x000010000"]
+        #[doc = "Memory mapping selection bits. They control the memory internal mapping at address 0x0000 0000. After reset these bits take on the value selected by the actual boot mode configuration. Refer to Section 2.5: Boot configuration for more details."]
         #[must_use]
         #[inline(always)]
         pub const fn mem_mode(&self) -> super::vals::MemMode {
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::MemMode::from_bits(val as u8)
         }
-        #[doc = "Memory mapping selection bits These bits are set and cleared by software. They control the memory internal mapping at address 0x000010000. After reset these bits take on the value selected by the actual boot mode configuration. Refer to Section12.5: Boot configuration for more details. X0: Main flash memory mapped at 0x000010000"]
+        #[doc = "Memory mapping selection bits. They control the memory internal mapping at address 0x0000 0000. After reset these bits take on the value selected by the actual boot mode configuration. Refer to Section 2.5: Boot configuration for more details."]
         #[inline(always)]
         pub const fn set_mem_mode(&mut self, val: super::vals::MemMode) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
@@ -259,14 +259,14 @@ pub mod regs {
         pub const fn set_ir_pol(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "IR Modulation Envelope signal selection This bitfield selects the signal for IR modulation envelope:"]
+        #[doc = "IR modulation envelope signal selection."]
         #[must_use]
         #[inline(always)]
         pub const fn ir_mod(&self) -> super::vals::IrMod {
             let val = (self.0 >> 6usize) & 0x03;
             super::vals::IrMod::from_bits(val as u8)
         }
-        #[doc = "IR Modulation Envelope signal selection This bitfield selects the signal for IR modulation envelope:"]
+        #[doc = "IR modulation envelope signal selection."]
         #[inline(always)]
         pub const fn set_ir_mod(&mut self, val: super::vals::IrMod) {
             self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
@@ -421,16 +421,16 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
     impl Cfgr2 {
-        #[doc = "Cortex<Superscript>1<Default 1 Font>-M0+ LOCKUP bit enable bit This bit is set by software and cleared by a system reset. It can be use to enable and lock the connection of Cortex<Superscript>1<Default 1 Font>-M0+ LOCKUP (Hardfault) output to TIM1/15/16 Break input."]
+        #[doc = "Cortex-M0+ LOCKUP bit enable bit. This bit is set by software and cleared by a system reset. It can be used to enable and lock the connection of Cortex-M0+ LOCKUP (Hardfault) output to TIM1/15/16 Break input."]
         #[must_use]
         #[inline(always)]
-        pub const fn ccl(&self) -> bool {
+        pub const fn cll(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Cortex<Superscript>1<Default 1 Font>-M0+ LOCKUP bit enable bit This bit is set by software and cleared by a system reset. It can be use to enable and lock the connection of Cortex<Superscript>1<Default 1 Font>-M0+ LOCKUP (Hardfault) output to TIM1/15/16 Break input."]
+        #[doc = "Cortex-M0+ LOCKUP bit enable bit. This bit is set by software and cleared by a system reset. It can be used to enable and lock the connection of Cortex-M0+ LOCKUP (Hardfault) output to TIM1/15/16 Break input."]
         #[inline(always)]
-        pub const fn set_ccl(&mut self, val: bool) {
+        pub const fn set_cll(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "SRAM1 parity lock bit This bit is set by software and cleared by a system reset. It can be used to enable and lock the SRAM1 parity error signal connection to TIM1/15/16 Break input."]
@@ -518,7 +518,7 @@ in the PWR_CR register."]
     impl core::fmt::Debug for Cfgr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cfgr2")
-                .field("ccl", &self.ccl())
+                .field("cll", &self.cll())
                 .field("spl", &self.spl())
                 .field("pvdl", &self.pvdl())
                 .field("eccl", &self.eccl())
@@ -533,8 +533,8 @@ in the PWR_CR register."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ ccl: {=bool:?}, spl: {=bool:?}, pvdl: {=bool:?}, eccl: {=bool:?}, bkpl: {=bool:?}, bkpf: {=bool:?}, spf: {=bool:?} }}",
-                self.ccl(),
+                "Cfgr2 {{ cll: {=bool:?}, spl: {=bool:?}, pvdl: {=bool:?}, eccl: {=bool:?}, bkpl: {=bool:?}, bkpf: {=bool:?}, spf: {=bool:?} }}",
+                self.cll(),
                 self.spl(),
                 self.pvdl(),
                 self.eccl(),
@@ -1915,28 +1915,28 @@ in the PWR_CR register."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Itline3(pub u32);
     impl Itline3 {
-        #[doc = "Flash interface interrupt request pending"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flash_itf(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Flash interface interrupt request pending"]
-        #[inline(always)]
-        pub const fn set_flash_itf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
         #[doc = "Flash interface ECC interrupt request pending"]
         #[must_use]
         #[inline(always)]
         pub const fn flash_ecc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Flash interface ECC interrupt request pending"]
         #[inline(always)]
         pub const fn set_flash_ecc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Flash interface interrupt request pending"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn flash_itf(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Flash interface interrupt request pending"]
+        #[inline(always)]
+        pub const fn set_flash_itf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
     }
@@ -1950,8 +1950,8 @@ in the PWR_CR register."]
     impl core::fmt::Debug for Itline3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Itline3")
-                .field("flash_itf", &self.flash_itf())
                 .field("flash_ecc", &self.flash_ecc())
+                .field("flash_itf", &self.flash_itf())
                 .finish()
         }
     }
@@ -1960,9 +1960,9 @@ in the PWR_CR register."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Itline3 {{ flash_itf: {=bool:?}, flash_ecc: {=bool:?} }}",
-                self.flash_itf(),
-                self.flash_ecc()
+                "Itline3 {{ flash_ecc: {=bool:?}, flash_itf: {=bool:?} }}",
+                self.flash_ecc(),
+                self.flash_itf()
             )
         }
     }
@@ -2575,7 +2575,7 @@ in the PWR_CR register."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Skr(pub u32);
     impl Skr {
-        #[doc = "SRAM2 write protection key for software erase The following steps are required to unlock the write protection of the SRAM2ER bit in the SYSCFG_CFGR2 register: Write 0xCA into KEY\\[7:0\\]
+        #[doc = "SRAM2 write protection key for software erase The following steps are required to unlock the write protection of the SRAM2ER bit in the SYSCFG_SCSR register: Write 0xCA into KEY\\[7:0\\]
 Write 0x53 into KEY\\[7:0\\]
 Writing a wrong key reactivates the write protection."]
         #[must_use]
@@ -2584,7 +2584,7 @@ Writing a wrong key reactivates the write protection."]
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "SRAM2 write protection key for software erase The following steps are required to unlock the write protection of the SRAM2ER bit in the SYSCFG_CFGR2 register: Write 0xCA into KEY\\[7:0\\]
+        #[doc = "SRAM2 write protection key for software erase The following steps are required to unlock the write protection of the SRAM2ER bit in the SYSCFG_SCSR register: Write 0xCA into KEY\\[7:0\\]
 Write 0x53 into KEY\\[7:0\\]
 Writing a wrong key reactivates the write protection."]
         #[inline(always)]
@@ -2733,8 +2733,8 @@ pub mod vals {
         Tim16 = 0x0,
         #[doc = "USART1"]
         Usart1 = 0x01,
-        #[doc = "USART2"]
-        Usart2 = 0x02,
+        #[doc = "USART4"]
+        Usart4 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl IrMod {
@@ -2764,11 +2764,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum MemMode {
-        _RESERVED_0 = 0x0,
-        #[doc = "System flash memory mapped at 0x000010000"]
+        #[doc = "Main flash memory mapped at 0x0000 0000"]
+        MainFlash = 0x0,
+        #[doc = "System flash memory mapped at 0x0000 0000"]
         SystemFlash = 0x01,
-        _RESERVED_2 = 0x02,
-        #[doc = "Embedded SRAM mapped at 0x000010000"]
+        #[doc = "Main flash memory mapped at 0x0000 0000"]
+        MainFlash2 = 0x02,
+        #[doc = "Embedded SRAM mapped at 0x0000 0000"]
         Sram = 0x03,
     }
     impl MemMode {

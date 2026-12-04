@@ -1546,7 +1546,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -1662,7 +1662,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -2058,7 +2058,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "DFSDMSEL"
+            },
             "enable": {
               "register": "APB2ENR",
               "field": "DFSDM1EN"
@@ -2394,7 +2397,7 @@
           "address": 1073935360,
           "registers": {
             "kind": "exti",
-            "version": "l5",
+            "version": "u5",
             "block": "EXTI"
           },
           "interrupts": [
@@ -2480,15 +2483,15 @@
             },
             "enable": {
               "register": "APB1ENR2",
-              "field": "FDCAN1EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1RSTR2",
-              "field": "FDCAN1RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1SMENR2",
-              "field": "FDCAN1SMEN"
+              "field": "FDCANSMEN"
             }
           },
           "pins": [
@@ -3130,7 +3133,7 @@
           "registers": {
             "kind": "gtzc",
             "version": "l5",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
           },
           "rcc": {
             "bus_clock": "HCLK1",
@@ -3196,7 +3199,7 @@
           "registers": {
             "kind": "gtzc",
             "version": "l5",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
           }
         },
         {
@@ -3247,7 +3250,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "I2C1SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "I2C1EN"
@@ -3338,7 +3344,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "I2C2SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "I2C2EN"
@@ -3419,7 +3428,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "I2C3SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "I2C3EN"
@@ -3501,7 +3513,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "I2C4SEL"
+            },
             "enable": {
               "register": "APB1ENR2",
               "field": "I2C4EN"
@@ -3871,7 +3886,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "LPUART1SEL"
+            },
             "enable": {
               "register": "APB1ENR2",
               "field": "LPUART1EN"
@@ -3984,7 +4002,10 @@
           },
           "rcc": {
             "bus_clock": "HCLK3",
-            "kernel_clock": "HCLK3",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "OCTOSPISEL"
+            },
             "enable": {
               "register": "AHB3ENR",
               "field": "OCTOSPI1EN"
@@ -4555,12 +4576,15 @@
           "address": 1073828864,
           "registers": {
             "kind": "sai",
-            "version": "v3_2pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "SAI1SEL"
+            },
             "enable": {
               "register": "APB2ENR",
               "field": "SAI1EN"
@@ -4804,12 +4828,15 @@
           "address": 1073829888,
           "registers": {
             "kind": "sai",
-            "version": "v3_2pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "SAI2SEL"
+            },
             "enable": {
               "register": "APB2ENR",
               "field": "SAI2EN"
@@ -4944,8 +4971,8 @@
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": {
-              "register": "CCIPR",
-              "field": "CLK48SEL"
+              "register": "CCIPR2",
+              "field": "SDMMCSEL"
             },
             "enable": {
               "register": "AHB2ENR",
@@ -5310,7 +5337,7 @@
             },
             "stop_enable": {
               "register": "APB1SMENR1",
-              "field": "SP3SMEN"
+              "field": "SPI3SMEN"
             }
           },
           "pins": [
@@ -7106,7 +7133,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "UART4SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "UART4EN"
@@ -7193,7 +7223,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "UART5SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "UART5EN"
@@ -7360,7 +7393,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "USART1SEL"
+            },
             "enable": {
               "register": "APB2ENR",
               "field": "USART1EN"
@@ -7482,7 +7518,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "USART2SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "USART2EN"
@@ -7609,7 +7648,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR",
+              "field": "USART3SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "USART3EN"

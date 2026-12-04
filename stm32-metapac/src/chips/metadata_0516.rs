@@ -1014,7 +1014,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "ADF1",
         address: 0x4202c800,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "adf",
+            version: "v1",
+            block: "ADF",
+            ir: &adf::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK2",
             kernel_clock: Mux(PeripheralRccMux {
@@ -1723,7 +1728,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44024000,
         registers: Some(PeripheralRegisters {
             kind: "dbgmcu",
-            version: "h5_ef",
+            version: "h5",
             block: "DBGMCU",
             ir: &dbgmcu::REGISTERS,
         }),
@@ -1784,7 +1789,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4202c000,
         registers: Some(PeripheralRegisters {
             kind: "dcmi",
-            version: "v1",
+            version: "v2",
             block: "DCMI",
             ir: &dcmi::REGISTERS,
         }),
@@ -2342,7 +2347,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40028000,
         registers: Some(PeripheralRegisters {
             kind: "eth",
-            version: "v2",
+            version: "v2b",
             block: "ETH",
             ir: &eth::REGISTERS,
         }),
@@ -2670,7 +2675,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44022000,
         registers: Some(PeripheralRegisters {
             kind: "exti",
-            version: "h5_ef",
+            version: "h5",
             block: "EXTI",
             ir: &exti::REGISTERS,
         }),
@@ -3104,7 +3109,31 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "FLASH",
             ir: &flash::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK1",
+            kernel_clock: Clock("HCLK1"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB1ENR",
+                field: "FLASHEN",
+            }),
+            reset: None,
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB1LPENR",
+                field: "FLASHLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4056,7 +4085,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40020000,
         registers: Some(PeripheralRegisters {
             kind: "gpdma",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "GPDMA",
             ir: &gpdma::REGISTERS,
         }),
@@ -4149,7 +4178,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40021000,
         registers: Some(PeripheralRegisters {
             kind: "gpdma",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "GPDMA",
             ir: &gpdma::REGISTERS,
         }),
@@ -4726,11 +4755,35 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40032400,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
-            block: "GTZC1_TZSC",
+            version: "v1",
+            block: "TZSC",
             ir: &gtzc::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK1",
+            kernel_clock: Clock("HCLK1"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB1ENR",
+                field: "TZSC1EN",
+            }),
+            reset: None,
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB1LPENR",
+                field: "TZSC1LPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -4743,7 +4796,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40032c00,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "MPCBB",
             ir: &gtzc::REGISTERS,
         }),
@@ -4760,7 +4813,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40033000,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "MPCBB",
             ir: &gtzc::REGISTERS,
         }),
@@ -4777,7 +4830,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40033400,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "MPCBB",
             ir: &gtzc::REGISTERS,
         }),
@@ -4794,7 +4847,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40033800,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "MPCBB",
             ir: &gtzc::REGISTERS,
         }),
@@ -4811,7 +4864,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40033c00,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "MPCBB",
             ir: &gtzc::REGISTERS,
         }),
@@ -4828,7 +4881,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40032800,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
+            version: "v1",
             block: "TZIC",
             ir: &gtzc::REGISTERS,
         }),
@@ -4858,8 +4911,8 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40032400,
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
-            version: "v1_h5_ef",
-            block: "GTZC1_TZSC",
+            version: "v1",
+            block: "TZSC",
             ir: &gtzc::REGISTERS,
         }),
         rcc: None,
@@ -4939,7 +4992,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40005400,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -5061,7 +5114,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40005800,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -5213,7 +5266,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44002800,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -5345,7 +5398,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44002c00,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -7536,7 +7589,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "MDF1",
         address: 0x40025000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "mdf",
+            version: "u5",
+            block: "MDF",
+            ir: &mdf::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK1",
             kernel_clock: Mux(PeripheralRccMux {
@@ -8003,7 +8061,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x47003400,
         registers: Some(PeripheralRegisters {
             kind: "octospim",
-            version: "v1",
+            version: "v2",
             block: "OCTOSPIM",
             ir: &octospim::REGISTERS,
         }),
@@ -8663,7 +8721,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x420c2000,
         registers: Some(PeripheralRegisters {
             kind: "pka",
-            version: "v1a",
+            version: "c5",
             block: "PKA",
             ir: &pka::REGISTERS,
         }),
@@ -8708,7 +8766,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "PLAY1",
         address: 0x44008000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "play",
+            version: "v1",
+            block: "PLAY",
+            ir: &play::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK3",
             kernel_clock: Mux(PeripheralRccMux {
@@ -9582,7 +9645,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x420c0800,
         registers: Some(PeripheralRegisters {
             kind: "rng",
-            version: "v3_h5_ef",
+            version: "v4",
             block: "RNG",
             ir: &rng::REGISTERS,
         }),
@@ -10210,7 +10273,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x46008000,
         registers: Some(PeripheralRegisters {
             kind: "sdmmc",
-            version: "v2",
+            version: "v3_u5",
             block: "SDMMC",
             ir: &sdmmc::REGISTERS,
         }),
@@ -10418,7 +10481,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x46008c00,
         registers: Some(PeripheralRegisters {
             kind: "sdmmc",
-            version: "v2",
+            version: "v3_u5",
             block: "SDMMC",
             ir: &sdmmc::REGISTERS,
         }),
@@ -10661,7 +10724,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40013000,
         registers: Some(PeripheralRegisters {
             kind: "spi",
-            version: "v5_i2s_h5",
+            version: "v5_i2s",
             block: "SPI",
             ir: &spi::REGISTERS,
         }),
@@ -10902,7 +10965,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40003800,
         registers: Some(PeripheralRegisters {
             kind: "spi",
-            version: "v5_i2s_h5",
+            version: "v5_i2s",
             block: "SPI",
             ir: &spi::REGISTERS,
         }),
@@ -11218,7 +11281,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40003c00,
         registers: Some(PeripheralRegisters {
             kind: "spi",
-            version: "v5_i2s_h5",
+            version: "v5_i2s",
             block: "SPI",
             ir: &spi::REGISTERS,
         }),
@@ -11434,7 +11497,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40014c00,
         registers: Some(PeripheralRegisters {
             kind: "spi",
-            version: "v5_i2s_h5",
+            version: "v5_i2s",
             block: "SPI",
             ir: &spi::REGISTERS,
         }),
@@ -11575,7 +11638,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44002000,
         registers: Some(PeripheralRegisters {
             kind: "spi",
-            version: "v5_i2s_h5",
+            version: "v5_i2s",
             block: "SPI",
             ir: &spi::REGISTERS,
         }),
@@ -11716,7 +11779,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40015000,
         registers: Some(PeripheralRegisters {
             kind: "spi",
-            version: "v5_i2s_h5",
+            version: "v5_i2s",
             block: "SPI",
             ir: &spi::REGISTERS,
         }),
@@ -11928,7 +11991,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44007c00,
         registers: Some(PeripheralRegisters {
             kind: "tamp",
-            version: "h5_ef",
+            version: "h5",
             block: "TAMP",
             ir: &tamp::REGISTERS,
         }),
@@ -15691,15 +15754,15 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Clock("PCLK1"),
             enable: Some(PeripheralRccRegister {
                 register: "APB1HENR",
-                field: "UCPDEN",
+                field: "UCPD1EN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "APB1HRSTR",
-                field: "UCPDRST",
+                field: "UCPD1RST",
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB1HLPENR",
-                field: "UCPDLPEN",
+                field: "UCPD1LPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -16805,15 +16868,15 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             enable: Some(PeripheralRccRegister {
                 register: "AHB2ENR",
-                field: "OTGFSEN",
+                field: "USB_OTG_FSEN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "AHB2RSTR",
-                field: "OTGFSRST",
+                field: "USB_OTG_FSRST",
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2LPENR",
-                field: "OTGFSLPEN",
+                field: "USB_OTG_FSLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -16877,7 +16940,34 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "VREFBUF",
             ir: &vrefbuf::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "PCLK3",
+            kernel_clock: Clock("PCLK3"),
+            enable: Some(PeripheralRccRegister {
+                register: "APB3ENR",
+                field: "VREFEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "APB3RSTR",
+                field: "VREFRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "APB3LPENR",
+                field: "VREFLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -17917,6 +18007,8 @@ pub(crate) static PINS: &[Pin] = &[
 pub mod adc;
 #[path = "../registers/adccommon_v3.rs"]
 pub mod adccommon;
+#[path = "../registers/adf_v1.rs"]
+pub mod adf;
 #[path = "../registers/can_fdcan_v1.rs"]
 pub mod can;
 #[path = "../registers/cec_v2.rs"]
@@ -17931,11 +18023,11 @@ pub mod crc;
 pub mod crs;
 #[path = "../registers/dac_v6.rs"]
 pub mod dac;
-#[path = "../registers/dbgmcu_h5_ef.rs"]
+#[path = "../registers/dbgmcu_h5.rs"]
 pub mod dbgmcu;
 #[path = "../registers/dcache_v1.rs"]
 pub mod dcache;
-#[path = "../registers/dcmi_v1.rs"]
+#[path = "../registers/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../registers/dlyb_v1.rs"]
 pub mod dlyb;
@@ -17943,9 +18035,9 @@ pub mod dlyb;
 pub mod dma2d;
 #[path = "../registers/dts_v1.rs"]
 pub mod dts;
-#[path = "../registers/eth_v2.rs"]
+#[path = "../registers/eth_v2b.rs"]
 pub mod eth;
-#[path = "../registers/exti_h5_ef.rs"]
+#[path = "../registers/exti_h5.rs"]
 pub mod exti;
 #[path = "../registers/fdcanram_v1.rs"]
 pub mod fdcanram;
@@ -17957,15 +18049,15 @@ pub mod fmac;
 pub mod fmc;
 #[path = "../registers/gfxtim_v1.rs"]
 pub mod gfxtim;
-#[path = "../registers/gpdma_v1_h5_ef.rs"]
+#[path = "../registers/gpdma_v1.rs"]
 pub mod gpdma;
 #[path = "../registers/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../registers/gtzc_v1_h5_ef.rs"]
+#[path = "../registers/gtzc_v1.rs"]
 pub mod gtzc;
 #[path = "../registers/hash_v3.rs"]
 pub mod hash;
-#[path = "../registers/i2c_v2.rs"]
+#[path = "../registers/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../registers/i3c_v1.rs"]
 pub mod i3c;
@@ -17979,16 +18071,20 @@ pub mod jpeg;
 pub mod lptim;
 #[path = "../registers/ltdc_v1.rs"]
 pub mod ltdc;
+#[path = "../registers/mdf_u5.rs"]
+pub mod mdf;
 #[path = "../registers/octospi_v2.rs"]
 pub mod octospi;
-#[path = "../registers/octospim_v1.rs"]
+#[path = "../registers/octospim_v2.rs"]
 pub mod octospim;
 #[path = "../registers/opamp_v4.rs"]
 pub mod opamp;
 #[path = "../registers/otg_v1.rs"]
 pub mod otg;
-#[path = "../registers/pka_v1a.rs"]
+#[path = "../registers/pka_c5.rs"]
 pub mod pka;
+#[path = "../registers/play_v1.rs"]
+pub mod play;
 #[path = "../registers/pssi_v1.rs"]
 pub mod pssi;
 #[path = "../registers/pwr_h5_ef.rs"]
@@ -17997,19 +18093,19 @@ pub mod pwr;
 pub mod ramcfg;
 #[path = "../registers/rcc_h5_ef.rs"]
 pub mod rcc;
-#[path = "../registers/rng_v3_h5_ef.rs"]
+#[path = "../registers/rng_v4.rs"]
 pub mod rng;
 #[path = "../registers/rtc_v3_h5.rs"]
 pub mod rtc;
 #[path = "../registers/sai_v4_2pdm.rs"]
 pub mod sai;
-#[path = "../registers/sdmmc_v2.rs"]
+#[path = "../registers/sdmmc_v3_u5.rs"]
 pub mod sdmmc;
-#[path = "../registers/spi_v5_i2s_h5.rs"]
+#[path = "../registers/spi_v5_i2s.rs"]
 pub mod spi;
 #[path = "../registers/syscfg_h5_ef.rs"]
 pub mod syscfg;
-#[path = "../registers/tamp_h5_ef.rs"]
+#[path = "../registers/tamp_h5.rs"]
 pub mod tamp;
 #[path = "../registers/timer_v2.rs"]
 pub mod timer;

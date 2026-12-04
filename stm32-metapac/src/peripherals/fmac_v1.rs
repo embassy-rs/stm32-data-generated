@@ -259,14 +259,14 @@ pub mod regs {
         #[doc = "Function"]
         #[must_use]
         #[inline(always)]
-        pub const fn func(&self) -> u8 {
+        pub const fn func(&self) -> super::vals::Func {
             let val = (self.0 >> 24usize) & 0x7f;
-            val as u8
+            super::vals::Func::from_bits(val as u8)
         }
         #[doc = "Function"]
         #[inline(always)]
-        pub const fn set_func(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x7f << 24usize)) | (((val as u32) & 0x7f) << 24usize);
+        pub const fn set_func(&mut self, val: super::vals::Func) {
+            self.0 = (self.0 & !(0x7f << 24usize)) | (((val.to_bits() as u32) & 0x7f) << 24usize);
         }
         #[doc = "Enable execution"]
         #[must_use]
@@ -304,7 +304,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Param {{ p: {=u8:?}, q: {=u8:?}, r: {=u8:?}, func: {=u8:?}, start: {=bool:?} }}",
+                "Param {{ p: {=u8:?}, q: {=u8:?}, r: {=u8:?}, func: {:?}, start: {=bool:?} }}",
                 self.p(),
                 self.q(),
                 self.r(),
@@ -318,14 +318,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rdata(pub u32);
     impl Rdata {
-        #[doc = "Read data (contents of the Y output buffer at the address indicated by the READ pointer)"]
+        #[doc = "Read data, q1.15 format (contents of the Y output buffer at the address indicated by the READ pointer)"]
         #[must_use]
         #[inline(always)]
         pub const fn res(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Read data (contents of the Y output buffer at the address indicated by the READ pointer)"]
+        #[doc = "Read data, q1.15 format (contents of the Y output buffer at the address indicated by the READ pointer)"]
         #[inline(always)]
         pub const fn set_res(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -452,14 +452,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wdata(pub u32);
     impl Wdata {
-        #[doc = "Write data (write data are transferred to the address indicated by the write pointer)"]
+        #[doc = "Write data, q1.15 format (write data are transferred to the address indicated by the write pointer)"]
         #[must_use]
         #[inline(always)]
         pub const fn wdata(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Write data (write data are transferred to the address indicated by the write pointer)"]
+        #[doc = "Write data, q1.15 format (write data are transferred to the address indicated by the write pointer)"]
         #[inline(always)]
         pub const fn set_wdata(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -515,14 +515,14 @@ pub mod regs {
         #[doc = "Watermark for buffer full flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn full_wm(&self) -> u8 {
+        pub const fn full_wm(&self) -> super::vals::Watermark {
             let val = (self.0 >> 24usize) & 0x03;
-            val as u8
+            super::vals::Watermark::from_bits(val as u8)
         }
         #[doc = "Watermark for buffer full flag"]
         #[inline(always)]
-        pub const fn set_full_wm(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
+        pub const fn set_full_wm(&mut self, val: super::vals::Watermark) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
     }
     impl Default for X1bufcfg {
@@ -546,7 +546,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "X1bufcfg {{ x1_base: {=u8:?}, x1_buf_size: {=u8:?}, full_wm: {=u8:?} }}",
+                "X1bufcfg {{ x1_base: {=u8:?}, x1_buf_size: {=u8:?}, full_wm: {:?} }}",
                 self.x1_base(),
                 self.x1_buf_size(),
                 self.full_wm()
@@ -641,14 +641,14 @@ pub mod regs {
         #[doc = "Watermark for buffer empty flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn empty_wm(&self) -> u8 {
+        pub const fn empty_wm(&self) -> super::vals::Watermark {
             let val = (self.0 >> 24usize) & 0x03;
-            val as u8
+            super::vals::Watermark::from_bits(val as u8)
         }
         #[doc = "Watermark for buffer empty flag"]
         #[inline(always)]
-        pub const fn set_empty_wm(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
+        pub const fn set_empty_wm(&mut self, val: super::vals::Watermark) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
     }
     impl Default for Ybufcfg {
@@ -672,11 +672,110 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ybufcfg {{ y_base: {=u8:?}, y_buf_size: {=u8:?}, empty_wm: {=u8:?} }}",
+                "Ybufcfg {{ y_base: {=u8:?}, y_buf_size: {=u8:?}, empty_wm: {:?} }}",
                 self.y_base(),
                 self.y_buf_size(),
                 self.empty_wm()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Func(u8);
+    impl Func {
+        #[doc = "Load X1 buffer"]
+        pub const LoadX1: Self = Self(0x01);
+        #[doc = "Load X2 buffer"]
+        pub const LoadX2: Self = Self(0x02);
+        #[doc = "Load Y buffer"]
+        pub const LoadY: Self = Self(0x03);
+        #[doc = "Convolution (FIR filter)"]
+        pub const Fir: Self = Self(0x08);
+        #[doc = "IIR filter (direct form 1)"]
+        pub const Iir: Self = Self(0x09);
+    }
+    impl Func {
+        pub const fn from_bits(val: u8) -> Func {
+            Self(val & 0x7f)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Func {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0x01 => f.write_str("LoadX1"),
+                0x02 => f.write_str("LoadX2"),
+                0x03 => f.write_str("LoadY"),
+                0x08 => f.write_str("Fir"),
+                0x09 => f.write_str("Iir"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Func {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0x01 => defmt::write!(f, "LoadX1"),
+                0x02 => defmt::write!(f, "LoadX2"),
+                0x03 => defmt::write!(f, "LoadY"),
+                0x08 => defmt::write!(f, "Fir"),
+                0x09 => defmt::write!(f, "Iir"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Func {
+        #[inline(always)]
+        fn from(val: u8) -> Func {
+            Func::from_bits(val)
+        }
+    }
+    impl From<Func> for u8 {
+        #[inline(always)]
+        fn from(val: Func) -> u8 {
+            Func::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Watermark {
+        #[doc = "Threshold = 1"]
+        Threshold1 = 0x0,
+        #[doc = "Threshold = 2"]
+        Threshold2 = 0x01,
+        #[doc = "Threshold = 4"]
+        Threshold4 = 0x02,
+        #[doc = "Threshold = 8"]
+        Threshold8 = 0x03,
+    }
+    impl Watermark {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Watermark {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Watermark {
+        #[inline(always)]
+        fn from(val: u8) -> Watermark {
+            Watermark::from_bits(val)
+        }
+    }
+    impl From<Watermark> for u8 {
+        #[inline(always)]
+        fn from(val: Watermark) -> u8 {
+            Watermark::to_bits(val)
         }
     }
 }

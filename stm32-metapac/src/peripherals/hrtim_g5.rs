@@ -103,12 +103,12 @@ impl Hrtim {
     }
     #[doc = "High Resolution Timer: Output Disable Register"]
     #[inline(always)]
-    pub const fn odisr(self) -> crate::common::Reg<regs::HrtimOdisr, crate::common::RW> {
+    pub const fn odisr(self) -> crate::common::Reg<regs::HrtimOdisr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0718usize) as _) }
     }
     #[doc = "High Resolution Timer: Output Disable Status Register"]
     #[inline(always)]
-    pub const fn odsr(self) -> crate::common::Reg<regs::HrtimOdsr, crate::common::RW> {
+    pub const fn odsr(self) -> crate::common::Reg<regs::HrtimOdsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x071cusize) as _) }
     }
     #[doc = "High Resolution Timer: Burst Mode Control Register"]
@@ -164,7 +164,7 @@ Register"]
             crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0740usize + ([0usize, 8usize][n] as usize)) as _)
         }
     }
-    #[doc = "High Resolution Timer: DLL Control Register"]
+    #[doc = "High Resolution Timer: DLL Control Register (not available on STM32H7P)"]
     #[inline(always)]
     pub const fn dllcr(self) -> crate::common::Reg<regs::HrtimDllcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x074cusize) as _) }
@@ -187,18 +187,19 @@ Register"]
     #[doc = "High Resolution Timer: Burst DMA Timer X update Register"]
     #[inline(always)]
     pub const fn bdtupr(self, n: usize) -> crate::common::Reg<regs::HrtimBdtupr, crate::common::RW> {
-        assert!(n < 5usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x075cusize + n * 4usize) as _) }
+        assert!(n < 6usize);
+        unsafe {
+            crate::common::Reg::from_ptr(
+                self.ptr
+                    .wrapping_add(0x075cusize + ([0usize, 4usize, 8usize, 12usize, 16usize, 24usize][n] as usize))
+                    as _,
+            )
+        }
     }
     #[doc = "High Resolution Timer: Burst DMA Data Register"]
     #[inline(always)]
     pub const fn bdmadr(self) -> crate::common::Reg<regs::HrtimBdmadr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0770usize) as _) }
-    }
-    #[doc = "High Resolution Timer: Burst DMA Timer F update Register"]
-    #[inline(always)]
-    pub const fn bdtfupr(self) -> crate::common::Reg<regs::HrtimBdtfupr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0774usize) as _) }
     }
     #[doc = "High Resolution Timer: ADC Extended Trigger Register"]
     #[inline(always)]
@@ -328,10 +329,11 @@ impl HrtimTim {
             )
         }
     }
-    #[doc = "Timer X Compare X Compound Register"]
+    #[doc = "Timer X Compare 1 Compound Register"]
     #[inline(always)]
-    pub const fn cmpc(self) -> crate::common::Reg<regs::Timxcmpc, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
+    pub const fn cmpc(self, n: usize) -> crate::common::Reg<regs::Timxcmpc, crate::common::RW> {
+        assert!(n < 1usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + ([0usize][n] as usize)) as _) }
     }
     #[doc = "Timer X Capture X Register"]
     #[inline(always)]
@@ -420,393 +422,317 @@ impl HrtimTim {
     }
 }
 pub mod regs {
-    #[doc = "High Resolution Timer: ADC Trigger 1 Register"]
+    #[doc = "High Resolution Timer: ADC Trigger 1 and 3 Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimAdc1r(pub u32);
     impl HrtimAdc1r {
-        #[doc = "ADC trigger 1 on master compare 1."]
+        #[doc = "ADC trigger 1/3 on master compare X"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1mc1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn adcmc(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on master compare 1."]
+        #[doc = "ADC trigger 1/3 on master compare X"]
         #[inline(always)]
-        pub const fn set_adc1mc1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_adcmc(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ADC trigger 1 on master compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc1mc2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on master compare 2."]
-        #[inline(always)]
-        pub const fn set_adc1mc2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "ADC trigger 1 on master compare 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc1mc3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on master compare 3."]
-        #[inline(always)]
-        pub const fn set_adc1mc3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "ADC trigger 1 on master compare 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc1mc4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on master compare 4."]
-        #[inline(always)]
-        pub const fn set_adc1mc4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "ADC trigger 1 on master period."]
+        #[doc = "ADC trigger 1/3 on master period"]
         #[must_use]
         #[inline(always)]
         pub const fn adcmper(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on master period."]
+        #[doc = "ADC trigger 1/3 on master period"]
         #[inline(always)]
         pub const fn set_adcmper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "ADC trigger 1 on external event 1less thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on external event X+1 (X = 0..4)"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1eev1(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
+        pub const fn adceev(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 5usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on external event 1less thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on external event X+1 (X = 0..4)"]
         #[inline(always)]
-        pub const fn set_adc1eev1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_adceev(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 5usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ADC trigger 1 on external event 2less thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on timer F compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1eev2(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on external event 2less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc1eev2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "ADC trigger 1 on external event 3less thansup>(1)less than/sup>."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc1eev3(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on external event 3less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc1eev3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "ADC trigger 1 on external event 4less thansup>(1)less than/sup>."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc1eev4(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on external event 4less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc1eev4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "ADC trigger 1 on external event 5less thansup>(1)less than/sup>."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc1eev5(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 1 on external event 5less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc1eev5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "ADC trigger 1 on timer F compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adctc2(&self) -> bool {
+        pub const fn adctfc2(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer F compare 2."]
+        #[doc = "ADC trigger 1/3 on timer F compare 2"]
         #[inline(always)]
-        pub const fn set_adctc2(&mut self, val: bool) {
+        pub const fn set_adctfc2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "ADC trigger 1 on timer A compare 3."]
+        #[doc = "ADC trigger 1/3 on timer A compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tac3(&self) -> bool {
+        pub const fn adctac3(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer A compare 3."]
+        #[doc = "ADC trigger 1/3 on timer A compare 3"]
         #[inline(always)]
-        pub const fn set_adc1tac3(&mut self, val: bool) {
+        pub const fn set_adctac3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "ADC trigger 1 on timer A compare 4."]
+        #[doc = "ADC trigger 1/3 on timer A compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tac4(&self) -> bool {
+        pub const fn adctac4(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer A compare 4."]
+        #[doc = "ADC trigger 1/3 on timer A compare 4"]
         #[inline(always)]
-        pub const fn set_adc1tac4(&mut self, val: bool) {
+        pub const fn set_adctac4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "ADC trigger 1 on timer A period."]
+        #[doc = "ADC trigger 1/3 on timer A period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1taper(&self) -> bool {
+        pub const fn adctaper(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer A period."]
+        #[doc = "ADC trigger 1/3 on timer A period"]
         #[inline(always)]
-        pub const fn set_adc1taper(&mut self, val: bool) {
+        pub const fn set_adctaper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "ADC trigger 1 on timer A reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on timer A reset and counter roll-over"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tarst(&self) -> bool {
+        pub const fn adctarst(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer A reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on timer A reset and counter roll-over"]
         #[inline(always)]
-        pub const fn set_adc1tarst(&mut self, val: bool) {
+        pub const fn set_adctarst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "ADC trigger 1 on timer F compare 3."]
+        #[doc = "ADC trigger 1/3 on timer F compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tfc3(&self) -> bool {
+        pub const fn adctfc3(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer F compare 3."]
+        #[doc = "ADC trigger 1/3 on timer F compare 3"]
         #[inline(always)]
-        pub const fn set_adc1tfc3(&mut self, val: bool) {
+        pub const fn set_adctfc3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "ADC trigger 1 on timer B compare 3."]
+        #[doc = "ADC trigger 1/3 on timer B compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tbc3(&self) -> bool {
+        pub const fn adctbc3(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer B compare 3."]
+        #[doc = "ADC trigger 1/3 on timer B compare 3"]
         #[inline(always)]
-        pub const fn set_adc1tbc3(&mut self, val: bool) {
+        pub const fn set_adctbc3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "ADC trigger 1 on timer B compare 4."]
+        #[doc = "ADC trigger 1/3 on timer B compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tbc4(&self) -> bool {
+        pub const fn adctbc4(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer B compare 4."]
+        #[doc = "ADC trigger 1/3 on timer B compare 4"]
         #[inline(always)]
-        pub const fn set_adc1tbc4(&mut self, val: bool) {
+        pub const fn set_adctbc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "ADC trigger 1 on timer B period."]
+        #[doc = "ADC trigger 1/3 on timer B period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tbper(&self) -> bool {
+        pub const fn adctbper(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer B period."]
+        #[doc = "ADC trigger 1/3 on timer B period"]
         #[inline(always)]
-        pub const fn set_adc1tbper(&mut self, val: bool) {
+        pub const fn set_adctbper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "ADC trigger 1 on timer B reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on timer B reset and counter roll-over"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tbrst(&self) -> bool {
+        pub const fn adctbrst(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer B reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 1/3 on timer B reset and counter roll-over"]
         #[inline(always)]
-        pub const fn set_adc1tbrst(&mut self, val: bool) {
+        pub const fn set_adctbrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "ADC trigger 1 on timer F compare 4."]
+        #[doc = "ADC trigger 1/3 on timer F compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tfc4(&self) -> bool {
+        pub const fn adctfc4(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer F compare 4."]
+        #[doc = "ADC trigger 1/3 on timer F compare 4"]
         #[inline(always)]
-        pub const fn set_adc1tfc4(&mut self, val: bool) {
+        pub const fn set_adctfc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "ADC trigger 1 on timer C compare 3."]
+        #[doc = "ADC trigger 1/3 on timer C compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tcc3(&self) -> bool {
+        pub const fn adctcc3(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer C compare 3."]
+        #[doc = "ADC trigger 1/3 on timer C compare 3"]
         #[inline(always)]
-        pub const fn set_adc1tcc3(&mut self, val: bool) {
+        pub const fn set_adctcc3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "ADC trigger 1 on timer C compare 4."]
+        #[doc = "ADC trigger 1/3 on timer C compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tcc4(&self) -> bool {
+        pub const fn adctcc4(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer C compare 4."]
+        #[doc = "ADC trigger 1/3 on timer C compare 4"]
         #[inline(always)]
-        pub const fn set_adc1tcc4(&mut self, val: bool) {
+        pub const fn set_adctcc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "ADC trigger 1 on timer C period."]
+        #[doc = "ADC trigger 1/3 on timer C period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tcper(&self) -> bool {
+        pub const fn adctcper(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer C period."]
+        #[doc = "ADC trigger 1/3 on timer C period"]
         #[inline(always)]
-        pub const fn set_adc1tcper(&mut self, val: bool) {
+        pub const fn set_adctcper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "ADC trigger 1 on timer F period."]
+        #[doc = "ADC trigger 1/3 on timer F period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tfper(&self) -> bool {
+        pub const fn adctfper(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer F period."]
+        #[doc = "ADC trigger 1/3 on timer F period"]
         #[inline(always)]
-        pub const fn set_adc1tfper(&mut self, val: bool) {
+        pub const fn set_adctfper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "ADC trigger 1 on timer D compare 3."]
+        #[doc = "ADC trigger 1/3 on timer D compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tdc3(&self) -> bool {
+        pub const fn adctdc3(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer D compare 3."]
+        #[doc = "ADC trigger 1/3 on timer D compare 3"]
         #[inline(always)]
-        pub const fn set_adc1tdc3(&mut self, val: bool) {
+        pub const fn set_adctdc3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "ADC trigger 1 on timer D compare 4."]
+        #[doc = "ADC trigger 1/3 on timer D compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tdc4(&self) -> bool {
+        pub const fn adctdc4(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer D compare 4."]
+        #[doc = "ADC trigger 1/3 on timer D compare 4"]
         #[inline(always)]
-        pub const fn set_adc1tdc4(&mut self, val: bool) {
+        pub const fn set_adctdc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "ADC trigger 1 on timer D period."]
+        #[doc = "ADC trigger 1/3 on timer D period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tdper(&self) -> bool {
+        pub const fn adctdper(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer D period."]
+        #[doc = "ADC trigger 1/3 on timer D period"]
         #[inline(always)]
-        pub const fn set_adc1tdper(&mut self, val: bool) {
+        pub const fn set_adctdper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "ADC trigger 1 on timer F reset and counter roll-over."]
+        #[doc = "ADC trigger 1/3 on timer F reset and counter roll-over"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tfrst(&self) -> bool {
+        pub const fn adctfrst(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer F reset and counter roll-over."]
+        #[doc = "ADC trigger 1/3 on timer F reset and counter roll-over"]
         #[inline(always)]
-        pub const fn set_adc1tfrst(&mut self, val: bool) {
+        pub const fn set_adctfrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "ADC trigger 1 on timer E compare 3."]
+        #[doc = "ADC trigger 1/3 on timer E compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tec3(&self) -> bool {
+        pub const fn adctec3(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer E compare 3."]
+        #[doc = "ADC trigger 1/3 on timer E compare 3"]
         #[inline(always)]
-        pub const fn set_adc1tec3(&mut self, val: bool) {
+        pub const fn set_adctec3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "ADC trigger 1 on timer E compare 4."]
+        #[doc = "ADC trigger 1/3 on timer E compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1tec4(&self) -> bool {
+        pub const fn adctec4(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer E compare 4."]
+        #[doc = "ADC trigger 1/3 on timer E compare 4"]
         #[inline(always)]
-        pub const fn set_adc1tec4(&mut self, val: bool) {
+        pub const fn set_adctec4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "ADC trigger 1 on timer E period."]
+        #[doc = "ADC trigger 1/3 on timer E period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc1teper(&self) -> bool {
+        pub const fn adcteper(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 1 on timer E period."]
+        #[doc = "ADC trigger 1/3 on timer E period"]
         #[inline(always)]
-        pub const fn set_adc1teper(&mut self, val: bool) {
+        pub const fn set_adcteper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -820,38 +746,38 @@ pub mod regs {
     impl core::fmt::Debug for HrtimAdc1r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimAdc1r")
-                .field("adc1mc1", &self.adc1mc1())
-                .field("adc1mc2", &self.adc1mc2())
-                .field("adc1mc3", &self.adc1mc3())
-                .field("adc1mc4", &self.adc1mc4())
+                .field("adcmc[0]", &self.adcmc(0usize))
+                .field("adcmc[1]", &self.adcmc(1usize))
+                .field("adcmc[2]", &self.adcmc(2usize))
+                .field("adcmc[3]", &self.adcmc(3usize))
                 .field("adcmper", &self.adcmper())
-                .field("adc1eev1", &self.adc1eev1())
-                .field("adc1eev2", &self.adc1eev2())
-                .field("adc1eev3", &self.adc1eev3())
-                .field("adc1eev4", &self.adc1eev4())
-                .field("adc1eev5", &self.adc1eev5())
-                .field("adctc2", &self.adctc2())
-                .field("adc1tac3", &self.adc1tac3())
-                .field("adc1tac4", &self.adc1tac4())
-                .field("adc1taper", &self.adc1taper())
-                .field("adc1tarst", &self.adc1tarst())
-                .field("adc1tfc3", &self.adc1tfc3())
-                .field("adc1tbc3", &self.adc1tbc3())
-                .field("adc1tbc4", &self.adc1tbc4())
-                .field("adc1tbper", &self.adc1tbper())
-                .field("adc1tbrst", &self.adc1tbrst())
-                .field("adc1tfc4", &self.adc1tfc4())
-                .field("adc1tcc3", &self.adc1tcc3())
-                .field("adc1tcc4", &self.adc1tcc4())
-                .field("adc1tcper", &self.adc1tcper())
-                .field("adc1tfper", &self.adc1tfper())
-                .field("adc1tdc3", &self.adc1tdc3())
-                .field("adc1tdc4", &self.adc1tdc4())
-                .field("adc1tdper", &self.adc1tdper())
-                .field("adc1tfrst", &self.adc1tfrst())
-                .field("adc1tec3", &self.adc1tec3())
-                .field("adc1tec4", &self.adc1tec4())
-                .field("adc1teper", &self.adc1teper())
+                .field("adceev[0]", &self.adceev(0usize))
+                .field("adceev[1]", &self.adceev(1usize))
+                .field("adceev[2]", &self.adceev(2usize))
+                .field("adceev[3]", &self.adceev(3usize))
+                .field("adceev[4]", &self.adceev(4usize))
+                .field("adctfc2", &self.adctfc2())
+                .field("adctac3", &self.adctac3())
+                .field("adctac4", &self.adctac4())
+                .field("adctaper", &self.adctaper())
+                .field("adctarst", &self.adctarst())
+                .field("adctfc3", &self.adctfc3())
+                .field("adctbc3", &self.adctbc3())
+                .field("adctbc4", &self.adctbc4())
+                .field("adctbper", &self.adctbper())
+                .field("adctbrst", &self.adctbrst())
+                .field("adctfc4", &self.adctfc4())
+                .field("adctcc3", &self.adctcc3())
+                .field("adctcc4", &self.adctcc4())
+                .field("adctcper", &self.adctcper())
+                .field("adctfper", &self.adctfper())
+                .field("adctdc3", &self.adctdc3())
+                .field("adctdc4", &self.adctdc4())
+                .field("adctdper", &self.adctdper())
+                .field("adctfrst", &self.adctfrst())
+                .field("adctec3", &self.adctec3())
+                .field("adctec4", &self.adctec4())
+                .field("adcteper", &self.adcteper())
                 .finish()
         }
     }
@@ -860,429 +786,353 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimAdc1r {{ adc1mc1: {=bool:?}, adc1mc2: {=bool:?}, adc1mc3: {=bool:?}, adc1mc4: {=bool:?}, adcmper: {=bool:?}, adc1eev1: {=bool:?}, adc1eev2: {=bool:?}, adc1eev3: {=bool:?}, adc1eev4: {=bool:?}, adc1eev5: {=bool:?}, adctc2: {=bool:?}, adc1tac3: {=bool:?}, adc1tac4: {=bool:?}, adc1taper: {=bool:?}, adc1tarst: {=bool:?}, adc1tfc3: {=bool:?}, adc1tbc3: {=bool:?}, adc1tbc4: {=bool:?}, adc1tbper: {=bool:?}, adc1tbrst: {=bool:?}, adc1tfc4: {=bool:?}, adc1tcc3: {=bool:?}, adc1tcc4: {=bool:?}, adc1tcper: {=bool:?}, adc1tfper: {=bool:?}, adc1tdc3: {=bool:?}, adc1tdc4: {=bool:?}, adc1tdper: {=bool:?}, adc1tfrst: {=bool:?}, adc1tec3: {=bool:?}, adc1tec4: {=bool:?}, adc1teper: {=bool:?} }}",
-                self.adc1mc1(),
-                self.adc1mc2(),
-                self.adc1mc3(),
-                self.adc1mc4(),
+                "HrtimAdc1r {{ adcmc[0]: {=bool:?}, adcmc[1]: {=bool:?}, adcmc[2]: {=bool:?}, adcmc[3]: {=bool:?}, adcmper: {=bool:?}, adceev[0]: {=bool:?}, adceev[1]: {=bool:?}, adceev[2]: {=bool:?}, adceev[3]: {=bool:?}, adceev[4]: {=bool:?}, adctfc2: {=bool:?}, adctac3: {=bool:?}, adctac4: {=bool:?}, adctaper: {=bool:?}, adctarst: {=bool:?}, adctfc3: {=bool:?}, adctbc3: {=bool:?}, adctbc4: {=bool:?}, adctbper: {=bool:?}, adctbrst: {=bool:?}, adctfc4: {=bool:?}, adctcc3: {=bool:?}, adctcc4: {=bool:?}, adctcper: {=bool:?}, adctfper: {=bool:?}, adctdc3: {=bool:?}, adctdc4: {=bool:?}, adctdper: {=bool:?}, adctfrst: {=bool:?}, adctec3: {=bool:?}, adctec4: {=bool:?}, adcteper: {=bool:?} }}",
+                self.adcmc(0usize),
+                self.adcmc(1usize),
+                self.adcmc(2usize),
+                self.adcmc(3usize),
                 self.adcmper(),
-                self.adc1eev1(),
-                self.adc1eev2(),
-                self.adc1eev3(),
-                self.adc1eev4(),
-                self.adc1eev5(),
-                self.adctc2(),
-                self.adc1tac3(),
-                self.adc1tac4(),
-                self.adc1taper(),
-                self.adc1tarst(),
-                self.adc1tfc3(),
-                self.adc1tbc3(),
-                self.adc1tbc4(),
-                self.adc1tbper(),
-                self.adc1tbrst(),
-                self.adc1tfc4(),
-                self.adc1tcc3(),
-                self.adc1tcc4(),
-                self.adc1tcper(),
-                self.adc1tfper(),
-                self.adc1tdc3(),
-                self.adc1tdc4(),
-                self.adc1tdper(),
-                self.adc1tfrst(),
-                self.adc1tec3(),
-                self.adc1tec4(),
-                self.adc1teper()
+                self.adceev(0usize),
+                self.adceev(1usize),
+                self.adceev(2usize),
+                self.adceev(3usize),
+                self.adceev(4usize),
+                self.adctfc2(),
+                self.adctac3(),
+                self.adctac4(),
+                self.adctaper(),
+                self.adctarst(),
+                self.adctfc3(),
+                self.adctbc3(),
+                self.adctbc4(),
+                self.adctbper(),
+                self.adctbrst(),
+                self.adctfc4(),
+                self.adctcc3(),
+                self.adctcc4(),
+                self.adctcper(),
+                self.adctfper(),
+                self.adctdc3(),
+                self.adctdc4(),
+                self.adctdper(),
+                self.adctfrst(),
+                self.adctec3(),
+                self.adctec4(),
+                self.adcteper()
             )
         }
     }
-    #[doc = "High Resolution Timer: ADC Trigger 2 Register"]
+    #[doc = "High Resolution Timer: ADC Trigger 2 and 4 Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimAdc2r(pub u32);
     impl HrtimAdc2r {
-        #[doc = "ADC trigger 2 on master compare 1."]
+        #[doc = "ADC trigger 2/4 on master compare X"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2mc1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn adcmc(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on master compare 1."]
+        #[doc = "ADC trigger 2/4 on master compare X"]
         #[inline(always)]
-        pub const fn set_adc2mc1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_adcmc(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ADC trigger 2 on master compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2mc2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on master compare 2."]
-        #[inline(always)]
-        pub const fn set_adc2mc2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "ADC trigger 2 on master compare 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2mc3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on master compare 3."]
-        #[inline(always)]
-        pub const fn set_adc2mc3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "ADC trigger 2 on master compare 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2mc4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on master compare 4."]
-        #[inline(always)]
-        pub const fn set_adc2mc4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "ADC trigger 2 on master period."]
+        #[doc = "ADC trigger 2/4 on master period"]
         #[must_use]
         #[inline(always)]
         pub const fn adcmper(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on master period."]
+        #[doc = "ADC trigger 2/4 on master period"]
         #[inline(always)]
         pub const fn set_adcmper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "ADC trigger 2 on external event 6less thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on external event X+6 (X = 0..4)"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2eev6(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
+        pub const fn adceev(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 5usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on external event 6less thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on external event X+6 (X = 0..4)"]
         #[inline(always)]
-        pub const fn set_adc2eev6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_adceev(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 5usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ADC trigger 2 on external event 7less thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on timer A compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2eev7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on external event 7less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc2eev7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "ADC trigger 2 on external event 8less thansup>(1)less than/sup>."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2eev8(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on external event 8less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc2eev8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "ADC trigger 2 on external event 9less thansup>(1)less than/sup>."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2eev9(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on external event 9less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc2eev9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "ADC trigger 2 on external event 10less thansup>(1)less than/sup>."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2eev10(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ADC trigger 2 on external event 10less thansup>(1)less than/sup>."]
-        #[inline(always)]
-        pub const fn set_adc2eev10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "ADC trigger 2 on timer A compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adc2tac2(&self) -> bool {
+        pub const fn adctac2(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer A compare 2."]
+        #[doc = "ADC trigger 2/4 on timer A compare 2"]
         #[inline(always)]
-        pub const fn set_adc2tac2(&mut self, val: bool) {
+        pub const fn set_adctac2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "ADC trigger 2 on timer F compare 2."]
+        #[doc = "ADC trigger 2/4 on timer F compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tfc2(&self) -> bool {
+        pub const fn adctfc2(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer F compare 2."]
+        #[doc = "ADC trigger 2/4 on timer F compare 2"]
         #[inline(always)]
-        pub const fn set_adc2tfc2(&mut self, val: bool) {
+        pub const fn set_adctfc2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "ADC trigger 2 on timer A compare 4."]
+        #[doc = "ADC trigger 2/4 on timer A compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tac4(&self) -> bool {
+        pub const fn adctac4(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer A compare 4."]
+        #[doc = "ADC trigger 2/4 on timer A compare 4"]
         #[inline(always)]
-        pub const fn set_adc2tac4(&mut self, val: bool) {
+        pub const fn set_adctac4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "ADC trigger 2 on timer A period."]
+        #[doc = "ADC trigger 2/4 on timer A period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2taper(&self) -> bool {
+        pub const fn adctaper(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer A period."]
+        #[doc = "ADC trigger 2/4 on timer A period"]
         #[inline(always)]
-        pub const fn set_adc2taper(&mut self, val: bool) {
+        pub const fn set_adctaper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "ADC trigger 2 on timer B compare 2."]
+        #[doc = "ADC trigger 2/4 on timer B compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tbc2(&self) -> bool {
+        pub const fn adctbc2(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer B compare 2."]
+        #[doc = "ADC trigger 2/4 on timer B compare 2"]
         #[inline(always)]
-        pub const fn set_adc2tbc2(&mut self, val: bool) {
+        pub const fn set_adctbc2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "ADC trigger 2 on timer F compare 3."]
+        #[doc = "ADC trigger 2/4 on timer F compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tfc3(&self) -> bool {
+        pub const fn adctfc3(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer F compare 3."]
+        #[doc = "ADC trigger 2/4 on timer F compare 3"]
         #[inline(always)]
-        pub const fn set_adc2tfc3(&mut self, val: bool) {
+        pub const fn set_adctfc3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "ADC trigger 2 on timer B compare 4."]
+        #[doc = "ADC trigger 2/4 on timer B compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tbc4(&self) -> bool {
+        pub const fn adctbc4(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer B compare 4."]
+        #[doc = "ADC trigger 2/4 on timer B compare 4"]
         #[inline(always)]
-        pub const fn set_adc2tbc4(&mut self, val: bool) {
+        pub const fn set_adctbc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "ADC trigger 2 on timer B period."]
+        #[doc = "ADC trigger 2/4 on timer B period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tbper(&self) -> bool {
+        pub const fn adctbper(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer B period."]
+        #[doc = "ADC trigger 2/4 on timer B period"]
         #[inline(always)]
-        pub const fn set_adc2tbper(&mut self, val: bool) {
+        pub const fn set_adctbper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "ADC trigger 2 on timer C compare 2."]
+        #[doc = "ADC trigger 2/4 on timer C compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tcc2(&self) -> bool {
+        pub const fn adctcc2(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer C compare 2."]
+        #[doc = "ADC trigger 2/4 on timer C compare 2"]
         #[inline(always)]
-        pub const fn set_adc2tcc2(&mut self, val: bool) {
+        pub const fn set_adctcc2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "ADC trigger 2 on timer F compare 4."]
+        #[doc = "ADC trigger 2/4 on timer F compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tfc4(&self) -> bool {
+        pub const fn adctfc4(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer F compare 4."]
+        #[doc = "ADC trigger 2/4 on timer F compare 4"]
         #[inline(always)]
-        pub const fn set_adc2tfc4(&mut self, val: bool) {
+        pub const fn set_adctfc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "ADC trigger 2 on timer C compare 4."]
+        #[doc = "ADC trigger 2/4 on timer C compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tcc4(&self) -> bool {
+        pub const fn adctcc4(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer C compare 4."]
+        #[doc = "ADC trigger 2/4 on timer C compare 4"]
         #[inline(always)]
-        pub const fn set_adc2tcc4(&mut self, val: bool) {
+        pub const fn set_adctcc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "ADC trigger 2 on timer C period."]
+        #[doc = "ADC trigger 2/4 on timer C period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tcper(&self) -> bool {
+        pub const fn adctcper(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer C period."]
+        #[doc = "ADC trigger 2/4 on timer C period"]
         #[inline(always)]
-        pub const fn set_adc2tcper(&mut self, val: bool) {
+        pub const fn set_adctcper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "ADC trigger 2 on timer C reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on timer C reset and counter roll-over"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tcrst(&self) -> bool {
+        pub const fn adctcrst(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer C reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on timer C reset and counter roll-over"]
         #[inline(always)]
-        pub const fn set_adc2tcrst(&mut self, val: bool) {
+        pub const fn set_adctcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "ADC trigger 2 on timer D compare 2."]
+        #[doc = "ADC trigger 2/4 on timer D compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tdc2(&self) -> bool {
+        pub const fn adctdc2(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer D compare 2."]
+        #[doc = "ADC trigger 2/4 on timer D compare 2"]
         #[inline(always)]
-        pub const fn set_adc2tdc2(&mut self, val: bool) {
+        pub const fn set_adctdc2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "ADC trigger 2 on timer F period."]
+        #[doc = "ADC trigger 2/4 on timer F period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tfper(&self) -> bool {
+        pub const fn adctfper(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer F period."]
+        #[doc = "ADC trigger 2/4 on timer F period"]
         #[inline(always)]
-        pub const fn set_adc2tfper(&mut self, val: bool) {
+        pub const fn set_adctfper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "ADC trigger 2 on timer D compare 4."]
+        #[doc = "ADC trigger 2/4 on timer D compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tdc4(&self) -> bool {
+        pub const fn adctdc4(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer D compare 4."]
+        #[doc = "ADC trigger 2/4 on timer D compare 4"]
         #[inline(always)]
-        pub const fn set_adc2tdc4(&mut self, val: bool) {
+        pub const fn set_adctdc4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "ADC trigger 2 on timer D period."]
+        #[doc = "ADC trigger 2/4 on timer D period"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tdper(&self) -> bool {
+        pub const fn adctdper(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer D period."]
+        #[doc = "ADC trigger 2/4 on timer D period"]
         #[inline(always)]
-        pub const fn set_adc2tdper(&mut self, val: bool) {
+        pub const fn set_adctdper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "ADC trigger 2 on timer D reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on timer D reset and counter roll-over"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tdrst(&self) -> bool {
+        pub const fn adctdrst(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer D reset and counter roll-overless thansup>(1)less than/sup>."]
+        #[doc = "ADC trigger 2/4 on timer D reset and counter roll-over"]
         #[inline(always)]
-        pub const fn set_adc2tdrst(&mut self, val: bool) {
+        pub const fn set_adctdrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "ADC trigger 2 on timer E compare 2."]
+        #[doc = "ADC trigger 2/4 on timer E compare 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tec2(&self) -> bool {
+        pub const fn adctec2(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer E compare 2."]
+        #[doc = "ADC trigger 2/4 on timer E compare 2"]
         #[inline(always)]
-        pub const fn set_adc2tec2(&mut self, val: bool) {
+        pub const fn set_adctec2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "ADC trigger 2 on timer E compare 3."]
+        #[doc = "ADC trigger 2/4 on timer E compare 3"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tec3(&self) -> bool {
+        pub const fn adctec3(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer E compare 3."]
+        #[doc = "ADC trigger 2/4 on timer E compare 3"]
         #[inline(always)]
-        pub const fn set_adc2tec3(&mut self, val: bool) {
+        pub const fn set_adctec3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "ADC trigger 2 on timer E compare 4."]
+        #[doc = "ADC trigger 2/4 on timer E compare 4"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2tec4(&self) -> bool {
+        pub const fn adctec4(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer E compare 4."]
+        #[doc = "ADC trigger 2/4 on timer E compare 4"]
         #[inline(always)]
-        pub const fn set_adc2tec4(&mut self, val: bool) {
+        pub const fn set_adctec4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "ADC trigger 2 on timer E reset and counter roll-over."]
+        #[doc = "ADC trigger 2/4 on timer E reset and counter roll-over"]
         #[must_use]
         #[inline(always)]
-        pub const fn adc2terst(&self) -> bool {
+        pub const fn adcterst(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "ADC trigger 2 on timer E reset and counter roll-over."]
+        #[doc = "ADC trigger 2/4 on timer E reset and counter roll-over"]
         #[inline(always)]
-        pub const fn set_adc2terst(&mut self, val: bool) {
+        pub const fn set_adcterst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -1296,38 +1146,38 @@ pub mod regs {
     impl core::fmt::Debug for HrtimAdc2r {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimAdc2r")
-                .field("adc2mc1", &self.adc2mc1())
-                .field("adc2mc2", &self.adc2mc2())
-                .field("adc2mc3", &self.adc2mc3())
-                .field("adc2mc4", &self.adc2mc4())
+                .field("adcmc[0]", &self.adcmc(0usize))
+                .field("adcmc[1]", &self.adcmc(1usize))
+                .field("adcmc[2]", &self.adcmc(2usize))
+                .field("adcmc[3]", &self.adcmc(3usize))
                 .field("adcmper", &self.adcmper())
-                .field("adc2eev6", &self.adc2eev6())
-                .field("adc2eev7", &self.adc2eev7())
-                .field("adc2eev8", &self.adc2eev8())
-                .field("adc2eev9", &self.adc2eev9())
-                .field("adc2eev10", &self.adc2eev10())
-                .field("adc2tac2", &self.adc2tac2())
-                .field("adc2tfc2", &self.adc2tfc2())
-                .field("adc2tac4", &self.adc2tac4())
-                .field("adc2taper", &self.adc2taper())
-                .field("adc2tbc2", &self.adc2tbc2())
-                .field("adc2tfc3", &self.adc2tfc3())
-                .field("adc2tbc4", &self.adc2tbc4())
-                .field("adc2tbper", &self.adc2tbper())
-                .field("adc2tcc2", &self.adc2tcc2())
-                .field("adc2tfc4", &self.adc2tfc4())
-                .field("adc2tcc4", &self.adc2tcc4())
-                .field("adc2tcper", &self.adc2tcper())
-                .field("adc2tcrst", &self.adc2tcrst())
-                .field("adc2tdc2", &self.adc2tdc2())
-                .field("adc2tfper", &self.adc2tfper())
-                .field("adc2tdc4", &self.adc2tdc4())
-                .field("adc2tdper", &self.adc2tdper())
-                .field("adc2tdrst", &self.adc2tdrst())
-                .field("adc2tec2", &self.adc2tec2())
-                .field("adc2tec3", &self.adc2tec3())
-                .field("adc2tec4", &self.adc2tec4())
-                .field("adc2terst", &self.adc2terst())
+                .field("adceev[0]", &self.adceev(0usize))
+                .field("adceev[1]", &self.adceev(1usize))
+                .field("adceev[2]", &self.adceev(2usize))
+                .field("adceev[3]", &self.adceev(3usize))
+                .field("adceev[4]", &self.adceev(4usize))
+                .field("adctac2", &self.adctac2())
+                .field("adctfc2", &self.adctfc2())
+                .field("adctac4", &self.adctac4())
+                .field("adctaper", &self.adctaper())
+                .field("adctbc2", &self.adctbc2())
+                .field("adctfc3", &self.adctfc3())
+                .field("adctbc4", &self.adctbc4())
+                .field("adctbper", &self.adctbper())
+                .field("adctcc2", &self.adctcc2())
+                .field("adctfc4", &self.adctfc4())
+                .field("adctcc4", &self.adctcc4())
+                .field("adctcper", &self.adctcper())
+                .field("adctcrst", &self.adctcrst())
+                .field("adctdc2", &self.adctdc2())
+                .field("adctfper", &self.adctfper())
+                .field("adctdc4", &self.adctdc4())
+                .field("adctdper", &self.adctdper())
+                .field("adctdrst", &self.adctdrst())
+                .field("adctec2", &self.adctec2())
+                .field("adctec3", &self.adctec3())
+                .field("adctec4", &self.adctec4())
+                .field("adcterst", &self.adcterst())
                 .finish()
         }
     }
@@ -1336,39 +1186,39 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimAdc2r {{ adc2mc1: {=bool:?}, adc2mc2: {=bool:?}, adc2mc3: {=bool:?}, adc2mc4: {=bool:?}, adcmper: {=bool:?}, adc2eev6: {=bool:?}, adc2eev7: {=bool:?}, adc2eev8: {=bool:?}, adc2eev9: {=bool:?}, adc2eev10: {=bool:?}, adc2tac2: {=bool:?}, adc2tfc2: {=bool:?}, adc2tac4: {=bool:?}, adc2taper: {=bool:?}, adc2tbc2: {=bool:?}, adc2tfc3: {=bool:?}, adc2tbc4: {=bool:?}, adc2tbper: {=bool:?}, adc2tcc2: {=bool:?}, adc2tfc4: {=bool:?}, adc2tcc4: {=bool:?}, adc2tcper: {=bool:?}, adc2tcrst: {=bool:?}, adc2tdc2: {=bool:?}, adc2tfper: {=bool:?}, adc2tdc4: {=bool:?}, adc2tdper: {=bool:?}, adc2tdrst: {=bool:?}, adc2tec2: {=bool:?}, adc2tec3: {=bool:?}, adc2tec4: {=bool:?}, adc2terst: {=bool:?} }}",
-                self.adc2mc1(),
-                self.adc2mc2(),
-                self.adc2mc3(),
-                self.adc2mc4(),
+                "HrtimAdc2r {{ adcmc[0]: {=bool:?}, adcmc[1]: {=bool:?}, adcmc[2]: {=bool:?}, adcmc[3]: {=bool:?}, adcmper: {=bool:?}, adceev[0]: {=bool:?}, adceev[1]: {=bool:?}, adceev[2]: {=bool:?}, adceev[3]: {=bool:?}, adceev[4]: {=bool:?}, adctac2: {=bool:?}, adctfc2: {=bool:?}, adctac4: {=bool:?}, adctaper: {=bool:?}, adctbc2: {=bool:?}, adctfc3: {=bool:?}, adctbc4: {=bool:?}, adctbper: {=bool:?}, adctcc2: {=bool:?}, adctfc4: {=bool:?}, adctcc4: {=bool:?}, adctcper: {=bool:?}, adctcrst: {=bool:?}, adctdc2: {=bool:?}, adctfper: {=bool:?}, adctdc4: {=bool:?}, adctdper: {=bool:?}, adctdrst: {=bool:?}, adctec2: {=bool:?}, adctec3: {=bool:?}, adctec4: {=bool:?}, adcterst: {=bool:?} }}",
+                self.adcmc(0usize),
+                self.adcmc(1usize),
+                self.adcmc(2usize),
+                self.adcmc(3usize),
                 self.adcmper(),
-                self.adc2eev6(),
-                self.adc2eev7(),
-                self.adc2eev8(),
-                self.adc2eev9(),
-                self.adc2eev10(),
-                self.adc2tac2(),
-                self.adc2tfc2(),
-                self.adc2tac4(),
-                self.adc2taper(),
-                self.adc2tbc2(),
-                self.adc2tfc3(),
-                self.adc2tbc4(),
-                self.adc2tbper(),
-                self.adc2tcc2(),
-                self.adc2tfc4(),
-                self.adc2tcc4(),
-                self.adc2tcper(),
-                self.adc2tcrst(),
-                self.adc2tdc2(),
-                self.adc2tfper(),
-                self.adc2tdc4(),
-                self.adc2tdper(),
-                self.adc2tdrst(),
-                self.adc2tec2(),
-                self.adc2tec3(),
-                self.adc2tec4(),
-                self.adc2terst()
+                self.adceev(0usize),
+                self.adceev(1usize),
+                self.adceev(2usize),
+                self.adceev(3usize),
+                self.adceev(4usize),
+                self.adctac2(),
+                self.adctfc2(),
+                self.adctac4(),
+                self.adctaper(),
+                self.adctbc2(),
+                self.adctfc3(),
+                self.adctbc4(),
+                self.adctbper(),
+                self.adctcc2(),
+                self.adctfc4(),
+                self.adctcc4(),
+                self.adctcper(),
+                self.adctcrst(),
+                self.adctdc2(),
+                self.adctfper(),
+                self.adctdc4(),
+                self.adctdper(),
+                self.adctdrst(),
+                self.adctec2(),
+                self.adctec3(),
+                self.adctec4(),
+                self.adcterst()
             )
         }
     }
@@ -1688,74 +1538,74 @@ pub mod regs {
         #[doc = "ADC trigger 5 update source."]
         #[must_use]
         #[inline(always)]
-        pub const fn ad5usrc(&self) -> u8 {
+        pub const fn ad5usrc(&self) -> super::vals::Adusrc {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Adusrc::from_bits(val as u8)
         }
         #[doc = "ADC trigger 5 update source."]
         #[inline(always)]
-        pub const fn set_ad5usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_ad5usrc(&mut self, val: super::vals::Adusrc) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "ADC trigger 6 update source."]
         #[must_use]
         #[inline(always)]
-        pub const fn ad6usrc(&self) -> u8 {
+        pub const fn ad6usrc(&self) -> super::vals::Adusrc {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Adusrc::from_bits(val as u8)
         }
         #[doc = "ADC trigger 6 update source."]
         #[inline(always)]
-        pub const fn set_ad6usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        pub const fn set_ad6usrc(&mut self, val: super::vals::Adusrc) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "ADC trigger 7 update source."]
         #[must_use]
         #[inline(always)]
-        pub const fn ad7usrc(&self) -> u8 {
+        pub const fn ad7usrc(&self) -> super::vals::Adusrc {
             let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+            super::vals::Adusrc::from_bits(val as u8)
         }
         #[doc = "ADC trigger 7 update source."]
         #[inline(always)]
-        pub const fn set_ad7usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_ad7usrc(&mut self, val: super::vals::Adusrc) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "ADC trigger 8 update source."]
         #[must_use]
         #[inline(always)]
-        pub const fn ad8usrc(&self) -> u8 {
+        pub const fn ad8usrc(&self) -> super::vals::Adusrc {
             let val = (self.0 >> 12usize) & 0x07;
-            val as u8
+            super::vals::Adusrc::from_bits(val as u8)
         }
         #[doc = "ADC trigger 8 update source."]
         #[inline(always)]
-        pub const fn set_ad8usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 12usize)) | (((val as u32) & 0x07) << 12usize);
+        pub const fn set_ad8usrc(&mut self, val: super::vals::Adusrc) {
+            self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
         }
         #[doc = "ADC trigger 9 update source."]
         #[must_use]
         #[inline(always)]
-        pub const fn ad9usrc(&self) -> u8 {
+        pub const fn ad9usrc(&self) -> super::vals::Adusrc {
             let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+            super::vals::Adusrc::from_bits(val as u8)
         }
         #[doc = "ADC trigger 9 update source."]
         #[inline(always)]
-        pub const fn set_ad9usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_ad9usrc(&mut self, val: super::vals::Adusrc) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "ADC trigger 10 update source."]
         #[must_use]
         #[inline(always)]
-        pub const fn ad10usrc(&self) -> u8 {
+        pub const fn ad10usrc(&self) -> super::vals::Adusrc {
             let val = (self.0 >> 20usize) & 0x07;
-            val as u8
+            super::vals::Adusrc::from_bits(val as u8)
         }
         #[doc = "ADC trigger 10 update source."]
         #[inline(always)]
-        pub const fn set_ad10usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 20usize)) | (((val as u32) & 0x07) << 20usize);
+        pub const fn set_ad10usrc(&mut self, val: super::vals::Adusrc) {
+            self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
         }
     }
     impl Default for HrtimAdcur {
@@ -1782,7 +1632,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimAdcur {{ ad5usrc: {=u8:?}, ad6usrc: {=u8:?}, ad7usrc: {=u8:?}, ad8usrc: {=u8:?}, ad9usrc: {=u8:?}, ad10usrc: {=u8:?} }}",
+                "HrtimAdcur {{ ad5usrc: {:?}, ad6usrc: {:?}, ad7usrc: {:?}, ad8usrc: {:?}, ad9usrc: {:?}, ad10usrc: {:?} }}",
                 self.ad5usrc(),
                 self.ad6usrc(),
                 self.ad7usrc(),
@@ -1833,125 +1683,93 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimBdmupr(pub u32);
     impl HrtimBdmupr {
-        #[doc = "MCR register update enable."]
+        #[doc = "MCR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn mcr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "MCR register update enable."]
+        #[doc = "MCR register update enable"]
         #[inline(always)]
         pub const fn set_mcr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "MICR register update enable."]
+        #[doc = "MICR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn micr(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "MICR register update enable."]
+        #[doc = "MICR register update enable"]
         #[inline(always)]
         pub const fn set_micr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "MDIER register update enable."]
+        #[doc = "MDIER register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn mdier(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "MDIER register update enable."]
+        #[doc = "MDIER register update enable"]
         #[inline(always)]
         pub const fn set_mdier(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "MCNTR register update enable."]
+        #[doc = "MCNT register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn mcnt(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "MCNTR register update enable."]
+        #[doc = "MCNT register update enable"]
         #[inline(always)]
         pub const fn set_mcnt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "MPER register update enable."]
+        #[doc = "MPER register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn mper(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "MPER register update enable."]
+        #[doc = "MPER register update enable"]
         #[inline(always)]
         pub const fn set_mper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "MREP register update enable."]
+        #[doc = "MREP register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn mrep(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "MREP register update enable."]
+        #[doc = "MREP register update enable"]
         #[inline(always)]
         pub const fn set_mrep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "MCMP1R register update enable."]
+        #[doc = "MCMP register X update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn mcmp1(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
+        pub const fn mcmp(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 6usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "MCMP1R register update enable."]
+        #[doc = "MCMP register X update enable"]
         #[inline(always)]
-        pub const fn set_mcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "MCMP2R register update enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcmp2(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCMP2R register update enable."]
-        #[inline(always)]
-        pub const fn set_mcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "MCMP3R register update enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcmp3(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCMP3R register update enable."]
-        #[inline(always)]
-        pub const fn set_mcmp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "MCMP4R register update enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mcmp4(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCMP4R register update enable."]
-        #[inline(always)]
-        pub const fn set_mcmp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_mcmp(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 6usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimBdmupr {
@@ -1970,10 +1788,10 @@ pub mod regs {
                 .field("mcnt", &self.mcnt())
                 .field("mper", &self.mper())
                 .field("mrep", &self.mrep())
-                .field("mcmp1", &self.mcmp1())
-                .field("mcmp2", &self.mcmp2())
-                .field("mcmp3", &self.mcmp3())
-                .field("mcmp4", &self.mcmp4())
+                .field("mcmp[0]", &self.mcmp(0usize))
+                .field("mcmp[1]", &self.mcmp(1usize))
+                .field("mcmp[2]", &self.mcmp(2usize))
+                .field("mcmp[3]", &self.mcmp(3usize))
                 .finish()
         }
     }
@@ -1982,751 +1800,313 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBdmupr {{ mcr: {=bool:?}, micr: {=bool:?}, mdier: {=bool:?}, mcnt: {=bool:?}, mper: {=bool:?}, mrep: {=bool:?}, mcmp1: {=bool:?}, mcmp2: {=bool:?}, mcmp3: {=bool:?}, mcmp4: {=bool:?} }}",
+                "HrtimBdmupr {{ mcr: {=bool:?}, micr: {=bool:?}, mdier: {=bool:?}, mcnt: {=bool:?}, mper: {=bool:?}, mrep: {=bool:?}, mcmp[0]: {=bool:?}, mcmp[1]: {=bool:?}, mcmp[2]: {=bool:?}, mcmp[3]: {=bool:?} }}",
                 self.mcr(),
                 self.micr(),
                 self.mdier(),
                 self.mcnt(),
                 self.mper(),
                 self.mrep(),
-                self.mcmp1(),
-                self.mcmp2(),
-                self.mcmp3(),
-                self.mcmp4()
+                self.mcmp(0usize),
+                self.mcmp(1usize),
+                self.mcmp(2usize),
+                self.mcmp(3usize)
             )
         }
     }
-    #[doc = "HRTIM burst DMA timer F update register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HrtimBdtfupr(pub u32);
-    impl HrtimBdtfupr {
-        #[doc = "HRTIM_TIMxCR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcr(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_TIMxCR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "HRTIM_TIMxICR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timficr(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_TIMxICR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timficr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "HRTIM_TIMxDIER register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfdier(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_TIMxDIER register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfdier(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "HRTIM_CNTxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcnt(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CNTxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcnt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "HRTIM_PERxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfper(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_PERxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfper(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "HRTIM_REPxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfrep(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_REPxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfrep(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "HRTIM_CMP1xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcmp1(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP1xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "HRTIM_CMP2xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcmp2(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP2xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "HRTIM_CMP3xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcmp3(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP3xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcmp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "HRTIM_CMP4xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcmp4(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP4xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcmp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "HRTIM_DTxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfdtr(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_DTxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfdtr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "HRTIM_SET1xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfset1r(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_SET1xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfset1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "HRTIM_RST1xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfrst1r(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_RST1xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfrst1r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "HRTIM_SET2xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfset2r(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_SET2xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfset2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "HRTIM_RST2xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfrst2r(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_RST2xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfrst2r(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "HRTIM_EEFxR1 register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfeefr1(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_EEFxR1 register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfeefr1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "HRTIM_EEFxR2 register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfeefr2(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_EEFxR2 register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfeefr2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "HRTIM_RSTxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfrstr(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_RSTxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfrstr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "HRTIM_CHPxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfchpr(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CHPxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfchpr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "HRTIM_OUTxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfoutr(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_OUTxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfoutr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "HRTIM_FLTxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timffltr(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_FLTxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timffltr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "HRTIM_TIMxCR2 register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcr2(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_TIMxCR2 register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcr2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "HRTIM_EEFxR3 register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfeefr3(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_EEFxR3 register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfeefr3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "HRTIM_EESELxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfeeselr(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_EESELxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfeeselr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "HRTIM_COTRGxR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcotrgr(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_COTRGxR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcotrgr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "HRTIM_COFExR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcofer(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_COFExR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcofer(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "HRTIM_CODExR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timfcoder(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CODExR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timfcoder(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-    }
-    impl Default for HrtimBdtfupr {
-        #[inline(always)]
-        fn default() -> HrtimBdtfupr {
-            HrtimBdtfupr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HrtimBdtfupr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HrtimBdtfupr")
-                .field("timfcr", &self.timfcr())
-                .field("timficr", &self.timficr())
-                .field("timfdier", &self.timfdier())
-                .field("timfcnt", &self.timfcnt())
-                .field("timfper", &self.timfper())
-                .field("timfrep", &self.timfrep())
-                .field("timfcmp1", &self.timfcmp1())
-                .field("timfcmp2", &self.timfcmp2())
-                .field("timfcmp3", &self.timfcmp3())
-                .field("timfcmp4", &self.timfcmp4())
-                .field("timfdtr", &self.timfdtr())
-                .field("timfset1r", &self.timfset1r())
-                .field("timfrst1r", &self.timfrst1r())
-                .field("timfset2r", &self.timfset2r())
-                .field("timfrst2r", &self.timfrst2r())
-                .field("timfeefr1", &self.timfeefr1())
-                .field("timfeefr2", &self.timfeefr2())
-                .field("timfrstr", &self.timfrstr())
-                .field("timfchpr", &self.timfchpr())
-                .field("timfoutr", &self.timfoutr())
-                .field("timffltr", &self.timffltr())
-                .field("timfcr2", &self.timfcr2())
-                .field("timfeefr3", &self.timfeefr3())
-                .field("timfeeselr", &self.timfeeselr())
-                .field("timfcotrgr", &self.timfcotrgr())
-                .field("timfcofer", &self.timfcofer())
-                .field("timfcoder", &self.timfcoder())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HrtimBdtfupr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HrtimBdtfupr {{ timfcr: {=bool:?}, timficr: {=bool:?}, timfdier: {=bool:?}, timfcnt: {=bool:?}, timfper: {=bool:?}, timfrep: {=bool:?}, timfcmp1: {=bool:?}, timfcmp2: {=bool:?}, timfcmp3: {=bool:?}, timfcmp4: {=bool:?}, timfdtr: {=bool:?}, timfset1r: {=bool:?}, timfrst1r: {=bool:?}, timfset2r: {=bool:?}, timfrst2r: {=bool:?}, timfeefr1: {=bool:?}, timfeefr2: {=bool:?}, timfrstr: {=bool:?}, timfchpr: {=bool:?}, timfoutr: {=bool:?}, timffltr: {=bool:?}, timfcr2: {=bool:?}, timfeefr3: {=bool:?}, timfeeselr: {=bool:?}, timfcotrgr: {=bool:?}, timfcofer: {=bool:?}, timfcoder: {=bool:?} }}",
-                self.timfcr(),
-                self.timficr(),
-                self.timfdier(),
-                self.timfcnt(),
-                self.timfper(),
-                self.timfrep(),
-                self.timfcmp1(),
-                self.timfcmp2(),
-                self.timfcmp3(),
-                self.timfcmp4(),
-                self.timfdtr(),
-                self.timfset1r(),
-                self.timfrst1r(),
-                self.timfset2r(),
-                self.timfrst2r(),
-                self.timfeefr1(),
-                self.timfeefr2(),
-                self.timfrstr(),
-                self.timfchpr(),
-                self.timfoutr(),
-                self.timffltr(),
-                self.timfcr2(),
-                self.timfeefr3(),
-                self.timfeeselr(),
-                self.timfcotrgr(),
-                self.timfcofer(),
-                self.timfcoder()
-            )
-        }
-    }
-    #[doc = "High Resolution Timer: Burst DMA Master timer update Register"]
+    #[doc = "High Resolution Timer: Burst DMA Timer X update Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimBdtupr(pub u32);
     impl HrtimBdtupr {
-        #[doc = "HRTIM_TIMxCR register update enable timer x."]
+        #[doc = "CR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn cr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_TIMxCR register update enable timer x."]
+        #[doc = "CR register update enable"]
         #[inline(always)]
         pub const fn set_cr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "HRTIM_TIMxICR register update enable timer x."]
+        #[doc = "ICR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn icr(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_TIMxICR register update enable timer x."]
+        #[doc = "ICR register update enable"]
         #[inline(always)]
         pub const fn set_icr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "HRTIM_TIMxDIER register update enable timer x."]
+        #[doc = "DIER register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn dier(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_TIMxDIER register update enable timer x."]
+        #[doc = "DIER register update enable"]
         #[inline(always)]
         pub const fn set_dier(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "HRTIM_CNTxR register update enable timer x."]
+        #[doc = "CNT register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn cnt(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_CNTxR register update enable timer x."]
+        #[doc = "CNT register update enable"]
         #[inline(always)]
         pub const fn set_cnt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "HRTIM_PERxR register update enable timer x."]
+        #[doc = "PER register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn per(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_PERxR register update enable timer x."]
+        #[doc = "PER register update enable"]
         #[inline(always)]
         pub const fn set_per(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "HRTIM_REPxR register update enable timer x."]
+        #[doc = "REP register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn rep(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_REPxR register update enable timer x."]
+        #[doc = "REP register update enable"]
         #[inline(always)]
         pub const fn set_rep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "HRTIM_CMP1xR register update enable timer x."]
+        #[doc = "CMP register X update enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn timcmp1(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
+        pub const fn cmp(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 6usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_CMP1xR register update enable timer x."]
+        #[doc = "CMP register X update enable"]
         #[inline(always)]
-        pub const fn set_timcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_cmp(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 6usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "HRTIM_CMP2xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timcmp2(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP2xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "HRTIM_CMP3xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timcmp3(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP3xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timcmp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "HRTIM_CMP4xR register update enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn timcmp4(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HRTIM_CMP4xR register update enable timer x."]
-        #[inline(always)]
-        pub const fn set_timcmp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "HRTIM_DTxR register update enable timer x."]
+        #[doc = "DTxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timdtr(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_DTxR register update enable timer x."]
+        #[doc = "DTxR register update enable"]
         #[inline(always)]
         pub const fn set_timdtr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "HRTIM_SET1xR register update enable timer x."]
+        #[doc = "SET1xR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timset1r(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_SET1xR register update enable timer x."]
+        #[doc = "SET1xR register update enable"]
         #[inline(always)]
         pub const fn set_timset1r(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "HRTIM_RST1xR register update enable timer x."]
+        #[doc = "RST1xR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timrst1r(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_RST1xR register update enable timer x."]
+        #[doc = "RST1xR register update enable"]
         #[inline(always)]
         pub const fn set_timrst1r(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "HRTIM_SET2xR register update enable timer x."]
+        #[doc = "SET2xR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timset2r(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_SET2xR register update enable timer x."]
+        #[doc = "SET2xR register update enable"]
         #[inline(always)]
         pub const fn set_timset2r(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "HRTIM_RST2xR register update enable timer x."]
+        #[doc = "RST2xR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timrst2r(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_RST2xR register update enable timer x."]
+        #[doc = "RST2xR register update enable"]
         #[inline(always)]
         pub const fn set_timrst2r(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "HRTIM_EEFxR1 register update enable timer x."]
+        #[doc = "EEFxR1 register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timeefr1(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_EEFxR1 register update enable timer x."]
+        #[doc = "EEFxR1 register update enable"]
         #[inline(always)]
         pub const fn set_timeefr1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "HRTIM_EEFxR2 register update enable timer x."]
+        #[doc = "EEFxR2 register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timeefr2(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_EEFxR2 register update enable timer x."]
+        #[doc = "EEFxR2 register update enable"]
         #[inline(always)]
         pub const fn set_timeefr2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "HRTIM_RSTxR register update enable timer x."]
+        #[doc = "RSTxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timrstr(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_RSTxR register update enable timer x."]
+        #[doc = "RSTxR register update enable"]
         #[inline(always)]
         pub const fn set_timrstr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "HRTIM_CHPxR register update enable timer x."]
+        #[doc = "CHPxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timchpr(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_CHPxR register update enable timer x."]
+        #[doc = "CHPxR register update enable"]
         #[inline(always)]
         pub const fn set_timchpr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "HRTIM_OUTxR register update enable timer x."]
+        #[doc = "OUTxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timoutr(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_OUTxR register update enable timer x."]
+        #[doc = "OUTxR register update enable"]
         #[inline(always)]
         pub const fn set_timoutr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "HRTIM_FLTxR register update enable timer x."]
+        #[doc = "FLTxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timfltr(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_FLTxR register update enable timer x."]
+        #[doc = "FLTxR register update enable"]
         #[inline(always)]
         pub const fn set_timfltr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "HRTIM_TIMxCR2 register update enable timer x."]
+        #[doc = "CR2 register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timcr2(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_TIMxCR2 register update enable timer x."]
+        #[doc = "CR2 register update enable"]
         #[inline(always)]
         pub const fn set_timcr2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "HRTIM_EEFxR3 register update enable timer x."]
+        #[doc = "EEFxR3 register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timeefr3(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_EEFxR3 register update enable timer x."]
+        #[doc = "EEFxR3 register update enable"]
         #[inline(always)]
         pub const fn set_timeefr3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "HRTIM_EESELxR register update enable timer x."]
+        #[doc = "EESELxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timeeselr(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_EESELxR register update enable timer x."]
+        #[doc = "EESELxR register update enable"]
         #[inline(always)]
         pub const fn set_timeeselr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "HRTIM_COTRGxR register update enable timer x."]
+        #[doc = "COTRGxR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timcotrgr(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_COTRGxR register update enable timer x."]
+        #[doc = "COTRGxR register update enable"]
         #[inline(always)]
         pub const fn set_timcotrgr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "HRTIM_COFExR register update enable timer x."]
+        #[doc = "COFExR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timcofer(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_COFExR register update enable timer x."]
+        #[doc = "COFExR register update enable"]
         #[inline(always)]
         pub const fn set_timcofer(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "HRTIM_CODExR register update enable timer x."]
+        #[doc = "CODExR register update enable"]
         #[must_use]
         #[inline(always)]
         pub const fn timcoder(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "HRTIM_CODExR register update enable timer x."]
+        #[doc = "CODExR register update enable"]
         #[inline(always)]
         pub const fn set_timcoder(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
@@ -2748,10 +2128,10 @@ pub mod regs {
                 .field("cnt", &self.cnt())
                 .field("per", &self.per())
                 .field("rep", &self.rep())
-                .field("timcmp1", &self.timcmp1())
-                .field("timcmp2", &self.timcmp2())
-                .field("timcmp3", &self.timcmp3())
-                .field("timcmp4", &self.timcmp4())
+                .field("cmp[0]", &self.cmp(0usize))
+                .field("cmp[1]", &self.cmp(1usize))
+                .field("cmp[2]", &self.cmp(2usize))
+                .field("cmp[3]", &self.cmp(3usize))
                 .field("timdtr", &self.timdtr())
                 .field("timset1r", &self.timset1r())
                 .field("timrst1r", &self.timrst1r())
@@ -2777,17 +2157,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBdtupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, timcmp1: {=bool:?}, timcmp2: {=bool:?}, timcmp3: {=bool:?}, timcmp4: {=bool:?}, timdtr: {=bool:?}, timset1r: {=bool:?}, timrst1r: {=bool:?}, timset2r: {=bool:?}, timrst2r: {=bool:?}, timeefr1: {=bool:?}, timeefr2: {=bool:?}, timrstr: {=bool:?}, timchpr: {=bool:?}, timoutr: {=bool:?}, timfltr: {=bool:?}, timcr2: {=bool:?}, timeefr3: {=bool:?}, timeeselr: {=bool:?}, timcotrgr: {=bool:?}, timcofer: {=bool:?}, timcoder: {=bool:?} }}",
+                "HrtimBdtupr {{ cr: {=bool:?}, icr: {=bool:?}, dier: {=bool:?}, cnt: {=bool:?}, per: {=bool:?}, rep: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?}, timdtr: {=bool:?}, timset1r: {=bool:?}, timrst1r: {=bool:?}, timset2r: {=bool:?}, timrst2r: {=bool:?}, timeefr1: {=bool:?}, timeefr2: {=bool:?}, timrstr: {=bool:?}, timchpr: {=bool:?}, timoutr: {=bool:?}, timfltr: {=bool:?}, timcr2: {=bool:?}, timeefr3: {=bool:?}, timeeselr: {=bool:?}, timcotrgr: {=bool:?}, timcofer: {=bool:?}, timcoder: {=bool:?} }}",
                 self.cr(),
                 self.icr(),
                 self.dier(),
                 self.cnt(),
                 self.per(),
                 self.rep(),
-                self.timcmp1(),
-                self.timcmp2(),
-                self.timcmp3(),
-                self.timcmp4(),
+                self.cmp(0usize),
+                self.cmp(1usize),
+                self.cmp(2usize),
+                self.cmp(3usize),
                 self.timdtr(),
                 self.timset1r(),
                 self.timrst1r(),
@@ -2849,158 +2229,102 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimBmcr(pub u32);
     impl HrtimBmcr {
-        #[doc = "Burst mode enable."]
+        #[doc = "Burst Mode Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn bme(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode enable."]
+        #[doc = "Burst Mode Enable"]
         #[inline(always)]
         pub const fn set_bme(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Burst mode operating mode."]
+        #[doc = "Burst Mode Operating Mode"]
         #[must_use]
         #[inline(always)]
         pub const fn bmom(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode operating mode."]
+        #[doc = "Burst Mode Operating Mode"]
         #[inline(always)]
         pub const fn set_bmom(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Burst mode clock source."]
+        #[doc = "Burst Mode Clock source"]
         #[must_use]
         #[inline(always)]
-        pub const fn bmclk(&self) -> u8 {
+        pub const fn bmclk(&self) -> super::vals::Bmclk {
             let val = (self.0 >> 2usize) & 0x0f;
-            val as u8
+            super::vals::Bmclk::from_bits(val as u8)
         }
-        #[doc = "Burst mode clock source."]
+        #[doc = "Burst Mode Clock source"]
         #[inline(always)]
-        pub const fn set_bmclk(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 2usize)) | (((val as u32) & 0x0f) << 2usize);
+        pub const fn set_bmclk(&mut self, val: super::vals::Bmclk) {
+            self.0 = (self.0 & !(0x0f << 2usize)) | (((val.to_bits() as u32) & 0x0f) << 2usize);
         }
-        #[doc = "Burst mode prescaler."]
+        #[doc = "Burst Mode Prescaler"]
         #[must_use]
         #[inline(always)]
-        pub const fn bmprsc(&self) -> u8 {
+        pub const fn bmprsc(&self) -> super::vals::Bmprsc {
             let val = (self.0 >> 6usize) & 0x0f;
-            val as u8
+            super::vals::Bmprsc::from_bits(val as u8)
         }
-        #[doc = "Burst mode prescaler."]
+        #[doc = "Burst Mode Prescaler"]
         #[inline(always)]
-        pub const fn set_bmprsc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 6usize)) | (((val as u32) & 0x0f) << 6usize);
+        pub const fn set_bmprsc(&mut self, val: super::vals::Bmprsc) {
+            self.0 = (self.0 & !(0x0f << 6usize)) | (((val.to_bits() as u32) & 0x0f) << 6usize);
         }
-        #[doc = "Burst mode preload enable."]
+        #[doc = "Burst Mode Preload Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn bmpren(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode preload enable."]
+        #[doc = "Burst Mode Preload Enable"]
         #[inline(always)]
         pub const fn set_bmpren(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Master timer burst mode."]
+        #[doc = "Master Timer Burst Mode"]
         #[must_use]
         #[inline(always)]
         pub const fn mtbm(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Master timer burst mode."]
+        #[doc = "Master Timer Burst Mode"]
         #[inline(always)]
         pub const fn set_mtbm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Timer A burst mode."]
+        #[doc = "Timer X Burst Mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn tabm(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
+        pub const fn tbm(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 17usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer A burst mode."]
+        #[doc = "Timer X Burst Mode"]
         #[inline(always)]
-        pub const fn set_tabm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        pub const fn set_tbm(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 17usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer B burst mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tbbm(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer B burst mode."]
-        #[inline(always)]
-        pub const fn set_tbbm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Timer C burst mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tcbm(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer C burst mode."]
-        #[inline(always)]
-        pub const fn set_tcbm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Timer D burst mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tdbm(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer D burst mode."]
-        #[inline(always)]
-        pub const fn set_tdbm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Timer E burst mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tebm(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E burst mode."]
-        #[inline(always)]
-        pub const fn set_tebm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "Timer F burst mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tfbm(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer F burst mode."]
-        #[inline(always)]
-        pub const fn set_tfbm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "Burst mode status."]
+        #[doc = "Burst Mode Status"]
         #[must_use]
         #[inline(always)]
         pub const fn bmstat(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode status."]
+        #[doc = "Burst Mode Status"]
         #[inline(always)]
         pub const fn set_bmstat(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -3022,12 +2346,12 @@ pub mod regs {
                 .field("bmprsc", &self.bmprsc())
                 .field("bmpren", &self.bmpren())
                 .field("mtbm", &self.mtbm())
-                .field("tabm", &self.tabm())
-                .field("tbbm", &self.tbbm())
-                .field("tcbm", &self.tcbm())
-                .field("tdbm", &self.tdbm())
-                .field("tebm", &self.tebm())
-                .field("tfbm", &self.tfbm())
+                .field("tbm[0]", &self.tbm(0usize))
+                .field("tbm[1]", &self.tbm(1usize))
+                .field("tbm[2]", &self.tbm(2usize))
+                .field("tbm[3]", &self.tbm(3usize))
+                .field("tbm[4]", &self.tbm(4usize))
+                .field("tbm[5]", &self.tbm(5usize))
                 .field("bmstat", &self.bmstat())
                 .finish()
         }
@@ -3037,19 +2361,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBmcr {{ bme: {=bool:?}, bmom: {=bool:?}, bmclk: {=u8:?}, bmprsc: {=u8:?}, bmpren: {=bool:?}, mtbm: {=bool:?}, tabm: {=bool:?}, tbbm: {=bool:?}, tcbm: {=bool:?}, tdbm: {=bool:?}, tebm: {=bool:?}, tfbm: {=bool:?}, bmstat: {=bool:?} }}",
+                "HrtimBmcr {{ bme: {=bool:?}, bmom: {=bool:?}, bmclk: {:?}, bmprsc: {:?}, bmpren: {=bool:?}, mtbm: {=bool:?}, tbm[0]: {=bool:?}, tbm[1]: {=bool:?}, tbm[2]: {=bool:?}, tbm[3]: {=bool:?}, tbm[4]: {=bool:?}, tbm[5]: {=bool:?}, bmstat: {=bool:?} }}",
                 self.bme(),
                 self.bmom(),
                 self.bmclk(),
                 self.bmprsc(),
                 self.bmpren(),
                 self.mtbm(),
-                self.tabm(),
-                self.tbbm(),
-                self.tcbm(),
-                self.tdbm(),
-                self.tebm(),
-                self.tfbm(),
+                self.tbm(0usize),
+                self.tbm(1usize),
+                self.tbm(2usize),
+                self.tbm(3usize),
+                self.tbm(4usize),
+                self.tbm(5usize),
                 self.bmstat()
             )
         }
@@ -3095,386 +2419,354 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimBmtrgr(pub u32);
     impl HrtimBmtrgr {
-        #[doc = "Software start."]
+        #[doc = "Software start"]
         #[must_use]
         #[inline(always)]
         pub const fn sw(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Software start."]
+        #[doc = "Software start"]
         #[inline(always)]
         pub const fn set_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Master reset or roll-over."]
+        #[doc = "Master reset or roll-over"]
         #[must_use]
         #[inline(always)]
         pub const fn mstrst(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Master reset or roll-over."]
+        #[doc = "Master reset or roll-over"]
         #[inline(always)]
         pub const fn set_mstrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Master repetition."]
+        #[doc = "Master repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn mstrep(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Master repetition."]
+        #[doc = "Master repetition"]
         #[inline(always)]
         pub const fn set_mstrep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Master compare 1."]
+        #[doc = "Master Compare X"]
         #[must_use]
         #[inline(always)]
-        pub const fn mstcmp1(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn mstcmp(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 3usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Master compare 1."]
+        #[doc = "Master Compare X"]
         #[inline(always)]
-        pub const fn set_mstcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_mstcmp(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 3usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Master compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mstcmp2(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Master compare 2."]
-        #[inline(always)]
-        pub const fn set_mstcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Master compare 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mstcmp3(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Master compare 3."]
-        #[inline(always)]
-        pub const fn set_mstcmp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Master compare 4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mstcmp4(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Master compare 4."]
-        #[inline(always)]
-        pub const fn set_mstcmp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Timer A reset or roll-over."]
+        #[doc = "Timer A reset or roll-over"]
         #[must_use]
         #[inline(always)]
         pub const fn tarst(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer A reset or roll-over."]
+        #[doc = "Timer A reset or roll-over"]
         #[inline(always)]
         pub const fn set_tarst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "Timer A repetition."]
+        #[doc = "Timer A repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn tarep(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer A repetition."]
+        #[doc = "Timer A repetition"]
         #[inline(always)]
         pub const fn set_tarep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Timer A compare 1 event."]
+        #[doc = "Timer A compare 1 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tacmp1(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer A compare 1 event."]
+        #[doc = "Timer A compare 1 event"]
         #[inline(always)]
         pub const fn set_tacmp1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Timer A compare 2 event."]
+        #[doc = "Timer A compare 2 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tacmp2(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer A compare 2 event."]
+        #[doc = "Timer A compare 2 event"]
         #[inline(always)]
         pub const fn set_tacmp2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Timer B reset or roll-over."]
+        #[doc = "Timer B reset or roll-over"]
         #[must_use]
         #[inline(always)]
         pub const fn tbrst(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer B reset or roll-over."]
+        #[doc = "Timer B reset or roll-over"]
         #[inline(always)]
         pub const fn set_tbrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Timer B repetition."]
+        #[doc = "Timer B repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn tbrep(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer B repetition."]
+        #[doc = "Timer B repetition"]
         #[inline(always)]
         pub const fn set_tbrep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Timer B compare 1 event."]
+        #[doc = "Timer B compare 1 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tbcmp1(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer B compare 1 event."]
+        #[doc = "Timer B compare 1 event"]
         #[inline(always)]
         pub const fn set_tbcmp1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Timer B compare 2 event."]
+        #[doc = "Timer B compare 2 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tbcmp2(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer B compare 2 event."]
+        #[doc = "Timer B compare 2 event"]
         #[inline(always)]
         pub const fn set_tbcmp2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Timer C reset or roll-over."]
+        #[doc = "Timer C reset or roll-over"]
         #[must_use]
         #[inline(always)]
         pub const fn tcrst(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer C reset or roll-over."]
+        #[doc = "Timer C reset or roll-over"]
         #[inline(always)]
         pub const fn set_tcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Timer C repetition."]
+        #[doc = "Timer C repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn tcrep(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer C repetition."]
+        #[doc = "Timer C repetition"]
         #[inline(always)]
         pub const fn set_tcrep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Timer C compare 1 event."]
+        #[doc = "Timer C compare 1 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tccmp1(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer C compare 1 event."]
+        #[doc = "Timer C compare 1 event"]
         #[inline(always)]
         pub const fn set_tccmp1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Timer F reset."]
+        #[doc = "Timer F reset or roll-over"]
         #[must_use]
         #[inline(always)]
         pub const fn tfrst(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer F reset."]
+        #[doc = "Timer F reset or roll-over"]
         #[inline(always)]
         pub const fn set_tfrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Timer D reset or roll-over."]
+        #[doc = "Timer D reset or roll-over"]
         #[must_use]
         #[inline(always)]
         pub const fn tdrst(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer D reset or roll-over."]
+        #[doc = "Timer D reset or roll-over"]
         #[inline(always)]
         pub const fn set_tdrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "Timer D repetition."]
+        #[doc = "Timer D repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn tdrep(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer D repetition."]
+        #[doc = "Timer D repetition"]
         #[inline(always)]
         pub const fn set_tdrep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Timer F repetition."]
+        #[doc = "Timer F repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn tfrep(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer F repetition."]
+        #[doc = "Timer F repetition"]
         #[inline(always)]
         pub const fn set_tfrep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Timer D compare 2 event."]
+        #[doc = "Timer D compare 2 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tdcmp2(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer D compare 2 event."]
+        #[doc = "Timer D compare 2 event"]
         #[inline(always)]
         pub const fn set_tdcmp2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Timer F compare 1 event."]
+        #[doc = "Timer F compare 1 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tfcmp1(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer F compare 1 event."]
+        #[doc = "Timer F compare 1 event"]
         #[inline(always)]
         pub const fn set_tfcmp1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "Timer E repetition."]
+        #[doc = "Timer E repetition"]
         #[must_use]
         #[inline(always)]
         pub const fn terep(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer E repetition."]
+        #[doc = "Timer E repetition"]
         #[inline(always)]
         pub const fn set_terep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Timer E compare 1 event."]
+        #[doc = "Timer E compare 1 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tecmp1(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer E compare 1 event."]
+        #[doc = "Timer E compare 1 event"]
         #[inline(always)]
         pub const fn set_tecmp1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "Timer E compare 2 event."]
+        #[doc = "Timer E compare 2 event"]
         #[must_use]
         #[inline(always)]
         pub const fn tecmp2(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer E compare 2 event."]
+        #[doc = "Timer E compare 2 event"]
         #[inline(always)]
         pub const fn set_tecmp2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "Timer A period following external event G."]
+        #[doc = "Timer A period following external event G"]
         #[must_use]
         #[inline(always)]
-        pub const fn taeevg(&self) -> bool {
+        pub const fn taeev7(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer A period following external event G."]
+        #[doc = "Timer A period following external event G"]
         #[inline(always)]
-        pub const fn set_taeevg(&mut self, val: bool) {
+        pub const fn set_taeev7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "Timer D period following external event H."]
+        #[doc = "Timer D period following external event H"]
         #[must_use]
         #[inline(always)]
-        pub const fn tdeevh(&self) -> bool {
+        pub const fn tdeev8(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer D period following external event H."]
+        #[doc = "Timer D period following external event H"]
         #[inline(always)]
-        pub const fn set_tdeevh(&mut self, val: bool) {
+        pub const fn set_tdeev8(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "External event G (TIMA filters applied)."]
+        #[doc = "External event G (TIMA filters applied)"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevg(&self) -> bool {
+        pub const fn eev7(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "External event G (TIMA filters applied)."]
+        #[doc = "External event G (TIMA filters applied)"]
         #[inline(always)]
-        pub const fn set_eevg(&mut self, val: bool) {
+        pub const fn set_eev7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "External event H (TIMD filters applied)."]
+        #[doc = "External event H (TIMD filters applied)"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevh(&self) -> bool {
+        pub const fn eev8(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "External event H (TIMD filters applied)."]
+        #[doc = "External event H (TIMD filters applied)"]
         #[inline(always)]
-        pub const fn set_eevh(&mut self, val: bool) {
+        pub const fn set_eev8(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "On-chip event."]
+        #[doc = "On-chip event"]
         #[must_use]
         #[inline(always)]
         pub const fn ochpev(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "On-chip event."]
+        #[doc = "On-chip event"]
         #[inline(always)]
         pub const fn set_ochpev(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -3493,10 +2785,10 @@ pub mod regs {
                 .field("sw", &self.sw())
                 .field("mstrst", &self.mstrst())
                 .field("mstrep", &self.mstrep())
-                .field("mstcmp1", &self.mstcmp1())
-                .field("mstcmp2", &self.mstcmp2())
-                .field("mstcmp3", &self.mstcmp3())
-                .field("mstcmp4", &self.mstcmp4())
+                .field("mstcmp[0]", &self.mstcmp(0usize))
+                .field("mstcmp[1]", &self.mstcmp(1usize))
+                .field("mstcmp[2]", &self.mstcmp(2usize))
+                .field("mstcmp[3]", &self.mstcmp(3usize))
                 .field("tarst", &self.tarst())
                 .field("tarep", &self.tarep())
                 .field("tacmp1", &self.tacmp1())
@@ -3517,10 +2809,10 @@ pub mod regs {
                 .field("terep", &self.terep())
                 .field("tecmp1", &self.tecmp1())
                 .field("tecmp2", &self.tecmp2())
-                .field("taeevg", &self.taeevg())
-                .field("tdeevh", &self.tdeevh())
-                .field("eevg", &self.eevg())
-                .field("eevh", &self.eevh())
+                .field("taeev7", &self.taeev7())
+                .field("tdeev8", &self.tdeev8())
+                .field("eev7", &self.eev7())
+                .field("eev8", &self.eev8())
                 .field("ochpev", &self.ochpev())
                 .finish()
         }
@@ -3530,14 +2822,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimBmtrgr {{ sw: {=bool:?}, mstrst: {=bool:?}, mstrep: {=bool:?}, mstcmp1: {=bool:?}, mstcmp2: {=bool:?}, mstcmp3: {=bool:?}, mstcmp4: {=bool:?}, tarst: {=bool:?}, tarep: {=bool:?}, tacmp1: {=bool:?}, tacmp2: {=bool:?}, tbrst: {=bool:?}, tbrep: {=bool:?}, tbcmp1: {=bool:?}, tbcmp2: {=bool:?}, tcrst: {=bool:?}, tcrep: {=bool:?}, tccmp1: {=bool:?}, tfrst: {=bool:?}, tdrst: {=bool:?}, tdrep: {=bool:?}, tfrep: {=bool:?}, tdcmp2: {=bool:?}, tfcmp1: {=bool:?}, terep: {=bool:?}, tecmp1: {=bool:?}, tecmp2: {=bool:?}, taeevg: {=bool:?}, tdeevh: {=bool:?}, eevg: {=bool:?}, eevh: {=bool:?}, ochpev: {=bool:?} }}",
+                "HrtimBmtrgr {{ sw: {=bool:?}, mstrst: {=bool:?}, mstrep: {=bool:?}, mstcmp[0]: {=bool:?}, mstcmp[1]: {=bool:?}, mstcmp[2]: {=bool:?}, mstcmp[3]: {=bool:?}, tarst: {=bool:?}, tarep: {=bool:?}, tacmp1: {=bool:?}, tacmp2: {=bool:?}, tbrst: {=bool:?}, tbrep: {=bool:?}, tbcmp1: {=bool:?}, tbcmp2: {=bool:?}, tcrst: {=bool:?}, tcrep: {=bool:?}, tccmp1: {=bool:?}, tfrst: {=bool:?}, tdrst: {=bool:?}, tdrep: {=bool:?}, tfrep: {=bool:?}, tdcmp2: {=bool:?}, tfcmp1: {=bool:?}, terep: {=bool:?}, tecmp1: {=bool:?}, tecmp2: {=bool:?}, taeev7: {=bool:?}, tdeev8: {=bool:?}, eev7: {=bool:?}, eev8: {=bool:?}, ochpev: {=bool:?} }}",
                 self.sw(),
                 self.mstrst(),
                 self.mstrep(),
-                self.mstcmp1(),
-                self.mstcmp2(),
-                self.mstcmp3(),
-                self.mstcmp4(),
+                self.mstcmp(0usize),
+                self.mstcmp(1usize),
+                self.mstcmp(2usize),
+                self.mstcmp(3usize),
                 self.tarst(),
                 self.tarep(),
                 self.tacmp1(),
@@ -3558,10 +2850,10 @@ pub mod regs {
                 self.terep(),
                 self.tecmp1(),
                 self.tecmp2(),
-                self.taeevg(),
-                self.tdeevh(),
-                self.eevg(),
-                self.eevh(),
+                self.taeev7(),
+                self.tdeev8(),
+                self.eev7(),
+                self.eev8(),
                 self.ochpev()
             )
         }
@@ -3571,221 +2863,77 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimCr1(pub u32);
     impl HrtimCr1 {
-        #[doc = "Master update disable."]
+        #[doc = "Master Update Disable"]
         #[must_use]
         #[inline(always)]
         pub const fn mudis(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Master update disable."]
+        #[doc = "Master Update Disable"]
         #[inline(always)]
         pub const fn set_mudis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Timer A update disable."]
+        #[doc = "Timer X Update Disable"]
         #[must_use]
         #[inline(always)]
-        pub const fn taudis(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn tudis(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 1usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer A update disable."]
+        #[doc = "Timer X Update Disable"]
         #[inline(always)]
-        pub const fn set_taudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_tudis(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 1usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer B update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tbudis(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer B update disable."]
-        #[inline(always)]
-        pub const fn set_tbudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Timer C update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tcudis(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer C update disable."]
-        #[inline(always)]
-        pub const fn set_tcudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Timer D update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tdudis(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer D update disable."]
-        #[inline(always)]
-        pub const fn set_tdudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Timer E update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn teudis(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E update disable."]
-        #[inline(always)]
-        pub const fn set_teudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Timer F update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tfudis(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer F update disable."]
-        #[inline(always)]
-        pub const fn set_tfudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Remote master update disable."]
+        #[doc = "Remote master update disable"]
         #[must_use]
         #[inline(always)]
         pub const fn rmudis(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Remote master update disable."]
+        #[doc = "Remote master update disable"]
         #[inline(always)]
         pub const fn set_rmudis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Remote timer A update disable."]
+        #[doc = "Remote timer X update disable"]
         #[must_use]
         #[inline(always)]
-        pub const fn rtaudis(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn rtudis(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 9usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Remote timer A update disable."]
+        #[doc = "Remote timer X update disable"]
         #[inline(always)]
-        pub const fn set_rtaudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_rtudis(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 9usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Remote Timer B update disable."]
+        #[doc = "ADC Trigger X Update Source"]
         #[must_use]
         #[inline(always)]
-        pub const fn rtbudis(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
+        pub const fn adusrc(&self, n: usize) -> super::vals::Adusrc {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 3usize;
+            let val = (self.0 >> offs) & 0x07;
+            super::vals::Adusrc::from_bits(val as u8)
         }
-        #[doc = "Remote Timer B update disable."]
+        #[doc = "ADC Trigger X Update Source"]
         #[inline(always)]
-        pub const fn set_rtbudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Remote Timer C update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtcudis(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote Timer C update disable."]
-        #[inline(always)]
-        pub const fn set_rtcudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Remote Timer D update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtdudis(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote Timer D update disable."]
-        #[inline(always)]
-        pub const fn set_rtdudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Remote Timer E update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rteudis(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote Timer E update disable."]
-        #[inline(always)]
-        pub const fn set_rteudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Remote Timer F update disable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtfudis(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote Timer F update disable."]
-        #[inline(always)]
-        pub const fn set_rtfudis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "ADC trigger 1 update source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ad1usrc(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x07;
-            val as u8
-        }
-        #[doc = "ADC trigger 1 update source."]
-        #[inline(always)]
-        pub const fn set_ad1usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-        }
-        #[doc = "ADC trigger 2 update source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ad2usrc(&self) -> u8 {
-            let val = (self.0 >> 19usize) & 0x07;
-            val as u8
-        }
-        #[doc = "ADC trigger 2 update source."]
-        #[inline(always)]
-        pub const fn set_ad2usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 19usize)) | (((val as u32) & 0x07) << 19usize);
-        }
-        #[doc = "ADC trigger 3 update source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ad3usrc(&self) -> u8 {
-            let val = (self.0 >> 22usize) & 0x07;
-            val as u8
-        }
-        #[doc = "ADC trigger 3 update source."]
-        #[inline(always)]
-        pub const fn set_ad3usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 22usize)) | (((val as u32) & 0x07) << 22usize);
-        }
-        #[doc = "ADC trigger 4 update source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ad4usrc(&self) -> u8 {
-            let val = (self.0 >> 25usize) & 0x07;
-            val as u8
-        }
-        #[doc = "ADC trigger 4 update source."]
-        #[inline(always)]
-        pub const fn set_ad4usrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 25usize)) | (((val as u32) & 0x07) << 25usize);
+        pub const fn set_adusrc(&mut self, n: usize, val: super::vals::Adusrc) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 3usize;
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
         }
     }
     impl Default for HrtimCr1 {
@@ -3799,23 +2947,23 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimCr1")
                 .field("mudis", &self.mudis())
-                .field("taudis", &self.taudis())
-                .field("tbudis", &self.tbudis())
-                .field("tcudis", &self.tcudis())
-                .field("tdudis", &self.tdudis())
-                .field("teudis", &self.teudis())
-                .field("tfudis", &self.tfudis())
+                .field("tudis[0]", &self.tudis(0usize))
+                .field("tudis[1]", &self.tudis(1usize))
+                .field("tudis[2]", &self.tudis(2usize))
+                .field("tudis[3]", &self.tudis(3usize))
+                .field("tudis[4]", &self.tudis(4usize))
+                .field("tudis[5]", &self.tudis(5usize))
                 .field("rmudis", &self.rmudis())
-                .field("rtaudis", &self.rtaudis())
-                .field("rtbudis", &self.rtbudis())
-                .field("rtcudis", &self.rtcudis())
-                .field("rtdudis", &self.rtdudis())
-                .field("rteudis", &self.rteudis())
-                .field("rtfudis", &self.rtfudis())
-                .field("ad1usrc", &self.ad1usrc())
-                .field("ad2usrc", &self.ad2usrc())
-                .field("ad3usrc", &self.ad3usrc())
-                .field("ad4usrc", &self.ad4usrc())
+                .field("rtudis[0]", &self.rtudis(0usize))
+                .field("rtudis[1]", &self.rtudis(1usize))
+                .field("rtudis[2]", &self.rtudis(2usize))
+                .field("rtudis[3]", &self.rtudis(3usize))
+                .field("rtudis[4]", &self.rtudis(4usize))
+                .field("rtudis[5]", &self.rtudis(5usize))
+                .field("adusrc[0]", &self.adusrc(0usize))
+                .field("adusrc[1]", &self.adusrc(1usize))
+                .field("adusrc[2]", &self.adusrc(2usize))
+                .field("adusrc[3]", &self.adusrc(3usize))
                 .finish()
         }
     }
@@ -3824,25 +2972,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimCr1 {{ mudis: {=bool:?}, taudis: {=bool:?}, tbudis: {=bool:?}, tcudis: {=bool:?}, tdudis: {=bool:?}, teudis: {=bool:?}, tfudis: {=bool:?}, rmudis: {=bool:?}, rtaudis: {=bool:?}, rtbudis: {=bool:?}, rtcudis: {=bool:?}, rtdudis: {=bool:?}, rteudis: {=bool:?}, rtfudis: {=bool:?}, ad1usrc: {=u8:?}, ad2usrc: {=u8:?}, ad3usrc: {=u8:?}, ad4usrc: {=u8:?} }}",
+                "HrtimCr1 {{ mudis: {=bool:?}, tudis[0]: {=bool:?}, tudis[1]: {=bool:?}, tudis[2]: {=bool:?}, tudis[3]: {=bool:?}, tudis[4]: {=bool:?}, tudis[5]: {=bool:?}, rmudis: {=bool:?}, rtudis[0]: {=bool:?}, rtudis[1]: {=bool:?}, rtudis[2]: {=bool:?}, rtudis[3]: {=bool:?}, rtudis[4]: {=bool:?}, rtudis[5]: {=bool:?}, adusrc[0]: {:?}, adusrc[1]: {:?}, adusrc[2]: {:?}, adusrc[3]: {:?} }}",
                 self.mudis(),
-                self.taudis(),
-                self.tbudis(),
-                self.tcudis(),
-                self.tdudis(),
-                self.teudis(),
-                self.tfudis(),
+                self.tudis(0usize),
+                self.tudis(1usize),
+                self.tudis(2usize),
+                self.tudis(3usize),
+                self.tudis(4usize),
+                self.tudis(5usize),
                 self.rmudis(),
-                self.rtaudis(),
-                self.rtbudis(),
-                self.rtcudis(),
-                self.rtdudis(),
-                self.rteudis(),
-                self.rtfudis(),
-                self.ad1usrc(),
-                self.ad2usrc(),
-                self.ad3usrc(),
-                self.ad4usrc()
+                self.rtudis(0usize),
+                self.rtudis(1usize),
+                self.rtudis(2usize),
+                self.rtudis(3usize),
+                self.rtudis(4usize),
+                self.rtudis(5usize),
+                self.adusrc(0usize),
+                self.adusrc(1usize),
+                self.adusrc(2usize),
+                self.adusrc(3usize)
             )
         }
     }
@@ -3851,257 +2999,89 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimCr2(pub u32);
     impl HrtimCr2 {
-        #[doc = "Master timer software update."]
+        #[doc = "Master Timer Software Update"]
         #[must_use]
         #[inline(always)]
         pub const fn mswu(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Master timer software update."]
+        #[doc = "Master Timer Software Update"]
         #[inline(always)]
         pub const fn set_mswu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Timer A software update."]
+        #[doc = "Timer X Software Update"]
         #[must_use]
         #[inline(always)]
-        pub const fn taswu(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn tswu(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 1usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer A software update."]
+        #[doc = "Timer X Software Update"]
         #[inline(always)]
-        pub const fn set_taswu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_tswu(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 1usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer B software update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tbswu(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer B software update."]
-        #[inline(always)]
-        pub const fn set_tbswu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Timer C software update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tcswu(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer C software update."]
-        #[inline(always)]
-        pub const fn set_tcswu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Timer D software update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tdswu(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer D software update."]
-        #[inline(always)]
-        pub const fn set_tdswu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Timer E software update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn teswu(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E software update."]
-        #[inline(always)]
-        pub const fn set_teswu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Timer F software update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tfswu(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer F software update."]
-        #[inline(always)]
-        pub const fn set_tfswu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Master counter software reset."]
+        #[doc = "Master Counter Software Reset"]
         #[must_use]
         #[inline(always)]
         pub const fn mrst(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Master counter software reset."]
+        #[doc = "Master Counter Software Reset"]
         #[inline(always)]
         pub const fn set_mrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Timer A counter software reset."]
+        #[doc = "Timer X Counter Software Reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn tarst(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn trst(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 9usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer A counter software reset."]
+        #[doc = "Timer X Counter Software Reset"]
         #[inline(always)]
-        pub const fn set_tarst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_trst(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 9usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer B counter software reset."]
+        #[doc = "Swap timer X outputs"]
         #[must_use]
         #[inline(always)]
-        pub const fn tbrst(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
+        pub const fn swp(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer B counter software reset."]
+        #[doc = "Swap timer X outputs"]
         #[inline(always)]
-        pub const fn set_tbrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+        pub const fn set_swp(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer C counter software reset."]
+        #[doc = "DMA burst source selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn tcrst(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer C counter software reset."]
-        #[inline(always)]
-        pub const fn set_tcrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Timer D counter software reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tdrst(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer D counter software reset."]
-        #[inline(always)]
-        pub const fn set_tdrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Timer E counter software reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn terst(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E counter software reset."]
-        #[inline(always)]
-        pub const fn set_terst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Timer F counter software reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tfrst(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer F counter software reset."]
-        #[inline(always)]
-        pub const fn set_tfrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Swap timer A outputs."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swpa(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap timer A outputs."]
-        #[inline(always)]
-        pub const fn set_swpa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Swap timer B outputs."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swpb(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap timer B outputs."]
-        #[inline(always)]
-        pub const fn set_swpb(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Swap timer C outputs."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swpc(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap timer C outputs."]
-        #[inline(always)]
-        pub const fn set_swpc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Swap timer D outputs."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swpd(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap timer D outputs."]
-        #[inline(always)]
-        pub const fn set_swpd(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Swap timer E outputs."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swpe(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap timer E outputs."]
-        #[inline(always)]
-        pub const fn set_swpe(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Swap timer F outputs."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swpf(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Swap timer F outputs."]
-        #[inline(always)]
-        pub const fn set_swpf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "DMA burst source selection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dbss(&self) -> u8 {
+        pub const fn dbss(&self) -> super::vals::Dbss {
             let val = (self.0 >> 24usize) & 0x07;
-            val as u8
+            super::vals::Dbss::from_bits(val as u8)
         }
-        #[doc = "DMA burst source selection."]
+        #[doc = "DMA burst source selection"]
         #[inline(always)]
-        pub const fn set_dbss(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 24usize)) | (((val as u32) & 0x07) << 24usize);
+        pub const fn set_dbss(&mut self, val: super::vals::Dbss) {
+            self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
     }
     impl Default for HrtimCr2 {
@@ -4115,25 +3095,25 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimCr2")
                 .field("mswu", &self.mswu())
-                .field("taswu", &self.taswu())
-                .field("tbswu", &self.tbswu())
-                .field("tcswu", &self.tcswu())
-                .field("tdswu", &self.tdswu())
-                .field("teswu", &self.teswu())
-                .field("tfswu", &self.tfswu())
+                .field("tswu[0]", &self.tswu(0usize))
+                .field("tswu[1]", &self.tswu(1usize))
+                .field("tswu[2]", &self.tswu(2usize))
+                .field("tswu[3]", &self.tswu(3usize))
+                .field("tswu[4]", &self.tswu(4usize))
+                .field("tswu[5]", &self.tswu(5usize))
                 .field("mrst", &self.mrst())
-                .field("tarst", &self.tarst())
-                .field("tbrst", &self.tbrst())
-                .field("tcrst", &self.tcrst())
-                .field("tdrst", &self.tdrst())
-                .field("terst", &self.terst())
-                .field("tfrst", &self.tfrst())
-                .field("swpa", &self.swpa())
-                .field("swpb", &self.swpb())
-                .field("swpc", &self.swpc())
-                .field("swpd", &self.swpd())
-                .field("swpe", &self.swpe())
-                .field("swpf", &self.swpf())
+                .field("trst[0]", &self.trst(0usize))
+                .field("trst[1]", &self.trst(1usize))
+                .field("trst[2]", &self.trst(2usize))
+                .field("trst[3]", &self.trst(3usize))
+                .field("trst[4]", &self.trst(4usize))
+                .field("trst[5]", &self.trst(5usize))
+                .field("swp[0]", &self.swp(0usize))
+                .field("swp[1]", &self.swp(1usize))
+                .field("swp[2]", &self.swp(2usize))
+                .field("swp[3]", &self.swp(3usize))
+                .field("swp[4]", &self.swp(4usize))
+                .field("swp[5]", &self.swp(5usize))
                 .field("dbss", &self.dbss())
                 .finish()
         }
@@ -4143,27 +3123,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimCr2 {{ mswu: {=bool:?}, taswu: {=bool:?}, tbswu: {=bool:?}, tcswu: {=bool:?}, tdswu: {=bool:?}, teswu: {=bool:?}, tfswu: {=bool:?}, mrst: {=bool:?}, tarst: {=bool:?}, tbrst: {=bool:?}, tcrst: {=bool:?}, tdrst: {=bool:?}, terst: {=bool:?}, tfrst: {=bool:?}, swpa: {=bool:?}, swpb: {=bool:?}, swpc: {=bool:?}, swpd: {=bool:?}, swpe: {=bool:?}, swpf: {=bool:?}, dbss: {=u8:?} }}",
+                "HrtimCr2 {{ mswu: {=bool:?}, tswu[0]: {=bool:?}, tswu[1]: {=bool:?}, tswu[2]: {=bool:?}, tswu[3]: {=bool:?}, tswu[4]: {=bool:?}, tswu[5]: {=bool:?}, mrst: {=bool:?}, trst[0]: {=bool:?}, trst[1]: {=bool:?}, trst[2]: {=bool:?}, trst[3]: {=bool:?}, trst[4]: {=bool:?}, trst[5]: {=bool:?}, swp[0]: {=bool:?}, swp[1]: {=bool:?}, swp[2]: {=bool:?}, swp[3]: {=bool:?}, swp[4]: {=bool:?}, swp[5]: {=bool:?}, dbss: {:?} }}",
                 self.mswu(),
-                self.taswu(),
-                self.tbswu(),
-                self.tcswu(),
-                self.tdswu(),
-                self.teswu(),
-                self.tfswu(),
+                self.tswu(0usize),
+                self.tswu(1usize),
+                self.tswu(2usize),
+                self.tswu(3usize),
+                self.tswu(4usize),
+                self.tswu(5usize),
                 self.mrst(),
-                self.tarst(),
-                self.tbrst(),
-                self.tcrst(),
-                self.tdrst(),
-                self.terst(),
-                self.tfrst(),
-                self.swpa(),
-                self.swpb(),
-                self.swpc(),
-                self.swpd(),
-                self.swpe(),
-                self.swpf(),
+                self.trst(0usize),
+                self.trst(1usize),
+                self.trst(2usize),
+                self.trst(3usize),
+                self.trst(4usize),
+                self.trst(5usize),
+                self.swp(0usize),
+                self.swp(1usize),
+                self.swp(2usize),
+                self.swp(3usize),
+                self.swp(4usize),
+                self.swp(5usize),
                 self.dbss()
             )
         }
@@ -4173,89 +3153,33 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimCr3(pub u32);
     impl HrtimCr3 {
-        #[doc = "Remote master update disable authorization."]
+        #[doc = "Remote master update disable authorization"]
         #[must_use]
         #[inline(always)]
         pub const fn rmudisa(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Remote master update disable authorization."]
+        #[doc = "Remote master update disable authorization"]
         #[inline(always)]
         pub const fn set_rmudisa(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Remote timer A update disable authorization."]
+        #[doc = "Remote timer X update disable authorization"]
         #[must_use]
         #[inline(always)]
-        pub const fn rtaudisa(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn rtudisa(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 1usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Remote timer A update disable authorization."]
+        #[doc = "Remote timer X update disable authorization"]
         #[inline(always)]
-        pub const fn set_rtaudisa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Remote timer B update disable authorization."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtbudisa(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote timer B update disable authorization."]
-        #[inline(always)]
-        pub const fn set_rtbudisa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Remote timer C update disable authorization."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtcudisa(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote timer C update disable authorization."]
-        #[inline(always)]
-        pub const fn set_rtcudisa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Remote timer D update disable authorization."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtdudisa(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote timer D update disable authorization."]
-        #[inline(always)]
-        pub const fn set_rtdudisa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Remote timer E update disable authorization."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rteudisa(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote timer E update disable authorization."]
-        #[inline(always)]
-        pub const fn set_rteudisa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Remote timer F update disable authorization."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rtfudisa(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Remote timer F update disable authorization."]
-        #[inline(always)]
-        pub const fn set_rtfudisa(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_rtudisa(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 1usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimCr3 {
@@ -4269,12 +3193,12 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimCr3")
                 .field("rmudisa", &self.rmudisa())
-                .field("rtaudisa", &self.rtaudisa())
-                .field("rtbudisa", &self.rtbudisa())
-                .field("rtcudisa", &self.rtcudisa())
-                .field("rtdudisa", &self.rtdudisa())
-                .field("rteudisa", &self.rteudisa())
-                .field("rtfudisa", &self.rtfudisa())
+                .field("rtudisa[0]", &self.rtudisa(0usize))
+                .field("rtudisa[1]", &self.rtudisa(1usize))
+                .field("rtudisa[2]", &self.rtudisa(2usize))
+                .field("rtudisa[3]", &self.rtudisa(3usize))
+                .field("rtudisa[4]", &self.rtudisa(4usize))
+                .field("rtudisa[5]", &self.rtudisa(5usize))
                 .finish()
         }
     }
@@ -4283,14 +3207,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimCr3 {{ rmudisa: {=bool:?}, rtaudisa: {=bool:?}, rtbudisa: {=bool:?}, rtcudisa: {=bool:?}, rtdudisa: {=bool:?}, rteudisa: {=bool:?}, rtfudisa: {=bool:?} }}",
+                "HrtimCr3 {{ rmudisa: {=bool:?}, rtudisa[0]: {=bool:?}, rtudisa[1]: {=bool:?}, rtudisa[2]: {=bool:?}, rtudisa[3]: {=bool:?}, rtudisa[4]: {=bool:?}, rtudisa[5]: {=bool:?} }}",
                 self.rmudisa(),
-                self.rtaudisa(),
-                self.rtbudisa(),
-                self.rtcudisa(),
-                self.rtdudisa(),
-                self.rteudisa(),
-                self.rtfudisa()
+                self.rtudisa(0usize),
+                self.rtudisa(1usize),
+                self.rtudisa(2usize),
+                self.rtudisa(3usize),
+                self.rtudisa(4usize),
+                self.rtudisa(5usize)
             )
         }
     }
@@ -4326,14 +3250,14 @@ pub mod regs {
         #[doc = "DLL Calibration rate."]
         #[must_use]
         #[inline(always)]
-        pub const fn calrte(&self) -> u8 {
+        pub const fn calrte(&self) -> super::vals::Calrte {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::Calrte::from_bits(val as u8)
         }
         #[doc = "DLL Calibration rate."]
         #[inline(always)]
-        pub const fn set_calrte(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_calrte(&mut self, val: super::vals::Calrte) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
     }
     impl Default for HrtimDllcr {
@@ -4357,7 +3281,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimDllcr {{ cal: {=bool:?}, calen: {=bool:?}, calrte: {=u8:?} }}",
+                "HrtimDllcr {{ cal: {=bool:?}, calen: {=bool:?}, calrte: {:?} }}",
                 self.cal(),
                 self.calen(),
                 self.calrte()
@@ -4369,245 +3293,69 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr1(pub u32);
     impl HrtimEecr1 {
-        #[doc = "External event 1 source."]
+        #[doc = "External Event X Source (bits 1:0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee1src(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
+        pub const fn eesrc(&self, n: usize) -> u8 {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "External event 1 source."]
+        #[doc = "External Event X Source (bits 1:0)"]
         #[inline(always)]
-        pub const fn set_ee1src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_eesrc(&mut self, n: usize, val: u8) {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "External event 1 polarity."]
+        #[doc = "External Event X Polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee1pol(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn eepol(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 1 polarity."]
+        #[doc = "External Event X Polarity"]
         #[inline(always)]
-        pub const fn set_ee1pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_eepol(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "External event 1 sensitivity."]
+        #[doc = "External Event X Sensitivity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee1sns(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x03;
-            val as u8
+        pub const fn eesns(&self, n: usize) -> super::vals::Eesns {
+            assert!(n < 5usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
+            super::vals::Eesns::from_bits(val as u8)
         }
-        #[doc = "External event 1 sensitivity."]
+        #[doc = "External Event X Sensitivity"]
         #[inline(always)]
-        pub const fn set_ee1sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 3usize)) | (((val as u32) & 0x03) << 3usize);
+        pub const fn set_eesns(&mut self, n: usize, val: super::vals::Eesns) {
+            assert!(n < 5usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
-        #[doc = "External event 1 fast mode."]
+        #[doc = "External Event X Fast Mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee1fast(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
+        pub const fn eefast(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 5usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 1 fast mode."]
+        #[doc = "External Event X Fast Mode"]
         #[inline(always)]
-        pub const fn set_ee1fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "External event 2 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee2src(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 2 source."]
-        #[inline(always)]
-        pub const fn set_ee2src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
-        }
-        #[doc = "External event 2 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee2pol(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 2 polarity."]
-        #[inline(always)]
-        pub const fn set_ee2pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "External event 2 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee2sns(&self) -> u8 {
-            let val = (self.0 >> 9usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 2 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee2sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val as u32) & 0x03) << 9usize);
-        }
-        #[doc = "External event 2 fast mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee2fast(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 2 fast mode."]
-        #[inline(always)]
-        pub const fn set_ee2fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "External event 3 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee3src(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 3 source."]
-        #[inline(always)]
-        pub const fn set_ee3src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
-        }
-        #[doc = "External event 3 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee3pol(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 3 polarity."]
-        #[inline(always)]
-        pub const fn set_ee3pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "External event 3 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee3sns(&self) -> u8 {
-            let val = (self.0 >> 15usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 3 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee3sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 15usize)) | (((val as u32) & 0x03) << 15usize);
-        }
-        #[doc = "External event 3 fast mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee3fast(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 3 fast mode."]
-        #[inline(always)]
-        pub const fn set_ee3fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "External event 4 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee4src(&self) -> u8 {
-            let val = (self.0 >> 18usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 4 source."]
-        #[inline(always)]
-        pub const fn set_ee4src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
-        }
-        #[doc = "External event 4 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee4pol(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 4 polarity."]
-        #[inline(always)]
-        pub const fn set_ee4pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "External event 4 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee4sns(&self) -> u8 {
-            let val = (self.0 >> 21usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 4 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee4sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 21usize)) | (((val as u32) & 0x03) << 21usize);
-        }
-        #[doc = "External event 4 fast mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee4fast(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 4 fast mode."]
-        #[inline(always)]
-        pub const fn set_ee4fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "External event 5 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee5src(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 5 source."]
-        #[inline(always)]
-        pub const fn set_ee5src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
-        }
-        #[doc = "External event 5 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee5pol(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 5 polarity."]
-        #[inline(always)]
-        pub const fn set_ee5pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "External event 5 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee5sns(&self) -> u8 {
-            let val = (self.0 >> 27usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 5 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee5sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 27usize)) | (((val as u32) & 0x03) << 27usize);
-        }
-        #[doc = "External event 5 fast mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee5fast(&self) -> bool {
-            let val = (self.0 >> 29usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 5 fast mode."]
-        #[inline(always)]
-        pub const fn set_ee5fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+        pub const fn set_eefast(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 5usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimEecr1 {
@@ -4620,26 +3368,26 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr1")
-                .field("ee1src", &self.ee1src())
-                .field("ee1pol", &self.ee1pol())
-                .field("ee1sns", &self.ee1sns())
-                .field("ee1fast", &self.ee1fast())
-                .field("ee2src", &self.ee2src())
-                .field("ee2pol", &self.ee2pol())
-                .field("ee2sns", &self.ee2sns())
-                .field("ee2fast", &self.ee2fast())
-                .field("ee3src", &self.ee3src())
-                .field("ee3pol", &self.ee3pol())
-                .field("ee3sns", &self.ee3sns())
-                .field("ee3fast", &self.ee3fast())
-                .field("ee4src", &self.ee4src())
-                .field("ee4pol", &self.ee4pol())
-                .field("ee4sns", &self.ee4sns())
-                .field("ee4fast", &self.ee4fast())
-                .field("ee5src", &self.ee5src())
-                .field("ee5pol", &self.ee5pol())
-                .field("ee5sns", &self.ee5sns())
-                .field("ee5fast", &self.ee5fast())
+                .field("eesrc[0]", &self.eesrc(0usize))
+                .field("eesrc[1]", &self.eesrc(1usize))
+                .field("eesrc[2]", &self.eesrc(2usize))
+                .field("eesrc[3]", &self.eesrc(3usize))
+                .field("eesrc[4]", &self.eesrc(4usize))
+                .field("eepol[0]", &self.eepol(0usize))
+                .field("eepol[1]", &self.eepol(1usize))
+                .field("eepol[2]", &self.eepol(2usize))
+                .field("eepol[3]", &self.eepol(3usize))
+                .field("eepol[4]", &self.eepol(4usize))
+                .field("eesns[0]", &self.eesns(0usize))
+                .field("eesns[1]", &self.eesns(1usize))
+                .field("eesns[2]", &self.eesns(2usize))
+                .field("eesns[3]", &self.eesns(3usize))
+                .field("eesns[4]", &self.eesns(4usize))
+                .field("eefast[0]", &self.eefast(0usize))
+                .field("eefast[1]", &self.eefast(1usize))
+                .field("eefast[2]", &self.eefast(2usize))
+                .field("eefast[3]", &self.eefast(3usize))
+                .field("eefast[4]", &self.eefast(4usize))
                 .finish()
         }
     }
@@ -4648,27 +3396,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr1 {{ ee1src: {=u8:?}, ee1pol: {=bool:?}, ee1sns: {=u8:?}, ee1fast: {=bool:?}, ee2src: {=u8:?}, ee2pol: {=bool:?}, ee2sns: {=u8:?}, ee2fast: {=bool:?}, ee3src: {=u8:?}, ee3pol: {=bool:?}, ee3sns: {=u8:?}, ee3fast: {=bool:?}, ee4src: {=u8:?}, ee4pol: {=bool:?}, ee4sns: {=u8:?}, ee4fast: {=bool:?}, ee5src: {=u8:?}, ee5pol: {=bool:?}, ee5sns: {=u8:?}, ee5fast: {=bool:?} }}",
-                self.ee1src(),
-                self.ee1pol(),
-                self.ee1sns(),
-                self.ee1fast(),
-                self.ee2src(),
-                self.ee2pol(),
-                self.ee2sns(),
-                self.ee2fast(),
-                self.ee3src(),
-                self.ee3pol(),
-                self.ee3sns(),
-                self.ee3fast(),
-                self.ee4src(),
-                self.ee4pol(),
-                self.ee4sns(),
-                self.ee4fast(),
-                self.ee5src(),
-                self.ee5pol(),
-                self.ee5sns(),
-                self.ee5fast()
+                "HrtimEecr1 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eesrc[3]: {=u8:?}, eesrc[4]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eepol[3]: {=bool:?}, eepol[4]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eesns[3]: {:?}, eesns[4]: {:?}, eefast[0]: {=bool:?}, eefast[1]: {=bool:?}, eefast[2]: {=bool:?}, eefast[3]: {=bool:?}, eefast[4]: {=bool:?} }}",
+                self.eesrc(0usize),
+                self.eesrc(1usize),
+                self.eesrc(2usize),
+                self.eesrc(3usize),
+                self.eesrc(4usize),
+                self.eepol(0usize),
+                self.eepol(1usize),
+                self.eepol(2usize),
+                self.eepol(3usize),
+                self.eepol(4usize),
+                self.eesns(0usize),
+                self.eesns(1usize),
+                self.eesns(2usize),
+                self.eesns(3usize),
+                self.eesns(4usize),
+                self.eefast(0usize),
+                self.eefast(1usize),
+                self.eefast(2usize),
+                self.eefast(3usize),
+                self.eefast(4usize)
             )
         }
     }
@@ -4677,185 +3425,53 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr2(pub u32);
     impl HrtimEecr2 {
-        #[doc = "External event 6 source."]
+        #[doc = "External Event X Source (bits 1:0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee6src(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
+        pub const fn eesrc(&self, n: usize) -> u8 {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "External event 6 source."]
+        #[doc = "External Event X Source (bits 1:0)"]
         #[inline(always)]
-        pub const fn set_ee6src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_eesrc(&mut self, n: usize, val: u8) {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "External event 6 polarity."]
+        #[doc = "External Event X Polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee6pol(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn eepol(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 6 polarity."]
+        #[doc = "External Event X Polarity"]
         #[inline(always)]
-        pub const fn set_ee6pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_eepol(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "External event 6 sensitivity."]
+        #[doc = "External Event X Sensitivity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee6sns(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x03;
-            val as u8
+        pub const fn eesns(&self, n: usize) -> super::vals::Eesns {
+            assert!(n < 5usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
+            super::vals::Eesns::from_bits(val as u8)
         }
-        #[doc = "External event 6 sensitivity."]
+        #[doc = "External Event X Sensitivity"]
         #[inline(always)]
-        pub const fn set_ee6sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 3usize)) | (((val as u32) & 0x03) << 3usize);
-        }
-        #[doc = "External event 7 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee7src(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 7 source."]
-        #[inline(always)]
-        pub const fn set_ee7src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
-        }
-        #[doc = "External event 7 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee7pol(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 7 polarity."]
-        #[inline(always)]
-        pub const fn set_ee7pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "External event 7 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee7sns(&self) -> u8 {
-            let val = (self.0 >> 9usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 7 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee7sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val as u32) & 0x03) << 9usize);
-        }
-        #[doc = "External event 8 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee8src(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 8 source."]
-        #[inline(always)]
-        pub const fn set_ee8src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
-        }
-        #[doc = "External event 8 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee8pol(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 8 polarity."]
-        #[inline(always)]
-        pub const fn set_ee8pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "External event 8 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee8sns(&self) -> u8 {
-            let val = (self.0 >> 15usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 8 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee8sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 15usize)) | (((val as u32) & 0x03) << 15usize);
-        }
-        #[doc = "External event 9 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee9src(&self) -> u8 {
-            let val = (self.0 >> 18usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 9 source."]
-        #[inline(always)]
-        pub const fn set_ee9src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
-        }
-        #[doc = "External event 9 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee9pol(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 9 polarity."]
-        #[inline(always)]
-        pub const fn set_ee9pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "External event 9 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee9sns(&self) -> u8 {
-            let val = (self.0 >> 21usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 9 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee9sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 21usize)) | (((val as u32) & 0x03) << 21usize);
-        }
-        #[doc = "External event 10 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee10src(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 10 source."]
-        #[inline(always)]
-        pub const fn set_ee10src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
-        }
-        #[doc = "External event 10 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee10pol(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 10 polarity."]
-        #[inline(always)]
-        pub const fn set_ee10pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "External event 10 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee10sns(&self) -> u8 {
-            let val = (self.0 >> 27usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 10 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee10sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 27usize)) | (((val as u32) & 0x03) << 27usize);
+        pub const fn set_eesns(&mut self, n: usize, val: super::vals::Eesns) {
+            assert!(n < 5usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for HrtimEecr2 {
@@ -4868,21 +3484,21 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr2")
-                .field("ee6src", &self.ee6src())
-                .field("ee6pol", &self.ee6pol())
-                .field("ee6sns", &self.ee6sns())
-                .field("ee7src", &self.ee7src())
-                .field("ee7pol", &self.ee7pol())
-                .field("ee7sns", &self.ee7sns())
-                .field("ee8src", &self.ee8src())
-                .field("ee8pol", &self.ee8pol())
-                .field("ee8sns", &self.ee8sns())
-                .field("ee9src", &self.ee9src())
-                .field("ee9pol", &self.ee9pol())
-                .field("ee9sns", &self.ee9sns())
-                .field("ee10src", &self.ee10src())
-                .field("ee10pol", &self.ee10pol())
-                .field("ee10sns", &self.ee10sns())
+                .field("eesrc[0]", &self.eesrc(0usize))
+                .field("eesrc[1]", &self.eesrc(1usize))
+                .field("eesrc[2]", &self.eesrc(2usize))
+                .field("eesrc[3]", &self.eesrc(3usize))
+                .field("eesrc[4]", &self.eesrc(4usize))
+                .field("eepol[0]", &self.eepol(0usize))
+                .field("eepol[1]", &self.eepol(1usize))
+                .field("eepol[2]", &self.eepol(2usize))
+                .field("eepol[3]", &self.eepol(3usize))
+                .field("eepol[4]", &self.eepol(4usize))
+                .field("eesns[0]", &self.eesns(0usize))
+                .field("eesns[1]", &self.eesns(1usize))
+                .field("eesns[2]", &self.eesns(2usize))
+                .field("eesns[3]", &self.eesns(3usize))
+                .field("eesns[4]", &self.eesns(4usize))
                 .finish()
         }
     }
@@ -4891,101 +3507,57 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr2 {{ ee6src: {=u8:?}, ee6pol: {=bool:?}, ee6sns: {=u8:?}, ee7src: {=u8:?}, ee7pol: {=bool:?}, ee7sns: {=u8:?}, ee8src: {=u8:?}, ee8pol: {=bool:?}, ee8sns: {=u8:?}, ee9src: {=u8:?}, ee9pol: {=bool:?}, ee9sns: {=u8:?}, ee10src: {=u8:?}, ee10pol: {=bool:?}, ee10sns: {=u8:?} }}",
-                self.ee6src(),
-                self.ee6pol(),
-                self.ee6sns(),
-                self.ee7src(),
-                self.ee7pol(),
-                self.ee7sns(),
-                self.ee8src(),
-                self.ee8pol(),
-                self.ee8sns(),
-                self.ee9src(),
-                self.ee9pol(),
-                self.ee9sns(),
-                self.ee10src(),
-                self.ee10pol(),
-                self.ee10sns()
+                "HrtimEecr2 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eesrc[3]: {=u8:?}, eesrc[4]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eepol[3]: {=bool:?}, eepol[4]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eesns[3]: {:?}, eesns[4]: {:?} }}",
+                self.eesrc(0usize),
+                self.eesrc(1usize),
+                self.eesrc(2usize),
+                self.eesrc(3usize),
+                self.eesrc(4usize),
+                self.eepol(0usize),
+                self.eepol(1usize),
+                self.eepol(2usize),
+                self.eepol(3usize),
+                self.eepol(4usize),
+                self.eesns(0usize),
+                self.eesns(1usize),
+                self.eesns(2usize),
+                self.eesns(3usize),
+                self.eesns(4usize)
             )
         }
     }
-    #[doc = "High Resolution Timer: External Events Control Register 2"]
+    #[doc = "High Resolution Timer: External Events Control Register 3"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr3(pub u32);
     impl HrtimEecr3 {
-        #[doc = "External event 6 filter."]
+        #[doc = "External Event X filter"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee6f(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
+        pub const fn eef(&self, n: usize) -> super::vals::Filter {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
+            super::vals::Filter::from_bits(val as u8)
         }
-        #[doc = "External event 6 filter."]
+        #[doc = "External Event X filter"]
         #[inline(always)]
-        pub const fn set_ee6f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        pub const fn set_eef(&mut self, n: usize, val: super::vals::Filter) {
+            assert!(n < 5usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize, 18usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
-        #[doc = "External event 7 filter."]
+        #[doc = "External Event Sampling Clock Division"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee7f(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "External event 7 filter."]
-        #[inline(always)]
-        pub const fn set_ee7f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 6usize)) | (((val as u32) & 0x0f) << 6usize);
-        }
-        #[doc = "External event 8 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee8f(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "External event 8 filter."]
-        #[inline(always)]
-        pub const fn set_ee8f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
-        }
-        #[doc = "External event 9 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee9f(&self) -> u8 {
-            let val = (self.0 >> 18usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "External event 9 filter."]
-        #[inline(always)]
-        pub const fn set_ee9f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 18usize)) | (((val as u32) & 0x0f) << 18usize);
-        }
-        #[doc = "External event 10 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee10f(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "External event 10 filter."]
-        #[inline(always)]
-        pub const fn set_ee10f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 24usize)) | (((val as u32) & 0x0f) << 24usize);
-        }
-        #[doc = "External event sampling clock division."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eevsd(&self) -> u8 {
+        pub const fn eevsd(&self) -> super::vals::Samplingdiv {
             let val = (self.0 >> 30usize) & 0x03;
-            val as u8
+            super::vals::Samplingdiv::from_bits(val as u8)
         }
-        #[doc = "External event sampling clock division."]
+        #[doc = "External Event Sampling Clock Division"]
         #[inline(always)]
-        pub const fn set_eevsd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 30usize)) | (((val as u32) & 0x03) << 30usize);
+        pub const fn set_eevsd(&mut self, val: super::vals::Samplingdiv) {
+            self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
         }
     }
     impl Default for HrtimEecr3 {
@@ -4998,11 +3570,11 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr3")
-                .field("ee6f", &self.ee6f())
-                .field("ee7f", &self.ee7f())
-                .field("ee8f", &self.ee8f())
-                .field("ee9f", &self.ee9f())
-                .field("ee10f", &self.ee10f())
+                .field("eef[0]", &self.eef(0usize))
+                .field("eef[1]", &self.eef(1usize))
+                .field("eef[2]", &self.eef(2usize))
+                .field("eef[3]", &self.eef(3usize))
+                .field("eef[4]", &self.eef(4usize))
                 .field("eevsd", &self.eevsd())
                 .finish()
         }
@@ -5012,12 +3584,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr3 {{ ee6f: {=u8:?}, ee7f: {=u8:?}, ee8f: {=u8:?}, ee9f: {=u8:?}, ee10f: {=u8:?}, eevsd: {=u8:?} }}",
-                self.ee6f(),
-                self.ee7f(),
-                self.ee8f(),
-                self.ee9f(),
-                self.ee10f(),
+                "HrtimEecr3 {{ eef[0]: {:?}, eef[1]: {:?}, eef[2]: {:?}, eef[3]: {:?}, eef[4]: {:?}, eevsd: {:?} }}",
+                self.eef(0usize),
+                self.eef(1usize),
+                self.eef(2usize),
+                self.eef(3usize),
+                self.eef(4usize),
                 self.eevsd()
             )
         }
@@ -5027,149 +3599,69 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr4(pub u32);
     impl HrtimEecr4 {
-        #[doc = "External event 11 source."]
+        #[doc = "External Event X+11 Source (bits 1:0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee11src(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
+        pub const fn eesrc(&self, n: usize) -> u8 {
+            assert!(n < 3usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "External event 11 source."]
+        #[doc = "External Event X+11 Source (bits 1:0)"]
         #[inline(always)]
-        pub const fn set_ee11src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_eesrc(&mut self, n: usize, val: u8) {
+            assert!(n < 3usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "External event 11 polarity."]
+        #[doc = "External Event X+11 Polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee11pol(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn eepol(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 11 polarity."]
+        #[doc = "External Event X+11 Polarity"]
         #[inline(always)]
-        pub const fn set_ee11pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_eepol(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "External event 11 sensitivity."]
+        #[doc = "External Event X+11 Sensitivity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee11sns(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x03;
-            val as u8
+        pub const fn eesns(&self, n: usize) -> super::vals::Eesns {
+            assert!(n < 3usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
+            super::vals::Eesns::from_bits(val as u8)
         }
-        #[doc = "External event 11 sensitivity."]
+        #[doc = "External Event X+11 Sensitivity"]
         #[inline(always)]
-        pub const fn set_ee11sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 3usize)) | (((val as u32) & 0x03) << 3usize);
+        pub const fn set_eesns(&mut self, n: usize, val: super::vals::Eesns) {
+            assert!(n < 3usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
-        #[doc = "External event 11 fast mode."]
+        #[doc = "External Event X+11 Fast Mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee11fast(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
+        pub const fn eefast(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 5usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 11 fast mode."]
+        #[doc = "External Event X+11 Fast Mode"]
         #[inline(always)]
-        pub const fn set_ee11fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "External event 2 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee12src(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 2 source."]
-        #[inline(always)]
-        pub const fn set_ee12src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
-        }
-        #[doc = "External event 2 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee12pol(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 2 polarity."]
-        #[inline(always)]
-        pub const fn set_ee12pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "External event 2 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee12sns(&self) -> u8 {
-            let val = (self.0 >> 9usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 2 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee12sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val as u32) & 0x03) << 9usize);
-        }
-        #[doc = "External event 2 fast mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee12fast(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 2 fast mode."]
-        #[inline(always)]
-        pub const fn set_ee12fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "External event 3 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee13src(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 3 source."]
-        #[inline(always)]
-        pub const fn set_ee13src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
-        }
-        #[doc = "External event 3 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee13pol(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 3 polarity."]
-        #[inline(always)]
-        pub const fn set_ee13pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "External event 3 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee13sns(&self) -> u8 {
-            let val = (self.0 >> 15usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 3 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee13sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 15usize)) | (((val as u32) & 0x03) << 15usize);
-        }
-        #[doc = "External event 3 fast mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee13fast(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 3 fast mode."]
-        #[inline(always)]
-        pub const fn set_ee13fast(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        pub const fn set_eefast(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 5usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimEecr4 {
@@ -5182,18 +3674,18 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr4")
-                .field("ee11src", &self.ee11src())
-                .field("ee11pol", &self.ee11pol())
-                .field("ee11sns", &self.ee11sns())
-                .field("ee11fast", &self.ee11fast())
-                .field("ee12src", &self.ee12src())
-                .field("ee12pol", &self.ee12pol())
-                .field("ee12sns", &self.ee12sns())
-                .field("ee12fast", &self.ee12fast())
-                .field("ee13src", &self.ee13src())
-                .field("ee13pol", &self.ee13pol())
-                .field("ee13sns", &self.ee13sns())
-                .field("ee13fast", &self.ee13fast())
+                .field("eesrc[0]", &self.eesrc(0usize))
+                .field("eesrc[1]", &self.eesrc(1usize))
+                .field("eesrc[2]", &self.eesrc(2usize))
+                .field("eepol[0]", &self.eepol(0usize))
+                .field("eepol[1]", &self.eepol(1usize))
+                .field("eepol[2]", &self.eepol(2usize))
+                .field("eesns[0]", &self.eesns(0usize))
+                .field("eesns[1]", &self.eesns(1usize))
+                .field("eesns[2]", &self.eesns(2usize))
+                .field("eefast[0]", &self.eefast(0usize))
+                .field("eefast[1]", &self.eefast(1usize))
+                .field("eefast[2]", &self.eefast(2usize))
                 .finish()
         }
     }
@@ -5202,19 +3694,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr4 {{ ee11src: {=u8:?}, ee11pol: {=bool:?}, ee11sns: {=u8:?}, ee11fast: {=bool:?}, ee12src: {=u8:?}, ee12pol: {=bool:?}, ee12sns: {=u8:?}, ee12fast: {=bool:?}, ee13src: {=u8:?}, ee13pol: {=bool:?}, ee13sns: {=u8:?}, ee13fast: {=bool:?} }}",
-                self.ee11src(),
-                self.ee11pol(),
-                self.ee11sns(),
-                self.ee11fast(),
-                self.ee12src(),
-                self.ee12pol(),
-                self.ee12sns(),
-                self.ee12fast(),
-                self.ee13src(),
-                self.ee13pol(),
-                self.ee13sns(),
-                self.ee13fast()
+                "HrtimEecr4 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?}, eefast[0]: {=bool:?}, eefast[1]: {=bool:?}, eefast[2]: {=bool:?} }}",
+                self.eesrc(0usize),
+                self.eesrc(1usize),
+                self.eesrc(2usize),
+                self.eepol(0usize),
+                self.eepol(1usize),
+                self.eepol(2usize),
+                self.eesns(0usize),
+                self.eesns(1usize),
+                self.eesns(2usize),
+                self.eefast(0usize),
+                self.eefast(1usize),
+                self.eefast(2usize)
             )
         }
     }
@@ -5223,113 +3715,53 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr5(pub u32);
     impl HrtimEecr5 {
-        #[doc = "External event 14 source."]
+        #[doc = "External Event X+14 Source (bits 1:0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee14src(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
+        pub const fn eesrc(&self, n: usize) -> u8 {
+            assert!(n < 3usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "External event 14 source."]
+        #[doc = "External Event X+14 Source (bits 1:0)"]
         #[inline(always)]
-        pub const fn set_ee14src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_eesrc(&mut self, n: usize, val: u8) {
+            assert!(n < 3usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "External event 14 polarity."]
+        #[doc = "External Event X+14 Polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee14pol(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn eepol(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 14 polarity."]
+        #[doc = "External Event X+14 Polarity"]
         #[inline(always)]
-        pub const fn set_ee14pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_eepol(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 2usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "External event 14 sensitivity."]
+        #[doc = "External Event X+14 Sensitivity"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee14sns(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x03;
-            val as u8
+        pub const fn eesns(&self, n: usize) -> super::vals::Eesns {
+            assert!(n < 3usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x03;
+            super::vals::Eesns::from_bits(val as u8)
         }
-        #[doc = "External event 14 sensitivity."]
+        #[doc = "External Event X+14 Sensitivity"]
         #[inline(always)]
-        pub const fn set_ee14sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 3usize)) | (((val as u32) & 0x03) << 3usize);
-        }
-        #[doc = "External event 15 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee15src(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 15 source."]
-        #[inline(always)]
-        pub const fn set_ee15src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
-        }
-        #[doc = "External event 15 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee15pol(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 15 polarity."]
-        #[inline(always)]
-        pub const fn set_ee15pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "External event 15 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee15sns(&self) -> u8 {
-            let val = (self.0 >> 9usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 15 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee15sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val as u32) & 0x03) << 9usize);
-        }
-        #[doc = "External event 16 source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee16src(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 16 source."]
-        #[inline(always)]
-        pub const fn set_ee16src(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
-        }
-        #[doc = "External event 16 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee16pol(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 16 polarity."]
-        #[inline(always)]
-        pub const fn set_ee16pol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "External event 16 sensitivity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee16sns(&self) -> u8 {
-            let val = (self.0 >> 15usize) & 0x03;
-            val as u8
-        }
-        #[doc = "External event 16 sensitivity."]
-        #[inline(always)]
-        pub const fn set_ee16sns(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 15usize)) | (((val as u32) & 0x03) << 15usize);
+        pub const fn set_eesns(&mut self, n: usize, val: super::vals::Eesns) {
+            assert!(n < 3usize);
+            let offs = 3usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for HrtimEecr5 {
@@ -5342,15 +3774,15 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr5 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr5")
-                .field("ee14src", &self.ee14src())
-                .field("ee14pol", &self.ee14pol())
-                .field("ee14sns", &self.ee14sns())
-                .field("ee15src", &self.ee15src())
-                .field("ee15pol", &self.ee15pol())
-                .field("ee15sns", &self.ee15sns())
-                .field("ee16src", &self.ee16src())
-                .field("ee16pol", &self.ee16pol())
-                .field("ee16sns", &self.ee16sns())
+                .field("eesrc[0]", &self.eesrc(0usize))
+                .field("eesrc[1]", &self.eesrc(1usize))
+                .field("eesrc[2]", &self.eesrc(2usize))
+                .field("eepol[0]", &self.eepol(0usize))
+                .field("eepol[1]", &self.eepol(1usize))
+                .field("eepol[2]", &self.eepol(2usize))
+                .field("eesns[0]", &self.eesns(0usize))
+                .field("eesns[1]", &self.eesns(1usize))
+                .field("eesns[2]", &self.eesns(2usize))
                 .finish()
         }
     }
@@ -5359,16 +3791,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr5 {{ ee14src: {=u8:?}, ee14pol: {=bool:?}, ee14sns: {=u8:?}, ee15src: {=u8:?}, ee15pol: {=bool:?}, ee15sns: {=u8:?}, ee16src: {=u8:?}, ee16pol: {=bool:?}, ee16sns: {=u8:?} }}",
-                self.ee14src(),
-                self.ee14pol(),
-                self.ee14sns(),
-                self.ee15src(),
-                self.ee15pol(),
-                self.ee15sns(),
-                self.ee16src(),
-                self.ee16pol(),
-                self.ee16sns()
+                "HrtimEecr5 {{ eesrc[0]: {=u8:?}, eesrc[1]: {=u8:?}, eesrc[2]: {=u8:?}, eepol[0]: {=bool:?}, eepol[1]: {=bool:?}, eepol[2]: {=bool:?}, eesns[0]: {:?}, eesns[1]: {:?}, eesns[2]: {:?} }}",
+                self.eesrc(0usize),
+                self.eesrc(1usize),
+                self.eesrc(2usize),
+                self.eepol(0usize),
+                self.eepol(1usize),
+                self.eepol(2usize),
+                self.eesns(0usize),
+                self.eesns(1usize),
+                self.eesns(2usize)
             )
         }
     }
@@ -5377,41 +3809,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr6(pub u32);
     impl HrtimEecr6 {
-        #[doc = "External event 14 filter."]
+        #[doc = "External Event X+14 filter"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee14f(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
+        pub const fn eef(&self, n: usize) -> super::vals::Filter {
+            assert!(n < 3usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
+            super::vals::Filter::from_bits(val as u8)
         }
-        #[doc = "External event 14 filter."]
+        #[doc = "External Event X+14 filter"]
         #[inline(always)]
-        pub const fn set_ee14f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
-        }
-        #[doc = "External event 15 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee15f(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "External event 15 filter."]
-        #[inline(always)]
-        pub const fn set_ee15f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 6usize)) | (((val as u32) & 0x0f) << 6usize);
-        }
-        #[doc = "External event 16 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee16f(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "External event 16 filter."]
-        #[inline(always)]
-        pub const fn set_ee16f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
+        pub const fn set_eef(&mut self, n: usize, val: super::vals::Filter) {
+            assert!(n < 3usize);
+            let offs = 0usize + ([0usize, 6usize, 12usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
     }
     impl Default for HrtimEecr6 {
@@ -5424,9 +3836,9 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr6 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr6")
-                .field("ee14f", &self.ee14f())
-                .field("ee15f", &self.ee15f())
-                .field("ee16f", &self.ee16f())
+                .field("eef[0]", &self.eef(0usize))
+                .field("eef[1]", &self.eef(1usize))
+                .field("eef[2]", &self.eef(2usize))
                 .finish()
         }
     }
@@ -5435,10 +3847,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr6 {{ ee14f: {=u8:?}, ee15f: {=u8:?}, ee16f: {=u8:?} }}",
-                self.ee14f(),
-                self.ee15f(),
-                self.ee16f()
+                "HrtimEecr6 {{ eef[0]: {:?}, eef[1]: {:?}, eef[2]: {:?} }}",
+                self.eef(0usize),
+                self.eef(1usize),
+                self.eef(2usize)
             )
         }
     }
@@ -5447,197 +3859,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimEecr7(pub u32);
     impl HrtimEecr7 {
-        #[doc = "External event 1 source - bit 2."]
+        #[doc = "External Event X source (bit 2)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ee1src(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn eesrc_2(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event 1 source - bit 2."]
+        #[doc = "External Event X source (bit 2)"]
         #[inline(always)]
-        pub const fn set_ee1src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "External event 2 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee2src(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 2 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee2src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "External event 3 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee3src(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 3 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee3src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "External event 4 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee4src(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 4 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee4src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "External event 5 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee5src(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 5 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee5src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "External event 6 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee6src(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 6 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee6src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "External event 7 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee7src(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 7 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee7src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "External event 8 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee8src(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 8 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee8src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "External event 9 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee9src(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 9 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee9src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "External event 10 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee10src(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 10 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee10src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "External event 11 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee11src(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 11 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee11src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "External event 12 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee12src(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 12 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee12src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "External event 13 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee13src(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 13 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee13src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "External event 14 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee14src(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 14 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee14src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "External event 15 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee15src(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 15 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee15src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-        #[doc = "External event 16 source - bit 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ee16src(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event 16 source - bit 2."]
-        #[inline(always)]
-        pub const fn set_ee16src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+        pub const fn set_eesrc_2(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimEecr7 {
@@ -5650,22 +3886,22 @@ pub mod regs {
     impl core::fmt::Debug for HrtimEecr7 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimEecr7")
-                .field("ee1src", &self.ee1src())
-                .field("ee2src", &self.ee2src())
-                .field("ee3src", &self.ee3src())
-                .field("ee4src", &self.ee4src())
-                .field("ee5src", &self.ee5src())
-                .field("ee6src", &self.ee6src())
-                .field("ee7src", &self.ee7src())
-                .field("ee8src", &self.ee8src())
-                .field("ee9src", &self.ee9src())
-                .field("ee10src", &self.ee10src())
-                .field("ee11src", &self.ee11src())
-                .field("ee12src", &self.ee12src())
-                .field("ee13src", &self.ee13src())
-                .field("ee14src", &self.ee14src())
-                .field("ee15src", &self.ee15src())
-                .field("ee16src", &self.ee16src())
+                .field("eesrc_2[0]", &self.eesrc_2(0usize))
+                .field("eesrc_2[1]", &self.eesrc_2(1usize))
+                .field("eesrc_2[2]", &self.eesrc_2(2usize))
+                .field("eesrc_2[3]", &self.eesrc_2(3usize))
+                .field("eesrc_2[4]", &self.eesrc_2(4usize))
+                .field("eesrc_2[5]", &self.eesrc_2(5usize))
+                .field("eesrc_2[6]", &self.eesrc_2(6usize))
+                .field("eesrc_2[7]", &self.eesrc_2(7usize))
+                .field("eesrc_2[8]", &self.eesrc_2(8usize))
+                .field("eesrc_2[9]", &self.eesrc_2(9usize))
+                .field("eesrc_2[10]", &self.eesrc_2(10usize))
+                .field("eesrc_2[11]", &self.eesrc_2(11usize))
+                .field("eesrc_2[12]", &self.eesrc_2(12usize))
+                .field("eesrc_2[13]", &self.eesrc_2(13usize))
+                .field("eesrc_2[14]", &self.eesrc_2(14usize))
+                .field("eesrc_2[15]", &self.eesrc_2(15usize))
                 .finish()
         }
     }
@@ -5674,23 +3910,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimEecr7 {{ ee1src: {=bool:?}, ee2src: {=bool:?}, ee3src: {=bool:?}, ee4src: {=bool:?}, ee5src: {=bool:?}, ee6src: {=bool:?}, ee7src: {=bool:?}, ee8src: {=bool:?}, ee9src: {=bool:?}, ee10src: {=bool:?}, ee11src: {=bool:?}, ee12src: {=bool:?}, ee13src: {=bool:?}, ee14src: {=bool:?}, ee15src: {=bool:?}, ee16src: {=bool:?} }}",
-                self.ee1src(),
-                self.ee2src(),
-                self.ee3src(),
-                self.ee4src(),
-                self.ee5src(),
-                self.ee6src(),
-                self.ee7src(),
-                self.ee8src(),
-                self.ee9src(),
-                self.ee10src(),
-                self.ee11src(),
-                self.ee12src(),
-                self.ee13src(),
-                self.ee14src(),
-                self.ee15src(),
-                self.ee16src()
+                "HrtimEecr7 {{ eesrc_2[0]: {=bool:?}, eesrc_2[1]: {=bool:?}, eesrc_2[2]: {=bool:?}, eesrc_2[3]: {=bool:?}, eesrc_2[4]: {=bool:?}, eesrc_2[5]: {=bool:?}, eesrc_2[6]: {=bool:?}, eesrc_2[7]: {=bool:?}, eesrc_2[8]: {=bool:?}, eesrc_2[9]: {=bool:?}, eesrc_2[10]: {=bool:?}, eesrc_2[11]: {=bool:?}, eesrc_2[12]: {=bool:?}, eesrc_2[13]: {=bool:?}, eesrc_2[14]: {=bool:?}, eesrc_2[15]: {=bool:?} }}",
+                self.eesrc_2(0usize),
+                self.eesrc_2(1usize),
+                self.eesrc_2(2usize),
+                self.eesrc_2(3usize),
+                self.eesrc_2(4usize),
+                self.eesrc_2(5usize),
+                self.eesrc_2(6usize),
+                self.eesrc_2(7usize),
+                self.eesrc_2(8usize),
+                self.eesrc_2(9usize),
+                self.eesrc_2(10usize),
+                self.eesrc_2(11usize),
+                self.eesrc_2(12usize),
+                self.eesrc_2(13usize),
+                self.eesrc_2(14usize),
+                self.eesrc_2(15usize)
             )
         }
     }
@@ -5699,245 +3935,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimFltinr1(pub u32);
     impl HrtimFltinr1 {
-        #[doc = "Fault 1 enable."]
+        #[doc = "Fault X enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1e(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flte(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 enable."]
+        #[doc = "Fault X enable"]
         #[inline(always)]
-        pub const fn set_flt1e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_flte(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 1 polarity."]
+        #[doc = "Fault X polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1p(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn fltp(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 1usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 polarity."]
+        #[doc = "Fault X polarity"]
         #[inline(always)]
-        pub const fn set_flt1p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_fltp(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 1usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 1 source bit 0."]
+        #[doc = "Fault X source bit 0"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1src(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn fltsrc(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 2usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 source bit 0."]
+        #[doc = "Fault X source bit 0"]
         #[inline(always)]
-        pub const fn set_flt1src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_fltsrc(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 2usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 1 filter."]
+        #[doc = "Fault X filter"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1f(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x0f;
-            val as u8
+        pub const fn fltf(&self, n: usize) -> super::vals::Filter {
+            assert!(n < 4usize);
+            let offs = 3usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
+            super::vals::Filter::from_bits(val as u8)
         }
-        #[doc = "Fault 1 filter."]
+        #[doc = "Fault X filter"]
         #[inline(always)]
-        pub const fn set_flt1f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 3usize)) | (((val as u32) & 0x0f) << 3usize);
+        pub const fn set_fltf(&mut self, n: usize, val: super::vals::Filter) {
+            assert!(n < 4usize);
+            let offs = 3usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
-        #[doc = "Fault 1 lock."]
+        #[doc = "Fault X Lock"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1lck(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn fltlck(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 7usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 lock."]
+        #[doc = "Fault X Lock"]
         #[inline(always)]
-        pub const fn set_flt1lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2e(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 enable."]
-        #[inline(always)]
-        pub const fn set_flt2e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Fault 2 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2p(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 polarity."]
-        #[inline(always)]
-        pub const fn set_flt2p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Fault 2 source bit 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2src(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 source bit 0."]
-        #[inline(always)]
-        pub const fn set_flt2src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Fault 2 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2f(&self) -> u8 {
-            let val = (self.0 >> 11usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 2 filter."]
-        #[inline(always)]
-        pub const fn set_flt2f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 11usize)) | (((val as u32) & 0x0f) << 11usize);
-        }
-        #[doc = "Fault 2 lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2lck(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 lock."]
-        #[inline(always)]
-        pub const fn set_flt2lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Fault 3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3e(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 enable."]
-        #[inline(always)]
-        pub const fn set_flt3e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Fault 3 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3p(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 polarity."]
-        #[inline(always)]
-        pub const fn set_flt3p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Fault 3 source bit 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3src(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 source bit 0."]
-        #[inline(always)]
-        pub const fn set_flt3src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Fault 3 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3f(&self) -> u8 {
-            let val = (self.0 >> 19usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 3 filter."]
-        #[inline(always)]
-        pub const fn set_flt3f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 19usize)) | (((val as u32) & 0x0f) << 19usize);
-        }
-        #[doc = "Fault 3 lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3lck(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 lock."]
-        #[inline(always)]
-        pub const fn set_flt3lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Fault 4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4e(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 enable."]
-        #[inline(always)]
-        pub const fn set_flt4e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "Fault 4 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4p(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 polarity."]
-        #[inline(always)]
-        pub const fn set_flt4p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "Fault 4 source bit 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4src(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 source bit 0."]
-        #[inline(always)]
-        pub const fn set_flt4src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "Fault 4 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4f(&self) -> u8 {
-            let val = (self.0 >> 27usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 4 filter."]
-        #[inline(always)]
-        pub const fn set_flt4f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 27usize)) | (((val as u32) & 0x0f) << 27usize);
-        }
-        #[doc = "Fault 4 lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4lck(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 lock."]
-        #[inline(always)]
-        pub const fn set_flt4lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_fltlck(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 7usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimFltinr1 {
@@ -5950,26 +4026,26 @@ pub mod regs {
     impl core::fmt::Debug for HrtimFltinr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimFltinr1")
-                .field("flt1e", &self.flt1e())
-                .field("flt1p", &self.flt1p())
-                .field("flt1src", &self.flt1src())
-                .field("flt1f", &self.flt1f())
-                .field("flt1lck", &self.flt1lck())
-                .field("flt2e", &self.flt2e())
-                .field("flt2p", &self.flt2p())
-                .field("flt2src", &self.flt2src())
-                .field("flt2f", &self.flt2f())
-                .field("flt2lck", &self.flt2lck())
-                .field("flt3e", &self.flt3e())
-                .field("flt3p", &self.flt3p())
-                .field("flt3src", &self.flt3src())
-                .field("flt3f", &self.flt3f())
-                .field("flt3lck", &self.flt3lck())
-                .field("flt4e", &self.flt4e())
-                .field("flt4p", &self.flt4p())
-                .field("flt4src", &self.flt4src())
-                .field("flt4f", &self.flt4f())
-                .field("flt4lck", &self.flt4lck())
+                .field("flte[0]", &self.flte(0usize))
+                .field("flte[1]", &self.flte(1usize))
+                .field("flte[2]", &self.flte(2usize))
+                .field("flte[3]", &self.flte(3usize))
+                .field("fltp[0]", &self.fltp(0usize))
+                .field("fltp[1]", &self.fltp(1usize))
+                .field("fltp[2]", &self.fltp(2usize))
+                .field("fltp[3]", &self.fltp(3usize))
+                .field("fltsrc[0]", &self.fltsrc(0usize))
+                .field("fltsrc[1]", &self.fltsrc(1usize))
+                .field("fltsrc[2]", &self.fltsrc(2usize))
+                .field("fltsrc[3]", &self.fltsrc(3usize))
+                .field("fltf[0]", &self.fltf(0usize))
+                .field("fltf[1]", &self.fltf(1usize))
+                .field("fltf[2]", &self.fltf(2usize))
+                .field("fltf[3]", &self.fltf(3usize))
+                .field("fltlck[0]", &self.fltlck(0usize))
+                .field("fltlck[1]", &self.fltlck(1usize))
+                .field("fltlck[2]", &self.fltlck(2usize))
+                .field("fltlck[3]", &self.fltlck(3usize))
                 .finish()
         }
     }
@@ -5978,27 +4054,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr1 {{ flt1e: {=bool:?}, flt1p: {=bool:?}, flt1src: {=bool:?}, flt1f: {=u8:?}, flt1lck: {=bool:?}, flt2e: {=bool:?}, flt2p: {=bool:?}, flt2src: {=bool:?}, flt2f: {=u8:?}, flt2lck: {=bool:?}, flt3e: {=bool:?}, flt3p: {=bool:?}, flt3src: {=bool:?}, flt3f: {=u8:?}, flt3lck: {=bool:?}, flt4e: {=bool:?}, flt4p: {=bool:?}, flt4src: {=bool:?}, flt4f: {=u8:?}, flt4lck: {=bool:?} }}",
-                self.flt1e(),
-                self.flt1p(),
-                self.flt1src(),
-                self.flt1f(),
-                self.flt1lck(),
-                self.flt2e(),
-                self.flt2p(),
-                self.flt2src(),
-                self.flt2f(),
-                self.flt2lck(),
-                self.flt3e(),
-                self.flt3p(),
-                self.flt3src(),
-                self.flt3f(),
-                self.flt3lck(),
-                self.flt4e(),
-                self.flt4p(),
-                self.flt4src(),
-                self.flt4f(),
-                self.flt4lck()
+                "HrtimFltinr1 {{ flte[0]: {=bool:?}, flte[1]: {=bool:?}, flte[2]: {=bool:?}, flte[3]: {=bool:?}, fltp[0]: {=bool:?}, fltp[1]: {=bool:?}, fltp[2]: {=bool:?}, fltp[3]: {=bool:?}, fltsrc[0]: {=bool:?}, fltsrc[1]: {=bool:?}, fltsrc[2]: {=bool:?}, fltsrc[3]: {=bool:?}, fltf[0]: {:?}, fltf[1]: {:?}, fltf[2]: {:?}, fltf[3]: {:?}, fltlck[0]: {=bool:?}, fltlck[1]: {=bool:?}, fltlck[2]: {=bool:?}, fltlck[3]: {=bool:?} }}",
+                self.flte(0usize),
+                self.flte(1usize),
+                self.flte(2usize),
+                self.flte(3usize),
+                self.fltp(0usize),
+                self.fltp(1usize),
+                self.fltp(2usize),
+                self.fltp(3usize),
+                self.fltsrc(0usize),
+                self.fltsrc(1usize),
+                self.fltsrc(2usize),
+                self.fltsrc(3usize),
+                self.fltf(0usize),
+                self.fltf(1usize),
+                self.fltf(2usize),
+                self.fltf(3usize),
+                self.fltlck(0usize),
+                self.fltlck(1usize),
+                self.fltlck(2usize),
+                self.fltlck(3usize)
             )
         }
     }
@@ -6007,233 +4083,113 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimFltinr2(pub u32);
     impl HrtimFltinr2 {
-        #[doc = "Fault 5 enable."]
+        #[doc = "Fault X+5 enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn flte(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flte(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 enable."]
+        #[doc = "Fault X+5 enable"]
         #[inline(always)]
-        pub const fn set_flte(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_flte(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 5 polarity."]
+        #[doc = "Fault X+5 polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn fltp(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn fltp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 polarity."]
+        #[doc = "Fault X+5 polarity"]
         #[inline(always)]
-        pub const fn set_fltp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_fltp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "FLT5SRC\\[0\\]: Fault 5 source bit 0."]
+        #[doc = "Fault X+5 source bit 0"]
         #[must_use]
         #[inline(always)]
-        pub const fn fltsrc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn fltsrc(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "FLT5SRC\\[0\\]: Fault 5 source bit 0."]
+        #[doc = "Fault X+5 source bit 0"]
         #[inline(always)]
-        pub const fn set_fltsrc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_fltsrc(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 5 filter."]
+        #[doc = "Fault X+5 filter"]
         #[must_use]
         #[inline(always)]
-        pub const fn fltf(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x0f;
-            val as u8
+        pub const fn fltf(&self, n: usize) -> super::vals::Filter {
+            assert!(n < 2usize);
+            let offs = 3usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
+            super::vals::Filter::from_bits(val as u8)
         }
-        #[doc = "Fault 5 filter."]
+        #[doc = "Fault X+5 filter"]
         #[inline(always)]
-        pub const fn set_fltf(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 3usize)) | (((val as u32) & 0x0f) << 3usize);
+        pub const fn set_fltf(&mut self, n: usize, val: super::vals::Filter) {
+            assert!(n < 2usize);
+            let offs = 3usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
-        #[doc = "Fault 5 lock."]
+        #[doc = "Fault X+5 Lock"]
         #[must_use]
         #[inline(always)]
-        pub const fn fltlck(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn fltlck(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 lock."]
+        #[doc = "Fault X+5 Lock"]
         #[inline(always)]
-        pub const fn set_fltlck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_fltlck(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 6 enable."]
+        #[doc = "Fault X source bit 1"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt6e(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn fltsrc_1(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 6 enable."]
+        #[doc = "Fault X source bit 1"]
         #[inline(always)]
-        pub const fn set_flt6e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_fltsrc_1(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 6 polarity."]
+        #[doc = "Fault Sampling clock division"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt6p(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 polarity."]
-        #[inline(always)]
-        pub const fn set_flt6p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "FLT6SRC\\[0\\]: Fault 6 source bit 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6src(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FLT6SRC\\[0\\]: Fault 6 source bit 0."]
-        #[inline(always)]
-        pub const fn set_flt6src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Fault 6 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6f(&self) -> u8 {
-            let val = (self.0 >> 11usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 6 filter."]
-        #[inline(always)]
-        pub const fn set_flt6f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 11usize)) | (((val as u32) & 0x0f) << 11usize);
-        }
-        #[doc = "Fault 6 lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6lck(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 lock."]
-        #[inline(always)]
-        pub const fn set_flt6lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Fault 1 source bit 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt1src(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 1 source bit 1."]
-        #[inline(always)]
-        pub const fn set_flt1src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Fault 2 source bit 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2src(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 source bit 1."]
-        #[inline(always)]
-        pub const fn set_flt2src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Fault 3 source bit 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3src(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 source bit 1."]
-        #[inline(always)]
-        pub const fn set_flt3src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Fault 4 source bit 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4src(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 source bit 1."]
-        #[inline(always)]
-        pub const fn set_flt4src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "FLT5SRC\\[1\\]."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt5src_1(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FLT5SRC\\[1\\]."]
-        #[inline(always)]
-        pub const fn set_flt5src_1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "FLT6SRC\\[1\\]."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6src_1(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FLT6SRC\\[1\\]."]
-        #[inline(always)]
-        pub const fn set_flt6src_1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "Fault 7 source bit 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7src(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 source bit 1."]
-        #[inline(always)]
-        pub const fn set_flt7src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "Fault 8 source bit 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8src(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 source bit 1."]
-        #[inline(always)]
-        pub const fn set_flt8src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Fault sampling clock division."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fltsd(&self) -> u8 {
+        pub const fn fltsd(&self) -> super::vals::Samplingdiv {
             let val = (self.0 >> 24usize) & 0x03;
-            val as u8
+            super::vals::Samplingdiv::from_bits(val as u8)
         }
-        #[doc = "Fault sampling clock division."]
+        #[doc = "Fault Sampling clock division"]
         #[inline(always)]
-        pub const fn set_fltsd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
+        pub const fn set_fltsd(&mut self, val: super::vals::Samplingdiv) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
     }
     impl Default for HrtimFltinr2 {
@@ -6246,24 +4202,24 @@ pub mod regs {
     impl core::fmt::Debug for HrtimFltinr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimFltinr2")
-                .field("flte", &self.flte())
-                .field("fltp", &self.fltp())
-                .field("fltsrc", &self.fltsrc())
-                .field("fltf", &self.fltf())
-                .field("fltlck", &self.fltlck())
-                .field("flt6e", &self.flt6e())
-                .field("flt6p", &self.flt6p())
-                .field("flt6src", &self.flt6src())
-                .field("flt6f", &self.flt6f())
-                .field("flt6lck", &self.flt6lck())
-                .field("flt1src", &self.flt1src())
-                .field("flt2src", &self.flt2src())
-                .field("flt3src", &self.flt3src())
-                .field("flt4src", &self.flt4src())
-                .field("flt5src_1", &self.flt5src_1())
-                .field("flt6src_1", &self.flt6src_1())
-                .field("flt7src", &self.flt7src())
-                .field("flt8src", &self.flt8src())
+                .field("flte[0]", &self.flte(0usize))
+                .field("flte[1]", &self.flte(1usize))
+                .field("fltp[0]", &self.fltp(0usize))
+                .field("fltp[1]", &self.fltp(1usize))
+                .field("fltsrc[0]", &self.fltsrc(0usize))
+                .field("fltsrc[1]", &self.fltsrc(1usize))
+                .field("fltf[0]", &self.fltf(0usize))
+                .field("fltf[1]", &self.fltf(1usize))
+                .field("fltlck[0]", &self.fltlck(0usize))
+                .field("fltlck[1]", &self.fltlck(1usize))
+                .field("fltsrc_1[0]", &self.fltsrc_1(0usize))
+                .field("fltsrc_1[1]", &self.fltsrc_1(1usize))
+                .field("fltsrc_1[2]", &self.fltsrc_1(2usize))
+                .field("fltsrc_1[3]", &self.fltsrc_1(3usize))
+                .field("fltsrc_1[4]", &self.fltsrc_1(4usize))
+                .field("fltsrc_1[5]", &self.fltsrc_1(5usize))
+                .field("fltsrc_1[6]", &self.fltsrc_1(6usize))
+                .field("fltsrc_1[7]", &self.fltsrc_1(7usize))
                 .field("fltsd", &self.fltsd())
                 .finish()
         }
@@ -6273,25 +4229,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr2 {{ flte: {=bool:?}, fltp: {=bool:?}, fltsrc: {=bool:?}, fltf: {=u8:?}, fltlck: {=bool:?}, flt6e: {=bool:?}, flt6p: {=bool:?}, flt6src: {=bool:?}, flt6f: {=u8:?}, flt6lck: {=bool:?}, flt1src: {=bool:?}, flt2src: {=bool:?}, flt3src: {=bool:?}, flt4src: {=bool:?}, flt5src_1: {=bool:?}, flt6src_1: {=bool:?}, flt7src: {=bool:?}, flt8src: {=bool:?}, fltsd: {=u8:?} }}",
-                self.flte(),
-                self.fltp(),
-                self.fltsrc(),
-                self.fltf(),
-                self.fltlck(),
-                self.flt6e(),
-                self.flt6p(),
-                self.flt6src(),
-                self.flt6f(),
-                self.flt6lck(),
-                self.flt1src(),
-                self.flt2src(),
-                self.flt3src(),
-                self.flt4src(),
-                self.flt5src_1(),
-                self.flt6src_1(),
-                self.flt7src(),
-                self.flt8src(),
+                "HrtimFltinr2 {{ flte[0]: {=bool:?}, flte[1]: {=bool:?}, fltp[0]: {=bool:?}, fltp[1]: {=bool:?}, fltsrc[0]: {=bool:?}, fltsrc[1]: {=bool:?}, fltf[0]: {:?}, fltf[1]: {:?}, fltlck[0]: {=bool:?}, fltlck[1]: {=bool:?}, fltsrc_1[0]: {=bool:?}, fltsrc_1[1]: {=bool:?}, fltsrc_1[2]: {=bool:?}, fltsrc_1[3]: {=bool:?}, fltsrc_1[4]: {=bool:?}, fltsrc_1[5]: {=bool:?}, fltsrc_1[6]: {=bool:?}, fltsrc_1[7]: {=bool:?}, fltsd: {:?} }}",
+                self.flte(0usize),
+                self.flte(1usize),
+                self.fltp(0usize),
+                self.fltp(1usize),
+                self.fltsrc(0usize),
+                self.fltsrc(1usize),
+                self.fltf(0usize),
+                self.fltf(1usize),
+                self.fltlck(0usize),
+                self.fltlck(1usize),
+                self.fltsrc_1(0usize),
+                self.fltsrc_1(1usize),
+                self.fltsrc_1(2usize),
+                self.fltsrc_1(3usize),
+                self.fltsrc_1(4usize),
+                self.fltsrc_1(5usize),
+                self.fltsrc_1(6usize),
+                self.fltsrc_1(7usize),
                 self.fltsd()
             )
         }
@@ -6301,245 +4257,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimFltinr3(pub u32);
     impl HrtimFltinr3 {
-        #[doc = "Fault 1 blanking enable."]
+        #[doc = "Fault X blanking enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1blke(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn fltblke(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 blanking enable."]
+        #[doc = "Fault X blanking enable"]
         #[inline(always)]
-        pub const fn set_flt1blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_fltblke(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 1 blanking source."]
+        #[doc = "Fault X blanking source"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1blks(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn fltblks(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 1usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 blanking source."]
+        #[doc = "Fault X blanking source"]
         #[inline(always)]
-        pub const fn set_flt1blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_fltblks(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 1usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 1 counter."]
+        #[doc = "Fault X counter"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1cnt(&self) -> u8 {
-            let val = (self.0 >> 2usize) & 0x0f;
+        pub const fn fltcnt(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 2usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "Fault 1 counter."]
+        #[doc = "Fault X counter"]
         #[inline(always)]
-        pub const fn set_flt1cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 2usize)) | (((val as u32) & 0x0f) << 2usize);
+        pub const fn set_fltcnt(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 2usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
         }
-        #[doc = "Fault 1 counter reset."]
+        #[doc = "Fault X counter reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1cres(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
+        pub const fn fltcres(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 6usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 counter reset."]
+        #[doc = "Fault X counter reset"]
         #[inline(always)]
-        pub const fn set_flt1cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_fltcres(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 6usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 1 reset mode."]
+        #[doc = "Fault X reset mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1rstm(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn fltrstm(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 7usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 reset mode."]
+        #[doc = "Fault X reset mode"]
         #[inline(always)]
-        pub const fn set_flt1rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 2 blanking enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2blke(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 blanking enable."]
-        #[inline(always)]
-        pub const fn set_flt2blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Fault 2 blanking source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2blks(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 blanking source."]
-        #[inline(always)]
-        pub const fn set_flt2blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Fault 2 counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2cnt(&self) -> u8 {
-            let val = (self.0 >> 10usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 2 counter."]
-        #[inline(always)]
-        pub const fn set_flt2cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 10usize)) | (((val as u32) & 0x0f) << 10usize);
-        }
-        #[doc = "Fault 2 counter reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2cres(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 counter reset."]
-        #[inline(always)]
-        pub const fn set_flt2cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Fault 2 reset mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2rstm(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 reset mode."]
-        #[inline(always)]
-        pub const fn set_flt2rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Fault 3 blanking enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3blke(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 blanking enable."]
-        #[inline(always)]
-        pub const fn set_flt3blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Fault 3 blanking source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3blks(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 blanking source."]
-        #[inline(always)]
-        pub const fn set_flt3blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Fault 3 counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3cnt(&self) -> u8 {
-            let val = (self.0 >> 18usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 3 counter."]
-        #[inline(always)]
-        pub const fn set_flt3cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 18usize)) | (((val as u32) & 0x0f) << 18usize);
-        }
-        #[doc = "Fault 3 counter reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3cres(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 counter reset."]
-        #[inline(always)]
-        pub const fn set_flt3cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "Fault 3 reset mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3rstm(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 reset mode."]
-        #[inline(always)]
-        pub const fn set_flt3rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Fault 4 blanking enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4blke(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 blanking enable."]
-        #[inline(always)]
-        pub const fn set_flt4blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "Fault 4 blanking source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4blks(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 blanking source."]
-        #[inline(always)]
-        pub const fn set_flt4blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "Fault 4 counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4cnt(&self) -> u8 {
-            let val = (self.0 >> 26usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 4 counter."]
-        #[inline(always)]
-        pub const fn set_flt4cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 26usize)) | (((val as u32) & 0x0f) << 26usize);
-        }
-        #[doc = "Fault 4 counter reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4cres(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 counter reset."]
-        #[inline(always)]
-        pub const fn set_flt4cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "Fault 4 reset mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4rstm(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 reset mode."]
-        #[inline(always)]
-        pub const fn set_flt4rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_fltrstm(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 7usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimFltinr3 {
@@ -6552,26 +4348,26 @@ pub mod regs {
     impl core::fmt::Debug for HrtimFltinr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimFltinr3")
-                .field("flt1blke", &self.flt1blke())
-                .field("flt1blks", &self.flt1blks())
-                .field("flt1cnt", &self.flt1cnt())
-                .field("flt1cres", &self.flt1cres())
-                .field("flt1rstm", &self.flt1rstm())
-                .field("flt2blke", &self.flt2blke())
-                .field("flt2blks", &self.flt2blks())
-                .field("flt2cnt", &self.flt2cnt())
-                .field("flt2cres", &self.flt2cres())
-                .field("flt2rstm", &self.flt2rstm())
-                .field("flt3blke", &self.flt3blke())
-                .field("flt3blks", &self.flt3blks())
-                .field("flt3cnt", &self.flt3cnt())
-                .field("flt3cres", &self.flt3cres())
-                .field("flt3rstm", &self.flt3rstm())
-                .field("flt4blke", &self.flt4blke())
-                .field("flt4blks", &self.flt4blks())
-                .field("flt4cnt", &self.flt4cnt())
-                .field("flt4cres", &self.flt4cres())
-                .field("flt4rstm", &self.flt4rstm())
+                .field("fltblke[0]", &self.fltblke(0usize))
+                .field("fltblke[1]", &self.fltblke(1usize))
+                .field("fltblke[2]", &self.fltblke(2usize))
+                .field("fltblke[3]", &self.fltblke(3usize))
+                .field("fltblks[0]", &self.fltblks(0usize))
+                .field("fltblks[1]", &self.fltblks(1usize))
+                .field("fltblks[2]", &self.fltblks(2usize))
+                .field("fltblks[3]", &self.fltblks(3usize))
+                .field("fltcnt[0]", &self.fltcnt(0usize))
+                .field("fltcnt[1]", &self.fltcnt(1usize))
+                .field("fltcnt[2]", &self.fltcnt(2usize))
+                .field("fltcnt[3]", &self.fltcnt(3usize))
+                .field("fltcres[0]", &self.fltcres(0usize))
+                .field("fltcres[1]", &self.fltcres(1usize))
+                .field("fltcres[2]", &self.fltcres(2usize))
+                .field("fltcres[3]", &self.fltcres(3usize))
+                .field("fltrstm[0]", &self.fltrstm(0usize))
+                .field("fltrstm[1]", &self.fltrstm(1usize))
+                .field("fltrstm[2]", &self.fltrstm(2usize))
+                .field("fltrstm[3]", &self.fltrstm(3usize))
                 .finish()
         }
     }
@@ -6580,27 +4376,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr3 {{ flt1blke: {=bool:?}, flt1blks: {=bool:?}, flt1cnt: {=u8:?}, flt1cres: {=bool:?}, flt1rstm: {=bool:?}, flt2blke: {=bool:?}, flt2blks: {=bool:?}, flt2cnt: {=u8:?}, flt2cres: {=bool:?}, flt2rstm: {=bool:?}, flt3blke: {=bool:?}, flt3blks: {=bool:?}, flt3cnt: {=u8:?}, flt3cres: {=bool:?}, flt3rstm: {=bool:?}, flt4blke: {=bool:?}, flt4blks: {=bool:?}, flt4cnt: {=u8:?}, flt4cres: {=bool:?}, flt4rstm: {=bool:?} }}",
-                self.flt1blke(),
-                self.flt1blks(),
-                self.flt1cnt(),
-                self.flt1cres(),
-                self.flt1rstm(),
-                self.flt2blke(),
-                self.flt2blks(),
-                self.flt2cnt(),
-                self.flt2cres(),
-                self.flt2rstm(),
-                self.flt3blke(),
-                self.flt3blks(),
-                self.flt3cnt(),
-                self.flt3cres(),
-                self.flt3rstm(),
-                self.flt4blke(),
-                self.flt4blks(),
-                self.flt4cnt(),
-                self.flt4cres(),
-                self.flt4rstm()
+                "HrtimFltinr3 {{ fltblke[0]: {=bool:?}, fltblke[1]: {=bool:?}, fltblke[2]: {=bool:?}, fltblke[3]: {=bool:?}, fltblks[0]: {=bool:?}, fltblks[1]: {=bool:?}, fltblks[2]: {=bool:?}, fltblks[3]: {=bool:?}, fltcnt[0]: {=u8:?}, fltcnt[1]: {=u8:?}, fltcnt[2]: {=u8:?}, fltcnt[3]: {=u8:?}, fltcres[0]: {=bool:?}, fltcres[1]: {=bool:?}, fltcres[2]: {=bool:?}, fltcres[3]: {=bool:?}, fltrstm[0]: {=bool:?}, fltrstm[1]: {=bool:?}, fltrstm[2]: {=bool:?}, fltrstm[3]: {=bool:?} }}",
+                self.fltblke(0usize),
+                self.fltblke(1usize),
+                self.fltblke(2usize),
+                self.fltblke(3usize),
+                self.fltblks(0usize),
+                self.fltblks(1usize),
+                self.fltblks(2usize),
+                self.fltblks(3usize),
+                self.fltcnt(0usize),
+                self.fltcnt(1usize),
+                self.fltcnt(2usize),
+                self.fltcnt(3usize),
+                self.fltcres(0usize),
+                self.fltcres(1usize),
+                self.fltcres(2usize),
+                self.fltcres(3usize),
+                self.fltrstm(0usize),
+                self.fltrstm(1usize),
+                self.fltrstm(2usize),
+                self.fltrstm(3usize)
             )
         }
     }
@@ -6609,245 +4405,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimFltinr4(pub u32);
     impl HrtimFltinr4 {
-        #[doc = "Fault 5 blanking enable."]
+        #[doc = "Fault X+5 blanking enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt5blke(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn fltblke(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 blanking enable."]
+        #[doc = "Fault X+5 blanking enable"]
         #[inline(always)]
-        pub const fn set_flt5blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_fltblke(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 5 blanking source."]
+        #[doc = "Fault X+5 blanking source"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt5blks(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn fltblks(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 1usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 blanking source."]
+        #[doc = "Fault X+5 blanking source"]
         #[inline(always)]
-        pub const fn set_flt5blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_fltblks(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 1usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 5 counter."]
+        #[doc = "Fault X+5 counter"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt5cnt(&self) -> u8 {
-            let val = (self.0 >> 2usize) & 0x0f;
+        pub const fn fltcnt(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 2usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
             val as u8
         }
-        #[doc = "Fault 5 counter."]
+        #[doc = "Fault X+5 counter"]
         #[inline(always)]
-        pub const fn set_flt5cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 2usize)) | (((val as u32) & 0x0f) << 2usize);
+        pub const fn set_fltcnt(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 2usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
         }
-        #[doc = "Fault 5 counter reset."]
+        #[doc = "Fault X+5 counter reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt5cres(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
+        pub const fn fltcres(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 6usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 counter reset."]
+        #[doc = "Fault X+5 counter reset"]
         #[inline(always)]
-        pub const fn set_flt5cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_fltcres(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 6usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 5 reset mode."]
+        #[doc = "Fault X+5 reset mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt5rstm(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn fltrstm(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 7usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 5 reset mode."]
+        #[doc = "Fault X+5 reset mode"]
         #[inline(always)]
-        pub const fn set_flt5rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 6 blanking enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6blke(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 blanking enable."]
-        #[inline(always)]
-        pub const fn set_flt6blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Fault 6 blanking source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6blks(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 blanking source."]
-        #[inline(always)]
-        pub const fn set_flt6blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Fault 6 counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6cnt(&self) -> u8 {
-            let val = (self.0 >> 10usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 6 counter."]
-        #[inline(always)]
-        pub const fn set_flt6cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 10usize)) | (((val as u32) & 0x0f) << 10usize);
-        }
-        #[doc = "Fault 6 counter reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6cres(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 counter reset."]
-        #[inline(always)]
-        pub const fn set_flt6cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Fault 6 reset mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6rstm(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 reset mode."]
-        #[inline(always)]
-        pub const fn set_flt6rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Fault 7 blanking enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7blke(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 blanking enable."]
-        #[inline(always)]
-        pub const fn set_flt7blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Fault 7 blanking source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7blks(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 blanking source."]
-        #[inline(always)]
-        pub const fn set_flt7blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Fault 7 counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7cnt(&self) -> u8 {
-            let val = (self.0 >> 18usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 7 counter."]
-        #[inline(always)]
-        pub const fn set_flt7cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 18usize)) | (((val as u32) & 0x0f) << 18usize);
-        }
-        #[doc = "Fault 7 counter reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7cres(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 counter reset."]
-        #[inline(always)]
-        pub const fn set_flt7cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "Fault 7 reset mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7rstm(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 reset mode."]
-        #[inline(always)]
-        pub const fn set_flt7rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Fault 8 blanking enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8blke(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 blanking enable."]
-        #[inline(always)]
-        pub const fn set_flt8blke(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "Fault 8 blanking source."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8blks(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 blanking source."]
-        #[inline(always)]
-        pub const fn set_flt8blks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "Fault 8 counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8cnt(&self) -> u8 {
-            let val = (self.0 >> 26usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 8 counter."]
-        #[inline(always)]
-        pub const fn set_flt8cnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 26usize)) | (((val as u32) & 0x0f) << 26usize);
-        }
-        #[doc = "Fault 8 counter reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8cres(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 counter reset."]
-        #[inline(always)]
-        pub const fn set_flt8cres(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "Fault 8 reset mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8rstm(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 reset mode."]
-        #[inline(always)]
-        pub const fn set_flt8rstm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_fltrstm(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 7usize + ([0usize, 8usize, 16usize, 24usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimFltinr4 {
@@ -6860,26 +4496,26 @@ pub mod regs {
     impl core::fmt::Debug for HrtimFltinr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimFltinr4")
-                .field("flt5blke", &self.flt5blke())
-                .field("flt5blks", &self.flt5blks())
-                .field("flt5cnt", &self.flt5cnt())
-                .field("flt5cres", &self.flt5cres())
-                .field("flt5rstm", &self.flt5rstm())
-                .field("flt6blke", &self.flt6blke())
-                .field("flt6blks", &self.flt6blks())
-                .field("flt6cnt", &self.flt6cnt())
-                .field("flt6cres", &self.flt6cres())
-                .field("flt6rstm", &self.flt6rstm())
-                .field("flt7blke", &self.flt7blke())
-                .field("flt7blks", &self.flt7blks())
-                .field("flt7cnt", &self.flt7cnt())
-                .field("flt7cres", &self.flt7cres())
-                .field("flt7rstm", &self.flt7rstm())
-                .field("flt8blke", &self.flt8blke())
-                .field("flt8blks", &self.flt8blks())
-                .field("flt8cnt", &self.flt8cnt())
-                .field("flt8cres", &self.flt8cres())
-                .field("flt8rstm", &self.flt8rstm())
+                .field("fltblke[0]", &self.fltblke(0usize))
+                .field("fltblke[1]", &self.fltblke(1usize))
+                .field("fltblke[2]", &self.fltblke(2usize))
+                .field("fltblke[3]", &self.fltblke(3usize))
+                .field("fltblks[0]", &self.fltblks(0usize))
+                .field("fltblks[1]", &self.fltblks(1usize))
+                .field("fltblks[2]", &self.fltblks(2usize))
+                .field("fltblks[3]", &self.fltblks(3usize))
+                .field("fltcnt[0]", &self.fltcnt(0usize))
+                .field("fltcnt[1]", &self.fltcnt(1usize))
+                .field("fltcnt[2]", &self.fltcnt(2usize))
+                .field("fltcnt[3]", &self.fltcnt(3usize))
+                .field("fltcres[0]", &self.fltcres(0usize))
+                .field("fltcres[1]", &self.fltcres(1usize))
+                .field("fltcres[2]", &self.fltcres(2usize))
+                .field("fltcres[3]", &self.fltcres(3usize))
+                .field("fltrstm[0]", &self.fltrstm(0usize))
+                .field("fltrstm[1]", &self.fltrstm(1usize))
+                .field("fltrstm[2]", &self.fltrstm(2usize))
+                .field("fltrstm[3]", &self.fltrstm(3usize))
                 .finish()
         }
     }
@@ -6888,27 +4524,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr4 {{ flt5blke: {=bool:?}, flt5blks: {=bool:?}, flt5cnt: {=u8:?}, flt5cres: {=bool:?}, flt5rstm: {=bool:?}, flt6blke: {=bool:?}, flt6blks: {=bool:?}, flt6cnt: {=u8:?}, flt6cres: {=bool:?}, flt6rstm: {=bool:?}, flt7blke: {=bool:?}, flt7blks: {=bool:?}, flt7cnt: {=u8:?}, flt7cres: {=bool:?}, flt7rstm: {=bool:?}, flt8blke: {=bool:?}, flt8blks: {=bool:?}, flt8cnt: {=u8:?}, flt8cres: {=bool:?}, flt8rstm: {=bool:?} }}",
-                self.flt5blke(),
-                self.flt5blks(),
-                self.flt5cnt(),
-                self.flt5cres(),
-                self.flt5rstm(),
-                self.flt6blke(),
-                self.flt6blks(),
-                self.flt6cnt(),
-                self.flt6cres(),
-                self.flt6rstm(),
-                self.flt7blke(),
-                self.flt7blks(),
-                self.flt7cnt(),
-                self.flt7cres(),
-                self.flt7rstm(),
-                self.flt8blke(),
-                self.flt8blks(),
-                self.flt8cnt(),
-                self.flt8cres(),
-                self.flt8rstm()
+                "HrtimFltinr4 {{ fltblke[0]: {=bool:?}, fltblke[1]: {=bool:?}, fltblke[2]: {=bool:?}, fltblke[3]: {=bool:?}, fltblks[0]: {=bool:?}, fltblks[1]: {=bool:?}, fltblks[2]: {=bool:?}, fltblks[3]: {=bool:?}, fltcnt[0]: {=u8:?}, fltcnt[1]: {=u8:?}, fltcnt[2]: {=u8:?}, fltcnt[3]: {=u8:?}, fltcres[0]: {=bool:?}, fltcres[1]: {=bool:?}, fltcres[2]: {=bool:?}, fltcres[3]: {=bool:?}, fltrstm[0]: {=bool:?}, fltrstm[1]: {=bool:?}, fltrstm[2]: {=bool:?}, fltrstm[3]: {=bool:?} }}",
+                self.fltblke(0usize),
+                self.fltblke(1usize),
+                self.fltblke(2usize),
+                self.fltblke(3usize),
+                self.fltblks(0usize),
+                self.fltblks(1usize),
+                self.fltblks(2usize),
+                self.fltblks(3usize),
+                self.fltcnt(0usize),
+                self.fltcnt(1usize),
+                self.fltcnt(2usize),
+                self.fltcnt(3usize),
+                self.fltcres(0usize),
+                self.fltcres(1usize),
+                self.fltcres(2usize),
+                self.fltcres(3usize),
+                self.fltrstm(0usize),
+                self.fltrstm(1usize),
+                self.fltrstm(2usize),
+                self.fltrstm(3usize)
             )
         }
     }
@@ -6917,125 +4553,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimFltinr5(pub u32);
     impl HrtimFltinr5 {
-        #[doc = "Fault 7 enable."]
+        #[doc = "Fault X+7 enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt7e(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flte(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 7 enable."]
+        #[doc = "Fault X+7 enable"]
         #[inline(always)]
-        pub const fn set_flt7e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_flte(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 7 polarity."]
+        #[doc = "Fault X+7 polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt7p(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn fltp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 7 polarity."]
+        #[doc = "Fault X+7 polarity"]
         #[inline(always)]
-        pub const fn set_flt7p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_fltp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 7 source bit 0."]
+        #[doc = "Fault X+7 source bit 0"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt7src(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn fltsrc(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 7 source bit 0."]
+        #[doc = "Fault X+7 source bit 0"]
         #[inline(always)]
-        pub const fn set_flt7src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_fltsrc(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 7 filter."]
+        #[doc = "Fault X+7 filter"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt7f(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0x0f;
-            val as u8
+        pub const fn fltf(&self, n: usize) -> super::vals::Filter {
+            assert!(n < 2usize);
+            let offs = 3usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x0f;
+            super::vals::Filter::from_bits(val as u8)
         }
-        #[doc = "Fault 7 filter."]
+        #[doc = "Fault X+7 filter"]
         #[inline(always)]
-        pub const fn set_flt7f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 3usize)) | (((val as u32) & 0x0f) << 3usize);
+        pub const fn set_fltf(&mut self, n: usize, val: super::vals::Filter) {
+            assert!(n < 2usize);
+            let offs = 3usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
-        #[doc = "Fault 7 lock."]
+        #[doc = "Fault X+7 Lock"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt7lck(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn fltlck(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + ([0usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 7 lock."]
+        #[doc = "Fault X+7 Lock"]
         #[inline(always)]
-        pub const fn set_flt7lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 8 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8e(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 enable."]
-        #[inline(always)]
-        pub const fn set_flt8e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Fault 8 polarity."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8p(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 polarity."]
-        #[inline(always)]
-        pub const fn set_flt8p(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Fault 8 source bit 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8src(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 source bit 0."]
-        #[inline(always)]
-        pub const fn set_flt8src(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Fault 8 filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8f(&self) -> u8 {
-            let val = (self.0 >> 11usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Fault 8 filter."]
-        #[inline(always)]
-        pub const fn set_flt8f(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 11usize)) | (((val as u32) & 0x0f) << 11usize);
-        }
-        #[doc = "Fault 8 lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8lck(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 lock."]
-        #[inline(always)]
-        pub const fn set_flt8lck(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_fltlck(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + ([0usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for HrtimFltinr5 {
@@ -7048,16 +4644,16 @@ pub mod regs {
     impl core::fmt::Debug for HrtimFltinr5 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimFltinr5")
-                .field("flt7e", &self.flt7e())
-                .field("flt7p", &self.flt7p())
-                .field("flt7src", &self.flt7src())
-                .field("flt7f", &self.flt7f())
-                .field("flt7lck", &self.flt7lck())
-                .field("flt8e", &self.flt8e())
-                .field("flt8p", &self.flt8p())
-                .field("flt8src", &self.flt8src())
-                .field("flt8f", &self.flt8f())
-                .field("flt8lck", &self.flt8lck())
+                .field("flte[0]", &self.flte(0usize))
+                .field("flte[1]", &self.flte(1usize))
+                .field("fltp[0]", &self.fltp(0usize))
+                .field("fltp[1]", &self.fltp(1usize))
+                .field("fltsrc[0]", &self.fltsrc(0usize))
+                .field("fltsrc[1]", &self.fltsrc(1usize))
+                .field("fltf[0]", &self.fltf(0usize))
+                .field("fltf[1]", &self.fltf(1usize))
+                .field("fltlck[0]", &self.fltlck(0usize))
+                .field("fltlck[1]", &self.fltlck(1usize))
                 .finish()
         }
     }
@@ -7066,17 +4662,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimFltinr5 {{ flt7e: {=bool:?}, flt7p: {=bool:?}, flt7src: {=bool:?}, flt7f: {=u8:?}, flt7lck: {=bool:?}, flt8e: {=bool:?}, flt8p: {=bool:?}, flt8src: {=bool:?}, flt8f: {=u8:?}, flt8lck: {=bool:?} }}",
-                self.flt7e(),
-                self.flt7p(),
-                self.flt7src(),
-                self.flt7f(),
-                self.flt7lck(),
-                self.flt8e(),
-                self.flt8p(),
-                self.flt8src(),
-                self.flt8f(),
-                self.flt8lck()
+                "HrtimFltinr5 {{ flte[0]: {=bool:?}, flte[1]: {=bool:?}, fltp[0]: {=bool:?}, fltp[1]: {=bool:?}, fltsrc[0]: {=bool:?}, fltsrc[1]: {=bool:?}, fltf[0]: {:?}, fltf[1]: {:?}, fltlck[0]: {=bool:?}, fltlck[1]: {=bool:?} }}",
+                self.flte(0usize),
+                self.flte(1usize),
+                self.fltp(0usize),
+                self.fltp(1usize),
+                self.fltsrc(0usize),
+                self.fltsrc(1usize),
+                self.fltf(0usize),
+                self.fltf(1usize),
+                self.fltlck(0usize),
+                self.fltlck(1usize)
             )
         }
     }
@@ -7085,134 +4681,54 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimIcr(pub u32);
     impl HrtimIcr {
-        #[doc = "Fault 1 interrupt flag clear."]
+        #[doc = "Fault X Interrupt Flag Clear (index 5..7 = faults 6..8)"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1c(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flt(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + ([0usize, 1usize, 2usize, 3usize, 4usize, 6usize, 7usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 interrupt flag clear."]
+        #[doc = "Fault X Interrupt Flag Clear (index 5..7 = faults 6..8)"]
         #[inline(always)]
-        pub const fn set_flt1c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_flt(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + ([0usize, 1usize, 2usize, 3usize, 4usize, 6usize, 7usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 2 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2c(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt2c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Fault 3 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3c(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt3c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Fault 4 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4c(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt4c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Fault 5 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt5c(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 5 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt5c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "System fault interrupt flag clear."]
+        #[doc = "System Fault Interrupt Flag Clear"]
         #[must_use]
         #[inline(always)]
         pub const fn sysflt(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "System fault interrupt flag clear."]
+        #[doc = "System Fault Interrupt Flag Clear"]
         #[inline(always)]
         pub const fn set_sysflt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Fault 6 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6c(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt6c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Fault 7 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7c(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt7c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 8 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8c(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_flt8c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "DLL Ready Interrupt flag Clear."]
+        #[doc = "DLL Ready Interrupt Flag Clear (not available on STM32H7P)"]
         #[must_use]
         #[inline(always)]
         pub const fn dllrdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "DLL Ready Interrupt flag Clear."]
+        #[doc = "DLL Ready Interrupt Flag Clear (not available on STM32H7P)"]
         #[inline(always)]
         pub const fn set_dllrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Burst mode period flag clear."]
+        #[doc = "Burst Mode Period Interrupt Flag Clear"]
         #[must_use]
         #[inline(always)]
         pub const fn bmper(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode period flag clear."]
+        #[doc = "Burst Mode Period Interrupt Flag Clear"]
         #[inline(always)]
         pub const fn set_bmper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -7228,15 +4744,15 @@ pub mod regs {
     impl core::fmt::Debug for HrtimIcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimIcr")
-                .field("flt1c", &self.flt1c())
-                .field("flt2c", &self.flt2c())
-                .field("flt3c", &self.flt3c())
-                .field("flt4c", &self.flt4c())
-                .field("flt5c", &self.flt5c())
+                .field("flt[0]", &self.flt(0usize))
+                .field("flt[1]", &self.flt(1usize))
+                .field("flt[2]", &self.flt(2usize))
+                .field("flt[3]", &self.flt(3usize))
+                .field("flt[4]", &self.flt(4usize))
+                .field("flt[5]", &self.flt(5usize))
+                .field("flt[6]", &self.flt(6usize))
+                .field("flt[7]", &self.flt(7usize))
                 .field("sysflt", &self.sysflt())
-                .field("flt6c", &self.flt6c())
-                .field("flt7c", &self.flt7c())
-                .field("flt8c", &self.flt8c())
                 .field("dllrdy", &self.dllrdy())
                 .field("bmper", &self.bmper())
                 .finish()
@@ -7247,16 +4763,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimIcr {{ flt1c: {=bool:?}, flt2c: {=bool:?}, flt3c: {=bool:?}, flt4c: {=bool:?}, flt5c: {=bool:?}, sysflt: {=bool:?}, flt6c: {=bool:?}, flt7c: {=bool:?}, flt8c: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
-                self.flt1c(),
-                self.flt2c(),
-                self.flt3c(),
-                self.flt4c(),
-                self.flt5c(),
+                "HrtimIcr {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, flt[5]: {=bool:?}, flt[6]: {=bool:?}, flt[7]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
+                self.flt(0usize),
+                self.flt(1usize),
+                self.flt(2usize),
+                self.flt(3usize),
+                self.flt(4usize),
+                self.flt(5usize),
+                self.flt(6usize),
+                self.flt(7usize),
                 self.sysflt(),
-                self.flt6c(),
-                self.flt7c(),
-                self.flt8c(),
                 self.dllrdy(),
                 self.bmper()
             )
@@ -7267,134 +4783,54 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimIer(pub u32);
     impl HrtimIer {
-        #[doc = "Fault 1 interrupt enable."]
+        #[doc = "Fault X Interrupt Flag Enable (index 5..7 = faults 6..8)"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1ie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flt(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + ([0usize, 1usize, 2usize, 3usize, 4usize, 6usize, 7usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 interrupt enable."]
+        #[doc = "Fault X Interrupt Flag Enable (index 5..7 = faults 6..8)"]
         #[inline(always)]
-        pub const fn set_flt1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_flt(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + ([0usize, 1usize, 2usize, 3usize, 4usize, 6usize, 7usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 2 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2ie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Fault 3 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3ie(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Fault 4 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4ie(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt4ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Fault 5 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt5ie(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 5 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt5ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "System fault interrupt enable."]
+        #[doc = "System Fault Interrupt Flag Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn sysflt(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "System fault interrupt enable."]
+        #[doc = "System Fault Interrupt Flag Enable"]
         #[inline(always)]
         pub const fn set_sysflt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Fault 6 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6ie(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt6ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Fault 7 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7ie(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt7ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 8 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8ie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_flt8ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "DLL Ready Interrupt Enable."]
+        #[doc = "DLL Ready Interrupt Flag Enable (not available on STM32H7P)"]
         #[must_use]
         #[inline(always)]
         pub const fn dllrdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "DLL Ready Interrupt Enable."]
+        #[doc = "DLL Ready Interrupt Flag Enable (not available on STM32H7P)"]
         #[inline(always)]
         pub const fn set_dllrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Burst mode period interrupt enable."]
+        #[doc = "Burst Mode Period Interrupt Flag Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn bmper(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode period interrupt enable."]
+        #[doc = "Burst Mode Period Interrupt Flag Enable"]
         #[inline(always)]
         pub const fn set_bmper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -7410,15 +4846,15 @@ pub mod regs {
     impl core::fmt::Debug for HrtimIer {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimIer")
-                .field("flt1ie", &self.flt1ie())
-                .field("flt2ie", &self.flt2ie())
-                .field("flt3ie", &self.flt3ie())
-                .field("flt4ie", &self.flt4ie())
-                .field("flt5ie", &self.flt5ie())
+                .field("flt[0]", &self.flt(0usize))
+                .field("flt[1]", &self.flt(1usize))
+                .field("flt[2]", &self.flt(2usize))
+                .field("flt[3]", &self.flt(3usize))
+                .field("flt[4]", &self.flt(4usize))
+                .field("flt[5]", &self.flt(5usize))
+                .field("flt[6]", &self.flt(6usize))
+                .field("flt[7]", &self.flt(7usize))
                 .field("sysflt", &self.sysflt())
-                .field("flt6ie", &self.flt6ie())
-                .field("flt7ie", &self.flt7ie())
-                .field("flt8ie", &self.flt8ie())
                 .field("dllrdy", &self.dllrdy())
                 .field("bmper", &self.bmper())
                 .finish()
@@ -7429,16 +4865,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimIer {{ flt1ie: {=bool:?}, flt2ie: {=bool:?}, flt3ie: {=bool:?}, flt4ie: {=bool:?}, flt5ie: {=bool:?}, sysflt: {=bool:?}, flt6ie: {=bool:?}, flt7ie: {=bool:?}, flt8ie: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
-                self.flt1ie(),
-                self.flt2ie(),
-                self.flt3ie(),
-                self.flt4ie(),
-                self.flt5ie(),
+                "HrtimIer {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, flt[5]: {=bool:?}, flt[6]: {=bool:?}, flt[7]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
+                self.flt(0usize),
+                self.flt(1usize),
+                self.flt(2usize),
+                self.flt(3usize),
+                self.flt(4usize),
+                self.flt(5usize),
+                self.flt(6usize),
+                self.flt(7usize),
                 self.sysflt(),
-                self.flt6ie(),
-                self.flt7ie(),
-                self.flt8ie(),
                 self.dllrdy(),
                 self.bmper()
             )
@@ -7449,134 +4885,54 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimIsr(pub u32);
     impl HrtimIsr {
-        #[doc = "Fault 1 interrupt flag."]
+        #[doc = "Fault X Interrupt Flag (index 5..7 = faults 6..8)"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flt(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + ([0usize, 1usize, 2usize, 3usize, 4usize, 6usize, 7usize, 8usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 interrupt flag."]
+        #[doc = "Fault X Interrupt Flag (index 5..7 = faults 6..8)"]
         #[inline(always)]
-        pub const fn set_flt1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_flt(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + ([0usize, 1usize, 2usize, 3usize, 4usize, 6usize, 7usize, 8usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Fault 2 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Fault 3 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Fault 4 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Fault 5 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 5 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "System fault interrupt flag."]
+        #[doc = "System Fault Interrupt Flag"]
         #[must_use]
         #[inline(always)]
         pub const fn sysflt(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "System fault interrupt flag."]
+        #[doc = "System Fault Interrupt Flag"]
         #[inline(always)]
         pub const fn set_sysflt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Fault 6 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Fault 7 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Fault 8 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_flt8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "DLL Ready Interrupt Flag."]
+        #[doc = "DLL Ready Interrupt Flag (not available on STM32H7P)"]
         #[must_use]
         #[inline(always)]
         pub const fn dllrdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "DLL Ready Interrupt Flag."]
+        #[doc = "DLL Ready Interrupt Flag (not available on STM32H7P)"]
         #[inline(always)]
         pub const fn set_dllrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Burst mode period interrupt flag."]
+        #[doc = "Burst Mode Period Interrupt Flag"]
         #[must_use]
         #[inline(always)]
         pub const fn bmper(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Burst mode period interrupt flag."]
+        #[doc = "Burst Mode Period Interrupt Flag"]
         #[inline(always)]
         pub const fn set_bmper(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -7592,15 +4948,15 @@ pub mod regs {
     impl core::fmt::Debug for HrtimIsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimIsr")
-                .field("flt1", &self.flt1())
-                .field("flt2", &self.flt2())
-                .field("flt3", &self.flt3())
-                .field("flt4", &self.flt4())
-                .field("flt5", &self.flt5())
+                .field("flt[0]", &self.flt(0usize))
+                .field("flt[1]", &self.flt(1usize))
+                .field("flt[2]", &self.flt(2usize))
+                .field("flt[3]", &self.flt(3usize))
+                .field("flt[4]", &self.flt(4usize))
+                .field("flt[5]", &self.flt(5usize))
+                .field("flt[6]", &self.flt(6usize))
+                .field("flt[7]", &self.flt(7usize))
                 .field("sysflt", &self.sysflt())
-                .field("flt6", &self.flt6())
-                .field("flt7", &self.flt7())
-                .field("flt8", &self.flt8())
                 .field("dllrdy", &self.dllrdy())
                 .field("bmper", &self.bmper())
                 .finish()
@@ -7611,16 +4967,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimIsr {{ flt1: {=bool:?}, flt2: {=bool:?}, flt3: {=bool:?}, flt4: {=bool:?}, flt5: {=bool:?}, sysflt: {=bool:?}, flt6: {=bool:?}, flt7: {=bool:?}, flt8: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
-                self.flt1(),
-                self.flt2(),
-                self.flt3(),
-                self.flt4(),
-                self.flt5(),
+                "HrtimIsr {{ flt[0]: {=bool:?}, flt[1]: {=bool:?}, flt[2]: {=bool:?}, flt[3]: {=bool:?}, flt[4]: {=bool:?}, flt[5]: {=bool:?}, flt[6]: {=bool:?}, flt[7]: {=bool:?}, sysflt: {=bool:?}, dllrdy: {=bool:?}, bmper: {=bool:?} }}",
+                self.flt(0usize),
+                self.flt(1usize),
+                self.flt(2usize),
+                self.flt(3usize),
+                self.flt(4usize),
+                self.flt(5usize),
+                self.flt(6usize),
+                self.flt(7usize),
                 self.sysflt(),
-                self.flt6(),
-                self.flt7(),
-                self.flt8(),
                 self.dllrdy(),
                 self.bmper()
             )
@@ -7718,7 +5074,7 @@ pub mod regs {
         #[doc = "Timer X output 1 disable status."]
         #[must_use]
         #[inline(always)]
-        pub const fn t1ods(&self, n: usize) -> bool {
+        pub const fn t1odis(&self, n: usize) -> bool {
             assert!(n < 6usize);
             let offs = 0usize + n * 2usize;
             let val = (self.0 >> offs) & 0x01;
@@ -7726,7 +5082,7 @@ pub mod regs {
         }
         #[doc = "Timer X output 1 disable status."]
         #[inline(always)]
-        pub const fn set_t1ods(&mut self, n: usize, val: bool) {
+        pub const fn set_t1odis(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -7734,7 +5090,7 @@ pub mod regs {
         #[doc = "Timer X output 2 disable status."]
         #[must_use]
         #[inline(always)]
-        pub const fn t2ods(&self, n: usize) -> bool {
+        pub const fn t2odis(&self, n: usize) -> bool {
             assert!(n < 6usize);
             let offs = 1usize + n * 2usize;
             let val = (self.0 >> offs) & 0x01;
@@ -7742,7 +5098,7 @@ pub mod regs {
         }
         #[doc = "Timer X output 2 disable status."]
         #[inline(always)]
-        pub const fn set_t2ods(&mut self, n: usize, val: bool) {
+        pub const fn set_t2odis(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 1usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -7758,18 +5114,18 @@ pub mod regs {
     impl core::fmt::Debug for HrtimOdsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("HrtimOdsr")
-                .field("t1ods[0]", &self.t1ods(0usize))
-                .field("t1ods[1]", &self.t1ods(1usize))
-                .field("t1ods[2]", &self.t1ods(2usize))
-                .field("t1ods[3]", &self.t1ods(3usize))
-                .field("t1ods[4]", &self.t1ods(4usize))
-                .field("t1ods[5]", &self.t1ods(5usize))
-                .field("t2ods[0]", &self.t2ods(0usize))
-                .field("t2ods[1]", &self.t2ods(1usize))
-                .field("t2ods[2]", &self.t2ods(2usize))
-                .field("t2ods[3]", &self.t2ods(3usize))
-                .field("t2ods[4]", &self.t2ods(4usize))
-                .field("t2ods[5]", &self.t2ods(5usize))
+                .field("t1odis[0]", &self.t1odis(0usize))
+                .field("t1odis[1]", &self.t1odis(1usize))
+                .field("t1odis[2]", &self.t1odis(2usize))
+                .field("t1odis[3]", &self.t1odis(3usize))
+                .field("t1odis[4]", &self.t1odis(4usize))
+                .field("t1odis[5]", &self.t1odis(5usize))
+                .field("t2odis[0]", &self.t2odis(0usize))
+                .field("t2odis[1]", &self.t2odis(1usize))
+                .field("t2odis[2]", &self.t2odis(2usize))
+                .field("t2odis[3]", &self.t2odis(3usize))
+                .field("t2odis[4]", &self.t2odis(4usize))
+                .field("t2odis[5]", &self.t2odis(5usize))
                 .finish()
         }
     }
@@ -7778,19 +5134,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HrtimOdsr {{ t1ods[0]: {=bool:?}, t1ods[1]: {=bool:?}, t1ods[2]: {=bool:?}, t1ods[3]: {=bool:?}, t1ods[4]: {=bool:?}, t1ods[5]: {=bool:?}, t2ods[0]: {=bool:?}, t2ods[1]: {=bool:?}, t2ods[2]: {=bool:?}, t2ods[3]: {=bool:?}, t2ods[4]: {=bool:?}, t2ods[5]: {=bool:?} }}",
-                self.t1ods(0usize),
-                self.t1ods(1usize),
-                self.t1ods(2usize),
-                self.t1ods(3usize),
-                self.t1ods(4usize),
-                self.t1ods(5usize),
-                self.t2ods(0usize),
-                self.t2ods(1usize),
-                self.t2ods(2usize),
-                self.t2ods(3usize),
-                self.t2ods(4usize),
-                self.t2ods(5usize)
+                "HrtimOdsr {{ t1odis[0]: {=bool:?}, t1odis[1]: {=bool:?}, t1odis[2]: {=bool:?}, t1odis[3]: {=bool:?}, t1odis[4]: {=bool:?}, t1odis[5]: {=bool:?}, t2odis[0]: {=bool:?}, t2odis[1]: {=bool:?}, t2odis[2]: {=bool:?}, t2odis[3]: {=bool:?}, t2odis[4]: {=bool:?}, t2odis[5]: {=bool:?} }}",
+                self.t1odis(0usize),
+                self.t1odis(1usize),
+                self.t1odis(2usize),
+                self.t1odis(3usize),
+                self.t1odis(4usize),
+                self.t1odis(5usize),
+                self.t2odis(0usize),
+                self.t2odis(1usize),
+                self.t2odis(2usize),
+                self.t2odis(3usize),
+                self.t2odis(4usize),
+                self.t2odis(5usize)
             )
         }
     }
@@ -7883,38 +5239,38 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HrtimOr(pub u32);
     impl HrtimOr {
-        #[doc = "Update Enable Selection."]
+        #[doc = "Burst mode trigger selection (STM32G5). On STM32H7P this bit is HSPBKSEL (HSP break selection)"]
         #[must_use]
         #[inline(always)]
         pub const fn bmtrgsel(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Update Enable Selection."]
+        #[doc = "Burst mode trigger selection (STM32G5). On STM32H7P this bit is HSPBKSEL (HSP break selection)"]
         #[inline(always)]
         pub const fn set_bmtrgsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Update Enable Selection."]
+        #[doc = "Update enable selection (STM32G5 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn updensel(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Update Enable Selection."]
+        #[doc = "Update enable selection (STM32G5 only)"]
         #[inline(always)]
         pub const fn set_updensel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Synchronization Input Selection."]
+        #[doc = "Synchronization input selection (STM32G5 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn insyncsel(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Synchronization Input Selection."]
+        #[doc = "Synchronization input selection (STM32G5 only)"]
         #[inline(always)]
         pub const fn set_insyncsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -7953,14 +5309,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Mcmp(pub u32);
     impl Mcmp {
-        #[doc = "Master timer compare 1 value."]
+        #[doc = "Master timer compare X value."]
         #[must_use]
         #[inline(always)]
         pub const fn mcmp(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Master timer compare 1 value."]
+        #[doc = "Master timer compare X value."]
         #[inline(always)]
         pub const fn set_mcmp(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -8076,14 +5432,14 @@ pub mod regs {
         #[doc = "Interleaved mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn intlvd(&self) -> u8 {
+        pub const fn intlvd(&self) -> super::vals::Intlvd {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::Intlvd::from_bits(val as u8)
         }
         #[doc = "Interleaved mode."]
         #[inline(always)]
-        pub const fn set_intlvd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_intlvd(&mut self, val: super::vals::Intlvd) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
         #[doc = "Synchronization input"]
         #[must_use]
@@ -8261,7 +5617,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mcr {{ ckpsc: {=u8:?}, cont: {=bool:?}, retrig: {=bool:?}, half: {=bool:?}, intlvd: {=u8:?}, syncin: {:?}, syncrstm: {=bool:?}, syncstrtm: {=bool:?}, syncout: {:?}, syncsrc: {:?}, mcen: {=bool:?}, tcen[0]: {=bool:?}, tcen[1]: {=bool:?}, tcen[2]: {=bool:?}, tcen[3]: {=bool:?}, tcen[4]: {=bool:?}, tcen[5]: {=bool:?}, dacsync: {:?}, preen: {=bool:?}, mrepu: {=bool:?}, brstdma: {:?} }}",
+                "Mcr {{ ckpsc: {=u8:?}, cont: {=bool:?}, retrig: {=bool:?}, half: {=bool:?}, intlvd: {:?}, syncin: {:?}, syncrstm: {=bool:?}, syncstrtm: {=bool:?}, syncout: {:?}, syncsrc: {:?}, mcen: {=bool:?}, tcen[0]: {=bool:?}, tcen[1]: {=bool:?}, tcen[2]: {=bool:?}, tcen[3]: {=bool:?}, tcen[4]: {=bool:?}, tcen[5]: {=bool:?}, dacsync: {:?}, preen: {=bool:?}, mrepu: {=bool:?}, brstdma: {:?} }}",
                 self.ckpsc(),
                 self.cont(),
                 self.retrig(),
@@ -8706,31 +6062,31 @@ pub mod regs {
             defmt::write!(f, "Mrep {{ mrep: {=u8:?} }}", self.mrep())
         }
     }
-    #[doc = "Timerx Capture 2 Control Register"]
+    #[doc = "Timerx Capture X Control Register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxccr(pub u32);
     impl Timxccr {
-        #[doc = "Software capture."]
+        #[doc = "Software Capture"]
         #[must_use]
         #[inline(always)]
         pub const fn swcpt(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Software capture."]
+        #[doc = "Software Capture"]
         #[inline(always)]
         pub const fn set_swcpt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Update capture."]
+        #[doc = "Update Capture"]
         #[must_use]
         #[inline(always)]
         pub const fn updcpt(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Update capture."]
+        #[doc = "Update Capture"]
         #[inline(always)]
         pub const fn set_updcpt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -8751,245 +6107,205 @@ pub mod regs {
             let offs = 2usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer F output 1 set."]
+        #[doc = "Timer A output 1 set (timer F in timer A)"]
         #[must_use]
         #[inline(always)]
         pub const fn twset(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer F output 1 set."]
+        #[doc = "Timer A output 1 set (timer F in timer A)"]
         #[inline(always)]
         pub const fn set_twset(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Timer F output 1 reset."]
+        #[doc = "Timer A output 1 reset (timer F in timer A)"]
         #[must_use]
         #[inline(always)]
         pub const fn twrst(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer F output 1 reset."]
+        #[doc = "Timer A output 1 reset (timer F in timer A)"]
         #[inline(always)]
         pub const fn set_twrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Timer F compare 1."]
+        #[doc = "Timer A compare X (timer F in timer A)"]
         #[must_use]
         #[inline(always)]
-        pub const fn twcmp1(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
+        pub const fn twcmp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 14usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer F compare 1."]
+        #[doc = "Timer A compare X (timer F in timer A)"]
         #[inline(always)]
-        pub const fn set_twcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+        pub const fn set_twcmp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 14usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer E compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn twcmp2(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E compare 2."]
-        #[inline(always)]
-        pub const fn set_twcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Timer B output 1 set."]
+        #[doc = "Timer B output 1 set (timer F in timer B)"]
         #[must_use]
         #[inline(always)]
         pub const fn txset(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer B output 1 set."]
+        #[doc = "Timer B output 1 set (timer F in timer B)"]
         #[inline(always)]
         pub const fn set_txset(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Timer B output 1 reset."]
+        #[doc = "Timer B output 1 reset (timer F in timer B)"]
         #[must_use]
         #[inline(always)]
         pub const fn txrst(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer B output 1 reset."]
+        #[doc = "Timer B output 1 reset (timer F in timer B)"]
         #[inline(always)]
         pub const fn set_txrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Timer B compare 1."]
+        #[doc = "Timer B compare X (timer F in timer B)"]
         #[must_use]
         #[inline(always)]
-        pub const fn txcmp1(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
+        pub const fn txcmp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer B compare 1."]
+        #[doc = "Timer B compare X (timer F in timer B)"]
         #[inline(always)]
-        pub const fn set_txcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        pub const fn set_txcmp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer B compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn txcmp2(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer B compare 2."]
-        #[inline(always)]
-        pub const fn set_txcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Timer C output 1 set."]
+        #[doc = "Timer C output 1 set (timer F in timer C)"]
         #[must_use]
         #[inline(always)]
         pub const fn tyset(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer C output 1 set."]
+        #[doc = "Timer C output 1 set (timer F in timer C)"]
         #[inline(always)]
         pub const fn set_tyset(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Timer C output 1 reset."]
+        #[doc = "Timer C output 1 reset (timer F in timer C)"]
         #[must_use]
         #[inline(always)]
         pub const fn tyrst(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer C output 1 reset."]
+        #[doc = "Timer C output 1 reset (timer F in timer C)"]
         #[inline(always)]
         pub const fn set_tyrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Timer C compare 1."]
+        #[doc = "Timer C compare X (timer F in timer C)"]
         #[must_use]
         #[inline(always)]
-        pub const fn tccmp1(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
+        pub const fn tycmp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 22usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer C compare 1."]
+        #[doc = "Timer C compare X (timer F in timer C)"]
         #[inline(always)]
-        pub const fn set_tccmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        pub const fn set_tycmp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 22usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer C compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tccmp2(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer C compare 2."]
-        #[inline(always)]
-        pub const fn set_tccmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Timer D output 1 set."]
+        #[doc = "Timer D output 1 set (timer F in timer D)"]
         #[must_use]
         #[inline(always)]
         pub const fn tzset(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer D output 1 set."]
+        #[doc = "Timer D output 1 set (timer F in timer D)"]
         #[inline(always)]
         pub const fn set_tzset(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Timer D output 1 reset."]
+        #[doc = "Timer D output 1 reset (timer F in timer D)"]
         #[must_use]
         #[inline(always)]
         pub const fn tzrst(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer D output 1 reset."]
+        #[doc = "Timer D output 1 reset (timer F in timer D)"]
         #[inline(always)]
         pub const fn set_tzrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "Timer D compare 1."]
+        #[doc = "Timer D compare X (timer F in timer D)"]
         #[must_use]
         #[inline(always)]
-        pub const fn tdcmp1(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
+        pub const fn tzcmp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 26usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer D compare 1."]
+        #[doc = "Timer D compare X (timer F in timer D)"]
         #[inline(always)]
-        pub const fn set_tdcmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        pub const fn set_tzcmp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 26usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer D compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tdcmp2(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer D compare 2."]
-        #[inline(always)]
-        pub const fn set_tdcmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
-        #[doc = "Timer E output 1 set."]
+        #[doc = "Timer E output 1 set (timer F in timer E)"]
         #[must_use]
         #[inline(always)]
         pub const fn ttset(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer E output 1 set."]
+        #[doc = "Timer E output 1 set (timer F in timer E)"]
         #[inline(always)]
         pub const fn set_ttset(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "Timer E output 1 reset."]
+        #[doc = "Timer E output 1 reset (timer F in timer E)"]
         #[must_use]
         #[inline(always)]
         pub const fn ttrst(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer E output 1 reset."]
+        #[doc = "Timer E output 1 reset (timer F in timer E)"]
         #[inline(always)]
         pub const fn set_ttrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "Timer E compare 1."]
+        #[doc = "Timer E compare X (timer F in timer E)"]
         #[must_use]
         #[inline(always)]
-        pub const fn tecmp1(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
+        pub const fn ttcmp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 30usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer E compare 1."]
+        #[doc = "Timer E compare X (timer F in timer E)"]
         #[inline(always)]
-        pub const fn set_tecmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "Timer E compare 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tecmp2(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E compare 2."]
-        #[inline(always)]
-        pub const fn set_tecmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_ttcmp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 30usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Timxccr {
@@ -9016,24 +6332,24 @@ pub mod regs {
                 .field("exevcpt[9]", &self.exevcpt(9usize))
                 .field("twset", &self.twset())
                 .field("twrst", &self.twrst())
-                .field("twcmp1", &self.twcmp1())
-                .field("twcmp2", &self.twcmp2())
+                .field("twcmp[0]", &self.twcmp(0usize))
+                .field("twcmp[1]", &self.twcmp(1usize))
                 .field("txset", &self.txset())
                 .field("txrst", &self.txrst())
-                .field("txcmp1", &self.txcmp1())
-                .field("txcmp2", &self.txcmp2())
+                .field("txcmp[0]", &self.txcmp(0usize))
+                .field("txcmp[1]", &self.txcmp(1usize))
                 .field("tyset", &self.tyset())
                 .field("tyrst", &self.tyrst())
-                .field("tccmp1", &self.tccmp1())
-                .field("tccmp2", &self.tccmp2())
+                .field("tycmp[0]", &self.tycmp(0usize))
+                .field("tycmp[1]", &self.tycmp(1usize))
                 .field("tzset", &self.tzset())
                 .field("tzrst", &self.tzrst())
-                .field("tdcmp1", &self.tdcmp1())
-                .field("tdcmp2", &self.tdcmp2())
+                .field("tzcmp[0]", &self.tzcmp(0usize))
+                .field("tzcmp[1]", &self.tzcmp(1usize))
                 .field("ttset", &self.ttset())
                 .field("ttrst", &self.ttrst())
-                .field("tecmp1", &self.tecmp1())
-                .field("tecmp2", &self.tecmp2())
+                .field("ttcmp[0]", &self.ttcmp(0usize))
+                .field("ttcmp[1]", &self.ttcmp(1usize))
                 .finish()
         }
     }
@@ -9042,7 +6358,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxccr {{ swcpt: {=bool:?}, updcpt: {=bool:?}, exevcpt[0]: {=bool:?}, exevcpt[1]: {=bool:?}, exevcpt[2]: {=bool:?}, exevcpt[3]: {=bool:?}, exevcpt[4]: {=bool:?}, exevcpt[5]: {=bool:?}, exevcpt[6]: {=bool:?}, exevcpt[7]: {=bool:?}, exevcpt[8]: {=bool:?}, exevcpt[9]: {=bool:?}, twset: {=bool:?}, twrst: {=bool:?}, twcmp1: {=bool:?}, twcmp2: {=bool:?}, txset: {=bool:?}, txrst: {=bool:?}, txcmp1: {=bool:?}, txcmp2: {=bool:?}, tyset: {=bool:?}, tyrst: {=bool:?}, tccmp1: {=bool:?}, tccmp2: {=bool:?}, tzset: {=bool:?}, tzrst: {=bool:?}, tdcmp1: {=bool:?}, tdcmp2: {=bool:?}, ttset: {=bool:?}, ttrst: {=bool:?}, tecmp1: {=bool:?}, tecmp2: {=bool:?} }}",
+                "Timxccr {{ swcpt: {=bool:?}, updcpt: {=bool:?}, exevcpt[0]: {=bool:?}, exevcpt[1]: {=bool:?}, exevcpt[2]: {=bool:?}, exevcpt[3]: {=bool:?}, exevcpt[4]: {=bool:?}, exevcpt[5]: {=bool:?}, exevcpt[6]: {=bool:?}, exevcpt[7]: {=bool:?}, exevcpt[8]: {=bool:?}, exevcpt[9]: {=bool:?}, twset: {=bool:?}, twrst: {=bool:?}, twcmp[0]: {=bool:?}, twcmp[1]: {=bool:?}, txset: {=bool:?}, txrst: {=bool:?}, txcmp[0]: {=bool:?}, txcmp[1]: {=bool:?}, tyset: {=bool:?}, tyrst: {=bool:?}, tycmp[0]: {=bool:?}, tycmp[1]: {=bool:?}, tzset: {=bool:?}, tzrst: {=bool:?}, tzcmp[0]: {=bool:?}, tzcmp[1]: {=bool:?}, ttset: {=bool:?}, ttrst: {=bool:?}, ttcmp[0]: {=bool:?}, ttcmp[1]: {=bool:?} }}",
                 self.swcpt(),
                 self.updcpt(),
                 self.exevcpt(0usize),
@@ -9057,24 +6373,24 @@ pub mod regs {
                 self.exevcpt(9usize),
                 self.twset(),
                 self.twrst(),
-                self.twcmp1(),
-                self.twcmp2(),
+                self.twcmp(0usize),
+                self.twcmp(1usize),
                 self.txset(),
                 self.txrst(),
-                self.txcmp1(),
-                self.txcmp2(),
+                self.txcmp(0usize),
+                self.txcmp(1usize),
                 self.tyset(),
                 self.tyrst(),
-                self.tccmp1(),
-                self.tccmp2(),
+                self.tycmp(0usize),
+                self.tycmp(1usize),
                 self.tzset(),
                 self.tzrst(),
-                self.tdcmp1(),
-                self.tdcmp2(),
+                self.tzcmp(0usize),
+                self.tzcmp(1usize),
                 self.ttset(),
                 self.ttrst(),
-                self.tecmp1(),
-                self.tecmp2()
+                self.ttcmp(0usize),
+                self.ttcmp(1usize)
             )
         }
     }
@@ -9153,14 +6469,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcmp(pub u32);
     impl Timxcmp {
-        #[doc = "Timer x compare 1 value."]
+        #[doc = "Timer x compare X value."]
         #[must_use]
         #[inline(always)]
         pub const fn cmp(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Timer x compare 1 value."]
+        #[doc = "Timer x compare X value."]
         #[inline(always)]
         pub const fn set_cmp(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -9189,14 +6505,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcmpc(pub u32);
     impl Timxcmpc {
-        #[doc = "Timer x compare 1 value."]
+        #[doc = "Timer x compare 1 value"]
         #[must_use]
         #[inline(always)]
         pub const fn cmp(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Timer x compare 1 value."]
+        #[doc = "Timer x compare 1 value"]
         #[inline(always)]
         pub const fn set_cmp(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -9271,7 +6587,7 @@ pub mod regs {
             defmt::write!(f, "Timxcnt {{ cnt: {=u16:?} }}", self.cnt())
         }
     }
-    #[doc = "HRTIM timer A crossbar override delayed fault event register."]
+    #[doc = "HRTIM timer x crossbar override delayed fault event register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcode(pub u32);
@@ -9327,271 +6643,271 @@ pub mod regs {
             )
         }
     }
-    #[doc = "HRTIM timer A crossbar override forcing event register."]
+    #[doc = "HRTIM timer x crossbar override forcing event register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcofe(pub u32);
     impl Timxcofe {
-        #[doc = "Crossbar override force mode output A."]
+        #[doc = "Crossbar override force mode output 1."]
         #[must_use]
         #[inline(always)]
-        pub const fn cofma(&self) -> u8 {
+        pub const fn cofma(&self) -> super::vals::Cofm {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::Cofm::from_bits(val as u8)
         }
-        #[doc = "Crossbar override force mode output A."]
+        #[doc = "Crossbar override force mode output 1."]
         #[inline(always)]
-        pub const fn set_cofma(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_cofma(&mut self, val: super::vals::Cofm) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "External event A forces output A."]
+        #[doc = "External event A forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevafrca(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "External event A forces output A."]
+        #[doc = "External event A forces output 1."]
         #[inline(always)]
         pub const fn set_eevafrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "External event B forces output A."]
+        #[doc = "External event B forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevbfrca(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "External event B forces output A."]
+        #[doc = "External event B forces output 1."]
         #[inline(always)]
         pub const fn set_eevbfrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "External event C forces output A."]
+        #[doc = "External event C forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevcfrca(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "External event C forces output A."]
+        #[doc = "External event C forces output 1."]
         #[inline(always)]
         pub const fn set_eevcfrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "External event D forces output A."]
+        #[doc = "External event D forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevdfrca(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "External event D forces output A."]
+        #[doc = "External event D forces output 1."]
         #[inline(always)]
         pub const fn set_eevdfrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "External event E forces output A."]
+        #[doc = "External event E forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevefrca(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "External event E forces output A."]
+        #[doc = "External event E forces output 1."]
         #[inline(always)]
         pub const fn set_eevefrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "External event F forces output A."]
+        #[doc = "External event F forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevffrca(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "External event F forces output A."]
+        #[doc = "External event F forces output 1."]
         #[inline(always)]
         pub const fn set_eevffrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "External event G forces output A."]
+        #[doc = "External event G forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevgfrca(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "External event G forces output A."]
+        #[doc = "External event G forces output 1."]
         #[inline(always)]
         pub const fn set_eevgfrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "External event H forces output A."]
+        #[doc = "External event H forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevhfrca(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "External event H forces output A."]
+        #[doc = "External event H forces output 1."]
         #[inline(always)]
         pub const fn set_eevhfrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "External event I forces output A."]
+        #[doc = "External event I forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevifrca(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "External event I forces output A."]
+        #[doc = "External event I forces output 1."]
         #[inline(always)]
         pub const fn set_eevifrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "External event J forces output A."]
+        #[doc = "External event J forces output 1."]
         #[must_use]
         #[inline(always)]
         pub const fn eevjfrca(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "External event J forces output A."]
+        #[doc = "External event J forces output 1."]
         #[inline(always)]
         pub const fn set_eevjfrca(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Crossbar override force mode output B."]
+        #[doc = "Crossbar override force mode output 2."]
         #[must_use]
         #[inline(always)]
-        pub const fn cofmb(&self) -> u8 {
+        pub const fn cofmb(&self) -> super::vals::Cofm {
             let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+            super::vals::Cofm::from_bits(val as u8)
         }
-        #[doc = "Crossbar override force mode output B."]
+        #[doc = "Crossbar override force mode output 2."]
         #[inline(always)]
-        pub const fn set_cofmb(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_cofmb(&mut self, val: super::vals::Cofm) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
-        #[doc = "External event A forces output B."]
+        #[doc = "External event A forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevafrcb(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "External event A forces output B."]
+        #[doc = "External event A forces output 2."]
         #[inline(always)]
         pub const fn set_eevafrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "External event B forces output B."]
+        #[doc = "External event B forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevbfrcb(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "External event B forces output B."]
+        #[doc = "External event B forces output 2."]
         #[inline(always)]
         pub const fn set_eevbfrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "External event C forces output B."]
+        #[doc = "External event C forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevcfrcb(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "External event C forces output B."]
+        #[doc = "External event C forces output 2."]
         #[inline(always)]
         pub const fn set_eevcfrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "External event D forces output B."]
+        #[doc = "External event D forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevdfrcb(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "External event D forces output B."]
+        #[doc = "External event D forces output 2."]
         #[inline(always)]
         pub const fn set_eevdfrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "External event E forces output B."]
+        #[doc = "External event E forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevefrcb(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "External event E forces output B."]
+        #[doc = "External event E forces output 2."]
         #[inline(always)]
         pub const fn set_eevefrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "External event F forces output B."]
+        #[doc = "External event F forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevffrcb(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "External event F forces output B."]
+        #[doc = "External event F forces output 2."]
         #[inline(always)]
         pub const fn set_eevffrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "External event G forces output B."]
+        #[doc = "External event G forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevgfrcb(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "External event G forces output B."]
+        #[doc = "External event G forces output 2."]
         #[inline(always)]
         pub const fn set_eevgfrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "External event H forces output B."]
+        #[doc = "External event H forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevhfrcb(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "External event H forces output B."]
+        #[doc = "External event H forces output 2."]
         #[inline(always)]
         pub const fn set_eevhfrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "External event I forces output B."]
+        #[doc = "External event I forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevifrcb(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "External event I forces output B."]
+        #[doc = "External event I forces output 2."]
         #[inline(always)]
         pub const fn set_eevifrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "External event J forces output B."]
+        #[doc = "External event J forces output 2."]
         #[must_use]
         #[inline(always)]
         pub const fn eevjfrcb(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "External event J forces output B."]
+        #[doc = "External event J forces output 2."]
         #[inline(always)]
         pub const fn set_eevjfrcb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
@@ -9637,7 +6953,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxcofe {{ cofma: {=u8:?}, eevafrca: {=bool:?}, eevbfrca: {=bool:?}, eevcfrca: {=bool:?}, eevdfrca: {=bool:?}, eevefrca: {=bool:?}, eevffrca: {=bool:?}, eevgfrca: {=bool:?}, eevhfrca: {=bool:?}, eevifrca: {=bool:?}, eevjfrca: {=bool:?}, cofmb: {=u8:?}, eevafrcb: {=bool:?}, eevbfrcb: {=bool:?}, eevcfrcb: {=bool:?}, eevdfrcb: {=bool:?}, eevefrcb: {=bool:?}, eevffrcb: {=bool:?}, eevgfrcb: {=bool:?}, eevhfrcb: {=bool:?}, eevifrcb: {=bool:?}, eevjfrcb: {=bool:?} }}",
+                "Timxcofe {{ cofma: {:?}, eevafrca: {=bool:?}, eevbfrca: {=bool:?}, eevcfrca: {=bool:?}, eevdfrca: {=bool:?}, eevefrca: {=bool:?}, eevffrca: {=bool:?}, eevgfrca: {=bool:?}, eevhfrca: {=bool:?}, eevifrca: {=bool:?}, eevjfrca: {=bool:?}, cofmb: {:?}, eevafrcb: {=bool:?}, eevbfrcb: {=bool:?}, eevcfrcb: {=bool:?}, eevdfrcb: {=bool:?}, eevefrcb: {=bool:?}, eevffrcb: {=bool:?}, eevgfrcb: {=bool:?}, eevhfrcb: {=bool:?}, eevifrcb: {=bool:?}, eevjfrcb: {=bool:?} }}",
                 self.cofma(),
                 self.eevafrca(),
                 self.eevbfrca(),
@@ -9663,7 +6979,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "HRTIM timer A crossbar override trigger register."]
+    #[doc = "HRTIM timer x crossbar override trigger register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcotrg(pub u32);
@@ -9800,14 +7116,14 @@ pub mod regs {
         pub const fn set_flt2a3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "FLT2A3 trigger."]
+        #[doc = "FLT3A4 trigger."]
         #[must_use]
         #[inline(always)]
         pub const fn flt3a4(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "FLT2A3 trigger."]
+        #[doc = "FLT3A4 trigger."]
         #[inline(always)]
         pub const fn set_flt3a4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
@@ -10144,26 +7460,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcpt(pub u32);
     impl Timxcpt {
-        #[doc = "Timer x capture 1 value."]
+        #[doc = "Timerx Capture X value"]
         #[must_use]
         #[inline(always)]
         pub const fn cpt(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Timer x capture 1 value."]
+        #[doc = "Timerx Capture X value"]
         #[inline(always)]
         pub const fn set_cpt(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "Timer x capture 1 direction status."]
+        #[doc = "Timer x capture X direction status (up-down mode)"]
         #[must_use]
         #[inline(always)]
         pub const fn dir(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer x capture 1 direction status."]
+        #[doc = "Timer x capture X direction status (up-down mode)"]
         #[inline(always)]
         pub const fn set_dir(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
@@ -10195,278 +7511,222 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxcr(pub u32);
     impl Timxcr {
-        #[doc = "HRTIM timer x clock prescaler."]
+        #[doc = "HRTIM Timer x Clock prescaler"]
         #[must_use]
         #[inline(always)]
         pub const fn ckpsc(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x07;
             val as u8
         }
-        #[doc = "HRTIM timer x clock prescaler."]
+        #[doc = "HRTIM Timer x Clock prescaler"]
         #[inline(always)]
         pub const fn set_ckpsc(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
         }
-        #[doc = "Continuous mode."]
+        #[doc = "Continuous mode"]
         #[must_use]
         #[inline(always)]
         pub const fn cont(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Continuous mode."]
+        #[doc = "Continuous mode"]
         #[inline(always)]
         pub const fn set_cont(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Re-triggerable mode."]
+        #[doc = "Re-triggerable mode"]
         #[must_use]
         #[inline(always)]
         pub const fn retrig(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Re-triggerable mode."]
+        #[doc = "Re-triggerable mode"]
         #[inline(always)]
         pub const fn set_retrig(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Half mode enable."]
+        #[doc = "Half mode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn half(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Half mode enable."]
+        #[doc = "Half mode enable"]
         #[inline(always)]
         pub const fn set_half(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Push-pull mode enable."]
+        #[doc = "Push-Pull mode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pshpll(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Push-pull mode enable."]
+        #[doc = "Push-Pull mode enable"]
         #[inline(always)]
         pub const fn set_pshpll(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Interleaved mode."]
+        #[doc = "Interleaved mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn intlvd(&self) -> u8 {
+        pub const fn intlvd(&self) -> super::vals::Intlvd {
             let val = (self.0 >> 7usize) & 0x03;
-            val as u8
+            super::vals::Intlvd::from_bits(val as u8)
         }
-        #[doc = "Interleaved mode."]
+        #[doc = "Interleaved mode"]
         #[inline(always)]
-        pub const fn set_intlvd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 7usize)) | (((val as u32) & 0x03) << 7usize);
+        pub const fn set_intlvd(&mut self, val: super::vals::Intlvd) {
+            self.0 = (self.0 & !(0x03 << 7usize)) | (((val.to_bits() as u32) & 0x03) << 7usize);
         }
-        #[doc = "Re-synchronized update."]
+        #[doc = "Re-synchronized update"]
         #[must_use]
         #[inline(always)]
         pub const fn rsyncu(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Re-synchronized update."]
+        #[doc = "Re-synchronized update"]
         #[inline(always)]
         pub const fn set_rsyncu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Synchronization resets timer x."]
+        #[doc = "Synchronization Resets Timer X"]
         #[must_use]
         #[inline(always)]
         pub const fn syncrst(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Synchronization resets timer x."]
+        #[doc = "Synchronization Resets Timer X"]
         #[inline(always)]
         pub const fn set_syncrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Synchronization starts timer x."]
+        #[doc = "Synchronization Starts Timer X"]
         #[must_use]
         #[inline(always)]
         pub const fn syncstrt(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Synchronization starts timer x."]
+        #[doc = "Synchronization Starts Timer X"]
         #[inline(always)]
         pub const fn set_syncstrt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "CMP2 auto-delayed mode."]
+        #[doc = "Delayed CMP2 mode"]
         #[must_use]
         #[inline(always)]
         pub const fn delcmp2(&self) -> super::vals::Delcmp {
             let val = (self.0 >> 12usize) & 0x03;
             super::vals::Delcmp::from_bits(val as u8)
         }
-        #[doc = "CMP2 auto-delayed mode."]
+        #[doc = "Delayed CMP2 mode"]
         #[inline(always)]
         pub const fn set_delcmp2(&mut self, val: super::vals::Delcmp) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
-        #[doc = "CMP4 auto-delayed mode."]
+        #[doc = "Delayed CMP4 mode"]
         #[must_use]
         #[inline(always)]
         pub const fn delcmp4(&self) -> super::vals::Delcmp {
             let val = (self.0 >> 14usize) & 0x03;
             super::vals::Delcmp::from_bits(val as u8)
         }
-        #[doc = "CMP4 auto-delayed mode."]
+        #[doc = "Delayed CMP4 mode"]
         #[inline(always)]
         pub const fn set_delcmp4(&mut self, val: super::vals::Delcmp) {
             self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
-        #[doc = "Timer F update."]
+        #[doc = "Timer X update"]
         #[must_use]
         #[inline(always)]
-        pub const fn tfu(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn tu(&self, n: usize) -> bool {
+            assert!(n < 6usize);
+            let offs = 16usize + ([3usize, 4usize, 5usize, 6usize, 7usize, 0usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer F update."]
+        #[doc = "Timer X update"]
         #[inline(always)]
-        pub const fn set_tfu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        pub const fn set_tu(&mut self, n: usize, val: bool) {
+            assert!(n < 6usize);
+            let offs = 16usize + ([3usize, 4usize, 5usize, 6usize, 7usize, 0usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Timer x repetition update."]
+        #[doc = "Timer X Repetition update"]
         #[must_use]
         #[inline(always)]
         pub const fn repu(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer x repetition update."]
+        #[doc = "Timer X Repetition update"]
         #[inline(always)]
         pub const fn set_repu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Timer x reset update."]
+        #[doc = "Timer X reset update"]
         #[must_use]
         #[inline(always)]
         pub const fn rstu(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "Timer x reset update."]
+        #[doc = "Timer X reset update"]
         #[inline(always)]
         pub const fn set_rstu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Timer A update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tau(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer A update."]
-        #[inline(always)]
-        pub const fn set_tau(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Timer B update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tbu(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer B update."]
-        #[inline(always)]
-        pub const fn set_tbu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Timer C update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tcu(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer C update."]
-        #[inline(always)]
-        pub const fn set_tcu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "Timer D update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tdu(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer D update."]
-        #[inline(always)]
-        pub const fn set_tdu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "Timer E update."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn teu(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer E update."]
-        #[inline(always)]
-        pub const fn set_teu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Master timer update."]
+        #[doc = "Master Timer update"]
         #[must_use]
         #[inline(always)]
         pub const fn mstu(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "Master timer update."]
+        #[doc = "Master Timer update"]
         #[inline(always)]
         pub const fn set_mstu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "DAC synchronization."]
+        #[doc = "DAC Synchronization"]
         #[must_use]
         #[inline(always)]
         pub const fn dacsync(&self) -> super::vals::Dacsync {
             let val = (self.0 >> 25usize) & 0x03;
             super::vals::Dacsync::from_bits(val as u8)
         }
-        #[doc = "DAC synchronization."]
+        #[doc = "DAC Synchronization"]
         #[inline(always)]
         pub const fn set_dacsync(&mut self, val: super::vals::Dacsync) {
             self.0 = (self.0 & !(0x03 << 25usize)) | (((val.to_bits() as u32) & 0x03) << 25usize);
         }
-        #[doc = "Preload enable."]
+        #[doc = "Preload enable"]
         #[must_use]
         #[inline(always)]
         pub const fn preen(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "Preload enable."]
+        #[doc = "Preload enable"]
         #[inline(always)]
         pub const fn set_preen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "Update gating."]
+        #[doc = "Update Gating"]
         #[must_use]
         #[inline(always)]
         pub const fn updgat(&self) -> super::vals::Updgat {
             let val = (self.0 >> 28usize) & 0x0f;
             super::vals::Updgat::from_bits(val as u8)
         }
-        #[doc = "Update gating."]
+        #[doc = "Update Gating"]
         #[inline(always)]
         pub const fn set_updgat(&mut self, val: super::vals::Updgat) {
             self.0 = (self.0 & !(0x0f << 28usize)) | (((val.to_bits() as u32) & 0x0f) << 28usize);
@@ -10493,14 +7753,14 @@ pub mod regs {
                 .field("syncstrt", &self.syncstrt())
                 .field("delcmp2", &self.delcmp2())
                 .field("delcmp4", &self.delcmp4())
-                .field("tfu", &self.tfu())
+                .field("tu[0]", &self.tu(0usize))
+                .field("tu[1]", &self.tu(1usize))
+                .field("tu[2]", &self.tu(2usize))
+                .field("tu[3]", &self.tu(3usize))
+                .field("tu[4]", &self.tu(4usize))
+                .field("tu[5]", &self.tu(5usize))
                 .field("repu", &self.repu())
                 .field("rstu", &self.rstu())
-                .field("tau", &self.tau())
-                .field("tbu", &self.tbu())
-                .field("tcu", &self.tcu())
-                .field("tdu", &self.tdu())
-                .field("teu", &self.teu())
                 .field("mstu", &self.mstu())
                 .field("dacsync", &self.dacsync())
                 .field("preen", &self.preen())
@@ -10513,7 +7773,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxcr {{ ckpsc: {=u8:?}, cont: {=bool:?}, retrig: {=bool:?}, half: {=bool:?}, pshpll: {=bool:?}, intlvd: {=u8:?}, rsyncu: {=bool:?}, syncrst: {=bool:?}, syncstrt: {=bool:?}, delcmp2: {:?}, delcmp4: {:?}, tfu: {=bool:?}, repu: {=bool:?}, rstu: {=bool:?}, tau: {=bool:?}, tbu: {=bool:?}, tcu: {=bool:?}, tdu: {=bool:?}, teu: {=bool:?}, mstu: {=bool:?}, dacsync: {:?}, preen: {=bool:?}, updgat: {:?} }}",
+                "Timxcr {{ ckpsc: {=u8:?}, cont: {=bool:?}, retrig: {=bool:?}, half: {=bool:?}, pshpll: {=bool:?}, intlvd: {:?}, rsyncu: {=bool:?}, syncrst: {=bool:?}, syncstrt: {=bool:?}, delcmp2: {:?}, delcmp4: {:?}, tu[0]: {=bool:?}, tu[1]: {=bool:?}, tu[2]: {=bool:?}, tu[3]: {=bool:?}, tu[4]: {=bool:?}, tu[5]: {=bool:?}, repu: {=bool:?}, rstu: {=bool:?}, mstu: {=bool:?}, dacsync: {:?}, preen: {=bool:?}, updgat: {:?} }}",
                 self.ckpsc(),
                 self.cont(),
                 self.retrig(),
@@ -10525,14 +7785,14 @@ pub mod regs {
                 self.syncstrt(),
                 self.delcmp2(),
                 self.delcmp4(),
-                self.tfu(),
+                self.tu(0usize),
+                self.tu(1usize),
+                self.tu(2usize),
+                self.tu(3usize),
+                self.tu(4usize),
+                self.tu(5usize),
                 self.repu(),
                 self.rstu(),
-                self.tau(),
-                self.tbu(),
-                self.tcu(),
-                self.tdu(),
-                self.teu(),
                 self.mstu(),
                 self.dacsync(),
                 self.preen(),
@@ -10596,62 +7856,62 @@ pub mod regs {
         #[doc = "Roll-over mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn rom(&self) -> u8 {
+        pub const fn rom(&self) -> super::vals::Rom {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::Rom::from_bits(val as u8)
         }
         #[doc = "Roll-over mode."]
         #[inline(always)]
-        pub const fn set_rom(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_rom(&mut self, val: super::vals::Rom) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
         #[doc = "Output roll-over mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn outrom(&self) -> u8 {
+        pub const fn outrom(&self) -> super::vals::Rom {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::Rom::from_bits(val as u8)
         }
         #[doc = "Output roll-over mode."]
         #[inline(always)]
-        pub const fn set_outrom(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_outrom(&mut self, val: super::vals::Rom) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "ADC roll-over mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn adrom(&self) -> u8 {
+        pub const fn adrom(&self) -> super::vals::Rom {
             let val = (self.0 >> 10usize) & 0x03;
-            val as u8
+            super::vals::Rom::from_bits(val as u8)
         }
         #[doc = "ADC roll-over mode."]
         #[inline(always)]
-        pub const fn set_adrom(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 10usize)) | (((val as u32) & 0x03) << 10usize);
+        pub const fn set_adrom(&mut self, val: super::vals::Rom) {
+            self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
         #[doc = "Burst mode roll-over mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn bmrom(&self) -> u8 {
+        pub const fn bmrom(&self) -> super::vals::Rom {
             let val = (self.0 >> 12usize) & 0x03;
-            val as u8
+            super::vals::Rom::from_bits(val as u8)
         }
         #[doc = "Burst mode roll-over mode."]
         #[inline(always)]
-        pub const fn set_bmrom(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
+        pub const fn set_bmrom(&mut self, val: super::vals::Rom) {
+            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "Fault and event roll-over mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn ferom(&self) -> u8 {
+        pub const fn ferom(&self) -> super::vals::Rom {
             let val = (self.0 >> 14usize) & 0x03;
-            val as u8
+            super::vals::Rom::from_bits(val as u8)
         }
         #[doc = "Fault and event roll-over mode."]
         #[inline(always)]
-        pub const fn set_ferom(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 14usize)) | (((val as u32) & 0x03) << 14usize);
+        pub const fn set_ferom(&mut self, val: super::vals::Rom) {
+            self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
         #[doc = "Greater than compare 1 PWM mode."]
         #[must_use]
@@ -10811,7 +8071,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxcr2 {{ dcde: {=bool:?}, dcds: {=bool:?}, dcdr: {=bool:?}, udm: {=bool:?}, rom: {=u8:?}, outrom: {=u8:?}, adrom: {=u8:?}, bmrom: {=u8:?}, ferom: {=u8:?}, gtcmp1: {=bool:?}, gtcmp3: {=bool:?}, trghlf: {=bool:?}, trghlft: {=bool:?}, adctrgch1: {=bool:?}, adctrgch2: {=bool:?}, coe: {=bool:?}, cor: {=bool:?}, com: {=bool:?}, dcdcoe: {=bool:?} }}",
+                "Timxcr2 {{ dcde: {=bool:?}, dcds: {=bool:?}, dcdr: {=bool:?}, udm: {=bool:?}, rom: {:?}, outrom: {:?}, adrom: {:?}, bmrom: {:?}, ferom: {:?}, gtcmp1: {=bool:?}, gtcmp3: {=bool:?}, trghlf: {=bool:?}, trghlft: {=bool:?}, adctrgch1: {=bool:?}, adctrgch2: {=bool:?}, coe: {=bool:?}, cor: {=bool:?}, com: {=bool:?}, dcdcoe: {=bool:?} }}",
                 self.dcde(),
                 self.dcds(),
                 self.dcdr(),
@@ -10839,62 +8099,30 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxdier(pub u32);
     impl Timxdier {
-        #[doc = "Compare 1 interrupt enable."]
+        #[doc = "Compare X Interrupt Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn cmp1ie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cmpie(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare 1 interrupt enable."]
+        #[doc = "Compare X Interrupt Enable"]
         #[inline(always)]
-        pub const fn set_cmp1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_cmpie(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Compare 2 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp2ie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 2 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_cmp2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Compare 3 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp3ie(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 3 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_cmp3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Compare 4 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp4ie(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 4 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_cmp4ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Repetition interrupt enable."]
+        #[doc = "Repetition Interrupt Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn repie(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Repetition interrupt enable."]
+        #[doc = "Repetition Interrupt Enable"]
         #[inline(always)]
         pub const fn set_repie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -10911,110 +8139,86 @@ pub mod regs {
         pub const fn set_cotie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Update interrupt enable."]
+        #[doc = "Update Interrupt Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn updie(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Update interrupt enable."]
+        #[doc = "Update Interrupt Enable"]
         #[inline(always)]
         pub const fn set_updie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Capture interrupt enable."]
+        #[doc = "Capture Interrupt Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt1ie(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn cptie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture interrupt enable."]
+        #[doc = "Capture Interrupt Enable"]
         #[inline(always)]
-        pub const fn set_cpt1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_cptie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture interrupt enable."]
+        #[doc = "Output X Set Interrupt Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt2ie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn setrie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 9usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture interrupt enable."]
+        #[doc = "Output X Set Interrupt Enable"]
         #[inline(always)]
-        pub const fn set_cpt2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_setrie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 9usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 set interrupt enable timer x."]
+        #[doc = "Output X Reset Interrupt Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn set1ie(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn rstrie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 10usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output 1 set interrupt enable timer x."]
+        #[doc = "Output X Reset Interrupt Enable"]
         #[inline(always)]
-        pub const fn set_set1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_rstrie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 10usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 reset interrupt enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst1ie(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 1 reset interrupt enable timer x."]
-        #[inline(always)]
-        pub const fn set_rst1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Output 2 set interrupt enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn set2ie(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 set interrupt enable timer x."]
-        #[inline(always)]
-        pub const fn set_set2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Output 2 reset interrupt enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst2ie(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 reset interrupt enable timer x."]
-        #[inline(always)]
-        pub const fn set_rst2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Reset/roll-over interrupt enable."]
+        #[doc = "Reset/roll-over Interrupt Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn rstie(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Reset/roll-over interrupt enable."]
+        #[doc = "Reset/roll-over Interrupt Enable"]
         #[inline(always)]
         pub const fn set_rstie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Delayed protection interrupt enable."]
+        #[doc = "Delayed Protection Interrupt Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn dlyprtie(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Delayed protection interrupt enable."]
+        #[doc = "Delayed Protection Interrupt Enable"]
         #[inline(always)]
         pub const fn set_dlyprtie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -11031,62 +8235,30 @@ pub mod regs {
         pub const fn set_cordeie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Compare 1 DMA request enable."]
+        #[doc = "Compare X DMA request Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn cmp1de(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn cmpde(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare 1 DMA request enable."]
+        #[doc = "Compare X DMA request Enable"]
         #[inline(always)]
-        pub const fn set_cmp1de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        pub const fn set_cmpde(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Compare 2 DMA request enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp2de(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 2 DMA request enable."]
-        #[inline(always)]
-        pub const fn set_cmp2de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Compare 3 DMA request enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp3de(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 3 DMA request enable."]
-        #[inline(always)]
-        pub const fn set_cmp3de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Compare 4 DMA request enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp4de(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 4 DMA request enable."]
-        #[inline(always)]
-        pub const fn set_cmp4de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Repetition DMA request enable."]
+        #[doc = "Repetition DMA request Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn repde(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Repetition DMA request enable."]
+        #[doc = "Repetition DMA request Enable"]
         #[inline(always)]
         pub const fn set_repde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -11103,110 +8275,86 @@ pub mod regs {
         pub const fn set_cotde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Update DMA request enable."]
+        #[doc = "Update DMA request Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn updde(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Update DMA request enable."]
+        #[doc = "Update DMA request Enable"]
         #[inline(always)]
         pub const fn set_updde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Capture 1 DMA request enable."]
+        #[doc = "Capture X DMA request Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt1de(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
+        pub const fn cptde(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 23usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture 1 DMA request enable."]
+        #[doc = "Capture X DMA request Enable"]
         #[inline(always)]
-        pub const fn set_cpt1de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        pub const fn set_cptde(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 23usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture 2 DMA request enable."]
+        #[doc = "Output X Set DMA request Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt2de(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
+        pub const fn setrde(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 25usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture 2 DMA request enable."]
+        #[doc = "Output X Set DMA request Enable"]
         #[inline(always)]
-        pub const fn set_cpt2de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        pub const fn set_setrde(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 25usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 set DMA request enable timer x."]
+        #[doc = "Output X Reset DMA request Enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn set1de(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
+        pub const fn rstrde(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 26usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output 1 set DMA request enable timer x."]
+        #[doc = "Output X Reset DMA request Enable"]
         #[inline(always)]
-        pub const fn set_set1de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        pub const fn set_rstrde(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 26usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 reset DMA request enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst1de(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 1 reset DMA request enable timer x."]
-        #[inline(always)]
-        pub const fn set_rst1de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "Output 2 set DMA request enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn set2de(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 set DMA request enable timer x."]
-        #[inline(always)]
-        pub const fn set_set2de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
-        #[doc = "Output 2 reset DMA request enable timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst2de(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 reset DMA request enable timer x."]
-        #[inline(always)]
-        pub const fn set_rst2de(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-        #[doc = "Reset/roll-over DMA request enable."]
+        #[doc = "Reset/roll-over DMA request Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn rstde(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "Reset/roll-over DMA request enable."]
+        #[doc = "Reset/roll-over DMA request Enable"]
         #[inline(always)]
         pub const fn set_rstde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "Delayed protection DMA request enable."]
+        #[doc = "Delayed Protection DMA request Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn dlyprtde(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Delayed protection DMA request enable."]
+        #[doc = "Delayed Protection DMA request Enable"]
         #[inline(always)]
         pub const fn set_dlyprtde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -11234,35 +8382,35 @@ pub mod regs {
     impl core::fmt::Debug for Timxdier {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Timxdier")
-                .field("cmp1ie", &self.cmp1ie())
-                .field("cmp2ie", &self.cmp2ie())
-                .field("cmp3ie", &self.cmp3ie())
-                .field("cmp4ie", &self.cmp4ie())
+                .field("cmpie[0]", &self.cmpie(0usize))
+                .field("cmpie[1]", &self.cmpie(1usize))
+                .field("cmpie[2]", &self.cmpie(2usize))
+                .field("cmpie[3]", &self.cmpie(3usize))
                 .field("repie", &self.repie())
                 .field("cotie", &self.cotie())
                 .field("updie", &self.updie())
-                .field("cpt1ie", &self.cpt1ie())
-                .field("cpt2ie", &self.cpt2ie())
-                .field("set1ie", &self.set1ie())
-                .field("rst1ie", &self.rst1ie())
-                .field("set2ie", &self.set2ie())
-                .field("rst2ie", &self.rst2ie())
+                .field("cptie[0]", &self.cptie(0usize))
+                .field("cptie[1]", &self.cptie(1usize))
+                .field("setrie[0]", &self.setrie(0usize))
+                .field("setrie[1]", &self.setrie(1usize))
+                .field("rstrie[0]", &self.rstrie(0usize))
+                .field("rstrie[1]", &self.rstrie(1usize))
                 .field("rstie", &self.rstie())
                 .field("dlyprtie", &self.dlyprtie())
                 .field("cordeie", &self.cordeie())
-                .field("cmp1de", &self.cmp1de())
-                .field("cmp2de", &self.cmp2de())
-                .field("cmp3de", &self.cmp3de())
-                .field("cmp4de", &self.cmp4de())
+                .field("cmpde[0]", &self.cmpde(0usize))
+                .field("cmpde[1]", &self.cmpde(1usize))
+                .field("cmpde[2]", &self.cmpde(2usize))
+                .field("cmpde[3]", &self.cmpde(3usize))
                 .field("repde", &self.repde())
                 .field("cotde", &self.cotde())
                 .field("updde", &self.updde())
-                .field("cpt1de", &self.cpt1de())
-                .field("cpt2de", &self.cpt2de())
-                .field("set1de", &self.set1de())
-                .field("rst1de", &self.rst1de())
-                .field("set2de", &self.set2de())
-                .field("rst2de", &self.rst2de())
+                .field("cptde[0]", &self.cptde(0usize))
+                .field("cptde[1]", &self.cptde(1usize))
+                .field("setrde[0]", &self.setrde(0usize))
+                .field("setrde[1]", &self.setrde(1usize))
+                .field("rstrde[0]", &self.rstrde(0usize))
+                .field("rstrde[1]", &self.rstrde(1usize))
                 .field("rstde", &self.rstde())
                 .field("dlyprtde", &self.dlyprtde())
                 .field("cordede", &self.cordede())
@@ -11274,36 +8422,36 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxdier {{ cmp1ie: {=bool:?}, cmp2ie: {=bool:?}, cmp3ie: {=bool:?}, cmp4ie: {=bool:?}, repie: {=bool:?}, cotie: {=bool:?}, updie: {=bool:?}, cpt1ie: {=bool:?}, cpt2ie: {=bool:?}, set1ie: {=bool:?}, rst1ie: {=bool:?}, set2ie: {=bool:?}, rst2ie: {=bool:?}, rstie: {=bool:?}, dlyprtie: {=bool:?}, cordeie: {=bool:?}, cmp1de: {=bool:?}, cmp2de: {=bool:?}, cmp3de: {=bool:?}, cmp4de: {=bool:?}, repde: {=bool:?}, cotde: {=bool:?}, updde: {=bool:?}, cpt1de: {=bool:?}, cpt2de: {=bool:?}, set1de: {=bool:?}, rst1de: {=bool:?}, set2de: {=bool:?}, rst2de: {=bool:?}, rstde: {=bool:?}, dlyprtde: {=bool:?}, cordede: {=bool:?} }}",
-                self.cmp1ie(),
-                self.cmp2ie(),
-                self.cmp3ie(),
-                self.cmp4ie(),
+                "Timxdier {{ cmpie[0]: {=bool:?}, cmpie[1]: {=bool:?}, cmpie[2]: {=bool:?}, cmpie[3]: {=bool:?}, repie: {=bool:?}, cotie: {=bool:?}, updie: {=bool:?}, cptie[0]: {=bool:?}, cptie[1]: {=bool:?}, setrie[0]: {=bool:?}, setrie[1]: {=bool:?}, rstrie[0]: {=bool:?}, rstrie[1]: {=bool:?}, rstie: {=bool:?}, dlyprtie: {=bool:?}, cordeie: {=bool:?}, cmpde[0]: {=bool:?}, cmpde[1]: {=bool:?}, cmpde[2]: {=bool:?}, cmpde[3]: {=bool:?}, repde: {=bool:?}, cotde: {=bool:?}, updde: {=bool:?}, cptde[0]: {=bool:?}, cptde[1]: {=bool:?}, setrde[0]: {=bool:?}, setrde[1]: {=bool:?}, rstrde[0]: {=bool:?}, rstrde[1]: {=bool:?}, rstde: {=bool:?}, dlyprtde: {=bool:?}, cordede: {=bool:?} }}",
+                self.cmpie(0usize),
+                self.cmpie(1usize),
+                self.cmpie(2usize),
+                self.cmpie(3usize),
                 self.repie(),
                 self.cotie(),
                 self.updie(),
-                self.cpt1ie(),
-                self.cpt2ie(),
-                self.set1ie(),
-                self.rst1ie(),
-                self.set2ie(),
-                self.rst2ie(),
+                self.cptie(0usize),
+                self.cptie(1usize),
+                self.setrie(0usize),
+                self.setrie(1usize),
+                self.rstrie(0usize),
+                self.rstrie(1usize),
                 self.rstie(),
                 self.dlyprtie(),
                 self.cordeie(),
-                self.cmp1de(),
-                self.cmp2de(),
-                self.cmp3de(),
-                self.cmp4de(),
+                self.cmpde(0usize),
+                self.cmpde(1usize),
+                self.cmpde(2usize),
+                self.cmpde(3usize),
                 self.repde(),
                 self.cotde(),
                 self.updde(),
-                self.cpt1de(),
-                self.cpt2de(),
-                self.set1de(),
-                self.rst1de(),
-                self.set2de(),
-                self.rst2de(),
+                self.cptde(0usize),
+                self.cptde(1usize),
+                self.setrde(0usize),
+                self.setrde(1usize),
+                self.rstrde(0usize),
+                self.rstrde(1usize),
                 self.rstde(),
                 self.dlyprtde(),
                 self.cordede()
@@ -11402,14 +8550,14 @@ pub mod regs {
         #[doc = "Deadtime mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn dtm(&self) -> u8 {
+        pub const fn dtm(&self) -> super::vals::Dtm {
             let val = (self.0 >> 26usize) & 0x03;
-            val as u8
+            super::vals::Dtm::from_bits(val as u8)
         }
         #[doc = "Deadtime mode."]
         #[inline(always)]
-        pub const fn set_dtm(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 26usize)) | (((val as u32) & 0x03) << 26usize);
+        pub const fn set_dtm(&mut self, val: super::vals::Dtm) {
+            self.0 = (self.0 & !(0x03 << 26usize)) | (((val.to_bits() as u32) & 0x03) << 26usize);
         }
         #[doc = "Deadtime falling sign lock timer x."]
         #[must_use]
@@ -11464,7 +8612,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxdt {{ dtr: {=u16:?}, sdtr: {:?}, dtprsc: {=u8:?}, dtrslk: {=bool:?}, dtrlk: {=bool:?}, dtf: {=u16:?}, sdtf: {:?}, dtm: {=u8:?}, dtfslk: {=bool:?}, dtflk: {=bool:?} }}",
+                "Timxdt {{ dtr: {=u16:?}, sdtr: {:?}, dtprsc: {=u8:?}, dtrslk: {=bool:?}, dtrlk: {=bool:?}, dtf: {=u16:?}, sdtf: {:?}, dtm: {:?}, dtfslk: {=bool:?}, dtflk: {=bool:?} }}",
                 self.dtr(),
                 self.sdtr(),
                 self.dtprsc(),
@@ -11483,125 +8631,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxeef(pub u32);
     impl Timxeef {
-        #[doc = "External event A latch."]
+        #[doc = "External Event X latch"]
         #[must_use]
         #[inline(always)]
-        pub const fn eealtch(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ltch(&self, n: usize) -> bool {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "External event A latch."]
+        #[doc = "External Event X latch"]
         #[inline(always)]
-        pub const fn set_eealtch(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_ltch(&mut self, n: usize, val: bool) {
+            assert!(n < 5usize);
+            let offs = 0usize + n * 6usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "External event A filter."]
+        #[doc = "External Event X filter"]
         #[must_use]
         #[inline(always)]
-        pub const fn eeafltr(&self) -> u8 {
-            let val = (self.0 >> 1usize) & 0x1f;
-            val as u8
+        pub const fn fltr(&self, n: usize) -> super::vals::Eefltr {
+            assert!(n < 5usize);
+            let offs = 1usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x1f;
+            super::vals::Eefltr::from_bits(val as u8)
         }
-        #[doc = "External event A filter."]
+        #[doc = "External Event X filter"]
         #[inline(always)]
-        pub const fn set_eeafltr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 1usize)) | (((val as u32) & 0x1f) << 1usize);
-        }
-        #[doc = "External event B latch."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eebltch(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event B latch."]
-        #[inline(always)]
-        pub const fn set_eebltch(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "External event B filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eebfltr(&self) -> u8 {
-            let val = (self.0 >> 7usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "External event B filter."]
-        #[inline(always)]
-        pub const fn set_eebfltr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 7usize)) | (((val as u32) & 0x1f) << 7usize);
-        }
-        #[doc = "External event C latch."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eecltch(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event C latch."]
-        #[inline(always)]
-        pub const fn set_eecltch(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "External event C filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eecfltr(&self) -> u8 {
-            let val = (self.0 >> 13usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "External event C filter."]
-        #[inline(always)]
-        pub const fn set_eecfltr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 13usize)) | (((val as u32) & 0x1f) << 13usize);
-        }
-        #[doc = "External event D latch."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eedltch(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event D latch."]
-        #[inline(always)]
-        pub const fn set_eedltch(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "External event D filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eedfltr(&self) -> u8 {
-            let val = (self.0 >> 19usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "External event D filter."]
-        #[inline(always)]
-        pub const fn set_eedfltr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 19usize)) | (((val as u32) & 0x1f) << 19usize);
-        }
-        #[doc = "External event E latch."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eeeltch(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "External event E latch."]
-        #[inline(always)]
-        pub const fn set_eeeltch(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "External event E filter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eeefltr(&self) -> u8 {
-            let val = (self.0 >> 25usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "External event E filter."]
-        #[inline(always)]
-        pub const fn set_eeefltr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 25usize)) | (((val as u32) & 0x1f) << 25usize);
+        pub const fn set_fltr(&mut self, n: usize, val: super::vals::Eefltr) {
+            assert!(n < 5usize);
+            let offs = 1usize + n * 6usize;
+            self.0 = (self.0 & !(0x1f << offs)) | (((val.to_bits() as u32) & 0x1f) << offs);
         }
     }
     impl Default for Timxeef {
@@ -11614,16 +8674,16 @@ pub mod regs {
     impl core::fmt::Debug for Timxeef {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Timxeef")
-                .field("eealtch", &self.eealtch())
-                .field("eeafltr", &self.eeafltr())
-                .field("eebltch", &self.eebltch())
-                .field("eebfltr", &self.eebfltr())
-                .field("eecltch", &self.eecltch())
-                .field("eecfltr", &self.eecfltr())
-                .field("eedltch", &self.eedltch())
-                .field("eedfltr", &self.eedfltr())
-                .field("eeeltch", &self.eeeltch())
-                .field("eeefltr", &self.eeefltr())
+                .field("ltch[0]", &self.ltch(0usize))
+                .field("ltch[1]", &self.ltch(1usize))
+                .field("ltch[2]", &self.ltch(2usize))
+                .field("ltch[3]", &self.ltch(3usize))
+                .field("ltch[4]", &self.ltch(4usize))
+                .field("fltr[0]", &self.fltr(0usize))
+                .field("fltr[1]", &self.fltr(1usize))
+                .field("fltr[2]", &self.fltr(2usize))
+                .field("fltr[3]", &self.fltr(3usize))
+                .field("fltr[4]", &self.fltr(4usize))
                 .finish()
         }
     }
@@ -11632,21 +8692,21 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxeef {{ eealtch: {=bool:?}, eeafltr: {=u8:?}, eebltch: {=bool:?}, eebfltr: {=u8:?}, eecltch: {=bool:?}, eecfltr: {=u8:?}, eedltch: {=bool:?}, eedfltr: {=u8:?}, eeeltch: {=bool:?}, eeefltr: {=u8:?} }}",
-                self.eealtch(),
-                self.eeafltr(),
-                self.eebltch(),
-                self.eebfltr(),
-                self.eecltch(),
-                self.eecfltr(),
-                self.eedltch(),
-                self.eedfltr(),
-                self.eeeltch(),
-                self.eeefltr()
+                "Timxeef {{ ltch[0]: {=bool:?}, ltch[1]: {=bool:?}, ltch[2]: {=bool:?}, ltch[3]: {=bool:?}, ltch[4]: {=bool:?}, fltr[0]: {:?}, fltr[1]: {:?}, fltr[2]: {:?}, fltr[3]: {:?}, fltr[4]: {:?} }}",
+                self.ltch(0usize),
+                self.ltch(1usize),
+                self.ltch(2usize),
+                self.ltch(3usize),
+                self.ltch(4usize),
+                self.fltr(0usize),
+                self.fltr(1usize),
+                self.fltr(2usize),
+                self.fltr(3usize),
+                self.fltr(4usize)
             )
         }
     }
-    #[doc = "HRTIM timer A external event filtering register 3."]
+    #[doc = "HRTIM timer x external event filtering register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxeefr3(pub u32);
@@ -11814,130 +8874,130 @@ pub mod regs {
             )
         }
     }
-    #[doc = "HRTIM timer A external event selection register."]
+    #[doc = "HRTIM timer x external event selection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxeesel(pub u32);
     impl Timxeesel {
-        #[doc = "External event A selection."]
+        #[doc = "External event A selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevasel(&self) -> u8 {
+        pub const fn eevasel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event A selection."]
+        #[doc = "External event A selection"]
         #[inline(always)]
-        pub const fn set_eevasel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_eevasel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "External event B selection."]
+        #[doc = "External event B selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevbsel(&self) -> u8 {
+        pub const fn eevbsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 3usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event B selection."]
+        #[doc = "External event B selection"]
         #[inline(always)]
-        pub const fn set_eevbsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 3usize)) | (((val as u32) & 0x03) << 3usize);
+        pub const fn set_eevbsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
-        #[doc = "External event C selection."]
+        #[doc = "External event C selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevcsel(&self) -> u8 {
+        pub const fn eevcsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event C selection."]
+        #[doc = "External event C selection"]
         #[inline(always)]
-        pub const fn set_eevcsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_eevcsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
-        #[doc = "External event D selection."]
+        #[doc = "External event D selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevdsel(&self) -> u8 {
+        pub const fn eevdsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 9usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event D selection."]
+        #[doc = "External event D selection"]
         #[inline(always)]
-        pub const fn set_eevdsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val as u32) & 0x03) << 9usize);
+        pub const fn set_eevdsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 9usize)) | (((val.to_bits() as u32) & 0x03) << 9usize);
         }
-        #[doc = "External event E selection."]
+        #[doc = "External event E selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevesel(&self) -> u8 {
+        pub const fn eevesel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 12usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event E selection."]
+        #[doc = "External event E selection"]
         #[inline(always)]
-        pub const fn set_eevesel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
+        pub const fn set_eevesel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
-        #[doc = "External event F selection."]
+        #[doc = "External event F selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevfsel(&self) -> u8 {
+        pub const fn eevfsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 16usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event F selection."]
+        #[doc = "External event F selection"]
         #[inline(always)]
-        pub const fn set_eevfsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
+        pub const fn set_eevfsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
-        #[doc = "External event G selection."]
+        #[doc = "External event G selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevgsel(&self) -> u8 {
+        pub const fn eevgsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 19usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event G selection."]
+        #[doc = "External event G selection"]
         #[inline(always)]
-        pub const fn set_eevgsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 19usize)) | (((val as u32) & 0x03) << 19usize);
+        pub const fn set_eevgsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 19usize)) | (((val.to_bits() as u32) & 0x03) << 19usize);
         }
-        #[doc = "External event H selection."]
+        #[doc = "External event H selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevhsel(&self) -> u8 {
+        pub const fn eevhsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 22usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event H selection."]
+        #[doc = "External event H selection"]
         #[inline(always)]
-        pub const fn set_eevhsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
+        pub const fn set_eevhsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
         }
-        #[doc = "External event I selection."]
+        #[doc = "External event I selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevisel(&self) -> u8 {
+        pub const fn eevisel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 25usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event I selection."]
+        #[doc = "External event I selection"]
         #[inline(always)]
-        pub const fn set_eevisel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 25usize)) | (((val as u32) & 0x03) << 25usize);
+        pub const fn set_eevisel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 25usize)) | (((val.to_bits() as u32) & 0x03) << 25usize);
         }
-        #[doc = "External event J selection."]
+        #[doc = "External event J selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn eevjsel(&self) -> u8 {
+        pub const fn eevjsel(&self) -> super::vals::Eevsel {
             let val = (self.0 >> 28usize) & 0x03;
-            val as u8
+            super::vals::Eevsel::from_bits(val as u8)
         }
-        #[doc = "External event J selection."]
+        #[doc = "External event J selection"]
         #[inline(always)]
-        pub const fn set_eevjsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 28usize)) | (((val as u32) & 0x03) << 28usize);
+        pub const fn set_eevjsel(&mut self, val: super::vals::Eevsel) {
+            self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
         }
     }
     impl Default for Timxeesel {
@@ -11968,7 +9028,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxeesel {{ eevasel: {=u8:?}, eevbsel: {=u8:?}, eevcsel: {=u8:?}, eevdsel: {=u8:?}, eevesel: {=u8:?}, eevfsel: {=u8:?}, eevgsel: {=u8:?}, eevhsel: {=u8:?}, eevisel: {=u8:?}, eevjsel: {=u8:?} }}",
+                "Timxeesel {{ eevasel: {:?}, eevbsel: {:?}, eevcsel: {:?}, eevdsel: {:?}, eevesel: {:?}, eevfsel: {:?}, eevgsel: {:?}, eevhsel: {:?}, eevisel: {:?}, eevjsel: {:?} }}",
                 self.eevasel(),
                 self.eevbsel(),
                 self.eevcsel(),
@@ -11987,101 +9047,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxflt(pub u32);
     impl Timxflt {
-        #[doc = "Fault 1 enable."]
+        #[doc = "Fault X enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn flt1en(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn flten(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Fault 1 enable."]
+        #[doc = "Fault X enable"]
         #[inline(always)]
-        pub const fn set_flt1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Fault 2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt2en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 2 enable."]
-        #[inline(always)]
-        pub const fn set_flt2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Fault 3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt3en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 3 enable."]
-        #[inline(always)]
-        pub const fn set_flt3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Fault 4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt4en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 4 enable."]
-        #[inline(always)]
-        pub const fn set_flt4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Fault 5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt5en(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 5 enable."]
-        #[inline(always)]
-        pub const fn set_flt5en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Fault 6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt6en(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 6 enable."]
-        #[inline(always)]
-        pub const fn set_flt6en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Fault 7 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt7en(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 7 enable."]
-        #[inline(always)]
-        pub const fn set_flt7en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Fault 8 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flt8en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fault 8 enable."]
-        #[inline(always)]
-        pub const fn set_flt8en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_flten(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Fault 1 AND Fault 2 enable."]
         #[must_use]
@@ -12167,14 +9147,14 @@ pub mod regs {
         pub const fn set_flt7a8en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Fault sources lock."]
+        #[doc = "Fault sources Lock"]
         #[must_use]
         #[inline(always)]
         pub const fn fltlck(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Fault sources lock."]
+        #[doc = "Fault sources Lock"]
         #[inline(always)]
         pub const fn set_fltlck(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -12190,14 +9170,14 @@ pub mod regs {
     impl core::fmt::Debug for Timxflt {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Timxflt")
-                .field("flt1en", &self.flt1en())
-                .field("flt2en", &self.flt2en())
-                .field("flt3en", &self.flt3en())
-                .field("flt4en", &self.flt4en())
-                .field("flt5en", &self.flt5en())
-                .field("flt6en", &self.flt6en())
-                .field("flt7en", &self.flt7en())
-                .field("flt8en", &self.flt8en())
+                .field("flten[0]", &self.flten(0usize))
+                .field("flten[1]", &self.flten(1usize))
+                .field("flten[2]", &self.flten(2usize))
+                .field("flten[3]", &self.flten(3usize))
+                .field("flten[4]", &self.flten(4usize))
+                .field("flten[5]", &self.flten(5usize))
+                .field("flten[6]", &self.flten(6usize))
+                .field("flten[7]", &self.flten(7usize))
                 .field("flt1a2en", &self.flt1a2en())
                 .field("flt2a3en", &self.flt2a3en())
                 .field("flt3a4en", &self.flt3a4en())
@@ -12214,15 +9194,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxflt {{ flt1en: {=bool:?}, flt2en: {=bool:?}, flt3en: {=bool:?}, flt4en: {=bool:?}, flt5en: {=bool:?}, flt6en: {=bool:?}, flt7en: {=bool:?}, flt8en: {=bool:?}, flt1a2en: {=bool:?}, flt2a3en: {=bool:?}, flt3a4en: {=bool:?}, flt4a5en: {=bool:?}, flt5a6en: {=bool:?}, flt6a7en: {=bool:?}, flt7a8en: {=bool:?}, fltlck: {=bool:?} }}",
-                self.flt1en(),
-                self.flt2en(),
-                self.flt3en(),
-                self.flt4en(),
-                self.flt5en(),
-                self.flt6en(),
-                self.flt7en(),
-                self.flt8en(),
+                "Timxflt {{ flten[0]: {=bool:?}, flten[1]: {=bool:?}, flten[2]: {=bool:?}, flten[3]: {=bool:?}, flten[4]: {=bool:?}, flten[5]: {=bool:?}, flten[6]: {=bool:?}, flten[7]: {=bool:?}, flt1a2en: {=bool:?}, flt2a3en: {=bool:?}, flt3a4en: {=bool:?}, flt4a5en: {=bool:?}, flt5a6en: {=bool:?}, flt6a7en: {=bool:?}, flt7a8en: {=bool:?}, fltlck: {=bool:?} }}",
+                self.flten(0usize),
+                self.flten(1usize),
+                self.flten(2usize),
+                self.flten(3usize),
+                self.flten(4usize),
+                self.flten(5usize),
+                self.flten(6usize),
+                self.flten(7usize),
                 self.flt1a2en(),
                 self.flt2a3en(),
                 self.flt3a4en(),
@@ -12239,62 +9219,30 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxicr(pub u32);
     impl Timxicr {
-        #[doc = "Compare 1 interrupt flag clear."]
+        #[doc = "Compare X Interrupt flag Clear"]
         #[must_use]
         #[inline(always)]
-        pub const fn cmp1c(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cmpc(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare 1 interrupt flag clear."]
+        #[doc = "Compare X Interrupt flag Clear"]
         #[inline(always)]
-        pub const fn set_cmp1c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_cmpc(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Compare 2 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp2c(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 2 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_cmp2c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Compare 3 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp3c(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 3 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_cmp3c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Compare 4 interrupt flag clear."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp4c(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 4 interrupt flag clear."]
-        #[inline(always)]
-        pub const fn set_cmp4c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Repetition interrupt flag clear."]
+        #[doc = "Repetition Interrupt flag Clear"]
         #[must_use]
         #[inline(always)]
         pub const fn repc(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Repetition interrupt flag clear."]
+        #[doc = "Repetition Interrupt flag Clear"]
         #[inline(always)]
         pub const fn set_repc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -12311,110 +9259,86 @@ pub mod regs {
         pub const fn set_cotc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Update interrupt flag clear."]
+        #[doc = "Update Interrupt flag Clear"]
         #[must_use]
         #[inline(always)]
         pub const fn updc(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Update interrupt flag clear."]
+        #[doc = "Update Interrupt flag Clear"]
         #[inline(always)]
         pub const fn set_updc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Capture 1 interrupt flag clear."]
+        #[doc = "Capture X Interrupt flag Clear"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt1c(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn cptc(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture 1 interrupt flag clear."]
+        #[doc = "Capture X Interrupt flag Clear"]
         #[inline(always)]
-        pub const fn set_cpt1c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_cptc(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture 2 interrupt flag clear."]
+        #[doc = "Output X Set flag Clear"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt2c(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn setrc(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 9usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture 2 interrupt flag clear."]
+        #[doc = "Output X Set flag Clear"]
         #[inline(always)]
-        pub const fn set_cpt2c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_setrc(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 9usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 set flag clear timer x."]
+        #[doc = "Output X Reset flag Clear"]
         #[must_use]
         #[inline(always)]
-        pub const fn set1c(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn rstrc(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 10usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output 1 set flag clear timer x."]
+        #[doc = "Output X Reset flag Clear"]
         #[inline(always)]
-        pub const fn set_set1c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_rstrc(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 10usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 reset flag clear timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst1c(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 1 reset flag clear timer x."]
-        #[inline(always)]
-        pub const fn set_rst1c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Output 2 set flag clear timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn set2c(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 set flag clear timer x."]
-        #[inline(always)]
-        pub const fn set_set2c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Output 2 reset flag clear timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst2c(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 reset flag clear timer x."]
-        #[inline(always)]
-        pub const fn set_rst2c(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Reset interrupt flag clear."]
+        #[doc = "Reset Interrupt flag Clear"]
         #[must_use]
         #[inline(always)]
         pub const fn rstc(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Reset interrupt flag clear."]
+        #[doc = "Reset Interrupt flag Clear"]
         #[inline(always)]
         pub const fn set_rstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Delayed protection flag clear."]
+        #[doc = "Delayed Protection Flag Clear"]
         #[must_use]
         #[inline(always)]
         pub const fn dlyprtc(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Delayed protection flag clear."]
+        #[doc = "Delayed Protection Flag Clear"]
         #[inline(always)]
         pub const fn set_dlyprtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -12442,19 +9366,19 @@ pub mod regs {
     impl core::fmt::Debug for Timxicr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Timxicr")
-                .field("cmp1c", &self.cmp1c())
-                .field("cmp2c", &self.cmp2c())
-                .field("cmp3c", &self.cmp3c())
-                .field("cmp4c", &self.cmp4c())
+                .field("cmpc[0]", &self.cmpc(0usize))
+                .field("cmpc[1]", &self.cmpc(1usize))
+                .field("cmpc[2]", &self.cmpc(2usize))
+                .field("cmpc[3]", &self.cmpc(3usize))
                 .field("repc", &self.repc())
                 .field("cotc", &self.cotc())
                 .field("updc", &self.updc())
-                .field("cpt1c", &self.cpt1c())
-                .field("cpt2c", &self.cpt2c())
-                .field("set1c", &self.set1c())
-                .field("rst1c", &self.rst1c())
-                .field("set2c", &self.set2c())
-                .field("rst2c", &self.rst2c())
+                .field("cptc[0]", &self.cptc(0usize))
+                .field("cptc[1]", &self.cptc(1usize))
+                .field("setrc[0]", &self.setrc(0usize))
+                .field("setrc[1]", &self.setrc(1usize))
+                .field("rstrc[0]", &self.rstrc(0usize))
+                .field("rstrc[1]", &self.rstrc(1usize))
                 .field("rstc", &self.rstc())
                 .field("dlyprtc", &self.dlyprtc())
                 .field("cordec", &self.cordec())
@@ -12466,20 +9390,20 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxicr {{ cmp1c: {=bool:?}, cmp2c: {=bool:?}, cmp3c: {=bool:?}, cmp4c: {=bool:?}, repc: {=bool:?}, cotc: {=bool:?}, updc: {=bool:?}, cpt1c: {=bool:?}, cpt2c: {=bool:?}, set1c: {=bool:?}, rst1c: {=bool:?}, set2c: {=bool:?}, rst2c: {=bool:?}, rstc: {=bool:?}, dlyprtc: {=bool:?}, cordec: {=bool:?} }}",
-                self.cmp1c(),
-                self.cmp2c(),
-                self.cmp3c(),
-                self.cmp4c(),
+                "Timxicr {{ cmpc[0]: {=bool:?}, cmpc[1]: {=bool:?}, cmpc[2]: {=bool:?}, cmpc[3]: {=bool:?}, repc: {=bool:?}, cotc: {=bool:?}, updc: {=bool:?}, cptc[0]: {=bool:?}, cptc[1]: {=bool:?}, setrc[0]: {=bool:?}, setrc[1]: {=bool:?}, rstrc[0]: {=bool:?}, rstrc[1]: {=bool:?}, rstc: {=bool:?}, dlyprtc: {=bool:?}, cordec: {=bool:?} }}",
+                self.cmpc(0usize),
+                self.cmpc(1usize),
+                self.cmpc(2usize),
+                self.cmpc(3usize),
                 self.repc(),
                 self.cotc(),
                 self.updc(),
-                self.cpt1c(),
-                self.cpt2c(),
-                self.set1c(),
-                self.rst1c(),
-                self.set2c(),
-                self.rst2c(),
+                self.cptc(0usize),
+                self.cptc(1usize),
+                self.setrc(0usize),
+                self.setrc(1usize),
+                self.rstrc(0usize),
+                self.rstrc(1usize),
                 self.rstc(),
                 self.dlyprtc(),
                 self.cordec()
@@ -12491,62 +9415,30 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Timxisr(pub u32);
     impl Timxisr {
-        #[doc = "Compare 1 interrupt flag."]
+        #[doc = "Compare X Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cmp1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cmp(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare 1 interrupt flag."]
+        #[doc = "Compare X Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_cmp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_cmp(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Compare 2 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 2 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_cmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Compare 3 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 3 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_cmp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Compare 4 interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Compare 4 interrupt flag."]
-        #[inline(always)]
-        pub const fn set_cmp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Repetition interrupt flag."]
+        #[doc = "Repetition Interrupt Flag"]
         #[must_use]
         #[inline(always)]
         pub const fn rep(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Repetition interrupt flag."]
+        #[doc = "Repetition Interrupt Flag"]
         #[inline(always)]
         pub const fn set_rep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -12563,110 +9455,86 @@ pub mod regs {
         pub const fn set_cot(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Update interrupt flag."]
+        #[doc = "Update Interrupt Flag"]
         #[must_use]
         #[inline(always)]
         pub const fn upd(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Update interrupt flag."]
+        #[doc = "Update Interrupt Flag"]
         #[inline(always)]
         pub const fn set_upd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Capture 1 interrupt flag."]
+        #[doc = "Capture X Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt1(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn cpt(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture 1 interrupt flag."]
+        #[doc = "Capture X Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_cpt1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_cpt(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture 2 interrupt flag."]
+        #[doc = "Output X Set Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpt2(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn setr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 9usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture 2 interrupt flag."]
+        #[doc = "Output X Set Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_cpt2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_setr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 9usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 set interrupt flag timer x."]
+        #[doc = "Output X Reset Interrupt Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn set1(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn rstr(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 10usize + ([0usize, 2usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output 1 set interrupt flag timer x."]
+        #[doc = "Output X Reset Interrupt Flag"]
         #[inline(always)]
-        pub const fn set_set1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_rstr(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 10usize + ([0usize, 2usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 1 reset interrupt flag timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst1(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 1 reset interrupt flag timer x."]
-        #[inline(always)]
-        pub const fn set_rst1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Output 2 set interrupt flag timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn set2(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 set interrupt flag timer x."]
-        #[inline(always)]
-        pub const fn set_set2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Output 2 reset interrupt flag timer x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rst2(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 reset interrupt flag timer x."]
-        #[inline(always)]
-        pub const fn set_rst2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Reset and/or roll-over interrupt flag."]
+        #[doc = "Reset Interrupt Flag"]
         #[must_use]
         #[inline(always)]
         pub const fn rst(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Reset and/or roll-over interrupt flag."]
+        #[doc = "Reset Interrupt Flag"]
         #[inline(always)]
         pub const fn set_rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Delayed protection flag."]
+        #[doc = "Delayed Protection Flag"]
         #[must_use]
         #[inline(always)]
         pub const fn dlyprt(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Delayed protection flag."]
+        #[doc = "Delayed Protection Flag"]
         #[inline(always)]
         pub const fn set_dlyprt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -12683,77 +9551,61 @@ pub mod regs {
         pub const fn set_corde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Current push-pull status."]
+        #[doc = "Current Push Pull Status"]
         #[must_use]
         #[inline(always)]
         pub const fn cppstat(&self) -> super::vals::Cppstat {
             let val = (self.0 >> 16usize) & 0x01;
             super::vals::Cppstat::from_bits(val as u8)
         }
-        #[doc = "Current push-pull status."]
+        #[doc = "Current Push Pull Status"]
         #[inline(always)]
         pub const fn set_cppstat(&mut self, val: super::vals::Cppstat) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
-        #[doc = "Idle push-pull Status."]
+        #[doc = "Idle Push Pull Status"]
         #[must_use]
         #[inline(always)]
         pub const fn ippstat(&self) -> super::vals::Ippstat {
             let val = (self.0 >> 17usize) & 0x01;
             super::vals::Ippstat::from_bits(val as u8)
         }
-        #[doc = "Idle push-pull Status."]
+        #[doc = "Idle Push Pull Status"]
         #[inline(always)]
         pub const fn set_ippstat(&mut self, val: super::vals::Ippstat) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
         }
-        #[doc = "Output 1 status."]
+        #[doc = "Output X State"]
         #[must_use]
         #[inline(always)]
-        pub const fn o1stat(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
+        pub const fn ostat(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output 1 status."]
+        #[doc = "Output X State"]
         #[inline(always)]
-        pub const fn set_o1stat(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        pub const fn set_ostat(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output 2 status."]
+        #[doc = "Output X Copy"]
         #[must_use]
         #[inline(always)]
-        pub const fn o2stat(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
+        pub const fn ocpy(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 20usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output 2 status."]
+        #[doc = "Output X Copy"]
         #[inline(always)]
-        pub const fn set_o2stat(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Output 1 copy."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn o1cpy(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 1 copy."]
-        #[inline(always)]
-        pub const fn set_o1cpy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Output 2 copy."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn o2cpy(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Output 2 copy."]
-        #[inline(always)]
-        pub const fn set_o2cpy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        pub const fn set_ocpy(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 20usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Crossbar Override status."]
         #[must_use]
@@ -12790,28 +9642,28 @@ pub mod regs {
     impl core::fmt::Debug for Timxisr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Timxisr")
-                .field("cmp1", &self.cmp1())
-                .field("cmp2", &self.cmp2())
-                .field("cmp3", &self.cmp3())
-                .field("cmp4", &self.cmp4())
+                .field("cmp[0]", &self.cmp(0usize))
+                .field("cmp[1]", &self.cmp(1usize))
+                .field("cmp[2]", &self.cmp(2usize))
+                .field("cmp[3]", &self.cmp(3usize))
                 .field("rep", &self.rep())
                 .field("cot", &self.cot())
                 .field("upd", &self.upd())
-                .field("cpt1", &self.cpt1())
-                .field("cpt2", &self.cpt2())
-                .field("set1", &self.set1())
-                .field("rst1", &self.rst1())
-                .field("set2", &self.set2())
-                .field("rst2", &self.rst2())
+                .field("cpt[0]", &self.cpt(0usize))
+                .field("cpt[1]", &self.cpt(1usize))
+                .field("setr[0]", &self.setr(0usize))
+                .field("setr[1]", &self.setr(1usize))
+                .field("rstr[0]", &self.rstr(0usize))
+                .field("rstr[1]", &self.rstr(1usize))
                 .field("rst", &self.rst())
                 .field("dlyprt", &self.dlyprt())
                 .field("corde", &self.corde())
                 .field("cppstat", &self.cppstat())
                 .field("ippstat", &self.ippstat())
-                .field("o1stat", &self.o1stat())
-                .field("o2stat", &self.o2stat())
-                .field("o1cpy", &self.o1cpy())
-                .field("o2cpy", &self.o2cpy())
+                .field("ostat[0]", &self.ostat(0usize))
+                .field("ostat[1]", &self.ostat(1usize))
+                .field("ocpy[0]", &self.ocpy(0usize))
+                .field("ocpy[1]", &self.ocpy(1usize))
                 .field("cos", &self.cos())
                 .field("cots", &self.cots())
                 .finish()
@@ -12822,29 +9674,29 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxisr {{ cmp1: {=bool:?}, cmp2: {=bool:?}, cmp3: {=bool:?}, cmp4: {=bool:?}, rep: {=bool:?}, cot: {=bool:?}, upd: {=bool:?}, cpt1: {=bool:?}, cpt2: {=bool:?}, set1: {=bool:?}, rst1: {=bool:?}, set2: {=bool:?}, rst2: {=bool:?}, rst: {=bool:?}, dlyprt: {=bool:?}, corde: {=bool:?}, cppstat: {:?}, ippstat: {:?}, o1stat: {=bool:?}, o2stat: {=bool:?}, o1cpy: {=bool:?}, o2cpy: {=bool:?}, cos: {=bool:?}, cots: {=bool:?} }}",
-                self.cmp1(),
-                self.cmp2(),
-                self.cmp3(),
-                self.cmp4(),
+                "Timxisr {{ cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, cmp[2]: {=bool:?}, cmp[3]: {=bool:?}, rep: {=bool:?}, cot: {=bool:?}, upd: {=bool:?}, cpt[0]: {=bool:?}, cpt[1]: {=bool:?}, setr[0]: {=bool:?}, setr[1]: {=bool:?}, rstr[0]: {=bool:?}, rstr[1]: {=bool:?}, rst: {=bool:?}, dlyprt: {=bool:?}, corde: {=bool:?}, cppstat: {:?}, ippstat: {:?}, ostat[0]: {=bool:?}, ostat[1]: {=bool:?}, ocpy[0]: {=bool:?}, ocpy[1]: {=bool:?}, cos: {=bool:?}, cots: {=bool:?} }}",
+                self.cmp(0usize),
+                self.cmp(1usize),
+                self.cmp(2usize),
+                self.cmp(3usize),
                 self.rep(),
                 self.cot(),
                 self.upd(),
-                self.cpt1(),
-                self.cpt2(),
-                self.set1(),
-                self.rst1(),
-                self.set2(),
-                self.rst2(),
+                self.cpt(0usize),
+                self.cpt(1usize),
+                self.setr(0usize),
+                self.setr(1usize),
+                self.rstr(0usize),
+                self.rstr(1usize),
                 self.rst(),
                 self.dlyprt(),
                 self.corde(),
                 self.cppstat(),
                 self.ippstat(),
-                self.o1stat(),
-                self.o2stat(),
-                self.o1cpy(),
-                self.o2cpy(),
+                self.ostat(0usize),
+                self.ostat(1usize),
+                self.ocpy(0usize),
+                self.ocpy(1usize),
                 self.cos(),
                 self.cots()
             )
@@ -13159,29 +10011,21 @@ pub mod regs {
         pub const fn set_updt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Timer X compare 2 reset"]
+        #[doc = "Timer X compare 2 (index 0) / compare 4 (index 1) reset"]
         #[must_use]
         #[inline(always)]
-        pub const fn cmp2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn cmp(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Timer X compare 2 reset"]
+        #[doc = "Timer X compare 2 (index 0) / compare 4 (index 1) reset"]
         #[inline(always)]
-        pub const fn set_cmp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Timer X compare 4 reset"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cmp4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer X compare 4 reset"]
-        #[inline(always)]
-        pub const fn set_cmp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_cmp(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Master timer Period"]
         #[must_use]
@@ -13276,8 +10120,8 @@ pub mod regs {
                 .field("tcmp1[3]", &self.tcmp1(3usize))
                 .field("tcmp1[4]", &self.tcmp1(4usize))
                 .field("updt", &self.updt())
-                .field("cmp2", &self.cmp2())
-                .field("cmp4", &self.cmp4())
+                .field("cmp[0]", &self.cmp(0usize))
+                .field("cmp[1]", &self.cmp(1usize))
                 .field("mstper", &self.mstper())
                 .field("mstcmp[0]", &self.mstcmp(0usize))
                 .field("mstcmp[1]", &self.mstcmp(1usize))
@@ -13310,15 +10154,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timxrst {{ tcmp1[0]: {=bool:?}, tcmp1[1]: {=bool:?}, tcmp1[2]: {=bool:?}, tcmp1[3]: {=bool:?}, tcmp1[4]: {=bool:?}, updt: {=bool:?}, cmp2: {=bool:?}, cmp4: {=bool:?}, mstper: {=bool:?}, mstcmp[0]: {=bool:?}, mstcmp[1]: {=bool:?}, mstcmp[2]: {=bool:?}, mstcmp[3]: {=bool:?}, extevnt[0]: {=bool:?}, extevnt[1]: {=bool:?}, extevnt[2]: {=bool:?}, extevnt[3]: {=bool:?}, extevnt[4]: {=bool:?}, extevnt[5]: {=bool:?}, extevnt[6]: {=bool:?}, extevnt[7]: {=bool:?}, extevnt[8]: {=bool:?}, extevnt[9]: {=bool:?}, tcmp2[0]: {=bool:?}, tcmp2[1]: {=bool:?}, tcmp2[2]: {=bool:?}, tcmp2[3]: {=bool:?}, tcmp2[4]: {=bool:?}, tcmp4[0]: {=bool:?}, tcmp4[1]: {=bool:?}, tcmp4[2]: {=bool:?}, tcmp4[3]: {=bool:?} }}",
+                "Timxrst {{ tcmp1[0]: {=bool:?}, tcmp1[1]: {=bool:?}, tcmp1[2]: {=bool:?}, tcmp1[3]: {=bool:?}, tcmp1[4]: {=bool:?}, updt: {=bool:?}, cmp[0]: {=bool:?}, cmp[1]: {=bool:?}, mstper: {=bool:?}, mstcmp[0]: {=bool:?}, mstcmp[1]: {=bool:?}, mstcmp[2]: {=bool:?}, mstcmp[3]: {=bool:?}, extevnt[0]: {=bool:?}, extevnt[1]: {=bool:?}, extevnt[2]: {=bool:?}, extevnt[3]: {=bool:?}, extevnt[4]: {=bool:?}, extevnt[5]: {=bool:?}, extevnt[6]: {=bool:?}, extevnt[7]: {=bool:?}, extevnt[8]: {=bool:?}, extevnt[9]: {=bool:?}, tcmp2[0]: {=bool:?}, tcmp2[1]: {=bool:?}, tcmp2[2]: {=bool:?}, tcmp2[3]: {=bool:?}, tcmp2[4]: {=bool:?}, tcmp4[0]: {=bool:?}, tcmp4[1]: {=bool:?}, tcmp4[2]: {=bool:?}, tcmp4[3]: {=bool:?} }}",
                 self.tcmp1(0usize),
                 self.tcmp1(1usize),
                 self.tcmp1(2usize),
                 self.tcmp1(3usize),
                 self.tcmp1(4usize),
                 self.updt(),
-                self.cmp2(),
-                self.cmp4(),
+                self.cmp(0usize),
+                self.cmp(1usize),
                 self.mstper(),
                 self.mstcmp(0usize),
                 self.mstcmp(1usize),
@@ -13564,6 +10408,168 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[doc = "ADC trigger update source"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Adusrc {
+        #[doc = "Master timer"]
+        Master = 0x0,
+        #[doc = "Timer A"]
+        TimerA = 0x01,
+        #[doc = "Timer B"]
+        TimerB = 0x02,
+        #[doc = "Timer C"]
+        TimerC = 0x03,
+        #[doc = "Timer D"]
+        TimerD = 0x04,
+        #[doc = "Timer E"]
+        TimerE = 0x05,
+        #[doc = "Timer F"]
+        TimerF = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Adusrc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Adusrc {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Adusrc {
+        #[inline(always)]
+        fn from(val: u8) -> Adusrc {
+            Adusrc::from_bits(val)
+        }
+    }
+    impl From<Adusrc> for u8 {
+        #[inline(always)]
+        fn from(val: Adusrc) -> u8 {
+            Adusrc::to_bits(val)
+        }
+    }
+    #[doc = "Burst mode clock source"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bmclk {
+        #[doc = "Master timer counter reset/roll-over"]
+        Master = 0x0,
+        #[doc = "Timer A counter reset/roll-over"]
+        TimerA = 0x01,
+        #[doc = "Timer B counter reset/roll-over"]
+        TimerB = 0x02,
+        #[doc = "Timer C counter reset/roll-over"]
+        TimerC = 0x03,
+        #[doc = "Timer D counter reset/roll-over"]
+        TimerD = 0x04,
+        #[doc = "Timer E counter reset/roll-over"]
+        TimerE = 0x05,
+        #[doc = "On-chip event 1 (hrtim_bm_ck1), acting as a burst mode counter clock"]
+        OnChipEvent1 = 0x06,
+        #[doc = "On-chip event 2 (hrtim_bm_ck2), acting as a burst mode counter clock"]
+        OnChipEvent2 = 0x07,
+        #[doc = "On-chip event 3 (hrtim_bm_ck3), acting as a burst mode counter clock"]
+        OnChipEvent3 = 0x08,
+        #[doc = "On-chip event 4 (hrtim_bm_ck4), acting as a burst mode counter clock"]
+        OnChipEvent4 = 0x09,
+        #[doc = "Prescaled f_HRTIM clock (as per BMPRSC setting)"]
+        Prescaled = 0x0a,
+        #[doc = "Timer F counter reset/roll-over"]
+        TimerF = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Bmclk {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bmclk {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bmclk {
+        #[inline(always)]
+        fn from(val: u8) -> Bmclk {
+            Bmclk::from_bits(val)
+        }
+    }
+    impl From<Bmclk> for u8 {
+        #[inline(always)]
+        fn from(val: Bmclk) -> u8 {
+            Bmclk::to_bits(val)
+        }
+    }
+    #[doc = "Burst mode prescaler"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bmprsc {
+        #[doc = "Clock not divided"]
+        Div1 = 0x0,
+        #[doc = "Division by 2"]
+        Div2 = 0x01,
+        #[doc = "Division by 4"]
+        Div4 = 0x02,
+        #[doc = "Division by 8"]
+        Div8 = 0x03,
+        #[doc = "Division by 16"]
+        Div16 = 0x04,
+        #[doc = "Division by 32"]
+        Div32 = 0x05,
+        #[doc = "Division by 64"]
+        Div64 = 0x06,
+        #[doc = "Division by 128"]
+        Div128 = 0x07,
+        #[doc = "Division by 256"]
+        Div256 = 0x08,
+        #[doc = "Division by 512"]
+        Div512 = 0x09,
+        #[doc = "Division by 1024"]
+        Div1024 = 0x0a,
+        #[doc = "Division by 2048"]
+        Div2048 = 0x0b,
+        #[doc = "Division by 4096"]
+        Div4096 = 0x0c,
+        #[doc = "Division by 8192"]
+        Div8192 = 0x0d,
+        #[doc = "Division by 16384"]
+        Div16384 = 0x0e,
+        #[doc = "Division by 32768"]
+        Div32768 = 0x0f,
+    }
+    impl Bmprsc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bmprsc {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bmprsc {
+        #[inline(always)]
+        fn from(val: u8) -> Bmprsc {
+            Bmprsc::from_bits(val)
+        }
+    }
+    impl From<Bmprsc> for u8 {
+        #[inline(always)]
+        fn from(val: Bmprsc) -> u8 {
+            Bmprsc::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -13597,6 +10603,85 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Brstdma) -> u8 {
             Brstdma::to_bits(val)
+        }
+    }
+    #[doc = "DLL calibration rate"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Calrte {
+        #[doc = "1048576 * t_HRTIM"]
+        Cycles1048576 = 0x0,
+        #[doc = "131072 * t_HRTIM"]
+        Cycles131072 = 0x01,
+        #[doc = "16384 * t_HRTIM"]
+        Cycles16384 = 0x02,
+        #[doc = "2048 * t_HRTIM"]
+        Cycles2048 = 0x03,
+    }
+    impl Calrte {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Calrte {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Calrte {
+        #[inline(always)]
+        fn from(val: u8) -> Calrte {
+            Calrte::from_bits(val)
+        }
+    }
+    impl From<Calrte> for u8 {
+        #[inline(always)]
+        fn from(val: Calrte) -> u8 {
+            Calrte::to_bits(val)
+        }
+    }
+    #[doc = "Crossbar override force mode"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cofm {
+        #[doc = "Delayed 1 fault"]
+        Delayed1fault = 0x0,
+        #[doc = "Delayed 2 fault"]
+        Delayed2fault = 0x01,
+        #[doc = "Output forced to inactive level"]
+        ForceInactive = 0x02,
+        #[doc = "Output forced to active level"]
+        ForceActive = 0x03,
+        #[doc = "Output forced on events, as defined with EEVxFRCy bits"]
+        ForceOnEvents = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Cofm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cofm {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cofm {
+        #[inline(always)]
+        fn from(val: u8) -> Cofm {
+            Cofm::from_bits(val)
+        }
+    }
+    impl From<Cofm> for u8 {
+        #[inline(always)]
+        fn from(val: Cofm) -> u8 {
+            Cofm::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -13667,6 +10752,50 @@ pub mod vals {
             Dacsync::to_bits(val)
         }
     }
+    #[doc = "DMA burst source selection"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dbss {
+        _RESERVED_0 = 0x0,
+        #[doc = "Master timer"]
+        Master = 0x01,
+        #[doc = "Timer A"]
+        TimerA = 0x02,
+        #[doc = "Timer B"]
+        TimerB = 0x03,
+        #[doc = "Timer C"]
+        TimerC = 0x04,
+        #[doc = "Timer D"]
+        TimerD = 0x05,
+        #[doc = "Timer E"]
+        TimerE = 0x06,
+        #[doc = "Timer F"]
+        TimerF = 0x07,
+    }
+    impl Dbss {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dbss {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dbss {
+        #[inline(always)]
+        fn from(val: u8) -> Dbss {
+            Dbss::from_bits(val)
+        }
+    }
+    impl From<Dbss> for u8 {
+        #[inline(always)]
+        fn from(val: Dbss) -> u8 {
+            Dbss::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -13674,11 +10803,11 @@ pub mod vals {
     pub enum Delcmp {
         #[doc = "CMP register is always active (standard compare mode)"]
         Standard = 0x0,
-        #[doc = "CMP is recomputed and is active following a capture 1 event"]
-        Capture1 = 0x01,
-        #[doc = "CMP is recomputed and is active following a capture 1 event or a Compare 1 match"]
+        #[doc = "Compare value recomputed and active following a capture event (capture 1 for DELCMP2, capture 2 for DELCMP4)"]
+        CaptureX = 0x01,
+        #[doc = "Compare value recomputed and active following a capture event, or after compare 1 match (timeout)"]
         CaptureXCompare1 = 0x02,
-        #[doc = "CMP is recomputed and is active following a capture 1 event or a Compare 3 match"]
+        #[doc = "Compare value recomputed and active following a capture event, or after compare 3 match (timeout)"]
         CaptureXCompare3 = 0x03,
     }
     impl Delcmp {
@@ -13708,22 +10837,22 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Dlyprt {
-        #[doc = "Output 1 delayed idle on external event 6"]
-        Output1Ee6 = 0x0,
-        #[doc = "Output 2 delayed idle on external event 6"]
-        Output2Ee6 = 0x01,
-        #[doc = "Output 1 and 2 delayed idle on external event 6"]
-        Output1and2Ee6 = 0x02,
-        #[doc = "Balanced idle on external event 6"]
-        BalancedEe6 = 0x03,
-        #[doc = "Output 1 delayed idle on external event 7"]
-        Output1Ee7 = 0x04,
-        #[doc = "Output 2 delayed idle on external event 7"]
-        Output2Ee7 = 0x05,
-        #[doc = "Output 1 and 2 delayed idle on external event 7"]
-        Output1and2Ee7 = 0x06,
-        #[doc = "Balanced idle on external event 7"]
-        BalancedEe7 = 0x07,
+        #[doc = "Output 1 delayed idle on external event H"]
+        Output1Eev1st = 0x0,
+        #[doc = "Output 2 delayed idle on external event H"]
+        Output2Eev1st = 0x01,
+        #[doc = "Output 1 and 2 delayed idle on external event H"]
+        Output1and2Eev1st = 0x02,
+        #[doc = "Balanced idle on external event H"]
+        BalancedEev1st = 0x03,
+        #[doc = "Output 1 delayed idle on external event I"]
+        Output1Eev2nd = 0x04,
+        #[doc = "Output 2 delayed idle on external event I"]
+        Output2Eev2nd = 0x05,
+        #[doc = "Output 1 and 2 delayed idle on external event I"]
+        Output1and2Eev2nd = 0x06,
+        #[doc = "Balanced idle on external event I"]
+        BalancedEev2nd = 0x07,
     }
     impl Dlyprt {
         #[inline(always)]
@@ -13745,6 +10874,196 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Dlyprt) -> u8 {
             Dlyprt::to_bits(val)
+        }
+    }
+    #[doc = "Deadtime mode"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dtm {
+        #[doc = "Deadtime complementary mode"]
+        Complementary = 0x0,
+        #[doc = "Deadtime insertion mode"]
+        Insertion = 0x01,
+        #[doc = "Deadtime insertion and disarm mode"]
+        InsertionDisarm = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Dtm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dtm {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dtm {
+        #[inline(always)]
+        fn from(val: u8) -> Dtm {
+            Dtm::from_bits(val)
+        }
+    }
+    impl From<Dtm> for u8 {
+        #[inline(always)]
+        fn from(val: Dtm) -> u8 {
+            Dtm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Eefltr {
+        #[doc = "No filtering"]
+        Disabled = 0x0,
+        #[doc = "Blanking from counter reset/roll-over to Compare 1"]
+        BlankResetToCompare1 = 0x01,
+        #[doc = "Blanking from counter reset/roll-over to Compare 2"]
+        BlankResetToCompare2 = 0x02,
+        #[doc = "Blanking from counter reset/roll-over to Compare 3"]
+        BlankResetToCompare3 = 0x03,
+        #[doc = "Blanking from counter reset/roll-over to Compare 4"]
+        BlankResetToCompare4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        #[doc = "Windowing from counter reset/roll-over to compare 2"]
+        WindowResetToCompare2 = 0x0d,
+        #[doc = "Windowing from counter reset/roll-over to compare 3"]
+        WindowResetToCompare3 = 0x0e,
+        #[doc = "Windowing from another timing unit: TIMWIN source"]
+        WindowTimwin = 0x0f,
+        #[doc = "Blanking from compare 1 to counter reset/roll-over"]
+        BlankCompare1toReset = 0x10,
+        #[doc = "Blanking from compare 2 to counter reset/roll-over"]
+        BlankCompare2toReset = 0x11,
+        #[doc = "Blanking from compare 1 to compare 2"]
+        BlankCompare1toCompare2 = 0x12,
+        #[doc = "Blanking from compare 3 to compare 4"]
+        BlankCompare3toCompare4 = 0x13,
+        #[doc = "Windowing from compare 1 to counter reset/roll-over"]
+        WindowCompare1toReset = 0x14,
+        #[doc = "Windowing from compare 2 to counter reset/roll-over"]
+        WindowCompare2toReset = 0x15,
+        #[doc = "Windowing from compare 1 to compare 2"]
+        WindowCompare1toCompare2 = 0x16,
+        #[doc = "Windowing from compare 3 to compare 4"]
+        WindowCompare3toCompare4 = 0x17,
+        #[doc = "Windowing from another timing unit: TIMWIN2 source"]
+        WindowTimwin2 = 0x18,
+        #[doc = "Windowing from another timing unit: TIMWIN3 source"]
+        WindowTimwin3 = 0x19,
+        #[doc = "Blanking from period event to compare 1"]
+        BlankPeriodToCompare1 = 0x1a,
+        #[doc = "Blanking from period event to compare 2"]
+        BlankPeriodToCompare2 = 0x1b,
+        _RESERVED_1c = 0x1c,
+        _RESERVED_1d = 0x1d,
+        _RESERVED_1e = 0x1e,
+        _RESERVED_1f = 0x1f,
+    }
+    impl Eefltr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Eefltr {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Eefltr {
+        #[inline(always)]
+        fn from(val: u8) -> Eefltr {
+            Eefltr::from_bits(val)
+        }
+    }
+    impl From<Eefltr> for u8 {
+        #[inline(always)]
+        fn from(val: Eefltr) -> u8 {
+            Eefltr::to_bits(val)
+        }
+    }
+    #[doc = "External event sensitivity"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Eesns {
+        #[doc = "On active level defined by EExPOL bit"]
+        Level = 0x0,
+        #[doc = "Rising edge, whatever EExPOL bit value"]
+        RisingEdge = 0x01,
+        #[doc = "Falling edge, whatever EExPOL bit value"]
+        FallingEdge = 0x02,
+        #[doc = "Both edges, whatever EExPOL bit value"]
+        BothEdges = 0x03,
+    }
+    impl Eesns {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Eesns {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Eesns {
+        #[inline(always)]
+        fn from(val: u8) -> Eesns {
+            Eesns::from_bits(val)
+        }
+    }
+    impl From<Eesns> for u8 {
+        #[inline(always)]
+        fn from(val: Eesns) -> u8 {
+            Eesns::to_bits(val)
+        }
+    }
+    #[doc = "External event selection (EEVx = timer external event, EEVn = input external event)"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Eevsel {
+        #[doc = "Primary input event (EEVA: EEV1, EEVB: EEV2, ...)"]
+        Primary = 0x0,
+        #[doc = "Alternate input event (EEVA: EEV11, ...)"]
+        Alternate = 0x01,
+        #[doc = "Primary input event AND next primary input event (EEVA: EEV1 AND EEV2, ...)"]
+        AndNext = 0x02,
+        #[doc = "Primary input event AND alternate input event (EEVA: EEV1 AND EEV11, ...)"]
+        AndAlternate = 0x03,
+    }
+    impl Eevsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Eevsel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Eevsel {
+        #[inline(always)]
+        fn from(val: u8) -> Eevsel {
+            Eevsel::from_bits(val)
+        }
+    }
+    impl From<Eevsel> for u8 {
+        #[inline(always)]
+        fn from(val: Eevsel) -> u8 {
+            Eevsel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -13781,6 +11100,103 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Fault) -> u8 {
             Fault::to_bits(val)
+        }
+    }
+    #[doc = "Digital filter (external events and faults)"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Filter {
+        #[doc = "Filter disabled"]
+        Disabled = 0x0,
+        #[doc = "f_SAMPLING = f_HRTIM, N=2"]
+        FhrtimN2 = 0x01,
+        #[doc = "f_SAMPLING = f_HRTIM, N=4"]
+        FhrtimN4 = 0x02,
+        #[doc = "f_SAMPLING = f_HRTIM, N=8"]
+        FhrtimN8 = 0x03,
+        #[doc = "f_SAMPLING = f_EEVS/2 (f_FLTS/2 for faults), N=6"]
+        Div2n6 = 0x04,
+        #[doc = "f_SAMPLING = f_EEVS/2 (f_FLTS/2 for faults), N=8"]
+        Div2n8 = 0x05,
+        #[doc = "f_SAMPLING = f_EEVS/4 (f_FLTS/4 for faults), N=6"]
+        Div4n6 = 0x06,
+        #[doc = "f_SAMPLING = f_EEVS/4 (f_FLTS/4 for faults), N=8"]
+        Div4n8 = 0x07,
+        #[doc = "f_SAMPLING = f_EEVS/8 (f_FLTS/8 for faults), N=6"]
+        Div8n6 = 0x08,
+        #[doc = "f_SAMPLING = f_EEVS/8 (f_FLTS/8 for faults), N=8"]
+        Div8n8 = 0x09,
+        #[doc = "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=5"]
+        Div16n5 = 0x0a,
+        #[doc = "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=6"]
+        Div16n6 = 0x0b,
+        #[doc = "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=8"]
+        Div16n8 = 0x0c,
+        #[doc = "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=5"]
+        Div32n5 = 0x0d,
+        #[doc = "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=6"]
+        Div32n6 = 0x0e,
+        #[doc = "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=8"]
+        Div32n8 = 0x0f,
+    }
+    impl Filter {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Filter {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Filter {
+        #[inline(always)]
+        fn from(val: u8) -> Filter {
+            Filter::from_bits(val)
+        }
+    }
+    impl From<Filter> for u8 {
+        #[inline(always)]
+        fn from(val: Filter) -> u8 {
+            Filter::to_bits(val)
+        }
+    }
+    #[doc = "Interleaved mode"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Intlvd {
+        #[doc = "Interleaved mode disabled"]
+        Disabled = 0x0,
+        #[doc = "Triple interleaved mode"]
+        Triple = 0x01,
+        #[doc = "Quad interleaved mode"]
+        Quad = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Intlvd {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Intlvd {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Intlvd {
+        #[inline(always)]
+        fn from(val: u8) -> Intlvd {
+            Intlvd::from_bits(val)
+        }
+    }
+    impl From<Intlvd> for u8 {
+        #[inline(always)]
+        fn from(val: Intlvd) -> u8 {
+            Intlvd::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -13845,6 +11261,79 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pol) -> u8 {
             Pol::to_bits(val)
+        }
+    }
+    #[doc = "Roll-over mode (up-down counting mode)"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rom {
+        #[doc = "Event generated when the counter is equal to 0 or to the period value"]
+        ZeroOrPeriod = 0x0,
+        #[doc = "Event generated when the counter is equal to 0"]
+        Zero = 0x01,
+        #[doc = "Event generated when the counter is equal to the period value"]
+        Period = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Rom {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rom {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rom {
+        #[inline(always)]
+        fn from(val: u8) -> Rom {
+            Rom::from_bits(val)
+        }
+    }
+    impl From<Rom> for u8 {
+        #[inline(always)]
+        fn from(val: Rom) -> u8 {
+            Rom::to_bits(val)
+        }
+    }
+    #[doc = "Sampling clock division"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Samplingdiv {
+        #[doc = "f_SAMPLING = f_HRTIM"]
+        Div1 = 0x0,
+        #[doc = "f_SAMPLING = f_HRTIM / 2"]
+        Div2 = 0x01,
+        #[doc = "f_SAMPLING = f_HRTIM / 4"]
+        Div4 = 0x02,
+        #[doc = "f_SAMPLING = f_HRTIM / 8"]
+        Div8 = 0x03,
+    }
+    impl Samplingdiv {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Samplingdiv {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Samplingdiv {
+        #[inline(always)]
+        fn from(val: u8) -> Samplingdiv {
+            Samplingdiv::from_bits(val)
+        }
+    }
+    impl From<Samplingdiv> for u8 {
+        #[inline(always)]
+        fn from(val: Samplingdiv) -> u8 {
+            Samplingdiv::to_bits(val)
         }
     }
     #[repr(u8)]

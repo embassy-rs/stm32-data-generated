@@ -66,14 +66,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Acr(pub u32);
     impl Acr {
-        #[doc = "Latency"]
+        #[doc = "Latency (not available on STM32F100)"]
         #[must_use]
         #[inline(always)]
         pub const fn latency(&self) -> super::vals::Latency {
             let val = (self.0 >> 0usize) & 0x07;
             super::vals::Latency::from_bits(val as u8)
         }
-        #[doc = "Latency"]
+        #[doc = "Latency (not available on STM32F100)"]
         #[inline(always)]
         pub const fn set_latency(&mut self, val: super::vals::Latency) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
@@ -90,26 +90,26 @@ pub mod regs {
         pub const fn set_hlfcya(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Prefetch buffer enable"]
+        #[doc = "Prefetch buffer enable (not available on STM32F100)"]
         #[must_use]
         #[inline(always)]
         pub const fn prftbe(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Prefetch buffer enable"]
+        #[doc = "Prefetch buffer enable (not available on STM32F100)"]
         #[inline(always)]
         pub const fn set_prftbe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Prefetch buffer status"]
+        #[doc = "Prefetch buffer status (not available on STM32F100)"]
         #[must_use]
         #[inline(always)]
         pub const fn prftbs(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Prefetch buffer status"]
+        #[doc = "Prefetch buffer status (not available on STM32F100)"]
         #[inline(always)]
         pub const fn set_prftbs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -378,62 +378,62 @@ pub mod regs {
         pub const fn set_rdprt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "WDG_SW"]
+        #[doc = "Watchdog hardware/software selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn wdg_sw(&self) -> bool {
+        pub const fn wdg_sw(&self) -> super::vals::WdgSw {
             let val = (self.0 >> 2usize) & 0x01;
-            val != 0
+            super::vals::WdgSw::from_bits(val as u8)
         }
-        #[doc = "WDG_SW"]
+        #[doc = "Watchdog hardware/software selection"]
         #[inline(always)]
-        pub const fn set_wdg_sw(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_wdg_sw(&mut self, val: super::vals::WdgSw) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stop(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stdby(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Data0"]
+        #[doc = "User data byte 0"]
         #[must_use]
         #[inline(always)]
         pub const fn data0(&self) -> u8 {
             let val = (self.0 >> 10usize) & 0xff;
             val as u8
         }
-        #[doc = "Data0"]
+        #[doc = "User data byte 0"]
         #[inline(always)]
         pub const fn set_data0(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 10usize)) | (((val as u32) & 0xff) << 10usize);
         }
-        #[doc = "Data1"]
+        #[doc = "User data byte 1"]
         #[must_use]
         #[inline(always)]
         pub const fn data1(&self) -> u8 {
             let val = (self.0 >> 18usize) & 0xff;
             val as u8
         }
-        #[doc = "Data1"]
+        #[doc = "User data byte 1"]
         #[inline(always)]
         pub const fn set_data1(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 18usize)) | (((val as u32) & 0xff) << 18usize);
@@ -464,7 +464,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Obr {{ opterr: {=bool:?}, rdprt: {=bool:?}, wdg_sw: {=bool:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, data0: {=u8:?}, data1: {=u8:?} }}",
+                "Obr {{ opterr: {=bool:?}, rdprt: {=bool:?}, wdg_sw: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, data0: {=u8:?}, data1: {=u8:?} }}",
                 self.opterr(),
                 self.rdprt(),
                 self.wdg_sw(),
@@ -634,6 +634,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Latency) -> u8 {
             Latency::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum WdgSw {
+        #[doc = "Hardware watchdog"]
+        Hardware = 0x0,
+        #[doc = "Software watchdog"]
+        Software = 0x01,
+    }
+    impl WdgSw {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> WdgSw {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for WdgSw {
+        #[inline(always)]
+        fn from(val: u8) -> WdgSw {
+            WdgSw::from_bits(val)
+        }
+    }
+    impl From<WdgSw> for u8 {
+        #[inline(always)]
+        fn from(val: WdgSw) -> u8 {
+            WdgSw::to_bits(val)
         }
     }
 }

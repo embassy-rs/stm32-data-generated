@@ -640,7 +640,7 @@
       },
       {
         "name": "PLLXTPRE",
-        "description": "HSE divider for PLL entry",
+        "description": "LSB of PREDIV1 division factor. Same bit as CFGR2.PREDIV1[0]; divides the PREDIV1 input by 1 or 2 only when CFGR2.PREDIV1[3:1] is 0.",
         "bit_offset": 17,
         "bit_size": 1,
         "enum": "PLLXTPRE"
@@ -711,14 +711,14 @@
         "description": "I2S2 clock source",
         "bit_offset": 17,
         "bit_size": 1,
-        "enum": "I2S2SRC"
+        "enum": "I2SSRC"
       },
       {
         "name": "I2S3SRC",
         "description": "I2S3 clock source",
         "bit_offset": 18,
         "bit_size": 1,
-        "enum": "I2S2SRC"
+        "enum": "I2SSRC"
       }
     ]
   },
@@ -1088,7 +1088,7 @@
       }
     ]
   },
-  "enum/I2S2SRC": {
+  "enum/I2SSRC": {
     "bit_size": 1,
     "variants": [
       {
@@ -1097,8 +1097,8 @@
         "value": 0
       },
       {
-        "name": "PLL3",
-        "description": "PLL3 VCO clock selected as I2S clock entry",
+        "name": "PLL3_VCO",
+        "description": "PLL3 VCO clock (2 x PLL3CLK) selected as I2S clock entry",
         "value": 1
       }
     ]
@@ -1127,7 +1127,7 @@
         "value": 6
       },
       {
-        "name": "PLL",
+        "name": "PLL_DIV_2",
         "description": "PLL clock divided by 2 selected",
         "value": 7
       },
@@ -1137,18 +1137,18 @@
         "value": 8
       },
       {
-        "name": "PLL3DIV2",
+        "name": "PLL3_DIV_2",
         "description": "PLL3 clock divided by 2 selected",
         "value": 9
       },
       {
         "name": "XT1",
-        "description": "XT1 external oscillator selected",
+        "description": "XT1 external 3-25 MHz oscillator clock selected (for Ethernet)",
         "value": 10
       },
       {
         "name": "PLL3",
-        "description": "PLL3 clock selected",
+        "description": "PLL3 clock selected (for Ethernet)",
         "value": 11
       }
     ]
@@ -1253,7 +1253,7 @@
       },
       {
         "name": "HSE_Div_PREDIV",
-        "description": "HSE divided by PREDIV selected as PLL input clock",
+        "description": "Clock from PREDIV1 (HSE or PLL2, see CFGR2.PREDIV1SRC) selected as PLL input clock",
         "value": 1
       }
     ]
@@ -1422,8 +1422,8 @@
         "value": 2
       },
       {
-        "name": "HSE",
-        "description": "HSE oscillator clock divided by a prescaler used as RTC clock",
+        "name": "HSE_DIV_128",
+        "description": "HSE oscillator clock divided by 128 used as RTC clock",
         "value": 3
       }
     ]

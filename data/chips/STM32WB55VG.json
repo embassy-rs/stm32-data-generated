@@ -1816,7 +1816,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -2218,6 +2218,10 @@
             "reset": {
               "register": "APB1RSTR1",
               "field": "CRSRST"
+            },
+            "stop_enable": {
+              "register": "APB1SMENR1",
+              "field": "CRSSMEN"
             }
           },
           "pins": [
@@ -3948,7 +3952,7 @@
           "address": 1073828864,
           "registers": {
             "kind": "sai",
-            "version": "v1_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {

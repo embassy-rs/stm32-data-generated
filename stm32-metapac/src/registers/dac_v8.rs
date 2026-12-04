@@ -4,7 +4,9 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Dac",
         extends: None,
-        description: Some("Digital-to-analog converter"),
+        description: Some(
+            "Digital-to-analog converter (channel 2 and the dual-channel registers are not available on single-channel STM32C55x/C562/C59x/C5A3)",
+        ),
         items: &[
             BlockItem {
                 name: "cr",
@@ -434,7 +436,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Hfsel"),
                 },
             ],
         },
@@ -544,6 +546,23 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Hfsel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("High frequency interface mode disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "More80mhz",
+                    description: Some("High frequency interface mode enabled for 80 MHz <= dac_ker_ck <= 160 MHz"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "Mode",
             description: None,

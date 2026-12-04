@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr2"),
                 }),
@@ -107,7 +107,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "fltr",
-                description: Some("FLTR register"),
+                description: Some(
+                    "Filter register. Only on STM32F401/410/411/412/413/423/427/429/437/439/446/469/479; reserved on STM32F1, F2, L1 and F405/407/415/417.",
+                ),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -344,7 +346,9 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Fltr",
             extends: None,
-            description: Some("FLTR register"),
+            description: Some(
+                "Filter register. Only on STM32F401/410/411/412/413/423/427/429/437/439/446/469/479; reserved on STM32F1, F2, L1 and F405/407/415/417.",
+            ),
             bit_size: 32,
             fields: &[
                 Field {
@@ -357,7 +361,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "anoff",
-                    description: Some("Analog noise filter"),
+                    description: Some("Analog noise filter OFF"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -368,7 +372,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Oar1",
             extends: None,
-            description: Some("Own address register 1"),
+            description: Some("Own address register 1. Bit 14 should always be kept at 1 by software."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -401,7 +405,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Endual"),
+                    enumm: None,
                 },
                 Field {
                     name: "add2",
@@ -645,77 +649,77 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Filter1",
-                    description: Some("Digital filter enabled and filtering capability up to 1 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 1 tPCLK1"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Filter10",
-                    description: Some("Digital filter enabled and filtering capability up to 10 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 10 tPCLK1"),
                     value: 10,
                 },
                 EnumVariant {
                     name: "Filter11",
-                    description: Some("Digital filter enabled and filtering capability up to 11 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 11 tPCLK1"),
                     value: 11,
                 },
                 EnumVariant {
                     name: "Filter12",
-                    description: Some("Digital filter enabled and filtering capability up to 12 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 12 tPCLK1"),
                     value: 12,
                 },
                 EnumVariant {
                     name: "Filter13",
-                    description: Some("Digital filter enabled and filtering capability up to 13 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 13 tPCLK1"),
                     value: 13,
                 },
                 EnumVariant {
                     name: "Filter14",
-                    description: Some("Digital filter enabled and filtering capability up to 14 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 14 tPCLK1"),
                     value: 14,
                 },
                 EnumVariant {
                     name: "Filter15",
-                    description: Some("Digital filter enabled and filtering capability up to 15 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 15 tPCLK1"),
                     value: 15,
                 },
                 EnumVariant {
                     name: "Filter2",
-                    description: Some("Digital filter enabled and filtering capability up to 2 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 2 tPCLK1"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Filter3",
-                    description: Some("Digital filter enabled and filtering capability up to 3 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 3 tPCLK1"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Filter4",
-                    description: Some("Digital filter enabled and filtering capability up to 4 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 4 tPCLK1"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Filter5",
-                    description: Some("Digital filter enabled and filtering capability up to 5 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 5 tPCLK1"),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Filter6",
-                    description: Some("Digital filter enabled and filtering capability up to 6 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 6 tPCLK1"),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Filter7",
-                    description: Some("Digital filter enabled and filtering capability up to 7 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 7 tPCLK1"),
                     value: 7,
                 },
                 EnumVariant {
                     name: "Filter8",
-                    description: Some("Digital filter enabled and filtering capability up to 8 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 8 tPCLK1"),
                     value: 8,
                 },
                 EnumVariant {
                     name: "Filter9",
-                    description: Some("Digital filter enabled and filtering capability up to 9 tI2CCLK"),
+                    description: Some("Digital filter enabled, suppressing spikes with a length of up to 9 tPCLK1"),
                     value: 9,
                 },
                 EnumVariant {
@@ -738,23 +742,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Duty2_1",
                     description: Some("Duty cycle t_low/t_high = 2/1"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Endual",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Dual",
-                    description: Some("Dual addressing mode"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Single",
-                    description: Some("Single addressing mode"),
                     value: 0,
                 },
             ],

@@ -7,7 +7,7 @@ pub(crate) static REGISTERS: IR = IR {
         description: Some("Cyclic Redundancy Check calculation unit"),
         items: &[
             BlockItem {
-                name: "dr",
+                name: "dr32",
                 description: Some("Data register"),
                 array: None,
                 byte_offset: 0x0,
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "idr",
-                description: Some("Independent Data register"),
+                description: Some("Independent Data register (8-bit, bits 31:8 reserved)"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {

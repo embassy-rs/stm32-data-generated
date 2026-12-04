@@ -63,6 +63,13 @@
         "fieldset": "AFR"
       },
       {
+        "name": "BRR",
+        "description": "GPIO port bit reset register",
+        "byte_offset": 40,
+        "access": "Write",
+        "fieldset": "BRR"
+      },
+      {
         "name": "ASCR",
         "description": "GPIO port analog switch control register",
         "byte_offset": 44,
@@ -100,6 +107,21 @@
       }
     ]
   },
+  "fieldset/BRR": {
+    "description": "GPIO port bit reset register",
+    "fields": [
+      {
+        "name": "BR",
+        "description": "Port x reset bit y (y= 0..15)",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 16,
+          "stride": 1
+        }
+      }
+    ]
+  },
   "fieldset/BSRR": {
     "description": "GPIO port bit set/reset register",
     "fields": [
@@ -115,7 +137,7 @@
       },
       {
         "name": "BR",
-        "description": "Port x set bit y (y= 0..15)",
+        "description": "Port x reset bit y (y= 0..15)",
         "bit_offset": 16,
         "bit_size": 1,
         "array": {

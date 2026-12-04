@@ -48,6 +48,7 @@
       },
       {
         "name": "AUTOCR",
+        "description": "Autonomous mode control register",
         "byte_offset": 28,
         "fieldset": "AUTOCR"
       },
@@ -101,12 +102,14 @@
         "name": "TXCRC",
         "description": "Transmitter CRC Register",
         "byte_offset": 68,
+        "access": "Read",
         "fieldset": "TXCRC"
       },
       {
         "name": "RXCRC",
         "description": "Receiver CRC Register",
         "byte_offset": 72,
+        "access": "Read",
         "fieldset": "RXCRC"
       },
       {
@@ -118,10 +121,11 @@
     ]
   },
   "fieldset/AUTOCR": {
+    "description": "Autonomous mode control register",
     "fields": [
       {
         "name": "TRIGSEL",
-        "description": "trigger selection (refer ).\n ...\n Note: these bits can be written only when SPE = 0.",
+        "description": "Trigger selection (spi_trgN, see the SPI interconnection table)\n Note: these bits can be written only when SPE = 0.",
         "bit_offset": 16,
         "bit_size": 4
       },
@@ -160,7 +164,7 @@
         "name": "UDRCFG",
         "description": "Behavior of slave transmitter at underrun condition",
         "bit_offset": 9,
-        "bit_size": 2,
+        "bit_size": 1,
         "enum": "UDRCFG"
       },
       {
@@ -567,7 +571,7 @@
       },
       {
         "name": "UDR",
-        "description": "Underrun at slave transmission mode",
+        "description": "Underrun",
         "bit_offset": 5,
         "bit_size": 1
       },
@@ -696,12 +700,12 @@
     "variants": [
       {
         "name": "IdleLow",
-        "description": "CK to 0 when idle",
+        "description": "SCK to 0 when idle",
         "value": 0
       },
       {
         "name": "IdleHigh",
-        "description": "CK to 1 when idle",
+        "description": "SCK to 1 when idle",
         "value": 1
       }
     ]
@@ -956,12 +960,12 @@
     "variants": [
       {
         "name": "LessThan32",
-        "description": "Less than 32-bit data frame received",
+        "description": "Less than four bytes of RxFIFO space is occupied by data",
         "value": 0
       },
       {
         "name": "AtLeast32",
-        "description": "At least 32-bit data frame received",
+        "description": "At least four bytes of RxFIFO space is occupied by data",
         "value": 1
       }
     ]
@@ -1042,7 +1046,7 @@
     ]
   },
   "enum/UDRCFG": {
-    "bit_size": 2,
+    "bit_size": 1,
     "variants": [
       {
         "name": "Constant",
@@ -1053,11 +1057,6 @@
         "name": "RepeatReceived",
         "description": "Slave repeats last received data frame from master",
         "value": 1
-      },
-      {
-        "name": "RepeatTransmitted",
-        "description": "Slave repeats last transmitted data frame",
-        "value": 2
       }
     ]
   }

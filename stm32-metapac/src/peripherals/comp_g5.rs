@@ -75,14 +75,14 @@ pub mod regs {
         #[doc = "Comparator output selector."]
         #[must_use]
         #[inline(always)]
-        pub const fn winout(&self) -> bool {
+        pub const fn winout(&self) -> super::vals::WindowOut {
             let val = (self.0 >> 14usize) & 0x01;
-            val != 0
+            super::vals::WindowOut::from_bits(val as u8)
         }
         #[doc = "Comparator output selector."]
         #[inline(always)]
-        pub const fn set_winout(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+        pub const fn set_winout(&mut self, val: super::vals::WindowOut) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
         }
         #[doc = "Comparator polarity selector."]
         #[must_use]
@@ -211,7 +211,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr {{ en: {=bool:?}, inmsel: {=u8:?}, inpsel: {=u8:?}, winout: {=bool:?}, polarity: {:?}, hyst: {:?}, blanksel: {=u8:?}, brgen: {=bool:?}, scalen: {=bool:?}, dglt: {=bool:?}, value: {=bool:?}, lock: {=bool:?} }}",
+                "Csr {{ en: {=bool:?}, inmsel: {=u8:?}, inpsel: {=u8:?}, winout: {:?}, polarity: {:?}, hyst: {:?}, blanksel: {=u8:?}, brgen: {=bool:?}, scalen: {=bool:?}, dglt: {=bool:?}, value: {=bool:?}, lock: {=bool:?} }}",
                 self.en(),
                 self.inmsel(),
                 self.inpsel(),
@@ -450,6 +450,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Polarity) -> u8 {
             Polarity::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum WindowOut {
+        #[doc = "This comparator's VALUE."]
+        OwnValue = 0x0,
+        #[doc = "Window output of the comparator pair (per SVD, no reference manual available)."]
+        XorValue = 0x01,
+    }
+    impl WindowOut {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> WindowOut {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for WindowOut {
+        #[inline(always)]
+        fn from(val: u8) -> WindowOut {
+            WindowOut::from_bits(val)
+        }
+    }
+    impl From<WindowOut> for u8 {
+        #[inline(always)]
+        fn from(val: WindowOut) -> u8 {
+            WindowOut::to_bits(val)
         }
     }
 }

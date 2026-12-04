@@ -726,7 +726,7 @@
       },
       {
         "name": "PLLMUL",
-        "description": "PLL Multiplication Factor",
+        "description": "PLL multiplication factor. Value 0b1111 also selects x16.",
         "bit_offset": 18,
         "bit_size": 4,
         "enum": "PLLMUL"
@@ -1077,7 +1077,7 @@
         "value": 6
       },
       {
-        "name": "PLL",
+        "name": "PLL_DIV_2",
         "description": "PLL clock divided by 2 selected",
         "value": 7
       }
@@ -1173,7 +1173,7 @@
       },
       {
         "name": "HSE_Div_PREDIV",
-        "description": "HSE divided by PREDIV selected as PLL input clock",
+        "description": "HSE oscillator clock (divided by 2 if PLLXTPRE is set) selected as PLL input clock",
         "value": 1
       }
     ]
@@ -1242,8 +1242,8 @@
         "value": 2
       },
       {
-        "name": "HSE",
-        "description": "HSE oscillator clock divided by a prescaler used as RTC clock",
+        "name": "HSE_DIV_128",
+        "description": "HSE oscillator clock divided by 128 used as RTC clock",
         "value": 3
       }
     ]

@@ -283,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AlrmrPm"),
+                    enumm: Some("Ampm"),
                 },
                 Field {
                     name: "msk3",
@@ -385,7 +385,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dcs"),
                 },
             ],
         },
@@ -405,11 +405,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "calw16",
-                    description: Some("Use a 16-second calibration cycle period"),
+                    description: Some("Use a 16-second calibration cycle period (must not be set if CALW8 = 1)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calw16"),
+                    enumm: None,
                 },
                 Field {
                     name: "calw8",
@@ -417,7 +417,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calw8"),
+                    enumm: None,
                 },
                 Field {
                     name: "calp",
@@ -425,7 +425,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calp"),
+                    enumm: None,
                 },
             ],
         },
@@ -661,7 +661,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "alrwf",
-                    description: Some("Alarm write allowed"),
+                    description: Some("Alarm x write flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -669,7 +669,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutwf",
-                    description: Some("Wakeup timer write allowed"),
+                    description: Some("Wakeup timer write flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -709,7 +709,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "init",
-                    description: Some("Enter Initialization mode"),
+                    description: Some("Initialization mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -749,7 +749,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampf",
-                    description: Some("Tamper detection flag"),
+                    description: Some("Tamper detection flag (TAMP2 not on STM32F401/F411/F412/F413/F423)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -761,7 +761,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Recalpf"),
+                    enumm: None,
                 },
             ],
         },
@@ -835,7 +835,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampe",
-                    description: Some("Tamper detection enable"),
+                    description: Some("Tamper detection enable (TAMP2 not on STM32F401/F411/F412/F413/F423)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray { offsets: &[0, 3] })),
@@ -843,7 +843,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tamptrg",
-                    description: Some("Active level for tamper"),
+                    description: Some("Active level for tamper (TAMP2 not on STM32F401/F411/F412/F413/F423)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray { offsets: &[0, 3] })),
@@ -903,7 +903,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Insel"),
                 },
                 Field {
                     name: "tsinsel",
@@ -911,15 +911,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Insel"),
                 },
                 Field {
                     name: "alarmouttype",
-                    description: Some("AFO_ALARM output type"),
+                    description: Some("RTC_ALARM output type"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AlarmType"),
                 },
             ],
         },
@@ -1124,7 +1124,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
-                enumm: None,
+                enumm: Some("Key"),
             }],
         },
         FieldSet {
@@ -1144,36 +1144,36 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
+            name: "AlarmType",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "OpenDrain",
+                    description: Some("RTC_ALARM is an open-drain output"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "PushPull",
+                    description: Some("RTC_ALARM is a push-pull output"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "AlrmrMsk",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "NotMatch",
-                    description: Some("Date/day don’t care in Alarm comparison"),
+                    description: Some("This field is don't care in the alarm comparison"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ToMatch",
-                    description: Some("Alarm set if the date/day match"),
+                    description: Some("Alarm is set only if this field matches"),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "AlrmrPm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Am",
-                    description: Some("AM or 24-hour format"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pm",
-                    description: Some("PM"),
-                    value: 1,
                 },
             ],
         },
@@ -1212,47 +1212,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Calp",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "IncreaseFreq",
-                    description: Some(
-                        "One RTCCLK pulse is effectively inserted every 2^11 pulses (frequency increased by 488.5 ppm)",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoChange",
-                    description: Some("No RTCCLK pulses are added"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Calw16",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "SixteenSecond",
-                description: Some(
-                    "When CALW16 is set to ‘1’, the 16-second calibration cycle period is selected.This bit must not be set to ‘1’ if CALW8=1",
-                ),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Calw8",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "EightSecond",
-                description: Some("When CALW8 is set to ‘1’, the 8-second calibration cycle period is selected"),
-                value: 1,
-            }],
-        },
-        Enum {
             name: "Cosel",
             description: None,
             bit_size: 1,
@@ -1265,6 +1224,23 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "CalFreq512hz",
                     description: Some("Calibration output is 512 Hz (with default prescaler setting)"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Dcs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Negative",
+                    description: Some("Negative calibration: calendar update frequency is decreased"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Positive",
+                    description: Some("Positive calibration: calendar update frequency is increased"),
                     value: 0,
                 },
             ],
@@ -1283,6 +1259,45 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "TwentyFourHour",
                     description: Some("24 hour/day format"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Insel",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Af1",
+                    description: Some("RTC_AF1 is used"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Af2",
+                    description: Some("RTC_AF2 is used"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Key",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Activate",
+                    description: Some("Activate write protection (any value that is not the keys)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Deactivate1",
+                    description: Some("Key 1"),
+                    value: 202,
+                },
+                EnumVariant {
+                    name: "Deactivate2",
+                    description: Some("Key 2"),
+                    value: 83,
                 },
             ],
         },
@@ -1329,18 +1344,6 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
             ],
-        },
-        Enum {
-            name: "Recalpf",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Pending",
-                description: Some(
-                    "The RECALPF status flag is automatically set to 1 when software writes to the RTC_CALR register, indicating that the RTC_CALR register is blocked. When the new calibration settings are taken into account, this bit returns to 0",
-                ),
-                value: 1,
-            }],
         },
         Enum {
             name: "Tampflt",
@@ -1453,14 +1456,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "FallingEdge",
                     description: Some(
-                        "If TAMPFLT = 00: RTC_TAMPx input staying high triggers a tamper detection event. If TAMPFLT =\u{338} 00: RTC_TAMPx input falling edge triggers a tamper detection event",
+                        "If TAMPFLT = 00: RTC_TAMPx input falling edge triggers a tamper detection event. If TAMPFLT ≠ 00: RTC_TAMPx input staying high triggers a tamper detection event",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "RisingEdge",
                     description: Some(
-                        "If TAMPFLT = 00: RTC_TAMPx input rising edge triggers a tamper detection event. If TAMPFLT =\u{338} 00: RTC_TAMPx input staying low triggers a tamper detection event.",
+                        "If TAMPFLT = 00: RTC_TAMPx input rising edge triggers a tamper detection event. If TAMPFLT ≠ 00: RTC_TAMPx input staying low triggers a tamper detection event",
                     ),
                     value: 0,
                 },
@@ -1494,11 +1497,23 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
+                    name: "ClockSpareAlt",
+                    description: Some("ck_spre (usually 1 Hz) clock is selected (same as ClockSpare)"),
+                    value: 5,
+                },
+                EnumVariant {
                     name: "ClockSpareWithOffset",
                     description: Some(
                         "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value",
                     ),
                     value: 6,
+                },
+                EnumVariant {
+                    name: "ClockSpareWithOffsetAlt",
+                    description: Some(
+                        "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value (same as ClockSpareWithOffset)",
+                    ),
+                    value: 7,
                 },
                 EnumVariant {
                     name: "Div16",

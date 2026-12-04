@@ -521,13 +521,13 @@ pub mod ltdc;
 pub mod otg;
 #[path = "../../peripherals/pwr_f4.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_f4.rs"]
+#[path = "../../peripherals/rcc_f4_f429.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rng_v1.rs"]
 pub mod rng;
 #[path = "../../peripherals/rtc_v2_f4.rs"]
 pub mod rtc;
-#[path = "../../peripherals/sai_v1.rs"]
+#[path = "../../peripherals/sai_v2.rs"]
 pub mod sai;
 #[path = "../../peripherals/sdmmc_v1.rs"]
 pub mod sdmmc;

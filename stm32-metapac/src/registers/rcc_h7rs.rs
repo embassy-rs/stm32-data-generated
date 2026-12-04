@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Crrcr"),
                 }),
@@ -199,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x64,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cifr"),
                 }),
@@ -210,7 +210,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x68,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Cicr"),
                 }),
@@ -613,7 +613,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb5lpenr",
-                description: Some("RCC APB5 sleep clock register."),
+                description: Some("RCC APB5 low-power clock enable register."),
                 array: None,
                 byte_offset: 0x180,
                 inner: BlockItemInner::Register(Register {
@@ -698,7 +698,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adfen",
+                    name: "adf1en",
                     description: Some("ADF clocks enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -792,7 +792,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adflpen",
+                    name: "adf1lpen",
                     description: Some("ADF clock enable in low-power mode Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -856,7 +856,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adfrst",
+                    name: "adf1rst",
                     description: Some("ADF block reset Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1252,7 +1252,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "bkpramen",
+                    name: "bkpsramen",
                     description: Some("Backup RAM clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -1372,7 +1372,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "bkpramlpen",
+                    name: "bkpsramlpen",
                     description: Some("Backup RAM clock enable in low-power mode Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -1562,7 +1562,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "iomngren",
+                    name: "xspimen",
                     description: Some("XSPIM peripheral clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -1610,8 +1610,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "flitflpen",
-                    description: Some("FLITF low-power peripheral clock enable Set and reset by software."),
+                    name: "flashlpen",
+                    description: Some("FLASH low-power peripheral clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1792,7 +1792,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "iomngrrst",
+                    name: "xspimrst",
                     description: Some("XSPIM reset Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -2064,7 +2064,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ucpden",
+                    name: "ucpd1en",
                     description: Some("UCPD peripheral clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -2308,7 +2308,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ucpdlpen",
+                    name: "ucpd1lpen",
                     description: Some("UCPD peripheral clock enable in low-power mode Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -2540,7 +2540,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ucpdrst",
+                    name: "ucpd1rst",
                     description: Some("UCPD block reset Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -2952,7 +2952,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tmpsensen",
+                    name: "dtsen",
                     description: Some("Temperature Sensor peripheral clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -3052,7 +3052,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tmpsenslpen",
+                    name: "dtslpen",
                     description: Some(
                         "temperature sensor peripheral clock enable in low-power mode Set and reset by software.",
                     ),
@@ -3134,7 +3134,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tmpsensrst",
+                    name: "dtsrst",
                     description: Some("TMPSENS block reset Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -3180,7 +3180,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5lpenr",
             extends: None,
-            description: Some("RCC APB5 sleep clock register."),
+            description: Some("RCC APB5 low-power clock enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3506,7 +3506,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("EthphyClkSel"),
                 },
                 Field {
-                    name: "adfsel",
+                    name: "adf1sel",
                     description: Some(
                         "ADF kernel clock source selection Set and reset by software. Note: I2S_CKIN is an external clock taken from a pin.",
                     ),
@@ -3583,7 +3583,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("I2c1I3c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "lptim1sel",
@@ -3593,7 +3593,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Lptim1sel"),
+                    enumm: Some("Lptimsel"),
                 },
                 Field {
                     name: "fdcansel",
@@ -3713,7 +3713,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Lptimsel"),
+                    enumm: Some("Lptim2sel"),
                 },
                 Field {
                     name: "lptim45sel",
@@ -3723,7 +3723,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Lptimsel"),
+                    enumm: Some("Lptim2sel"),
                 },
             ],
         },
@@ -4184,7 +4184,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "gpus0ckg",
+                    name: "gpu2ds0ckg",
                     description: Some("AXI master 0 GPU clock gating disable This bit is set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -4192,7 +4192,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "gpus1ckg",
+                    name: "gpu2ds1ckg",
                     description: Some("AXI master 1 GPU clock gating disable This bit is set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -4200,7 +4200,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "gpuclckg",
+                    name: "gpu2dclkg",
                     description: Some(
                         "AXI master cache GPU clock gating disable This bit is set and reset by software.",
                     ),
@@ -4290,7 +4290,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "axiram4ckg",
+                    name: "axisram4ckg",
                     description: Some(
                         "AXI matrix slave SRAM4 clock gating disable This bit is set and reset by software.",
                     ),
@@ -4300,7 +4300,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "axiram3ckg",
+                    name: "axisram3ckg",
                     description: Some(
                         "AXI matrix slave SRAM3 clock gating disable This bit is set and reset by software.",
                     ),
@@ -4310,7 +4310,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "axiram2ckg",
+                    name: "axisram2ckg",
                     description: Some("AXI slave SRAM2 clock gating disable This bit is set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -4318,7 +4318,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "axiram1ckg",
+                    name: "axisram1ckg",
                     description: Some(
                         "AXI slave SRAM1 / error code correction (ECC) clock gating disable This bit is set and reset by software.",
                     ),
@@ -4328,7 +4328,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "flitfckg",
+                    name: "flashckg",
                     description: Some(
                         "AXI slave Flash interface (FLIFT) clock gating disable This bit is set and reset by software.",
                     ),
@@ -4384,7 +4384,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "xspi1swp",
                     description: Some(
-                        "XSPI1 kernel clock switch position Set by hardware. This field can be used to verify the real position of XSPI2 kernel switch selector.",
+                        "XSPI1 kernel clock switch position Set by hardware. This field can be used to verify the real position of XSPI1 kernel switch selector.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
@@ -4706,7 +4706,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllvcosel",
                     description: Some(
-                        "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1. It allows the application to select the VCO range: VCOH: working from 400 to 1600 MHz (F<sub>ref1_ck</sub> must be between 2 and 16 MHz) VCOL: working from 150 to 420 MHz (F<sub>ref1_ck</sub> must be between 1 and 2 MHz).",
+                        "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1. It allows the application to select the VCO range: VCOH: working from 384 to 1672 MHz (F<sub>ref1_ck</sub> must be between 2 and 16 MHz) VCOL: working from 150 to 420 MHz (F<sub>ref1_ck</sub> must be between 1 and 2 MHz).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -4756,7 +4756,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "divren",
                     description: Some(
-                        "PLL1 DIVR divider output enable Set and reset by software to enable the pll1_r_ck output of the PLL1. To save power, PLL1DIVREN and DIVR1 bits must be set to 0 when the pll1_r_ck is not used.",
+                        "PLLx DIVR divider output enable. Set and reset by software to enable the pllx_r_ck output of the PLLx. Only PLL2 and PLL3 have a DIVR output: element 0 (PLL1, bit 7) is reserved on STM32H7Rx/7Sx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -4776,7 +4776,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "divten",
                     description: Some(
-                        "PLL1 DIVT divider output enable Set and reset by software to enable the pll1_t_ck output of the PLL1. To save power, PLL1DIVTEN must be set to 0 when the pll1_t_ck is not used.",
+                        "PLLx DIVT divider output enable. Set and reset by software to enable the pllx_t_ck output of the PLLx. Only PLL2 has a DIVT output: elements 0 (PLL1, bit 9) and 2 (PLL3, bit 31) are reserved on STM32H7Rx/7Sx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -4832,7 +4832,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllp",
                     description: Some(
-                        "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1DIVPEN = 0. ...",
+                        "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1DIVPEN = 0. For PLL1, odd division factors (Div3, Div5, ...) are not allowed.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 7,
@@ -4852,7 +4852,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllr",
                     description: Some(
-                        "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1DIVREN = 0. ...",
+                        "PLLx DIVR division factor. Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when PLLCFGR.DIVREN[x] = 0. Only PLL2 and PLL3 have a DIVR output: reserved in RCC_PLL1DIVR1 (array element 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 7,
@@ -4880,7 +4880,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllt",
                     description: Some(
-                        "PLL1 DIVT division factor Set and reset by software to control the frequency of the pll1_t_ck clock. This post-divider performs divisions with 50% duty-cycle. The duty-cycle of 50% is guaranteed only in the following conditions: With VCOL, if (DIVT+1) is even, With VCOH, for all DIVT values These bits can be written only when the PLL1DIVTEN = 0.",
+                        "PLLx DIVT division factor. Set and reset by software to control the frequency of the pllx_t_ck clock. These bits can be written only when PLLCFGR.DIVTEN[x] = 0. Only PLL2 has a DIVT output: reserved in RCC_PLL1DIVR2 and RCC_PLL3DIVR2 (array elements 0 and 2).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
@@ -4912,7 +4912,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "mod_per",
+                    name: "modper",
                     description: Some(
                         "Modulation Period Adjustment for PLL1 Set and reset by software to adjust the modulation period of the clock spreading generator.",
                     ),
@@ -4922,7 +4922,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tpdfn_dis1",
+                    name: "tpdfndis",
                     description: Some(
                         "Dithering TPDF noise control for PLL1 Set and reset by software. This bit is used to enable or disable the injection of a dithering noise into the SSCG modulator. This dithering noise is generated using a triangular probability density function.",
                     ),
@@ -4932,7 +4932,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rpdfn_dis1",
+                    name: "rpdfndis",
                     description: Some(
                         "Dithering RPDF noise control for PLL1 Set and reset by software. This bit is used to enable or disable the injection of a dithering noise into the SSCG modulator. This dithering noise is generated using a rectangular probability density function.",
                     ),
@@ -4942,17 +4942,17 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dwnspread1",
+                    name: "spreadsel",
                     description: Some(
                         "Spread spectrum clock generator mode for PLL1 Set and reset by software to select the clock spreading mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Dwnspread"),
+                    enumm: Some("Spreadsel"),
                 },
                 Field {
-                    name: "inc_step",
+                    name: "incstep",
                     description: Some(
                         "Modulation Depth Adjustment for PLL1 Set and reset by software to adjust the modulation depth of the clock spreading generator.",
                     ),
@@ -4982,7 +4982,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "oblrstf",
                     description: Some(
-                        "Option byte loading reset flag <sup>(1)</sup> Reset by software by the RMVF bit. Set by hardware when a reset from the option byte loading occurs.",
+                        "Option byte loading reset flag Reset by software by the RMVF bit. Set by hardware when a reset from the option byte loading occurs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -4992,7 +4992,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "borrstf",
                     description: Some(
-                        "BOR reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a BOR reset occurs (pwr_bor_rst).",
+                        "BOR reset flag Reset by software by writing the RMVF bit. Set by hardware when a BOR reset occurs (pwr_bor_rst).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -5002,7 +5002,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pinrstf",
                     description: Some(
-                        "pin reset flag (NRST) <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a reset from pin occurs.",
+                        "pin reset flag (NRST) Reset by software by writing the RMVF bit. Set by hardware when a reset from pin occurs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -5012,7 +5012,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "porrstf",
                     description: Some(
-                        "POR/PDR reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a POR/PDR reset occurs.",
+                        "POR/PDR reset flag Reset by software by writing the RMVF bit. Set by hardware when a POR/PDR reset occurs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -5022,7 +5022,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sftrstf",
                     description: Some(
-                        "system reset from CPU reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when the system reset is due to CPU.The CPU can generate a system reset by writing SYSRESETREQ bit of AIRCR register of the core M7.",
+                        "system reset from CPU reset flag Reset by software by writing the RMVF bit. Set by hardware when the system reset is due to CPU.The CPU can generate a system reset by writing SYSRESETREQ bit of AIRCR register of the core M7.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -5032,7 +5032,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "iwdgrstf",
                     description: Some(
-                        "independent watchdog reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when an independent watchdog reset occurs.",
+                        "independent watchdog reset flag Reset by software by writing the RMVF bit. Set by hardware when an independent watchdog reset occurs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -5042,7 +5042,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wwdgrstf",
                     description: Some(
-                        "window watchdog reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a window watchdog reset occurs.",
+                        "window watchdog reset flag Reset by software by writing the RMVF bit. Set by hardware when a window watchdog reset occurs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -5091,14 +5091,34 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
+                    name: "Csi",
+                    description: Some("csi_ker_ck selected as ADF kernel clock."),
+                    value: 4,
+                },
+                EnumVariant {
                     name: "Hclk1",
                     description: Some("hclk1 selected as ADF kernel clock (default after reset)."),
                     value: 0,
                 },
                 EnumVariant {
+                    name: "Hsi",
+                    description: Some("hsi_ker_ck selected as ADF kernel clock."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "I2sCkin",
+                    description: Some("I2S_CKIN selected as ADF kernel clock."),
+                    value: 3,
+                },
+                EnumVariant {
                     name: "Pll2P",
                     description: Some("pll2_p_ck selected as ADF kernel clock."),
                     value: 1,
+                },
+                EnumVariant {
+                    name: "Pll3P",
+                    description: Some("pll3_p_ck selected as ADF kernel clock."),
+                    value: 2,
                 },
             ],
         },
@@ -5108,8 +5128,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Csi",
-                    description: Some("csi_ker selected as peripheral clock"),
+                    name: "CsiDiv122",
+                    description: Some("csi_ker_ck divided by 122 selected as peripheral clock"),
                     value: 2,
                 },
                 EnumVariant {
@@ -5125,29 +5145,12 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Dwnspread",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "CenterSpread",
-                    description: Some("Center-spread modulation selected (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "DownSpread",
-                    description: Some("Down-spread modulation selected."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "EthRefClkSel",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Eth",
+                    name: "EthClkFb",
                     description: Some("eth_clk_fb selected as kernel peripheral clock."),
                     value: 2,
                 },
@@ -5365,33 +5368,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "I2c1I3c1sel",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Csi",
-                    description: Some("csi_ker selected as peripheral clock"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Hsi",
-                    description: Some("hsi_ker selected as peripheral clock"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Pclk1",
-                    description: Some("rcc_pclk1 selected as peripheral clock"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pll3R",
-                    description: Some("pll3_r selected as peripheral clock"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "I2csel",
             description: None,
             bit_size: 2,
@@ -5419,7 +5395,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Lptim1sel",
+            name: "Lptim2sel",
             description: None,
             bit_size: 3,
             variants: &[
@@ -5434,8 +5410,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
-                    name: "Pclk1",
-                    description: Some("rcc_pclk1 selected as peripheral clock"),
+                    name: "Pclk4",
+                    description: Some("rcc_pclk4 selected as peripheral clock"),
                     value: 0,
                 },
                 EnumVariant {
@@ -5471,8 +5447,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
-                    name: "Pclk4",
-                    description: Some("rcc_pclk4 selected as peripheral clock"),
+                    name: "Pclk1",
+                    description: Some("rcc_pclk1 selected as peripheral clock"),
                     value: 0,
                 },
                 EnumVariant {
@@ -5630,6 +5606,11 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 4,
             variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Prescaler disabled (default after reset)"),
+                    value: 0,
+                },
                 EnumVariant {
                     name: "Div1",
                     description: Some("Divide by 1"),
@@ -6428,6 +6409,11 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 6,
             variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Prescaler disabled"),
+                    value: 0,
+                },
                 EnumVariant {
                     name: "Div1",
                     description: None,
@@ -8948,7 +8934,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
+                    name: "HseDivRtcpre",
                     description: Some("HSE oscillator clock divided by a prescaler used as RTC clock"),
                     value: 3,
                 },
@@ -9180,6 +9166,23 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Pll3Q",
                     description: Some("pll3_q selected as peripheral clock"),
                     value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Spreadsel",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "CenterSpread",
+                    description: Some("Center-spread modulation selected (default after reset)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "DownSpread",
+                    description: Some("Down-spread modulation selected."),
+                    value: 1,
                 },
             ],
         },
@@ -9456,6 +9459,11 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Pll2S",
                     description: Some("pll2_s_ck selected as kernel peripheral clock."),
                     value: 1,
+                },
+                EnumVariant {
+                    name: "Pll2T",
+                    description: Some("pll2_t_ck selected as kernel peripheral clock."),
+                    value: 2,
                 },
             ],
         },

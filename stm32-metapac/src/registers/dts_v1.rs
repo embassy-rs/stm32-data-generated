@@ -117,7 +117,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "en",
                     description: Some(
-                        "Temperature sensor 1 enable bit This bit is set and cleared by software. Note: Once enabled, the temperature sensor is active after a specific delay time. The TS1_RDY flag will be set when the sensor is ready.",
+                        "Temperature sensor 1 enable bit This bit is set and cleared by software. Note: Once enabled, the temperature sensor is active after a specific delay time. The RDY flag will be set when the sensor is ready.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -137,7 +137,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "intrig_sel",
                     description: Some(
-                        "Input trigger selection bit for temperature sensor 1 These bits are set and cleared by software. They select which input triggers a temperature measurement. Refer to Section 19.3.10: Trigger input.",
+                        "Input trigger selection bit for temperature sensor 1 These bits are set and cleared by software. They select which input triggers a temperature measurement. The trigger mapping is device-specific.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -147,7 +147,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "smp_time",
                     description: Some(
-                        "Sampling time for temperature sensor 1 These bits allow increasing the sampling time to improve measurement precision. When the PCLK clock is selected as reference clock (REFCLK_SEL = 0), the measurement will be performed at TS1_SMP_TIME period of CLK_PTAT. When the LSE is selected as reference clock (REFCLK_SEL =1), the measurement will be performed at TS1_SMP_TIME period of LSE.",
+                        "Sampling time for temperature sensor 1 These bits allow increasing the sampling time to improve measurement precision. When the PCLK clock is selected as reference clock (REFCLK_SEL = 0), the measurement will be performed at SMP_TIME period of CLK_PTAT. When the LSE is selected as reference clock (REFCLK_SEL =1), the measurement will be performed at SMP_TIME period of LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
@@ -162,12 +162,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("RefclkSel"),
                 },
                 Field {
                     name: "q_meas_opt",
                     description: Some(
-                        "Quick measurement option bit This bit is set and cleared by software. It is used to increase the measurement speed by suppressing the calibration step. It is effective only when the LSE clock is used as reference clock (REFCLK_SEL=1).",
+                        "Quick measurement option bit This bit is set and cleared by software. It is used to increase the measurement speed by suppressing the calibration step. It is effective only when the LSE clock is used as reference clock (REFCLK_SEL=1). Not available on STM32H7A3/7B3/7B0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsref_clk_div",
                     description: Some(
-                        "High speed clock division ratio These bits are set and cleared by software. They can be used to define the division ratio for the main clock in order to obtain the internal frequency lower than 1 MHz required for the calibration. They are applicable only for calibration when PCLK is selected as reference clock (REFCLK_SEL=0). ...",
+                        "High speed clock division ratio These bits are set and cleared by software. They can be used to define the division ratio for the main clock in order to obtain the internal frequency lower than 1 MHz required for the calibration. They are applicable only for calibration when PCLK is selected as reference clock (REFCLK_SEL=0). 0 or 1 = no division, N = division by N.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 7,
@@ -209,7 +209,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "citef",
                     description: Some(
-                        "Interrupt clear flag for end of measurement on temperature sensor 1 Writing 1 to this bit clears the TS1_ITEF flag in the DTS_SR register.",
+                        "Interrupt clear flag for end of measurement on temperature sensor 1 Writing 1 to this bit clears the ITEF flag in the DTS_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -219,7 +219,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "citlf",
                     description: Some(
-                        "Interrupt clear flag for low threshold on temperature sensor 1 Writing 1 to this bit clears the TS1_ITLF flag in the DTS_SR register.",
+                        "Interrupt clear flag for low threshold on temperature sensor 1 Writing 1 to this bit clears the ITLF flag in the DTS_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -229,7 +229,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cithf",
                     description: Some(
-                        "Interrupt clear flag for high threshold on temperature sensor 1 Writing this bit to 1 clears the TS1_ITHF flag in the DTS_SR register.",
+                        "Interrupt clear flag for high threshold on temperature sensor 1 Writing this bit to 1 clears the ITHF flag in the DTS_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -239,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "caitef",
                     description: Some(
-                        "Write once bit. Clear the asynchronous IT flag for End Of Measure for thermal sensor 1. Writing 1 clears the TS1_AITEF flag of the DTS_SR register.",
+                        "Write once bit. Clear the asynchronous IT flag for End Of Measure for thermal sensor 1. Writing 1 clears the AITEF flag of the DTS_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -249,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "caitlf",
                     description: Some(
-                        "Asynchronous interrupt clear flag for low threshold on temperature sensor 1 Writing 1 to this bit clears the TS1_AITLF flag in the DTS_SR register.",
+                        "Asynchronous interrupt clear flag for low threshold on temperature sensor 1 Writing 1 to this bit clears the AITLF flag in the DTS_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -259,7 +259,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "caithf",
                     description: Some(
-                        "Asynchronous interrupt clear flag for high threshold on temperature sensor 1 Writing 1 to this bit clears the TS1_AITHF flag in the DTS_SR register.",
+                        "Asynchronous interrupt clear flag for high threshold on temperature sensor 1 Writing 1 to this bit clears the AITHF flag in the DTS_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -317,7 +317,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "aitlen",
                     description: Some(
-                        "Asynchronous interrupt enable flag for low threshold on temperature sensor 1. This bit are set and cleared by software. It enables the asynchronous interrupt when the temperature is below the low threshold (only when REFCLK_SEL= 1).",
+                        "Asynchronous interrupt enable flag for low threshold on temperature sensor 1. This bit are set and cleared by software. It enables the asynchronous interrupt when the temperature is below the low threshold (only when REFCLK_SEL = 1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -327,7 +327,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "aithen",
                     description: Some(
-                        "Asynchronous interrupt enable flag on high threshold for temperature sensor 1. This bit are set and cleared by software. It enables the asynchronous interrupt when the temperature is above the high threshold (only when REFCLK_SEL= 1’’).",
+                        "Asynchronous interrupt enable flag on high threshold for temperature sensor 1. This bit are set and cleared by software. It enables the asynchronous interrupt when the temperature is above the high threshold (only when REFCLK_SEL = 1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -386,7 +386,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "ramp_coeff",
                 description: Some(
-                    "Engineering value of the ramp coefficient for the temperature sensor 1. This value is expressed in Hz/�C.",
+                    "Engineering value of the ramp coefficient for the temperature sensor 1. This value is expressed in Hz/°C.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -403,7 +403,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "itef",
                     description: Some(
-                        "Interrupt flag for end of measurement on temperature sensor 1, synchronized on PCLK. This bit is set by hardware when a temperature measure is done. It is cleared by software by writing 1 to the TS2_CITEF bit in the DTS_ICIFR register. Note: This bit is active only when the TS1_ITEFEN bit is set.",
+                        "Interrupt flag for end of measurement on temperature sensor 1, synchronized on PCLK. This bit is set by hardware when a temperature measure is done. It is cleared by software by writing 1 to the CITEF bit in the DTS_ICIFR register. Note: This bit is active only when the ITEEN bit is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -413,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "itlf",
                     description: Some(
-                        "Interrupt flag for low threshold on temperature sensor 1, synchronized on PCLK. This bit is set by hardware when the low threshold is set and reached. It is cleared by software by writing 1 to the TS1_CITLF bit in the DTS_ICIFR register. Note: This bit is active only when the TS1_ITLFEN bit is set.",
+                        "Interrupt flag for low threshold on temperature sensor 1, synchronized on PCLK. This bit is set by hardware when the low threshold is set and reached. It is cleared by software by writing 1 to the CITLF bit in the DTS_ICIFR register. Note: This bit is active only when the ITLEN bit is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -423,7 +423,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ithf",
                     description: Some(
-                        "Interrupt flag for high threshold on temperature sensor 1, synchronized on PCLK This bit is set by hardware when the high threshold is set and reached. It is cleared by software by writing 1 to the TS1_CITHF bit in the DTS_ICIFR register. Note: This bit is active only when the TS1_ITHFEN bit is set.",
+                        "Interrupt flag for high threshold on temperature sensor 1, synchronized on PCLK This bit is set by hardware when the high threshold is set and reached. It is cleared by software by writing 1 to the CITHF bit in the DTS_ICIFR register. Note: This bit is active only when the ITHEN bit is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -433,7 +433,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "aitef",
                     description: Some(
-                        "Asynchronous interrupt flag for end of measure on temperature sensor 1 This bit is set by hardware when a temperature measure is done. It is cleared by software by writing 1 to the TS1_CAITEF bit in the DTS_ICIFR register. Note: This bit is active only when the TS1_AITEFEN bit is set.",
+                        "Asynchronous interrupt flag for end of measure on temperature sensor 1 This bit is set by hardware when a temperature measure is done. It is cleared by software by writing 1 to the CAITEF bit in the DTS_ICIFR register. Note: This bit is active only when the AITEEN bit is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -443,7 +443,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "aitlf",
                     description: Some(
-                        "Asynchronous interrupt flag for low threshold on temperature sensor 1 This bit is set by hardware when the low threshold is reached. It is cleared by software by writing 1 to the TS1_CAITLF bit in the DTS_ICIFR register. Note: This bit is active only when the TS1_AITLFEN bit is set.",
+                        "Asynchronous interrupt flag for low threshold on temperature sensor 1 This bit is set by hardware when the low threshold is reached. It is cleared by software by writing 1 to the CAITLF bit in the DTS_ICIFR register. Note: This bit is active only when the AITLEN bit is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -453,7 +453,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "aithf",
                     description: Some(
-                        "Asynchronous interrupt flag for high threshold on temperature sensor 1 This bit is set by hardware when the high threshold is reached. It is cleared by software by writing 1 to the TS1_CAITHF bit in the DTS_ICIFR register. Note: This bit is active only when the TS1_AITHFEN bit is set.",
+                        "Asynchronous interrupt flag for high threshold on temperature sensor 1 This bit is set by hardware when the high threshold is reached. It is cleared by software by writing 1 to the CAITHF bit in the DTS_ICIFR register. Note: This bit is active only when the AITHEN bit is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -463,7 +463,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rdy",
                     description: Some(
-                        "Temperature sensor 1 ready flag This bit is set and reset by hardware. It indicates that a measurement is ongoing.",
+                        "Temperature sensor 1 ready flag. Set by hardware when the sensor is ready (0 = busy, a measurement is ongoing; 1 = ready).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -481,7 +481,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fmt0",
                     description: Some(
-                        "Engineering value of the frequency measured at T0 for.  temperature sensor 1 This value is expressed in 0.1 kHz.",
+                        "Engineering value of the frequency measured at T0 for temperature sensor 1. This value is expressed in 0.1 kHz.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
@@ -490,16 +490,49 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "t0",
-                    description: Some(
-                        "Engineering value of the T0 temperature for temperature sensor 1. Others: Reserved, must not be used.",
-                    ),
+                    description: Some("Engineering value of the T0 temperature for temperature sensor 1."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("T0"),
                 },
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "RefclkSel",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("Low speed reference clock (LSE)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Pclk",
+                    description: Some("High speed reference clock (PCLK)."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "T0",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "T130c",
+                    description: Some("130 °C."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "T30c",
+                    description: Some("30 °C."),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

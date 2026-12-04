@@ -1715,7 +1715,8 @@ only)"]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Smpr(pub u32);
     impl Smpr {
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 13)"]
         #[must_use]
         #[inline(always)]
         pub const fn smp(&self, n: usize) -> super::vals::SampleTime {
@@ -1724,7 +1725,8 @@ only)"]
             let val = (self.0 >> offs) & 0x07;
             super::vals::SampleTime::from_bits(val as u8)
         }
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 13)"]
         #[inline(always)]
         pub const fn set_smp(&mut self, n: usize, val: super::vals::SampleTime) {
             assert!(n < 10usize);

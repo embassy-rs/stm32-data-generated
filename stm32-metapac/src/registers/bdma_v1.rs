@@ -5,11 +5,11 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Ch",
             extends: None,
-            description: Some("Channel cluster: CCR?, CNDTR?, CPAR?, and CMAR? registers"),
+            description: Some("Channel cluster: CCR?, CNDTR?, CPAR?, CMAR? (CM0AR?) and CM1AR? registers"),
             items: &[
                 BlockItem {
                     name: "cr",
-                    description: Some("DMA channel configuration register (DMA_CCR)"),
+                    description: Some("DMA channel x configuration register (DMA_CCR)"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -20,7 +20,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ndtr",
-                    description: Some("DMA channel 1 number of data register"),
+                    description: Some("DMA channel x number of data register"),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -31,7 +31,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "par",
-                    description: Some("DMA channel 1 peripheral address register"),
+                    description: Some("DMA channel x peripheral address register"),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -42,9 +42,24 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "mar",
-                    description: Some("DMA channel 1 memory address register"),
+                    description: Some(
+                        "DMA channel x memory address register (memory 0 address register CM0AR on STM32H7 BDMA and STM32L5)",
+                    ),
                     array: None,
                     byte_offset: 0xc,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: None,
+                    }),
+                },
+                BlockItem {
+                    name: "m1ar",
+                    description: Some(
+                        "DMA channel x memory 1 address register, used in double-buffer mode (only on STM32H7 BDMA and STM32L5; reserved on other chips)",
+                    ),
+                    array: None,
+                    byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
@@ -82,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ch",
-                    description: Some("Channel cluster: CCR?, CNDTR?, CPAR?, and CMAR? registers"),
+                    description: Some("Channel cluster: CCR?, CNDTR?, CPAR?, CMAR? (CM0AR?) and CM1AR? registers"),
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 20 })),
                     byte_offset: 0x8,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -94,7 +109,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("DMA channel configuration register (DMA_CCR)"),
+            description: Some("DMA channel x configuration register (DMA_CCR)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -193,17 +208,69 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "dbm",
+                    description: Some("Double-buffer mode (only on STM32H7 BDMA and STM32L5)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ct",
+                    description: Some(
+                        "Current target memory of DMA transfer in double-buffer mode (only on STM32H7 BDMA and STM32L5)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Ct"),
+                },
+                Field {
+                    name: "secm",
+                    description: Some("Secure mode (only on STM32L5 and STM32WL5x)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ssec",
+                    description: Some("Security of the DMA transfer from the source (only on STM32L5 and STM32WL5x)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dsec",
+                    description: Some(
+                        "Security of the DMA transfer to the destination (only on STM32L5 and STM32WL5x)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "priv_",
+                    description: Some("Privileged mode (only on STM32L5 and STM32WL)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
             name: "Isr",
             extends: None,
-            description: Some("DMA interrupt status register (DMA_ISR)"),
+            description: Some("DMA interrupt status register (DMA_ISR) / interrupt flag clear register (DMA_IFCR)"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "gif",
-                    description: Some("Channel 1 Global interrupt flag"),
+                    description: Some("Channel x global interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -211,7 +278,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tcif",
-                    description: Some("Channel 1 Transfer Complete flag"),
+                    description: Some("Channel x transfer complete flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -219,7 +286,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "htif",
-                    description: Some("Channel 1 Half Transfer Complete flag"),
+                    description: Some("Channel x half transfer flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -227,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "teif",
-                    description: Some("Channel 1 Transfer Error flag"),
+                    description: Some("Channel x transfer error flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -238,19 +305,38 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ndtr",
             extends: None,
-            description: Some("DMA channel 1 number of data register"),
+            description: Some("DMA channel x number of data register"),
             bit_size: 32,
             fields: &[Field {
                 name: "ndt",
-                description: Some("Number of data to transfer"),
+                description: Some(
+                    "Number of data to transfer (bits 17:16 only on STM32L5 and STM32WL; 16-bit on other chips)",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 18,
                 array: None,
                 enumm: None,
             }],
         },
     ],
     enums: &[
+        Enum {
+            name: "Ct",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Memory0",
+                    description: Some("The current target memory is Memory 0 (addressed by MAR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Memory1",
+                    description: Some("The current target memory is Memory 1 (addressed by M1AR)"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "Dir",
             description: None,

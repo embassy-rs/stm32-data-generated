@@ -61,22 +61,22 @@ impl Flash {
     }
     #[doc = "Flash WRP area A address register"]
     #[inline(always)]
-    pub const fn wrp1ar(self) -> crate::common::Reg<regs::Wrp1ar, crate::common::R> {
+    pub const fn wrp1ar(self) -> crate::common::Reg<regs::Wrp1ar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
     #[doc = "Flash WRP area B address register"]
     #[inline(always)]
-    pub const fn wrp1br(self) -> crate::common::Reg<regs::Wrp1br, crate::common::R> {
+    pub const fn wrp1br(self) -> crate::common::Reg<regs::Wrp1br, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[doc = "Flash WRP area A address register bank 2"]
     #[inline(always)]
-    pub const fn wrp2ar(self) -> crate::common::Reg<regs::Wrp2ar, crate::common::R> {
+    pub const fn wrp2ar(self) -> crate::common::Reg<regs::Wrp2ar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
     #[doc = "Flash WRP area B address register bank 2"]
     #[inline(always)]
-    pub const fn wrp2br(self) -> crate::common::Reg<regs::Wrp2br, crate::common::R> {
+    pub const fn wrp2br(self) -> crate::common::Reg<regs::Wrp2br, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
 }
@@ -412,13 +412,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn addr_ecc(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x3fff;
+            let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
         #[doc = "ECC fail address"]
         #[inline(always)]
         pub const fn set_addr_ecc(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x3fff << 0usize)) | (((val as u32) & 0x3fff) << 0usize);
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
         #[doc = "ECC fail for Corrected ECC Error or Double ECC Error in info block"]
         #[must_use]
@@ -518,40 +518,40 @@ pub mod regs {
         pub const fn set_rdp(&mut self, val: super::vals::Rdp) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stop(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stdby(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Independent watchdog selection"]
+        #[doc = "Independent watchdog selection (0: hardware, 1: software)"]
         #[must_use]
         #[inline(always)]
-        pub const fn idwg_sw(&self) -> bool {
+        pub const fn iwdg_sw(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Independent watchdog selection"]
+        #[doc = "Independent watchdog selection (0: hardware, 1: software)"]
         #[inline(always)]
-        pub const fn set_idwg_sw(&mut self, val: bool) {
+        pub const fn set_iwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "Independent watchdog counter freeze in Stop mode"]
@@ -590,6 +590,18 @@ pub mod regs {
         pub const fn set_wwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
+        #[doc = "Empty check boot configuration, selects the bank subject to empty check upon boot (0: bank 1, 1: bank 2). Dual-bank devices only"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn n_swap_bank(&self) -> bool {
+            let val = (self.0 >> 20usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Empty check boot configuration, selects the bank subject to empty check upon boot (0: bank 1, 1: bank 2). Dual-bank devices only"]
+        #[inline(always)]
+        pub const fn set_n_swap_bank(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        }
         #[doc = "Dual bank operation"]
         #[must_use]
         #[inline(always)]
@@ -602,26 +614,26 @@ pub mod regs {
         pub const fn set_dual_bank(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "SRAM parity check control"]
+        #[doc = "SRAM parity check disable (0: parity check enabled, 1: disabled)"]
         #[must_use]
         #[inline(always)]
         pub const fn ram_parity_check(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM parity check control"]
+        #[doc = "SRAM parity check disable (0: parity check enabled, 1: disabled)"]
         #[inline(always)]
         pub const fn set_ram_parity_check(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "nBOOT_SEL"]
+        #[doc = "BOOT0 signal source selection (0: BOOT0 pin, 1: nBOOT0 option bit)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_boot_sel(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "nBOOT_SEL"]
+        #[doc = "BOOT0 signal source selection (0: BOOT0 pin, 1: nBOOT0 option bit)"]
         #[inline(always)]
         pub const fn set_n_boot_sel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
@@ -664,10 +676,11 @@ pub mod regs {
                 .field("rdp", &self.rdp())
                 .field("n_rst_stop", &self.n_rst_stop())
                 .field("n_rst_stdby", &self.n_rst_stdby())
-                .field("idwg_sw", &self.idwg_sw())
+                .field("iwdg_sw", &self.iwdg_sw())
                 .field("iwdg_stop", &self.iwdg_stop())
                 .field("iwdg_stdby", &self.iwdg_stdby())
                 .field("wwdg_sw", &self.wwdg_sw())
+                .field("n_swap_bank", &self.n_swap_bank())
                 .field("dual_bank", &self.dual_bank())
                 .field("ram_parity_check", &self.ram_parity_check())
                 .field("n_boot_sel", &self.n_boot_sel())
@@ -681,14 +694,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optr {{ rdp: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, idwg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, dual_bank: {=bool:?}, ram_parity_check: {=bool:?}, n_boot_sel: {=bool:?}, n_boot1: {=bool:?}, n_boot0: {=bool:?} }}",
+                "Optr {{ rdp: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, iwdg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, n_swap_bank: {=bool:?}, dual_bank: {=bool:?}, ram_parity_check: {=bool:?}, n_boot_sel: {=bool:?}, n_boot1: {=bool:?}, n_boot0: {=bool:?} }}",
                 self.rdp(),
                 self.n_rst_stop(),
                 self.n_rst_stdby(),
-                self.idwg_sw(),
+                self.iwdg_sw(),
                 self.iwdg_stop(),
                 self.iwdg_stdby(),
                 self.wwdg_sw(),
+                self.n_swap_bank(),
                 self.dual_bank(),
                 self.ram_parity_check(),
                 self.n_boot_sel(),

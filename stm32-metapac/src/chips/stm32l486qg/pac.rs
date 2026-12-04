@@ -467,7 +467,7 @@ pub use cortex_m_rt::interrupt;
 pub mod adc;
 #[path = "../../peripherals/adccommon_v3.rs"]
 pub mod adccommon;
-#[path = "../../peripherals/aes_v1.rs"]
+#[path = "../../peripherals/aes_f7.rs"]
 pub mod aes;
 #[path = "../../peripherals/bdma_v2.rs"]
 pub mod bdma;

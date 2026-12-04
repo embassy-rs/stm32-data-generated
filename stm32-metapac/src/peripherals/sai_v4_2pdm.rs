@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Cluster CH%s, containing ?CR1, ?CR2, ?FRCR, ?SLOTR, ?IM, ?SR, ?CLRFR, ?DR"]
+#[doc = "Audio sub-block (A or B)"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Ch {
     ptr: *mut u8,
@@ -29,17 +29,17 @@ impl Ch {
     pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "This register has no meaning in AC97 and SPDIF audio protocol"]
+    #[doc = "Frame configuration register"]
     #[inline(always)]
     pub const fn frcr(self) -> crate::common::Reg<regs::Frcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "This register has no meaning in AC97 and SPDIF audio protocol"]
+    #[doc = "Slot register"]
     #[inline(always)]
     pub const fn slotr(self) -> crate::common::Reg<regs::Slotr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "Interrupt mask register 2"]
+    #[doc = "Interrupt mask register"]
     #[inline(always)]
     pub const fn im(self) -> crate::common::Reg<regs::Im, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
@@ -76,12 +76,12 @@ impl Sai {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Global configuration register"]
+    #[doc = "Global configuration register. Not present on STM32WB, WBA, G4 and U3 (single-SAI parts, offset 0x00 is reserved)"]
     #[inline(always)]
     pub const fn gcr(self) -> crate::common::Reg<regs::Gcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Cluster CH%s, containing ?CR1, ?CR2, ?FRCR, ?SLOTR, ?IM, ?SR, ?CLRFR, ?DR"]
+    #[doc = "Audio sub-block (A or B)"]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 2usize);
@@ -116,14 +116,14 @@ pub mod regs {
         pub const fn set_covrudr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0."]
+        #[doc = "Clear mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0."]
         #[must_use]
         #[inline(always)]
         pub const fn cmutedet(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0."]
+        #[doc = "Clear mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0."]
         #[inline(always)]
         pub const fn set_cmutedet(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -218,14 +218,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr1(pub u32);
     impl Cr1 {
-        #[doc = "SAIx audio block mode immediately"]
+        #[doc = "Audio block mode"]
         #[must_use]
         #[inline(always)]
         pub const fn mode(&self) -> super::vals::Mode {
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::Mode::from_bits(val as u8)
         }
-        #[doc = "SAIx audio block mode immediately"]
+        #[doc = "Audio block mode"]
         #[inline(always)]
         pub const fn set_mode(&mut self, val: super::vals::Mode) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
@@ -344,50 +344,50 @@ bits must be configured before setting DMAEN to avoid a DMA request in receiver 
         pub const fn set_dmaen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "No fixed divider between MCLK and FS"]
+        #[doc = "No fixed divider between MCLK and FS. 0: the ratio between MCLK and FS is fixed to 256 or 512 (OSR). 1: the ratio depends on FRL. On STM32L4+ and STM32H742/743/750/753 the reference manual calls this bit NOMCK: 0: master clock generator enabled, 1: master clock generator disabled (MCKDIV can still be used to generate the bit clock)."]
         #[must_use]
         #[inline(always)]
         pub const fn nodiv(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "No fixed divider between MCLK and FS"]
+        #[doc = "No fixed divider between MCLK and FS. 0: the ratio between MCLK and FS is fixed to 256 or 512 (OSR). 1: the ratio depends on FRL. On STM32L4+ and STM32H742/743/750/753 the reference manual calls this bit NOMCK: 0: master clock generator enabled, 1: master clock generator disabled (MCKDIV can still be used to generate the bit clock)."]
         #[inline(always)]
         pub const fn set_nodiv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "Master clock divider. These bits are set and cleared by software. These bits are meaningless when the audio block operates in slave mode. They have to be configured when the audio block is disabled. Others: the master clock frequency is calculated accordingly to the following formula:"]
+        #[doc = "Master clock divider. These bits are set and cleared by software. These bits are meaningless when the audio block operates in slave mode. They have to be configured when the audio block is disabled. 000000: divides by 1 the kernel clock input (sai_x_ker_ck). Others: MCLK = sai_x_ker_ck / MCKDIV (MCKDIV = 0 gives the same result as MCKDIV = 1)."]
         #[must_use]
         #[inline(always)]
         pub const fn mckdiv(&self) -> super::vals::Mckdiv {
             let val = (self.0 >> 20usize) & 0x3f;
             super::vals::Mckdiv::from_bits(val as u8)
         }
-        #[doc = "Master clock divider. These bits are set and cleared by software. These bits are meaningless when the audio block operates in slave mode. They have to be configured when the audio block is disabled. Others: the master clock frequency is calculated accordingly to the following formula:"]
+        #[doc = "Master clock divider. These bits are set and cleared by software. These bits are meaningless when the audio block operates in slave mode. They have to be configured when the audio block is disabled. 000000: divides by 1 the kernel clock input (sai_x_ker_ck). Others: MCLK = sai_x_ker_ck / MCKDIV (MCKDIV = 0 gives the same result as MCKDIV = 1)."]
         #[inline(always)]
         pub const fn set_mckdiv(&mut self, val: super::vals::Mckdiv) {
             self.0 = (self.0 & !(0x3f << 20usize)) | (((val.to_bits() as u32) & 0x3f) << 20usize);
         }
-        #[doc = "Oversampling ratio for master clock"]
+        #[doc = "Oversampling ratio for master clock. Only used when NODIV = 0"]
         #[must_use]
         #[inline(always)]
         pub const fn osr(&self) -> super::vals::Osr {
             let val = (self.0 >> 26usize) & 0x01;
             super::vals::Osr::from_bits(val as u8)
         }
-        #[doc = "Oversampling ratio for master clock"]
+        #[doc = "Oversampling ratio for master clock. Only used when NODIV = 0"]
         #[inline(always)]
         pub const fn set_osr(&mut self, val: super::vals::Osr) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val.to_bits() as u32) & 0x01) << 26usize);
         }
-        #[doc = "Master clock generation enable"]
+        #[doc = "Master clock generation enable. 0: the master clock is not generated. 1: the master clock is generated independently of SAIEN. Not available on STM32L4+ (reserved); reserved in RM0433 for STM32H742/743/750/753 (the CMSIS headers define it)."]
         #[must_use]
         #[inline(always)]
         pub const fn mcken(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "Master clock generation enable"]
+        #[doc = "Master clock generation enable. 0: the master clock is not generated. 1: the master clock is generated independently of SAIEN. Not available on STM32L4+ (reserved); reserved in RM0433 for STM32H742/743/750/753 (the CMSIS headers define it)."]
         #[inline(always)]
         pub const fn set_mcken(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
@@ -520,26 +520,26 @@ bits must be configured before setting DMAEN to avoid a DMA request in receiver 
         pub const fn set_mutecnt(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 7usize)) | (((val as u32) & 0x3f) << 7usize);
         }
-        #[doc = "Complement bit. This bit is set and cleared by software. It defines the type of complement to be used for companding mode Note: This bit has effect only when the companding mode is -Law algorithm or A-Law algorithm."]
+        #[doc = "Complement bit. This bit is set and cleared by software. It defines the type of complement to be used for companding mode Note: This bit has effect only when the companding mode is μ-Law algorithm or A-Law algorithm."]
         #[must_use]
         #[inline(always)]
         pub const fn cpl(&self) -> super::vals::Cpl {
             let val = (self.0 >> 13usize) & 0x01;
             super::vals::Cpl::from_bits(val as u8)
         }
-        #[doc = "Complement bit. This bit is set and cleared by software. It defines the type of complement to be used for companding mode Note: This bit has effect only when the companding mode is -Law algorithm or A-Law algorithm."]
+        #[doc = "Complement bit. This bit is set and cleared by software. It defines the type of complement to be used for companding mode Note: This bit has effect only when the companding mode is μ-Law algorithm or A-Law algorithm."]
         #[inline(always)]
         pub const fn set_cpl(&mut self, val: super::vals::Cpl) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
         }
-        #[doc = "Companding mode. These bits are set and cleared by software. The -Law and the A-Law log are a part of the CCITT G.711 recommendation, the type of complement that will be used depends on CPL bit. The data expansion or data compression are determined by the state of bit MODE\\[0\\]. The data compression is applied if the audio block is configured as a transmitter. The data expansion is automatically applied when the audio block is configured as a receiver. Refer to Section: Companding mode for more details. Note: Companding mode is applicable only when TDM is selected."]
+        #[doc = "Companding mode. These bits are set and cleared by software. The μ-Law and the A-Law log are a part of the CCITT G.711 recommendation, the type of complement that will be used depends on CPL bit. The data expansion or data compression are determined by the state of bit MODE\\[0\\]. The data compression is applied if the audio block is configured as a transmitter. The data expansion is automatically applied when the audio block is configured as a receiver. Refer to Section: Companding mode for more details. Note: Companding mode is applicable only when TDM is selected."]
         #[must_use]
         #[inline(always)]
         pub const fn comp(&self) -> super::vals::Comp {
             let val = (self.0 >> 14usize) & 0x03;
             super::vals::Comp::from_bits(val as u8)
         }
-        #[doc = "Companding mode. These bits are set and cleared by software. The -Law and the A-Law log are a part of the CCITT G.711 recommendation, the type of complement that will be used depends on CPL bit. The data expansion or data compression are determined by the state of bit MODE\\[0\\]. The data compression is applied if the audio block is configured as a transmitter. The data expansion is automatically applied when the audio block is configured as a receiver. Refer to Section: Companding mode for more details. Note: Companding mode is applicable only when TDM is selected."]
+        #[doc = "Companding mode. These bits are set and cleared by software. The μ-Law and the A-Law log are a part of the CCITT G.711 recommendation, the type of complement that will be used depends on CPL bit. The data expansion or data compression are determined by the state of bit MODE\\[0\\]. The data compression is applied if the audio block is configured as a transmitter. The data expansion is automatically applied when the audio block is configured as a receiver. Refer to Section: Companding mode for more details. Note: Companding mode is applicable only when TDM is selected."]
         #[inline(always)]
         pub const fn set_comp(&mut self, val: super::vals::Comp) {
             self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
@@ -619,7 +619,7 @@ bits must be configured before setting DMAEN to avoid a DMA request in receiver 
             defmt::write!(f, "Dr {{ data: {=u32:?} }}", self.data())
         }
     }
-    #[doc = "This register has no meaning in AC97 and SPDIF audio protocol"]
+    #[doc = "Frame configuration register. Not used in AC'97 and SPDIF audio protocols"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Frcr(pub u32);
@@ -730,29 +730,29 @@ of SAI_xSLOTR register (NBSLOT\\[3:0\\]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Gcr(pub u32);
     impl Gcr {
-        #[doc = "Synchronization inputs"]
+        #[doc = "Synchronization inputs. Selects which external SAI the audio sub-blocks configured with SYNCEN = External synchronize with; the encoding depends on the SAI instance (see the \"External synchronization selection\" table in the reference manual)"]
         #[must_use]
         #[inline(always)]
         pub const fn syncin(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x03;
             val as u8
         }
-        #[doc = "Synchronization inputs"]
+        #[doc = "Synchronization inputs. Selects which external SAI the audio sub-blocks configured with SYNCEN = External synchronize with; the encoding depends on the SAI instance (see the \"External synchronization selection\" table in the reference manual)"]
         #[inline(always)]
         pub const fn set_syncin(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
         }
-        #[doc = "Synchronization outputs These bits are set and cleared by software."]
+        #[doc = "Synchronization outputs. These bits are set and cleared by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn syncout(&self) -> u8 {
+        pub const fn syncout(&self) -> super::vals::Syncout {
             let val = (self.0 >> 4usize) & 0x03;
-            val as u8
+            super::vals::Syncout::from_bits(val as u8)
         }
-        #[doc = "Synchronization outputs These bits are set and cleared by software."]
+        #[doc = "Synchronization outputs. These bits are set and cleared by software."]
         #[inline(always)]
-        pub const fn set_syncout(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_syncout(&mut self, val: super::vals::Syncout) {
+            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
     }
     impl Default for Gcr {
@@ -775,13 +775,13 @@ of SAI_xSLOTR register (NBSLOT\\[3:0\\]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Gcr {{ syncin: {=u8:?}, syncout: {=u8:?} }}",
+                "Gcr {{ syncin: {=u8:?}, syncout: {:?} }}",
                 self.syncin(),
                 self.syncout()
             )
         }
     }
-    #[doc = "Interrupt mask register 2"]
+    #[doc = "Interrupt mask register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Im(pub u32);
@@ -928,19 +928,24 @@ bits and the audio block is operates as a receiver."]
         pub const fn set_pdmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Number of microphones"]
+        #[doc = "Number of microphones. Only the D\\[3:1\\]
+data lines (D\\[2:1\\]
+on STM32WBA2/WBA5) are available, which limits the usable microphone count"]
         #[must_use]
         #[inline(always)]
         pub const fn micnbr(&self) -> super::vals::Micnbr {
             let val = (self.0 >> 4usize) & 0x03;
             super::vals::Micnbr::from_bits(val as u8)
         }
-        #[doc = "Number of microphones"]
+        #[doc = "Number of microphones. Only the D\\[3:1\\]
+data lines (D\\[2:1\\]
+on STM32WBA2/WBA5) are available, which limits the usable microphone count"]
         #[inline(always)]
         pub const fn set_micnbr(&mut self, val: super::vals::Micnbr) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "Clock enable of bitstream clock number 1"]
+        #[doc = "Clock enable of bitstream clock n+1 (CKENn+1). Only CK\\[2:1\\]
+are available on all chips; some reference manuals also define CKEN3/CKEN4 (bits 10, 11) but there are no pins for them"]
         #[must_use]
         #[inline(always)]
         pub const fn cken(&self, n: usize) -> bool {
@@ -949,7 +954,8 @@ bits and the audio block is operates as a receiver."]
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clock enable of bitstream clock number 1"]
+        #[doc = "Clock enable of bitstream clock n+1 (CKENn+1). Only CK\\[2:1\\]
+are available on all chips; some reference manuals also define CKEN3/CKEN4 (bits 10, 11) but there are no pins for them"]
         #[inline(always)]
         pub const fn set_cken(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -992,7 +998,7 @@ bits and the audio block is operates as a receiver."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pdmdly(pub u32);
     impl Pdmdly {
-        #[doc = "Delay line adjust for first microphone of pair 1"]
+        #[doc = "Delay line adjust for first microphone of pair n+1"]
         #[must_use]
         #[inline(always)]
         pub const fn dlyml(&self, n: usize) -> u8 {
@@ -1001,14 +1007,14 @@ bits and the audio block is operates as a receiver."]
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "Delay line adjust for first microphone of pair 1"]
+        #[doc = "Delay line adjust for first microphone of pair n+1"]
         #[inline(always)]
         pub const fn set_dlyml(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
             let offs = 0usize + n * 8usize;
             self.0 = (self.0 & !(0x07 << offs)) | (((val as u32) & 0x07) << offs);
         }
-        #[doc = "Delay line adjust for second microphone of pair 1"]
+        #[doc = "Delay line adjust for second microphone of pair n+1"]
         #[must_use]
         #[inline(always)]
         pub const fn dlymr(&self, n: usize) -> u8 {
@@ -1017,7 +1023,7 @@ bits and the audio block is operates as a receiver."]
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "Delay line adjust for second microphone of pair 1"]
+        #[doc = "Delay line adjust for second microphone of pair n+1"]
         #[inline(always)]
         pub const fn set_dlymr(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -1063,7 +1069,7 @@ bits and the audio block is operates as a receiver."]
             )
         }
     }
-    #[doc = "This register has no meaning in AC97 and SPDIF audio protocol"]
+    #[doc = "Slot register. Not used in AC'97 and SPDIF audio protocols"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Slotr(pub u32);
@@ -1107,14 +1113,14 @@ bits and the audio block is operates as a receiver."]
         #[doc = "Slot enable. These bits are set and cleared by software. Each SLOTEN bit corresponds to a slot position from 0 to 15 (maximum 16 slots). The slot must be enabled when the audio block is disabled. They are ignored in AC97 or SPDIF mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn sloten(&self) -> super::vals::Sloten {
+        pub const fn sloten(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
-            super::vals::Sloten::from_bits(val as u16)
+            val as u16
         }
         #[doc = "Slot enable. These bits are set and cleared by software. Each SLOTEN bit corresponds to a slot position from 0 to 15 (maximum 16 slots). The slot must be enabled when the audio block is disabled. They are ignored in AC97 or SPDIF mode."]
         #[inline(always)]
-        pub const fn set_sloten(&mut self, val: super::vals::Sloten) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val.to_bits() as u32) & 0xffff) << 16usize);
+        pub const fn set_sloten(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
         }
     }
     impl Default for Slotr {
@@ -1139,7 +1145,7 @@ bits and the audio block is operates as a receiver."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Slotr {{ fboff: {=u8:?}, slotsz: {:?}, nbslot: {=u8:?}, sloten: {:?} }}",
+                "Slotr {{ fboff: {=u8:?}, slotsz: {:?}, nbslot: {=u8:?}, sloten: {=u16:?} }}",
                 self.fboff(),
                 self.slotsz(),
                 self.nbslot(),
@@ -1180,15 +1186,15 @@ bits and the audio block is operates as a receiver."]
 = 0) and NODIV = 0. It can generate an interrupt if WCKCFGIE bit is set in SAI_xIM register. This flag is cleared when the software sets CWCKCFG bit in SAI_xCLRFR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn wckcfg(&self) -> super::vals::Wckcfg {
+        pub const fn wckcfg(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Wckcfg::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Wrong clock configuration flag. This bit is read only. This bit is used only when the audio block operates in master mode (MODE\\[1\\]
 = 0) and NODIV = 0. It can generate an interrupt if WCKCFGIE bit is set in SAI_xIM register. This flag is cleared when the software sets CWCKCFG bit in SAI_xCLRFR register."]
         #[inline(always)]
-        pub const fn set_wckcfg(&mut self, val: super::vals::Wckcfg) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_wckcfg(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "FIFO request. This bit is read only. The request depends on the audio block configuration: If the block is configured in transmission mode, the FIFO request is related to a write request operation in the SAI_xDR. If the block configured in reception, the FIFO request related to a read request operation from the SAI_xDR. This flag can generate an interrupt if FREQIE bit is set in SAI_xIM register."]
         #[must_use]
@@ -1205,14 +1211,14 @@ bits and the audio block is operates as a receiver."]
         #[doc = "Codec not ready. This bit is read only. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register and configured in receiver mode. It can generate an interrupt if CNRDYIE bit is set in SAI_xIM register. This flag is cleared when the software sets CCNRDY bit in SAI_xCLRFR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn cnrdy(&self) -> super::vals::Cnrdy {
+        pub const fn cnrdy(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Cnrdy::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Codec not ready. This bit is read only. This bit is used only when the AC97 audio protocol is selected in the SAI_xCR1 register and configured in receiver mode. It can generate an interrupt if CNRDYIE bit is set in SAI_xIM register. This flag is cleared when the software sets CCNRDY bit in SAI_xCLRFR register."]
         #[inline(always)]
-        pub const fn set_cnrdy(&mut self, val: super::vals::Cnrdy) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_cnrdy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Anticipated frame synchronization detection. This bit is read only. This flag can be set only if the audio block is configured in slave mode. It is not used in AC97or SPDIF mode. It can generate an interrupt if AFSDETIE bit is set in SAI_xIM register. This flag is cleared when the software sets CAFSDET bit in SAI_xCLRFR register."]
         #[must_use]
@@ -1238,14 +1244,14 @@ bits and the audio block is operates as a receiver."]
         pub const fn set_lfsdet(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "FIFO level threshold. This bit is read only. The FIFO level threshold flag is managed only by hardware and its setting depends on SAI block configuration (transmitter or receiver mode). If the SAI block is configured as transmitter: If SAI block is configured as receiver:"]
+        #[doc = "FIFO level threshold. This bit is read only. The FIFO level threshold flag is managed only by hardware and its setting depends on SAI block configuration (transmitter or receiver mode)."]
         #[must_use]
         #[inline(always)]
         pub const fn flvl(&self) -> super::vals::Flvl {
             let val = (self.0 >> 16usize) & 0x07;
             super::vals::Flvl::from_bits(val as u8)
         }
-        #[doc = "FIFO level threshold. This bit is read only. The FIFO level threshold flag is managed only by hardware and its setting depends on SAI block configuration (transmitter or receiver mode). If the SAI block is configured as transmitter: If SAI block is configured as receiver:"]
+        #[doc = "FIFO level threshold. This bit is read only. The FIFO level threshold flag is managed only by hardware and its setting depends on SAI block configuration (transmitter or receiver mode)."]
         #[inline(always)]
         pub const fn set_flvl(&mut self, val: super::vals::Flvl) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
@@ -1277,7 +1283,7 @@ bits and the audio block is operates as a receiver."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ ovrudr: {=bool:?}, mutedet: {=bool:?}, wckcfg: {:?}, freq: {=bool:?}, cnrdy: {:?}, afsdet: {=bool:?}, lfsdet: {=bool:?}, flvl: {:?} }}",
+                "Sr {{ ovrudr: {=bool:?}, mutedet: {=bool:?}, wckcfg: {=bool:?}, freq: {=bool:?}, cnrdy: {=bool:?}, afsdet: {=bool:?}, lfsdet: {=bool:?}, flvl: {:?} }}",
                 self.ovrudr(),
                 self.mutedet(),
                 self.wckcfg(),
@@ -1321,38 +1327,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Ckstr) -> u8 {
             Ckstr::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cnrdy {
-        #[doc = "External AC'97 Codec is ready"]
-        Ready = 0x0,
-        #[doc = "External AC'97 Codec is not ready"]
-        NotReady = 0x01,
-    }
-    impl Cnrdy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cnrdy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cnrdy {
-        #[inline(always)]
-        fn from(val: u8) -> Cnrdy {
-            Cnrdy::from_bits(val)
-        }
-    }
-    impl From<Cnrdy> for u8 {
-        #[inline(always)]
-        fn from(val: Cnrdy) -> u8 {
-            Cnrdy::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1648,8 +1622,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mckdiv {
-        _RESERVED_0 = 0x0,
-        Div1 = 0x01,
+        #[doc = "Divide by 1 (reset value)"]
+        Div1 = 0x0,
+        _RESERVED_1 = 0x01,
         Div2 = 0x02,
         Div3 = 0x03,
         Div4 = 0x04,
@@ -1741,13 +1716,13 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Micnbr {
         #[doc = "Configuration with 2 microphones"]
-        _2mics = 0x0,
+        Mics2 = 0x0,
         #[doc = "Configuration with 4 microphones"]
-        _4mics = 0x01,
+        Mics4 = 0x01,
         #[doc = "Configuration with 6 microphones"]
-        _6mics = 0x02,
+        Mics6 = 0x02,
         #[doc = "Configuration with 8 microphones"]
-        _8mics = 0x03,
+        Mics8 = 0x03,
     }
     impl Micnbr {
         #[inline(always)]
@@ -1876,10 +1851,10 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Osr {
-        #[doc = "Master clock frequency = Fless thansub FSless than/sub x 256"]
-        LessThan256 = 0x0,
-        #[doc = "Master clock frequency = Fless thansub FSless than/sub x 512"]
-        LessThan512 = 0x01,
+        #[doc = "Master clock frequency = FS x 256"]
+        Mul256 = 0x0,
+        #[doc = "Master clock frequency = FS x 512"]
+        Mul512 = 0x01,
     }
     impl Osr {
         #[inline(always)]
@@ -1970,55 +1945,6 @@ pub mod vals {
             Prtcfg::to_bits(val)
         }
     }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Sloten(u16);
-    impl Sloten {
-        #[doc = "Inactive slot"]
-        pub const Inactive: Self = Self(0x0);
-        #[doc = "Active slot"]
-        pub const Active: Self = Self(0x01);
-    }
-    impl Sloten {
-        pub const fn from_bits(val: u16) -> Sloten {
-            Self(val & 0xffff)
-        }
-        pub const fn to_bits(self) -> u16 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Sloten {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Inactive"),
-                0x01 => f.write_str("Active"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Sloten {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Inactive"),
-                0x01 => defmt::write!(f, "Active"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u16> for Sloten {
-        #[inline(always)]
-        fn from(val: u16) -> Sloten {
-            Sloten::from_bits(val)
-        }
-    }
-    impl From<Sloten> for u16 {
-        #[inline(always)]
-        fn from(val: Sloten) -> u16 {
-            Sloten::to_bits(val)
-        }
-    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -2064,7 +1990,7 @@ in the SAI_xCR1 register)"]
         Asynchronous = 0x0,
         #[doc = "audio sub-block is synchronous with the other internal audio sub-block. In this case, the audio sub-block must be configured in slave mode"]
         Internal = 0x01,
-        #[doc = "audio sub-block is synchronous with an external SAI embedded peripheral. In this case the audio sub-block should be configured in Slave mode"]
+        #[doc = "audio sub-block is synchronous with an external SAI embedded peripheral. In this case the audio sub-block should be configured in Slave mode. Reserved on STM32WB, WBA, G4 and U3"]
         External = 0x02,
         _RESERVED_3 = 0x03,
     }
@@ -2094,32 +2020,36 @@ in the SAI_xCR1 register)"]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wckcfg {
-        #[doc = "Clock configuration is correct"]
-        Correct = 0x0,
-        #[doc = "Clock configuration does not respect the rule concerning the frame length specification"]
-        Wrong = 0x01,
+    pub enum Syncout {
+        #[doc = "No synchronization output signals. SYNCOUT\\[1:0\\]
+must be configured as \"No synchronization output signals\" when the audio block is configured as SPDIF"]
+        Disable = 0x0,
+        #[doc = "Block A used for further synchronization for other SAI"]
+        BlockA = 0x01,
+        #[doc = "Block B used for further synchronization for other SAI"]
+        BlockB = 0x02,
+        _RESERVED_3 = 0x03,
     }
-    impl Wckcfg {
+    impl Syncout {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wckcfg {
-            unsafe { core::mem::transmute(val & 0x01) }
+        pub const fn from_bits(val: u8) -> Syncout {
+            unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Wckcfg {
+    impl From<u8> for Syncout {
         #[inline(always)]
-        fn from(val: u8) -> Wckcfg {
-            Wckcfg::from_bits(val)
+        fn from(val: u8) -> Syncout {
+            Syncout::from_bits(val)
         }
     }
-    impl From<Wckcfg> for u8 {
+    impl From<Syncout> for u8 {
         #[inline(always)]
-        fn from(val: Wckcfg) -> u8 {
-            Wckcfg::to_bits(val)
+        fn from(val: Syncout) -> u8 {
+            Syncout::to_bits(val)
         }
     }
 }

@@ -19,19 +19,19 @@ impl Pwr {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "power control register"]
+    #[doc = "power control register (PWR_CR)"]
     #[inline(always)]
     pub const fn cr1(self) -> crate::common::Reg<regs::Cr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "power control/status register"]
+    #[doc = "power control/status register (PWR_CSR)"]
     #[inline(always)]
     pub const fn csr1(self) -> crate::common::Reg<regs::Csr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "power control register"]
+    #[doc = "power control register (PWR_CR)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr1(pub u32);
@@ -99,14 +99,14 @@ pub mod regs {
         #[doc = "PVD level selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn pls(&self) -> u8 {
+        pub const fn pls(&self) -> super::vals::Pls {
             let val = (self.0 >> 5usize) & 0x07;
-            val as u8
+            super::vals::Pls::from_bits(val as u8)
         }
         #[doc = "PVD level selection"]
         #[inline(always)]
-        pub const fn set_pls(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 5usize)) | (((val as u32) & 0x07) << 5usize);
+        pub const fn set_pls(&mut self, val: super::vals::Pls) {
+            self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
         }
         #[doc = "Disable backup domain write protection"]
         #[must_use]
@@ -132,38 +132,38 @@ pub mod regs {
         pub const fn set_fpds(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Low-Power Regulator Low Voltage in deepsleep"]
+        #[doc = "Low-power regulator Low Voltage in Deep Sleep (STM32F401/F410/F411/F412/F413/F423). On STM32F42x/F43x/F446/F469/F479 this bit is LPUDS, Low-power regulator in deepsleep under-drive mode."]
         #[must_use]
         #[inline(always)]
         pub const fn lplvds(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Low-Power Regulator Low Voltage in deepsleep"]
+        #[doc = "Low-power regulator Low Voltage in Deep Sleep (STM32F401/F410/F411/F412/F413/F423). On STM32F42x/F43x/F446/F469/F479 this bit is LPUDS, Low-power regulator in deepsleep under-drive mode."]
         #[inline(always)]
         pub const fn set_lplvds(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Main regulator low voltage in deepsleep mode"]
+        #[doc = "Main regulator Low Voltage in Deep Sleep (STM32F401/F410/F411/F412/F413/F423). On STM32F42x/F43x/F446/F469/F479 this bit is MRUDS, Main regulator in deepsleep under-drive mode."]
         #[must_use]
         #[inline(always)]
         pub const fn mrlvds(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Main regulator low voltage in deepsleep mode"]
+        #[doc = "Main regulator Low Voltage in Deep Sleep (STM32F401/F410/F411/F412/F413/F423). On STM32F42x/F43x/F446/F469/F479 this bit is MRUDS, Main regulator in deepsleep under-drive mode."]
         #[inline(always)]
         pub const fn set_mrlvds(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "ADCDC1"]
+        #[doc = "ADC DC-coupling improvement, refer to AN4073. Can only be set at 2.7 to 3.6 V supply with the prefetch off."]
         #[must_use]
         #[inline(always)]
         pub const fn adcdc1(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "ADCDC1"]
+        #[doc = "ADC DC-coupling improvement, refer to AN4073. Can only be set at 2.7 to 3.6 V supply with the prefetch off."]
         #[inline(always)]
         pub const fn set_adcdc1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
@@ -180,68 +180,62 @@ pub mod regs {
         pub const fn set_vos(&mut self, val: super::vals::Vos) {
             self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
-        #[doc = "Over-drive enable (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive enable (STM32F42x/F43x/F446/F469/F479 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn oden(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Over-drive enable (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive enable (STM32F42x/F43x/F446/F469/F479 only)"]
         #[inline(always)]
         pub const fn set_oden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Over-drive switching enabled (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive switching enabled (STM32F42x/F43x/F446/F469/F479 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn odswen(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Over-drive switching enabled (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive switching enabled (STM32F42x/F43x/F446/F469/F479 only)"]
         #[inline(always)]
         pub const fn set_odswen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Under-drive enable in stop mode (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Under-drive enable in stop mode (STM32F42x/F43x/F446/F469/F479 only)"]
         #[must_use]
         #[inline(always)]
-        pub const fn uden(&self) -> u8 {
+        pub const fn uden(&self) -> super::vals::Uden {
             let val = (self.0 >> 18usize) & 0x03;
-            val as u8
+            super::vals::Uden::from_bits(val as u8)
         }
-        #[doc = "Under-drive enable in stop mode (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Under-drive enable in stop mode (STM32F42x/F43x/F446/F469/F479 only)"]
         #[inline(always)]
-        pub const fn set_uden(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
+        pub const fn set_uden(&mut self, val: super::vals::Uden) {
+            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
-        #[doc = "Flash Memory Stop while System Run"]
+        #[doc = "Flash Memory Stop while System Run (STM32F410/F411/F412/F413/F423/F446 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn fmssr(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash Memory Stop while System Run"]
+        #[doc = "Flash Memory Stop while System Run (STM32F410/F411/F412/F413/F423/F446 only)"]
         #[inline(always)]
         pub const fn set_fmssr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Flash Interface Stop while System Run"]
+        #[doc = "Flash Interface Stop while System Run (STM32F410/F411/F412/F413/F423/F446 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn fissr(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash Interface Stop while System Run"]
+        #[doc = "Flash Interface Stop while System Run (STM32F410/F411/F412/F413/F423/F446 only)"]
         #[inline(always)]
         pub const fn set_fissr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
@@ -282,7 +276,7 @@ ONLY)"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpds: {=bool:?}, pdds: {:?}, cwuf: {=bool:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {=u8:?}, dbp: {=bool:?}, fpds: {=bool:?}, lplvds: {=bool:?}, mrlvds: {=bool:?}, adcdc1: {=bool:?}, vos: {:?}, oden: {=bool:?}, odswen: {=bool:?}, uden: {=u8:?}, fmssr: {=bool:?}, fissr: {=bool:?} }}",
+                "Cr1 {{ lpds: {=bool:?}, pdds: {:?}, cwuf: {=bool:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, fpds: {=bool:?}, lplvds: {=bool:?}, mrlvds: {=bool:?}, adcdc1: {=bool:?}, vos: {:?}, oden: {=bool:?}, odswen: {=bool:?}, uden: {:?}, fmssr: {=bool:?}, fissr: {=bool:?} }}",
                 self.lpds(),
                 self.pdds(),
                 self.cwuf(),
@@ -303,7 +297,7 @@ ONLY)"]
             )
         }
     }
-    #[doc = "power control/status register"]
+    #[doc = "power control/status register (PWR_CSR)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Csr1(pub u32);
@@ -356,29 +350,21 @@ ONLY)"]
         pub const fn set_brr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Enable WKUP2 pin"]
+        #[doc = "Enable WKUPx pin. EWUP1 is at bit 8, EWUP2 at bit 7 (STM32F410/F412/F413/F423/F446 only), EWUP3 at bit 6 (STM32F410/F412/F413/F423 only)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ewup2(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn ewup(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 6usize + ([2usize, 1usize, 0usize][n] as usize);
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable WKUP2 pin"]
+        #[doc = "Enable WKUPx pin. EWUP1 is at bit 8, EWUP2 at bit 7 (STM32F410/F412/F413/F423/F446 only), EWUP3 at bit 6 (STM32F410/F412/F413/F423 only)."]
         #[inline(always)]
-        pub const fn set_ewup2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Enable WKUP pin"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable WKUP pin"]
-        #[inline(always)]
-        pub const fn set_ewup(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_ewup(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 6usize + ([2usize, 1usize, 0usize][n] as usize);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Backup regulator enable"]
         #[must_use]
@@ -392,59 +378,53 @@ ONLY)"]
         pub const fn set_bre(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Regulator voltage scaling output selection ready bit (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Regulator voltage scaling output selection ready bit"]
         #[must_use]
         #[inline(always)]
         pub const fn vosrdy(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Regulator voltage scaling output selection ready bit (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Regulator voltage scaling output selection ready bit"]
         #[inline(always)]
         pub const fn set_vosrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Over-drive mode ready (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive mode ready (STM32F42x/F43x/F446/F469/F479 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn odrdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Over-drive mode ready (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive mode ready (STM32F42x/F43x/F446/F469/F479 only)"]
         #[inline(always)]
         pub const fn set_odrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Over-drive mode switching ready (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive mode switching ready (STM32F42x/F43x/F446/F469/F479 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn odswrdy(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Over-drive mode switching ready (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Over-drive mode switching ready (STM32F42x/F43x/F446/F469/F479 only)"]
         #[inline(always)]
         pub const fn set_odswrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Under-drive ready flag"]
+        #[doc = "Under-drive ready flag, cleared by writing 1s (STM32F42x/F43x/F446/F469/F479 only)"]
         #[must_use]
         #[inline(always)]
-        pub const fn udrdy(&self) -> u8 {
+        pub const fn udrdy(&self) -> super::vals::Udrdy {
             let val = (self.0 >> 18usize) & 0x03;
-            val as u8
+            super::vals::Udrdy::from_bits(val as u8)
         }
-        #[doc = "Under-drive ready flag"]
+        #[doc = "Under-drive ready flag, cleared by writing 1s (STM32F42x/F43x/F446/F469/F479 only)"]
         #[inline(always)]
-        pub const fn set_udrdy(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
+        pub const fn set_udrdy(&mut self, val: super::vals::Udrdy) {
+            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
     }
     impl Default for Csr1 {
@@ -461,8 +441,9 @@ ONLY)"]
                 .field("sbf", &self.sbf())
                 .field("pvdo", &self.pvdo())
                 .field("brr", &self.brr())
-                .field("ewup2", &self.ewup2())
-                .field("ewup", &self.ewup())
+                .field("ewup[0]", &self.ewup(0usize))
+                .field("ewup[1]", &self.ewup(1usize))
+                .field("ewup[2]", &self.ewup(2usize))
                 .field("bre", &self.bre())
                 .field("vosrdy", &self.vosrdy())
                 .field("odrdy", &self.odrdy())
@@ -476,13 +457,14 @@ ONLY)"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr1 {{ wuf: {=bool:?}, sbf: {=bool:?}, pvdo: {=bool:?}, brr: {=bool:?}, ewup2: {=bool:?}, ewup: {=bool:?}, bre: {=bool:?}, vosrdy: {=bool:?}, odrdy: {=bool:?}, odswrdy: {=bool:?}, udrdy: {=u8:?} }}",
+                "Csr1 {{ wuf: {=bool:?}, sbf: {=bool:?}, pvdo: {=bool:?}, brr: {=bool:?}, ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, bre: {=bool:?}, vosrdy: {=bool:?}, odrdy: {=bool:?}, odswrdy: {=bool:?}, udrdy: {:?} }}",
                 self.wuf(),
                 self.sbf(),
                 self.pvdo(),
                 self.brr(),
-                self.ewup2(),
-                self.ewup(),
+                self.ewup(0usize),
+                self.ewup(1usize),
+                self.ewup(2usize),
                 self.bre(),
                 self.vosrdy(),
                 self.odrdy(),
@@ -529,14 +511,125 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pls {
+        #[doc = "PVD threshold 0 (2.0 V on STM32F42x/F43x/F446/F469/F479, 2.2 V on STM32F401/F410/F411/F412/F413/F423)"]
+        Level0 = 0x0,
+        #[doc = "PVD threshold 1 (2.1 V on STM32F42x/F43x/F446/F469/F479, 2.3 V on STM32F401/F410/F411/F412/F413/F423)"]
+        Level1 = 0x01,
+        #[doc = "PVD threshold 2 (2.3 V on STM32F42x/F43x/F446/F469/F479, 2.4 V on STM32F401/F410/F411/F412/F413/F423)"]
+        Level2 = 0x02,
+        #[doc = "PVD threshold 3 (2.5 V)"]
+        Level3 = 0x03,
+        #[doc = "PVD threshold 4 (2.6 V)"]
+        Level4 = 0x04,
+        #[doc = "PVD threshold 5 (2.7 V)"]
+        Level5 = 0x05,
+        #[doc = "PVD threshold 6 (2.8 V)"]
+        Level6 = 0x06,
+        #[doc = "PVD threshold 7 (2.9 V)"]
+        Level7 = 0x07,
+    }
+    impl Pls {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pls {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pls {
+        #[inline(always)]
+        fn from(val: u8) -> Pls {
+            Pls::from_bits(val)
+        }
+    }
+    impl From<Pls> for u8 {
+        #[inline(always)]
+        fn from(val: Pls) -> u8 {
+            Pls::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Uden {
+        #[doc = "Under-drive disable"]
+        Disable = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Under-drive enable"]
+        Enable = 0x03,
+    }
+    impl Uden {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Uden {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Uden {
+        #[inline(always)]
+        fn from(val: u8) -> Uden {
+            Uden::from_bits(val)
+        }
+    }
+    impl From<Uden> for u8 {
+        #[inline(always)]
+        fn from(val: Uden) -> u8 {
+            Uden::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Udrdy {
+        #[doc = "Under-drive is disabled"]
+        Disable = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Under-drive mode is activated in Stop mode"]
+        Activated = 0x03,
+    }
+    impl Udrdy {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Udrdy {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Udrdy {
+        #[inline(always)]
+        fn from(val: u8) -> Udrdy {
+            Udrdy::from_bits(val)
+        }
+    }
+    impl From<Udrdy> for u8 {
+        #[inline(always)]
+        fn from(val: Udrdy) -> u8 {
+            Udrdy::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vos {
         _RESERVED_0 = 0x0,
-        #[doc = "Scale 3 mode (STM32F4\\[23\\]
-ONLY)"]
+        #[doc = "Scale 3 mode"]
         Scale3 = 0x01,
-        #[doc = "Scale 2 mode"]
+        #[doc = "Scale 2 mode (reset value on STM32F401/F410/F411/F412/F413/F423)"]
         Scale2 = 0x02,
-        #[doc = "Scale 1 mode (reset value)"]
+        #[doc = "Scale 1 mode (reset value on STM32F42x/F43x/F446/F469/F479). Reserved on STM32F401, where it selects Scale 2."]
         Scale1 = 0x03,
     }
     impl Vos {

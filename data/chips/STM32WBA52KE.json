@@ -464,7 +464,7 @@
           "address": 1174544384,
           "registers": {
             "kind": "exti",
-            "version": "l5",
+            "version": "u3",
             "block": "EXTI"
           },
           "interrupts": [
@@ -754,7 +754,19 @@
           "registers": {
             "kind": "gtzc",
             "version": "wba",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "GTZC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1SMENR",
+              "field": "GTZC1SMEN"
+            }
           }
         },
         {
@@ -813,7 +825,7 @@
           "registers": {
             "kind": "gtzc",
             "version": "wba",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
           }
         },
         {
@@ -890,7 +902,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -969,7 +981,7 @@
           "address": 1174415360,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {

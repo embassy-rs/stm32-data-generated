@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Chrom-GRC."]
+#[doc = "GFXMMU."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Gfxmmu {
     ptr: *mut u8,
@@ -26,12 +26,12 @@ impl Gfxmmu {
     }
     #[doc = "GFXMMU status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "GFXMMU flag clear register."]
     #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
+    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "GFXMMU default value register."]
@@ -44,19 +44,19 @@ impl Gfxmmu {
     pub const fn dar(self) -> crate::common::Reg<regs::Dar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "GFXMMU buffer 0 configuration register."]
+    #[doc = "GFXMMU buffer x configuration register."]
     #[inline(always)]
     pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
-    #[doc = "GFXMMU LUT entry 0 low."]
+    #[doc = "GFXMMU LUT entry x low."]
     #[inline(always)]
     pub const fn lutl(self, n: usize) -> crate::common::Reg<regs::Lutl, crate::common::RW> {
         assert!(n < 1024usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1000usize + n * 8usize) as _) }
     }
-    #[doc = "GFXMMU LUT entry 0 high."]
+    #[doc = "GFXMMU LUT entry x high."]
     #[inline(always)]
     pub const fn luth(self, n: usize) -> crate::common::Reg<regs::Luth, crate::common::RW> {
         assert!(n < 1024usize);
@@ -64,7 +64,7 @@ impl Gfxmmu {
     }
 }
 pub mod regs {
-    #[doc = "GFXMMU buffer 0 configuration register."]
+    #[doc = "GFXMMU buffer x configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bcr(pub u32);
@@ -120,7 +120,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Buffer 0 overflow interrupt enable."]
+        #[doc = "Buffer x overflow interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn boie(&self, n: usize) -> bool {
@@ -129,7 +129,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer 0 overflow interrupt enable."]
+        #[doc = "Buffer x overflow interrupt enable."]
         #[inline(always)]
         pub const fn set_boie(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -151,14 +151,14 @@ pub mod regs {
         #[doc = "Block size."]
         #[must_use]
         #[inline(always)]
-        pub const fn bs(&self) -> bool {
+        pub const fn bs(&self) -> super::vals::Bs {
             let val = (self.0 >> 6usize) & 0x01;
-            val != 0
+            super::vals::Bs::from_bits(val as u8)
         }
         #[doc = "Block size."]
         #[inline(always)]
-        pub const fn set_bs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_bs(&mut self, val: super::vals::Bs) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
         #[doc = "Address translation enable."]
         #[must_use]
@@ -172,7 +172,7 @@ pub mod regs {
         pub const fn set_ate(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Buffer 0 packing enable."]
+        #[doc = "Buffer x packing enable."]
         #[must_use]
         #[inline(always)]
         pub const fn bpe(&self, n: usize) -> bool {
@@ -181,28 +181,28 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer 0 packing enable."]
+        #[doc = "Buffer x packing enable."]
         #[inline(always)]
         pub const fn set_bpe(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 24usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Buffer 0 packing mode."]
+        #[doc = "Buffer x packing mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn bpm(&self, n: usize) -> bool {
+        pub const fn bpm(&self, n: usize) -> super::vals::Bpm {
             assert!(n < 4usize);
             let offs = 25usize + n * 2usize;
             let val = (self.0 >> offs) & 0x01;
-            val != 0
+            super::vals::Bpm::from_bits(val as u8)
         }
-        #[doc = "Buffer 0 packing mode."]
+        #[doc = "Buffer x packing mode."]
         #[inline(always)]
-        pub const fn set_bpm(&mut self, n: usize, val: bool) {
+        pub const fn set_bpm(&mut self, n: usize, val: super::vals::Bpm) {
             assert!(n < 4usize);
             let offs = 25usize + n * 2usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
     }
     impl Default for Cr {
@@ -238,7 +238,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ boie[0]: {=bool:?}, boie[1]: {=bool:?}, boie[2]: {=bool:?}, boie[3]: {=bool:?}, ameie: {=bool:?}, bs: {=bool:?}, ate: {=bool:?}, bpe[0]: {=bool:?}, bpe[1]: {=bool:?}, bpe[2]: {=bool:?}, bpe[3]: {=bool:?}, bpm[0]: {=bool:?}, bpm[1]: {=bool:?}, bpm[2]: {=bool:?}, bpm[3]: {=bool:?} }}",
+                "Cr {{ boie[0]: {=bool:?}, boie[1]: {=bool:?}, boie[2]: {=bool:?}, boie[3]: {=bool:?}, ameie: {=bool:?}, bs: {:?}, ate: {=bool:?}, bpe[0]: {=bool:?}, bpe[1]: {=bool:?}, bpe[2]: {=bool:?}, bpe[3]: {=bool:?}, bpm[0]: {:?}, bpm[1]: {:?}, bpm[2]: {:?}, bpm[3]: {:?} }}",
                 self.boie(0usize),
                 self.boie(1usize),
                 self.boie(2usize),
@@ -334,7 +334,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fcr(pub u32);
     impl Fcr {
-        #[doc = "Clear buffer 0 overflow flag."]
+        #[doc = "Clear buffer x overflow flag."]
         #[must_use]
         #[inline(always)]
         pub const fn cbof(&self, n: usize) -> bool {
@@ -343,7 +343,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear buffer 0 overflow flag."]
+        #[doc = "Clear buffer x overflow flag."]
         #[inline(always)]
         pub const fn set_cbof(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -395,7 +395,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "GFXMMU LUT entry 0 high."]
+    #[doc = "GFXMMU LUT entry x high."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Luth(pub u32);
@@ -431,7 +431,7 @@ pub mod regs {
             defmt::write!(f, "Luth {{ lo: {=u32:?} }}", self.lo())
         }
     }
-    #[doc = "GFXMMU LUT entry 0 low."]
+    #[doc = "GFXMMU LUT entry x low."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lutl(pub u32);
@@ -506,7 +506,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "Buffer 0 overflow flag."]
+        #[doc = "Buffer x overflow flag."]
         #[must_use]
         #[inline(always)]
         pub const fn bof(&self, n: usize) -> bool {
@@ -515,7 +515,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer 0 overflow flag."]
+        #[doc = "Buffer x overflow flag."]
         #[inline(always)]
         pub const fn set_bof(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -565,6 +565,72 @@ pub mod regs {
                 self.bof(3usize),
                 self.amef()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bpm {
+        #[doc = "MSB is removed."]
+        RemoveMsb = 0x0,
+        #[doc = "LSB is removed."]
+        RemoveLsb = 0x01,
+    }
+    impl Bpm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bpm {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bpm {
+        #[inline(always)]
+        fn from(val: u8) -> Bpm {
+            Bpm::from_bits(val)
+        }
+    }
+    impl From<Bpm> for u8 {
+        #[inline(always)]
+        fn from(val: Bpm) -> u8 {
+            Bpm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bs {
+        #[doc = "16-byte blocks."]
+        Bytes16 = 0x0,
+        #[doc = "12-byte blocks."]
+        Bytes12 = 0x01,
+    }
+    impl Bs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bs {
+        #[inline(always)]
+        fn from(val: u8) -> Bs {
+            Bs::from_bits(val)
+        }
+    }
+    impl From<Bs> for u8 {
+        #[inline(always)]
+        fn from(val: Bs) -> u8 {
+            Bs::to_bits(val)
         }
     }
 }

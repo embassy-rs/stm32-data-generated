@@ -187,11 +187,11 @@ pub mod pwr;
 pub mod rcc;
 #[path = "../../peripherals/rtc_v2_l0.rs"]
 pub mod rtc;
-#[path = "../../peripherals/spi_v2_i2s.rs"]
+#[path = "../../peripherals/spi_v2.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_l0.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/timer_l0.rs"]
+#[path = "../../peripherals/timer_v1.rs"]
 pub mod timer;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

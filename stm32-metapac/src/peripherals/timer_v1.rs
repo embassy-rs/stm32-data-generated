@@ -24,6 +24,11 @@ impl Tim1ch {
     pub const fn cr1(self) -> crate::common::Reg<regs::Cr1_1ch, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
+    #[doc = "slave mode control register (only on STM32L1 TIM10/TIM11)"]
+    #[inline(always)]
+    pub const fn smcr(self) -> crate::common::Reg<regs::Smcr1ch, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
     #[doc = "DMA/Interrupt enable register"]
     #[inline(always)]
     pub const fn dier(self) -> crate::common::Reg<regs::Dier1ch, crate::common::RW> {
@@ -82,11 +87,6 @@ impl Tim1ch {
     pub const fn or(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::Tisel1ch, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
 }
 #[doc = "1-channel with one complementary output timers"]
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -113,6 +113,11 @@ impl Tim1chCmp {
     #[inline(always)]
     pub const fn cr2(self) -> crate::common::Reg<regs::Cr2_1chCmp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
+    #[doc = "slave mode control register (only on STM32L1 TIM10/TIM11)"]
+    #[inline(always)]
+    pub const fn smcr(self) -> crate::common::Reg<regs::Smcr1ch, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "DMA/Interrupt enable register"]
     #[inline(always)]
@@ -197,11 +202,6 @@ impl Tim1chCmp {
     pub const fn af1(self) -> crate::common::Reg<regs::Af1_1chCmp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::Tisel1ch, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
 }
 #[doc = "2-channel timers"]
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -221,7 +221,7 @@ impl Tim2ch {
     }
     #[doc = "control register 1"]
     #[inline(always)]
-    pub const fn cr1(self) -> crate::common::Reg<regs::Cr1_1ch, crate::common::RW> {
+    pub const fn cr1(self) -> crate::common::Reg<regs::Cr1Gp16, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "control register 2"]
@@ -231,7 +231,7 @@ impl Tim2ch {
     }
     #[doc = "slave mode control register"]
     #[inline(always)]
-    pub const fn smcr(self) -> crate::common::Reg<regs::Smcr2ch, crate::common::RW> {
+    pub const fn smcr(self) -> crate::common::Reg<regs::SmcrGp16, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "DMA/Interrupt enable register"]
@@ -292,11 +292,6 @@ impl Tim2ch {
     pub const fn or(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::Tisel2ch, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
 }
 #[doc = "2-channel with one complementary output timers"]
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -346,13 +341,15 @@ impl Tim2chCmp {
     }
     #[doc = "capture/compare mode register 1 (input mode)"]
     #[inline(always)]
-    pub const fn ccmr_input(self) -> crate::common::Reg<regs::CcmrInput2ch, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    pub const fn ccmr_input(self, n: usize) -> crate::common::Reg<regs::CcmrInput2ch, crate::common::RW> {
+        assert!(n < 1usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 4usize) as _) }
     }
     #[doc = "capture/compare mode register 1 (output mode)"]
     #[inline(always)]
-    pub const fn ccmr_output(self) -> crate::common::Reg<regs::CcmrOutput2ch, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    pub const fn ccmr_output(self, n: usize) -> crate::common::Reg<regs::CcmrOutput2ch, crate::common::RW> {
+        assert!(n < 1usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 4usize) as _) }
     }
     #[doc = "capture/compare enable register"]
     #[inline(always)]
@@ -409,11 +406,6 @@ impl Tim2chCmp {
     #[inline(always)]
     pub const fn af1(self) -> crate::common::Reg<regs::Af1_1chCmp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
-    }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::Tisel2ch, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
     }
 }
 #[doc = "Advanced Control timers"]
@@ -517,7 +509,7 @@ impl TimAdv {
     }
     #[doc = "DMA address for full transfer"]
     #[inline(always)]
-    pub const fn dmar(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn dmar(self) -> crate::common::Reg<regs::DmarGp16, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
     #[doc = "Option register 1 Note: Check Reference Manual to parse this register content"]
@@ -549,11 +541,6 @@ impl TimAdv {
     #[inline(always)]
     pub const fn af2(self) -> crate::common::Reg<regs::Af2Adv, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
-    }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::TiselGp16, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
     }
 }
 #[doc = "Basic timers"]
@@ -821,11 +808,6 @@ impl TimGp16 {
     pub const fn af1(self) -> crate::common::Reg<regs::Af1Gp16, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::TiselGp16, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
 }
 #[doc = "General purpose 32-bit timers"]
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -931,11 +913,6 @@ impl TimGp32 {
     pub const fn af1(self) -> crate::common::Reg<regs::Af1Gp16, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "input selection register"]
-    #[inline(always)]
-    pub const fn tisel(self) -> crate::common::Reg<regs::TiselGp16, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
 }
 pub mod regs {
     #[doc = "alternate function register 1"]
@@ -971,14 +948,14 @@ pub mod regs {
             let offs = 1usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "BRK DFSDM1_BREAKx enable (x=0 if TIM15, x=1 if TIM16, x=2 if TIM17)"]
+        #[doc = "BRK DFSDM1_BREAKx enable (DFSDM1 break x depends on the timer instance)"]
         #[must_use]
         #[inline(always)]
         pub const fn bkdf1bke(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "BRK DFSDM1_BREAKx enable (x=0 if TIM15, x=1 if TIM16, x=2 if TIM17)"]
+        #[doc = "BRK DFSDM1_BREAKx enable (DFSDM1 break x depends on the timer instance)"]
         #[inline(always)]
         pub const fn set_bkdf1bke(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -1015,13 +992,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn etrsel(&self) -> u8 {
-            let val = (self.0 >> 14usize) & 0x0f;
+            let val = (self.0 >> 14usize) & 0x07;
             val as u8
         }
         #[doc = "etr_in source selection"]
         #[inline(always)]
         pub const fn set_etrsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 14usize)) | (((val as u32) & 0x0f) << 14usize);
+            self.0 = (self.0 & !(0x07 << 14usize)) | (((val as u32) & 0x07) << 14usize);
         }
     }
     impl Default for Af1Adv {
@@ -1071,13 +1048,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn etrsel(&self) -> u8 {
-            let val = (self.0 >> 14usize) & 0x0f;
+            let val = (self.0 >> 14usize) & 0x07;
             val as u8
         }
         #[doc = "etr_in source selection"]
         #[inline(always)]
         pub const fn set_etrsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 14usize)) | (((val as u32) & 0x0f) << 14usize);
+            self.0 = (self.0 & !(0x07 << 14usize)) | (((val as u32) & 0x07) << 14usize);
         }
     }
     impl Default for Af1Gp16 {
@@ -1131,14 +1108,14 @@ pub mod regs {
             let offs = 1usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "BRK DFSDM1_BREAKx enable (x=0 if TIM15, x=1 if TIM16, x=2 if TIM17)"]
+        #[doc = "BRK DFSDM1_BREAKx enable (DFSDM1 break x depends on the timer instance)"]
         #[must_use]
         #[inline(always)]
         pub const fn bkdf1bke(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "BRK DFSDM1_BREAKx enable (x=0 if TIM15, x=1 if TIM16, x=2 if TIM17)"]
+        #[doc = "BRK DFSDM1_BREAKx enable (DFSDM1 break x depends on the timer instance)"]
         #[inline(always)]
         pub const fn set_bkdf1bke(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -1225,20 +1202,20 @@ pub mod regs {
         pub const fn set_bk2ine(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "TIM_BRK2_CMPx (x=1-8) enable"]
+        #[doc = "TIM_BRK2_CMPx (x=1-2) enable"]
         #[must_use]
         #[inline(always)]
         pub const fn bk2cmpe(&self, n: usize) -> bool {
-            assert!(n < 1usize);
-            let offs = 1usize + n * 8usize;
+            assert!(n < 2usize);
+            let offs = 1usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "TIM_BRK2_CMPx (x=1-8) enable"]
+        #[doc = "TIM_BRK2_CMPx (x=1-2) enable"]
         #[inline(always)]
         pub const fn set_bk2cmpe(&mut self, n: usize, val: bool) {
-            assert!(n < 1usize);
-            let offs = 1usize + n * 8usize;
+            assert!(n < 2usize);
+            let offs = 1usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "BRK2 DFSDM1_BREAK1 enable"]
@@ -1265,7 +1242,7 @@ pub mod regs {
         pub const fn set_bk2inp(&mut self, val: super::vals::Bkinp) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "TIM_BRK2_CMPx (x=1-4) input polarity"]
+        #[doc = "TIM_BRK2_CMPx (x=1-2) input polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn bk2cmpp(&self, n: usize) -> super::vals::Bkinp {
@@ -1274,7 +1251,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             super::vals::Bkinp::from_bits(val as u8)
         }
-        #[doc = "TIM_BRK2_CMPx (x=1-4) input polarity"]
+        #[doc = "TIM_BRK2_CMPx (x=1-2) input polarity"]
         #[inline(always)]
         pub const fn set_bk2cmpp(&mut self, n: usize, val: super::vals::Bkinp) {
             assert!(n < 2usize);
@@ -1294,6 +1271,7 @@ pub mod regs {
             f.debug_struct("Af2Adv")
                 .field("bk2ine", &self.bk2ine())
                 .field("bk2cmpe[0]", &self.bk2cmpe(0usize))
+                .field("bk2cmpe[1]", &self.bk2cmpe(1usize))
                 .field("bk2df1bk1e", &self.bk2df1bk1e())
                 .field("bk2inp", &self.bk2inp())
                 .field("bk2cmpp[0]", &self.bk2cmpp(0usize))
@@ -1306,9 +1284,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Af2Adv {{ bk2ine: {=bool:?}, bk2cmpe[0]: {=bool:?}, bk2df1bk1e: {=bool:?}, bk2inp: {:?}, bk2cmpp[0]: {:?}, bk2cmpp[1]: {:?} }}",
+                "Af2Adv {{ bk2ine: {=bool:?}, bk2cmpe[0]: {=bool:?}, bk2cmpe[1]: {=bool:?}, bk2df1bk1e: {=bool:?}, bk2inp: {:?}, bk2cmpp[0]: {:?}, bk2cmpp[1]: {:?} }}",
                 self.bk2ine(),
                 self.bk2cmpe(0usize),
+                self.bk2cmpe(1usize),
                 self.bk2df1bk1e(),
                 self.bk2inp(),
                 self.bk2cmpp(0usize),
@@ -1477,6 +1456,38 @@ pub mod regs {
             let offs = 16usize + n * 4usize;
             self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
+        #[doc = "Break x (x=1) disarm"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bkdsrm(&self, n: usize) -> super::vals::Bkdsrm {
+            assert!(n < 1usize);
+            let offs = 26usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            super::vals::Bkdsrm::from_bits(val as u8)
+        }
+        #[doc = "Break x (x=1) disarm"]
+        #[inline(always)]
+        pub const fn set_bkdsrm(&mut self, n: usize, val: super::vals::Bkdsrm) {
+            assert!(n < 1usize);
+            let offs = 26usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        }
+        #[doc = "Break x (x=1) bidirectional"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bkbid(&self, n: usize) -> super::vals::Bkbid {
+            assert!(n < 1usize);
+            let offs = 28usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            super::vals::Bkbid::from_bits(val as u8)
+        }
+        #[doc = "Break x (x=1) bidirectional"]
+        #[inline(always)]
+        pub const fn set_bkbid(&mut self, n: usize, val: super::vals::Bkbid) {
+            assert!(n < 1usize);
+            let offs = 28usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        }
     }
     impl Default for Bdtr1chCmp {
         #[inline(always)]
@@ -1497,6 +1508,8 @@ pub mod regs {
                 .field("aoe", &self.aoe())
                 .field("moe", &self.moe())
                 .field("bkf[0]", &self.bkf(0usize))
+                .field("bkdsrm[0]", &self.bkdsrm(0usize))
+                .field("bkbid[0]", &self.bkbid(0usize))
                 .finish()
         }
     }
@@ -1505,7 +1518,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bdtr1chCmp {{ dtg: {=u8:?}, lock: {:?}, ossi: {:?}, ossr: {:?}, bke[0]: {=bool:?}, bkp[0]: {:?}, aoe: {=bool:?}, moe: {=bool:?}, bkf[0]: {:?} }}",
+                "Bdtr1chCmp {{ dtg: {=u8:?}, lock: {:?}, ossi: {:?}, ossr: {:?}, bke[0]: {=bool:?}, bkp[0]: {:?}, aoe: {=bool:?}, moe: {=bool:?}, bkf[0]: {:?}, bkdsrm[0]: {:?}, bkbid[0]: {:?} }}",
                 self.dtg(),
                 self.lock(),
                 self.ossi(),
@@ -1514,7 +1527,9 @@ pub mod regs {
                 self.bkp(0usize),
                 self.aoe(),
                 self.moe(),
-                self.bkf(0usize)
+                self.bkf(0usize),
+                self.bkdsrm(0usize),
+                self.bkbid(0usize)
             )
         }
     }
@@ -1643,6 +1658,38 @@ pub mod regs {
             let offs = 16usize + n * 4usize;
             self.0 = (self.0 & !(0x0f << offs)) | (((val.to_bits() as u32) & 0x0f) << offs);
         }
+        #[doc = "Break x (x=1,2) disarm"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bkdsrm(&self, n: usize) -> super::vals::Bkdsrm {
+            assert!(n < 2usize);
+            let offs = 26usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            super::vals::Bkdsrm::from_bits(val as u8)
+        }
+        #[doc = "Break x (x=1,2) disarm"]
+        #[inline(always)]
+        pub const fn set_bkdsrm(&mut self, n: usize, val: super::vals::Bkdsrm) {
+            assert!(n < 2usize);
+            let offs = 26usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        }
+        #[doc = "Break x (x=1,2) bidirectional"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bkbid(&self, n: usize) -> super::vals::Bkbid {
+            assert!(n < 2usize);
+            let offs = 28usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            super::vals::Bkbid::from_bits(val as u8)
+        }
+        #[doc = "Break x (x=1,2) bidirectional"]
+        #[inline(always)]
+        pub const fn set_bkbid(&mut self, n: usize, val: super::vals::Bkbid) {
+            assert!(n < 2usize);
+            let offs = 28usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        }
     }
     impl Default for BdtrAdv {
         #[inline(always)]
@@ -1666,6 +1713,10 @@ pub mod regs {
                 .field("moe", &self.moe())
                 .field("bkf[0]", &self.bkf(0usize))
                 .field("bkf[1]", &self.bkf(1usize))
+                .field("bkdsrm[0]", &self.bkdsrm(0usize))
+                .field("bkdsrm[1]", &self.bkdsrm(1usize))
+                .field("bkbid[0]", &self.bkbid(0usize))
+                .field("bkbid[1]", &self.bkbid(1usize))
                 .finish()
         }
     }
@@ -1674,7 +1725,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "BdtrAdv {{ dtg: {=u8:?}, lock: {:?}, ossi: {:?}, ossr: {:?}, bke[0]: {=bool:?}, bke[1]: {=bool:?}, bkp[0]: {:?}, bkp[1]: {:?}, aoe: {=bool:?}, moe: {=bool:?}, bkf[0]: {:?}, bkf[1]: {:?} }}",
+                "BdtrAdv {{ dtg: {=u8:?}, lock: {:?}, ossi: {:?}, ossr: {:?}, bke[0]: {=bool:?}, bke[1]: {=bool:?}, bkp[0]: {:?}, bkp[1]: {:?}, aoe: {=bool:?}, moe: {=bool:?}, bkf[0]: {:?}, bkf[1]: {:?}, bkdsrm[0]: {:?}, bkdsrm[1]: {:?}, bkbid[0]: {:?}, bkbid[1]: {:?} }}",
                 self.dtg(),
                 self.lock(),
                 self.ossi(),
@@ -1686,7 +1737,11 @@ pub mod regs {
                 self.aoe(),
                 self.moe(),
                 self.bkf(0usize),
-                self.bkf(1usize)
+                self.bkf(1usize),
+                self.bkdsrm(0usize),
+                self.bkdsrm(1usize),
+                self.bkbid(0usize),
+                self.bkbid(1usize)
             )
         }
     }
@@ -1727,7 +1782,7 @@ pub mod regs {
             let offs = 1usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/Compare x (x=1) output Polarity"]
+        #[doc = "Capture/Compare x (x=1) complementary output polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn ccnp(&self, n: usize) -> bool {
@@ -1736,7 +1791,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1) output Polarity"]
+        #[doc = "Capture/Compare x (x=1) complementary output polarity"]
         #[inline(always)]
         pub const fn set_ccnp(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -1825,7 +1880,7 @@ pub mod regs {
             let offs = 2usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/Compare x (x=1) output Polarity"]
+        #[doc = "Capture/Compare x (x=1) complementary output polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn ccnp(&self, n: usize) -> bool {
@@ -1834,7 +1889,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1) output Polarity"]
+        #[doc = "Capture/Compare x (x=1) complementary output polarity"]
         #[inline(always)]
         pub const fn set_ccnp(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -1909,7 +1964,7 @@ pub mod regs {
             let offs = 1usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/Compare x (x=1-2) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-2) complementary output polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn ccnp(&self, n: usize) -> bool {
@@ -1918,7 +1973,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1-2) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-2) complementary output polarity"]
         #[inline(always)]
         pub const fn set_ccnp(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -2013,7 +2068,7 @@ pub mod regs {
             let offs = 2usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/Compare x (x=1-2) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-2) complementary output polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn ccnp(&self, n: usize) -> bool {
@@ -2022,7 +2077,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1-2) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-2) complementary output polarity"]
         #[inline(always)]
         pub const fn set_ccnp(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -2119,7 +2174,7 @@ pub mod regs {
             let offs = 2usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/Compare x (x=1-4) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-4) complementary output polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn ccnp(&self, n: usize) -> bool {
@@ -2128,7 +2183,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1-4) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-4) complementary output polarity"]
         #[inline(always)]
         pub const fn set_ccnp(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -2233,7 +2288,7 @@ pub mod regs {
             let offs = 1usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/Compare x (x=1-4) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-4) complementary output polarity"]
         #[must_use]
         #[inline(always)]
         pub const fn ccnp(&self, n: usize) -> bool {
@@ -2242,7 +2297,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1-4) output Polarity"]
+        #[doc = "Capture/Compare x (x=1-4) complementary output polarity"]
         #[inline(always)]
         pub const fn set_ccnp(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -2338,8 +2393,11 @@ pub mod regs {
         #[inline(always)]
         pub const fn ocm(&self, n: usize) -> super::vals::Ocm {
             assert!(n < 2usize);
+            let mut val = 0;
             let offs = 4usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x07;
+            val += (((self.0 >> offs) & 0x07) << 0usize);
+            let offs = 16usize + n * 8usize;
+            val += (((self.0 >> offs) & 0x01) << 3usize);
             super::vals::Ocm::from_bits(val as u8)
         }
         #[doc = "Output compare x (x=5,6) mode"]
@@ -2347,7 +2405,9 @@ pub mod regs {
         pub const fn set_ocm(&mut self, n: usize, val: super::vals::Ocm) {
             assert!(n < 2usize);
             let offs = 4usize + n * 8usize;
-            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << offs);
+            let offs = 16usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32 >> 3usize) & 0x01) << offs);
         }
         #[doc = "Output compare x (x=5,6) clear enable"]
         #[must_use]
@@ -2428,18 +2488,18 @@ pub mod regs {
         #[doc = "Input capture y prescaler"]
         #[must_use]
         #[inline(always)]
-        pub const fn icpsc(&self, n: usize) -> u8 {
+        pub const fn icpsc(&self, n: usize) -> super::vals::Icpsc {
             assert!(n < 1usize);
             let offs = 2usize + n * 8usize;
             let val = (self.0 >> offs) & 0x03;
-            val as u8
+            super::vals::Icpsc::from_bits(val as u8)
         }
         #[doc = "Input capture y prescaler"]
         #[inline(always)]
-        pub const fn set_icpsc(&mut self, n: usize, val: u8) {
+        pub const fn set_icpsc(&mut self, n: usize, val: super::vals::Icpsc) {
             assert!(n < 1usize);
             let offs = 2usize + n * 8usize;
-            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
         #[doc = "Input capture y filter"]
         #[must_use]
@@ -2479,14 +2539,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "CcmrInput1ch {{ ccs[0]: {:?}, icpsc[0]: {=u8:?}, icf[0]: {:?} }}",
+                "CcmrInput1ch {{ ccs[0]: {:?}, icpsc[0]: {:?}, icf[0]: {:?} }}",
                 self.ccs(0usize),
                 self.icpsc(0usize),
                 self.icf(0usize)
             )
         }
     }
-    #[doc = "capture/compare mode register x (x=1) (input mode)"]
+    #[doc = "capture/compare mode register x (x=1-2) (input mode)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct CcmrInput2ch(pub u32);
@@ -2510,18 +2570,18 @@ pub mod regs {
         #[doc = "Input capture y prescaler"]
         #[must_use]
         #[inline(always)]
-        pub const fn icpsc(&self, n: usize) -> u8 {
+        pub const fn icpsc(&self, n: usize) -> super::vals::Icpsc {
             assert!(n < 2usize);
             let offs = 2usize + n * 8usize;
             let val = (self.0 >> offs) & 0x03;
-            val as u8
+            super::vals::Icpsc::from_bits(val as u8)
         }
         #[doc = "Input capture y prescaler"]
         #[inline(always)]
-        pub const fn set_icpsc(&mut self, n: usize, val: u8) {
+        pub const fn set_icpsc(&mut self, n: usize, val: super::vals::Icpsc) {
             assert!(n < 2usize);
             let offs = 2usize + n * 8usize;
-            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
         #[doc = "Input capture y filter"]
         #[must_use]
@@ -2564,7 +2624,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "CcmrInput2ch {{ ccs[0]: {:?}, ccs[1]: {:?}, icpsc[0]: {=u8:?}, icpsc[1]: {=u8:?}, icf[0]: {:?}, icf[1]: {:?} }}",
+                "CcmrInput2ch {{ ccs[0]: {:?}, ccs[1]: {:?}, icpsc[0]: {:?}, icpsc[1]: {:?}, icf[0]: {:?}, icf[1]: {:?} }}",
                 self.ccs(0usize),
                 self.ccs(1usize),
                 self.icpsc(0usize),
@@ -2630,18 +2690,39 @@ pub mod regs {
         #[doc = "Output compare y mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn ocm(&self, n: usize) -> super::vals::Ocm {
+        pub const fn ocm(&self, n: usize) -> super::vals::Ocm1ch {
             assert!(n < 1usize);
+            let mut val = 0;
             let offs = 4usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x07;
-            super::vals::Ocm::from_bits(val as u8)
+            val += (((self.0 >> offs) & 0x07) << 0usize);
+            let offs = 16usize + n * 8usize;
+            val += (((self.0 >> offs) & 0x01) << 3usize);
+            super::vals::Ocm1ch::from_bits(val as u8)
         }
         #[doc = "Output compare y mode"]
         #[inline(always)]
-        pub const fn set_ocm(&mut self, n: usize, val: super::vals::Ocm) {
+        pub const fn set_ocm(&mut self, n: usize, val: super::vals::Ocm1ch) {
             assert!(n < 1usize);
             let offs = 4usize + n * 8usize;
-            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << offs);
+            let offs = 16usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32 >> 3usize) & 0x01) << offs);
+        }
+        #[doc = "Output compare y clear enable (only on STM32F3 TIM15/16/17 and STM32L1 TIM9/10/11)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn occe(&self, n: usize) -> bool {
+            assert!(n < 1usize);
+            let offs = 7usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Output compare y clear enable (only on STM32F3 TIM15/16/17 and STM32L1 TIM9/10/11)"]
+        #[inline(always)]
+        pub const fn set_occe(&mut self, n: usize, val: bool) {
+            assert!(n < 1usize);
+            let offs = 7usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for CcmrOutput1ch {
@@ -2658,6 +2739,7 @@ pub mod regs {
                 .field("ocfe[0]", &self.ocfe(0usize))
                 .field("ocpe[0]", &self.ocpe(0usize))
                 .field("ocm[0]", &self.ocm(0usize))
+                .field("occe[0]", &self.occe(0usize))
                 .finish()
         }
     }
@@ -2666,11 +2748,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "CcmrOutput1ch {{ ccs[0]: {:?}, ocfe[0]: {=bool:?}, ocpe[0]: {=bool:?}, ocm[0]: {:?} }}",
+                "CcmrOutput1ch {{ ccs[0]: {:?}, ocfe[0]: {=bool:?}, ocpe[0]: {=bool:?}, ocm[0]: {:?}, occe[0]: {=bool:?} }}",
                 self.ccs(0usize),
                 self.ocfe(0usize),
                 self.ocpe(0usize),
-                self.ocm(0usize)
+                self.ocm(0usize),
+                self.occe(0usize)
             )
         }
     }
@@ -2730,18 +2813,39 @@ pub mod regs {
         #[doc = "Output compare y mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn ocm(&self, n: usize) -> super::vals::Ocm {
+        pub const fn ocm(&self, n: usize) -> super::vals::Ocm2ch {
             assert!(n < 2usize);
+            let mut val = 0;
             let offs = 4usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x07;
-            super::vals::Ocm::from_bits(val as u8)
+            val += (((self.0 >> offs) & 0x07) << 0usize);
+            let offs = 16usize + n * 8usize;
+            val += (((self.0 >> offs) & 0x01) << 3usize);
+            super::vals::Ocm2ch::from_bits(val as u8)
         }
         #[doc = "Output compare y mode"]
         #[inline(always)]
-        pub const fn set_ocm(&mut self, n: usize, val: super::vals::Ocm) {
+        pub const fn set_ocm(&mut self, n: usize, val: super::vals::Ocm2ch) {
             assert!(n < 2usize);
             let offs = 4usize + n * 8usize;
-            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << offs);
+            let offs = 16usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32 >> 3usize) & 0x01) << offs);
+        }
+        #[doc = "Output compare y clear enable (only on STM32F3 TIM15/16/17 and STM32L1 TIM9/10/11)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn occe(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Output compare y clear enable (only on STM32F3 TIM15/16/17 and STM32L1 TIM9/10/11)"]
+        #[inline(always)]
+        pub const fn set_occe(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 7usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for CcmrOutput2ch {
@@ -2762,6 +2866,8 @@ pub mod regs {
                 .field("ocpe[1]", &self.ocpe(1usize))
                 .field("ocm[0]", &self.ocm(0usize))
                 .field("ocm[1]", &self.ocm(1usize))
+                .field("occe[0]", &self.occe(0usize))
+                .field("occe[1]", &self.occe(1usize))
                 .finish()
         }
     }
@@ -2770,7 +2876,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "CcmrOutput2ch {{ ccs[0]: {:?}, ccs[1]: {:?}, ocfe[0]: {=bool:?}, ocfe[1]: {=bool:?}, ocpe[0]: {=bool:?}, ocpe[1]: {=bool:?}, ocm[0]: {:?}, ocm[1]: {:?} }}",
+                "CcmrOutput2ch {{ ccs[0]: {:?}, ccs[1]: {:?}, ocfe[0]: {=bool:?}, ocfe[1]: {=bool:?}, ocpe[0]: {=bool:?}, ocpe[1]: {=bool:?}, ocm[0]: {:?}, ocm[1]: {:?}, occe[0]: {=bool:?}, occe[1]: {=bool:?} }}",
                 self.ccs(0usize),
                 self.ccs(1usize),
                 self.ocfe(0usize),
@@ -2778,7 +2884,9 @@ pub mod regs {
                 self.ocpe(0usize),
                 self.ocpe(1usize),
                 self.ocm(0usize),
-                self.ocm(1usize)
+                self.ocm(1usize),
+                self.occe(0usize),
+                self.occe(1usize)
             )
         }
     }
@@ -2840,8 +2948,11 @@ pub mod regs {
         #[inline(always)]
         pub const fn ocm(&self, n: usize) -> super::vals::Ocm {
             assert!(n < 2usize);
+            let mut val = 0;
             let offs = 4usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x07;
+            val += (((self.0 >> offs) & 0x07) << 0usize);
+            let offs = 16usize + n * 8usize;
+            val += (((self.0 >> offs) & 0x01) << 3usize);
             super::vals::Ocm::from_bits(val as u8)
         }
         #[doc = "Output compare y mode"]
@@ -2849,7 +2960,9 @@ pub mod regs {
         pub const fn set_ocm(&mut self, n: usize, val: super::vals::Ocm) {
             assert!(n < 2usize);
             let offs = 4usize + n * 8usize;
-            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
+            self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << offs);
+            let offs = 16usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32 >> 3usize) & 0x01) << offs);
         }
         #[doc = "Output compare y clear enable"]
         #[must_use]
@@ -3107,14 +3220,14 @@ pub mod regs {
         pub const fn set_urs(&mut self, val: super::vals::Urs) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
         }
-        #[doc = "One-pulse mode enbaled"]
+        #[doc = "One-pulse mode"]
         #[must_use]
         #[inline(always)]
         pub const fn opm(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "One-pulse mode enbaled"]
+        #[doc = "One-pulse mode"]
         #[inline(always)]
         pub const fn set_opm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -3219,14 +3332,14 @@ pub mod regs {
         pub const fn set_urs(&mut self, val: super::vals::Urs) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
         }
-        #[doc = "One-pulse mode enbaled"]
+        #[doc = "One-pulse mode"]
         #[must_use]
         #[inline(always)]
         pub const fn opm(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "One-pulse mode enbaled"]
+        #[doc = "One-pulse mode"]
         #[inline(always)]
         pub const fn set_opm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -3373,14 +3486,14 @@ pub mod regs {
         pub const fn set_urs(&mut self, val: super::vals::Urs) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
         }
-        #[doc = "One-pulse mode enbaled"]
+        #[doc = "One-pulse mode"]
         #[must_use]
         #[inline(always)]
         pub const fn opm(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "One-pulse mode enbaled"]
+        #[doc = "One-pulse mode"]
         #[inline(always)]
         pub const fn set_opm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -3539,19 +3652,19 @@ pub mod regs {
             let offs = 8usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output Idle state x N x (x=1-4)"]
+        #[doc = "Output Idle state x (x=1-3) complementary output"]
         #[must_use]
         #[inline(always)]
         pub const fn oisn(&self, n: usize) -> bool {
-            assert!(n < 4usize);
+            assert!(n < 3usize);
             let offs = 9usize + n * 2usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output Idle state x N x (x=1-4)"]
+        #[doc = "Output Idle state x (x=1-3) complementary output"]
         #[inline(always)]
         pub const fn set_oisn(&mut self, n: usize, val: bool) {
-            assert!(n < 4usize);
+            assert!(n < 3usize);
             let offs = 9usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
@@ -3592,7 +3705,6 @@ pub mod regs {
                 .field("oisn[0]", &self.oisn(0usize))
                 .field("oisn[1]", &self.oisn(1usize))
                 .field("oisn[2]", &self.oisn(2usize))
-                .field("oisn[3]", &self.oisn(3usize))
                 .field("mms2", &self.mms2())
                 .finish()
         }
@@ -3602,7 +3714,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2Adv {{ ccpc: {=bool:?}, ccus: {=bool:?}, ccds: {:?}, mms: {:?}, ti1s: {:?}, ois[0]: {=bool:?}, ois[1]: {=bool:?}, ois[2]: {=bool:?}, ois[3]: {=bool:?}, ois[4]: {=bool:?}, ois[5]: {=bool:?}, oisn[0]: {=bool:?}, oisn[1]: {=bool:?}, oisn[2]: {=bool:?}, oisn[3]: {=bool:?}, mms2: {:?} }}",
+                "Cr2Adv {{ ccpc: {=bool:?}, ccus: {=bool:?}, ccds: {:?}, mms: {:?}, ti1s: {:?}, ois[0]: {=bool:?}, ois[1]: {=bool:?}, ois[2]: {=bool:?}, ois[3]: {=bool:?}, ois[4]: {=bool:?}, ois[5]: {=bool:?}, oisn[0]: {=bool:?}, oisn[1]: {=bool:?}, oisn[2]: {=bool:?}, mms2: {:?} }}",
                 self.ccpc(),
                 self.ccus(),
                 self.ccds(),
@@ -3617,7 +3729,6 @@ pub mod regs {
                 self.oisn(0usize),
                 self.oisn(1usize),
                 self.oisn(2usize),
-                self.oisn(3usize),
                 self.mms2()
             )
         }
@@ -3785,7 +3896,7 @@ pub mod regs {
             let offs = 8usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output Idle state x (x=1)"]
+        #[doc = "Output Idle state x (x=1) complementary output"]
         #[must_use]
         #[inline(always)]
         pub const fn oisn(&self, n: usize) -> bool {
@@ -3794,7 +3905,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output Idle state x (x=1)"]
+        #[doc = "Output Idle state x (x=1) complementary output"]
         #[inline(always)]
         pub const fn set_oisn(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -3851,18 +3962,6 @@ pub mod regs {
         pub const fn set_mms(&mut self, val: super::vals::Mms) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
-        #[doc = "TI1 selection"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ti1s(&self) -> super::vals::Ti1s {
-            let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Ti1s::from_bits(val as u8)
-        }
-        #[doc = "TI1 selection"]
-        #[inline(always)]
-        pub const fn set_ti1s(&mut self, val: super::vals::Ti1s) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
-        }
     }
     impl Default for Cr2_2ch {
         #[inline(always)]
@@ -3873,16 +3972,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Cr2_2ch {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cr2_2ch")
-                .field("mms", &self.mms())
-                .field("ti1s", &self.ti1s())
-                .finish()
+            f.debug_struct("Cr2_2ch").field("mms", &self.mms()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Cr2_2ch {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Cr2_2ch {{ mms: {:?}, ti1s: {:?} }}", self.mms(), self.ti1s())
+            defmt::write!(f, "Cr2_2ch {{ mms: {:?} }}", self.mms())
         }
     }
     #[doc = "control register 2"]
@@ -3966,7 +4062,7 @@ pub mod regs {
             let offs = 8usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Output Idle state x (x=1)"]
+        #[doc = "Output Idle state x (x=1) complementary output"]
         #[must_use]
         #[inline(always)]
         pub const fn oisn(&self, n: usize) -> bool {
@@ -3975,7 +4071,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Output Idle state x (x=1)"]
+        #[doc = "Output Idle state x (x=1) complementary output"]
         #[inline(always)]
         pub const fn set_oisn(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -4177,6 +4273,18 @@ pub mod regs {
         pub const fn set_comie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
+        #[doc = "Trigger interrupt enable (TIM16/17 only on STM32F100)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tie(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Trigger interrupt enable (TIM16/17 only on STM32F100)"]
+        #[inline(always)]
+        pub const fn set_tie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
         #[doc = "Break interrupt enable"]
         #[must_use]
         #[inline(always)]
@@ -4217,6 +4325,18 @@ pub mod regs {
             let offs = 9usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
+        #[doc = "Trigger DMA request enable (TIM16/17 only on STM32F100)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tde(&self) -> bool {
+            let val = (self.0 >> 14usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Trigger DMA request enable (TIM16/17 only on STM32F100)"]
+        #[inline(always)]
+        pub const fn set_tde(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+        }
     }
     impl Default for Dier1chCmp {
         #[inline(always)]
@@ -4231,9 +4351,11 @@ pub mod regs {
                 .field("uie", &self.uie())
                 .field("ccie[0]", &self.ccie(0usize))
                 .field("comie", &self.comie())
+                .field("tie", &self.tie())
                 .field("bie", &self.bie())
                 .field("ude", &self.ude())
                 .field("ccde[0]", &self.ccde(0usize))
+                .field("tde", &self.tde())
                 .finish()
         }
     }
@@ -4242,13 +4364,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dier1chCmp {{ uie: {=bool:?}, ccie[0]: {=bool:?}, comie: {=bool:?}, bie: {=bool:?}, ude: {=bool:?}, ccde[0]: {=bool:?} }}",
+                "Dier1chCmp {{ uie: {=bool:?}, ccie[0]: {=bool:?}, comie: {=bool:?}, tie: {=bool:?}, bie: {=bool:?}, ude: {=bool:?}, ccde[0]: {=bool:?}, tde: {=bool:?} }}",
                 self.uie(),
                 self.ccie(0usize),
                 self.comie(),
+                self.tie(),
                 self.bie(),
                 self.ude(),
-                self.ccde(0usize)
+                self.ccde(0usize),
+                self.tde()
             )
         }
     }
@@ -4409,19 +4533,19 @@ pub mod regs {
         pub const fn set_ude(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Capture/Compare x (x=1) DMA request enable"]
+        #[doc = "Capture/Compare x (x=1-2) DMA request enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ccde(&self, n: usize) -> bool {
-            assert!(n < 1usize);
+            assert!(n < 2usize);
             let offs = 9usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/Compare x (x=1) DMA request enable"]
+        #[doc = "Capture/Compare x (x=1-2) DMA request enable"]
         #[inline(always)]
         pub const fn set_ccde(&mut self, n: usize, val: bool) {
-            assert!(n < 1usize);
+            assert!(n < 2usize);
             let offs = 9usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
@@ -4468,6 +4592,7 @@ pub mod regs {
                 .field("bie", &self.bie())
                 .field("ude", &self.ude())
                 .field("ccde[0]", &self.ccde(0usize))
+                .field("ccde[1]", &self.ccde(1usize))
                 .field("comde", &self.comde())
                 .field("tde", &self.tde())
                 .finish()
@@ -4478,7 +4603,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dier2chCmp {{ uie: {=bool:?}, ccie[0]: {=bool:?}, ccie[1]: {=bool:?}, comie: {=bool:?}, tie: {=bool:?}, bie: {=bool:?}, ude: {=bool:?}, ccde[0]: {=bool:?}, comde: {=bool:?}, tde: {=bool:?} }}",
+                "Dier2chCmp {{ uie: {=bool:?}, ccie[0]: {=bool:?}, ccie[1]: {=bool:?}, comie: {=bool:?}, tie: {=bool:?}, bie: {=bool:?}, ude: {=bool:?}, ccde[0]: {=bool:?}, ccde[1]: {=bool:?}, comde: {=bool:?}, tde: {=bool:?} }}",
                 self.uie(),
                 self.ccie(0usize),
                 self.ccie(1usize),
@@ -4487,6 +4612,7 @@ pub mod regs {
                 self.bie(),
                 self.ude(),
                 self.ccde(0usize),
+                self.ccde(1usize),
                 self.comde(),
                 self.tde()
             )
@@ -5031,6 +5157,18 @@ pub mod regs {
         pub const fn set_comg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
+        #[doc = "Trigger generation (TIM16/17 only on STM32F100)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tg(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Trigger generation (TIM16/17 only on STM32F100)"]
+        #[inline(always)]
+        pub const fn set_tg(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
         #[doc = "Break x (x=1) generation"]
         #[must_use]
         #[inline(always)]
@@ -5061,6 +5199,7 @@ pub mod regs {
                 .field("ug", &self.ug())
                 .field("ccg[0]", &self.ccg(0usize))
                 .field("comg", &self.comg())
+                .field("tg", &self.tg())
                 .field("bg[0]", &self.bg(0usize))
                 .finish()
         }
@@ -5070,10 +5209,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Egr1chCmp {{ ug: {=bool:?}, ccg[0]: {=bool:?}, comg: {=bool:?}, bg[0]: {=bool:?} }}",
+                "Egr1chCmp {{ ug: {=bool:?}, ccg[0]: {=bool:?}, comg: {=bool:?}, tg: {=bool:?}, bg[0]: {=bool:?} }}",
                 self.ug(),
                 self.ccg(0usize),
                 self.comg(),
+                self.tg(),
                 self.bg(0usize)
             )
         }
@@ -5567,6 +5707,90 @@ pub mod regs {
     #[doc = "slave mode control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Smcr1ch(pub u32);
+    impl Smcr1ch {
+        #[doc = "External trigger filter"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn etf(&self) -> super::vals::FilterValue {
+            let val = (self.0 >> 8usize) & 0x0f;
+            super::vals::FilterValue::from_bits(val as u8)
+        }
+        #[doc = "External trigger filter"]
+        #[inline(always)]
+        pub const fn set_etf(&mut self, val: super::vals::FilterValue) {
+            self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
+        }
+        #[doc = "External trigger prescaler"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn etps(&self) -> super::vals::Etps {
+            let val = (self.0 >> 12usize) & 0x03;
+            super::vals::Etps::from_bits(val as u8)
+        }
+        #[doc = "External trigger prescaler"]
+        #[inline(always)]
+        pub const fn set_etps(&mut self, val: super::vals::Etps) {
+            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
+        }
+        #[doc = "External clock mode 2 enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ece(&self) -> bool {
+            let val = (self.0 >> 14usize) & 0x01;
+            val != 0
+        }
+        #[doc = "External clock mode 2 enable"]
+        #[inline(always)]
+        pub const fn set_ece(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+        }
+        #[doc = "External trigger polarity"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn etp(&self) -> super::vals::Etp {
+            let val = (self.0 >> 15usize) & 0x01;
+            super::vals::Etp::from_bits(val as u8)
+        }
+        #[doc = "External trigger polarity"]
+        #[inline(always)]
+        pub const fn set_etp(&mut self, val: super::vals::Etp) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
+        }
+    }
+    impl Default for Smcr1ch {
+        #[inline(always)]
+        fn default() -> Smcr1ch {
+            Smcr1ch(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Smcr1ch {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Smcr1ch")
+                .field("etf", &self.etf())
+                .field("etps", &self.etps())
+                .field("ece", &self.ece())
+                .field("etp", &self.etp())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Smcr1ch {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Smcr1ch {{ etf: {:?}, etps: {:?}, ece: {=bool:?}, etp: {:?} }}",
+                self.etf(),
+                self.etps(),
+                self.ece(),
+                self.etp()
+            )
+        }
+    }
+    #[doc = "slave mode control register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Smcr2ch(pub u32);
     impl Smcr2ch {
         #[doc = "Slave mode selection"]
@@ -5588,16 +5812,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn ts(&self) -> super::vals::Ts {
-            let mut val = 0;
-            val += (((self.0 >> 4usize) & 0x07) << 0usize);
-            val += (((self.0 >> 20usize) & 0x03) << 3usize);
+            let val = (self.0 >> 4usize) & 0x07;
             super::vals::Ts::from_bits(val as u8)
         }
         #[doc = "Trigger selection"]
         #[inline(always)]
         pub const fn set_ts(&mut self, val: super::vals::Ts) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << 4usize);
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32 >> 3usize) & 0x03) << 20usize);
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "Master/Slave mode"]
         #[must_use]
@@ -5660,20 +5881,29 @@ pub mod regs {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << 0usize);
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32 >> 3usize) & 0x01) << 16usize);
         }
+        #[doc = "OCREF clear selection"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn occs(&self) -> super::vals::Occs {
+            let val = (self.0 >> 3usize) & 0x01;
+            super::vals::Occs::from_bits(val as u8)
+        }
+        #[doc = "OCREF clear selection"]
+        #[inline(always)]
+        pub const fn set_occs(&mut self, val: super::vals::Occs) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        }
         #[doc = "Trigger selection"]
         #[must_use]
         #[inline(always)]
         pub const fn ts(&self) -> super::vals::Ts {
-            let mut val = 0;
-            val += (((self.0 >> 4usize) & 0x07) << 0usize);
-            val += (((self.0 >> 20usize) & 0x03) << 3usize);
+            let val = (self.0 >> 4usize) & 0x07;
             super::vals::Ts::from_bits(val as u8)
         }
         #[doc = "Trigger selection"]
         #[inline(always)]
         pub const fn set_ts(&mut self, val: super::vals::Ts) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32 >> 0usize) & 0x07) << 4usize);
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32 >> 3usize) & 0x03) << 20usize);
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "Master/Slave mode"]
         #[must_use]
@@ -5747,6 +5977,7 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("SmcrGp16")
                 .field("sms", &self.sms())
+                .field("occs", &self.occs())
                 .field("ts", &self.ts())
                 .field("msm", &self.msm())
                 .field("etf", &self.etf())
@@ -5761,8 +5992,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "SmcrGp16 {{ sms: {:?}, ts: {:?}, msm: {:?}, etf: {:?}, etps: {:?}, ece: {=bool:?}, etp: {:?} }}",
+                "SmcrGp16 {{ sms: {:?}, occs: {:?}, ts: {:?}, msm: {:?}, etf: {:?}, etps: {:?}, ece: {=bool:?}, etp: {:?} }}",
                 self.sms(),
+                self.occs(),
                 self.ts(),
                 self.msm(),
                 self.etf(),
@@ -5895,6 +6127,18 @@ pub mod regs {
         pub const fn set_comif(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
+        #[doc = "Trigger interrupt flag (TIM16/17 only on STM32F100)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tif(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Trigger interrupt flag (TIM16/17 only on STM32F100)"]
+        #[inline(always)]
+        pub const fn set_tif(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
         #[doc = "Break x (x=1) interrupt flag"]
         #[must_use]
         #[inline(always)]
@@ -5941,6 +6185,7 @@ pub mod regs {
                 .field("uif", &self.uif())
                 .field("ccif[0]", &self.ccif(0usize))
                 .field("comif", &self.comif())
+                .field("tif", &self.tif())
                 .field("bif[0]", &self.bif(0usize))
                 .field("ccof[0]", &self.ccof(0usize))
                 .finish()
@@ -5951,10 +6196,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr1chCmp {{ uif: {=bool:?}, ccif[0]: {=bool:?}, comif: {=bool:?}, bif[0]: {=bool:?}, ccof[0]: {=bool:?} }}",
+                "Sr1chCmp {{ uif: {=bool:?}, ccif[0]: {=bool:?}, comif: {=bool:?}, tif: {=bool:?}, bif[0]: {=bool:?}, ccof[0]: {=bool:?} }}",
                 self.uif(),
                 self.ccif(0usize),
                 self.comif(),
+                self.tif(),
                 self.bif(0usize),
                 self.ccof(0usize)
             )
@@ -6504,150 +6750,72 @@ pub mod regs {
             )
         }
     }
-    #[doc = "input selection register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Tisel1ch(pub u32);
-    impl Tisel1ch {
-        #[doc = "Selects TIM_TIx (x=1) input"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tisel(&self, n: usize) -> u8 {
-            assert!(n < 1usize);
-            let offs = 0usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x0f;
-            val as u8
-        }
-        #[doc = "Selects TIM_TIx (x=1) input"]
-        #[inline(always)]
-        pub const fn set_tisel(&mut self, n: usize, val: u8) {
-            assert!(n < 1usize);
-            let offs = 0usize + n * 8usize;
-            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
-        }
-    }
-    impl Default for Tisel1ch {
-        #[inline(always)]
-        fn default() -> Tisel1ch {
-            Tisel1ch(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Tisel1ch {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Tisel1ch")
-                .field("tisel[0]", &self.tisel(0usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Tisel1ch {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Tisel1ch {{ tisel[0]: {=u8:?} }}", self.tisel(0usize))
-        }
-    }
-    #[doc = "input selection register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Tisel2ch(pub u32);
-    impl Tisel2ch {
-        #[doc = "Selects TIM_TIx (x=1-2) input"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tisel(&self, n: usize) -> u8 {
-            assert!(n < 2usize);
-            let offs = 0usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x0f;
-            val as u8
-        }
-        #[doc = "Selects TIM_TIx (x=1-2) input"]
-        #[inline(always)]
-        pub const fn set_tisel(&mut self, n: usize, val: u8) {
-            assert!(n < 2usize);
-            let offs = 0usize + n * 8usize;
-            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
-        }
-    }
-    impl Default for Tisel2ch {
-        #[inline(always)]
-        fn default() -> Tisel2ch {
-            Tisel2ch(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Tisel2ch {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Tisel2ch")
-                .field("tisel[0]", &self.tisel(0usize))
-                .field("tisel[1]", &self.tisel(1usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Tisel2ch {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Tisel2ch {{ tisel[0]: {=u8:?}, tisel[1]: {=u8:?} }}",
-                self.tisel(0usize),
-                self.tisel(1usize)
-            )
-        }
-    }
-    #[doc = "input selection register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct TiselGp16(pub u32);
-    impl TiselGp16 {
-        #[doc = "Selects TIM_TIx (x=1-4) input"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tisel(&self, n: usize) -> u8 {
-            assert!(n < 4usize);
-            let offs = 0usize + n * 8usize;
-            let val = (self.0 >> offs) & 0x0f;
-            val as u8
-        }
-        #[doc = "Selects TIM_TIx (x=1-4) input"]
-        #[inline(always)]
-        pub const fn set_tisel(&mut self, n: usize, val: u8) {
-            assert!(n < 4usize);
-            let offs = 0usize + n * 8usize;
-            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
-        }
-    }
-    impl Default for TiselGp16 {
-        #[inline(always)]
-        fn default() -> TiselGp16 {
-            TiselGp16(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for TiselGp16 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("TiselGp16")
-                .field("tisel[0]", &self.tisel(0usize))
-                .field("tisel[1]", &self.tisel(1usize))
-                .field("tisel[2]", &self.tisel(2usize))
-                .field("tisel[3]", &self.tisel(3usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for TiselGp16 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "TiselGp16 {{ tisel[0]: {=u8:?}, tisel[1]: {=u8:?}, tisel[2]: {=u8:?}, tisel[3]: {=u8:?} }}",
-                self.tisel(0usize),
-                self.tisel(1usize),
-                self.tisel(2usize),
-                self.tisel(3usize)
-            )
-        }
-    }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bkbid {
+        #[doc = "Break input tim_brk in input mode"]
+        Input = 0x0,
+        #[doc = "Break input tim_brk in bidirectional mode"]
+        Bidirectional = 0x01,
+    }
+    impl Bkbid {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bkbid {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bkbid {
+        #[inline(always)]
+        fn from(val: u8) -> Bkbid {
+            Bkbid::from_bits(val)
+        }
+    }
+    impl From<Bkbid> for u8 {
+        #[inline(always)]
+        fn from(val: Bkbid) -> u8 {
+            Bkbid::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bkdsrm {
+        #[doc = "Break input tim_brk is armed"]
+        Armed = 0x0,
+        #[doc = "Break input tim_brk is disarmed"]
+        Disarmed = 0x01,
+    }
+    impl Bkdsrm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bkdsrm {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bkdsrm {
+        #[inline(always)]
+        fn from(val: u8) -> Bkdsrm {
+            Bkdsrm::from_bits(val)
+        }
+    }
+    impl From<Bkdsrm> for u8 {
+        #[inline(always)]
+        fn from(val: Bkdsrm) -> u8 {
+            Bkdsrm::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -7079,6 +7247,42 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Icpsc {
+        #[doc = "No prescaler, capture is done each time an edge is detected on the capture input"]
+        Div1 = 0x0,
+        #[doc = "Capture is done once every 2 events"]
+        Div2 = 0x01,
+        #[doc = "Capture is done once every 4 events"]
+        Div4 = 0x02,
+        #[doc = "Capture is done once every 8 events"]
+        Div8 = 0x03,
+    }
+    impl Icpsc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Icpsc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Icpsc {
+        #[inline(always)]
+        fn from(val: u8) -> Icpsc {
+            Icpsc::from_bits(val)
+        }
+    }
+    impl From<Icpsc> for u8 {
+        #[inline(always)]
+        fn from(val: Icpsc) -> u8 {
+            Icpsc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lock {
         #[doc = "No bit is write protected"]
         Disabled = 0x0,
@@ -7251,6 +7455,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Occs {
+        #[doc = "OCREF_CLR_INT is connected to the OCREF_CLR input"]
+        Input = 0x0,
+        #[doc = "OCREF_CLR_INT is connected to ETRF"]
+        Etrf = 0x01,
+    }
+    impl Occs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Occs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Occs {
+        #[inline(always)]
+        fn from(val: u8) -> Occs {
+            Occs::from_bits(val)
+        }
+    }
+    impl From<Occs> for u8 {
+        #[inline(always)]
+        fn from(val: Occs) -> u8 {
+            Occs::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ocm {
         #[doc = "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs"]
         Frozen = 0x0,
@@ -7268,11 +7504,25 @@ pub mod vals {
         PwmMode1 = 0x06,
         #[doc = "Inversely to PwmMode1"]
         PwmMode2 = 0x07,
+        #[doc = "Retriggerable OPM mode 1. In up-counting mode, the channel is active until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 1 and the channels becomes active again at the next update. In down-counting mode, the channel is inactive until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 1 and the channels becomes inactive again at the next update."]
+        RetrigerrableOpmMode1 = 0x08,
+        #[doc = "Retriggerable OPM mode 2. In up-counting mode, the channel is inactive until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 2 and the channels becomes inactive again at the next update. In down- counting mode, the channel is active until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 1 and the channels becomes active again at the next update."]
+        RetrigerrableOpmMode2 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        #[doc = "tim_oc1ref has the same behavior as in PWM mode 1. tim_oc1refc is the logical OR between tim_oc1ref and tim_oc2ref."]
+        CombinedPwmMode1 = 0x0c,
+        #[doc = "tim_oc1ref has the same behavior as in PWM mode 2. tim_oc1refc is the logical AND between tim_oc1ref and tim_oc2ref."]
+        CombinedPwmMode2 = 0x0d,
+        #[doc = "tim_oc1ref has the same behavior as in PWM mode 1. tim_oc1refc outputs tim_oc1ref when the counter is counting up, tim_oc2ref when it is counting down."]
+        AsymmetricPwmMode1 = 0x0e,
+        #[doc = "tim_oc1ref has the same behavior as in PWM mode 2. tim_oc1refc outputs tim_oc1ref when the counter is counting up, tim_oc2ref when it is counting down."]
+        AsymmetricPwmMode2 = 0x0f,
     }
     impl Ocm {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> Ocm {
-            unsafe { core::mem::transmute(val & 0x07) }
+            unsafe { core::mem::transmute(val & 0x0f) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
@@ -7289,6 +7539,114 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Ocm) -> u8 {
             Ocm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ocm1ch {
+        #[doc = "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs"]
+        Frozen = 0x0,
+        #[doc = "Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register"]
+        ActiveOnMatch = 0x01,
+        #[doc = "Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register"]
+        InactiveOnMatch = 0x02,
+        #[doc = "OCyREF toggles when TIMx_CNT=TIMx_CCRy"]
+        Toggle = 0x03,
+        #[doc = "OCyREF is forced low"]
+        ForceInactive = 0x04,
+        #[doc = "OCyREF is forced high"]
+        ForceActive = 0x05,
+        #[doc = "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active"]
+        PwmMode1 = 0x06,
+        #[doc = "Inversely to PwmMode1"]
+        PwmMode2 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Ocm1ch {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ocm1ch {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ocm1ch {
+        #[inline(always)]
+        fn from(val: u8) -> Ocm1ch {
+            Ocm1ch::from_bits(val)
+        }
+    }
+    impl From<Ocm1ch> for u8 {
+        #[inline(always)]
+        fn from(val: Ocm1ch) -> u8 {
+            Ocm1ch::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ocm2ch {
+        #[doc = "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs"]
+        Frozen = 0x0,
+        #[doc = "Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register"]
+        ActiveOnMatch = 0x01,
+        #[doc = "Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register"]
+        InactiveOnMatch = 0x02,
+        #[doc = "OCyREF toggles when TIMx_CNT=TIMx_CCRy"]
+        Toggle = 0x03,
+        #[doc = "OCyREF is forced low"]
+        ForceInactive = 0x04,
+        #[doc = "OCyREF is forced high"]
+        ForceActive = 0x05,
+        #[doc = "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active"]
+        PwmMode1 = 0x06,
+        #[doc = "Inversely to PwmMode1"]
+        PwmMode2 = 0x07,
+        #[doc = "Retriggerable OPM mode 1. In up-counting mode, the channel is active until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 1 and the channels becomes active again at the next update. In down-counting mode, the channel is inactive until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 1 and the channels becomes inactive again at the next update."]
+        RetrigerrableOpmMode1 = 0x08,
+        #[doc = "Retriggerable OPM mode 2. In up-counting mode, the channel is inactive until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 2 and the channels becomes inactive again at the next update. In down- counting mode, the channel is active until a trigger event is detected (on tim_trgi signal). Then, a comparison is performed as in PWM mode 1 and the channels becomes active again at the next update."]
+        RetrigerrableOpmMode2 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        #[doc = "tim_oc1ref has the same behavior as in PWM mode 1. tim_oc1refc is the logical OR between tim_oc1ref and tim_oc2ref."]
+        CombinedPwmMode1 = 0x0c,
+        #[doc = "tim_oc1ref has the same behavior as in PWM mode 2. tim_oc1refc is the logical AND between tim_oc1ref and tim_oc2ref."]
+        CombinedPwmMode2 = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Ocm2ch {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ocm2ch {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ocm2ch {
+        #[inline(always)]
+        fn from(val: u8) -> Ocm2ch {
+            Ocm2ch::from_bits(val)
+        }
+    }
+    impl From<Ocm2ch> for u8 {
+        #[inline(always)]
+        fn from(val: Ocm2ch) -> u8 {
+            Ocm2ch::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -7362,9 +7720,9 @@ pub mod vals {
     pub enum Sms {
         #[doc = "Slave mode disabled - if CEN = '1' then the prescaler is clocked directly by the internal clock."]
         Disabled = 0x0,
-        #[doc = "Encoder mode 1 - Counter counts up/down on TI2FP1 edge depending on TI1FP2 level."]
+        #[doc = "Encoder mode 1 - Counter counts up/down on TI1FP1 edge depending on TI2FP2 level."]
         EncoderMode1 = 0x01,
-        #[doc = "Encoder mode 2 - Counter counts up/down on TI1FP2 edge depending on TI2FP1 level."]
+        #[doc = "Encoder mode 2 - Counter counts up/down on TI2FP2 edge depending on TI1FP1 level."]
         EncoderMode2 = 0x02,
         #[doc = "Encoder mode 3 - Counter counts up/down on both TI1FP1 and TI2FP2 edges depending on the level of the other input."]
         EncoderMode3 = 0x03,
@@ -7461,47 +7819,11 @@ pub mod vals {
         Ti2fp2 = 0x06,
         #[doc = "External Trigger input"]
         Etrf = 0x07,
-        #[doc = "Internal Trigger 4"]
-        Itr4 = 0x08,
-        #[doc = "Internal Trigger 5"]
-        Itr5 = 0x09,
-        #[doc = "Internal Trigger 6"]
-        Itr6 = 0x0a,
-        #[doc = "Internal Trigger 7"]
-        Itr7 = 0x0b,
-        #[doc = "Internal Trigger 8"]
-        Itr8 = 0x0c,
-        #[doc = "Internal Trigger 9"]
-        Itr9 = 0x0d,
-        #[doc = "Internal Trigger 10"]
-        Itr10 = 0x0e,
-        #[doc = "Internal Trigger 11"]
-        Itr11 = 0x0f,
-        #[doc = "Internal Trigger 12"]
-        Itr12 = 0x10,
-        #[doc = "Internal Trigger 13"]
-        Itr13 = 0x11,
-        #[doc = "Internal Trigger 14"]
-        Itr14 = 0x12,
-        #[doc = "Internal Trigger 15"]
-        Itr15 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
     }
     impl Ts {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> Ts {
-            unsafe { core::mem::transmute(val & 0x1f) }
+            unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {

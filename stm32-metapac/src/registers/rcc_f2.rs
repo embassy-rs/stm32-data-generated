@@ -413,8 +413,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "usb_otg_hsulpien",
-                    description: Some("USB OTG HSULPI clock enable"),
+                    name: "usb_otg_hs_ulpien",
+                    description: Some("USB OTG HS ULPI clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -597,7 +597,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "usb_otg_hsulpilpen",
+                    name: "usb_otg_hs_ulpilpen",
                     description: Some("USB OTG HS ULPI clock enable during Sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -694,7 +694,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma1rst",
-                    description: Some("DMA2 reset"),
+                    description: Some("DMA1 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -845,7 +845,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsahrst",
+                    name: "hashrst",
                     description: Some("Hash module reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -1399,16 +1399,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "uart2rst",
-                    description: Some("USART 2 reset"),
+                    name: "usart2rst",
+                    description: Some("USART2 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "uart3rst",
-                    description: Some("USART 3 reset"),
+                    name: "usart3rst",
+                    description: Some("USART3 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -1912,7 +1912,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcpre",
-                    description: Some("HSE division factor for RTC clock"),
+                    description: Some("HSE division factor for RTC clock (HSE/RTCPRE; values 0 and 1 give no clock)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 5,
                     array: None,
@@ -1932,7 +1932,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Issrc"),
+                    enumm: Some("I2ssrc"),
                 },
                 Field {
                     name: "mco1pre",
@@ -2489,17 +2489,17 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Issrc",
+            name: "I2ssrc",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Ckin",
+                    name: "I2sCkin",
                     description: Some("External clock mapped on the I2S_CKIN pin used as I2S clock source"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Plli2s",
+                    name: "Plli2s1R",
                     description: Some("PLLI2S clock used as I2S clock source"),
                     value: 0,
                 },
@@ -4321,7 +4321,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
+                    name: "HseDivRtcpre",
                     description: Some("HSE oscillator clock divided by a prescaler used as RTC clock"),
                     value: 3,
                 },

@@ -217,14 +217,14 @@ pub mod regs {
         pub const fn set_discnum(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 13usize)) | (((val as u32) & 0x07) << 13usize);
         }
-        #[doc = "Dual mode selection (ADC1 only)"]
+        #[doc = "Dual mode selection (ADC1 of dual-ADC devices only; reserved on STM32F100/F101/F102/F37x)"]
         #[must_use]
         #[inline(always)]
         pub const fn dualmod(&self) -> super::vals::Dualmod {
             let val = (self.0 >> 16usize) & 0x0f;
             super::vals::Dualmod::from_bits(val as u8)
         }
-        #[doc = "Dual mode selection (ADC1 only)"]
+        #[doc = "Dual mode selection (ADC1 of dual-ADC devices only; reserved on STM32F100/F101/F102/F37x)"]
         #[inline(always)]
         pub const fn set_dualmod(&mut self, val: super::vals::Dualmod) {
             self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
@@ -529,14 +529,14 @@ pub mod regs {
         pub const fn set_data(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "ADC2 data (ADC1 in dual mode only)"]
+        #[doc = "ADC2 data (ADC1 in dual mode only; reserved on single-ADC devices STM32F100/F101/F102/F37x)"]
         #[must_use]
         #[inline(always)]
         pub const fn adc2data(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "ADC2 data (ADC1 in dual mode only)"]
+        #[doc = "ADC2 data (ADC1 in dual mode only; reserved on single-ADC devices STM32F100/F101/F102/F37x)"]
         #[inline(always)]
         pub const fn set_adc2data(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -1037,14 +1037,14 @@ pub mod regs {
         pub const fn set_awd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Regular channel end of conversion"]
+        #[doc = "End of conversion (regular or injected group)"]
         #[must_use]
         #[inline(always)]
         pub const fn eoc(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Regular channel end of conversion"]
+        #[doc = "End of conversion (regular or injected group)"]
         #[inline(always)]
         pub const fn set_eoc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);

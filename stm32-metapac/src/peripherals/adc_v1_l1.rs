@@ -35,9 +35,11 @@ impl Adc {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Sample time register. SMPR\\[i\\]
-holds the sample times of channels 10*i to 10*i+9 (SMPR\\[0\\]
-is what ST calls SMPR2, SMPR\\[1\\]
-SMPR1, ...)."]
+holds the sample times of channels 10*i to 10*i+9. SMPR\\[0\\]
+is what ST calls SMPR3, SMPR\\[1\\]
+SMPR2, SMPR\\[2\\]
+SMPR1, SMPR\\[3\\]
+SMPR0 (channels 30-31 only)."]
     #[inline(always)]
     pub const fn smpr(self, n: usize) -> crate::common::Reg<regs::Smpr, crate::common::RW> {
         assert!(n < 4usize);

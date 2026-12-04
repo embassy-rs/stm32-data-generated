@@ -893,7 +893,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllxtpre",
-                    description: Some("HSE divider for PLL entry"),
+                    description: Some(
+                        "LSB of PREDIV1 division factor. Same bit as CFGR2.PREDIV1[0]; divides the PREDIV1 input by 1 or 2 only when CFGR2.PREDIV1[3:1] is 0.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -977,7 +979,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("I2s2src"),
+                    enumm: Some("I2ssrc"),
                 },
                 Field {
                     name: "i2s3src",
@@ -985,7 +987,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("I2s2src"),
+                    enumm: Some("I2ssrc"),
                 },
             ],
         },
@@ -1463,13 +1465,13 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "I2s2src",
+            name: "I2ssrc",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Pll3",
-                    description: Some("PLL3 VCO clock selected as I2S clock entry"),
+                    name: "Pll3Vco",
+                    description: Some("PLL3 VCO clock (2 x PLL3CLK) selected as I2S clock entry"),
                     value: 1,
                 },
                 EnumVariant {
@@ -1500,24 +1502,24 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 5,
                 },
                 EnumVariant {
-                    name: "Pll",
-                    description: Some("PLL clock divided by 2 selected"),
-                    value: 7,
-                },
-                EnumVariant {
                     name: "Pll2",
                     description: Some("PLL2 clock selected"),
                     value: 8,
                 },
                 EnumVariant {
                     name: "Pll3",
-                    description: Some("PLL3 clock selected"),
+                    description: Some("PLL3 clock selected (for Ethernet)"),
                     value: 11,
                 },
                 EnumVariant {
-                    name: "Pll3div2",
+                    name: "Pll3Div2",
                     description: Some("PLL3 clock divided by 2 selected"),
                     value: 9,
+                },
+                EnumVariant {
+                    name: "PllDiv2",
+                    description: Some("PLL clock divided by 2 selected"),
+                    value: 7,
                 },
                 EnumVariant {
                     name: "Sys",
@@ -1526,7 +1528,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Xt1",
-                    description: Some("XT1 external oscillator selected"),
+                    description: Some("XT1 external 3-25 MHz oscillator clock selected (for Ethernet)"),
                     value: 10,
                 },
             ],
@@ -1632,7 +1634,9 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "HseDivPrediv",
-                    description: Some("HSE divided by PREDIV selected as PLL input clock"),
+                    description: Some(
+                        "Clock from PREDIV1 (HSE or PLL2, see CFGR2.PREDIV1SRC) selected as PLL input clock",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
@@ -1806,8 +1810,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
-                    description: Some("HSE oscillator clock divided by a prescaler used as RTC clock"),
+                    name: "HseDiv128",
+                    description: Some("HSE oscillator clock divided by 128 used as RTC clock"),
                     value: 3,
                 },
                 EnumVariant {

@@ -1,6 +1,6 @@
 {
   "block/COMP": {
-    "description": "Comparators.",
+    "description": "Comparators. COMP1 and COMP2 share this single register; both instances alias the same address.",
     "items": [
       {
         "name": "CSR",
@@ -45,7 +45,7 @@
       },
       {
         "name": "SW1",
-        "description": "COMP1_SW1 analog switch enable.",
+        "description": "COMP1_SW1 analog switch enable (Cat.4 devices only).",
         "bit_offset": 5,
         "bit_size": 1
       },
@@ -82,7 +82,7 @@
       },
       {
         "name": "INSEL",
-        "description": "Comparator 2 inverting input selection.",
+        "description": "Comparator 2 inverting input selection. COMP2 is enabled when INSEL is not 000 (there is no separate COMP2 enable bit).",
         "bit_offset": 18,
         "bit_size": 3,
         "enum": "INSEL"
@@ -96,37 +96,37 @@
       },
       {
         "name": "FCH3",
-        "description": "Select GPIO port PA3 as fast ADC input channel CH3.",
+        "description": "Select GPIO port PA3 as fast ADC input channel CH3 (Cat.3, 4, 5 and 6 devices only).",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
         "name": "FCH8",
-        "description": "Select GPIO port PB0 as fast ADC input channel CH8.",
+        "description": "Select GPIO port PB0 as fast ADC input channel CH8 (Cat.3, 4, 5 and 6 devices only).",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
         "name": "RCH13",
-        "description": "Select GPIO port PC3 as re-routed ADC input channel CH13.",
+        "description": "Select GPIO port PC3 as re-routed ADC input channel CH13 (Cat.4 devices only).",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
         "name": "CAIE",
-        "description": "Channel acquisition interrupt enable / clear.",
+        "description": "Channel acquisition interrupt enable / clear (Cat.3, 4, 5 and 6 devices only).",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
         "name": "CAIF",
-        "description": "Channel acquisition interrupt flag.",
+        "description": "Channel acquisition interrupt flag (Cat.3, 4, 5 and 6 devices only).",
         "bit_offset": 30,
         "bit_size": 1
       },
       {
         "name": "TSUSP",
-        "description": "Suspend Timer Mode.",
+        "description": "Suspend Timer Mode (Cat.3, 4, 5 and 6 devices only).",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -137,6 +137,7 @@
     "variants": [
       {
         "name": "None",
+        "description": "No selection, COMP2 disabled.",
         "value": 0
       },
       {
@@ -144,19 +145,23 @@
         "value": 1
       },
       {
-        "name": "Vrefint",
+        "name": "VRef",
+        "description": "VREFINT.",
         "value": 2
       },
       {
-        "name": "ThreeQuarterVrefint",
+        "name": "ThreeQuarterVRef",
+        "description": "3/4 VREFINT.",
         "value": 3
       },
       {
-        "name": "HalfVrefint",
+        "name": "HalfVRef",
+        "description": "1/2 VREFINT.",
         "value": 4
       },
       {
-        "name": "QuarterVrefint",
+        "name": "QuarterVRef",
+        "description": "1/4 VREFINT.",
         "value": 5
       },
       {

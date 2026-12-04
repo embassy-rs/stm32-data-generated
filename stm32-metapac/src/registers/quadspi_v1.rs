@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Fcr"),
                 }),
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "abr",
-                description: Some("ABR"),
+                description: Some("alternate bytes register"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -149,17 +149,61 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("Lptr"),
                 }),
             },
+            BlockItem {
+                name: "hwcfgr",
+                description: Some("hardware configuration register (only on STM32MP1)"),
+                array: None,
+                byte_offset: 0x3f0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Hwcfgr"),
+                }),
+            },
+            BlockItem {
+                name: "verr",
+                description: Some("version register (only on STM32MP1)"),
+                array: None,
+                byte_offset: 0x3f4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Verr"),
+                }),
+            },
+            BlockItem {
+                name: "ipidr",
+                description: Some("identification register (only on STM32MP1)"),
+                array: None,
+                byte_offset: 0x3f8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Ipidr"),
+                }),
+            },
+            BlockItem {
+                name: "sidr",
+                description: Some("size identification register (only on STM32MP1)"),
+                array: None,
+                byte_offset: 0x3fc,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Sidr"),
+                }),
+            },
         ],
     }],
     fieldsets: &[
         FieldSet {
             name: "Abr",
             extends: None,
-            description: Some("ABR"),
+            description: Some("alternate bytes register"),
             bit_size: 32,
             fields: &[Field {
                 name: "alternate",
-                description: Some("ALTERNATE"),
+                description: Some("Alternate bytes. Optional data to be sent to the flash memory."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -200,7 +244,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "admode",
@@ -208,7 +252,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "adsize",
@@ -216,7 +260,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "abmode",
@@ -224,7 +268,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "absize",
@@ -232,7 +276,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "dcyc",
@@ -248,7 +292,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "fmode",
@@ -256,7 +300,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("FunctionalMode"),
                 },
                 Field {
                     name: "sioo",
@@ -268,7 +312,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "frcm",
-                    description: Some("Free-running clock mode (not available on all chips!)"),
+                    description: Some("Free-running clock mode. Only on STM32H7 and STM32MP1."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -276,7 +320,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dhhc",
-                    description: Some("DDR hold half cycle"),
+                    description: Some(
+                        "DDR hold. 0: data output delayed using analog delay, 1: data output delayed by 1/4 of a QUADSPI output clock cycle (DDR mode only). Not on STM32WB.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -316,7 +362,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dmaen",
-                    description: Some("DMA enable (not available on all chips!)"),
+                    description: Some("DMA enable. Reserved on STM32H7."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -336,11 +382,11 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SampleShift"),
                 },
                 Field {
                     name: "dfm",
-                    description: Some("Dual-flash mode"),
+                    description: Some("Dual-flash mode. Not on STM32WB."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -348,17 +394,19 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fsel",
-                    description: Some("FLASH memory selection"),
+                    description: Some("FLASH memory selection. Not on STM32WB."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("FlashSelect"),
                 },
                 Field {
                     name: "fthres",
-                    description: Some("IFO threshold level"),
+                    description: Some(
+                        "FIFO threshold level. FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Bit 12 (FTHRES[4]) is reserved on STM32L4 and STM32G4, which have a 16-byte FIFO (FTHRES[3:0]).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
+                    bit_size: 5,
                     array: None,
                     enumm: None,
                 },
@@ -396,7 +444,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "toie",
-                    description: Some("TimeOut interrupt enable"),
+                    description: Some("Timeout interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -416,7 +464,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("MatchMode"),
                 },
                 Field {
                     name: "prescaler",
@@ -529,6 +577,60 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Hwcfgr",
+            extends: None,
+            description: Some("hardware configuration register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "fifosize",
+                    description: Some("FIFO size in words"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "fifoptr",
+                    description: Some("FIFO pointer size in bits"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "prescval",
+                    description: Some("Prescaler reset value"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "idlength",
+                    description: Some("Length of the AXI IDs"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ipidr",
+            extends: None,
+            description: Some("identification register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "id",
+                description: Some("Identification code"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Lptr",
             extends: None,
             description: Some("low-power timeout register"),
@@ -578,6 +680,20 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "mask",
                 description: Some("Status mask"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Sidr",
+            extends: None,
+            description: Some("size identification register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "sid",
+                description: Some("Size and identification code"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -640,14 +756,177 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "flevel",
-                    description: Some("FIFO level"),
+                    description: Some(
+                        "FIFO level. Number of valid bytes held in the FIFO (0 when empty, 32 when full). Bit 13 is reserved on STM32L4 and STM32G4, which have a 16-byte FIFO (FLEVEL[4:0]).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 7,
+                    bit_size: 6,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Verr",
+            extends: None,
+            description: Some("version register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "minrev",
+                    description: Some("Minor revision"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "majrev",
+                    description: Some("Major revision"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
                     array: None,
                     enumm: None,
                 },
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "FlashSelect",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "FlashOne",
+                    description: Some("FLASH 1 selected"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "FlashTwo",
+                    description: Some("FLASH 2 selected"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "FunctionalMode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AutoStatusPolling",
+                    description: Some("Automatic status-polling mode"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "IndirectRead",
+                    description: Some("Indirect-read mode"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "IndirectWrite",
+                    description: Some("Indirect-write mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "MemoryMapped",
+                    description: Some("Memory-mapped mode"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "MatchMode",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "MatchAnd",
+                    description: Some(
+                        "AND match mode, SMF is set if all the unmasked bits received from the flash memory match the corresponding bits in the match register",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "MatchOr",
+                    description: Some(
+                        "OR match mode, SMF is set if any of the unmasked bits received from the flash memory matches its corresponding bit in the match register",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "PhaseMode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "FourLines",
+                    description: Some("Four lines"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No phase (instruction/address/alternate bytes/data phase skipped)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "OneLine",
+                    description: Some("Single line"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "TwoLines",
+                    description: Some("Two lines"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "SampleShift",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "HalfCycle",
+                    description: Some("1/2 cycle shift"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No shift"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "SizeInBits",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "_16bit",
+                    description: Some("16-bit"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "_24bit",
+                    description: Some("24-bit"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "_32bit",
+                    description: Some("32-bit"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "_8bit",
+                    description: Some("8-bit"),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

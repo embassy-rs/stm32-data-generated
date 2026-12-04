@@ -51,15 +51,15 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "innsel",
+                    name: "inmsel",
                     description: Some("COMP1 input minus selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Comp1Innsel"),
+                    enumm: Some("Comp1Inm"),
                 },
                 Field {
-                    name: "wm",
+                    name: "winmode",
                     description: Some("COMP1 window mode selection bit."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -123,12 +123,12 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Speed"),
                 },
                 Field {
-                    name: "innsel",
+                    name: "inmsel",
                     description: Some("COMP2 input minus selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Comp2Innsel"),
+                    enumm: Some("Comp2Inm"),
                 },
                 Field {
                     name: "inpsel",
@@ -136,7 +136,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Comp2Inpsel"),
+                    enumm: Some("Comp2Inp"),
                 },
                 Field {
                     name: "lptimin2",
@@ -183,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "Comp1Innsel",
+            name: "Comp1Inm",
             description: None,
             bit_size: 2,
             variants: &[
@@ -194,29 +194,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pa4",
-                    description: None,
+                    description: Some("PA4 (DAC1 output on STM32L0x2/L0x3)."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Pa5",
-                    description: None,
+                    description: Some("PA5 (DAC2 output on STM32L0x2/L0x3)."),
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Vrefint",
-                    description: None,
+                    name: "VRef",
+                    description: Some("VREFINT."),
                     value: 0,
                 },
             ],
         },
         Enum {
-            name: "Comp2Innsel",
+            name: "Comp2Inm",
             description: None,
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "HalfVrefint",
-                    description: None,
+                    name: "HalfVRef",
+                    description: Some("1/2 VREFINT."),
                     value: 5,
                 },
                 EnumVariant {
@@ -226,12 +226,12 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pa4",
-                    description: None,
+                    description: Some("PA4 (DAC1 output on STM32L0x2/L0x3)."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Pa5",
-                    description: None,
+                    description: Some("PA5 (DAC2 output on STM32L0x2/L0x3)."),
                     value: 3,
                 },
                 EnumVariant {
@@ -240,24 +240,24 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 7,
                 },
                 EnumVariant {
-                    name: "QuarterVrefint",
-                    description: None,
+                    name: "QuarterVRef",
+                    description: Some("1/4 VREFINT."),
                     value: 4,
                 },
                 EnumVariant {
-                    name: "ThreeQuarterVrefint",
-                    description: None,
+                    name: "ThreeQuarterVRef",
+                    description: Some("3/4 VREFINT."),
                     value: 6,
                 },
                 EnumVariant {
-                    name: "Vrefint",
-                    description: None,
+                    name: "VRef",
+                    description: Some("VREFINT."),
                     value: 0,
                 },
             ],
         },
         Enum {
-            name: "Comp2Inpsel",
+            name: "Comp2Inp",
             description: None,
             bit_size: 3,
             variants: &[
@@ -268,7 +268,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pa7",
-                    description: None,
+                    description: Some("PA7 (STM32L0x1 category 1 devices only, reserved elsewhere)."),
                     value: 5,
                 },
                 EnumVariant {

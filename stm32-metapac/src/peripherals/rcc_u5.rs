@@ -41,7 +41,7 @@ impl Rcc {
     }
     #[doc = "RCC clock recovery RC register"]
     #[inline(always)]
-    pub const fn crrcr(self) -> crate::common::Reg<regs::Crrcr, crate::common::RW> {
+    pub const fn crrcr(self) -> crate::common::Reg<regs::Crrcr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "RCC clock configuration register 1"]
@@ -59,50 +59,23 @@ impl Rcc {
     pub const fn cfgr3(self) -> crate::common::Reg<regs::Cfgr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "RCC PLL1 configuration register"]
+    #[doc = "RCC PLLx configuration register"]
     #[inline(always)]
-    pub const fn pll1cfgr(self) -> crate::common::Reg<regs::Pll1cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
+    pub const fn pllcfgr(self, n: usize) -> crate::common::Reg<regs::Pllcfgr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize + n * 4usize) as _) }
     }
-    #[doc = "RCC PLL2 configuration register"]
+    #[doc = "RCC PLLx dividers register"]
     #[inline(always)]
-    pub const fn pll2cfgr(self) -> crate::common::Reg<regs::Pll23cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
+    pub const fn plldivr(self, n: usize) -> crate::common::Reg<regs::Plldivr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize + n * 8usize) as _) }
     }
-    #[doc = "RCC PLL3 configuration register"]
+    #[doc = "RCC PLLx fractional divider register"]
     #[inline(always)]
-    pub const fn pll3cfgr(self) -> crate::common::Reg<regs::Pll23cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "RCC PLL1 dividers register"]
-    #[inline(always)]
-    pub const fn pll1divr(self) -> crate::common::Reg<regs::Plldivr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "RCC PLL1 fractional divider register"]
-    #[inline(always)]
-    pub const fn pll1fracr(self) -> crate::common::Reg<regs::Pllfracr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "RCC PLL2 dividers configuration register"]
-    #[inline(always)]
-    pub const fn pll2divr(self) -> crate::common::Reg<regs::Plldivr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
-    }
-    #[doc = "RCC PLL2 fractional divider register"]
-    #[inline(always)]
-    pub const fn pll2fracr(self) -> crate::common::Reg<regs::Pllfracr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
-    }
-    #[doc = "RCC PLL3 dividers configuration register"]
-    #[inline(always)]
-    pub const fn pll3divr(self) -> crate::common::Reg<regs::Plldivr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
-    }
-    #[doc = "RCC PLL3 fractional divider register"]
-    #[inline(always)]
-    pub const fn pll3fracr(self) -> crate::common::Reg<regs::Pllfracr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
+    pub const fn pllfracr(self, n: usize) -> crate::common::Reg<regs::Pllfracr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize + n * 8usize) as _) }
     }
     #[doc = "RCC clock interrupt enable register"]
     #[inline(always)]
@@ -111,12 +84,12 @@ impl Rcc {
     }
     #[doc = "RCC clock interrupt flag register"]
     #[inline(always)]
-    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::RW> {
+    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
     #[doc = "RCC clock interrupt clear register"]
     #[inline(always)]
-    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::RW> {
+    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
     }
     #[doc = "RCC AHB1 peripheral reset register"]
@@ -3179,13 +3152,13 @@ pub mod regs {
         #[doc = "FDCAN1 clock enable Set and cleared by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan1en(&self) -> bool {
+        pub const fn fdcanen(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "FDCAN1 clock enable Set and cleared by software."]
         #[inline(always)]
-        pub const fn set_fdcan1en(&mut self, val: bool) {
+        pub const fn set_fdcanen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "UCPD1 clock enable Set and cleared by software."]
@@ -3215,7 +3188,7 @@ pub mod regs {
                 .field("lptim2en", &self.lptim2en())
                 .field("i2c5en", &self.i2c5en())
                 .field("i2c6en", &self.i2c6en())
-                .field("fdcan1en", &self.fdcan1en())
+                .field("fdcanen", &self.fdcanen())
                 .field("ucpd1en", &self.ucpd1en())
                 .finish()
         }
@@ -3225,12 +3198,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1enr2 {{ i2c4en: {=bool:?}, lptim2en: {=bool:?}, i2c5en: {=bool:?}, i2c6en: {=bool:?}, fdcan1en: {=bool:?}, ucpd1en: {=bool:?} }}",
+                "Apb1enr2 {{ i2c4en: {=bool:?}, lptim2en: {=bool:?}, i2c5en: {=bool:?}, i2c6en: {=bool:?}, fdcanen: {=bool:?}, ucpd1en: {=bool:?} }}",
                 self.i2c4en(),
                 self.lptim2en(),
                 self.i2c5en(),
                 self.i2c6en(),
-                self.fdcan1en(),
+                self.fdcanen(),
                 self.ucpd1en()
             )
         }
@@ -3529,13 +3502,13 @@ pub mod regs {
         #[doc = "FDCAN1 reset Set and cleared by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan1rst(&self) -> bool {
+        pub const fn fdcanrst(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "FDCAN1 reset Set and cleared by software."]
         #[inline(always)]
-        pub const fn set_fdcan1rst(&mut self, val: bool) {
+        pub const fn set_fdcanrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "UCPD1 reset Set and cleared by software."]
@@ -3565,7 +3538,7 @@ pub mod regs {
                 .field("lptim2rst", &self.lptim2rst())
                 .field("i2c5rst", &self.i2c5rst())
                 .field("i2c6rst", &self.i2c6rst())
-                .field("fdcan1rst", &self.fdcan1rst())
+                .field("fdcanrst", &self.fdcanrst())
                 .field("ucpd1rst", &self.ucpd1rst())
                 .finish()
         }
@@ -3575,12 +3548,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1rstr2 {{ i2c4rst: {=bool:?}, lptim2rst: {=bool:?}, i2c5rst: {=bool:?}, i2c6rst: {=bool:?}, fdcan1rst: {=bool:?}, ucpd1rst: {=bool:?} }}",
+                "Apb1rstr2 {{ i2c4rst: {=bool:?}, lptim2rst: {=bool:?}, i2c5rst: {=bool:?}, i2c6rst: {=bool:?}, fdcanrst: {=bool:?}, ucpd1rst: {=bool:?} }}",
                 self.i2c4rst(),
                 self.lptim2rst(),
                 self.i2c5rst(),
                 self.i2c6rst(),
-                self.fdcan1rst(),
+                self.fdcanrst(),
                 self.ucpd1rst()
             )
         }
@@ -3893,13 +3866,13 @@ pub mod regs {
         #[doc = "FDCAN1 clocks enable during Sleep and Stop modes Set and cleared by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan1smen(&self) -> bool {
+        pub const fn fdcansmen(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "FDCAN1 clocks enable during Sleep and Stop modes Set and cleared by software."]
         #[inline(always)]
-        pub const fn set_fdcan1smen(&mut self, val: bool) {
+        pub const fn set_fdcansmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "UCPD1 clocks enable during Sleep and Stop modes Set and cleared by software."]
@@ -3929,7 +3902,7 @@ pub mod regs {
                 .field("lptim2smen", &self.lptim2smen())
                 .field("i2c5smen", &self.i2c5smen())
                 .field("i2c6smen", &self.i2c6smen())
-                .field("fdcan1smen", &self.fdcan1smen())
+                .field("fdcansmen", &self.fdcansmen())
                 .field("ucpd1smen", &self.ucpd1smen())
                 .finish()
         }
@@ -3939,12 +3912,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1smenr2 {{ i2c4smen: {=bool:?}, lptim2smen: {=bool:?}, i2c5smen: {=bool:?}, i2c6smen: {=bool:?}, fdcan1smen: {=bool:?}, ucpd1smen: {=bool:?} }}",
+                "Apb1smenr2 {{ i2c4smen: {=bool:?}, lptim2smen: {=bool:?}, i2c5smen: {=bool:?}, i2c6smen: {=bool:?}, fdcansmen: {=bool:?}, ucpd1smen: {=bool:?} }}",
                 self.i2c4smen(),
                 self.lptim2smen(),
                 self.i2c5smen(),
                 self.i2c6smen(),
-                self.fdcan1smen(),
+                self.fdcansmen(),
                 self.ucpd1smen()
             )
         }
@@ -5529,23 +5502,23 @@ pub mod regs {
         #[doc = "FDCAN1 kernel clock source selection These bits are used to select the FDCAN1 kernel clock source."]
         #[must_use]
         #[inline(always)]
-        pub const fn fdcan1sel(&self) -> super::vals::Fdcansel {
+        pub const fn fdcansel(&self) -> super::vals::Fdcansel {
             let val = (self.0 >> 24usize) & 0x03;
             super::vals::Fdcansel::from_bits(val as u8)
         }
         #[doc = "FDCAN1 kernel clock source selection These bits are used to select the FDCAN1 kernel clock source."]
         #[inline(always)]
-        pub const fn set_fdcan1sel(&mut self, val: super::vals::Fdcansel) {
+        pub const fn set_fdcansel(&mut self, val: super::vals::Fdcansel) {
             self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
-        #[doc = "intermediate clock source selection These bits are used to select the clock source used by OTG_FS and SDMMC."]
+        #[doc = "intermediate clock source selection These bits are used to select the clock source used by OTG_FS, USB and SDMMC."]
         #[must_use]
         #[inline(always)]
         pub const fn iclksel(&self) -> super::vals::Iclksel {
             let val = (self.0 >> 26usize) & 0x03;
             super::vals::Iclksel::from_bits(val as u8)
         }
-        #[doc = "intermediate clock source selection These bits are used to select the clock source used by OTG_FS and SDMMC."]
+        #[doc = "intermediate clock source selection These bits are used to select the clock source used by OTG_FS, USB and SDMMC."]
         #[inline(always)]
         pub const fn set_iclksel(&mut self, val: super::vals::Iclksel) {
             self.0 = (self.0 & !(0x03 << 26usize)) | (((val.to_bits() as u32) & 0x03) << 26usize);
@@ -5587,7 +5560,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
                 .field("lptim2sel", &self.lptim2sel())
                 .field("spi1sel", &self.spi1sel())
                 .field("systicksel", &self.systicksel())
-                .field("fdcan1sel", &self.fdcan1sel())
+                .field("fdcansel", &self.fdcansel())
                 .field("iclksel", &self.iclksel())
                 .field("timicsel", &self.timicsel())
                 .finish()
@@ -5598,7 +5571,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccipr1 {{ usart1sel: {:?}, usart2sel: {:?}, usart3sel: {:?}, uart4sel: {:?}, uart5sel: {:?}, i2c1sel: {:?}, i2c2sel: {:?}, i2c4sel: {:?}, spi2sel: {:?}, lptim2sel: {:?}, spi1sel: {:?}, systicksel: {:?}, fdcan1sel: {:?}, iclksel: {:?}, timicsel: {:?} }}",
+                "Ccipr1 {{ usart1sel: {:?}, usart2sel: {:?}, usart3sel: {:?}, uart4sel: {:?}, uart5sel: {:?}, i2c1sel: {:?}, i2c2sel: {:?}, i2c4sel: {:?}, spi2sel: {:?}, lptim2sel: {:?}, spi1sel: {:?}, systicksel: {:?}, fdcansel: {:?}, iclksel: {:?}, timicsel: {:?} }}",
                 self.usart1sel(),
                 self.usart2sel(),
                 self.usart3sel(),
@@ -5611,7 +5584,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
                 self.lptim2sel(),
                 self.spi1sel(),
                 self.systicksel(),
-                self.fdcan1sel(),
+                self.fdcansel(),
                 self.iclksel(),
                 self.timicsel()
             )
@@ -5849,13 +5822,13 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         #[doc = "LPUART1 kernel clock source selection These bits are used to select the LPUART1 kernel clock source. others: reserved Note: The LPUART1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI, LSE or MSIK."]
         #[must_use]
         #[inline(always)]
-        pub const fn lpuart1sel(&self) -> super::vals::Lpusartsel {
+        pub const fn lpuart1sel(&self) -> super::vals::Lpuartsel {
             let val = (self.0 >> 0usize) & 0x07;
-            super::vals::Lpusartsel::from_bits(val as u8)
+            super::vals::Lpuartsel::from_bits(val as u8)
         }
         #[doc = "LPUART1 kernel clock source selection These bits are used to select the LPUART1 kernel clock source. others: reserved Note: The LPUART1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI, LSE or MSIK."]
         #[inline(always)]
-        pub const fn set_lpuart1sel(&mut self, val: super::vals::Lpusartsel) {
+        pub const fn set_lpuart1sel(&mut self, val: super::vals::Lpuartsel) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "SPI3 kernel clock source selection These bits are used to select the SPI3 kernel clock source. Note: The SPI3 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK."]
@@ -5906,14 +5879,14 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         pub const fn set_lptim1sel(&mut self, val: super::vals::Lptimsel) {
             self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
-        #[doc = "ADC1, ADC4 and DAC1 kernel clock source selection These bits are used to select the ADC1, ADC4 and DAC1 kernel clock source. others: reserved Note: The ADC1, ADC4 and DAC1 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK (only ADC4 and DAC1 are functional in Stop 2 mode)."]
+        #[doc = "ADC1, ADC2, ADC4 and DAC1 kernel clock source selection These bits are used to select the ADC1, ADC2, ADC4 and DAC1 kernel clock source. others: reserved Note: The ADC1, ADC4 and DAC1 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK (only ADC4 and DAC1 are functional in Stop 2 mode)."]
         #[must_use]
         #[inline(always)]
         pub const fn adcdacsel(&self) -> super::vals::Adcdacsel {
             let val = (self.0 >> 12usize) & 0x07;
             super::vals::Adcdacsel::from_bits(val as u8)
         }
-        #[doc = "ADC1, ADC4 and DAC1 kernel clock source selection These bits are used to select the ADC1, ADC4 and DAC1 kernel clock source. others: reserved Note: The ADC1, ADC4 and DAC1 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK (only ADC4 and DAC1 are functional in Stop 2 mode)."]
+        #[doc = "ADC1, ADC2, ADC4 and DAC1 kernel clock source selection These bits are used to select the ADC1, ADC2, ADC4 and DAC1 kernel clock source. others: reserved Note: The ADC1, ADC4 and DAC1 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK (only ADC4 and DAC1 are functional in Stop 2 mode)."]
         #[inline(always)]
         pub const fn set_adcdacsel(&mut self, val: super::vals::Adcdacsel) {
             self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
@@ -6394,7 +6367,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         pub const fn set_hsi48rdyc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "PLL1 ready interrupt clear Writing this bit to 1 clears the PLL1RDYF flag. Writing 0 has no effect."]
+        #[doc = "PLLx ready interrupt clear Writing this bit to 1 clears the PLLxRDYF flag. Writing 0 has no effect."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdyc(&self, n: usize) -> bool {
@@ -6403,7 +6376,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 ready interrupt clear Writing this bit to 1 clears the PLL1RDYF flag. Writing 0 has no effect."]
+        #[doc = "PLLx ready interrupt clear Writing this bit to 1 clears the PLLxRDYF flag. Writing 0 has no effect."]
         #[inline(always)]
         pub const fn set_pllrdyc(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -6570,7 +6543,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         pub const fn set_hsi48rdyie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "PLL ready interrupt enable Set and cleared by software to enable/disable interrupt caused by PLL1 lock."]
+        #[doc = "PLL ready interrupt enable Set and cleared by software to enable/disable interrupt caused by PLLx lock."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdyie(&self, n: usize) -> bool {
@@ -6579,7 +6552,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL ready interrupt enable Set and cleared by software to enable/disable interrupt caused by PLL1 lock."]
+        #[doc = "PLL ready interrupt enable Set and cleared by software to enable/disable interrupt caused by PLLx lock."]
         #[inline(always)]
         pub const fn set_pllrdyie(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -6732,7 +6705,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         pub const fn set_hsi48rdyf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "PLL1 ready interrupt flag Set by hardware when the PLL1 locks and PLL1RDYIE is set. Cleared by software setting the PLL1RDYC bit."]
+        #[doc = "PLLx ready interrupt flag Set by hardware when the PLLx locks and PLLxRDYIE is set. Cleared by software setting the PLLxRDYC bit."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdyf(&self, n: usize) -> bool {
@@ -6741,7 +6714,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 ready interrupt flag Set by hardware when the PLL1 locks and PLL1RDYIE is set. Cleared by software setting the PLL1RDYC bit."]
+        #[doc = "PLLx ready interrupt flag Set by hardware when the PLLx locks and PLLxRDYIE is set. Cleared by software setting the PLLxRDYC bit."]
         #[inline(always)]
         pub const fn set_pllrdyf(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -7076,7 +7049,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
         pub const fn set_hseext(&mut self, val: super::vals::Hseext) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
         }
-        #[doc = "PLL1 enable Set and cleared by software to enable the main PLL. Cleared by hardware when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the PLL1 clock is used as the system clock."]
+        #[doc = "PLLx enable Set and cleared by software to enable the main PLL. Cleared by hardware when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the PLLx clock is used as the system clock."]
         #[must_use]
         #[inline(always)]
         pub const fn pllon(&self, n: usize) -> bool {
@@ -7085,14 +7058,14 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 enable Set and cleared by software to enable the main PLL. Cleared by hardware when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the PLL1 clock is used as the system clock."]
+        #[doc = "PLLx enable Set and cleared by software to enable the main PLL. Cleared by hardware when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the PLLx clock is used as the system clock."]
         #[inline(always)]
         pub const fn set_pllon(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 24usize + n * 2usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "PLL1 clock ready flag Set by hardware to indicate that the PLL1 is locked."]
+        #[doc = "PLLx clock ready flag Set by hardware to indicate that the PLLx is locked."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdy(&self, n: usize) -> bool {
@@ -7101,7 +7074,7 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 clock ready flag Set by hardware to indicate that the PLL1 is locked."]
+        #[doc = "PLLx clock ready flag Set by hardware to indicate that the PLLx is locked."]
         #[inline(always)]
         pub const fn set_pllrdy(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -7392,61 +7365,23 @@ value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Icscr1(pub u32);
     impl Icscr1 {
-        #[doc = "MSIRC3 clock calibration for MSI ranges 12 to 15 These bits are initialized at startup with the factory-programmed MSIRC3 calibration trim value for ranges 12 to 15. When MSITRIM3 is written, MSICAL3 is updated with the sum of MSITRIM3\\[4:0\\]
-and the factory calibration trim value MSIRC2\\[4:0\\]. There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level."]
+        #[doc = "MSIRCx clock calibration for MSI ranges 4x to 4x+3 (x = 0..3) These bits are initialized at startup with the factory-programmed MSIRCx calibration trim value for ranges 4x to 4x+3 (x = 0..3). When MSITRIMx is written, MSICALx is updated with the sum of MSITRIMx\\[4:0\\]
+and the factory-programmed calibration trim value MSIRCx\\[4:0\\]."]
         #[must_use]
         #[inline(always)]
-        pub const fn msical3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x1f;
+        pub const fn msical(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 0usize + ([15usize, 10usize, 5usize, 0usize][n] as usize);
+            let val = (self.0 >> offs) & 0x1f;
             val as u8
         }
-        #[doc = "MSIRC3 clock calibration for MSI ranges 12 to 15 These bits are initialized at startup with the factory-programmed MSIRC3 calibration trim value for ranges 12 to 15. When MSITRIM3 is written, MSICAL3 is updated with the sum of MSITRIM3\\[4:0\\]
-and the factory calibration trim value MSIRC2\\[4:0\\]. There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level."]
+        #[doc = "MSIRCx clock calibration for MSI ranges 4x to 4x+3 (x = 0..3) These bits are initialized at startup with the factory-programmed MSIRCx calibration trim value for ranges 4x to 4x+3 (x = 0..3). When MSITRIMx is written, MSICALx is updated with the sum of MSITRIMx\\[4:0\\]
+and the factory-programmed calibration trim value MSIRCx\\[4:0\\]."]
         #[inline(always)]
-        pub const fn set_msical3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
-        }
-        #[doc = "MSIRC2 clock calibration for MSI ranges 8 to 11 These bits are initialized at startup with the factory-programmed MSIRC2 calibration trim value for ranges 8 to 11. When MSITRIM2 is written, MSICAL2 is updated with the sum of MSITRIM2\\[4:0\\]
-and the factory calibration trim value MSIRC2\\[4:0\\]. There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn msical2(&self) -> u8 {
-            let val = (self.0 >> 5usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "MSIRC2 clock calibration for MSI ranges 8 to 11 These bits are initialized at startup with the factory-programmed MSIRC2 calibration trim value for ranges 8 to 11. When MSITRIM2 is written, MSICAL2 is updated with the sum of MSITRIM2\\[4:0\\]
-and the factory calibration trim value MSIRC2\\[4:0\\]. There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level."]
-        #[inline(always)]
-        pub const fn set_msical2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 5usize)) | (((val as u32) & 0x1f) << 5usize);
-        }
-        #[doc = "MSIRC1 clock calibration for MSI ranges 4 to 7 These bits are initialized at startup with the factory-programmed MSIRC1 calibration trim value for ranges 4 to 7. When MSITRIM1 is written, MSICAL1 is updated with the sum of MSITRIM1\\[4:0\\]
-and the factory calibration trim value MSIRC1\\[4:0\\]. There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn msical1(&self) -> u8 {
-            let val = (self.0 >> 10usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "MSIRC1 clock calibration for MSI ranges 4 to 7 These bits are initialized at startup with the factory-programmed MSIRC1 calibration trim value for ranges 4 to 7. When MSITRIM1 is written, MSICAL1 is updated with the sum of MSITRIM1\\[4:0\\]
-and the factory calibration trim value MSIRC1\\[4:0\\]. There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level."]
-        #[inline(always)]
-        pub const fn set_msical1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 10usize)) | (((val as u32) & 0x1f) << 10usize);
-        }
-        #[doc = "MSIRC0 clock calibration for MSI ranges 0 to 3 These bits are initialized at startup with the factory-programmed MSIRC0 calibration trim value for ranges 0 to 3. When MSITRIM0 is written, MSICAL0 is updated with the sum of MSITRIM0\\[4:0\\]
-and the factory-programmed calibration trim value MSIRC0\\[4:0\\]."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn msical0(&self) -> u8 {
-            let val = (self.0 >> 15usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "MSIRC0 clock calibration for MSI ranges 0 to 3 These bits are initialized at startup with the factory-programmed MSIRC0 calibration trim value for ranges 0 to 3. When MSITRIM0 is written, MSICAL0 is updated with the sum of MSITRIM0\\[4:0\\]
-and the factory-programmed calibration trim value MSIRC0\\[4:0\\]."]
-        #[inline(always)]
-        pub const fn set_msical0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 15usize)) | (((val as u32) & 0x1f) << 15usize);
+        pub const fn set_msical(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 0usize + ([15usize, 10usize, 5usize, 0usize][n] as usize);
+            self.0 = (self.0 & !(0x1f << offs)) | (((val as u32) & 0x1f) << offs);
         }
         #[doc = "MSI bias mode selection Set by software to select the MSI bias mode. By default, the MSI bias is in continuous mode in order to maintain the output clocks accuracy. Setting this bit reduces the MSI consumption under range 4 but decrease its accuracy."]
         #[must_use]
@@ -7513,10 +7448,10 @@ in RCC_CSR."]
     impl core::fmt::Debug for Icscr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Icscr1")
-                .field("msical3", &self.msical3())
-                .field("msical2", &self.msical2())
-                .field("msical1", &self.msical1())
-                .field("msical0", &self.msical0())
+                .field("msical[0]", &self.msical(0usize))
+                .field("msical[1]", &self.msical(1usize))
+                .field("msical[2]", &self.msical(2usize))
+                .field("msical[3]", &self.msical(3usize))
                 .field("msibias", &self.msibias())
                 .field("msirgsel", &self.msirgsel())
                 .field("msikrange", &self.msikrange())
@@ -7529,11 +7464,11 @@ in RCC_CSR."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icscr1 {{ msical3: {=u8:?}, msical2: {=u8:?}, msical1: {=u8:?}, msical0: {=u8:?}, msibias: {:?}, msirgsel: {:?}, msikrange: {:?}, msisrange: {:?} }}",
-                self.msical3(),
-                self.msical2(),
-                self.msical1(),
-                self.msical0(),
+                "Icscr1 {{ msical[0]: {=u8:?}, msical[1]: {=u8:?}, msical[2]: {=u8:?}, msical[3]: {=u8:?}, msibias: {:?}, msirgsel: {:?}, msikrange: {:?}, msisrange: {:?} }}",
+                self.msical(0usize),
+                self.msical(1usize),
+                self.msical(2usize),
+                self.msical(3usize),
                 self.msibias(),
                 self.msirgsel(),
                 self.msikrange(),
@@ -7546,61 +7481,23 @@ in RCC_CSR."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Icscr2(pub u32);
     impl Icscr2 {
-        #[doc = "MSI clock trimming for ranges 12 to 15 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC3\\[4:0\\]
+        #[doc = "MSI clock trimming for ranges 4x to 4x+3 (x = 0..3) These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRCx\\[4:0\\]
 bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
         #[must_use]
         #[inline(always)]
-        pub const fn msitrim3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x1f;
+        pub const fn msitrim(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 0usize + ([15usize, 10usize, 5usize, 0usize][n] as usize);
+            let val = (self.0 >> offs) & 0x1f;
             val as u8
         }
-        #[doc = "MSI clock trimming for ranges 12 to 15 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC3\\[4:0\\]
+        #[doc = "MSI clock trimming for ranges 4x to 4x+3 (x = 0..3) These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRCx\\[4:0\\]
 bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
         #[inline(always)]
-        pub const fn set_msitrim3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
-        }
-        #[doc = "MSI clock trimming for ranges 8 to 11 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC2\\[4:0\\]
-bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn msitrim2(&self) -> u8 {
-            let val = (self.0 >> 5usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "MSI clock trimming for ranges 8 to 11 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC2\\[4:0\\]
-bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
-        #[inline(always)]
-        pub const fn set_msitrim2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 5usize)) | (((val as u32) & 0x1f) << 5usize);
-        }
-        #[doc = "MSI clock trimming for ranges 4 to 7 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC1\\[4:0\\]
-bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn msitrim1(&self) -> u8 {
-            let val = (self.0 >> 10usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "MSI clock trimming for ranges 4 to 7 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC1\\[4:0\\]
-bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
-        #[inline(always)]
-        pub const fn set_msitrim1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 10usize)) | (((val as u32) & 0x1f) << 10usize);
-        }
-        #[doc = "MSI clock trimming for ranges 0 to 3 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC0\\[4:0\\]
-bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn msitrim0(&self) -> u8 {
-            let val = (self.0 >> 15usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "MSI clock trimming for ranges 0 to 3 These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC0\\[4:0\\]
-bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI."]
-        #[inline(always)]
-        pub const fn set_msitrim0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 15usize)) | (((val as u32) & 0x1f) << 15usize);
+        pub const fn set_msitrim(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 0usize + ([15usize, 10usize, 5usize, 0usize][n] as usize);
+            self.0 = (self.0 & !(0x1f << offs)) | (((val as u32) & 0x1f) << offs);
         }
     }
     impl Default for Icscr2 {
@@ -7613,10 +7510,10 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
     impl core::fmt::Debug for Icscr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Icscr2")
-                .field("msitrim3", &self.msitrim3())
-                .field("msitrim2", &self.msitrim2())
-                .field("msitrim1", &self.msitrim1())
-                .field("msitrim0", &self.msitrim0())
+                .field("msitrim[0]", &self.msitrim(0usize))
+                .field("msitrim[1]", &self.msitrim(1usize))
+                .field("msitrim[2]", &self.msitrim(2usize))
+                .field("msitrim[3]", &self.msitrim(3usize))
                 .finish()
         }
     }
@@ -7625,11 +7522,11 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icscr2 {{ msitrim3: {=u8:?}, msitrim2: {=u8:?}, msitrim1: {=u8:?}, msitrim0: {=u8:?} }}",
-                self.msitrim3(),
-                self.msitrim2(),
-                self.msitrim1(),
-                self.msitrim0()
+                "Icscr2 {{ msitrim[0]: {=u8:?}, msitrim[1]: {=u8:?}, msitrim[2]: {=u8:?}, msitrim[3]: {=u8:?} }}",
+                self.msitrim(0usize),
+                self.msitrim(1usize),
+                self.msitrim(2usize),
+                self.msitrim(3usize)
             )
         }
     }
@@ -7691,11 +7588,11 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
             )
         }
     }
-    #[doc = "RCC PLL configuration register"]
+    #[doc = "RCC PLLx configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pll1cfgr(pub u32);
-    impl Pll1cfgr {
+    pub struct Pllcfgr(pub u32);
+    impl Pllcfgr {
         #[doc = "PLL entry clock source Set and cleared by software to select PLL clock source. These bits can be written only when the PLL is disabled. In order to save power, when no PLL is used, the value of PLLSRC must be 0."]
         #[must_use]
         #[inline(always)]
@@ -7708,14 +7605,14 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
         pub const fn set_pllsrc(&mut self, val: super::vals::Pllsrc) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (ref1_ck) clock range frequency between 4 and 8 MHz"]
+        #[doc = "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (refx_ck) clock range frequency between 4 and 8 MHz"]
         #[must_use]
         #[inline(always)]
         pub const fn pllrge(&self) -> super::vals::Pllrge {
             let val = (self.0 >> 2usize) & 0x03;
             super::vals::Pllrge::from_bits(val as u8)
         }
-        #[doc = "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (ref1_ck) clock range frequency between 4 and 8 MHz"]
+        #[doc = "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (refx_ck) clock range frequency between 4 and 8 MHz"]
         #[inline(always)]
         pub const fn set_pllrge(&mut self, val: super::vals::Pllrge) {
             self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
@@ -7732,26 +7629,26 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
         pub const fn set_pllfracen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCO1 input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ..."]
+        #[doc = "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCOx input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ..."]
         #[must_use]
         #[inline(always)]
         pub const fn pllm(&self) -> super::vals::Pllm {
             let val = (self.0 >> 8usize) & 0x0f;
             super::vals::Pllm::from_bits(val as u8)
         }
-        #[doc = "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCO1 input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ..."]
+        #[doc = "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCOx input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ..."]
         #[inline(always)]
         pub const fn set_pllm(&mut self, val: super::vals::Pllm) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
         }
-        #[doc = "Prescaler for EPOD booster input clock Set and cleared by software to configure the prescaler of the PLL, used for the EPOD booster. The EPOD booster input frequency is PLL input clock frequency/PLLMBOOST. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0) and EPOD Boost mode is disabled (see ). others: reserved"]
+        #[doc = "Prescaler for EPOD booster input clock (PLL1 only, reserved in PLL2CFGR/PLL3CFGR) Set and cleared by software to configure the prescaler of the PLL, used for the EPOD booster. The EPOD booster input frequency is PLL input clock frequency/PLLMBOOST. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0) and EPOD Boost mode is disabled (see ). others: reserved"]
         #[must_use]
         #[inline(always)]
         pub const fn pllmboost(&self) -> super::vals::Pllmboost {
             let val = (self.0 >> 12usize) & 0x0f;
             super::vals::Pllmboost::from_bits(val as u8)
         }
-        #[doc = "Prescaler for EPOD booster input clock Set and cleared by software to configure the prescaler of the PLL, used for the EPOD booster. The EPOD booster input frequency is PLL input clock frequency/PLLMBOOST. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0) and EPOD Boost mode is disabled (see ). others: reserved"]
+        #[doc = "Prescaler for EPOD booster input clock (PLL1 only, reserved in PLL2CFGR/PLL3CFGR) Set and cleared by software to configure the prescaler of the PLL, used for the EPOD booster. The EPOD booster input frequency is PLL input clock frequency/PLLMBOOST. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0) and EPOD Boost mode is disabled (see ). others: reserved"]
         #[inline(always)]
         pub const fn set_pllmboost(&mut self, val: super::vals::Pllmboost) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
@@ -7793,16 +7690,16 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
     }
-    impl Default for Pll1cfgr {
+    impl Default for Pllcfgr {
         #[inline(always)]
-        fn default() -> Pll1cfgr {
-            Pll1cfgr(0)
+        fn default() -> Pllcfgr {
+            Pllcfgr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pll1cfgr {
+    impl core::fmt::Debug for Pllcfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pll1cfgr")
+            f.debug_struct("Pllcfgr")
                 .field("pllsrc", &self.pllsrc())
                 .field("pllrge", &self.pllrge())
                 .field("pllfracen", &self.pllfracen())
@@ -7815,11 +7712,11 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Pll1cfgr {
+    impl defmt::Format for Pllcfgr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pll1cfgr {{ pllsrc: {:?}, pllrge: {:?}, pllfracen: {=bool:?}, pllm: {:?}, pllmboost: {:?}, pllpen: {=bool:?}, pllqen: {=bool:?}, pllren: {=bool:?} }}",
+                "Pllcfgr {{ pllsrc: {:?}, pllrge: {:?}, pllfracen: {=bool:?}, pllm: {:?}, pllmboost: {:?}, pllpen: {=bool:?}, pllqen: {=bool:?}, pllren: {=bool:?} }}",
                 self.pllsrc(),
                 self.pllrge(),
                 self.pllfracen(),
@@ -7831,181 +7728,55 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
             )
         }
     }
-    #[doc = "RCC PLL configuration register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pll23cfgr(pub u32);
-    impl Pll23cfgr {
-        #[doc = "PLL entry clock source Set and cleared by software to select PLL clock source. These bits can be written only when the PLL is disabled. In order to save power, when no PLL is used, the value of PLLSRC must be 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllsrc(&self) -> super::vals::Pllsrc {
-            let val = (self.0 >> 0usize) & 0x03;
-            super::vals::Pllsrc::from_bits(val as u8)
-        }
-        #[doc = "PLL entry clock source Set and cleared by software to select PLL clock source. These bits can be written only when the PLL is disabled. In order to save power, when no PLL is used, the value of PLLSRC must be 0."]
-        #[inline(always)]
-        pub const fn set_pllsrc(&mut self, val: super::vals::Pllsrc) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
-        }
-        #[doc = "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (ref1_ck) clock range frequency between 4 and 8 MHz"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllrge(&self) -> super::vals::Pllrge {
-            let val = (self.0 >> 2usize) & 0x03;
-            super::vals::Pllrge::from_bits(val as u8)
-        }
-        #[doc = "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (ref1_ck) clock range frequency between 4 and 8 MHz"]
-        #[inline(always)]
-        pub const fn set_pllrge(&mut self, val: super::vals::Pllrge) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
-        }
-        #[doc = "PLL fractional latch enable Set and reset by software to latch the content of PLLFRACN into the Î£Î modulator. In order to latch the PLLFRACN value into the Î£Î modulator, PLLFRACEN must be set to 0, then set to 1: the transition 0 to 1 transfers the content of PLLFRACN into the modulator (see for details)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllfracen(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PLL fractional latch enable Set and reset by software to latch the content of PLLFRACN into the Î£Î modulator. In order to latch the PLLFRACN value into the Î£Î modulator, PLLFRACEN must be set to 0, then set to 1: the transition 0 to 1 transfers the content of PLLFRACN into the modulator (see for details)."]
-        #[inline(always)]
-        pub const fn set_pllfracen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCO1 input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ..."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllm(&self) -> super::vals::Pllm {
-            let val = (self.0 >> 8usize) & 0x0f;
-            super::vals::Pllm::from_bits(val as u8)
-        }
-        #[doc = "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCO1 input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ..."]
-        #[inline(always)]
-        pub const fn set_pllm(&mut self, val: super::vals::Pllm) {
-            self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
-        }
-        #[doc = "PLL DIVP divider output enable Set and reset by software to enable the PLL_p_ck output of the PLL. To save power, PLLPEN and PLLP bits must be set to 0 when the PLL_p_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllpen(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PLL DIVP divider output enable Set and reset by software to enable the PLL_p_ck output of the PLL. To save power, PLLPEN and PLLP bits must be set to 0 when the PLL_p_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0)."]
-        #[inline(always)]
-        pub const fn set_pllpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "PLL DIVQ divider output enable Set and reset by software to enable the PLL_q_ck output of the PLL. To save power, PLLQEN and PLLQ bits must be set to 0 when the PLL_q_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllqen(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PLL DIVQ divider output enable Set and reset by software to enable the PLL_q_ck output of the PLL. To save power, PLLQEN and PLLQ bits must be set to 0 when the PLL_q_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0)."]
-        #[inline(always)]
-        pub const fn set_pllqen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "PLL DIVR divider output enable Set and reset by software to enable the PLL_r_ck output of the PLL. To save power, PLLRENPLL2REN and PLLR bits must be set to 0 when the PLL_r_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pllren(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "PLL DIVR divider output enable Set and reset by software to enable the PLL_r_ck output of the PLL. To save power, PLLRENPLL2REN and PLLR bits must be set to 0 when the PLL_r_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0)."]
-        #[inline(always)]
-        pub const fn set_pllren(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-    }
-    impl Default for Pll23cfgr {
-        #[inline(always)]
-        fn default() -> Pll23cfgr {
-            Pll23cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pll23cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pll23cfgr")
-                .field("pllsrc", &self.pllsrc())
-                .field("pllrge", &self.pllrge())
-                .field("pllfracen", &self.pllfracen())
-                .field("pllm", &self.pllm())
-                .field("pllpen", &self.pllpen())
-                .field("pllqen", &self.pllqen())
-                .field("pllren", &self.pllren())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pll23cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pll23cfgr {{ pllsrc: {:?}, pllrge: {:?}, pllfracen: {=bool:?}, pllm: {:?}, pllpen: {=bool:?}, pllqen: {=bool:?}, pllren: {=bool:?} }}",
-                self.pllsrc(),
-                self.pllrge(),
-                self.pllfracen(),
-                self.pllm(),
-                self.pllpen(),
-                self.pllqen(),
-                self.pllren()
-            )
-        }
-    }
-    #[doc = "RCC PLL1 dividers register"]
+    #[doc = "RCC PLLx dividers register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Plldivr(pub u32);
     impl Plldivr {
-        #[doc = "Multiplication factor for PLL1 VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLL1ON = 0 and PLL1RDY = 0). ... ... Others: reserved VCO output frequency = Fref1_ck x PLL1N, when fractional value 0 has been loaded into PLL1FRACN, with: PLL1N between 4 and 512 input frequency Fref1_ck between 4 and 16 MHz"]
+        #[doc = "Multiplication factor for PLLx VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLLxON = 0 and PLLxRDY = 0). ... ... Others: reserved VCO output frequency = Frefx_ck x PLLxN, when fractional value 0 has been loaded into PLLxFRACN, with: PLLxN between 4 and 512 input frequency Frefx_ck between 4 and 16 MHz"]
         #[must_use]
         #[inline(always)]
         pub const fn plln(&self) -> super::vals::Plln {
             let val = (self.0 >> 0usize) & 0x01ff;
             super::vals::Plln::from_bits(val as u16)
         }
-        #[doc = "Multiplication factor for PLL1 VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLL1ON = 0 and PLL1RDY = 0). ... ... Others: reserved VCO output frequency = Fref1_ck x PLL1N, when fractional value 0 has been loaded into PLL1FRACN, with: PLL1N between 4 and 512 input frequency Fref1_ck between 4 and 16 MHz"]
+        #[doc = "Multiplication factor for PLLx VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLLxON = 0 and PLLxRDY = 0). ... ... Others: reserved VCO output frequency = Frefx_ck x PLLxN, when fractional value 0 has been loaded into PLLxFRACN, with: PLLxN between 4 and 512 input frequency Frefx_ck between 4 and 16 MHz"]
         #[inline(always)]
         pub const fn set_plln(&mut self, val: super::vals::Plln) {
             self.0 = (self.0 & !(0x01ff << 0usize)) | (((val.to_bits() as u32) & 0x01ff) << 0usize);
         }
-        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). Note that odd division factors are not allowed. ..."]
+        #[doc = "PLLx DIVP division factor Set and reset by software to control the frequency of the pllx_p_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[must_use]
         #[inline(always)]
         pub const fn pllp(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 9usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). Note that odd division factors are not allowed. ..."]
+        #[doc = "PLLx DIVP division factor Set and reset by software to control the frequency of the pllx_p_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[inline(always)]
         pub const fn set_pllp(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 9usize)) | (((val.to_bits() as u32) & 0x7f) << 9usize);
         }
-        #[doc = "PLL1 DIVQ division factor Set and reset by software to control the frequency of the pll1_q_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVQ division factor Set and reset by software to control the frequency of the pllx_q_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[must_use]
         #[inline(always)]
         pub const fn pllq(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 16usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVQ division factor Set and reset by software to control the frequency of the pll1_q_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVQ division factor Set and reset by software to control the frequency of the pllx_q_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ..."]
         #[inline(always)]
         pub const fn set_pllq(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 16usize)) | (((val.to_bits() as u32) & 0x7f) << 16usize);
         }
-        #[doc = "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVR division factor Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). For PLL1 only division by one and even division factors are allowed (PLL2/PLL3: any value)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllr(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 24usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0). ..."]
+        #[doc = "PLLx DIVR division factor Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). For PLL1 only division by one and even division factors are allowed (PLL2/PLL3: any value)."]
         #[inline(always)]
         pub const fn set_pllr(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 24usize)) | (((val.to_bits() as u32) & 0x7f) << 24usize);
@@ -8041,19 +7812,19 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
             )
         }
     }
-    #[doc = "RCC PLL1 fractional divider register"]
+    #[doc = "RCC PLLx fractional divider register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pllfracr(pub u32);
     impl Pllfracr {
-        #[doc = "Fractional part of the multiplication factor for PLL1 VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLL1 VCO. VCO output frequency = Fref1_ck x (PLL1N + (PLL1FRACN / 213)), with: PLL1N must be between 4 and 512. PLL1FRACN can be between 0 and 213- 1. The input frequency Fref1_ck must be between 4 and 16 MHz. To change the FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: Set the bit PLL1FRACEN to 0. Write the new fractional value into PLL1FRACN. Set the bit PLL1FRACEN to 1."]
+        #[doc = "Fractional part of the multiplication factor for PLLx VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLLx VCO. VCO output frequency = Frefx_ck x (PLLxN + (PLLxFRACN / 213)), with: PLLxN must be between 4 and 512. PLLxFRACN can be between 0 and 213- 1. The input frequency Frefx_ck must be between 4 and 16 MHz. To change the FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: Set the bit PLLxFRACEN to 0. Write the new fractional value into PLLxFRACN. Set the bit PLLxFRACEN to 1."]
         #[must_use]
         #[inline(always)]
         pub const fn pllfracn(&self) -> u16 {
             let val = (self.0 >> 3usize) & 0x1fff;
             val as u16
         }
-        #[doc = "Fractional part of the multiplication factor for PLL1 VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLL1 VCO. VCO output frequency = Fref1_ck x (PLL1N + (PLL1FRACN / 213)), with: PLL1N must be between 4 and 512. PLL1FRACN can be between 0 and 213- 1. The input frequency Fref1_ck must be between 4 and 16 MHz. To change the FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: Set the bit PLL1FRACEN to 0. Write the new fractional value into PLL1FRACN. Set the bit PLL1FRACEN to 1."]
+        #[doc = "Fractional part of the multiplication factor for PLLx VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLLx VCO. VCO output frequency = Frefx_ck x (PLLxN + (PLLxFRACN / 213)), with: PLLxN must be between 4 and 512. PLLxFRACN can be between 0 and 213- 1. The input frequency Frefx_ck must be between 4 and 16 MHz. To change the FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: Set the bit PLLxFRACEN to 0. Write the new fractional value into PLLxFRACN. Set the bit PLLxFRACEN to 1."]
         #[inline(always)]
         pub const fn set_pllfracn(&mut self, val: u16) {
             self.0 = (self.0 & !(0x1fff << 3usize)) | (((val as u32) & 0x1fff) << 3usize);
@@ -8141,138 +7912,138 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
         #[doc = "HSI clock configuration and status bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsisec(&self) -> super::vals::Security {
+        pub const fn hsisec(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSI clock configuration and status bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_hsisec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_hsisec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "HSE clock configuration bits, status bits and HSE_CSS security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsesec(&self) -> super::vals::Security {
+        pub const fn hsesec(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE clock configuration bits, status bits and HSE_CSS security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_hsesec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_hsesec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "MSI clock configuration and status bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn msisec(&self) -> super::vals::Security {
+        pub const fn msisec(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "MSI clock configuration and status bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_msisec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msisec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "LSI clock configuration and status bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsisec(&self) -> super::vals::Security {
+        pub const fn lsisec(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSI clock configuration and status bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_lsisec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_lsisec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "LSE clock configuration and status bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsesec(&self) -> super::vals::Security {
+        pub const fn lsesec(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE clock configuration and status bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_lsesec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_lsesec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "SYSCLK clock selection, STOPWUCK bit, clock output on MCO configuration security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn sysclksec(&self) -> super::vals::Security {
+        pub const fn sysclksec(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "SYSCLK clock selection, STOPWUCK bit, clock output on MCO configuration security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_sysclksec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_sysclksec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "AHBx/APBx prescaler configuration bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn prescsec(&self) -> super::vals::Security {
+        pub const fn prescsec(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "AHBx/APBx prescaler configuration bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_prescsec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_prescsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "PLL1 clock configuration and status bits security Set and reset by software."]
+        #[doc = "PLLx clock configuration and status bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllsec(&self, n: usize) -> super::vals::Security {
+        pub const fn pllsec(&self, n: usize) -> bool {
             assert!(n < 3usize);
             let offs = 7usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "PLL1 clock configuration and status bits security Set and reset by software."]
+        #[doc = "PLLx clock configuration and status bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_pllsec(&mut self, n: usize, val: super::vals::Security) {
+        pub const fn set_pllsec(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 7usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "intermediate clock source selection security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn iclksec(&self) -> super::vals::Security {
+        pub const fn iclksec(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "intermediate clock source selection security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_iclksec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_iclksec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "HSI48 clock configuration and status bits security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsi48sec(&self) -> super::vals::Security {
+        pub const fn hsi48sec(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSI48 clock configuration and status bits security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_hsi48sec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        pub const fn set_hsi48sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Remove reset flag security Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn rmvfsec(&self) -> super::vals::Security {
+        pub const fn rmvfsec(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Security::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Remove reset flag security Set and reset by software."]
         #[inline(always)]
-        pub const fn set_rmvfsec(&mut self, val: super::vals::Security) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
+        pub const fn set_rmvfsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
     }
     impl Default for Seccfgr {
@@ -8306,7 +8077,7 @@ bits. It can be programmed to adjust to voltage and temperature variations that 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr {{ hsisec: {:?}, hsesec: {:?}, msisec: {:?}, lsisec: {:?}, lsesec: {:?}, sysclksec: {:?}, prescsec: {:?}, pllsec[0]: {:?}, pllsec[1]: {:?}, pllsec[2]: {:?}, iclksec: {:?}, hsi48sec: {:?}, rmvfsec: {:?} }}",
+                "Seccfgr {{ hsisec: {=bool:?}, hsesec: {=bool:?}, msisec: {=bool:?}, lsisec: {=bool:?}, lsesec: {=bool:?}, sysclksec: {=bool:?}, prescsec: {=bool:?}, pllsec[0]: {=bool:?}, pllsec[1]: {=bool:?}, pllsec[2]: {=bool:?}, iclksec: {=bool:?}, hsi48sec: {=bool:?}, rmvfsec: {=bool:?} }}",
                 self.hsisec(),
                 self.hsesec(),
                 self.msisec(),
@@ -9105,7 +8876,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lpusartsel {
+    pub enum Lpuartsel {
         #[doc = "PCLK3 selected"]
         Pclk3 = 0x0,
         #[doc = "SYSCLK selected"]
@@ -9120,9 +8891,9 @@ pub mod vals {
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Lpusartsel {
+    impl Lpuartsel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lpusartsel {
+        pub const fn from_bits(val: u8) -> Lpuartsel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -9130,16 +8901,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Lpusartsel {
+    impl From<u8> for Lpuartsel {
         #[inline(always)]
-        fn from(val: u8) -> Lpusartsel {
-            Lpusartsel::from_bits(val)
+        fn from(val: u8) -> Lpuartsel {
+            Lpuartsel::from_bits(val)
         }
     }
-    impl From<Lpusartsel> for u8 {
+    impl From<Lpuartsel> for u8 {
         #[inline(always)]
-        fn from(val: Lpusartsel) -> u8 {
-            Lpusartsel::to_bits(val)
+        fn from(val: Lpuartsel) -> u8 {
+            Lpuartsel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -9611,12 +9382,12 @@ in RCC_ICSCR1"]
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
-        #[doc = "range 4 around 4M Hz (reset value)"]
+        #[doc = "range 4 around 4 MHz (reset value)"]
         Range4mhz = 0x04,
         #[doc = "range 5 around 2 MHz"]
         Range2mhz = 0x05,
-        #[doc = "range 6 around 1.5 MHz"]
-        Range1_5mhz = 0x06,
+        #[doc = "range 6 around 1.33 MHz"]
+        Range1_33mhz = 0x06,
         #[doc = "range 7 around 1 MHz"]
         Range1mhz = 0x07,
         #[doc = "range 8 around 3.072 MHz"]
@@ -9694,7 +9465,7 @@ in RCC_ICSCR1"]
     pub enum Otghssel {
         #[doc = "HSE selected"]
         Hse = 0x0,
-        #[doc = "PLL1 “P” (pll1_q_ck) selected,"]
+        #[doc = "PLL1 “P” (pll1_p_ck) selected"]
         Pll1P = 0x01,
         #[doc = "HSE/2 selected"]
         HseDiv2 = 0x02,
@@ -10521,11 +10292,11 @@ in RCC_ICSCR1"]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pllrge {
-        #[doc = "PLL2 input (ref2_ck) clock range frequency between 4 and 8 MHz"]
+        #[doc = "PLLx input (refx_ck) clock range frequency between 4 and 8 MHz"]
         Freq4to8mhz = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
-        #[doc = "PLL2 input (ref2_ck) clock range frequency between 8 and 16 MHz"]
+        #[doc = "PLLx input (refx_ck) clock range frequency between 8 and 16 MHz"]
         Freq8to16mhz = 0x03,
     }
     impl Pllrge {
@@ -10555,13 +10326,13 @@ in RCC_ICSCR1"]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pllsrc {
-        #[doc = "No clock sent to PLL3"]
+        #[doc = "No clock sent to PLLx"]
         Disable = 0x0,
-        #[doc = "MSIS clock selected as PLL3 clock entry"]
+        #[doc = "MSIS clock selected as PLLx clock entry"]
         Msis = 0x01,
-        #[doc = "HSI clock selected as PLL3 clock entry"]
+        #[doc = "HSI clock selected as PLLx clock entry"]
         Hsi = 0x02,
-        #[doc = "HSE clock selected as PLL3 clock entry"]
+        #[doc = "HSE clock selected as PLLx clock entry"]
         Hse = 0x03,
     }
     impl Pllsrc {
@@ -10674,7 +10445,7 @@ in RCC_ICSCR1"]
         #[doc = "LSI oscillator clock selected"]
         Lsi = 0x02,
         #[doc = "HSE oscillator clock divided by 32 selected"]
-        Hse = 0x03,
+        HseDiv32 = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]
@@ -10807,38 +10578,6 @@ in RCC_ICSCR1"]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Security {
-        #[doc = "non secure"]
-        NonSecure = 0x0,
-        #[doc = "secure"]
-        Secure = 0x01,
-    }
-    impl Security {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Security {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Security {
-        #[inline(always)]
-        fn from(val: u8) -> Security {
-            Security::from_bits(val)
-        }
-    }
-    impl From<Security> for u8 {
-        #[inline(always)]
-        fn from(val: Security) -> u8 {
-            Security::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Spi1sel {
         #[doc = "PCLK2 selected"]
         Pclk2 = 0x0,
@@ -10876,7 +10615,7 @@ in RCC_ICSCR1"]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Spi2sel {
-        #[doc = "PCLK2 selected"]
+        #[doc = "PCLK1 selected"]
         Pclk1 = 0x0,
         #[doc = "SYSCLK selected"]
         Sys = 0x01,
@@ -10912,7 +10651,7 @@ in RCC_ICSCR1"]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Spi3sel {
-        #[doc = "PCLK2 selected"]
+        #[doc = "PCLK3 selected"]
         Pclk3 = 0x0,
         #[doc = "SYSCLK selected"]
         Sys = 0x01,

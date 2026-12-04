@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "idcode",
-                description: Some("MCU Device ID Code Register"),
+                description: Some("MCU device ID code"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr",
-                description: Some("Debug MCU Configuration Register"),
+                description: Some("Debug MCU configuration register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1fzr",
-                description: Some("APB Low Freeze Register"),
+                description: Some("Debug MCU APB1 freeze register"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2fzr",
-                description: Some("APB High Freeze Register"),
+                description: Some("Debug MCU APB2 freeze register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -56,12 +56,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1fzr",
             extends: None,
-            description: Some("APB Low Freeze Register"),
+            description: Some("Debug MCU APB1 freeze register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim2",
-                    description: Some("Debug Timer 2 stopped when Core is halted"),
+                    description: Some("TIM2 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -69,7 +69,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim3",
-                    description: Some("Debug Timer 3 stopped when Core is halted"),
+                    description: Some("TIM3 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -77,7 +77,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4",
-                    description: Some("Debug Timer 4 stopped when Core is halted"),
+                    description: Some("TIM4 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim5",
-                    description: Some("Debug Timer 5 stopped when Core is halted"),
+                    description: Some("TIM5 counter stopped when core is halted (only on STM32F37x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -93,7 +93,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim6",
-                    description: Some("Debug Timer 6 stopped when Core is halted"),
+                    description: Some("TIM6 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -101,7 +101,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim7",
-                    description: Some("Debug Timer 7 stopped when Core is halted"),
+                    description: Some("TIM7 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -109,7 +109,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim12",
-                    description: Some("Debug Timer 12 stopped when Core is halted"),
+                    description: Some("TIM12 counter stopped when core is halted (only on STM32F37x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -117,7 +117,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim13",
-                    description: Some("Debug Timer 13 stopped when Core is halted"),
+                    description: Some("TIM13 counter stopped when core is halted (only on STM32F37x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -125,7 +125,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim14",
-                    description: Some("Debug Timer 14 stopped when Core is halted"),
+                    description: Some("TIM14 counter stopped when core is halted (only on STM32F37x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim18",
-                    description: Some("Debug Timer 18 stopped when Core is halted"),
+                    description: Some("TIM18 counter stopped when core is halted (only on STM32F37x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -141,7 +141,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtc",
-                    description: Some("Debug RTC stopped when Core is halted"),
+                    description: Some("RTC stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -149,7 +149,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wwdg",
-                    description: Some("Debug Window Wachdog stopped when Core is halted"),
+                    description: Some("Window watchdog stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -157,23 +157,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iwdg",
-                    description: Some("Debug Independent Wachdog stopped when Core is halted"),
+                    description: Some("Independent watchdog stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "i2c1_smbus_timeout",
-                    description: Some("SMBUS timeout mode stopped when Core is halted"),
+                    name: "i2c1",
+                    description: Some("I2C1 SMBUS timeout mode stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "i2c2_smbus_timeout",
-                    description: Some("SMBUS timeout mode stopped when Core is halted"),
+                    name: "i2c2",
+                    description: Some("I2C2 SMBUS timeout mode stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -181,8 +181,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "can",
-                    description: Some("Debug CAN stopped when core is halted"),
+                    description: Some("CAN stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "i2c3",
+                    description: Some(
+                        "I2C3 SMBUS timeout mode stopped when core is halted (only on STM32F301/F318, STM32F302x6/8/D/E and STM32F303xD/E/F398)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -192,12 +202,30 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2fzr",
             extends: None,
-            description: Some("APB High Freeze Register"),
+            description: Some("Debug MCU APB2 freeze register"),
             bit_size: 32,
             fields: &[
                 Field {
+                    name: "tim1",
+                    description: Some("TIM1 counter stopped when core is halted (not on STM32F37x)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tim8",
+                    description: Some(
+                        "TIM8 counter stopped when core is halted (only on STM32F303xB/C/D/E, STM32F358 and STM32F398)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "tim15",
-                    description: Some("Debug Timer 15 stopped when Core is halted"),
+                    description: Some("TIM15 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -205,7 +233,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim16",
-                    description: Some("Debug Timer 16 stopped when Core is halted"),
+                    description: Some("TIM16 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -213,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim17",
-                    description: Some("Debug Timer 17 stopped when Core is halted"),
+                    description: Some("TIM17 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -221,8 +249,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim19",
-                    description: Some("Debug Timer 19 stopped when Core is halted"),
+                    description: Some(
+                        "TIM19 counter stopped when core is halted on STM32F37x. On STM32F303xD/E and STM32F398 this bit stops TIM20 instead",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "hrtim1",
+                    description: Some("HRTIM1 counter stopped when core is halted (only on STM32F334)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -232,7 +270,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("Debug MCU Configuration Register"),
+            description: Some("Debug MCU configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -245,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_stop",
-                    description: Some("Debug Stop Mode"),
+                    description: Some("Debug Stop mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -253,7 +291,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_standby",
-                    description: Some("Debug Standby Mode"),
+                    description: Some("Debug Standby mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -261,7 +299,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_ioen",
-                    description: Some("Trace pin assignment control"),
+                    description: Some(
+                        "Trace pin assignment enable (reserved on STM32F334 and STM32F301/F318; synchronous trace not available on STM32F302x6/8, STM32F303x6/8 and STM32F328)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -269,23 +309,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_mode",
-                    description: Some("Trace pin assignment control"),
+                    description: Some("Trace pin assignment mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("TraceMode"),
                 },
             ],
         },
         FieldSet {
             name: "Idcode",
             extends: None,
-            description: Some("MCU Device ID Code Register"),
+            description: Some("MCU device ID code"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dev_id",
-                    description: Some("Device Identifier"),
+                    description: Some("Device identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -293,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rev_id",
-                    description: Some("Revision Identifier"),
+                    description: Some("Revision identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
@@ -302,5 +342,31 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "TraceMode",
+        description: None,
+        bit_size: 2,
+        variants: &[
+            EnumVariant {
+                name: "Async",
+                description: Some("TRACE pin assignment for asynchronous mode."),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sync1",
+                description: Some("TRACE pin assignment for synchronous mode with a TRACEDATA size of 1."),
+                value: 1,
+            },
+            EnumVariant {
+                name: "Sync2",
+                description: Some("TRACE pin assignment for synchronous mode with a TRACEDATA size of 2."),
+                value: 2,
+            },
+            EnumVariant {
+                name: "Sync4",
+                description: Some("TRACE pin assignment for synchronous mode with a TRACEDATA size of 4."),
+                value: 3,
+            },
+        ],
+    }],
 };

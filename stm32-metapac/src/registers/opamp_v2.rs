@@ -77,7 +77,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                 bit_size: 2,
                 array: None,
-                enumm: Some("VpsSel"),
+                enumm: Some("VpSel"),
             },
             Field {
                 name: "calon",
@@ -129,7 +129,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "tstref",
-                description: Some("Output the internal reference voltage"),
+                description: Some(
+                    "OPAMP calibration reference voltage output control (reserved for test). Note: the F3 RMs describe the polarity inverted (0: VREFOPAMPx is output)",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                 bit_size: 1,
                 array: None,
@@ -145,7 +147,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "lock",
-                description: Some("OPAMP lock"),
+                description: Some("CSR lock (write-once, makes CSR read-only until system reset)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                 bit_size: 1,
                 array: None,
@@ -189,16 +191,16 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Gain16",
                     description: Some("Gain 16"),
-                    value: 4,
+                    value: 3,
                 },
                 EnumVariant {
-                    name: "Gain16Vm0",
-                    description: Some("Gain 16, feedback connected to VM0"),
+                    name: "Gain16FilteringVinm0",
+                    description: Some("Gain 16, internal feedback (filtering) connected to VM0"),
                     value: 11,
                 },
                 EnumVariant {
-                    name: "Gain16Vm1",
-                    description: Some("Gain 16, feedback connected to VM1"),
+                    name: "Gain16FilteringVinm1",
+                    description: Some("Gain 16, internal feedback (filtering) connected to VM1"),
                     value: 15,
                 },
                 EnumVariant {
@@ -207,13 +209,13 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Gain2Vm0",
-                    description: Some("Gain 2, feedback connected to VM0"),
+                    name: "Gain2FilteringVinm0",
+                    description: Some("Gain 2, internal feedback (filtering) connected to VM0"),
                     value: 8,
                 },
                 EnumVariant {
-                    name: "Gain2Vm1",
-                    description: Some("Gain 2, feedback connected to VM1"),
+                    name: "Gain2FilteringVinm1",
+                    description: Some("Gain 2, internal feedback (filtering) connected to VM1"),
                     value: 12,
                 },
                 EnumVariant {
@@ -222,13 +224,13 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Gain4Vm0",
-                    description: Some("Gain 4, feedback connected to VM0"),
+                    name: "Gain4FilteringVinm0",
+                    description: Some("Gain 4, internal feedback (filtering) connected to VM0"),
                     value: 9,
                 },
                 EnumVariant {
-                    name: "Gain4Vm1",
-                    description: Some("Gain 4, feedback connected to VM1"),
+                    name: "Gain4FilteringVinm1",
+                    description: Some("Gain 4, internal feedback (filtering) connected to VM1"),
                     value: 13,
                 },
                 EnumVariant {
@@ -237,13 +239,13 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Gain8Vm0",
-                    description: Some("Gain 8, feedback connected to VM0"),
+                    name: "Gain8FilteringVinm0",
+                    description: Some("Gain 8, internal feedback (filtering) connected to VM0"),
                     value: 10,
                 },
                 EnumVariant {
-                    name: "Gain8Vm1",
-                    description: Some("Gain 8, feedback connected to VM1"),
+                    name: "Gain8FilteringVinm1",
+                    description: Some("Gain 8, internal feedback (filtering) connected to VM1"),
                     value: 14,
                 },
             ],
@@ -255,23 +257,23 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Follower",
-                    description: Some("Follower mode"),
+                    description: Some("Opamp output connected to VINM (follower mode)"),
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Pa5",
-                    description: Some("PA5 (VM1) used as OPAMP2 inverting input"),
-                    value: 1,
+                    name: "Pga",
+                    description: Some("Feedback resistor connected to VINM (PGA mode)"),
+                    value: 2,
                 },
                 EnumVariant {
-                    name: "Pc5",
-                    description: Some("PC5 (VM0) used as OPAMP2 inverting input"),
+                    name: "Vinm0",
+                    description: Some("VM0 (OPAMP1 PC5, OPAMP2 PC5, OPAMP3 PB10, OPAMP4 PB10)"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Pga",
-                    description: Some("Resistor feedback output (PGA mode)"),
-                    value: 2,
+                    name: "Vinm1",
+                    description: Some("VM1 (OPAMP1 PA3, OPAMP2 PA5, OPAMP3 PB2, OPAMP4 PD8)"),
+                    value: 1,
                 },
             ],
         },
@@ -281,14 +283,18 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Pa5",
-                    description: Some("PA5 (VM1) used as OPAMP2 inverting input when TCM_EN = 1"),
-                    value: 1,
+                    name: "Vinm0",
+                    description: Some(
+                        "VM0 used as inverting input when TCM_EN = 1 (OPAMP1 PC5, OPAMP2 PC5, OPAMP3 PB10, OPAMP4 PB10)",
+                    ),
+                    value: 0,
                 },
                 EnumVariant {
-                    name: "Pc5",
-                    description: Some("PC5 (VM0) used as OPAMP2 inverting input when TCM_EN = 1"),
-                    value: 0,
+                    name: "Vinm1",
+                    description: Some(
+                        "VM1 used as inverting input when TCM_EN = 1 (OPAMP1 PA3, OPAMP2 PA5, OPAMP3 PB2, OPAMP4 PD8)",
+                    ),
+                    value: 1,
                 },
             ],
         },
@@ -298,41 +304,26 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Pa7",
-                    description: Some("PA7 used as OPAMP2 non-inverting input"),
-                    value: 3,
+                    name: "Vinp0",
+                    description: Some(
+                        "VINP0 (OPAMP1 PA7, OPAMP2 PD14 (STM32F303xB/C/D/E/F358/F398 only), OPAMP3 PB13, OPAMP4 PD11; reserved on STM32F334)",
+                    ),
+                    value: 0,
                 },
                 EnumVariant {
-                    name: "Pb0",
-                    description: Some("PB0 used as OPAMP2 non-inverting input"),
+                    name: "Vinp1",
+                    description: Some("VINP1 (OPAMP1 PA5, OPAMP2 PB14, OPAMP3 PA5, OPAMP4 PB11)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Vinp2",
+                    description: Some("VINP2 (OPAMP1 PA3, OPAMP2 PB0, OPAMP3 PA1, OPAMP4 PA4)"),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Pb14",
-                    description: Some("PB14 used as OPAMP2 non-inverting input"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "VpsSel",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pa7",
-                    description: Some("PA7 used as OPAMP2 non-inverting input when TCM_EN=1"),
+                    name: "Vinp3",
+                    description: Some("VINP3 (OPAMP1 PA1, OPAMP2 PA7, OPAMP3 PB0, OPAMP4 PB13)"),
                     value: 3,
-                },
-                EnumVariant {
-                    name: "Pb0",
-                    description: Some("PB0 used as OPAMP2 non-inverting input when TCM_EN=1"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Pb14",
-                    description: Some("PB14 used as OPAMP2 non-inverting input when TCM_EN=1"),
-                    value: 1,
                 },
             ],
         },

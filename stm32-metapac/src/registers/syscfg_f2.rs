@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("external interrupt configuration register 1"),
+                description: Some("external interrupt configuration register"),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Cmpcr"),
                 }),
@@ -80,11 +80,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 1"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI x configuration (x = 0 to 3)"),
+                description: Some("EXTI x configuration"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),

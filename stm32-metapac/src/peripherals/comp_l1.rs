@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Comparators."]
+#[doc = "Comparators. COMP1 and COMP2 share this single register; both instances alias the same address."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Comp {
     ptr: *mut u8,
@@ -91,14 +91,14 @@ pub mod regs {
         pub const fn set_cmp1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "COMP1_SW1 analog switch enable."]
+        #[doc = "COMP1_SW1 analog switch enable (Cat.4 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn sw1(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "COMP1_SW1 analog switch enable."]
+        #[doc = "COMP1_SW1 analog switch enable (Cat.4 devices only)."]
         #[inline(always)]
         pub const fn set_sw1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -163,14 +163,14 @@ pub mod regs {
         pub const fn set_wndwe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Comparator 2 inverting input selection."]
+        #[doc = "Comparator 2 inverting input selection. COMP2 is enabled when INSEL is not 000 (there is no separate COMP2 enable bit)."]
         #[must_use]
         #[inline(always)]
         pub const fn insel(&self) -> super::vals::Insel {
             let val = (self.0 >> 18usize) & 0x07;
             super::vals::Insel::from_bits(val as u8)
         }
-        #[doc = "Comparator 2 inverting input selection."]
+        #[doc = "Comparator 2 inverting input selection. COMP2 is enabled when INSEL is not 000 (there is no separate COMP2 enable bit)."]
         #[inline(always)]
         pub const fn set_insel(&mut self, val: super::vals::Insel) {
             self.0 = (self.0 & !(0x07 << 18usize)) | (((val.to_bits() as u32) & 0x07) << 18usize);
@@ -187,74 +187,74 @@ pub mod regs {
         pub const fn set_outsel(&mut self, val: super::vals::Outsel) {
             self.0 = (self.0 & !(0x07 << 21usize)) | (((val.to_bits() as u32) & 0x07) << 21usize);
         }
-        #[doc = "Select GPIO port PA3 as fast ADC input channel CH3."]
+        #[doc = "Select GPIO port PA3 as fast ADC input channel CH3 (Cat.3, 4, 5 and 6 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn fch3(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "Select GPIO port PA3 as fast ADC input channel CH3."]
+        #[doc = "Select GPIO port PA3 as fast ADC input channel CH3 (Cat.3, 4, 5 and 6 devices only)."]
         #[inline(always)]
         pub const fn set_fch3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "Select GPIO port PB0 as fast ADC input channel CH8."]
+        #[doc = "Select GPIO port PB0 as fast ADC input channel CH8 (Cat.3, 4, 5 and 6 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn fch8(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "Select GPIO port PB0 as fast ADC input channel CH8."]
+        #[doc = "Select GPIO port PB0 as fast ADC input channel CH8 (Cat.3, 4, 5 and 6 devices only)."]
         #[inline(always)]
         pub const fn set_fch8(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "Select GPIO port PC3 as re-routed ADC input channel CH13."]
+        #[doc = "Select GPIO port PC3 as re-routed ADC input channel CH13 (Cat.4 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn rch13(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "Select GPIO port PC3 as re-routed ADC input channel CH13."]
+        #[doc = "Select GPIO port PC3 as re-routed ADC input channel CH13 (Cat.4 devices only)."]
         #[inline(always)]
         pub const fn set_rch13(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "Channel acquisition interrupt enable / clear."]
+        #[doc = "Channel acquisition interrupt enable / clear (Cat.3, 4, 5 and 6 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn caie(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "Channel acquisition interrupt enable / clear."]
+        #[doc = "Channel acquisition interrupt enable / clear (Cat.3, 4, 5 and 6 devices only)."]
         #[inline(always)]
         pub const fn set_caie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "Channel acquisition interrupt flag."]
+        #[doc = "Channel acquisition interrupt flag (Cat.3, 4, 5 and 6 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn caif(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Channel acquisition interrupt flag."]
+        #[doc = "Channel acquisition interrupt flag (Cat.3, 4, 5 and 6 devices only)."]
         #[inline(always)]
         pub const fn set_caif(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Suspend Timer Mode."]
+        #[doc = "Suspend Timer Mode (Cat.3, 4, 5 and 6 devices only)."]
         #[must_use]
         #[inline(always)]
         pub const fn tsusp(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Suspend Timer Mode."]
+        #[doc = "Suspend Timer Mode (Cat.3, 4, 5 and 6 devices only)."]
         #[inline(always)]
         pub const fn set_tsusp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -327,12 +327,17 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Insel {
+        #[doc = "No selection, COMP2 disabled."]
         None = 0x0,
         Pb3 = 0x01,
-        Vrefint = 0x02,
-        ThreeQuarterVrefint = 0x03,
-        HalfVrefint = 0x04,
-        QuarterVrefint = 0x05,
+        #[doc = "VREFINT."]
+        VRef = 0x02,
+        #[doc = "3/4 VREFINT."]
+        ThreeQuarterVRef = 0x03,
+        #[doc = "1/2 VREFINT."]
+        HalfVRef = 0x04,
+        #[doc = "1/4 VREFINT."]
+        QuarterVRef = 0x05,
         DacOut1 = 0x06,
         DacOut2 = 0x07,
     }

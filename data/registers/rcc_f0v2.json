@@ -92,8 +92,8 @@
     "description": "AHB Peripheral Clock enable register (RCC_AHBENR)",
     "fields": [
       {
-        "name": "DMAEN",
-        "description": "DMA clock enable",
+        "name": "DMA1EN",
+        "description": "DMA1 clock enable",
         "bit_offset": 0,
         "bit_size": 1
       },
@@ -679,14 +679,14 @@
       },
       {
         "name": "PPRE",
-        "description": "APB Low speed prescaler (APB1)",
+        "description": "PCLK (APB) prescaler",
         "bit_offset": 8,
         "bit_size": 3,
         "enum": "PPRE"
       },
       {
         "name": "ADCPRE",
-        "description": "APCPRE is deprecated. See ADC field in CFGR2 register.",
+        "description": "ADC prescaler. Obsolete setting, the ADC clock is selected in ADC_CFGR2.CKMODE.",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -706,7 +706,7 @@
       },
       {
         "name": "PLLMUL",
-        "description": "PLL Multiplication Factor",
+        "description": "PLL multiplication factor. Value 0b1111 also selects x16.",
         "bit_offset": 18,
         "bit_size": 4,
         "enum": "PLLMUL"
@@ -726,11 +726,11 @@
         "enum": "MCOPRE"
       },
       {
-        "name": "PLLMCODIV",
+        "name": "PLLNODIV",
         "description": "PLL clock not divided for MCO",
         "bit_offset": 31,
         "bit_size": 1,
-        "enum": "PLLMCODIV"
+        "enum": "PLLNODIV"
       }
     ]
   },
@@ -764,38 +764,10 @@
         "enum": "ICSW"
       },
       {
-        "name": "CECSW",
-        "description": "HDMI CEC clock source selection",
-        "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "CECSW"
-      },
-      {
-        "name": "USBSW",
-        "description": "USB clock source selection",
-        "bit_offset": 7,
-        "bit_size": 1,
-        "enum": "USBSW"
-      },
-      {
         "name": "ADCSW",
-        "description": "ADCSW is deprecated. See ADC field in CFGR2 register.",
+        "description": "ADC clock source selection. Obsolete setting, keep at reset value (HSI14 to the ADC asynchronous clock input), the ADC clock is selected in ADC_CFGR2.CKMODE.",
         "bit_offset": 8,
         "bit_size": 1
-      },
-      {
-        "name": "USART2SW",
-        "description": "USART2 clock source selection",
-        "bit_offset": 16,
-        "bit_size": 2,
-        "enum": "USARTSW"
-      },
-      {
-        "name": "USART3SW",
-        "description": "USART3 clock source",
-        "bit_offset": 18,
-        "bit_size": 2,
-        "enum": "USARTSW"
       }
     ]
   },
@@ -1000,7 +972,7 @@
       },
       {
         "name": "HSI14RDY",
-        "description": "HR14 clock ready flag",
+        "description": "HSI14 clock ready flag",
         "bit_offset": 1,
         "bit_size": 1
       },
@@ -1041,7 +1013,7 @@
       },
       {
         "name": "V18PWRRSTF",
-        "description": "1.8 V domain reset flag",
+        "description": "1.8 V domain reset flag (reserved on STM32F0x8 devices)",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -1092,21 +1064,6 @@
         "description": "Low-power reset flag",
         "bit_offset": 31,
         "bit_size": 1
-      }
-    ]
-  },
-  "enum/CECSW": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "HSI_DIV_244",
-        "description": "HSI clock divided by 244 selected as CEC clock source",
-        "value": 0
-      },
-      {
-        "name": "LSE",
-        "description": "LSE clock selected as CEC clock source",
-        "value": 1
       }
     ]
   },
@@ -1285,23 +1242,8 @@
       },
       {
         "name": "PLL",
-        "description": "PLL clock selected (divided by 1 or 2, depending en PLLMCODIV)",
+        "description": "PLL clock selected (divided by 1 or 2, depending on PLLNODIV)",
         "value": 7
-      }
-    ]
-  },
-  "enum/PLLMCODIV": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Div2",
-        "description": "PLL is divided by 2 for MCO",
-        "value": 0
-      },
-      {
-        "name": "Div1",
-        "description": "PLL is not divided for MCO",
-        "value": 1
       }
     ]
   },
@@ -1382,6 +1324,21 @@
         "name": "Mul16",
         "description": "PLL input clock x16",
         "value": 14
+      }
+    ]
+  },
+  "enum/PLLNODIV": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Div2",
+        "description": "PLL is divided by 2 for MCO",
+        "value": 0
+      },
+      {
+        "name": "Div1",
+        "description": "PLL is not divided for MCO",
+        "value": 1
       }
     ]
   },
@@ -1549,8 +1506,8 @@
         "value": 2
       },
       {
-        "name": "HSE",
-        "description": "HSE oscillator clock divided by a prescaler used as RTC clock",
+        "name": "HSE_DIV_32",
+        "description": "HSE oscillator clock divided by 32 used as RTC clock",
         "value": 3
       }
     ]
@@ -1597,41 +1554,6 @@
         "name": "HSI",
         "description": "HSI selected as USART clock source",
         "value": 3
-      }
-    ]
-  },
-  "enum/USARTSW": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK selected as USART clock source",
-        "value": 0
-      },
-      {
-        "name": "SYS",
-        "description": "SYSCLK selected as USART clock source",
-        "value": 1
-      },
-      {
-        "name": "LSE",
-        "description": "LSE selected as USART clock source",
-        "value": 2
-      },
-      {
-        "name": "HSI",
-        "description": "HSI selected as USART clock source",
-        "value": 3
-      }
-    ]
-  },
-  "enum/USBSW": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "PLL1_P",
-        "description": "PLL clock selected as USB clock source",
-        "value": 1
       }
     ]
   }

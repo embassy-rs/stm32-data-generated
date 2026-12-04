@@ -304,7 +304,7 @@ pub mod spi;
 pub mod timer;
 #[path = "../../peripherals/uid_v1.rs"]
 pub mod uid;
-#[path = "../../peripherals/usart_v1.rs"]
+#[path = "../../peripherals/usart_v2.rs"]
 pub mod usart;
 #[path = "../../peripherals/wwdg_v1.rs"]
 pub mod wwdg;

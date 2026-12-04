@@ -1045,6 +1045,22 @@
             "version": "v3_l0",
             "block": "FLASH"
           },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHBENR",
+              "field": "MIFEN"
+            },
+            "reset": {
+              "register": "AHBRSTR",
+              "field": "MIFRST"
+            },
+            "stop_enable": {
+              "register": "AHBSMENR",
+              "field": "MIFSMEN"
+            }
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -1072,7 +1088,7 @@
               "field": "GPIOARST"
             },
             "stop_enable": {
-              "register": "GPIOSMEN",
+              "register": "GPIOSMENR",
               "field": "GPIOASMEN"
             },
             "low_power": {
@@ -1104,7 +1120,7 @@
               "field": "GPIOBRST"
             },
             "stop_enable": {
-              "register": "GPIOSMEN",
+              "register": "GPIOSMENR",
               "field": "GPIOBSMEN"
             },
             "low_power": {
@@ -1136,7 +1152,7 @@
               "field": "GPIOCRST"
             },
             "stop_enable": {
-              "register": "GPIOSMEN",
+              "register": "GPIOSMENR",
               "field": "GPIOCSMEN"
             },
             "low_power": {
@@ -1168,7 +1184,7 @@
               "field": "GPIODRST"
             },
             "stop_enable": {
-              "register": "GPIOSMEN",
+              "register": "GPIOSMENR",
               "field": "GPIODSMEN"
             },
             "low_power": {
@@ -1200,7 +1216,7 @@
               "field": "GPIOHRST"
             },
             "stop_enable": {
-              "register": "GPIOSMEN",
+              "register": "GPIOSMENR",
               "field": "GPIOHSMEN"
             },
             "low_power": {
@@ -1832,7 +1848,7 @@
           "address": 1073741824,
           "registers": {
             "kind": "timer",
-            "version": "l0",
+            "version": "v1",
             "block": "TIM_GP16"
           },
           "rcc": {
@@ -1990,7 +2006,7 @@
           "address": 1073809408,
           "registers": {
             "kind": "timer",
-            "version": "l0",
+            "version": "v1",
             "block": "TIM_2CH"
           },
           "rcc": {

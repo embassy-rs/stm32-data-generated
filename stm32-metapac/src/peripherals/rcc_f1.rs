@@ -1670,14 +1670,14 @@ pub mod regs {
         pub const fn set_pllxtpre(&mut self, val: super::vals::Pllxtpre) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
         }
-        #[doc = "PLL Multiplication Factor"]
+        #[doc = "PLL multiplication factor. Value 0b1111 also selects x16."]
         #[must_use]
         #[inline(always)]
         pub const fn pllmul(&self) -> super::vals::Pllmul {
             let val = (self.0 >> 18usize) & 0x0f;
             super::vals::Pllmul::from_bits(val as u8)
         }
-        #[doc = "PLL Multiplication Factor"]
+        #[doc = "PLL multiplication factor. Value 0b1111 also selects x16."]
         #[inline(always)]
         pub const fn set_pllmul(&mut self, val: super::vals::Pllmul) {
             self.0 = (self.0 & !(0x0f << 18usize)) | (((val.to_bits() as u32) & 0x0f) << 18usize);
@@ -2447,7 +2447,7 @@ pub mod vals {
         #[doc = "HSE oscillator clock selected"]
         Hse = 0x06,
         #[doc = "PLL clock divided by 2 selected"]
-        Pll = 0x07,
+        PllDiv2 = 0x07,
     }
     impl Mcosel {
         #[inline(always)]
@@ -2537,7 +2537,7 @@ pub mod vals {
     pub enum Pllsrc {
         #[doc = "HSI divided by 2 selected as PLL input clock"]
         HsiDiv2 = 0x0,
-        #[doc = "HSE divided by PREDIV selected as PLL input clock"]
+        #[doc = "HSE oscillator clock (divided by 2 if PLLXTPRE is set) selected as PLL input clock"]
         HseDivPrediv = 0x01,
     }
     impl Pllsrc {
@@ -2646,8 +2646,8 @@ pub mod vals {
         Lse = 0x01,
         #[doc = "LSI oscillator clock used as RTC clock"]
         Lsi = 0x02,
-        #[doc = "HSE oscillator clock divided by a prescaler used as RTC clock"]
-        Hse = 0x03,
+        #[doc = "HSE oscillator clock divided by 128 used as RTC clock"]
+        HseDiv128 = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]

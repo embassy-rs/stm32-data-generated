@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Flash",
         extends: None,
-        description: Some("Embedded Flash memory."),
+        description: Some("Flash"),
         items: &[
             BlockItem {
                 name: "acr",
@@ -48,17 +48,6 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Sr"),
-                }),
-            },
-            BlockItem {
-                name: "fcr",
-                description: Some("FLASH status register."),
-                array: None,
-                byte_offset: 0x18,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Fcr"),
                 }),
             },
             BlockItem {
@@ -166,9 +155,9 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
-                    fieldset: Some("Optkeyr"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -553,7 +542,7 @@ pub(crate) static REGISTERS: IR = IR {
                         "CRC sector number CRC_SECT is used to select one user Flash sectors to be added to the list of sectors on which the CRC is calculated. The CRC can be computed either between two addresses (using registers FLASH_CRCSADDR and FLASH_CRCEADDR) or on a list of sectors using this register. If this latter option is selected, it is possible to add a sector to the list of sectors by programming the sector number in CRC_SECT and then setting ADD_SECT bit. The list of sectors can be erased either by setting CLEAN_SECT bit or by disabling the CRC computation. ...",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 2,
+                    bit_size: 3,
                     array: None,
                     enumm: None,
                 },
@@ -733,20 +722,6 @@ pub(crate) static REGISTERS: IR = IR {
                 description: Some("Epoch programming Write to change corresponding bits in FLASH_EPOCHSR register."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 24,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Fcr",
-            extends: None,
-            description: Some("FLASH status register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "rcheckf",
-                description: Some("Root code check flag clear Set this bit to clear RCHECKF bit in FLASH_SR."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                bit_size: 1,
                 array: None,
                 enumm: None,
             }],
@@ -1148,7 +1123,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
-                enumm: Some("NvsrNvstate"),
+                enumm: Some("Nvstate"),
             }],
         },
         FieldSet {
@@ -1164,7 +1139,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
-                enumm: Some("NvsrpNvstate"),
+                enumm: Some("Nvstate"),
             }],
         },
         FieldSet {
@@ -1240,8 +1215,10 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("BorLev"),
                 },
                 Field {
-                    name: "iwdg_hw",
-                    description: Some("Independent watchdog HW Control."),
+                    name: "iwdg_sw",
+                    description: Some(
+                        "Independent watchdog control (0: controlled by hardware, 1: controlled by software).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1331,12 +1308,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
-                    name: "iwdg_hw",
+                    name: "iwdg_sw",
                     description: Some(
-                        "Independent watchdog HW Control Write to change corresponding bit in FLASH_OBW1SR register.",
+                        "Independent watchdog control (0: controlled by hardware, 1: controlled by software).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -1564,7 +1541,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "kvef",
+                    name: "clr_kvef",
                     description: Some("key valid error flag Set this bit to clear KVEF flag in FLASH_OPTISR register."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -1572,7 +1549,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ktef",
+                    name: "clr_ktef",
                     description: Some(
                         "key transfer error flag Set this bit to clear KTEF flag in FLASH_OPTISR register.",
                     ),
@@ -1582,7 +1559,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "opterrf",
+                    name: "clr_opterrf",
                     description: Some(
                         "Option byte change error flag Set this bit to clear OPTERRF flag in FLASH_OPTISR register.",
                     ),
@@ -1632,22 +1609,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Optkeyr",
-            extends: None,
-            description: Some("FLASH options key register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "ocukey",
-                description: Some(
-                    "Options configuration unlock key Following values must be written to FLASH_OPTKEYR consecutively to unlock FLASH_OPTCR register: 1st key = 0x0819 2A3B 2nd key = 0x4C5D 6E7F Reads to this register returns zero. If above sequence is performed twice locks up the corresponding register/bit until the next system reset, and generates a bus error.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "Otplsr",
             extends: None,
             description: Some("FLASH OTP lock status register."),
@@ -1658,8 +1619,8 @@ pub(crate) static REGISTERS: IR = IR {
                     "OTP lock n Block n corresponds to OTP 16-bit word 32 x n to 32 x n + 31. OTPL[n] = 1 indicates that all OTP 16-bit words in OTP Block n are locked and can no longer be programmed. OTPL[n] = 0 indicates that all OTP 16-bit words in OTP Block n are not locked and can still be modified.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1674,8 +1635,8 @@ pub(crate) static REGISTERS: IR = IR {
                     "OTP lock n programming Write to change corresponding option byte bit in FLASH_OTPLSR. OTPL bits can be only be set, not cleared.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1729,7 +1690,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("OemProvd"),
                 },
                 Field {
                     name: "dbg_auth",
@@ -1739,7 +1700,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("DbgAuth"),
                 },
                 Field {
                     name: "irot_select",
@@ -1749,7 +1710,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("IrotSelect"),
                 },
             ],
         },
@@ -1760,7 +1721,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "busy",
+                    name: "bsy",
                     description: Some(
                         "Busy flag This bit is set when an effective write, erase or option byte change operation is ongoing. It is possible to know what type of operation is being executed reading the flags IS_PROGRAM, IS_ERASE and IS_OPTCHANGE. BUSY cannot be cleared by application. It is automatically reset by hardware every time a step in a write, erase or option byte change operation completes. It is not recommended to do software polling on BUSY to know when one operation completed because, depending of operation, more pulses are possible for one only operation. For software polling it is therefore better to use QW flag or to check the EOPF flag.",
                     ),
@@ -1829,16 +1790,6 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "rcheckf",
-                    description: Some(
-                        "Root code check flag This bit returns the status of the root code check performed following the first access to the Flash. This bit is cleared with RCHECKF bit in FLASH_FCR (optional).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
@@ -1852,8 +1803,8 @@ pub(crate) static REGISTERS: IR = IR {
                     "Write protection for sector n This bit reflects the write protection status of user Flash sector n.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1868,8 +1819,8 @@ pub(crate) static REGISTERS: IR = IR {
                     "Write protection for sector n programming Write to change corresponding bit in FLASH_WRPSR.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1935,11 +1886,6 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 8,
             variants: &[
                 EnumVariant {
-                    name: "Delegated",
-                    description: Some("Delegated debug (to OEM iRoT code in user Flash)."),
-                    value: 111,
-                },
-                EnumVariant {
                     name: "Ecdsa",
                     description: Some("Authentication method using ECDSA signature (NIST P256)."),
                     value: 81,
@@ -1960,11 +1906,18 @@ pub(crate) static REGISTERS: IR = IR {
             name: "IrotSelect",
             description: None,
             bit_size: 8,
-            variants: &[EnumVariant {
-                name: "Selected",
-                description: Some("ST iRoT is selected at boot."),
-                value: 180,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "OemIrot",
+                    description: Some("OEM iRoT is selected at boot (default). Ignored on STM32H7R devices."),
+                    value: 106,
+                },
+                EnumVariant {
+                    name: "StIrot",
+                    description: Some("ST iRoT is selected at boot. Ignored on STM32H7R devices."),
+                    value: 180,
+                },
+            ],
         },
         Enum {
             name: "Nextkl",
@@ -1988,7 +1941,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "NvsrNvstate",
+            name: "Nvstate",
             description: None,
             bit_size: 8,
             variants: &[
@@ -2000,23 +1953,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Open",
                     description: Some("OPEN device."),
-                    value: 180,
-                },
-            ],
-        },
-        Enum {
-            name: "NvsrpNvstate",
-            description: None,
-            bit_size: 8,
-            variants: &[
-                EnumVariant {
-                    name: "Close",
-                    description: Some("CLOSE."),
-                    value: 81,
-                },
-                EnumVariant {
-                    name: "Open",
-                    description: Some("OPEN."),
                     value: 180,
                 },
             ],

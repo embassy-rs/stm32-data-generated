@@ -11,12 +11,14 @@
       {
         "name": "WDATA",
         "description": "Argument register.",
-        "byte_offset": 4
+        "byte_offset": 4,
+        "access": "Write"
       },
       {
         "name": "RDATA",
         "description": "Result register.",
-        "byte_offset": 8
+        "byte_offset": 8,
+        "access": "Read"
       }
     ]
   },
@@ -42,7 +44,7 @@
         "description": "Scaling factor.\nInput value has been multiplied by 2^(-n) before for argument.\nOutput value will need to be multiplied by 2^n later for results.",
         "bit_offset": 8,
         "bit_size": 3,
-        "enum": "Scale"
+        "enum": "SCALE"
       },
       {
         "name": "IEN",
@@ -52,7 +54,7 @@
       },
       {
         "name": "DMAREN",
-        "description": "Enable DMA wread channel.",
+        "description": "Enable DMA read channel.",
         "bit_offset": 17,
         "bit_size": 1
       },
@@ -67,28 +69,28 @@
         "description": "Number of results in the RDATA register.",
         "bit_offset": 19,
         "bit_size": 1,
-        "enum": "Num"
+        "enum": "NUM"
       },
       {
         "name": "NARGS",
         "description": "Number of arguments expected by the WDATA register.",
         "bit_offset": 20,
         "bit_size": 1,
-        "enum": "Num"
+        "enum": "NUM"
       },
       {
         "name": "RESSIZE",
         "description": "Width of output data.",
         "bit_offset": 21,
         "bit_size": 1,
-        "enum": "Size"
+        "enum": "SIZE"
       },
       {
         "name": "ARGSIZE",
         "description": "Width of input data.",
         "bit_offset": 22,
         "bit_size": 1,
-        "enum": "Size"
+        "enum": "SIZE"
       },
       {
         "name": "RRDY",
@@ -153,7 +155,7 @@
       }
     ]
   },
-  "enum/Num": {
+  "enum/NUM": {
     "bit_size": 1,
     "variants": [
       {
@@ -248,7 +250,7 @@
       }
     ]
   },
-  "enum/Scale": {
+  "enum/SCALE": {
     "bit_size": 3,
     "variants": [
       {
@@ -293,7 +295,7 @@
       }
     ]
   },
-  "enum/Size": {
+  "enum/SIZE": {
     "bit_size": 1,
     "variants": [
       {

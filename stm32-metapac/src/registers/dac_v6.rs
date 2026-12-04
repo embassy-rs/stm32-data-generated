@@ -171,9 +171,34 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("Shrr"),
                 }),
             },
+            BlockItem {
+                name: "autocr",
+                description: Some("autonomous mode control register (only on STM32U5/U3, reserved on STM32H5)"),
+                array: None,
+                byte_offset: 0x54,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Autocr"),
+                }),
+            },
         ],
     }],
     fieldsets: &[
+        FieldSet {
+            name: "Autocr",
+            extends: None,
+            description: Some("autonomous mode control register (only on STM32U5/U3, reserved on STM32H5)"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "automode",
+                description: Some("DAC autonomous mode (only in sample and hold mode)"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
         FieldSet {
             name: "Ccr",
             extends: None,
@@ -434,7 +459,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Hfsel"),
                 },
             ],
         },
@@ -533,27 +558,39 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("software trigger register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "swtrig",
-                    description: Some("channel software trigger"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
-                    enumm: None,
-                },
-                Field {
-                    name: "swtrigb",
-                    description: Some("channel software trigger B"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "swtrig",
+                description: Some("channel software trigger"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
+                enumm: None,
+            }],
         },
     ],
     enums: &[
+        Enum {
+            name: "Hfsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("High frequency interface mode disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "More160mhz",
+                    description: Some("High frequency interface mode enabled for AHB clock frequency > 160 MHz"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "More80mhz",
+                    description: Some("High frequency interface mode enabled for AHB clock frequency > 80 MHz"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "Mode",
             description: None,

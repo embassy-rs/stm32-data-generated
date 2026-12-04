@@ -56,18 +56,18 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Respcmdr"),
                 }),
             },
             BlockItem {
                 name: "respr",
-                description: Some("SDMMC response 1 register."),
+                description: Some("SDMMC response 1..4 registers."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("ResPxR"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Dcntr"),
                 }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Star"),
                 }),
@@ -228,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "fifor",
-                description: Some("SDMMC data FIFO registers 0."),
+                description: Some("SDMMC data FIFO registers."),
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -296,7 +296,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Widbus"),
                 },
                 Field {
                     name: "negedge",
@@ -336,7 +336,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Selclkrx"),
                 },
             ],
         },
@@ -380,7 +380,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Waitresp"),
                 },
                 Field {
                     name: "waitint",
@@ -484,11 +484,13 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dtmode"),
                 },
                 Field {
                     name: "dblocksize",
-                    description: Some("Data block size."),
+                    description: Some(
+                        "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved). Can only be written when DPSM is inactive (DPSMACT = 0). When DDR = 1, 0 must not be used.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -828,7 +830,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "idmabmode",
-                    description: Some("Buffer mode selection."),
+                    description: Some(
+                        "Buffer mode selection (0 = single buffer mode, 1 = linked list mode). Can only be written when DPSM is inactive (DPSMACT = 0).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1080,11 +1084,13 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pwrctrl",
-                    description: Some("SDMMC state control bits."),
+                    description: Some(
+                        "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL != 11).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pwrctrl"),
                 },
                 Field {
                     name: "vswitch",
@@ -1115,11 +1121,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ResPxR",
             extends: None,
-            description: Some("SDMMC response 1 register."),
+            description: Some("SDMMC response 1..4 registers."),
             bit_size: 32,
             fields: &[Field {
                 name: "cardstatus",
-                description: Some("Card status according table below."),
+                description: Some("Card status (part of the received response)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -1383,5 +1389,130 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Dtmode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Block",
+                    description: Some("Block data transfer ending on block count"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "BlockStop",
+                    description: Some(
+                        "Block data transfer ending with STOP_TRANSMISSION command (not to be used with DTEN initiated data transfers)",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "EmmcStream",
+                    description: Some("e-MMC stream data transfer (WIDBUS must select 1-bit wide bus mode)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "SdioMultibyte",
+                    description: Some("SDIO multibyte data transfer"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Pwrctrl",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "PowerCycle",
+                    description: Some("Power-cycle (SDMMC disabled, D[7:0], CMD and CK driven low)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "PowerOff",
+                    description: Some(
+                        "After reset, reset state (SDMMC disabled, D[7:0] and CMD HiZ, CK driven low). When written, power-off (SDMMC disabled, D[7:0], CMD and CK driven high)",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "PowerOn",
+                    description: Some("Power-on, the card is clocked"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Selclkrx",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Ckin",
+                    description: Some("SDMMC_CKIN feedback clock selected as receive clock"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "FbCk",
+                    description: Some("sdmmc_fb_ck tuned feedback clock selected as receive clock"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "IoInCk",
+                    description: Some("sdmmc_io_in_ck selected as receive clock"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Waitresp",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "LongResponse",
+                    description: Some("Long response, expect CMDREND or CCRCFAIL flag"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "NoResponse",
+                    description: Some("No response, expect CMDSENT flag"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ShortResponse",
+                    description: Some("Short response, expect CMDREND or CCRCFAIL flag"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "ShortResponseNoCrc",
+                    description: Some("Short response, expect CMDREND flag (no CRC)"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Widbus",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BusWidth1",
+                    description: Some("Default 1-bit wide bus mode, D0 used (does not support DDR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "BusWidth4",
+                    description: Some("4-bit wide bus mode, D[3:0] used"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "BusWidth8",
+                    description: Some("8-bit wide bus mode, D[7:0] used"),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

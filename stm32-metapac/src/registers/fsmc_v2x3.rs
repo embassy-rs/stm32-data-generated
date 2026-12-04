@@ -183,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrapmod",
-                    description: Some("WRAPMOD"),
+                    description: Some("Wrapped burst mode support"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -303,7 +303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrapmod",
-                    description: Some("WRAPMOD"),
+                    description: Some("Wrapped burst mode support"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -462,6 +462,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "busturn",
+                    description: Some("Bus turnaround phase duration"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "accmod",
                     description: Some("Access mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
@@ -604,32 +612,32 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "iose_tx",
-                    description: Some("IOSETx"),
+                    name: "ioset",
+                    description: Some("I/O setup time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "iowai_tx",
-                    description: Some("IOWAITx"),
+                    name: "iowait",
+                    description: Some("I/O wait time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "iohol_dx",
-                    description: Some("IOHOLDx"),
+                    name: "iohold",
+                    description: Some("I/O hold time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "iohi_zx",
-                    description: Some("IOHIZx"),
+                    name: "iohiz",
+                    description: Some("I/O data bus Hi-Z time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -840,11 +848,6 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Bits32",
-                    description: Some("Memory data bus width 32 bits"),
-                    value: 2,
-                },
-                EnumVariant {
                     name: "Bits8",
                     description: Some("Memory data bus width 8 bits"),
                     value: 0,
@@ -855,11 +858,18 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Ptyp",
             description: None,
             bit_size: 1,
-            variants: &[EnumVariant {
-                name: "NandFlash",
-                description: Some("NAND Flash"),
-                value: 1,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "NandFlash",
+                    description: Some("NAND Flash"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "PcCard",
+                    description: Some("PC Card, CompactFlash, CF+ or PCMCIA"),
+                    value: 0,
+                },
+            ],
         },
         Enum {
             name: "Pwid",

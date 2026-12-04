@@ -56,7 +56,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cpucr",
-                description: Some("This register allows controlling CPU1 power."),
+                description: Some("This register allows controlling the CPU power."),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -68,7 +68,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "d3cr",
                 description: Some(
-                    "This register allows controlling D3 domain power.Following reset VOSRDY will be read 1 by software",
+                    "This register allows controlling D3 domain power. Reset value is 0x0000 4000 after power up, and 0x0000 6000 when the regulator is correctly configured and for subsequent resets.",
                 ),
                 array: None,
                 byte_offset: 0x18,
@@ -119,13 +119,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cpucr",
             extends: None,
-            description: Some("This register allows controlling CPU1 power."),
+            description: Some("This register allows controlling the CPU power."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "pdds_d1",
                     description: Some(
-                        "D1 domain Power Down Deepsleep selection. This bit allows CPU1 to define the Deepsleep mode for D1 domain.",
+                        "D1 domain Power Down Deepsleep selection. This bit allows the CPU to define the Deepsleep mode for D1 domain.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -135,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pdds_d2",
                     description: Some(
-                        "D2 domain Power Down Deepsleep. This bit allows CPU1 to define the Deepsleep mode for D2 domain.",
+                        "D2 domain Power Down Deepsleep. This bit allows the CPU to define the Deepsleep mode for D2 domain.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -145,7 +145,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pdds_d3",
                     description: Some(
-                        "System D3 domain Power Down Deepsleep. This bit allows CPU1 to define the Deepsleep mode for System D3 domain.",
+                        "System D3 domain Power Down Deepsleep. This bit allows the CPU to define the Deepsleep mode for System D3 domain.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "stopf",
                     description: Some(
-                        "STOP flag This bit is set by hardware and cleared only by any reset or by setting the CPU1 CSSF bit.",
+                        "STOP flag This bit is set by hardware and cleared only by any reset or by setting the CSSF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -165,7 +165,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sbf",
                     description: Some(
-                        "System Standby flag This bit is set by hardware and cleared only by a POR (Power-on Reset) or by setting the CPU1 CSSF bit",
+                        "System Standby flag This bit is set by hardware and cleared only by a POR (Power-on Reset) or by setting the CSSF bit",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -175,7 +175,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sbf_d1",
                     description: Some(
-                        "D1 domain DStandby flag This bit is set by hardware and cleared by any system reset or by setting the CPU1 CSSF bit. Once set, this bit can be cleared only when the D1 domain is no longer in DStandby mode.",
+                        "D1 domain DStandby flag This bit is set by hardware and cleared by any system reset or by setting the CSSF bit. Once set, this bit can be cleared only when the D1 domain is no longer in DStandby mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -185,7 +185,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sbf_d2",
                     description: Some(
-                        "D2 domain DStandby flag This bit is set by hardware and cleared by any system reset or by setting the CPU1 CSSF bit. Once set, this bit can be cleared only when the D2 domain is no longer in DStandby mode.",
+                        "D2 domain DStandby flag This bit is set by hardware and cleared by any system reset or by setting the CSSF bit. Once set, this bit can be cleared only when the D2 domain is no longer in DStandby mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -195,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cssf",
                     description: Some(
-                        "Clear D1 domain CPU1 Standby, Stop and HOLD flags (always read as 0) This bit is cleared to 0 by hardware.",
+                        "Clear Standby and Stop flags (always read as 0) This bit is cleared to 0 by hardware.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -244,12 +244,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pls"),
                 },
                 Field {
                     name: "dbp",
                     description: Some(
-                        "Disable backup domain write protection In reset state, the RCC_BDCR register, the RTC registers (including the backup registers), BREN and MOEN bits in PWR_CR2 register, are protected against parasitic write access. This bit must be set to enable write access to these registers.",
+                        "Disable backup domain write protection In reset state, the RCC_BDCR register, the RTC registers (including the backup registers), BREN and MONEN bits in PWR_CR2 register, are protected against parasitic write access. This bit must be set to enable write access to these registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -274,7 +274,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Svos"),
                 },
                 Field {
                     name: "avden",
@@ -292,7 +292,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Als"),
                 },
             ],
         },
@@ -430,7 +430,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Vbrs"),
                 },
                 Field {
                     name: "sdextrdy",
@@ -500,7 +500,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Vos"),
                 },
                 Field {
                     name: "avdo",
@@ -518,7 +518,7 @@ pub(crate) static REGISTERS: IR = IR {
             name: "D3cr",
             extends: None,
             description: Some(
-                "This register allows controlling D3 domain power.Following reset VOSRDY will be read 1 by software",
+                "This register allows controlling D3 domain power. Reset value is 0x0000 4000 after power up, and 0x0000 6000 when the regulator is correctly configured and for subsequent resets.",
             ),
             bit_size: 32,
             fields: &[
@@ -553,10 +553,12 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "wkupc",
-                description: Some("Clear Wakeup pin flag for WKUP. These bits are always read as 0."),
+                description: Some(
+                    "Clear Wakeup pin flag for WKUPn. These bits are always read as 0 (WKUP3 and WKUP5, indices 2 and 4, do not exist on this device).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 6,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -569,7 +571,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wkupen",
                     description: Some(
-                        "Enable Wakeup Pin WKUPn+1 Each bit is set and cleared by software. Note: An additional wakeup event is detected if WKUPn+1 pin is enabled (by setting the WKUPENn+1 bit) when WKUPn+1 pin level is already high when WKUPPn+1 selects rising edge, or low when WKUPPn+1 selects falling edge.",
+                        "Enable Wakeup Pin WKUPn Each bit is set and cleared by software. Note: An additional wakeup event is detected if WKUPn pin is enabled (by setting the WKUPENn bit) when WKUPn pin level is already high when WKUPPn selects rising edge, or low when WKUPPn selects falling edge (WKUP3 and WKUP5, indices 2 and 4, do not exist on this device).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -579,12 +581,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wkupp",
                     description: Some(
-                        "Wakeup pin polarity bit for WKUPn-7 These bits define the polarity used for event detection on WKUPn-7 external wakeup pin.",
+                        "Wakeup pin polarity bit for WKUPn These bits define the polarity used for event detection on WKUPn external wakeup pin.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
-                    enumm: None,
+                    enumm: Some("Wkupp"),
                 },
                 Field {
                     name: "wkuppupd",
@@ -604,7 +606,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "wkupf",
                 description: Some(
-                    "Wakeup pin WKUPF flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPCn+1 bit in the PWR wakeup clear register (PWR_WKUPCR).",
+                    "Wakeup pin WKUPn flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPCn bit in the PWR wakeup clear register (PWR_WKUPCR) (WKUP3 and WKUP5, indices 2 and 4, do not exist on this device).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -614,6 +616,80 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Als",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("AVD level 0 (1.7 V)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("AVD level 1 (2.1 V)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("AVD level 2 (2.5 V)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("AVD level 3 (2.8 V)."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("External voltage level on PVD_IN pin, compared to internal VREFINT level."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("PVD level 0 (1.95 V)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("PVD level 1 (2.1 V)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("PVD level 2 (2.25 V)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("PVD level 3 (2.4 V)."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("PVD level 4 (2.55 V)."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("PVD level 5 (2.7 V)."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("PVD level 6 (2.85 V)."),
+                    value: 6,
+                },
+            ],
+        },
         Enum {
             name: "Retention",
             description: None,
@@ -659,6 +735,45 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Svos",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Scale3",
+                    description: Some("SVOS3 scale 3 (default)."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Scale4",
+                    description: Some("SVOS4 scale 4."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Scale5",
+                    description: Some("SVOS5 scale 5."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Vbrs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "R1_5kOhm",
+                    description: Some("Charge VBAT through a 1.5 kOhm resistor."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "R5kOhm",
+                    description: Some("Charge VBAT through a 5 kOhm resistor."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Vos",
             description: None,
             bit_size: 2,
@@ -681,6 +796,23 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Scale3",
                     description: None,
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Wkupp",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "High",
+                    description: Some("Detection on high level (rising edge)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Low",
+                    description: Some("Detection on low level (falling edge)."),
                     value: 1,
                 },
             ],

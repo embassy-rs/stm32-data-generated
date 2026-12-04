@@ -2526,6 +2526,25 @@
             "version": "v3_g4",
             "block": "ADC"
           },
+          "rcc": {
+            "bus_clock": "HCLK2",
+            "kernel_clock": {
+              "register": "CCIPR5",
+              "field": "ADCDACSEL"
+            },
+            "enable": {
+              "register": "AHB2ENR",
+              "field": "ADC3EN"
+            },
+            "reset": {
+              "register": "AHB2RSTR",
+              "field": "ADC3RST"
+            },
+            "stop_enable": {
+              "register": "AHB2LPENR",
+              "field": "ADC3LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PB12",
@@ -2789,7 +2808,28 @@
         },
         {
           "name": "CCB",
-          "address": 1108114432
+          "address": 1108114432,
+          "registers": {
+            "kind": "ccb",
+            "version": "v1",
+            "block": "CCB"
+          },
+          "rcc": {
+            "bus_clock": "HCLK2",
+            "kernel_clock": "HCLK2",
+            "enable": {
+              "register": "AHB2ENR",
+              "field": "CCBEN"
+            },
+            "reset": {
+              "register": "AHB2RSTR",
+              "field": "CCBRST"
+            },
+            "stop_enable": {
+              "register": "AHB2LPENR",
+              "field": "CCBLPEN"
+            }
+          }
         },
         {
           "name": "CEC",
@@ -2845,6 +2885,22 @@
             "version": "h5",
             "block": "COMP"
           },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1LENR",
+              "field": "COMPEN"
+            },
+            "reset": {
+              "register": "APB1LRSTR",
+              "field": "COMPRST"
+            },
+            "stop_enable": {
+              "register": "APB1LLPENR",
+              "field": "COMPLPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PA0",
@@ -2892,6 +2948,22 @@
             "kind": "comp",
             "version": "h5",
             "block": "COMP"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1LENR",
+              "field": "COMPEN"
+            },
+            "reset": {
+              "register": "APB1LRSTR",
+              "field": "COMPRST"
+            },
+            "stop_enable": {
+              "register": "APB1LLPENR",
+              "field": "COMPLPEN"
+            }
           },
           "pins": [
             {
@@ -2995,7 +3067,7 @@
           "address": 1073885184,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -3233,7 +3305,7 @@
           "address": 1073905664,
           "registers": {
             "kind": "eth",
-            "version": "v2",
+            "version": "v2b",
             "block": "ETH"
           },
           "rcc": {
@@ -3556,19 +3628,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR5",
-              "field": "FDCAN12SEL"
+              "field": "FDCANSEL"
             },
             "enable": {
               "register": "APB1HENR",
-              "field": "FDCAN12EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "FDCAN12RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "FDCAN12LPEN"
+              "field": "FDCANLPEN"
             }
           },
           "pins": [
@@ -3641,19 +3713,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR5",
-              "field": "FDCAN12SEL"
+              "field": "FDCANSEL"
             },
             "enable": {
               "register": "APB1HENR",
-              "field": "FDCAN12EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "FDCAN12RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "FDCAN12LPEN"
+              "field": "FDCANLPEN"
             }
           },
           "pins": [
@@ -3734,6 +3806,18 @@
             "kind": "flash",
             "version": "v5_h5",
             "block": "FLASH"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "FLASHEN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "FLASHLPEN"
+            }
           },
           "interrupts": [
             {
@@ -4493,23 +4577,60 @@
         },
         {
           "name": "GTZC",
-          "address": 1073947648
+          "address": 1073947648,
+          "registers": {
+            "kind": "gtzc",
+            "version": "v1",
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "TZSC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "TZSC1LPEN"
+            }
+          }
         },
         {
           "name": "GTZC_MPCBB1",
-          "address": 1073949696
+          "address": 1073949696,
+          "registers": {
+            "kind": "gtzc",
+            "version": "v1",
+            "block": "MPCBB"
+          }
         },
         {
           "name": "GTZC_MPCBB2",
-          "address": 1073950720
+          "address": 1073950720,
+          "registers": {
+            "kind": "gtzc",
+            "version": "v1",
+            "block": "MPCBB"
+          }
         },
         {
           "name": "GTZC_MPCBB3",
-          "address": 1073951744
+          "address": 1073951744,
+          "registers": {
+            "kind": "gtzc",
+            "version": "v1",
+            "block": "MPCBB"
+          }
         },
         {
           "name": "GTZC_TZIC",
           "address": 1073948672,
+          "registers": {
+            "kind": "gtzc",
+            "version": "v1",
+            "block": "TZIC"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -4527,7 +4648,12 @@
         },
         {
           "name": "GTZC_TZSC",
-          "address": 1073947648
+          "address": 1073947648,
+          "registers": {
+            "kind": "gtzc",
+            "version": "v1",
+            "block": "TZSC"
+          }
         },
         {
           "name": "HASH",
@@ -4577,7 +4703,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -4664,7 +4790,7 @@
           "address": 1073764352,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -4746,7 +4872,7 @@
           "address": 1140860928,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -5038,6 +5164,11 @@
         {
           "name": "ICACHE",
           "address": 1073939456,
+          "registers": {
+            "kind": "icache",
+            "version": "v1_4crr",
+            "block": "ICACHE"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -5731,7 +5862,7 @@
           "address": 1108090880,
           "registers": {
             "kind": "pka",
-            "version": "v1a",
+            "version": "c5",
             "block": "PKA"
           },
           "rcc": {
@@ -5760,6 +5891,30 @@
         {
           "name": "PLAY1",
           "address": 1140883456,
+          "registers": {
+            "kind": "play",
+            "version": "v1",
+            "block": "PLAY"
+          },
+          "rcc": {
+            "bus_clock": "PCLK3",
+            "kernel_clock": {
+              "register": "CCIPR3",
+              "field": "PLAY1SEL"
+            },
+            "enable": {
+              "register": "APB3ENR",
+              "field": "PLAY1EN"
+            },
+            "reset": {
+              "register": "APB3RSTR",
+              "field": "PLAY1RST"
+            },
+            "stop_enable": {
+              "register": "APB3LPENR",
+              "field": "PLAY1LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PA3",
@@ -5959,7 +6114,7 @@
           "address": 1140983808,
           "registers": {
             "kind": "pwr",
-            "version": "h5",
+            "version": "h5_23",
             "block": "PWR"
           },
           "pins": [
@@ -6047,7 +6202,7 @@
           "address": 1140984832,
           "registers": {
             "kind": "rcc",
-            "version": "h5",
+            "version": "h54",
             "block": "RCC"
           },
           "pins": [
@@ -6106,7 +6261,7 @@
           "address": 1108084736,
           "registers": {
             "kind": "rng",
-            "version": "v3",
+            "version": "v4",
             "block": "RNG"
           },
           "rcc": {
@@ -6270,7 +6425,7 @@
           "address": 1174437888,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -7202,10 +7357,6 @@
             "enable": {
               "register": "APB3ENR",
               "field": "SYSCFGEN"
-            },
-            "reset": {
-              "register": "APB3RSTR",
-              "field": "SYSCFGRST"
             },
             "stop_enable": {
               "register": "APB3LPENR",
@@ -9290,15 +9441,15 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1HENR",
-              "field": "UCPDEN"
+              "field": "UCPD1EN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "UCPDRST"
+              "field": "UCPD1RST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "UCPDLPEN"
+              "field": "UCPD1LPEN"
             }
           },
           "pins": [
@@ -9949,6 +10100,22 @@
             "kind": "vrefbuf",
             "version": "v2a2",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK3",
+            "kernel_clock": "PCLK3",
+            "enable": {
+              "register": "APB3ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB3RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB3LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {

@@ -85,25 +85,25 @@
       },
       {
         "name": "GI2CCTL",
-        "description": "OTG I2C access register",
+        "description": "OTG I2C access register (only listed in the RM0033/RM0090 OTG_HS register map, fields undocumented by ST)",
         "byte_offset": 48,
         "fieldset": "GI2CCTL"
       },
       {
         "name": "GCCFG_V1",
-        "description": "General core configuration register, for core_id 0x0000_1xxx",
+        "description": "General core configuration register, for core_id 0x0000_1xxx (F1/F2/F4 OTG_FS and OTG_HS)",
         "byte_offset": 56,
         "fieldset": "GCCFG_V1"
       },
       {
         "name": "GCCFG_V2",
-        "description": "General core configuration register, for core_id 0x0000_[23]xxx",
+        "description": "General core configuration register, for core_id 0x0000_[234]xxx and 0x0000_5100 (OTG_FS of F4x2/F4x6/F7/L4/L4+/H7/U5, H7Rx/Sx, H5E/H5F; MP1 OTG_HS)",
         "byte_offset": 56,
         "fieldset": "GCCFG_V2"
       },
       {
         "name": "GCCFG_V3",
-        "description": "General core configuration register, for core_id 0x0000_5xxx",
+        "description": "General core configuration register, for core_id 0x0000_5000, 0x0000_61xx and 0x0000_62xx (OTG_HS of U5, H7Rx/Sx, N6, WBA6, H5E/H5F)",
         "byte_offset": 56,
         "fieldset": "GCCFG_V3"
       },
@@ -115,27 +115,27 @@
       },
       {
         "name": "SNPSID",
-        "description": "Synopsis ID Register",
+        "description": "Synopsis ID Register (undocumented by ST)",
         "byte_offset": 64
       },
       {
         "name": "HWCFG1",
-        "description": "User HW Config 1 Register",
+        "description": "User HW Config 1 Register (undocumented by ST)",
         "byte_offset": 68
       },
       {
         "name": "HWCFG2",
-        "description": "User HW Config 2 Register",
+        "description": "User HW Config 2 Register (undocumented by ST)",
         "byte_offset": 72
       },
       {
         "name": "HWCFG3",
-        "description": "User HW Config 3 Register",
+        "description": "User HW Config 3 Register (undocumented by ST)",
         "byte_offset": 76
       },
       {
         "name": "HWCFG4",
-        "description": "User HW Config 4 Register",
+        "description": "User HW Config 4 Register (undocumented by ST)",
         "byte_offset": 80
       },
       {
@@ -147,12 +147,14 @@
       {
         "name": "GPWRDN",
         "description": "Global PowerDn Register",
-        "byte_offset": 88
+        "byte_offset": 88,
+        "fieldset": "GPWRDN"
       },
       {
         "name": "GDFIFOCFG",
         "description": "Global DFIFO SW Config Register",
-        "byte_offset": 92
+        "byte_offset": 92,
+        "fieldset": "GDFIFOCFG"
       },
       {
         "name": "ADPCTL",
@@ -170,7 +172,7 @@
         "name": "DIEPTXF",
         "description": "Device IN endpoint transmit FIFO size register",
         "array": {
-          "len": 7,
+          "len": 8,
           "stride": 4
         },
         "byte_offset": 260,
@@ -229,7 +231,7 @@
         "name": "HCCHAR",
         "description": "Host channel characteristics register",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
         "byte_offset": 1280,
@@ -239,16 +241,17 @@
         "name": "HCSPLT",
         "description": "Host channel split control register",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
-        "byte_offset": 1284
+        "byte_offset": 1284,
+        "fieldset": "HCSPLT"
       },
       {
         "name": "HCINT",
         "description": "Host channel interrupt register",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
         "byte_offset": 1288,
@@ -258,7 +261,7 @@
         "name": "HCINTMSK",
         "description": "Host channel mask register",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
         "byte_offset": 1292,
@@ -268,7 +271,7 @@
         "name": "HCTSIZ",
         "description": "Host channel transfer size register",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
         "byte_offset": 1296,
@@ -278,7 +281,7 @@
         "name": "HCDMA",
         "description": "Host channel DMA address register (config for scatter/gather)",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
         "byte_offset": 1300,
@@ -288,7 +291,7 @@
         "name": "HCDMAB",
         "description": "Host channel DMA address register (address for current transfer; debug)",
         "array": {
-          "len": 12,
+          "len": 16,
           "stride": 32
         },
         "byte_offset": 1308
@@ -350,10 +353,40 @@
         "fieldset": "DVBUSPULSE"
       },
       {
+        "name": "DTHRCTL",
+        "description": "Device threshold control register",
+        "byte_offset": 2096,
+        "fieldset": "DTHRCTL"
+      },
+      {
         "name": "DIEPEMPMSK",
         "description": "Device IN endpoint FIFO empty interrupt mask register",
         "byte_offset": 2100,
         "fieldset": "DIEPEMPMSK"
+      },
+      {
+        "name": "DEACHINT",
+        "description": "Device each endpoint interrupt register",
+        "byte_offset": 2104,
+        "fieldset": "DEACHINT"
+      },
+      {
+        "name": "DEACHINTMSK",
+        "description": "Device each endpoint interrupt mask register",
+        "byte_offset": 2108,
+        "fieldset": "DEACHINTMSK"
+      },
+      {
+        "name": "DIEPEACHMSK1",
+        "description": "Device each IN endpoint-1 interrupt mask register",
+        "byte_offset": 2116,
+        "fieldset": "DIEPMSK"
+      },
+      {
+        "name": "DOEPEACHMSK1",
+        "description": "Device each OUT endpoint-1 interrupt mask register",
+        "byte_offset": 2180,
+        "fieldset": "DOEPMSK"
       },
       {
         "name": "DIEPCTL",
@@ -384,6 +417,15 @@
         },
         "byte_offset": 2320,
         "fieldset": "DIEPTSIZ"
+      },
+      {
+        "name": "DIEPDMA",
+        "description": "Device IN endpoint DMA address register",
+        "array": {
+          "len": 16,
+          "stride": 32
+        },
+        "byte_offset": 2324
       },
       {
         "name": "DTXFSTS",
@@ -428,7 +470,7 @@
       },
       {
         "name": "DOEPDMA",
-        "description": "Device OUT/IN endpoint DMA address register",
+        "description": "Device OUT endpoint DMA address register",
         "array": {
           "len": 16,
           "stride": 32
@@ -440,6 +482,12 @@
         "description": "Power and clock gating control register",
         "byte_offset": 3584,
         "fieldset": "PCGCCTL"
+      },
+      {
+        "name": "PCGCCTL1",
+        "description": "Power and clock gating control register 1",
+        "byte_offset": 3588,
+        "fieldset": "PCGCCTL1"
       },
       {
         "name": "FIFO",
@@ -458,25 +506,25 @@
     "fields": [
       {
         "name": "PRB_DSCHG",
-        "description": "Probe Discharge time (times for TADP_DSCHG)",
+        "description": "Probe discharge time (TADP_DSCHG): 0: 4 ms, 1: 8 ms, 2: 16 ms, 3: 32 ms",
         "bit_offset": 0,
         "bit_size": 2
       },
       {
         "name": "PRB_DELTA",
-        "description": "Probe Delta (resolution for RTIM)",
+        "description": "Probe delta (RTIM resolution): 0: 1 cycle, 1: 2 cycles, 2: 3 cycles, 3: 4 cycles of 32 kHz",
         "bit_offset": 2,
         "bit_size": 2
       },
       {
         "name": "PRB_PER",
-        "description": "Probe Period (TADP_PRD)",
+        "description": "Probe period (TADP_PRD): 0: 0.625-0.925 s, 1: 1.25-1.85 s, 2: 1.9-2.6 s",
         "bit_offset": 4,
         "bit_size": 2
       },
       {
         "name": "RTIM",
-        "description": "Probe Period (TADP_PRD)",
+        "description": "Ramp time, in 32 kHz clock cycles (value + 1)",
         "bit_offset": 6,
         "bit_size": 11
       },
@@ -506,19 +554,19 @@
       },
       {
         "name": "ADP_PRB_INT",
-        "description": "ADP Probe Interrupt Enable",
+        "description": "ADP probe interrupt flag",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
         "name": "ADP_SNS_INT",
-        "description": "ADP Sense Interrupt Enable",
+        "description": "ADP sense interrupt flag",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
         "name": "ADP_TMOUT_INT",
-        "description": "ADP Timeout Interrupt Enable",
+        "description": "ADP timeout interrupt flag",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -529,16 +577,23 @@
         "bit_size": 1
       },
       {
+        "name": "ADP_SNS_MSK",
+        "description": "ADP sense interrupt mask",
+        "bit_offset": 25,
+        "bit_size": 1
+      },
+      {
         "name": "ADP_TMOUT_MSK",
         "description": "ADP Timeout Interrupt Mask",
-        "bit_offset": 25,
+        "bit_offset": 26,
         "bit_size": 1
       },
       {
         "name": "AR",
         "description": "Access Request",
-        "bit_offset": 26,
-        "bit_size": 1
+        "bit_offset": 27,
+        "bit_size": 2,
+        "enum": "AR"
       }
     ]
   },
@@ -621,6 +676,25 @@
         "description": "Transceiver delay",
         "bit_offset": 14,
         "bit_size": 1
+      },
+      {
+        "name": "ERRATIM",
+        "description": "Erratic error interrupt mask",
+        "bit_offset": 15,
+        "bit_size": 1
+      },
+      {
+        "name": "DESCDMA",
+        "description": "Enable scatter/gather DMA in device mode (only on H7)",
+        "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "PERSCHIVL",
+        "description": "Periodic schedule interval (OTG_HS only)",
+        "bit_offset": 24,
+        "bit_size": 2,
+        "enum": "PERSCHIVL"
       }
     ]
   },
@@ -655,7 +729,8 @@
         "name": "TCTL",
         "description": "Test control",
         "bit_offset": 4,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "TCTL"
       },
       {
         "name": "SGINAK",
@@ -685,6 +760,52 @@
         "name": "POPRGDNE",
         "description": "Power-on programming done",
         "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
+        "name": "ENCONTONBNA",
+        "description": "Enable continue on BNA (only on H7)",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "DSBESLRJCT",
+        "description": "Deep sleep BESL reject. Not available on F1/F2/F4.",
+        "bit_offset": 18,
+        "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/DEACHINT": {
+    "description": "Device each endpoint interrupt register",
+    "fields": [
+      {
+        "name": "IEP1INT",
+        "description": "IN endpoint 1 interrupt bit",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "OEP1INT",
+        "description": "OUT endpoint 1 interrupt bit",
+        "bit_offset": 17,
+        "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/DEACHINTMSK": {
+    "description": "Device each endpoint interrupt mask register",
+    "fields": [
+      {
+        "name": "IEP1INTM",
+        "description": "IN endpoint 1 interrupt mask bit",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "OEP1INTM",
+        "description": "OUT endpoint 1 interrupt mask bit",
+        "bit_offset": 17,
         "bit_size": 1
       }
     ]
@@ -722,12 +843,6 @@
         "bit_offset": 18,
         "bit_size": 2,
         "enum": "EPTYP"
-      },
-      {
-        "name": "SNPM",
-        "description": "SNPM",
-        "bit_offset": 20,
-        "bit_size": 1
       },
       {
         "name": "STALL",
@@ -806,6 +921,12 @@
         "bit_size": 1
       },
       {
+        "name": "AHBERR",
+        "description": "AHB error",
+        "bit_offset": 2,
+        "bit_size": 1
+      },
+      {
         "name": "TOC",
         "description": "TOC",
         "bit_offset": 3,
@@ -818,6 +939,12 @@
         "bit_size": 1
       },
       {
+        "name": "INEPNM",
+        "description": "IN token received with EP mismatch",
+        "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
         "name": "INEPNE",
         "description": "INEPNE",
         "bit_offset": 6,
@@ -827,6 +954,30 @@
         "name": "TXFE",
         "description": "TXFE",
         "bit_offset": 7,
+        "bit_size": 1
+      },
+      {
+        "name": "TXFIFOUDRN",
+        "description": "Transmit FIFO underrun",
+        "bit_offset": 8,
+        "bit_size": 1
+      },
+      {
+        "name": "BNA",
+        "description": "Buffer not available interrupt",
+        "bit_offset": 9,
+        "bit_size": 1
+      },
+      {
+        "name": "PKTDRPSTS",
+        "description": "Packet dropped status",
+        "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
+        "name": "NAK",
+        "description": "NAK input",
+        "bit_offset": 13,
         "bit_size": 1
       }
     ]
@@ -844,6 +995,12 @@
         "name": "EPDM",
         "description": "Endpoint disabled interrupt mask",
         "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "AHBERRM",
+        "description": "AHB error mask",
+        "bit_offset": 2,
         "bit_size": 1
       },
       {
@@ -868,6 +1025,24 @@
         "name": "INEPNEM",
         "description": "IN endpoint NAK effective mask",
         "bit_offset": 6,
+        "bit_size": 1
+      },
+      {
+        "name": "TXFURM",
+        "description": "FIFO underrun mask",
+        "bit_offset": 8,
+        "bit_size": 1
+      },
+      {
+        "name": "BNAM",
+        "description": "BNA interrupt mask",
+        "bit_offset": 9,
+        "bit_size": 1
+      },
+      {
+        "name": "NAKM",
+        "description": "NAK interrupt mask",
+        "bit_offset": 13,
         "bit_size": 1
       }
     ]
@@ -960,7 +1135,7 @@
         "bit_size": 1
       },
       {
-        "name": "SODDFRM",
+        "name": "SODDFRM_SD1PID",
         "description": "SODDFRM",
         "bit_offset": 29,
         "bit_size": 1
@@ -995,6 +1170,12 @@
         "bit_size": 1
       },
       {
+        "name": "AHBERR",
+        "description": "AHB error",
+        "bit_offset": 2,
+        "bit_size": 1
+      },
+      {
         "name": "STUP",
         "description": "STUP",
         "bit_offset": 3,
@@ -1007,9 +1188,51 @@
         "bit_size": 1
       },
       {
+        "name": "STSPHSRX",
+        "description": "Status phase received for control write",
+        "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
         "name": "B2BSTUP",
         "description": "B2BSTUP",
         "bit_offset": 6,
+        "bit_size": 1
+      },
+      {
+        "name": "OUTPKTERR",
+        "description": "OUT packet error",
+        "bit_offset": 8,
+        "bit_size": 1
+      },
+      {
+        "name": "BNA",
+        "description": "Buffer not available interrupt",
+        "bit_offset": 9,
+        "bit_size": 1
+      },
+      {
+        "name": "BERR",
+        "description": "Babble error interrupt",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "NAK",
+        "description": "NAK input",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
+        "name": "NYET",
+        "description": "NYET interrupt",
+        "bit_offset": 14,
+        "bit_size": 1
+      },
+      {
+        "name": "STPKTRX",
+        "description": "Setup packet received",
+        "bit_offset": 15,
         "bit_size": 1
       }
     ]
@@ -1030,6 +1253,12 @@
         "bit_size": 1
       },
       {
+        "name": "AHBERRM",
+        "description": "AHB error mask",
+        "bit_offset": 2,
+        "bit_size": 1
+      },
+      {
         "name": "STUPM",
         "description": "SETUP phase done mask",
         "bit_offset": 3,
@@ -1039,6 +1268,48 @@
         "name": "OTEPDM",
         "description": "OUT token received when endpoint disabled mask",
         "bit_offset": 4,
+        "bit_size": 1
+      },
+      {
+        "name": "STSPHSRXM",
+        "description": "Status phase received for control write mask",
+        "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
+        "name": "B2BSTUPM",
+        "description": "Back-to-back SETUP packets received mask",
+        "bit_offset": 6,
+        "bit_size": 1
+      },
+      {
+        "name": "OUTPKTERRM",
+        "description": "OUT packet error mask",
+        "bit_offset": 8,
+        "bit_size": 1
+      },
+      {
+        "name": "BNAM",
+        "description": "BNA interrupt mask",
+        "bit_offset": 9,
+        "bit_size": 1
+      },
+      {
+        "name": "BERRM",
+        "description": "Babble error interrupt mask",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "NAKMSK",
+        "description": "NAK interrupt mask",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
+        "name": "NYETMSK",
+        "description": "NYET interrupt mask",
+        "bit_offset": 14,
         "bit_size": 1
       }
     ]
@@ -1093,6 +1364,53 @@
         "description": "Frame number of the received SOF",
         "bit_offset": 8,
         "bit_size": 14
+      },
+      {
+        "name": "DEVLNSTS",
+        "description": "Device line status (bit 22: DM, bit 23: DP). Not available on F1/F2/F4.",
+        "bit_offset": 22,
+        "bit_size": 2
+      }
+    ]
+  },
+  "fieldset/DTHRCTL": {
+    "description": "Device threshold control register",
+    "fields": [
+      {
+        "name": "NONISOTHREN",
+        "description": "Nonisochronous IN endpoints threshold enable",
+        "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "ISOTHREN",
+        "description": "ISO IN endpoint threshold enable",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "TXTHRLEN",
+        "description": "Transmit threshold length, in 32-bit words",
+        "bit_offset": 2,
+        "bit_size": 9
+      },
+      {
+        "name": "RXTHREN",
+        "description": "Receive threshold enable",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "RXTHRLEN",
+        "description": "Receive threshold length, in 32-bit words",
+        "bit_offset": 17,
+        "bit_size": 9
+      },
+      {
+        "name": "ARPEN",
+        "description": "Arbiter parking enable",
+        "bit_offset": 27,
+        "bit_size": 1
       }
     ]
   },
@@ -1123,9 +1441,9 @@
     "fields": [
       {
         "name": "DVBUSP",
-        "description": "Device VBUS pulsing time",
+        "description": "Device VBUS pulsing time (bits 11:0 on F1/F2/F4)",
         "bit_offset": 0,
-        "bit_size": 12
+        "bit_size": 16
       }
     ]
   },
@@ -1170,7 +1488,8 @@
         "name": "HBSTLEN",
         "description": "Burst length/type",
         "bit_offset": 1,
-        "bit_size": 4
+        "bit_size": 4,
+        "enum": "HBSTLEN"
       },
       {
         "name": "DMAEN",
@@ -1202,6 +1521,12 @@
         "bit_size": 1
       },
       {
+        "name": "I2CPADEN",
+        "description": "Enable I2C bus connection for the external I2C PHY interface (OTG_HS only)",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
         "name": "VBUSASEN",
         "description": "Enable the VBUS \"A\" sensing device",
         "bit_offset": 18,
@@ -1221,7 +1546,7 @@
       },
       {
         "name": "NOVBUSSENS",
-        "description": "VBUS sensing disable",
+        "description": "VBUS sensing disable (not available on F105/F107)",
         "bit_offset": 21,
         "bit_size": 1
       }
@@ -1232,7 +1557,7 @@
     "fields": [
       {
         "name": "DCDET",
-        "description": "Data contact detection (DCD) status",
+        "description": "Data contact detection (DCD) status (not on H7Rx/Sx and H5E/H5F)",
         "bit_offset": 0,
         "bit_size": 1
       },
@@ -1255,6 +1580,12 @@
         "bit_size": 1
       },
       {
+        "name": "SESSVLD",
+        "description": "VBUS session indicator (only on H7Rx/Sx OTG_FS, core_id 0x4000)",
+        "bit_offset": 4,
+        "bit_size": 1
+      },
+      {
         "name": "PWRDWN",
         "description": "Power down",
         "bit_offset": 16,
@@ -1268,7 +1599,7 @@
       },
       {
         "name": "DCDEN",
-        "description": "Data contact detection (DCD) mode enable",
+        "description": "Data contact detection (DCD) mode enable (not on H7Rx/Sx and H5E/H5F)",
         "bit_offset": 18,
         "bit_size": 1
       },
@@ -1286,14 +1617,32 @@
       },
       {
         "name": "VBDEN",
-        "description": "USB VBUS detection enable",
+        "description": "USB VBUS detection enable (not on H5E/H5F)",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
+        "name": "IDEN",
+        "description": "USB ID detection enable (only on MP1 OTG_HS)",
+        "bit_offset": 22,
+        "bit_size": 1
+      },
+      {
         "name": "PHYHSEN",
-        "description": "Internal high-speed PHY enable.",
+        "description": "Internal high-speed PHY enable. Not documented in any RM (from the F7x3 CMSIS header).",
         "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "COMPDIS",
+        "description": "Output resistance compensation disable (only on H5E/H5F OTG_FS, core_id 0x5100)",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "FORCEHOSTPD",
+        "description": "Force host mode pull-downs (only on H5E/H5F OTG_FS, core_id 0x5100)",
+        "bit_offset": 25,
         "bit_size": 1
       }
     ]
@@ -1321,8 +1670,14 @@
       },
       {
         "name": "SESSVLD",
-        "description": "VBUS session indicator Indicates if VBUS is above VBUS session threshold.",
+        "description": "VBUS session indicator Indicates if VBUS is above VBUS session threshold (not on N6 and H5E/H5F).",
         "bit_offset": 3,
+        "bit_size": 1
+      },
+      {
+        "name": "VBUSVLD",
+        "description": "VBUS valid indicator (only on N6)",
+        "bit_offset": 4,
         "bit_size": 1
       },
       {
@@ -1357,7 +1712,7 @@
       },
       {
         "name": "VBDEN",
-        "description": "VBUS detection enable Enables VBUS Sensing Comparators in order to detect VBUS presence and/or perform OTG operation.",
+        "description": "VBUS detection enable Enables VBUS Sensing Comparators in order to detect VBUS presence and/or perform OTG operation (not on N6 and H5E/H5F).",
         "bit_offset": 21,
         "bit_size": 1
       },
@@ -1375,7 +1730,7 @@
       },
       {
         "name": "VBVALOVEN",
-        "description": "Enables a software override of the VBUS B-session detection.",
+        "description": "Enables a software override of the VBUS B-session detection (not on N6).",
         "bit_offset": 24,
         "bit_size": 1
       },
@@ -1384,6 +1739,35 @@
         "description": "Force host mode pull-downs If the ID pin functions are enabled, the host mode pull-downs on DP and DM activate automatically. However, whenever that is not the case, yet host mode is required, this bit must be used to force the pull-downs active.",
         "bit_offset": 25,
         "bit_size": 1
+      },
+      {
+        "name": "BCDEN",
+        "description": "Force battery charging (BC) mode (only on N6 and H5E/H5F OTG_HS)",
+        "bit_offset": 26,
+        "bit_size": 1
+      },
+      {
+        "name": "IDPULLUPDIS",
+        "description": "ID pin pull-up disable (only on N6)",
+        "bit_offset": 28,
+        "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/GDFIFOCFG": {
+    "description": "DFIFO software configuration register",
+    "fields": [
+      {
+        "name": "GDFIFOCFG",
+        "description": "Global FIFO configuration",
+        "bit_offset": 0,
+        "bit_size": 16
+      },
+      {
+        "name": "EPINFBADDR",
+        "description": "Endpoint info base address",
+        "bit_offset": 16,
+        "bit_size": 16
       }
     ]
   },
@@ -1528,12 +1912,6 @@
         "bit_size": 1
       },
       {
-        "name": "EPMISM",
-        "description": "Endpoint mismatch interrupt mask",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
         "name": "IEPINT",
         "description": "IN endpoints interrupt mask",
         "bit_offset": 18,
@@ -1564,7 +1942,7 @@
         "bit_size": 1
       },
       {
-        "name": "RSTDE",
+        "name": "RSTDETM",
         "description": "Reset detected interrupt mask",
         "bit_offset": 23,
         "bit_size": 1
@@ -1665,7 +2043,7 @@
         "bit_size": 1
       },
       {
-        "name": "GOUTNAKEFF",
+        "name": "GONAKEFF",
         "description": "Global OUT NAK effective",
         "bit_offset": 7,
         "bit_size": 1
@@ -1737,7 +2115,7 @@
         "bit_size": 1
       },
       {
-        "name": "RESETDET",
+        "name": "RSTDET",
         "description": "Reset detected",
         "bit_offset": 23,
         "bit_size": 1
@@ -1758,6 +2136,12 @@
         "name": "PTXFE",
         "description": "Periodic TxFIFO empty",
         "bit_offset": 26,
+        "bit_size": 1
+      },
+      {
+        "name": "LPMINT",
+        "description": "LPM interrupt",
+        "bit_offset": 27,
         "bit_size": 1
       },
       {
@@ -1835,7 +2219,8 @@
         "name": "LPMRST",
         "description": "LPM response",
         "bit_offset": 13,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "LPMRSP"
       },
       {
         "name": "SLPSTS",
@@ -1985,6 +2370,18 @@
         "description": "B-session valid",
         "bit_offset": 19,
         "bit_size": 1
+      },
+      {
+        "name": "OTGVER",
+        "description": "OTG version (0: OTG 1.3, 1: OTG 2.0). Not available on F1/F2/F4.",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
+        "name": "CURMOD",
+        "description": "Current mode of operation (0: device, 1: host). Not available on F1/F2/F4.",
+        "bit_offset": 21,
+        "bit_size": 1
       }
     ]
   },
@@ -2026,11 +2423,22 @@
         "description": "Debounce done",
         "bit_offset": 19,
         "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/GPWRDN": {
+    "description": "Power down register",
+    "fields": [
+      {
+        "name": "ADPMEN",
+        "description": "ADP module enable",
+        "bit_offset": 0,
+        "bit_size": 1
       },
       {
-        "name": "IDCHNG",
-        "description": "ID input pin changed",
-        "bit_offset": 20,
+        "name": "ADPIF",
+        "description": "ADP interrupt flag",
+        "bit_offset": 23,
         "bit_size": 1
       }
     ]
@@ -2073,6 +2481,12 @@
         "description": "TxFIFO number",
         "bit_offset": 6,
         "bit_size": 5
+      },
+      {
+        "name": "CSRSTDONE",
+        "description": "Core soft reset done, cleared by the application along with CSRST (only on WBA6 and H5E/H5F)",
+        "bit_offset": 29,
+        "bit_size": 1
       },
       {
         "name": "DMAREQ",
@@ -2140,6 +2554,12 @@
         "description": "Frame number (device mode)",
         "bit_offset": 21,
         "bit_size": 4
+      },
+      {
+        "name": "STSPHST",
+        "description": "Status phase start (device mode). Not available on F1/F2/F4.",
+        "bit_offset": 27,
+        "bit_size": 1
       }
     ]
   },
@@ -2151,6 +2571,12 @@
         "description": "FS timeout calibration",
         "bit_offset": 0,
         "bit_size": 3
+      },
+      {
+        "name": "ULPISSEL",
+        "description": "Select high speed interface: 0: UTMI (internal HS PHY), 1: ULPI (only on F72x/F73x)",
+        "bit_offset": 4,
+        "bit_size": 1
       },
       {
         "name": "PHYSEL",
@@ -2349,7 +2775,7 @@
     "fields": [
       {
         "name": "CQTD",
-        "description": "Current QTD (transfer descriptor) index",
+        "description": "Current QTD (transfer descriptor) index. 6 bits (8:3) for non-isochronous channels only; for isochronous channels the CTD field spans bits (N-1):3 with N = 4 to 11.",
         "bit_offset": 3,
         "bit_size": 6
       },
@@ -2368,7 +2794,8 @@
         "name": "FSLSPCS",
         "description": "FS/LS PHY clock select",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "FSLSPCS"
       },
       {
         "name": "FSLSS",
@@ -2384,7 +2811,7 @@
       },
       {
         "name": "FRLISTLEN",
-        "description": "Frame list length",
+        "description": "Frame list length. RM0399/RM0433/RM0455/RM0468 document 01: 8, 10: 16, 11: 32 entries (00 reserved); the enum follows the Synopsys databook encoding (unverified on silicon).",
         "bit_offset": 24,
         "bit_size": 2,
         "enum": "FRLISTLEN"
@@ -2413,6 +2840,12 @@
         "bit_size": 1
       },
       {
+        "name": "AHBERR",
+        "description": "AHB error",
+        "bit_offset": 2,
+        "bit_size": 1
+      },
+      {
         "name": "STALL",
         "description": "STALL response received interrupt",
         "bit_offset": 3,
@@ -2428,6 +2861,12 @@
         "name": "ACK",
         "description": "ACK response received/transmitted interrupt",
         "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
+        "name": "NYET",
+        "description": "Not yet ready response received interrupt",
+        "bit_offset": 6,
         "bit_size": 1
       },
       {
@@ -2453,6 +2892,24 @@
         "description": "Data toggle error",
         "bit_offset": 10,
         "bit_size": 1
+      },
+      {
+        "name": "BNA",
+        "description": "Buffer not available interrupt (only on H7)",
+        "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
+        "name": "XCSXACTERR",
+        "description": "Excessive transaction error (only on H7)",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "DESCLSTROLL",
+        "description": "Descriptor rollover interrupt (only on H7)",
+        "bit_offset": 13,
+        "bit_size": 1
       }
     ]
   },
@@ -2469,6 +2926,12 @@
         "name": "CHHM",
         "description": "Channel halted mask",
         "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "AHBERRM",
+        "description": "AHB error mask",
+        "bit_offset": 2,
         "bit_size": 1
       },
       {
@@ -2518,6 +2981,54 @@
         "description": "Data toggle error mask",
         "bit_offset": 10,
         "bit_size": 1
+      },
+      {
+        "name": "BNAMSK",
+        "description": "Buffer not available interrupt mask (only on H7)",
+        "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
+        "name": "DESCLSTROLLMSK",
+        "description": "Descriptor rollover interrupt mask (only on H7)",
+        "bit_offset": 13,
+        "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/HCSPLT": {
+    "description": "Host channel split control register",
+    "fields": [
+      {
+        "name": "PRTADDR",
+        "description": "Port address",
+        "bit_offset": 0,
+        "bit_size": 7
+      },
+      {
+        "name": "HUBADDR",
+        "description": "Hub address",
+        "bit_offset": 7,
+        "bit_size": 7
+      },
+      {
+        "name": "XACTPOS",
+        "description": "Transaction position",
+        "bit_offset": 14,
+        "bit_size": 2,
+        "enum": "XACTPOS"
+      },
+      {
+        "name": "COMPLSPLT",
+        "description": "Do complete split",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "SPLITEN",
+        "description": "Split enable",
+        "bit_offset": 31,
+        "bit_size": 1
       }
     ]
   },
@@ -2540,7 +3051,8 @@
         "name": "DPID",
         "description": "Data PID",
         "bit_offset": 29,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "DPID"
       },
       {
         "name": "NTDL",
@@ -2692,13 +3204,15 @@
         "name": "PTCTL",
         "description": "Port test control",
         "bit_offset": 13,
-        "bit_size": 4
+        "bit_size": 4,
+        "enum": "PTCTL"
       },
       {
         "name": "PSPD",
         "description": "Port speed",
         "bit_offset": 17,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "PSPD"
       }
     ]
   },
@@ -2745,6 +3259,83 @@
         "description": "PHY Suspended",
         "bit_offset": 4,
         "bit_size": 1
+      },
+      {
+        "name": "ENL1GTG",
+        "description": "Enable sleep clock gating. Not available on F1/F2/F4.",
+        "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
+        "name": "PHYSLEEP",
+        "description": "PHY in Sleep. Not available on F1/F2/F4.",
+        "bit_offset": 6,
+        "bit_size": 1
+      },
+      {
+        "name": "SUSP",
+        "description": "Deep Sleep. Not available on F1/F2/F4.",
+        "bit_offset": 7,
+        "bit_size": 1
+      }
+    ]
+  },
+  "fieldset/PCGCCTL1": {
+    "description": "Power and clock gating control register 1",
+    "fields": [
+      {
+        "name": "GATEEN",
+        "description": "Enable active clock gating",
+        "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "CNTGATECLK",
+        "description": "Counter for clock gating: number of idle PHY/AHB clock cycles before gating",
+        "bit_offset": 1,
+        "bit_size": 2,
+        "enum": "CNTGATECLK"
+      },
+      {
+        "name": "RAMGATEEN",
+        "description": "Enable RAM clock gating",
+        "bit_offset": 3,
+        "bit_size": 1
+      }
+    ]
+  },
+  "enum/AR": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "READ_WRITE_VALID",
+        "description": "Read/write valid (updated by the core)",
+        "value": 0
+      },
+      {
+        "name": "READ_REQUEST",
+        "description": "Read request",
+        "value": 1
+      },
+      {
+        "name": "WRITE_REQUEST",
+        "description": "Write request",
+        "value": 2
+      }
+    ]
+  },
+  "enum/CNTGATECLK": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "CLOCKS_64",
+        "description": "64 clocks",
+        "value": 0
+      },
+      {
+        "name": "CLOCKS_128",
+        "description": "128 clocks",
+        "value": 1
       }
     ]
   },
@@ -2765,6 +3356,7 @@
       },
       {
         "name": "MDATA",
+        "description": "MDATA (non-control) / SETUP (control, HCTSIZ only)",
         "value": 3
       }
     ]
@@ -2779,7 +3371,7 @@
       },
       {
         "name": "FULL_SPEED_EXTERNAL",
-        "description": "Full speed using external ULPI PHY",
+        "description": "Full speed using the HS PHY (external ULPI PHY, or internal UTMI HS PHY on F72x/F73x, U5, H7Rx/Sx, N6)",
         "value": 1
       },
       {
@@ -2832,6 +3424,96 @@
         "name": "LEN64",
         "description": "Length = 64",
         "value": 3
+      }
+    ]
+  },
+  "enum/FSLSPCS": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "CLK_48MHZ",
+        "description": "PHY clock running at 48 MHz",
+        "value": 1
+      },
+      {
+        "name": "CLK_6MHZ",
+        "description": "PHY clock running at 6 MHz (LS host mode)",
+        "value": 2
+      }
+    ]
+  },
+  "enum/HBSTLEN": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "SINGLE",
+        "description": "Single 32-bit accesses",
+        "value": 0
+      },
+      {
+        "name": "INCR",
+        "description": "Unspecified length accesses (INCR)",
+        "value": 1
+      },
+      {
+        "name": "INCR4",
+        "description": "4x 32-bit accesses",
+        "value": 3
+      },
+      {
+        "name": "INCR8",
+        "description": "8x 32-bit accesses",
+        "value": 5
+      },
+      {
+        "name": "INCR16",
+        "description": "16x 32-bit accesses",
+        "value": 7
+      }
+    ]
+  },
+  "enum/LPMRSP": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "ERROR",
+        "description": "ERROR (no handshake response)",
+        "value": 0
+      },
+      {
+        "name": "STALL",
+        "description": "STALL",
+        "value": 1
+      },
+      {
+        "name": "NYET",
+        "description": "NYET",
+        "value": 2
+      },
+      {
+        "name": "ACK",
+        "description": "ACK",
+        "value": 3
+      }
+    ]
+  },
+  "enum/PERSCHIVL": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "PERCENT_25",
+        "description": "25% of (micro)frame",
+        "value": 0
+      },
+      {
+        "name": "PERCENT_50",
+        "description": "50% of (micro)frame",
+        "value": 1
+      },
+      {
+        "name": "PERCENT_75",
+        "description": "75% of (micro)frame",
+        "value": 2
       }
     ]
   },
@@ -2912,6 +3594,121 @@
         "name": "CHANNEL_HALTED",
         "description": "Channel halted (triggers an interrupt)",
         "value": 7
+      }
+    ]
+  },
+  "enum/PSPD": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "HIGH_SPEED",
+        "description": "High speed",
+        "value": 0
+      },
+      {
+        "name": "FULL_SPEED",
+        "description": "Full speed",
+        "value": 1
+      },
+      {
+        "name": "LOW_SPEED",
+        "description": "Low speed",
+        "value": 2
+      }
+    ]
+  },
+  "enum/PTCTL": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "DISABLE",
+        "description": "Test mode disabled",
+        "value": 0
+      },
+      {
+        "name": "TEST_J",
+        "description": "Test_J mode",
+        "value": 1
+      },
+      {
+        "name": "TEST_K",
+        "description": "Test_K mode",
+        "value": 2
+      },
+      {
+        "name": "TEST_SE0_NAK",
+        "description": "Test_SE0_NAK mode",
+        "value": 3
+      },
+      {
+        "name": "TEST_PACKET",
+        "description": "Test_Packet mode",
+        "value": 4
+      },
+      {
+        "name": "TEST_FORCE_ENABLE",
+        "description": "Test_Force_Enable",
+        "value": 5
+      }
+    ]
+  },
+  "enum/TCTL": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "DISABLE",
+        "description": "Test mode disabled",
+        "value": 0
+      },
+      {
+        "name": "TEST_J",
+        "description": "Test_J mode",
+        "value": 1
+      },
+      {
+        "name": "TEST_K",
+        "description": "Test_K mode",
+        "value": 2
+      },
+      {
+        "name": "TEST_SE0_NAK",
+        "description": "Test_SE0_NAK mode",
+        "value": 3
+      },
+      {
+        "name": "TEST_PACKET",
+        "description": "Test_Packet mode",
+        "value": 4
+      },
+      {
+        "name": "TEST_FORCE_ENABLE",
+        "description": "Test_Force_Enable",
+        "value": 5
+      }
+    ]
+  },
+  "enum/XACTPOS": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "MID",
+        "description": "Middle payload of this transaction (larger than 188 bytes)",
+        "value": 0
+      },
+      {
+        "name": "END",
+        "description": "Last payload of this transaction (larger than 188 bytes)",
+        "value": 1
+      },
+      {
+        "name": "BEGIN",
+        "description": "First payload of this transaction (larger than 188 bytes)",
+        "value": 2
+      },
+      {
+        "name": "ALL",
+        "description": "Entire data payload of this transaction (188 bytes or less)",
+        "value": 3
       }
     ]
   }

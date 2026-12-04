@@ -1472,14 +1472,16 @@ pub mod regs {
         pub const fn set_pllsrc(&mut self, val: super::vals::Pllsrc) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
-        #[doc = "HSE divider for PLL entry"]
+        #[doc = "LSB of PREDIV1 division factor. Same bit as CFGR2.PREDIV1\\[0\\]; divides the PREDIV1 input by 1 or 2 only when CFGR2.PREDIV1\\[3:1\\]
+is 0."]
         #[must_use]
         #[inline(always)]
         pub const fn pllxtpre(&self) -> super::vals::Pllxtpre {
             let val = (self.0 >> 17usize) & 0x01;
             super::vals::Pllxtpre::from_bits(val as u8)
         }
-        #[doc = "HSE divider for PLL entry"]
+        #[doc = "LSB of PREDIV1 division factor. Same bit as CFGR2.PREDIV1\\[0\\]; divides the PREDIV1 input by 1 or 2 only when CFGR2.PREDIV1\\[3:1\\]
+is 0."]
         #[inline(always)]
         pub const fn set_pllxtpre(&mut self, val: super::vals::Pllxtpre) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
@@ -1633,25 +1635,25 @@ pub mod regs {
         #[doc = "I2S2 clock source"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2s2src(&self) -> super::vals::I2s2src {
+        pub const fn i2s2src(&self) -> super::vals::I2ssrc {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::I2s2src::from_bits(val as u8)
+            super::vals::I2ssrc::from_bits(val as u8)
         }
         #[doc = "I2S2 clock source"]
         #[inline(always)]
-        pub const fn set_i2s2src(&mut self, val: super::vals::I2s2src) {
+        pub const fn set_i2s2src(&mut self, val: super::vals::I2ssrc) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
         }
         #[doc = "I2S3 clock source"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2s3src(&self) -> super::vals::I2s2src {
+        pub const fn i2s3src(&self) -> super::vals::I2ssrc {
             let val = (self.0 >> 18usize) & 0x01;
-            super::vals::I2s2src::from_bits(val as u8)
+            super::vals::I2ssrc::from_bits(val as u8)
         }
         #[doc = "I2S3 clock source"]
         #[inline(always)]
-        pub const fn set_i2s3src(&mut self, val: super::vals::I2s2src) {
+        pub const fn set_i2s3src(&mut self, val: super::vals::I2ssrc) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
         }
     }
@@ -2514,15 +2516,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum I2s2src {
+    pub enum I2ssrc {
         #[doc = "System clock (SYSCLK) selected as I2S clock entry"]
         Sys = 0x0,
-        #[doc = "PLL3 VCO clock selected as I2S clock entry"]
-        Pll3 = 0x01,
+        #[doc = "PLL3 VCO clock (2 x PLL3CLK) selected as I2S clock entry"]
+        Pll3Vco = 0x01,
     }
-    impl I2s2src {
+    impl I2ssrc {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> I2s2src {
+        pub const fn from_bits(val: u8) -> I2ssrc {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -2530,16 +2532,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for I2s2src {
+    impl From<u8> for I2ssrc {
         #[inline(always)]
-        fn from(val: u8) -> I2s2src {
-            I2s2src::from_bits(val)
+        fn from(val: u8) -> I2ssrc {
+            I2ssrc::from_bits(val)
         }
     }
-    impl From<I2s2src> for u8 {
+    impl From<I2ssrc> for u8 {
         #[inline(always)]
-        fn from(val: I2s2src) -> u8 {
-            I2s2src::to_bits(val)
+        fn from(val: I2ssrc) -> u8 {
+            I2ssrc::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2559,14 +2561,14 @@ pub mod vals {
         #[doc = "HSE oscillator clock selected"]
         Hse = 0x06,
         #[doc = "PLL clock divided by 2 selected"]
-        Pll = 0x07,
+        PllDiv2 = 0x07,
         #[doc = "PLL2 clock selected"]
         Pll2 = 0x08,
         #[doc = "PLL3 clock divided by 2 selected"]
-        Pll3div2 = 0x09,
-        #[doc = "XT1 external oscillator selected"]
+        Pll3Div2 = 0x09,
+        #[doc = "XT1 external 3-25 MHz oscillator clock selected (for Ethernet)"]
         Xt1 = 0x0a,
-        #[doc = "PLL3 clock selected"]
+        #[doc = "PLL3 clock selected (for Ethernet)"]
         Pll3 = 0x0b,
         _RESERVED_c = 0x0c,
         _RESERVED_d = 0x0d,
@@ -2706,7 +2708,7 @@ pub mod vals {
     pub enum Pllsrc {
         #[doc = "HSI divided by 2 selected as PLL input clock"]
         HsiDiv2 = 0x0,
-        #[doc = "HSE divided by PREDIV selected as PLL input clock"]
+        #[doc = "Clock from PREDIV1 (HSE or PLL2, see CFGR2.PREDIV1SRC) selected as PLL input clock"]
         HseDivPrediv = 0x01,
     }
     impl Pllsrc {
@@ -2907,8 +2909,8 @@ pub mod vals {
         Lse = 0x01,
         #[doc = "LSI oscillator clock used as RTC clock"]
         Lsi = 0x02,
-        #[doc = "HSE oscillator clock divided by a prescaler used as RTC clock"]
-        Hse = 0x03,
+        #[doc = "HSE oscillator clock divided by 128 used as RTC clock"]
+        HseDiv128 = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]

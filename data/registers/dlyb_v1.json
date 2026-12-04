@@ -1,6 +1,6 @@
 {
   "block/DLYB": {
-    "description": "Delay Block for specified pheripheral",
+    "description": "Delay block",
     "items": [
       {
         "name": "CR",
@@ -27,7 +27,7 @@
       },
       {
         "name": "UNIT",
-        "description": "Delay Defines the delay of a Unit delay cell.",
+        "description": "Delay of a unit delay cell.",
         "bit_offset": 8,
         "bit_size": 7
       },

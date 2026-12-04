@@ -95,7 +95,7 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "wrprot",
+                name: "wrprot1",
                 description: Some("Write Protection Register 1"),
                 array: None,
                 byte_offset: 0x20,
@@ -113,7 +113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Wrprot"),
+                    fieldset: Some("Wrprot2"),
                 }),
             },
         ],
@@ -187,7 +187,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rdp"),
                 },
                 Field {
                     name: "wprmod",
@@ -199,9 +199,71 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bor_lev",
-                    description: Some("BOR_LEV"),
+                    description: Some("Brownout reset threshold level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
+                    array: None,
+                    enumm: Some("BorLev"),
+                },
+                Field {
+                    name: "iwdg_sw",
+                    description: Some(
+                        "Watchdog selection (0: hardware watchdog, 1: software watchdog). Named WDG_SW in the reference manual",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "n_rst_stop",
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "n_rst_stdby",
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bfb2",
+                    description: Some(
+                        "Boot from bank 2 (0: boot from bank 1 or user flash, 1: boot from system memory). Category 5 devices only",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "n_boot_sel",
+                    description: Some(
+                        "BOOT0 signal source (0: BOOT0 pin, 1: nBOOT0 option bit). Category 1 devices only",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "n_boot0",
+                    description: Some("nBOOT0 option bit, used when nBOOT_SEL is set. Category 1 devices only"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "n_boot1",
+                    description: Some("nBOOT1 option bit (boot mode selection together with BOOT0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    bit_size: 1,
                     array: None,
                     enumm: None,
                 },
@@ -263,7 +325,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "erase",
-                    description: Some("Page or Double Word erase mode"),
+                    description: Some("Erase operation requested"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -271,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fprg",
-                    description: Some("Half Page/Double Word programming mode"),
+                    description: Some("Half Page programming mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -399,7 +461,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "notzeroerr",
-                    description: Some("NOTZEROERR"),
+                    description: Some("Write attempted to a not-zero area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -407,7 +469,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fwwerr",
-                    description: Some("FWWERR"),
+                    description: Some("Write/erase aborted to perform a fetch"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -429,6 +491,80 @@ pub(crate) static REGISTERS: IR = IR {
                 enumm: None,
             }],
         },
+        FieldSet {
+            name: "Wrprot2",
+            extends: None,
+            description: Some("Write Protection Register 2"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "wrprot",
+                description: Some("Write Protection"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                enumm: None,
+            }],
+        },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("BOR off (any value 0xxx)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (around 1.8 V)"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (around 2.0 V)"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (around 2.5 V)"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("BOR level 4 (around 2.7 V)"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("BOR level 5 (around 3.0 V)"),
+                    value: 12,
+                },
+            ],
+        },
+        Enum {
+            name: "Rdp",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("Level 0, no protection"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("Level 1, read protection (any value other than 0xAA and 0xCC)"),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("Level 2, chip protection"),
+                    value: 204,
+                },
+            ],
+        },
+    ],
 };

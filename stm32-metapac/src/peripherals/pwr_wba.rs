@@ -81,17 +81,17 @@ impl Pwr {
     }
     #[doc = "supply voltage monitoring status register"]
     #[inline(always)]
-    pub const fn svmsr(self) -> crate::common::Reg<regs::Svmsr, crate::common::RW> {
+    pub const fn svmsr(self) -> crate::common::Reg<regs::Svmsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
     #[doc = "wakeup status register"]
     #[inline(always)]
-    pub const fn wusr(self) -> crate::common::Reg<regs::Wusr, crate::common::RW> {
+    pub const fn wusr(self) -> crate::common::Reg<regs::Wusr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
     #[doc = "wakeup status clear register"]
     #[inline(always)]
-    pub const fn wuscr(self) -> crate::common::Reg<regs::Wuscr, crate::common::RW> {
+    pub const fn wuscr(self) -> crate::common::Reg<regs::Wuscr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
     #[doc = "port Standby IO retention enable register"]
@@ -123,14 +123,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr1(pub u32);
     impl Cr1 {
-        #[doc = "Low-power mode selection These bits select the low-power mode entered when the CPU enters the SleepDeep mode. 10x: Standby mode others reserved"]
+        #[doc = "Low-power mode selection"]
         #[must_use]
         #[inline(always)]
         pub const fn lpms(&self) -> super::vals::Lpms {
             let val = (self.0 >> 0usize) & 0x07;
             super::vals::Lpms::from_bits(val as u8)
         }
-        #[doc = "Low-power mode selection These bits select the low-power mode entered when the CPU enters the SleepDeep mode. 10x: Standby mode others reserved"]
+        #[doc = "Low-power mode selection"]
         #[inline(always)]
         pub const fn set_lpms(&mut self, val: super::vals::Lpms) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
@@ -146,6 +146,18 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_r2rsb1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "SRAM2 page 2 (24 Kbyte) retention in Standby mode. Only on STM32WBA2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn r2rsb2(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SRAM2 page 2 (24 Kbyte) retention in Standby mode. Only on STM32WBA2."]
+        #[inline(always)]
+        pub const fn set_r2rsb2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "BOR0 ultra-low-power mode. This bit is used to reduce the consumption by configuring the BOR0 in discontinuous mode for Stop 1 and Standby modes. Discontinuous mode is only available when BOR levels 1 to 4 and PVD are disabled. Note: This bit must be set to reach the lowest power consumption in the low-power modes. Note: This bit must not be set together with autonomous peripherals using HSI as kernel clock. Note: When BOR level 1 to 4 or PVD is enabled continuous mode applies independent from ULPMEN."]
         #[must_use]
@@ -170,6 +182,18 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_radiorsb(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
+        #[doc = "RTC and TAMP retention in Standby mode. Only on STM32WBA2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rtcrsb(&self) -> bool {
+            let val = (self.0 >> 10usize) & 0x01;
+            val != 0
+        }
+        #[doc = "RTC and TAMP retention in Standby mode. Only on STM32WBA2."]
+        #[inline(always)]
+        pub const fn set_rtcrsb(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "SRAM1 192 KB page 5 to 7 retention in Standby mode Used to keep SRAM1 page 5 to 7 content in Standby retention mode."]
         #[must_use]
@@ -212,8 +236,10 @@ pub mod regs {
             f.debug_struct("Cr1")
                 .field("lpms", &self.lpms())
                 .field("r2rsb1", &self.r2rsb1())
+                .field("r2rsb2", &self.r2rsb2())
                 .field("ulpmen", &self.ulpmen())
                 .field("radiorsb", &self.radiorsb())
+                .field("rtcrsb", &self.rtcrsb())
                 .field("r1rsb567", &self.r1rsb567())
                 .field("r1rsb[0]", &self.r1rsb(0usize))
                 .field("r1rsb[1]", &self.r1rsb(1usize))
@@ -227,11 +253,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpms: {:?}, r2rsb1: {=bool:?}, ulpmen: {=bool:?}, radiorsb: {=bool:?}, r1rsb567: {=bool:?}, r1rsb[0]: {=bool:?}, r1rsb[1]: {=bool:?}, r1rsb[2]: {=bool:?}, r1rsb[3]: {=bool:?} }}",
+                "Cr1 {{ lpms: {:?}, r2rsb1: {=bool:?}, r2rsb2: {=bool:?}, ulpmen: {=bool:?}, radiorsb: {=bool:?}, rtcrsb: {=bool:?}, r1rsb567: {=bool:?}, r1rsb[0]: {=bool:?}, r1rsb[1]: {=bool:?}, r1rsb[2]: {=bool:?}, r1rsb[3]: {=bool:?} }}",
                 self.lpms(),
                 self.r2rsb1(),
+                self.r2rsb2(),
                 self.ulpmen(),
                 self.radiorsb(),
+                self.rtcrsb(),
                 self.r1rsb567(),
                 self.r1rsb(0usize),
                 self.r1rsb(1usize),
@@ -248,15 +276,15 @@ pub mod regs {
         #[doc = "SRAM1 page X power-down in Stop modes (Stop 0, 1) Note: The SRAM1 retention in Standby mode is controlled by R1RSBX bit in CR1."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram1pds(&self, n: usize) -> super::vals::Srampds {
+        pub const fn sram1pds(&self, n: usize) -> super::vals::Pds {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Srampds::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "SRAM1 page X power-down in Stop modes (Stop 0, 1) Note: The SRAM1 retention in Standby mode is controlled by R1RSBX bit in CR1."]
         #[inline(always)]
-        pub const fn set_sram1pds(&mut self, n: usize, val: super::vals::Srampds) {
+        pub const fn set_sram1pds(&mut self, n: usize, val: super::vals::Pds) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
@@ -264,61 +292,73 @@ pub mod regs {
         #[doc = "SRAM2 power-down in Stop modes (Stop 0, 1) Note: The SRAM2 retention in Standby mode is controlled by R2RSB1 bit in CR1."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram2pds1(&self) -> super::vals::Srampds {
+        pub const fn sram2pds1(&self) -> super::vals::Pds {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Srampds::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "SRAM2 power-down in Stop modes (Stop 0, 1) Note: The SRAM2 retention in Standby mode is controlled by R2RSB1 bit in CR1."]
         #[inline(always)]
-        pub const fn set_sram2pds1(&mut self, val: super::vals::Srampds) {
+        pub const fn set_sram2pds1(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
+        #[doc = "SRAM2 page 2 (24 Kbyte) power-down in Stop modes. Only on STM32WBA2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sram2pds2(&self) -> super::vals::Pds {
+            let val = (self.0 >> 5usize) & 0x01;
+            super::vals::Pds::from_bits(val as u8)
+        }
+        #[doc = "SRAM2 page 2 (24 Kbyte) power-down in Stop modes. Only on STM32WBA2."]
+        #[inline(always)]
+        pub const fn set_sram2pds2(&mut self, val: super::vals::Pds) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        }
         #[doc = "SRAM1 192KB, page 5 to 7 power-down in Stop modes"]
         #[must_use]
         #[inline(always)]
-        pub const fn sram1pds567(&self) -> super::vals::Sram1pds567 {
+        pub const fn sram1pds567(&self) -> super::vals::Pds {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Sram1pds567::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "SRAM1 192KB, page 5 to 7 power-down in Stop modes"]
         #[inline(always)]
-        pub const fn set_sram1pds567(&mut self, val: super::vals::Sram1pds567) {
+        pub const fn set_sram1pds567(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
-        #[doc = "ICACHE SRAM power-down in Stop modes (Stop 0, 1)"]
+        #[doc = "ICACHE SRAM power-down in Stop modes (Stop 0, 1). Only on STM32WBA5."]
         #[must_use]
         #[inline(always)]
-        pub const fn icrampds(&self) -> super::vals::Icrampds {
+        pub const fn icrampds(&self) -> super::vals::Pds {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Icrampds::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "ICACHE SRAM power-down in Stop modes (Stop 0, 1)"]
+        #[doc = "ICACHE SRAM power-down in Stop modes (Stop 0, 1). Only on STM32WBA5."]
         #[inline(always)]
-        pub const fn set_icrampds(&mut self, val: super::vals::Icrampds) {
+        pub const fn set_icrampds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
         }
         #[doc = "OTG SRAM power-down in Stop modes."]
         #[must_use]
         #[inline(always)]
-        pub const fn prampds(&self) -> super::vals::Srampds {
+        pub const fn prampds(&self) -> super::vals::Pds {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Srampds::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "OTG SRAM power-down in Stop modes."]
         #[inline(always)]
-        pub const fn set_prampds(&mut self, val: super::vals::Srampds) {
+        pub const fn set_prampds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
         }
         #[doc = "PKA SRAM power-down in Stop modes."]
         #[must_use]
         #[inline(always)]
-        pub const fn pkarampds(&self) -> super::vals::Srampds {
+        pub const fn pkarampds(&self) -> super::vals::Pds {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Srampds::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "PKA SRAM power-down in Stop modes."]
         #[inline(always)]
-        pub const fn set_pkarampds(&mut self, val: super::vals::Srampds) {
+        pub const fn set_pkarampds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
         }
         #[doc = "Flash memory fast wakeup from Stop modes (Stop 0, 1) This bit is used to obtain the best trade-off between low-power consumption and wakeup time when exiting the Stop 0 or Stop 1 modes. When this bit is set, the Flash memory remains in normal mode in Stop 0 and Stop 1 modes, which offers a faster startup time with higher consumption."]
@@ -349,6 +389,7 @@ pub mod regs {
                 .field("sram1pds[2]", &self.sram1pds(2usize))
                 .field("sram1pds[3]", &self.sram1pds(3usize))
                 .field("sram2pds1", &self.sram2pds1())
+                .field("sram2pds2", &self.sram2pds2())
                 .field("sram1pds567", &self.sram1pds567())
                 .field("icrampds", &self.icrampds())
                 .field("prampds", &self.prampds())
@@ -362,12 +403,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ sram1pds[0]: {:?}, sram1pds[1]: {:?}, sram1pds[2]: {:?}, sram1pds[3]: {:?}, sram2pds1: {:?}, sram1pds567: {:?}, icrampds: {:?}, prampds: {:?}, pkarampds: {:?}, flashfwu: {:?} }}",
+                "Cr2 {{ sram1pds[0]: {:?}, sram1pds[1]: {:?}, sram1pds[2]: {:?}, sram1pds[3]: {:?}, sram2pds1: {:?}, sram2pds2: {:?}, sram1pds567: {:?}, icrampds: {:?}, prampds: {:?}, pkarampds: {:?}, flashfwu: {:?} }}",
                 self.sram1pds(0usize),
                 self.sram1pds(1usize),
                 self.sram1pds(2usize),
                 self.sram1pds(3usize),
                 self.sram2pds1(),
+                self.sram2pds2(),
                 self.sram1pds567(),
                 self.icrampds(),
                 self.prampds(),
@@ -405,38 +447,42 @@ pub mod regs {
         pub const fn set_fsten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Low power mode regulator clock division. 000: Low power regulator clock not divided Others: Low power regulator clock divided by 2^DIVCLP"]
+        #[doc = "Low power mode regulator clock division. 000: Low power regulator clock not divided Others: Low power regulator clock divided by 2^DIVCLP. Only on STM32WBA6."]
         #[must_use]
         #[inline(always)]
         pub const fn divclp(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x07;
             val as u8
         }
-        #[doc = "Low power mode regulator clock division. 000: Low power regulator clock not divided Others: Low power regulator clock divided by 2^DIVCLP"]
+        #[doc = "Low power mode regulator clock division. 000: Low power regulator clock not divided Others: Low power regulator clock divided by 2^DIVCLP. Only on STM32WBA6."]
         #[inline(always)]
         pub const fn set_divclp(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
         }
-        #[doc = "Low power mode regulator replica selection."]
+        #[doc = "Low power mode regulator replica selection (index 0: Standby retention mode, 1: Stop 2 mode, 2: Stop 1 mode). Only on STM32WBA6."]
         #[must_use]
         #[inline(always)]
-        pub const fn selrep(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x3f;
-            val as u8
+        pub const fn selrep(&self, n: usize) -> super::vals::Selrep {
+            assert!(n < 3usize);
+            let offs = 8usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x03;
+            super::vals::Selrep::from_bits(val as u8)
         }
-        #[doc = "Low power mode regulator replica selection."]
+        #[doc = "Low power mode regulator replica selection (index 0: Standby retention mode, 1: Stop 2 mode, 2: Stop 1 mode). Only on STM32WBA6."]
         #[inline(always)]
-        pub const fn set_selrep(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
+        pub const fn set_selrep(&mut self, n: usize, val: super::vals::Selrep) {
+            assert!(n < 3usize);
+            let offs = 8usize + n * 2usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
-        #[doc = "V11 feedback switch enable (non user bit)."]
+        #[doc = "V11 feedback switch enable (non user bit; undocumented in the reference manuals, from the SVD)."]
         #[must_use]
         #[inline(always)]
         pub const fn v11fbsw(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "V11 feedback switch enable (non user bit)."]
+        #[doc = "V11 feedback switch enable (non user bit; undocumented in the reference manuals, from the SVD)."]
         #[inline(always)]
         pub const fn set_v11fbsw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -455,7 +501,9 @@ pub mod regs {
                 .field("regsel", &self.regsel())
                 .field("fsten", &self.fsten())
                 .field("divclp", &self.divclp())
-                .field("selrep", &self.selrep())
+                .field("selrep[0]", &self.selrep(0usize))
+                .field("selrep[1]", &self.selrep(1usize))
+                .field("selrep[2]", &self.selrep(2usize))
                 .field("v11fbsw", &self.v11fbsw())
                 .finish()
         }
@@ -465,11 +513,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ regsel: {:?}, fsten: {=bool:?}, divclp: {=u8:?}, selrep: {=u8:?}, v11fbsw: {=bool:?} }}",
+                "Cr3 {{ regsel: {:?}, fsten: {=bool:?}, divclp: {=u8:?}, selrep[0]: {:?}, selrep[1]: {:?}, selrep[2]: {:?}, v11fbsw: {=bool:?} }}",
                 self.regsel(),
                 self.fsten(),
                 self.divclp(),
-                self.selrep(),
+                self.selrep(0usize),
+                self.selrep(1usize),
+                self.selrep(2usize),
                 self.v11fbsw()
             )
         }
@@ -718,7 +768,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "2."]
+    #[doc = "2.4 GHz RADIO status and control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Radioscr(pub u32);
@@ -775,14 +825,14 @@ rf_event."]
         pub const fn set_rfvddhpa(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
-        #[doc = "Ready bit for Vless thansub DDHPAless than/sub voltage level when selecting VDD11 input."]
+        #[doc = "Ready bit for VDDHPA voltage level when selecting VDD11 input (not on STM32WBA2)."]
         #[must_use]
         #[inline(always)]
         pub const fn regpardyv11(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Ready bit for Vless thansub DDHPAless than/sub voltage level when selecting VDD11 input."]
+        #[doc = "Ready bit for VDDHPA voltage level when selecting VDD11 input (not on STM32WBA2)."]
         #[inline(always)]
         pub const fn set_regpardyv11(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -923,18 +973,18 @@ rf_event."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "WUP1 secure protection"]
+        #[doc = "WUPx secure protection"]
         #[must_use]
         #[inline(always)]
-        pub const fn wup1sec(&self, n: usize) -> bool {
+        pub const fn wupsec(&self, n: usize) -> bool {
             assert!(n < 8usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "WUP1 secure protection"]
+        #[doc = "WUPx secure protection"]
         #[inline(always)]
-        pub const fn set_wup1sec(&mut self, n: usize, val: bool) {
+        pub const fn set_wupsec(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -986,14 +1036,14 @@ rf_event."]
     impl core::fmt::Debug for Seccfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Seccfgr")
-                .field("wup1sec[0]", &self.wup1sec(0usize))
-                .field("wup1sec[1]", &self.wup1sec(1usize))
-                .field("wup1sec[2]", &self.wup1sec(2usize))
-                .field("wup1sec[3]", &self.wup1sec(3usize))
-                .field("wup1sec[4]", &self.wup1sec(4usize))
-                .field("wup1sec[5]", &self.wup1sec(5usize))
-                .field("wup1sec[6]", &self.wup1sec(6usize))
-                .field("wup1sec[7]", &self.wup1sec(7usize))
+                .field("wupsec[0]", &self.wupsec(0usize))
+                .field("wupsec[1]", &self.wupsec(1usize))
+                .field("wupsec[2]", &self.wupsec(2usize))
+                .field("wupsec[3]", &self.wupsec(3usize))
+                .field("wupsec[4]", &self.wupsec(4usize))
+                .field("wupsec[5]", &self.wupsec(5usize))
+                .field("wupsec[6]", &self.wupsec(6usize))
+                .field("wupsec[7]", &self.wupsec(7usize))
                 .field("lpmsec", &self.lpmsec())
                 .field("vdmsec", &self.vdmsec())
                 .field("vbsec", &self.vbsec())
@@ -1005,15 +1055,15 @@ rf_event."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr {{ wup1sec[0]: {=bool:?}, wup1sec[1]: {=bool:?}, wup1sec[2]: {=bool:?}, wup1sec[3]: {=bool:?}, wup1sec[4]: {=bool:?}, wup1sec[5]: {=bool:?}, wup1sec[6]: {=bool:?}, wup1sec[7]: {=bool:?}, lpmsec: {=bool:?}, vdmsec: {=bool:?}, vbsec: {=bool:?} }}",
-                self.wup1sec(0usize),
-                self.wup1sec(1usize),
-                self.wup1sec(2usize),
-                self.wup1sec(3usize),
-                self.wup1sec(4usize),
-                self.wup1sec(5usize),
-                self.wup1sec(6usize),
-                self.wup1sec(7usize),
+                "Seccfgr {{ wupsec[0]: {=bool:?}, wupsec[1]: {=bool:?}, wupsec[2]: {=bool:?}, wupsec[3]: {=bool:?}, wupsec[4]: {=bool:?}, wupsec[5]: {=bool:?}, wupsec[6]: {=bool:?}, wupsec[7]: {=bool:?}, lpmsec: {=bool:?}, vdmsec: {=bool:?}, vbsec: {=bool:?} }}",
+                self.wupsec(0usize),
+                self.wupsec(1usize),
+                self.wupsec(2usize),
+                self.wupsec(3usize),
+                self.wupsec(4usize),
+                self.wupsec(5usize),
+                self.wupsec(6usize),
+                self.wupsec(7usize),
                 self.lpmsec(),
                 self.vdmsec(),
                 self.vbsec()
@@ -1208,14 +1258,14 @@ rf_event."]
         #[doc = "Programmable voltage detector output"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdo(&self) -> super::vals::Pvdo {
+        pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Pvdo::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Programmable voltage detector output"]
         #[inline(always)]
-        pub const fn set_pvdo(&mut self, val: super::vals::Pvdo) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_pvdo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Voltage level ready for currently used VOS"]
         #[must_use]
@@ -1232,13 +1282,13 @@ rf_event."]
         #[doc = "VOS currently applied to V<sub>CORE</sub> This field provides the last VOS value."]
         #[must_use]
         #[inline(always)]
-        pub const fn actvos(&self) -> super::vals::Actvos {
+        pub const fn actvos(&self) -> super::vals::Vos {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Actvos::from_bits(val as u8)
+            super::vals::Vos::from_bits(val as u8)
         }
         #[doc = "VOS currently applied to V<sub>CORE</sub> This field provides the last VOS value."]
         #[inline(always)]
-        pub const fn set_actvos(&mut self, val: super::vals::Actvos) {
+        pub const fn set_actvos(&mut self, val: super::vals::Vos) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
     }
@@ -1264,7 +1314,7 @@ rf_event."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Svmsr {{ regs: {:?}, pvdo: {:?}, actvosrdy: {=bool:?}, actvos: {:?} }}",
+                "Svmsr {{ regs: {:?}, pvdo: {=bool:?}, actvosrdy: {=bool:?}, actvos: {:?} }}",
                 self.regs(),
                 self.pvdo(),
                 self.actvosrdy(),
@@ -1313,14 +1363,14 @@ rf_event."]
         pub const fn set_vosrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Voltage scaling range selection Set a and cleared by software. Cleared by hardware when entering Stop 1 mode. Access can be secured by RCC SYSCLKSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV."]
+        #[doc = "Voltage scaling range selection Set a and cleared by software. Cleared by hardware when entering Stop 1 mode. Access can be secured by RCC SYSCLKSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV. On STM32WBA2, VOS is bits 17:16 and value 2 selects range 1.5 (not modeled)."]
         #[must_use]
         #[inline(always)]
         pub const fn vos(&self) -> super::vals::Vos {
             let val = (self.0 >> 16usize) & 0x01;
             super::vals::Vos::from_bits(val as u8)
         }
-        #[doc = "Voltage scaling range selection Set a and cleared by software. Cleared by hardware when entering Stop 1 mode. Access can be secured by RCC SYSCLKSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV."]
+        #[doc = "Voltage scaling range selection Set a and cleared by software. Cleared by hardware when entering Stop 1 mode. Access can be secured by RCC SYSCLKSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV. On STM32WBA2, VOS is bits 17:16 and value 2 selects range 1.5 (not modeled)."]
         #[inline(always)]
         pub const fn set_vos(&mut self, val: super::vals::Vos) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
@@ -1798,38 +1848,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Actvos {
-        #[doc = "Range 2 (lowest power)"]
-        Range2 = 0x0,
-        #[doc = "Range 1 (highest frequency)"]
-        Range1 = 0x01,
-    }
-    impl Actvos {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Actvos {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Actvos {
-        #[inline(always)]
-        fn from(val: u8) -> Actvos {
-            Actvos::from_bits(val)
-        }
-    }
-    impl From<Actvos> for u8 {
-        #[inline(always)]
-        fn from(val: Actvos) -> u8 {
-            Actvos::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Flashfwu {
         #[doc = "Flash memory enters low-power mode in Stop 0 and Stop 1 modes (lower-power consumption)."]
         LowPower = 0x0,
@@ -1862,50 +1880,18 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Icrampds {
-        #[doc = "ICACHE SRAM content retained in Stop modes"]
-        Retained = 0x0,
-        #[doc = "ICACHE SRAM content lost in Stop modes"]
-        NotRetained = 0x01,
-    }
-    impl Icrampds {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Icrampds {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Icrampds {
-        #[inline(always)]
-        fn from(val: u8) -> Icrampds {
-            Icrampds::from_bits(val)
-        }
-    }
-    impl From<Icrampds> for u8 {
-        #[inline(always)]
-        fn from(val: Icrampds) -> u8 {
-            Icrampds::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lpms {
         #[doc = "Stop 0 mode"]
         Stop0 = 0x0,
         #[doc = "Stop 1 mode"]
         Stop1 = 0x01,
-        #[doc = "Stop 2 mode"]
+        #[doc = "Stop 2 mode (not on STM32WBA5)"]
         Stop2 = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "Stop 3 mode (STM32WBA2 only)"]
+        Stop3 = 0x03,
         #[doc = "Standby mode"]
-        Standby0 = 0x04,
-        #[doc = "Standby mode"]
-        Standby1 = 0x05,
+        Standby = 0x04,
+        _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
@@ -1971,6 +1957,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pds {
+        #[doc = "Content retained in Stop modes"]
+        Retained = 0x0,
+        #[doc = "Content lost in Stop modes"]
+        Lost = 0x01,
+    }
+    impl Pds {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pds {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pds {
+        #[inline(always)]
+        fn from(val: u8) -> Pds {
+            Pds::from_bits(val)
+        }
+    }
+    impl From<Pds> for u8 {
+        #[inline(always)]
+        fn from(val: Pds) -> u8 {
+            Pds::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Phymode {
         #[doc = "2.4 GHz RADIO Sleep mode."]
         Sleep = 0x0,
@@ -2018,8 +2036,8 @@ pub mod vals {
         V2_8 = 0x05,
         #[doc = "VPVD6 around 2.9 V"]
         V2_9 = 0x06,
-        #[doc = "External input analog voltage PVD_IN (compared internally to VREFINT)"]
-        PvdIn = 0x07,
+        #[doc = "External input analog voltage PVD_IN (compared internally to VREFINT) (reserved on STM32WBA2)"]
+        External = 0x07,
     }
     impl Pvdls {
         #[inline(always)]
@@ -2041,38 +2059,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pvdls) -> u8 {
             Pvdls::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pvdo {
-        #[doc = "VDD is equal or above the PVD threshold selected by PVDLS\\[2:0\\]."]
-        AboveOrEqual = 0x0,
-        #[doc = "VDD is below the PVD threshold selected by PVDLS\\[2:0\\]."]
-        Below = 0x01,
-    }
-    impl Pvdo {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pvdo {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pvdo {
-        #[inline(always)]
-        fn from(val: u8) -> Pvdo {
-            Pvdo::from_bits(val)
-        }
-    }
-    impl From<Pvdo> for u8 {
-        #[inline(always)]
-        fn from(val: Pvdo) -> u8 {
-            Pvdo::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2143,64 +2129,36 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sram1pds567 {
-        #[doc = "SRAM1 192KB, page 5 to 7 content retained in Stop modes"]
-        PoweredOn = 0x0,
-        #[doc = "SRAM1 192KB, page 5 to 7 content lost in Stop modes"]
-        PoweredOff = 0x01,
+    pub enum Selrep {
+        #[doc = "50% of replica"]
+        Pct50 = 0x0,
+        #[doc = "100% of replica"]
+        Pct100 = 0x01,
+        #[doc = "150% of replica"]
+        Pct150 = 0x02,
+        #[doc = "200% of replica"]
+        Pct200 = 0x03,
     }
-    impl Sram1pds567 {
+    impl Selrep {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sram1pds567 {
-            unsafe { core::mem::transmute(val & 0x01) }
+        pub const fn from_bits(val: u8) -> Selrep {
+            unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Sram1pds567 {
+    impl From<u8> for Selrep {
         #[inline(always)]
-        fn from(val: u8) -> Sram1pds567 {
-            Sram1pds567::from_bits(val)
+        fn from(val: u8) -> Selrep {
+            Selrep::from_bits(val)
         }
     }
-    impl From<Sram1pds567> for u8 {
+    impl From<Selrep> for u8 {
         #[inline(always)]
-        fn from(val: Sram1pds567) -> u8 {
-            Sram1pds567::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Srampds {
-        #[doc = "SRAM1 content retained in Stop modes"]
-        PoweredOn = 0x0,
-        #[doc = "SRAM1 content lost in Stop modes"]
-        PoweredOff = 0x01,
-    }
-    impl Srampds {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Srampds {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Srampds {
-        #[inline(always)]
-        fn from(val: u8) -> Srampds {
-            Srampds::from_bits(val)
-        }
-    }
-    impl From<Srampds> for u8 {
-        #[inline(always)]
-        fn from(val: Srampds) -> u8 {
-            Srampds::to_bits(val)
+        fn from(val: Selrep) -> u8 {
+            Selrep::to_bits(val)
         }
     }
     #[repr(u8)]

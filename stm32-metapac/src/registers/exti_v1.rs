@@ -8,7 +8,9 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "imr",
-                description: Some("Interrupt mask register"),
+                description: Some(
+                    "Interrupt mask register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +21,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "emr",
-                description: Some("Interrupt mask register"),
+                description: Some(
+                    "Event mask register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +34,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rtsr",
-                description: Some("Rising Trigger selection register"),
+                description: Some(
+                    "Rising Trigger selection register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +47,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ftsr",
-                description: Some("Falling Trigger selection register"),
+                description: Some(
+                    "Falling Trigger selection register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +60,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "swier",
-                description: Some("Software interrupt event register"),
+                description: Some(
+                    "Software interrupt event register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +73,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pr",
-                description: Some("Pending register"),
+                description: Some(
+                    "Pending register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {

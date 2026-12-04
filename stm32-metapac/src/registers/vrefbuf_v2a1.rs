@@ -66,7 +66,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hiz",
                     description: Some(
-                        "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to for the mode descriptions depending on ENVR bit configuration.",
+                        "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to the VREF buffer modes table in the reference manual for the mode descriptions depending on ENVR bit configuration.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -134,9 +134,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Vref3",
-                    description: Some(
-                        "Voltage reference set to around 2.5 V (ADC, DAC are not compatible with this setting).",
-                    ),
+                    description: Some("Voltage reference set to around 2.5 V."),
                     value: 3,
                 },
             ],

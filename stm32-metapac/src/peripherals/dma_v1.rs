@@ -19,13 +19,17 @@ impl Dma {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "low interrupt status register"]
+    #[doc = "interrupt status register (ISR\\[0\\]
+= LISR for streams 0-3, ISR\\[1\\]
+= HISR for streams 4-7)"]
     #[inline(always)]
     pub const fn isr(self, n: usize) -> crate::common::Reg<regs::Ixr, crate::common::R> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 4usize) as _) }
     }
-    #[doc = "low interrupt flag clear register"]
+    #[doc = "interrupt flag clear register (IFCR\\[0\\]
+= LIFCR for streams 0-3, IFCR\\[1\\]
+= HIFCR for streams 4-7)"]
     #[inline(always)]
     pub const fn ifcr(self, n: usize) -> crate::common::Reg<regs::Ixr, crate::common::W> {
         assert!(n < 2usize);
@@ -469,7 +473,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ixr(pub u32);
     impl Ixr {
-        #[doc = "Stream x FIFO error interrupt flag (x=3..0)"]
+        #[doc = "Stream x FIFO error interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[must_use]
         #[inline(always)]
         pub const fn feif(&self, n: usize) -> bool {
@@ -478,14 +482,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Stream x FIFO error interrupt flag (x=3..0)"]
+        #[doc = "Stream x FIFO error interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[inline(always)]
         pub const fn set_feif(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + ([0usize, 6usize, 16usize, 22usize][n] as usize);
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Stream x direct mode error interrupt flag (x=3..0)"]
+        #[doc = "Stream x direct mode error interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[must_use]
         #[inline(always)]
         pub const fn dmeif(&self, n: usize) -> bool {
@@ -494,14 +498,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Stream x direct mode error interrupt flag (x=3..0)"]
+        #[doc = "Stream x direct mode error interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[inline(always)]
         pub const fn set_dmeif(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 2usize + ([0usize, 6usize, 16usize, 22usize][n] as usize);
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Stream x transfer error interrupt flag (x=3..0)"]
+        #[doc = "Stream x transfer error interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[must_use]
         #[inline(always)]
         pub const fn teif(&self, n: usize) -> bool {
@@ -510,14 +514,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Stream x transfer error interrupt flag (x=3..0)"]
+        #[doc = "Stream x transfer error interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[inline(always)]
         pub const fn set_teif(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 3usize + ([0usize, 6usize, 16usize, 22usize][n] as usize);
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Stream x half transfer interrupt flag (x=3..0)"]
+        #[doc = "Stream x half transfer interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[must_use]
         #[inline(always)]
         pub const fn htif(&self, n: usize) -> bool {
@@ -526,14 +530,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Stream x half transfer interrupt flag (x=3..0)"]
+        #[doc = "Stream x half transfer interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[inline(always)]
         pub const fn set_htif(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 4usize + ([0usize, 6usize, 16usize, 22usize][n] as usize);
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Stream x transfer complete interrupt flag (x = 3..0)"]
+        #[doc = "Stream x transfer complete interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[must_use]
         #[inline(always)]
         pub const fn tcif(&self, n: usize) -> bool {
@@ -542,7 +546,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Stream x transfer complete interrupt flag (x = 3..0)"]
+        #[doc = "Stream x transfer complete interrupt flag (stream 4*n+x of ISR\\[n\\]/IFCR\\[n\\])"]
         #[inline(always)]
         pub const fn set_tcif(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);

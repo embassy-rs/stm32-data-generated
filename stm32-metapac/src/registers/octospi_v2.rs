@@ -4,7 +4,9 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Octospi",
         extends: None,
-        description: Some("OctoSPI"),
+        description: Some(
+            "OctoSPI. On STM32WBA2 (XSPI1) only CR, DCR1, DCR2, DCR3, SR, FCR, DLR, AR, DR, CCR, TCR, IR, ABR and LPTR are implemented; the remaining registers are reserved there.",
+        ),
         items: &[
             BlockItem {
                 name: "cr",
@@ -294,7 +296,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hlcr",
-                description: Some("OCTOSPI HyperBus latency configuration register"),
+                description: Some("HyperBus latency configuration register"),
                 array: None,
                 byte_offset: 0x200,
                 inner: BlockItemInner::Register(Register {
@@ -328,7 +330,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "address",
                 description: Some(
-                    "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR[0] is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode).",
+                    "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR[0] is forced to 0. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -455,7 +457,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sioo",
                     description: Some(
-                        "Send instruction only once mode. This bit has no effect when IMODE = 00 (see ).",
+                        "Send instruction only once mode. This bit has no effect when IMODE = 00. Only on STM32L5 and STM32U3 (reserved on STM32H5, STM32C5, STM32G5 and STM32WBA2).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -523,7 +525,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fsel",
                     description: Some(
-                        "Flash select. This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected.",
+                        "Flash select (called MSEL in RM0481 ch.24 and RM0487). This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected. Reserved on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2, which have the memory select bit at bit 30 (MSEL) instead.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -533,12 +535,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fthres",
                     description: Some(
-                        "FIFO threshold level. This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES[4:0] value.",
+                        "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES[4:0] value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
                     array: None,
-                    enumm: Some("Threshold"),
+                    enumm: None,
                 },
                 Field {
                     name: "teie",
@@ -572,7 +574,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "smie",
-                    description: Some("Status match interrupt enable. This bit enables the status match interrupt."),
+                    description: Some(
+                        "Status match interrupt enable. This bit enables the status match interrupt. Not on STM32WBA2.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -587,9 +591,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "berrie",
+                    description: Some(
+                        "Bus error interrupt enable. This bit enables the bus error interrupt. Only on STM32H543/553.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "apms",
                     description: Some(
-                        "Automatic status-polling mode stop. This bit determines if the Automatic status-polling mode is stopped after a match.",
+                        "Automatic status-polling mode stop. This bit determines if the Automatic status-polling mode is stopped after a match. Not on STM32WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -599,12 +613,32 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pmm",
                     description: Some(
-                        "Polling match mode. This bit indicates which method must be used to determine a match during the Automatic status-polling mode.",
+                        "Polling match mode. This bit indicates which method must be used to determine a match during the Automatic status-polling mode. Not on STM32WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: Some("MatchMode"),
+                },
+                Field {
+                    name: "cssel",
+                    description: Some(
+                        "Chip-select selection. This bit indicates to the I/O manager if it must copy NCS to NCS1 or NCS2. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Cssel"),
+                },
+                Field {
+                    name: "nopref",
+                    description: Some(
+                        "No prefetch data. This bit disables the automatic prefetch in the external memory. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
                 },
                 Field {
                     name: "fmode",
@@ -615,6 +649,16 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 2,
                     array: None,
                     enumm: Some("FunctionalMode"),
+                },
+                Field {
+                    name: "msel",
+                    description: Some(
+                        "External memory select. This bit selects the external memory to be addressed in single-, dual-, quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when octal-SPI mode is selected. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2 (the other chips have FSEL at bit 7).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("FlashSelect"),
                 },
             ],
         },
@@ -627,7 +671,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ckmode",
                     description: Some(
-                        "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1).",
+                        "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1). Read-only 0 (mode 0 only) on STM32C5 and STM32WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -653,7 +697,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "csht",
                     description: Some(
-                        "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ...",
+                        "Chip-select high time. CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ... Only bits 10:8 (CSHT[2:0], up to 8 cycles) are implemented on STM32L5.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
@@ -671,9 +715,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "extendmem",
+                    description: Some(
+                        "Extended memory support. When set, the OCTOSPI automatically controls which of NCS1 or NCS2 is active depending on the address of the transfer; otherwise NCS1/NCS2 follow CR.CSSEL. Only on STM32H543/553, STM32H5E/H5F, STM32C5 and STM32G5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "mtyp",
                     description: Some(
-                        "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP[2:0] for memories different from Micron. Others: Reserved",
+                        "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP[2:0] for memories different from Micron. HyperBus modes (100, 101) are not available on STM32WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
@@ -701,12 +755,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wrapsize",
                     description: Some(
-                        "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the OCTOSPI1_WPIR register. 110-111: Reserved",
+                        "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the WPIR register. Not on STM32WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("WrapSize"),
                 },
             ],
         },
@@ -715,16 +769,28 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("device configuration register 3"),
             bit_size: 32,
-            fields: &[Field {
-                name: "csbound",
-                description: Some(
-                    "NCS boundary. This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The NCS is released on each boundary of 2CSBOUND bytes. others: NCS boundary set to 2CSBOUND bytes",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                bit_size: 5,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "maxtran",
+                    description: Some(
+                        "Maximum transfer. This field enables the communication regulation feature. The NCS is released every MAXTRAN+1 clock cycles when the other OCTOSPI requests the access to the bus. 0 disables the feature. Only on STM32H5E/H5F.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "csbound",
+                    description: Some(
+                        "NCS boundary. This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The NCS is released on each boundary of 2CSBOUND bytes. others: NCS boundary set to 2CSBOUND bytes",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 5,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Dcr4",
@@ -798,7 +864,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "csmf",
-                    description: Some("Clear status match flag Writing 1 clears the SMF flag in the SR register."),
+                    description: Some(
+                        "Clear status match flag Writing 1 clears the SMF flag in the SR register. Not on STM32WBA2.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -812,12 +880,22 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "cberrf",
+                    description: Some(
+                        "Clear bus error flag. Writing 1 clears the BERRF flag in the SR register. Only on STM32H543/553.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
             name: "Hlcr",
             extends: None,
-            description: Some("OCTOSPI HyperBus latency configuration register"),
+            description: Some("HyperBus latency configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -928,7 +1006,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "mask",
                 description: Some(
-                    "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n:",
+                    "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -975,7 +1053,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "smf",
                     description: Some(
-                        "Status match flag. This bit is set in Automatic status-polling mode when the unmasked received data matches the corresponding bits in the match register (PSMAR). It is cleared by writing 1 to CSMF.",
+                        "Status match flag. This bit is set in Automatic status-polling mode when the unmasked received data matches the corresponding bits in the match register (PSMAR). It is cleared by writing 1 to CSMF. Not on STM32WBA2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -998,6 +1076,16 @@ pub(crate) static REGISTERS: IR = IR {
                         "Busy. This bit is set when an operation is ongoing. It is cleared automatically when the operation with the external device is finished and the FIFO is empty.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "berrf",
+                    description: Some(
+                        "Bus error flag. Set in memory-mapped mode when an AHB slave error is generated. Only on STM32H543/553.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1069,7 +1157,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wccr",
             extends: None,
-            description: Some("OCTOSPI write communication configuration register"),
+            description: Some("write communication configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1217,7 +1305,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wpccr",
             extends: None,
-            description: Some("OCTOSPI wrap communication configuration register"),
+            description: Some("wrap communication configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1403,6 +1491,23 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
+            name: "Cssel",
+            description: Some("Chip-select selection"),
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Ncs1",
+                    description: Some("NCS is copied to NCS1"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Ncs2",
+                    description: Some("NCS is copied to NCS2"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "FlashSelect",
             description: None,
             bit_size: 1,
@@ -1490,11 +1595,6 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "BStandard",
-                    description: Some("Standard mode"),
-                    value: 2,
-                },
-                EnumVariant {
                     name: "HyperBusMemory",
                     description: Some(
                         "HyperBus memory mode, the protocol follows the HyperBus specification. 8-data-bit DTR mode must be selected.",
@@ -1529,6 +1629,13 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     value: 0,
                 },
+                EnumVariant {
+                    name: "Standard",
+                    description: Some(
+                        "Standard mode, D0/D1 ordering with DQS and CLK having the same polarity during read operation.",
+                    ),
+                    value: 2,
+                },
             ],
         },
         Enum {
@@ -1538,27 +1645,27 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "EightLines",
-                    description: Some("Alternate bytes on eight lines"),
+                    description: Some("Eight lines"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "FourLines",
-                    description: Some("Alternate bytes on four lines"),
+                    description: Some("Four lines"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "None",
-                    description: Some("No alternate bytes"),
+                    description: Some("No phase (instruction/address/alternate bytes/data phase skipped)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "OneLine",
-                    description: Some("Alternate bytes on a single line"),
+                    description: Some("Single line"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "TwoLines",
-                    description: Some("Alternate bytes on two lines"),
+                    description: Some("Two lines"),
                     value: 2,
                 },
             ],
@@ -1587,51 +1694,55 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "_16bit",
-                    description: Some("16-bit alternate bytes"),
+                    description: Some("16-bit"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "_24bit",
-                    description: Some("24-bit alternate bytes"),
+                    description: Some("24-bit"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "_32bit",
-                    description: Some("32-bit alternate bytes"),
+                    description: Some("32-bit"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "_8bit",
-                    description: Some("8-bit alternate bytes"),
+                    description: Some("8-bit"),
                     value: 0,
                 },
             ],
         },
         Enum {
-            name: "Threshold",
-            description: None,
-            bit_size: 5,
+            name: "WrapSize",
+            description: Some("Wrap size"),
+            bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "NeedOneByte",
-                    description: Some(
-                        "FTF is set if there are one or more free bytes available to be written to in the FIFO in Indirect-write mode, or if there are one or more valid bytes can be read from the FIFO in Indirect-read mode.",
-                    ),
+                    name: "Bytes128",
+                    description: Some("External memory supports wrap size of 128 bytes"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Bytes16",
+                    description: Some("External memory supports wrap size of 16 bytes"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bytes32",
+                    description: Some("External memory supports wrap size of 32 bytes"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Bytes64",
+                    description: Some("External memory supports wrap size of 64 bytes"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "NotSupported",
+                    description: Some("Wrapped reads are not supported by the memory"),
                     value: 0,
-                },
-                EnumVariant {
-                    name: "NeedThirtyTwoBytes",
-                    description: Some(
-                        "FTF is set if there are 32 free bytes available to be written to in the FIFO in Indirect-write mode, or if there are 32 valid bytes can be read from the FIFO in Indirect-read mode.",
-                    ),
-                    value: 31,
-                },
-                EnumVariant {
-                    name: "NeedTwoBytes",
-                    description: Some(
-                        "FTF is set if there are two or more free bytes available to be written to in the FIFO in Indirect‑write mode, or if there are two or more valid bytes can be read from the FIFO in Indirect-read mode.",
-                    ),
-                    value: 1,
                 },
             ],
         },

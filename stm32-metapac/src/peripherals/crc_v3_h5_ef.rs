@@ -85,50 +85,50 @@ pub mod regs {
         pub const fn set_polysize(&mut self, val: super::vals::Polysize) {
             self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
-        #[doc = "Reverse input data"]
+        #[doc = "Reverse input data (meaning depends on RTYPE_IN)"]
         #[must_use]
         #[inline(always)]
         pub const fn rev_in(&self) -> super::vals::RevIn {
             let val = (self.0 >> 5usize) & 0x03;
             super::vals::RevIn::from_bits(val as u8)
         }
-        #[doc = "Reverse input data"]
+        #[doc = "Reverse input data (meaning depends on RTYPE_IN)"]
         #[inline(always)]
         pub const fn set_rev_in(&mut self, val: super::vals::RevIn) {
             self.0 = (self.0 & !(0x03 << 5usize)) | (((val.to_bits() as u32) & 0x03) << 5usize);
         }
-        #[doc = "Reverse output data"]
+        #[doc = "Reverse output data (meaning depends on RTYPE_OUT)"]
         #[must_use]
         #[inline(always)]
-        pub const fn rev_out(&self) -> u8 {
+        pub const fn rev_out(&self) -> super::vals::RevOut {
             let val = (self.0 >> 7usize) & 0x03;
-            val as u8
+            super::vals::RevOut::from_bits(val as u8)
         }
-        #[doc = "Reverse output data"]
+        #[doc = "Reverse output data (meaning depends on RTYPE_OUT)"]
         #[inline(always)]
-        pub const fn set_rev_out(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 7usize)) | (((val as u32) & 0x03) << 7usize);
+        pub const fn set_rev_out(&mut self, val: super::vals::RevOut) {
+            self.0 = (self.0 & !(0x03 << 7usize)) | (((val.to_bits() as u32) & 0x03) << 7usize);
         }
-        #[doc = "Reverse type input."]
+        #[doc = "Reverse type input: 0 = bit level, 1 = byte or half-word level (non-word CRC_DR writes are ignored)"]
         #[must_use]
         #[inline(always)]
         pub const fn rtype_in(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Reverse type input."]
+        #[doc = "Reverse type input: 0 = bit level, 1 = byte or half-word level (non-word CRC_DR writes are ignored)"]
         #[inline(always)]
         pub const fn set_rtype_in(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Reverse type output."]
+        #[doc = "Reverse type output: 0 = bit level, 1 = byte or half-word level"]
         #[must_use]
         #[inline(always)]
         pub const fn rtype_out(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Reverse type output."]
+        #[doc = "Reverse type output: 0 = bit level, 1 = byte or half-word level"]
         #[inline(always)]
         pub const fn set_rtype_out(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -158,7 +158,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ reset: {=bool:?}, polysize: {:?}, rev_in: {:?}, rev_out: {=u8:?}, rtype_in: {=bool:?}, rtype_out: {=bool:?} }}",
+                "Cr {{ reset: {=bool:?}, polysize: {:?}, rev_in: {:?}, rev_out: {:?}, rtype_in: {=bool:?}, rtype_out: {=bool:?} }}",
                 self.reset(),
                 self.polysize(),
                 self.rev_in(),
@@ -213,11 +213,11 @@ pub mod vals {
     pub enum RevIn {
         #[doc = "Bit order not affected"]
         Normal = 0x0,
-        #[doc = "Bit reversal done by byte"]
+        #[doc = "Bit reversal done by byte (RTYPE_IN=0) or half-word reversal done by word (RTYPE_IN=1)"]
         Byte = 0x01,
-        #[doc = "Bit reversal done by half-word"]
+        #[doc = "Bit reversal done by half-word (RTYPE_IN=0) or byte reversal done by word (RTYPE_IN=1)"]
         HalfWord = 0x02,
-        #[doc = "Bit reversal done by word"]
+        #[doc = "Bit reversal done by word (RTYPE_IN=0) or bit order not affected (RTYPE_IN=1)"]
         Word = 0x03,
     }
     impl RevIn {
@@ -240,6 +240,41 @@ pub mod vals {
         #[inline(always)]
         fn from(val: RevIn) -> u8 {
             RevIn::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum RevOut {
+        #[doc = "Bit order not affected"]
+        Normal = 0x0,
+        #[doc = "Bit-reversed output (RTYPE_OUT=0) or half-word reversal done by word (RTYPE_OUT=1)"]
+        Reversed = 0x01,
+        #[doc = "Bit order not affected (RTYPE_OUT=0) or byte reversal done by word (RTYPE_OUT=1)"]
+        ByteSwap = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl RevOut {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> RevOut {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for RevOut {
+        #[inline(always)]
+        fn from(val: u8) -> RevOut {
+            RevOut::from_bits(val)
+        }
+    }
+    impl From<RevOut> for u8 {
+        #[inline(always)]
+        fn from(val: RevOut) -> u8 {
+            RevOut::to_bits(val)
         }
     }
 }

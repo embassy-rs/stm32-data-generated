@@ -51,14 +51,36 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "dr",
+                name: "fmt0_dr",
                 description: Some("Data input register"),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Dr"),
+                    fieldset: Some("Fmt0Dr"),
+                }),
+            },
+            BlockItem {
+                name: "fmt1_dr",
+                description: Some("Data input register"),
+                array: None,
+                byte_offset: 0x10,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Fmt1Dr"),
+                }),
+            },
+            BlockItem {
+                name: "fmt2_dr",
+                description: Some("Data input register"),
+                array: None,
+                byte_offset: 0x10,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Fmt2Dr"),
                 }),
             },
             BlockItem {
@@ -93,12 +115,12 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "spdifen",
-                    description: Some("Peripheral Block Enable"),
+                    name: "spdifrxen",
+                    description: Some("Peripheral block enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Spdifrxen"),
                 },
                 Field {
                     name: "rxdmaen",
@@ -118,11 +140,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "drfmt",
-                    description: Some("RX Data format"),
+                    description: Some("RX data format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Drfmt"),
                 },
                 Field {
                     name: "pmsk",
@@ -178,7 +200,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Nbtr"),
                 },
                 Field {
                     name: "wfa",
@@ -190,11 +212,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "insel",
-                    description: Some("input selection"),
+                    description: Some("SPDIFRX input selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Insel"),
                 },
             ],
         },
@@ -255,14 +277,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Dr",
+            name: "Fmt0Dr",
             extends: None,
-            description: Some("Data input register"),
+            description: Some("FMT0 data input register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dr",
-                    description: Some("Parity Error bit"),
+                    description: Some("Data value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 24,
                     array: None,
@@ -305,6 +327,86 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("Preamble Type"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 2,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Fmt1Dr",
+            extends: None,
+            description: Some("FMT1 data input register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "pe",
+                    description: Some("Parity Error bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "v",
+                    description: Some("Validity bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "u",
+                    description: Some("User bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "c",
+                    description: Some("Channel Status bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pt",
+                    description: Some("Preamble Type"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dr",
+                    description: Some("Data value"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 24,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Fmt2Dr",
+            extends: None,
+            description: Some("FMT2 data input register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "drnl1",
+                    description: Some("Data value (channel B per RM)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "drnl2",
+                    description: Some("Data value (channel A per RM)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
                     array: None,
                     enumm: None,
                 },
@@ -493,7 +595,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "width",
+                    name: "width5",
                     description: Some("Duration of 5 symbols counted with SPDIF_CLK"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 15,
@@ -503,5 +605,104 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Drfmt",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "LeftAligned",
+                    description: Some("Data samples are aligned in the left (MSB)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Packed",
+                    description: Some("Data samples are packed by setting two 16-bit samples into a 32-bit word"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "RightAligned",
+                    description: Some("Data samples are aligned in the right (LSB)"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Insel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "In0",
+                    description: Some("SPDIFRX_IN0 selected (SPDIFRX_IN1 in older RMs)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "In1",
+                    description: Some("SPDIFRX_IN1 selected (SPDIFRX_IN2 in older RMs)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "In2",
+                    description: Some("SPDIFRX_IN2 selected (SPDIFRX_IN3 in older RMs)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "In3",
+                    description: Some("SPDIFRX_IN3 selected (SPDIFRX_IN4 in older RMs)"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Nbtr",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "NoRetry",
+                    description: Some("No re-try is allowed (only one attempt)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Retry15",
+                    description: Some("15 re-tries allowed"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Retry3",
+                    description: Some("3 re-tries allowed"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Retry63",
+                    description: Some("63 re-tries allowed"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Spdifrxen",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Disable SPDIFRX (STATE_IDLE)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Receive",
+                    description: Some("Enable SPDIF receiver"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Sync",
+                    description: Some("Enable SPDIFRX synchronization only"),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

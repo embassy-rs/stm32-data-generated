@@ -54,6 +54,7 @@ impl Spi {
     pub const fn ifcr(self) -> crate::common::Reg<regs::Ifcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
+    #[doc = "Autonomous mode control register"]
     #[inline(always)]
     pub const fn autocr(self) -> crate::common::Reg<regs::Autocr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
@@ -95,12 +96,12 @@ impl Spi {
     }
     #[doc = "Transmitter CRC Register"]
     #[inline(always)]
-    pub const fn txcrc(self) -> crate::common::Reg<regs::Txcrc, crate::common::RW> {
+    pub const fn txcrc(self) -> crate::common::Reg<regs::Txcrc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
     #[doc = "Receiver CRC Register"]
     #[inline(always)]
-    pub const fn rxcrc(self) -> crate::common::Reg<regs::Rxcrc, crate::common::RW> {
+    pub const fn rxcrc(self) -> crate::common::Reg<regs::Rxcrc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
     #[doc = "Underrun Data Register"]
@@ -110,18 +111,19 @@ impl Spi {
     }
 }
 pub mod regs {
+    #[doc = "Autonomous mode control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Autocr(pub u32);
     impl Autocr {
-        #[doc = "trigger selection (refer ). ... Note: these bits can be written only when SPE = 0."]
+        #[doc = "Trigger selection (spi_trgN, see the SPI interconnection table) Note: these bits can be written only when SPE = 0."]
         #[must_use]
         #[inline(always)]
         pub const fn trigsel(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x0f;
             val as u8
         }
-        #[doc = "trigger selection (refer ). ... Note: these bits can be written only when SPE = 0."]
+        #[doc = "Trigger selection (spi_trgN, see the SPI interconnection table) Note: these bits can be written only when SPE = 0."]
         #[inline(always)]
         pub const fn set_trigsel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
@@ -212,13 +214,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn udrcfg(&self) -> super::vals::Udrcfg {
-            let val = (self.0 >> 9usize) & 0x03;
+            let val = (self.0 >> 9usize) & 0x01;
             super::vals::Udrcfg::from_bits(val as u8)
         }
         #[doc = "Behavior of slave transmitter at underrun condition"]
         #[inline(always)]
         pub const fn set_udrcfg(&mut self, val: super::vals::Udrcfg) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val.to_bits() as u32) & 0x03) << 9usize);
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
         #[doc = "Rx DMA stream enable"]
         #[must_use]
@@ -1234,14 +1236,14 @@ pub mod regs {
         pub const fn set_txtf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Underrun at slave transmission mode"]
+        #[doc = "Underrun"]
         #[must_use]
         #[inline(always)]
         pub const fn udr(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Underrun at slave transmission mode"]
+        #[doc = "Underrun"]
         #[inline(always)]
         pub const fn set_udr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -1554,9 +1556,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Cpol {
-        #[doc = "CK to 0 when idle"]
+        #[doc = "SCK to 0 when idle"]
         IdleLow = 0x0,
-        #[doc = "CK to 1 when idle"]
+        #[doc = "SCK to 1 when idle"]
         IdleHigh = 0x01,
     }
     impl Cpol {
@@ -1918,9 +1920,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Rxwne {
-        #[doc = "Less than 32-bit data frame received"]
+        #[doc = "Less than four bytes of RxFIFO space is occupied by data"]
         LessThan32 = 0x0,
-        #[doc = "At least 32-bit data frame received"]
+        #[doc = "At least four bytes of RxFIFO space is occupied by data"]
         AtLeast32 = 0x01,
     }
     impl Rxwne {
@@ -2120,14 +2122,11 @@ pub mod vals {
         Constant = 0x0,
         #[doc = "Slave repeats last received data frame from master"]
         RepeatReceived = 0x01,
-        #[doc = "Slave repeats last transmitted data frame"]
-        RepeatTransmitted = 0x02,
-        _RESERVED_3 = 0x03,
     }
     impl Udrcfg {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> Udrcfg {
-            unsafe { core::mem::transmute(val & 0x03) }
+            unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {

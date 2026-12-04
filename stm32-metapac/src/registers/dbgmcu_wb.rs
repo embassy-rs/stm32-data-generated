@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Dbgmcu",
         extends: None,
-        description: Some("Debug support"),
+        description: Some("Microcontroller debug unit"),
         items: &[
             BlockItem {
                 name: "idcode",
-                description: Some("MCU Device ID Code Register"),
+                description: Some("DBGMCU identity code register"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr",
-                description: Some("Debug MCU Configuration Register"),
+                description: Some("DBGMCU configuration register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1fzr1",
-                description: Some("APB1 Low Freeze Register CPU1"),
+                description: Some("DBGMCU CPU1 APB1 peripheral freeze register 1"),
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
@@ -40,19 +40,19 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "c2ap_b1fzr1",
-                description: Some("APB1 Low Freeze Register CPU2"),
+                name: "c2apb1fzr1",
+                description: Some("DBGMCU CPU2 APB1 peripheral freeze register 1 (not on single-core STM32WLE)"),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("C2apB1fzr1"),
+                    fieldset: Some("C2apb1fzr1"),
                 }),
             },
             BlockItem {
                 name: "apb1fzr2",
-                description: Some("APB1 High Freeze Register CPU1"),
+                description: Some("DBGMCU CPU1 APB1 peripheral freeze register 2"),
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
@@ -63,31 +63,31 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "c2apb1fzr2",
-                description: Some("APB1 High Freeze Register CPU2"),
+                description: Some("DBGMCU CPU2 APB1 peripheral freeze register 2 (not on single-core STM32WLE)"),
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("C2apb1fzr2"),
-                }),
-            },
-            BlockItem {
-                name: "c2apb2fzr",
-                description: Some("APB2 Freeze Register CPU2"),
-                array: None,
-                byte_offset: 0x48,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("C2apb2fzr"),
+                    fieldset: Some("Apb1fzr2"),
                 }),
             },
             BlockItem {
                 name: "apb2fzr",
-                description: Some("APB2 Freeze Register CPU1"),
+                description: Some("DBGMCU CPU1 APB2 peripheral freeze register"),
                 array: None,
                 byte_offset: 0x4c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Apb2fzr"),
+                }),
+            },
+            BlockItem {
+                name: "c2apb2fzr",
+                description: Some("DBGMCU CPU2 APB2 peripheral freeze register (not on single-core STM32WLE)"),
+                array: None,
+                byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
@@ -100,12 +100,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1fzr1",
             extends: None,
-            description: Some("APB1 Low Freeze Register CPU1"),
+            description: Some("DBGMCU CPU1 APB1 peripheral freeze register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim2",
-                    description: Some("Debug Timer 2 stopped when Core is halted"),
+                    description: Some("TIM2 stop in CPU1 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -113,7 +113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtc",
-                    description: Some("RTC counter stopped when core is halted"),
+                    description: Some("RTC stop in CPU1 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -121,7 +121,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wwdg",
-                    description: Some("WWDG counter stopped when core is halted"),
+                    description: Some("WWDG stop in CPU1 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iwdg",
-                    description: Some("IWDG counter stopped when core is halted"),
+                    description: Some("IWDG stop in CPU1 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -137,15 +137,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c1",
-                    description: Some("Debug I2C1 SMBUS timeout stopped when Core is halted"),
+                    description: Some("I2C1 SMBUS timeout stop in CPU1 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "i2c2",
+                    description: Some("I2C2 SMBUS timeout stop in CPU1 debug (only on STM32WL)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "i2c3",
-                    description: Some("Debug I2C3 SMBUS timeout stopped when core is halted"),
+                    description: Some("I2C3 SMBUS timeout stop in CPU1 debug (only on STM32WB55/35 and STM32WL)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -153,7 +161,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim1",
-                    description: Some("Debug LPTIM1 stopped when Core is halted"),
+                    description: Some("LPTIM1 stop in CPU1 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -164,26 +172,36 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1fzr2",
             extends: None,
-            description: Some("APB1 High Freeze Register CPU1"),
+            description: Some("DBGMCU APB1 peripheral freeze register 2 (CPU1 and CPU2 copies have the same layout)"),
             bit_size: 32,
-            fields: &[Field {
-                name: "lptim2",
-                description: Some("LPTIM2 counter stopped when core is halted"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                bit_size: 1,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "lptim2",
+                    description: Some("LPTIM2 stop in debug"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lptim3",
+                    description: Some("LPTIM3 stop in debug (only on STM32WL)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Apb2fzr",
             extends: None,
-            description: Some("APB2 Freeze Register CPU1"),
+            description: Some("DBGMCU APB2 peripheral freeze register (CPU1 and CPU2 copies have the same layout)"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim1",
-                    description: Some("TIM1 counter stopped when core is halted"),
+                    description: Some("TIM1 stop in debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -191,7 +209,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim16",
-                    description: Some("TIM16 counter stopped when core is halted"),
+                    description: Some("TIM16 stop in debug (not on STM32WB15/10)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -199,7 +217,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim17",
-                    description: Some("TIM17 counter stopped when core is halted"),
+                    description: Some("TIM17 stop in debug (not on STM32WB15/10)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -208,14 +226,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "C2apB1fzr1",
+            name: "C2apb1fzr1",
             extends: None,
-            description: Some("APB1 Low Freeze Register CPU2"),
+            description: Some("DBGMCU CPU2 APB1 peripheral freeze register 1"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lptim2",
-                    description: Some("LPTIM2 counter stopped when core is halted"),
+                    name: "tim2",
+                    description: Some("TIM2 stop in CPU2 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -223,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtc",
-                    description: Some("RTC counter stopped when core is halted"),
+                    description: Some("RTC stop in CPU2 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -231,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iwdg",
-                    description: Some("IWDG stopped when core is halted"),
+                    description: Some("IWDG stop in CPU2 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -239,15 +257,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c1",
-                    description: Some("I2C1 SMBUS timeout stopped when core is halted"),
+                    description: Some("I2C1 SMBUS timeout stop in CPU2 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "i2c2",
+                    description: Some("I2C2 SMBUS timeout stop in CPU2 debug (only on STM32WL)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "i2c3",
-                    description: Some("I2C3 SMBUS timeout stopped when core is halted"),
+                    description: Some("I2C3 SMBUS timeout stop in CPU2 debug (only on STM32WB55/35 and STM32WL)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -255,54 +281,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim1",
-                    description: Some("LPTIM1 counter stopped when core is halted"),
+                    description: Some("LPTIM1 stop in CPU2 debug"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "C2apb1fzr2",
-            extends: None,
-            description: Some("APB1 High Freeze Register CPU2"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "lptim2",
-                description: Some("LPTIM2 counter stopped when core is halted"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                bit_size: 1,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "C2apb2fzr",
-            extends: None,
-            description: Some("APB2 Freeze Register CPU2"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "tim1",
-                    description: Some("TIM1 counter stopped when core is halted"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tim16",
-                    description: Some("TIM16 counter stopped when core is halted"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "tim17",
-                    description: Some("TIM17 counter stopped when core is halted"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -312,12 +292,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("Debug MCU Configuration Register"),
+            description: Some("DBGMCU configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dbg_sleep",
-                    description: Some("Debug Sleep Mode"),
+                    description: Some("Allow debug of the CPU1 in Sleep mode, no influence on CPU2 operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -325,7 +305,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_stop",
-                    description: Some("Debug Stop Mode"),
+                    description: Some("Allow debug of the CPU1 in Stop mode, no influence on CPU2 operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -333,7 +313,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_standby",
-                    description: Some("Debug Standby Mode"),
+                    description: Some(
+                        "Allow debug of the CPU1 in Standby and Shutdown modes, no influence on CPU2 operation",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -341,7 +323,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trace_ioen",
-                    description: Some("Trace port and clock enable"),
+                    description: Some("Trace port and clock enable (only on STM32WB)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -349,7 +331,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trgoen",
-                    description: Some("External trigger output enable"),
+                    description: Some(
+                        "External trigger output enable: direction of the TRIG_INOUT pin. 0: input (TRGIN). 1: output (TRGOUT). Only on STM32WB.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -360,12 +344,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Idcode",
             extends: None,
-            description: Some("MCU Device ID Code Register"),
+            description: Some("DBGMCU identity code register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dev_id",
-                    description: Some("Device Identifier"),
+                    description: Some("Device identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -373,7 +357,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rev_id",
-                    description: Some("Revision Identifier"),
+                    description: Some("Revision identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,

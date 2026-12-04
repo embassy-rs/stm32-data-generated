@@ -8,7 +8,9 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "dr",
-                description: Some("Data register"),
+                description: Some(
+                    "Backup data register (DR[n] is BKP_DR(n+1)). Only DR[0..10] exist on low/medium-density devices and DR[0..20] on STM32F100 high-density; all 42 on F101/F103 high/XL-density and F105/F107.",
+                ),
                 array: Some(Array::Cursed(CursedArray {
                     offsets: &[
                         4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112,

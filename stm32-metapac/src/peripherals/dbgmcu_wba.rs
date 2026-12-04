@@ -21,7 +21,7 @@ impl Dbgmcu {
     }
     #[doc = "identity code register"]
     #[inline(always)]
-    pub const fn idcode(self) -> crate::common::Reg<regs::Idcode, crate::common::RW> {
+    pub const fn idcode(self) -> crate::common::Reg<regs::Idcode, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "status and configuration register"]
@@ -56,67 +56,67 @@ impl Dbgmcu {
     }
     #[doc = "status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xfcusize) as _) }
     }
     #[doc = "debug host authentication register"]
     #[inline(always)]
-    pub const fn dbg_auth_host(self) -> crate::common::Reg<regs::DbgAuthHost, crate::common::RW> {
+    pub const fn auth_host(self) -> crate::common::Reg<regs::AuthHost, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
     }
     #[doc = "debug device authentication register"]
     #[inline(always)]
-    pub const fn dbg_auth_device(self) -> crate::common::Reg<regs::DbgAuthDevice, crate::common::RW> {
+    pub const fn auth_device(self) -> crate::common::Reg<regs::AuthDevice, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize) as _) }
     }
     #[doc = "part number codification register"]
     #[inline(always)]
-    pub const fn pncr(self) -> crate::common::Reg<regs::Pncr, crate::common::RW> {
+    pub const fn pncr(self) -> crate::common::Reg<regs::Pncr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07dcusize) as _) }
     }
     #[doc = "CoreSight peripheral identity register 4"]
     #[inline(always)]
-    pub const fn pidr4(self) -> crate::common::Reg<regs::Pidr4, crate::common::RW> {
+    pub const fn pidr4(self) -> crate::common::Reg<regs::Pidr4, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fd0usize) as _) }
     }
     #[doc = "CoreSight peripheral identity register 0"]
     #[inline(always)]
-    pub const fn pidr0(self) -> crate::common::Reg<regs::Pidr0, crate::common::RW> {
+    pub const fn pidr0(self) -> crate::common::Reg<regs::Pidr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fe0usize) as _) }
     }
     #[doc = "CoreSight peripheral identity register 1"]
     #[inline(always)]
-    pub const fn pidr1(self) -> crate::common::Reg<regs::Pidr1, crate::common::RW> {
+    pub const fn pidr1(self) -> crate::common::Reg<regs::Pidr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fe4usize) as _) }
     }
     #[doc = "CoreSight peripheral identity register 2"]
     #[inline(always)]
-    pub const fn pidr2(self) -> crate::common::Reg<regs::Pidr2, crate::common::RW> {
+    pub const fn pidr2(self) -> crate::common::Reg<regs::Pidr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fe8usize) as _) }
     }
     #[doc = "CoreSight peripheral identity register 3"]
     #[inline(always)]
-    pub const fn pidr3(self) -> crate::common::Reg<regs::Pidr3, crate::common::RW> {
+    pub const fn pidr3(self) -> crate::common::Reg<regs::Pidr3, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fecusize) as _) }
     }
     #[doc = "CoreSight component identity register 0"]
     #[inline(always)]
-    pub const fn cidr0(self) -> crate::common::Reg<regs::Cidr0, crate::common::RW> {
+    pub const fn cidr0(self) -> crate::common::Reg<regs::Cidr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ff0usize) as _) }
     }
-    #[doc = "CoreSight peripheral identity register 1"]
+    #[doc = "CoreSight component identity register 1"]
     #[inline(always)]
-    pub const fn cidr1(self) -> crate::common::Reg<regs::Cidr1, crate::common::RW> {
+    pub const fn cidr1(self) -> crate::common::Reg<regs::Cidr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ff4usize) as _) }
     }
     #[doc = "CoreSight component identity register 2"]
     #[inline(always)]
-    pub const fn cidr2(self) -> crate::common::Reg<regs::Cidr2, crate::common::RW> {
+    pub const fn cidr2(self) -> crate::common::Reg<regs::Cidr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ff8usize) as _) }
     }
     #[doc = "CoreSight component identity register 3"]
     #[inline(always)]
-    pub const fn cidr3(self) -> crate::common::Reg<regs::Cidr3, crate::common::RW> {
+    pub const fn cidr3(self) -> crate::common::Reg<regs::Cidr3, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ffcusize) as _) }
     }
 }
@@ -129,7 +129,7 @@ pub mod regs {
         #[doc = "GPDMA 1 channel y stop in CPU debug Write access can be protected by GPDMA_SECCFGR.SECy."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_gpdma1_ch_stop(&self, n: usize) -> bool {
+        pub const fn gpdma1(&self, n: usize) -> bool {
             assert!(n < 8usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
@@ -137,7 +137,7 @@ pub mod regs {
         }
         #[doc = "GPDMA 1 channel y stop in CPU debug Write access can be protected by GPDMA_SECCFGR.SECy."]
         #[inline(always)]
-        pub const fn set_dbg_gpdma1_ch_stop(&mut self, n: usize, val: bool) {
+        pub const fn set_gpdma1(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -153,14 +153,14 @@ pub mod regs {
     impl core::fmt::Debug for Ahb1fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ahb1fzr")
-                .field("dbg_gpdma1_ch_stop[0]", &self.dbg_gpdma1_ch_stop(0usize))
-                .field("dbg_gpdma1_ch_stop[1]", &self.dbg_gpdma1_ch_stop(1usize))
-                .field("dbg_gpdma1_ch_stop[2]", &self.dbg_gpdma1_ch_stop(2usize))
-                .field("dbg_gpdma1_ch_stop[3]", &self.dbg_gpdma1_ch_stop(3usize))
-                .field("dbg_gpdma1_ch_stop[4]", &self.dbg_gpdma1_ch_stop(4usize))
-                .field("dbg_gpdma1_ch_stop[5]", &self.dbg_gpdma1_ch_stop(5usize))
-                .field("dbg_gpdma1_ch_stop[6]", &self.dbg_gpdma1_ch_stop(6usize))
-                .field("dbg_gpdma1_ch_stop[7]", &self.dbg_gpdma1_ch_stop(7usize))
+                .field("gpdma1[0]", &self.gpdma1(0usize))
+                .field("gpdma1[1]", &self.gpdma1(1usize))
+                .field("gpdma1[2]", &self.gpdma1(2usize))
+                .field("gpdma1[3]", &self.gpdma1(3usize))
+                .field("gpdma1[4]", &self.gpdma1(4usize))
+                .field("gpdma1[5]", &self.gpdma1(5usize))
+                .field("gpdma1[6]", &self.gpdma1(6usize))
+                .field("gpdma1[7]", &self.gpdma1(7usize))
                 .finish()
         }
     }
@@ -169,15 +169,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1fzr {{ dbg_gpdma1_ch_stop[0]: {=bool:?}, dbg_gpdma1_ch_stop[1]: {=bool:?}, dbg_gpdma1_ch_stop[2]: {=bool:?}, dbg_gpdma1_ch_stop[3]: {=bool:?}, dbg_gpdma1_ch_stop[4]: {=bool:?}, dbg_gpdma1_ch_stop[5]: {=bool:?}, dbg_gpdma1_ch_stop[6]: {=bool:?}, dbg_gpdma1_ch_stop[7]: {=bool:?} }}",
-                self.dbg_gpdma1_ch_stop(0usize),
-                self.dbg_gpdma1_ch_stop(1usize),
-                self.dbg_gpdma1_ch_stop(2usize),
-                self.dbg_gpdma1_ch_stop(3usize),
-                self.dbg_gpdma1_ch_stop(4usize),
-                self.dbg_gpdma1_ch_stop(5usize),
-                self.dbg_gpdma1_ch_stop(6usize),
-                self.dbg_gpdma1_ch_stop(7usize)
+                "Ahb1fzr {{ gpdma1[0]: {=bool:?}, gpdma1[1]: {=bool:?}, gpdma1[2]: {=bool:?}, gpdma1[3]: {=bool:?}, gpdma1[4]: {=bool:?}, gpdma1[5]: {=bool:?}, gpdma1[6]: {=bool:?}, gpdma1[7]: {=bool:?} }}",
+                self.gpdma1(0usize),
+                self.gpdma1(1usize),
+                self.gpdma1(2usize),
+                self.gpdma1(3usize),
+                self.gpdma1(4usize),
+                self.gpdma1(5usize),
+                self.gpdma1(6usize),
+                self.gpdma1(7usize)
             )
         }
     }
@@ -186,16 +186,28 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hfzr(pub u32);
     impl Apb1hfzr {
+        #[doc = "I2C4 SMBUS timeout stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.I2C4SEC."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c4(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C4 SMBUS timeout stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.I2C4SEC."]
+        #[inline(always)]
+        pub const fn set_i2c4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
         #[doc = "LPTIM2 stop in CPU debug Write access can be protected by GTZC_TZSC.LPTIM2SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_lptim2_stop(&self) -> bool {
+        pub const fn lptim2(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "LPTIM2 stop in CPU debug Write access can be protected by GTZC_TZSC.LPTIM2SEC."]
         #[inline(always)]
-        pub const fn set_dbg_lptim2_stop(&mut self, val: bool) {
+        pub const fn set_lptim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
     }
@@ -209,14 +221,20 @@ pub mod regs {
     impl core::fmt::Debug for Apb1hfzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb1hfzr")
-                .field("dbg_lptim2_stop", &self.dbg_lptim2_stop())
+                .field("i2c4", &self.i2c4())
+                .field("lptim2", &self.lptim2())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Apb1hfzr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Apb1hfzr {{ dbg_lptim2_stop: {=bool:?} }}", self.dbg_lptim2_stop())
+            defmt::write!(
+                f,
+                "Apb1hfzr {{ i2c4: {=bool:?}, lptim2: {=bool:?} }}",
+                self.i2c4(),
+                self.lptim2()
+            )
         }
     }
     #[doc = "APB1L peripheral freeze register"]
@@ -227,62 +245,86 @@ pub mod regs {
         #[doc = "TIM2 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM2SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim2_stop(&self) -> bool {
+        pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "TIM2 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM2SEC."]
         #[inline(always)]
-        pub const fn set_dbg_tim2_stop(&mut self, val: bool) {
+        pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "TIM3 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM3SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim3_stop(&self) -> bool {
+        pub const fn tim3(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "TIM3 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM3SEC."]
         #[inline(always)]
-        pub const fn set_dbg_tim3_stop(&mut self, val: bool) {
+        pub const fn set_tim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "TIM4 stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.TIM4SEC."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tim4(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "TIM4 stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.TIM4SEC."]
+        #[inline(always)]
+        pub const fn set_tim4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "WWDG stop in CPU debug Write access can be protected by GTZC_TZSC.WWDGSEC"]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_wwdg_stop(&self) -> bool {
+        pub const fn wwdg(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "WWDG stop in CPU debug Write access can be protected by GTZC_TZSC.WWDGSEC"]
         #[inline(always)]
-        pub const fn set_dbg_wwdg_stop(&mut self, val: bool) {
+        pub const fn set_wwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "IWDG stop in CPU debug Write access can be protected by GTZC_TZSC.IWDGSEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_iwdg_stop(&self) -> bool {
+        pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
         #[doc = "IWDG stop in CPU debug Write access can be protected by GTZC_TZSC.IWDGSEC."]
         #[inline(always)]
-        pub const fn set_dbg_iwdg_stop(&mut self, val: bool) {
+        pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "I2C1 SMBUS timeout stop in CPU debug Write access can be protected by GTZC_TZSC.I2C1SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_i2c1_stop(&self) -> bool {
+        pub const fn i2c1(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
         #[doc = "I2C1 SMBUS timeout stop in CPU debug Write access can be protected by GTZC_TZSC.I2C1SEC."]
         #[inline(always)]
-        pub const fn set_dbg_i2c1_stop(&mut self, val: bool) {
+        pub const fn set_i2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        }
+        #[doc = "I2C2 SMBUS timeout stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.I2C2SEC."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c2(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C2 SMBUS timeout stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.I2C2SEC."]
+        #[inline(always)]
+        pub const fn set_i2c2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
     }
     impl Default for Apb1lfzr {
@@ -295,11 +337,13 @@ pub mod regs {
     impl core::fmt::Debug for Apb1lfzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb1lfzr")
-                .field("dbg_tim2_stop", &self.dbg_tim2_stop())
-                .field("dbg_tim3_stop", &self.dbg_tim3_stop())
-                .field("dbg_wwdg_stop", &self.dbg_wwdg_stop())
-                .field("dbg_iwdg_stop", &self.dbg_iwdg_stop())
-                .field("dbg_i2c1_stop", &self.dbg_i2c1_stop())
+                .field("tim2", &self.tim2())
+                .field("tim3", &self.tim3())
+                .field("tim4", &self.tim4())
+                .field("wwdg", &self.wwdg())
+                .field("iwdg", &self.iwdg())
+                .field("i2c1", &self.i2c1())
+                .field("i2c2", &self.i2c2())
                 .finish()
         }
     }
@@ -308,12 +352,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1lfzr {{ dbg_tim2_stop: {=bool:?}, dbg_tim3_stop: {=bool:?}, dbg_wwdg_stop: {=bool:?}, dbg_iwdg_stop: {=bool:?}, dbg_i2c1_stop: {=bool:?} }}",
-                self.dbg_tim2_stop(),
-                self.dbg_tim3_stop(),
-                self.dbg_wwdg_stop(),
-                self.dbg_iwdg_stop(),
-                self.dbg_i2c1_stop()
+                "Apb1lfzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim4: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?} }}",
+                self.tim2(),
+                self.tim3(),
+                self.tim4(),
+                self.wwdg(),
+                self.iwdg(),
+                self.i2c1(),
+                self.i2c2()
             )
         }
     }
@@ -325,37 +371,37 @@ pub mod regs {
         #[doc = "TIM1 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM1SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim1_stop(&self) -> bool {
+        pub const fn tim1(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "TIM1 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM1SEC."]
         #[inline(always)]
-        pub const fn set_dbg_tim1_stop(&mut self, val: bool) {
+        pub const fn set_tim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "TIM16 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM16SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim16_stop(&self) -> bool {
+        pub const fn tim16(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "TIM16 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM16SEC."]
         #[inline(always)]
-        pub const fn set_dbg_tim16_stop(&mut self, val: bool) {
+        pub const fn set_tim16(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "TIM17 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM17SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_tim17_stop(&self) -> bool {
+        pub const fn tim17(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
         #[doc = "TIM17 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM17SEC."]
         #[inline(always)]
-        pub const fn set_dbg_tim17_stop(&mut self, val: bool) {
+        pub const fn set_tim17(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
     }
@@ -369,9 +415,9 @@ pub mod regs {
     impl core::fmt::Debug for Apb2fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb2fzr")
-                .field("dbg_tim1_stop", &self.dbg_tim1_stop())
-                .field("dbg_tim16_stop", &self.dbg_tim16_stop())
-                .field("dbg_tim17_stop", &self.dbg_tim17_stop())
+                .field("tim1", &self.tim1())
+                .field("tim16", &self.tim16())
+                .field("tim17", &self.tim17())
                 .finish()
         }
     }
@@ -380,10 +426,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb2fzr {{ dbg_tim1_stop: {=bool:?}, dbg_tim16_stop: {=bool:?}, dbg_tim17_stop: {=bool:?} }}",
-                self.dbg_tim1_stop(),
-                self.dbg_tim16_stop(),
-                self.dbg_tim17_stop()
+                "Apb2fzr {{ tim1: {=bool:?}, tim16: {=bool:?}, tim17: {=bool:?} }}",
+                self.tim1(),
+                self.tim16(),
+                self.tim17()
             )
         }
     }
@@ -395,37 +441,37 @@ pub mod regs {
         #[doc = "I2C3 stop in CPU debug Access can be protected by GTZC_TZSC.I2C3SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_i2c3_stop(&self) -> bool {
+        pub const fn i2c3(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "I2C3 stop in CPU debug Access can be protected by GTZC_TZSC.I2C3SEC."]
         #[inline(always)]
-        pub const fn set_dbg_i2c3_stop(&mut self, val: bool) {
+        pub const fn set_i2c3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "LPTIM1 stop in CPU debug Access can be protected by GTZC_TZSC.LPTIM1SEC."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_lptim1_stop(&self) -> bool {
+        pub const fn lptim1(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "LPTIM1 stop in CPU debug Access can be protected by GTZC_TZSC.LPTIM1SEC."]
         #[inline(always)]
-        pub const fn set_dbg_lptim1_stop(&mut self, val: bool) {
+        pub const fn set_lptim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "RTC stop in CPU debug Access can be protected by GTZC_TZSC.TIM17SEC. Can only be accessed secure when one or more features in the RTC or TAMP is/are secure."]
+        #[doc = "RTC stop in CPU debug Can only be accessed secure when one or more features in the RTC or TAMP is/are secure."]
         #[must_use]
         #[inline(always)]
-        pub const fn dbg_rtc_stop(&self) -> bool {
+        pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "RTC stop in CPU debug Access can be protected by GTZC_TZSC.TIM17SEC. Can only be accessed secure when one or more features in the RTC or TAMP is/are secure."]
+        #[doc = "RTC stop in CPU debug Can only be accessed secure when one or more features in the RTC or TAMP is/are secure."]
         #[inline(always)]
-        pub const fn set_dbg_rtc_stop(&mut self, val: bool) {
+        pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
     }
@@ -439,9 +485,9 @@ pub mod regs {
     impl core::fmt::Debug for Apb7fzr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Apb7fzr")
-                .field("dbg_i2c3_stop", &self.dbg_i2c3_stop())
-                .field("dbg_lptim1_stop", &self.dbg_lptim1_stop())
-                .field("dbg_rtc_stop", &self.dbg_rtc_stop())
+                .field("i2c3", &self.i2c3())
+                .field("lptim1", &self.lptim1())
+                .field("rtc", &self.rtc())
                 .finish()
         }
     }
@@ -450,11 +496,83 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb7fzr {{ dbg_i2c3_stop: {=bool:?}, dbg_lptim1_stop: {=bool:?}, dbg_rtc_stop: {=bool:?} }}",
-                self.dbg_i2c3_stop(),
-                self.dbg_lptim1_stop(),
-                self.dbg_rtc_stop()
+                "Apb7fzr {{ i2c3: {=bool:?}, lptim1: {=bool:?}, rtc: {=bool:?} }}",
+                self.i2c3(),
+                self.lptim1(),
+                self.rtc()
             )
+        }
+    }
+    #[doc = "debug device authentication register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthDevice(pub u32);
+    impl AuthDevice {
+        #[doc = "Device specific ID Device specific ID used for RDP regression."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn auth_id(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Device specific ID Device specific ID used for RDP regression."]
+        #[inline(always)]
+        pub const fn set_auth_id(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for AuthDevice {
+        #[inline(always)]
+        fn default() -> AuthDevice {
+            AuthDevice(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthDevice {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthDevice").field("auth_id", &self.auth_id()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthDevice {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "AuthDevice {{ auth_id: {=u32:?} }}", self.auth_id())
+        }
+    }
+    #[doc = "debug host authentication register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct AuthHost(pub u32);
+    impl AuthHost {
+        #[doc = "Device authentication key The device specific 64-bit authentication key (OEMn key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn auth_key(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Device authentication key The device specific 64-bit authentication key (OEMn key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory."]
+        #[inline(always)]
+        pub const fn set_auth_key(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for AuthHost {
+        #[inline(always)]
+        fn default() -> AuthHost {
+            AuthHost(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for AuthHost {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("AuthHost").field("auth_key", &self.auth_key()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for AuthHost {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "AuthHost {{ auth_key: {=u32:?} }}", self.auth_key())
         }
     }
     #[doc = "CoreSight component identity register 0"]
@@ -493,7 +611,7 @@ pub mod regs {
             defmt::write!(f, "Cidr0 {{ preamble: {=u8:?} }}", self.preamble())
         }
     }
-    #[doc = "CoreSight peripheral identity register 1"]
+    #[doc = "CoreSight component identity register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cidr1(pub u32);
@@ -652,17 +770,53 @@ pub mod regs {
         pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Device low power mode selected 10x: Standby mode others reserved"]
+        #[doc = "Trace port pins enable (only on STM32WBA6). 0: trace port pins not assigned. 1: trace port pins assigned according to TRACE_MODE."]
         #[must_use]
         #[inline(always)]
-        pub const fn lpms(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+        pub const fn trace_ioen(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
         }
-        #[doc = "Device low power mode selected 10x: Standby mode others reserved"]
+        #[doc = "Trace port pins enable (only on STM32WBA6). 0: trace port pins not assigned. 1: trace port pins assigned according to TRACE_MODE."]
         #[inline(always)]
-        pub const fn set_lpms(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_trace_ioen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Trace port enable, enables the trace port clock TRACECK (only on STM32WBA6)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trace_en(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Trace port enable, enables the trace port clock TRACECK (only on STM32WBA6)"]
+        #[inline(always)]
+        pub const fn set_trace_en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "Trace pin assignment (only on STM32WBA6)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trace_mode(&self) -> super::vals::TraceMode {
+            let val = (self.0 >> 6usize) & 0x03;
+            super::vals::TraceMode::from_bits(val as u8)
+        }
+        #[doc = "Trace pin assignment (only on STM32WBA6)"]
+        #[inline(always)]
+        pub const fn set_trace_mode(&mut self, val: super::vals::TraceMode) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
+        }
+        #[doc = "Device low power mode selected"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpms(&self) -> super::vals::Lpms {
+            let val = (self.0 >> 16usize) & 0x07;
+            super::vals::Lpms::from_bits(val as u8)
+        }
+        #[doc = "Device low power mode selected"]
+        #[inline(always)]
+        pub const fn set_lpms(&mut self, val: super::vals::Lpms) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Device Stop flag"]
         #[must_use]
@@ -725,6 +879,9 @@ pub mod regs {
             f.debug_struct("Cr")
                 .field("dbg_stop", &self.dbg_stop())
                 .field("dbg_standby", &self.dbg_standby())
+                .field("trace_ioen", &self.trace_ioen())
+                .field("trace_en", &self.trace_en())
+                .field("trace_mode", &self.trace_mode())
                 .field("lpms", &self.lpms())
                 .field("stopf", &self.stopf())
                 .field("sbf", &self.sbf())
@@ -738,91 +895,18 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, lpms: {=u8:?}, stopf: {=bool:?}, sbf: {=bool:?}, cs: {=bool:?}, cds: {=bool:?} }}",
+                "Cr {{ dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_en: {=bool:?}, trace_mode: {:?}, lpms: {:?}, stopf: {=bool:?}, sbf: {=bool:?}, cs: {=bool:?}, cds: {=bool:?} }}",
                 self.dbg_stop(),
                 self.dbg_standby(),
+                self.trace_ioen(),
+                self.trace_en(),
+                self.trace_mode(),
                 self.lpms(),
                 self.stopf(),
                 self.sbf(),
                 self.cs(),
                 self.cds()
             )
-        }
-    }
-    #[doc = "debug device authentication register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct DbgAuthDevice(pub u32);
-    impl DbgAuthDevice {
-        #[doc = "Device specific ID Device specific ID used for RDP regression."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn auth_id(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Device specific ID Device specific ID used for RDP regression."]
-        #[inline(always)]
-        pub const fn set_auth_id(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for DbgAuthDevice {
-        #[inline(always)]
-        fn default() -> DbgAuthDevice {
-            DbgAuthDevice(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for DbgAuthDevice {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("DbgAuthDevice")
-                .field("auth_id", &self.auth_id())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for DbgAuthDevice {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "DbgAuthDevice {{ auth_id: {=u32:?} }}", self.auth_id())
-        }
-    }
-    #[doc = "debug host authentication register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct DbgAuthHost(pub u32);
-    impl DbgAuthHost {
-        #[doc = "Device authentication key The device specific 64-bit authentication key (OEMn key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn auth_key(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Device authentication key The device specific 64-bit authentication key (OEMn key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory."]
-        #[inline(always)]
-        pub const fn set_auth_key(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for DbgAuthHost {
-        #[inline(always)]
-        fn default() -> DbgAuthHost {
-            DbgAuthHost(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for DbgAuthHost {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("DbgAuthHost")
-                .field("auth_key", &self.auth_key())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for DbgAuthHost {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "DbgAuthHost {{ auth_key: {=u32:?} }}", self.auth_key())
         }
     }
     #[doc = "identity code register"]
@@ -1119,13 +1203,13 @@ pub mod regs {
         #[doc = "Register file size"]
         #[must_use]
         #[inline(always)]
-        pub const fn f4kcount(&self) -> u8 {
+        pub const fn size(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
         #[doc = "Register file size"]
         #[inline(always)]
-        pub const fn set_f4kcount(&mut self, val: u8) {
+        pub const fn set_size(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
     }
@@ -1140,7 +1224,7 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pidr4")
                 .field("jep106con", &self.jep106con())
-                .field("f4kcount", &self.f4kcount())
+                .field("size", &self.size())
                 .finish()
         }
     }
@@ -1149,9 +1233,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pidr4 {{ jep106con: {=u8:?}, f4kcount: {=u8:?} }}",
+                "Pidr4 {{ jep106con: {=u8:?}, size: {=u8:?} }}",
                 self.jep106con(),
-                self.f4kcount()
+                self.size()
             )
         }
     }
@@ -1198,26 +1282,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "Bit n identifies whether access port APn is present in device Bit n�=�0: APn absent Bit n�=�1: APn present"]
+        #[doc = "Bit n identifies whether access port APn is present in device Bit n = 0: APn absent Bit n = 1: APn present"]
         #[must_use]
         #[inline(always)]
         pub const fn ap_present(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Bit n identifies whether access port APn is present in device Bit n�=�0: APn absent Bit n�=�1: APn present"]
+        #[doc = "Bit n identifies whether access port APn is present in device Bit n = 0: APn absent Bit n = 1: APn present"]
         #[inline(always)]
         pub const fn set_ap_present(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "Bit n identifies whether access port APn is open (can be accessed via the debug port) or locked (debug access to the APn is blocked, except for access) Bit n�=�0: APn locked (except for access to DBGMCU) Bit n�=�1: APn enabled"]
+        #[doc = "Bit n identifies whether access port APn is open (can be accessed via the debug port) or locked (debug access to the APn is blocked, except for DBGMCU access) Bit n = 0: APn locked (except for access to DBGMCU) Bit n = 1: APn enabled"]
         #[must_use]
         #[inline(always)]
         pub const fn ap_enabled(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Bit n identifies whether access port APn is open (can be accessed via the debug port) or locked (debug access to the APn is blocked, except for access) Bit n�=�0: APn locked (except for access to DBGMCU) Bit n�=�1: APn enabled"]
+        #[doc = "Bit n identifies whether access port APn is open (can be accessed via the debug port) or locked (debug access to the APn is blocked, except for DBGMCU access) Bit n = 0: APn locked (except for access to DBGMCU) Bit n = 1: APn enabled"]
         #[inline(always)]
         pub const fn set_ap_enabled(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -1247,6 +1331,84 @@ pub mod regs {
                 self.ap_present(),
                 self.ap_enabled()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lpms {
+        #[doc = "Stop 0 mode"]
+        Stop0 = 0x0,
+        #[doc = "Stop 1 mode"]
+        Stop1 = 0x01,
+        #[doc = "Stop 2 mode (not on STM32WBA5)"]
+        Stop2 = 0x02,
+        _RESERVED_3 = 0x03,
+        #[doc = "Standby mode (10x)"]
+        Standby = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Lpms {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lpms {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lpms {
+        #[inline(always)]
+        fn from(val: u8) -> Lpms {
+            Lpms::from_bits(val)
+        }
+    }
+    impl From<Lpms> for u8 {
+        #[inline(always)]
+        fn from(val: Lpms) -> u8 {
+            Lpms::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum TraceMode {
+        #[doc = "Trace pins assigned for asynchronous mode (TRACESWO)."]
+        Async = 0x0,
+        #[doc = "Trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0)."]
+        Sync1 = 0x01,
+        #[doc = "Trace pins assigned for synchronous mode with a port width of 2 (TRACECK, TRACED0-1)."]
+        Sync2 = 0x02,
+        #[doc = "Trace pins assigned for synchronous mode with a port width of 4 (TRACECK, TRACED0-3)."]
+        Sync4 = 0x03,
+    }
+    impl TraceMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> TraceMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for TraceMode {
+        #[inline(always)]
+        fn from(val: u8) -> TraceMode {
+            TraceMode::from_bits(val)
+        }
+    }
+    impl From<TraceMode> for u8 {
+        #[inline(always)]
+        fn from(val: TraceMode) -> u8 {
+            TraceMode::to_bits(val)
         }
     }
 }

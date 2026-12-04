@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccr",
-                description: Some("GFXMMU cache control register."),
+                description: Some("GFXMMU cache control register. Not available on STM32U5Fx/5Gx."),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "bcr",
-                description: Some("GFXMMU buffer 0 configuration register."),
+                description: Some("GFXMMU buffer x configuration register."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lutl",
-                description: Some("GFXMMU LUT entry 0 low."),
+                description: Some("GFXMMU LUT entry x low."),
                 array: Some(Array::Regular(RegularArray { len: 1024, stride: 8 })),
                 byte_offset: 0x1000,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "luth",
-                description: Some("GFXMMU LUT entry 0 high."),
+                description: Some("GFXMMU LUT entry x high."),
                 array: Some(Array::Regular(RegularArray { len: 1024, stride: 8 })),
                 byte_offset: 0x1004,
                 inner: BlockItemInner::Register(Register {
@@ -124,7 +124,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("GFXMMU cache control register."),
+            description: Some("GFXMMU cache control register. Not available on STM32U5Fx/5Gx."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -158,7 +158,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "boie",
                     description: Some(
-                        "Buffer overflow interrupt enable. This bit enables the buffer 0 overflow interrupt.",
+                        "Buffer overflow interrupt enable. This bit enables the buffer x overflow interrupt.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -180,12 +180,12 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("192 Block mode. This bit defines the number of blocks per line."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 1, stride: 0 })),
+                    array: None,
                     enumm: Some("Bm192"),
                 },
                 Field {
                     name: "ce",
-                    description: Some("Cache enable. This bit enables the cache unit."),
+                    description: Some("Cache enable. This bit enables the cache unit. Not available on STM32U5Fx/5Gx."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -193,7 +193,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cl",
-                    description: Some("Cache lock. This bit lock the cache onto the buffer defined in the CLB field."),
+                    description: Some(
+                        "Cache lock. This bit lock the cache onto the buffer defined in the CLB field. Not available on STM32U5Fx/5Gx.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -201,7 +203,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "clb",
-                    description: Some("Cache lock buffer. This field select the buffer on which the cache is locked."),
+                    description: Some(
+                        "Cache lock buffer. This field select the buffer on which the cache is locked. Not available on STM32U5Fx/5Gx.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 2,
                     array: None,
@@ -210,7 +214,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fc",
                     description: Some(
-                        "Force caching. This bit force the caching into the cache regardless of the MPU attributes.  The cache must be enable (CE bit set).",
+                        "Force caching. This bit force the caching into the cache regardless of the MPU attributes.  The cache must be enable (CE bit set). Not available on STM32U5Fx/5Gx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -219,7 +223,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pd",
-                    description: Some("Prefetch disable. This bit disables the prefetch of the cache."),
+                    description: Some(
+                        "Prefetch disable. This bit disables the prefetch of the cache. Not available on STM32U5Fx/5Gx.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -228,7 +234,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "oc",
                     description: Some(
-                        "Outter cachability. This bit configure the cachability of an access generated by the GFXMMU cache.",
+                        "Outter cachability. This bit configure the cachability of an access generated by the GFXMMU cache. Not available on STM32U5Fx/5Gx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -238,12 +244,30 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ob",
                     description: Some(
-                        "Outter bufferability. This bit configure the bufferability of an access generated by the GFXMMU cache.",
+                        "Outter bufferability. This bit configure the bufferability of an access generated by the GFXMMU cache. Not available on STM32U5Fx/5Gx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
+                },
+                Field {
+                    name: "ace",
+                    description: Some("Address cache enable. Only available on STM32U5Fx/5Gx."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "aclb",
+                    description: Some(
+                        "Address cache lock buffer. Selects the buffer on which the address cache is locked. Only available on STM32U5Fx/5Gx.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Clb"),
                 },
             ],
         },
@@ -272,7 +296,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cbof",
                     description: Some(
-                        "Clear buffer overflow flag. Writing 1 clears the buffer 0 overflow flag in the GFXMMU_SR register.",
+                        "Clear buffer overflow flag. Writing 1 clears the buffer x overflow flag in the GFXMMU_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -346,7 +370,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bof",
                     description: Some(
-                        "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of the buffer 0. It is cleared by writing 1 to CB0OF.",
+                        "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of buffer x. It is cleared by writing 1 to CBOF.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -373,12 +397,12 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "_192blocksPerLine",
+                    name: "Blocks192",
                     description: Some("192 blocks per line."),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "_256blocksPerLine",
+                    name: "Blocks256",
                     description: Some("256 blocks per line."),
                     value: 0,
                 },
@@ -391,22 +415,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "LockedOnBuffer0",
-                    description: Some("Cache locked on buffer 0."),
+                    description: Some("Locked on buffer 0."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "LockedOnBuffer1",
-                    description: Some("Cache locked on buffer 1."),
+                    description: Some("Locked on buffer 1."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "LockedOnBuffer2",
-                    description: Some("Cache locked on buffer 2."),
+                    description: Some("Locked on buffer 2."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "LockedOnBuffer3",
-                    description: Some("Cache locked on buffer 3."),
+                    description: Some("Locked on buffer 3."),
                     value: 3,
                 },
             ],

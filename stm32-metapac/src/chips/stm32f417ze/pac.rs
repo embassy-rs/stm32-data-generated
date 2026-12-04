@@ -478,9 +478,9 @@ pub mod i2c;
 pub mod iwdg;
 #[path = "../../peripherals/otg_v1.rs"]
 pub mod otg;
-#[path = "../../peripherals/pwr_f4.rs"]
+#[path = "../../peripherals/pwr_f405.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_f4.rs"]
+#[path = "../../peripherals/rcc_f4_f407.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rng_v1.rs"]
 pub mod rng;

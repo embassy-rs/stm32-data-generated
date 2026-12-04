@@ -254,10 +254,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 source: "TIM3_CC4",
             },
             PeripheralTrigger {
-                signal: "ADC_EXT_TRG18",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
                 signal: "ADC_EXT_TRG19",
                 source: "LPTIM2_CH1",
             },
@@ -328,10 +324,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralTrigger {
                 signal: "ADC_JEXT_TRG15",
                 source: "TIM15_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "ADC_JEXT_TRG18",
-                source: "LPTIM1_CH2",
             },
             PeripheralTrigger {
                 signal: "ADC_JEXT_TRG19",
@@ -609,10 +601,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 source: "TIM3_CC4",
             },
             PeripheralTrigger {
-                signal: "ADC_EXT_TRG18",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
                 signal: "ADC_EXT_TRG19",
                 source: "LPTIM2_CH1",
             },
@@ -685,10 +673,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 source: "TIM15_TRGO",
             },
             PeripheralTrigger {
-                signal: "ADC_JEXT_TRG18",
-                source: "LPTIM1_CH2",
-            },
-            PeripheralTrigger {
                 signal: "ADC_JEXT_TRG19",
                 source: "LPTIM2_CH2",
             },
@@ -706,26 +690,31 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "ADF1",
         address: 0x4002f000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "adf",
+            version: "v1",
+            block: "ADF",
+            ir: &adf::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK1",
             kernel_clock: Mux(PeripheralRccMux {
                 clock: None,
                 register: Some("CCIPR1"),
-                field: Some("ADFSEL"),
+                field: Some("ADF1SEL"),
                 prescaler: None,
             }),
             enable: Some(PeripheralRccRegister {
                 register: "AHB1ENR",
-                field: "ADFEN",
+                field: "ADF1EN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "AHB1RSTR",
-                field: "ADFRST",
+                field: "ADF1RST",
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB1LPENR",
-                field: "ADFLPEN",
+                field: "ADF1LPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -1091,7 +1080,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x5c001000,
         registers: Some(PeripheralRegisters {
             kind: "dbgmcu",
-            version: "h7",
+            version: "h7rs",
             block: "DBGMCU",
             ir: &dbgmcu::REGISTERS,
         }),
@@ -1257,36 +1246,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 af: Some(13),
             },
             PeripheralPin {
-                pin: "PD10",
-                signal: "D4",
-                af: Some(5),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "D6",
-                af: Some(5),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "D12",
-                af: Some(13),
-            },
-            PeripheralPin {
-                pin: "PD13",
-                signal: "D13",
-                af: Some(13),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "D7",
-                af: Some(5),
-            },
-            PeripheralPin {
-                pin: "PD15",
-                signal: "D9",
-                af: Some(5),
-            },
-            PeripheralPin {
                 pin: "PD2",
                 signal: "D11",
                 af: Some(13),
@@ -1385,6 +1344,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 pin: "PF8",
                 signal: "PIXCLK",
                 af: Some(4),
+            },
+            PeripheralPin {
+                pin: "PG3",
+                signal: "HSYNC",
+                af: Some(5),
             },
         ],
         dma_channels: &[],
@@ -1491,15 +1455,15 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Clock("PCLK4"),
             enable: Some(PeripheralRccRegister {
                 register: "APB4ENR",
-                field: "TMPSENSEN",
+                field: "DTSEN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "APB4RSTR",
-                field: "TMPSENSRST",
+                field: "DTSRST",
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB4LPENR",
-                field: "TMPSENSLPEN",
+                field: "DTSLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -1720,6 +1684,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PF5",
                 signal: "RXD2",
+                af: Some(11),
+            },
+            PeripheralPin {
+                pin: "PG3",
+                signal: "PPS_OUT",
                 af: Some(11),
             },
         ],
@@ -2380,36 +2349,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 af: Some(12),
             },
             PeripheralPin {
-                pin: "PD10",
-                signal: "CLK",
-                af: Some(12),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "D16",
-                af: Some(12),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "NE1",
-                af: Some(12),
-            },
-            PeripheralPin {
-                pin: "PD13",
-                signal: "INT",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "D17",
-                af: Some(12),
-            },
-            PeripheralPin {
-                pin: "PD15",
-                signal: "D18",
-                af: Some(12),
-            },
-            PeripheralPin {
                 pin: "PD3",
                 signal: "NWAIT",
                 af: Some(12),
@@ -2452,11 +2391,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PD8",
                 signal: "NBL0",
-                af: Some(12),
-            },
-            PeripheralPin {
-                pin: "PD9",
-                signal: "SDCLK",
                 af: Some(12),
             },
             PeripheralPin {
@@ -2669,6 +2603,111 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 signal: "A21",
                 af: Some(12),
             },
+            PeripheralPin {
+                pin: "PG3",
+                signal: "D21",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN0",
+                signal: "NE4",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN1",
+                signal: "NBL0",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN10",
+                signal: "D6",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN10",
+                signal: "DA6",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN11",
+                signal: "D7",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN11",
+                signal: "DA7",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN2",
+                signal: "D0",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN2",
+                signal: "DA0",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN3",
+                signal: "D1",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN3",
+                signal: "DA1",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN4",
+                signal: "D2",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN4",
+                signal: "DA2",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN5",
+                signal: "D3",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN5",
+                signal: "DA3",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN6",
+                signal: "SDCLK",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN7",
+                signal: "CLK",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN8",
+                signal: "D4",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN8",
+                signal: "DA4",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN9",
+                signal: "D5",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PN9",
+                signal: "DA5",
+                af: Some(12),
+            },
         ],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2682,7 +2721,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "GFXMMU",
         address: 0x52010000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "gfxmmu",
+            version: "n6",
+            block: "GFXMMU",
+            ir: &gfxmmu::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK5",
             kernel_clock: Clock("HCLK5"),
@@ -3452,6 +3496,59 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         afio: None,
     },
     Peripheral {
+        name: "GPU2D",
+        address: 0x52014000,
+        registers: Some(PeripheralRegisters {
+            kind: "gpu2d",
+            version: "v1",
+            block: "GPU2D",
+            ir: &gpu2d::REGISTERS,
+        }),
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK5",
+            kernel_clock: Clock("HCLK5"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB5ENR",
+                field: "GPU2DEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "AHB5RSTR",
+                field: "GPU2DRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB5LPENR",
+                field: "GPU2DLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
+        pins: &[],
+        dma_channels: &[],
+        dma_memory_regions: None,
+        triggers: &[],
+        interrupts: &[
+            PeripheralInterrupt {
+                signal: "ER",
+                interrupt: "GPU2D_ER",
+            },
+            PeripheralInterrupt {
+                signal: "GLOBAL",
+                interrupt: "GPU2D",
+            },
+        ],
+        afio: None,
+    },
+    Peripheral {
         name: "HASH",
         address: 0x48020400,
         registers: Some(PeripheralRegisters {
@@ -4108,114 +4205,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         afio: None,
     },
     Peripheral {
-        name: "LPTIM1",
-        address: 0x40002400,
-        registers: Some(PeripheralRegisters {
-            kind: "lptim",
-            version: "v1b_h7",
-            block: "LPTIM",
-            ir: &lptim::REGISTERS,
-        }),
-        rcc: Some(PeripheralRcc {
-            bus_clock: "PCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("CCIPR2"),
-                field: Some("LPTIM1SEL"),
-                prescaler: None,
-            }),
-            enable: Some(PeripheralRccRegister {
-                register: "APB1ENR1",
-                field: "LPTIM1EN",
-            }),
-            reset: Some(PeripheralRccRegister {
-                register: "APB1RSTR1",
-                field: "LPTIM1RST",
-            }),
-            stop_enable: Some(PeripheralRccRegister {
-                register: "APB1LPENR1",
-                field: "LPTIM1LPEN",
-            }),
-            autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: true,
-                wake_exti: None,
-            },
-        }),
-        pins: &[
-            PeripheralPin {
-                pin: "PD12",
-                signal: "IN1",
-                af: Some(1),
-            },
-            PeripheralPin {
-                pin: "PD13",
-                signal: "CH1",
-                af: Some(1),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "CH2",
-                af: Some(1),
-            },
-            PeripheralPin {
-                pin: "PE0",
-                signal: "ETR",
-                af: Some(1),
-            },
-            PeripheralPin {
-                pin: "PE1",
-                signal: "IN2",
-                af: Some(1),
-            },
-        ],
-        dma_channels: &[
-            PeripheralDmaChannel {
-                signal: "IC1",
-                channel: None,
-                dmamux: None,
-                remap: &[],
-                dma: Some("GPDMA1"),
-                request: Some(89),
-            },
-            PeripheralDmaChannel {
-                signal: "IC2",
-                channel: None,
-                dmamux: None,
-                remap: &[],
-                dma: Some("GPDMA1"),
-                request: Some(90),
-            },
-            PeripheralDmaChannel {
-                signal: "UE",
-                channel: None,
-                dmamux: None,
-                remap: &[],
-                dma: Some("GPDMA1"),
-                request: Some(91),
-            },
-        ],
-        dma_memory_regions: None,
-        triggers: &[],
-        interrupts: &[PeripheralInterrupt {
-            signal: "GLOBAL",
-            interrupt: "LPTIM1",
-        }],
-        afio: None,
-    },
-    Peripheral {
         name: "LPTIM2",
         address: 0x58002400,
         registers: Some(PeripheralRegisters {
             kind: "lptim",
-            version: "v1b_h7",
+            version: "v2a",
             block: "LPTIM",
             ir: &lptim::REGISTERS,
         }),
@@ -4276,21 +4270,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PB14",
                 signal: "CH2",
-                af: Some(3),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "IN2",
-                af: Some(3),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "IN1",
-                af: Some(3),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "CH1",
                 af: Some(3),
             },
             PeripheralPin {
@@ -4367,7 +4346,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58002800,
         registers: Some(PeripheralRegisters {
             kind: "lptim",
-            version: "v1b_h7",
+            version: "v2a",
             block: "LPTIM",
             ir: &lptim::REGISTERS,
         }),
@@ -4470,7 +4449,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58002c00,
         registers: Some(PeripheralRegisters {
             kind: "lptim",
-            version: "v1b_h7",
+            version: "v2a",
             block: "LPTIM",
             ir: &lptim::REGISTERS,
         }),
@@ -4538,7 +4517,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x58003000,
         registers: Some(PeripheralRegisters {
             kind: "lptim",
-            version: "v1b_h7",
+            version: "v2a",
             block: "LPTIM",
             ir: &lptim::REGISTERS,
         }),
@@ -4576,11 +4555,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         }),
         pins: &[
-            PeripheralPin {
-                pin: "PD15",
-                signal: "OUT",
-                af: Some(3),
-            },
             PeripheralPin {
                 pin: "PE2",
                 signal: "IN1",
@@ -4704,6 +4678,260 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             signal: "GLOBAL",
             interrupt: "LPUART1",
         }],
+        afio: None,
+    },
+    Peripheral {
+        name: "LTDC",
+        address: 0x50001000,
+        registers: Some(PeripheralRegisters {
+            kind: "ltdc",
+            version: "v1",
+            block: "LTDC",
+            ir: &ltdc::REGISTERS,
+        }),
+        rcc: Some(PeripheralRcc {
+            bus_clock: "PCLK5",
+            kernel_clock: Clock("PLL3_R"),
+            enable: Some(PeripheralRccRegister {
+                register: "APB5ENR",
+                field: "LTDCEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "APB5RSTR",
+                field: "LTDCRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "APB5LPENR",
+                field: "LTDCLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
+        pins: &[
+            PeripheralPin {
+                pin: "PA0",
+                signal: "G3",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA1",
+                signal: "G2",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA10",
+                signal: "B4",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PA11",
+                signal: "B3",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA12",
+                signal: "B2",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA15",
+                signal: "R5",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA2",
+                signal: "B7",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA3",
+                signal: "DE",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA4",
+                signal: "R3",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PA5",
+                signal: "CLK",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PA6",
+                signal: "B7",
+                af: Some(12),
+            },
+            PeripheralPin {
+                pin: "PA6",
+                signal: "HSYNC",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PA7",
+                signal: "B1",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA7",
+                signal: "R4",
+                af: Some(10),
+            },
+            PeripheralPin {
+                pin: "PA8",
+                signal: "B6",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PA9",
+                signal: "B5",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PB0",
+                signal: "VSYNC",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PB1",
+                signal: "G2",
+                af: Some(10),
+            },
+            PeripheralPin {
+                pin: "PB10",
+                signal: "G7",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PB11",
+                signal: "G6",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PB12",
+                signal: "G5",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PB13",
+                signal: "G4",
+                af: Some(10),
+            },
+            PeripheralPin {
+                pin: "PB14",
+                signal: "DE",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PB15",
+                signal: "G7",
+                af: Some(10),
+            },
+            PeripheralPin {
+                pin: "PB2",
+                signal: "B2",
+                af: Some(10),
+            },
+            PeripheralPin {
+                pin: "PB3",
+                signal: "R4",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PB4",
+                signal: "R3",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PB5",
+                signal: "R2",
+                af: Some(10),
+            },
+            PeripheralPin {
+                pin: "PD3",
+                signal: "B1",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PD8",
+                signal: "R0",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PE11",
+                signal: "VSYNC",
+                af: Some(11),
+            },
+            PeripheralPin {
+                pin: "PF0",
+                signal: "R2",
+                af: Some(11),
+            },
+            PeripheralPin {
+                pin: "PF10",
+                signal: "R1",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PF11",
+                signal: "B0",
+                af: Some(14),
+            },
+            PeripheralPin {
+                pin: "PF7",
+                signal: "G0",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PF8",
+                signal: "G1",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PF9",
+                signal: "R0",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PG0",
+                signal: "R7",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PG1",
+                signal: "R6",
+                af: Some(13),
+            },
+            PeripheralPin {
+                pin: "PG2",
+                signal: "HSYNC",
+                af: Some(13),
+            },
+        ],
+        dma_channels: &[],
+        dma_memory_regions: None,
+        triggers: &[],
+        interrupts: &[
+            PeripheralInterrupt {
+                signal: "ER",
+                interrupt: "LTDC_ER",
+            },
+            PeripheralInterrupt {
+                signal: "LO",
+                interrupt: "LTDC",
+            },
+        ],
         afio: None,
     },
     Peripheral {
@@ -4877,7 +5105,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x48000400,
         registers: Some(PeripheralRegisters {
             kind: "pssi",
-            version: "v1_h7rs",
+            version: "v2",
             block: "PSSI",
             ir: &pssi::REGISTERS,
         }),
@@ -5036,36 +5264,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 af: Some(6),
             },
             PeripheralPin {
-                pin: "PD10",
-                signal: "D4",
-                af: Some(8),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "D6",
-                af: Some(8),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "D12",
-                af: Some(9),
-            },
-            PeripheralPin {
-                pin: "PD13",
-                signal: "D13",
-                af: Some(9),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "D7",
-                af: Some(9),
-            },
-            PeripheralPin {
-                pin: "PD15",
-                signal: "D9",
-                af: Some(9),
-            },
-            PeripheralPin {
                 pin: "PD2",
                 signal: "D11",
                 af: Some(6),
@@ -5164,6 +5362,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 pin: "PF8",
                 signal: "PDCK",
                 af: Some(8),
+            },
+            PeripheralPin {
+                pin: "PG3",
+                signal: "DE",
+                af: Some(9),
             },
         ],
         dma_channels: &[PeripheralDmaChannel {
@@ -5434,7 +5637,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "SAES",
         address: 0x48021000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "saes",
+            version: "n6",
+            block: "SAES",
+            ir: &saes::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK3",
             kernel_clock: Clock("HCLK3"),
@@ -5495,7 +5703,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42005800,
         registers: Some(PeripheralRegisters {
             kind: "sai",
-            version: "v4_4pdm",
+            version: "v4_2pdm",
             block: "SAI",
             ir: &sai::REGISTERS,
         }),
@@ -5676,7 +5884,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42005c00,
         registers: Some(PeripheralRegisters {
             kind: "sai",
-            version: "v4_4pdm",
+            version: "v4_2pdm",
             block: "SAI",
             ir: &sai::REGISTERS,
         }),
@@ -5737,21 +5945,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PC0",
                 signal: "FS_B",
-                af: Some(8),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "SD_A",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "FS_A",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PD13",
-                signal: "SCK_A",
                 af: Some(8),
             },
             PeripheralPin {
@@ -5832,7 +6025,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x52007000,
         registers: Some(PeripheralRegisters {
             kind: "sdmmc",
-            version: "v2",
+            version: "v3_u5",
             block: "SDMMC",
             ir: &sdmmc::REGISTERS,
         }),
@@ -5960,7 +6153,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x48002400,
         registers: Some(PeripheralRegisters {
             kind: "sdmmc",
-            version: "v2",
+            version: "v3_u5",
             block: "SDMMC",
             ir: &sdmmc::REGISTERS,
         }),
@@ -6300,11 +6493,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 pin: "PC4",
                 signal: "I2S_MCK",
                 af: Some(5),
-            },
-            PeripheralPin {
-                pin: "PD10",
-                signal: "RDY",
-                af: Some(10),
             },
             PeripheralPin {
                 pin: "PD7",
@@ -6798,11 +6986,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 af: Some(6),
             },
             PeripheralPin {
-                pin: "PD10",
-                signal: "RDY",
-                af: Some(6),
-            },
-            PeripheralPin {
                 pin: "PE11",
                 signal: "NSS",
                 af: Some(5),
@@ -6930,11 +7113,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         pins: &[
             PeripheralPin {
                 pin: "PA3",
-                signal: "RDY",
-                af: Some(9),
-            },
-            PeripheralPin {
-                pin: "PD10",
                 signal: "RDY",
                 af: Some(9),
             },
@@ -7276,16 +7454,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 af: None,
             },
             PeripheralPin {
-                pin: "PD10",
-                signal: "IN8",
-                af: None,
-            },
-            PeripheralPin {
-                pin: "PD10",
-                signal: "OUT7",
-                af: None,
-            },
-            PeripheralPin {
                 pin: "PD4",
                 signal: "IN6",
                 af: None,
@@ -7340,7 +7508,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42000000,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_ADV",
             ir: &timer::REGISTERS,
         }),
@@ -7461,16 +7629,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             PeripheralPin {
                 pin: "PC3",
                 signal: "CH2",
-                af: Some(1),
-            },
-            PeripheralPin {
-                pin: "PD10",
-                signal: "CH4",
-                af: Some(1),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "ETR",
                 af: Some(1),
             },
             PeripheralPin {
@@ -7638,7 +7796,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40001800,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_2CH",
             ir: &timer::REGISTERS,
         }),
@@ -7726,7 +7884,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40001c00,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_1CH",
             ir: &timer::REGISTERS,
         }),
@@ -7814,7 +7972,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40002000,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_1CH",
             ir: &timer::REGISTERS,
         }),
@@ -7902,7 +8060,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42004000,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_2CH_CMP",
             ir: &timer::REGISTERS,
         }),
@@ -8071,7 +8229,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42004400,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_1CH_CMP",
             ir: &timer::REGISTERS,
         }),
@@ -8204,7 +8362,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42004800,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_1CH_CMP",
             ir: &timer::REGISTERS,
         }),
@@ -8332,7 +8490,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40000000,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_GP32",
             ir: &timer::REGISTERS,
         }),
@@ -8514,7 +8672,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40000400,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_GP32",
             ir: &timer::REGISTERS,
         }),
@@ -8696,7 +8854,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40000800,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_GP32",
             ir: &timer::REGISTERS,
         }),
@@ -8746,26 +8904,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
             PeripheralPin {
                 pin: "PB9",
-                signal: "CH4",
-                af: Some(2),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "CH1",
-                af: Some(2),
-            },
-            PeripheralPin {
-                pin: "PD13",
-                signal: "CH2",
-                af: Some(2),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "CH3",
-                af: Some(2),
-            },
-            PeripheralPin {
-                pin: "PD15",
                 signal: "CH4",
                 af: Some(2),
             },
@@ -8868,7 +9006,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40000c00,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_GP32",
             ir: &timer::REGISTERS,
         }),
@@ -9020,7 +9158,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40001000,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_BASIC",
             ir: &timer::REGISTERS,
         }),
@@ -9104,7 +9242,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40001400,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_BASIC",
             ir: &timer::REGISTERS,
         }),
@@ -9188,7 +9326,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x42004c00,
         registers: Some(PeripheralRegisters {
             kind: "timer",
-            version: "v3",
+            version: "v2",
             block: "TIM_2CH",
             ir: &timer::REGISTERS,
         }),
@@ -9740,16 +9878,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 signal: "CTS",
                 af: Some(7),
             },
-            PeripheralPin {
-                pin: "PM8",
-                signal: "RX",
-                af: Some(7),
-            },
-            PeripheralPin {
-                pin: "PM9",
-                signal: "TX",
-                af: Some(7),
-            },
         ],
         dma_channels: &[
             PeripheralDmaChannel {
@@ -9837,21 +9965,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[
             PeripheralPin {
-                pin: "PD14",
-                signal: "CTS",
-                af: Some(8),
-            },
-            PeripheralPin {
-                pin: "PD15",
-                signal: "DE",
-                af: Some(8),
-            },
-            PeripheralPin {
-                pin: "PD15",
-                signal: "RTS",
-                af: Some(8),
-            },
-            PeripheralPin {
                 pin: "PE0",
                 signal: "RX",
                 af: Some(8),
@@ -9885,111 +9998,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "UART8",
-        }],
-        afio: None,
-    },
-    Peripheral {
-        name: "UCPD1",
-        address: 0x4000ec00,
-        registers: Some(PeripheralRegisters {
-            kind: "ucpd",
-            version: "v1",
-            block: "UCPD",
-            ir: &ucpd::REGISTERS,
-        }),
-        rcc: Some(PeripheralRcc {
-            bus_clock: "PCLK1",
-            kernel_clock: Clock("PCLK1"),
-            enable: Some(PeripheralRccRegister {
-                register: "APB1ENR2",
-                field: "UCPDEN",
-            }),
-            reset: Some(PeripheralRccRegister {
-                register: "APB1RSTR2",
-                field: "UCPDRST",
-            }),
-            stop_enable: Some(PeripheralRccRegister {
-                register: "APB1LPENR2",
-                field: "UCPDLPEN",
-            }),
-            autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
-        }),
-        pins: &[
-            PeripheralPin {
-                pin: "PD13",
-                signal: "FRSTX2",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PD14",
-                signal: "FRSTX1",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PD15",
-                signal: "FRSTX2",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PF5",
-                signal: "FRSTX1",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PM0",
-                signal: "CC1",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PM1",
-                signal: "CC2",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PM2",
-                signal: "DBCC1",
-                af: Some(6),
-            },
-            PeripheralPin {
-                pin: "PM3",
-                signal: "DBCC2",
-                af: Some(6),
-            },
-        ],
-        dma_channels: &[
-            PeripheralDmaChannel {
-                signal: "TX",
-                channel: None,
-                dmamux: None,
-                remap: &[],
-                dma: Some("GPDMA1"),
-                request: Some(98),
-            },
-            PeripheralDmaChannel {
-                signal: "RX",
-                channel: None,
-                dmamux: None,
-                remap: &[],
-                dma: Some("GPDMA1"),
-                request: Some(99),
-            },
-        ],
-        dma_memory_regions: None,
-        triggers: &[],
-        interrupts: &[PeripheralInterrupt {
-            signal: "GLOBAL",
-            interrupt: "UCPD1",
         }],
         afio: None,
     },
@@ -10384,38 +10392,8 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 af: Some(7),
             },
             PeripheralPin {
-                pin: "PD10",
-                signal: "CK",
-                af: Some(7),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "CTS",
-                af: Some(7),
-            },
-            PeripheralPin {
-                pin: "PD11",
-                signal: "NSS",
-                af: Some(7),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "DE",
-                af: Some(7),
-            },
-            PeripheralPin {
-                pin: "PD12",
-                signal: "RTS",
-                af: Some(7),
-            },
-            PeripheralPin {
                 pin: "PD8",
                 signal: "TX",
-                af: Some(7),
-            },
-            PeripheralPin {
-                pin: "PD9",
-                signal: "RX",
                 af: Some(7),
             },
         ],
@@ -10538,33 +10516,28 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         afio: None,
     },
     Peripheral {
-        name: "USB_OTG_HS",
-        address: 0x40040000,
+        name: "VREFBUF",
+        address: 0x58003c00,
         registers: Some(PeripheralRegisters {
-            kind: "otg",
-            version: "v1",
-            block: "OTG",
-            ir: &otg::REGISTERS,
+            kind: "vrefbuf",
+            version: "v2a2",
+            block: "VREFBUF",
+            ir: &vrefbuf::REGISTERS,
         }),
         rcc: Some(PeripheralRcc {
-            bus_clock: "HCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("CCIPR1"),
-                field: Some("USBPHYCSEL"),
-                prescaler: None,
-            }),
+            bus_clock: "PCLK4",
+            kernel_clock: Clock("PCLK4"),
             enable: Some(PeripheralRccRegister {
-                register: "AHB1ENR",
-                field: "USB_OTG_HSEN",
+                register: "APB4ENR",
+                field: "VREFEN",
             }),
             reset: Some(PeripheralRccRegister {
-                register: "AHB1RSTR",
-                field: "USB_OTG_HSRST",
+                register: "APB4RSTR",
+                field: "VREFRST",
             }),
             stop_enable: Some(PeripheralRccRegister {
-                register: "AHB1LPENR",
-                field: "USB_OTG_HSLPEN",
+                register: "APB4LPENR",
+                field: "VREFLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -10579,70 +10552,6 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 wake_exti: None,
             },
         }),
-        pins: &[
-            PeripheralPin {
-                pin: "PA4",
-                signal: "SOF",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PM5",
-                signal: "DM",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PM6",
-                signal: "DP",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PM8",
-                signal: "VBUS",
-                af: Some(10),
-            },
-            PeripheralPin {
-                pin: "PM9",
-                signal: "ID",
-                af: Some(10),
-            },
-        ],
-        dma_channels: &[],
-        dma_memory_regions: None,
-        triggers: &[],
-        interrupts: &[
-            PeripheralInterrupt {
-                signal: "EP1_IN",
-                interrupt: "OTG_HS",
-            },
-            PeripheralInterrupt {
-                signal: "EP1_OUT",
-                interrupt: "OTG_HS",
-            },
-            PeripheralInterrupt {
-                signal: "GLOBAL",
-                interrupt: "OTG_HS",
-            },
-            PeripheralInterrupt {
-                signal: "OTG",
-                interrupt: "OTG_HS",
-            },
-            PeripheralInterrupt {
-                signal: "WKUP",
-                interrupt: "OTG_HS",
-            },
-        ],
-        afio: None,
-    },
-    Peripheral {
-        name: "VREFBUF",
-        address: 0x58003c00,
-        registers: Some(PeripheralRegisters {
-            kind: "vrefbuf",
-            version: "v2a1",
-            block: "VREFBUF",
-            ir: &vrefbuf::REGISTERS,
-        }),
-        rcc: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -10777,6 +10686,65 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         afio: None,
     },
     Peripheral {
+        name: "XSPI2",
+        address: 0x5200a000,
+        registers: Some(PeripheralRegisters {
+            kind: "xspi",
+            version: "v1",
+            block: "XSPI",
+            ir: &xspi::REGISTERS,
+        }),
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK5",
+            kernel_clock: Mux(PeripheralRccMux {
+                clock: None,
+                register: Some("CCIPR1"),
+                field: Some("XSPI2SEL"),
+                prescaler: None,
+            }),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB5ENR",
+                field: "XSPI2EN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "AHB5RSTR",
+                field: "XSPI2RST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB5LPENR",
+                field: "XSPI2LPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
+        pins: &[],
+        dma_channels: &[PeripheralDmaChannel {
+            signal: "RX",
+            channel: None,
+            dmamux: None,
+            remap: &[],
+            dma: Some("HPDMA1"),
+            request: Some(3),
+        }],
+        dma_memory_regions: None,
+        triggers: &[],
+        interrupts: &[PeripheralInterrupt {
+            signal: "GLOBAL",
+            interrupt: "XSPI2",
+        }],
+        afio: None,
+    },
+    Peripheral {
         name: "XSPIM",
         address: 0x5200b400,
         registers: Some(PeripheralRegisters {
@@ -10785,8 +10753,95 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "XSPIM",
             ir: &xspim::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK5",
+            kernel_clock: Clock("HCLK5"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB5ENR",
+                field: "XSPIMEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "AHB5RSTR",
+                field: "XSPIMRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB5LPENR",
+                field: "XSPIMLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[
+            PeripheralPin {
+                pin: "PN0",
+                signal: "P2_DQS0",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN1",
+                signal: "P2_NCS1",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN10",
+                signal: "P2_IO6",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN11",
+                signal: "P2_IO7",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN2",
+                signal: "P2_IO0",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN3",
+                signal: "P2_IO1",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN4",
+                signal: "P2_IO2",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN5",
+                signal: "P2_IO3",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN6",
+                signal: "P2_CLK",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN7",
+                signal: "P2_NCLK",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN8",
+                signal: "P2_IO4",
+                af: Some(9),
+            },
+            PeripheralPin {
+                pin: "PN9",
+                signal: "P2_IO5",
+                af: Some(9),
+            },
             PeripheralPin {
                 pin: "PO0",
                 signal: "P1_NCS1",
@@ -11212,6 +11267,14 @@ pub(crate) static INTERRUPTS: &[Interrupt] = &[
         number: 95,
     },
     Interrupt {
+        name: "LTDC",
+        number: 96,
+    },
+    Interrupt {
+        name: "LTDC_ER",
+        number: 97,
+    },
+    Interrupt {
         name: "DMA2D",
         number: 98,
     },
@@ -11406,6 +11469,18 @@ pub(crate) static INTERRUPTS: &[Interrupt] = &[
     Interrupt {
         name: "HPDMA1_CHANNEL15",
         number: 148,
+    },
+    Interrupt {
+        name: "GPU2D",
+        number: 149,
+    },
+    Interrupt {
+        name: "GPU2D_ER",
+        number: 150,
+    },
+    Interrupt {
+        name: "ICACHE",
+        number: 151,
     },
     Interrupt {
         name: "FDCAN1_IT0",
@@ -11740,13 +11815,6 @@ pub(crate) static PINS: &[Pin] = &[
     Pin { name: "PD6" },
     Pin { name: "PD7" },
     Pin { name: "PD8" },
-    Pin { name: "PD9" },
-    Pin { name: "PD10" },
-    Pin { name: "PD11" },
-    Pin { name: "PD12" },
-    Pin { name: "PD13" },
-    Pin { name: "PD14" },
-    Pin { name: "PD15" },
     Pin { name: "PE0" },
     Pin { name: "PE1" },
     Pin { name: "PE2" },
@@ -11778,20 +11846,27 @@ pub(crate) static PINS: &[Pin] = &[
     Pin { name: "PF12" },
     Pin { name: "PF13" },
     Pin { name: "PG0" },
+    Pin { name: "PG1" },
+    Pin { name: "PG2" },
+    Pin { name: "PG3" },
     Pin { name: "PH0" },
     Pin { name: "PH1" },
-    Pin { name: "PM0" },
-    Pin { name: "PM1" },
-    Pin { name: "PM2" },
-    Pin { name: "PM3" },
-    Pin { name: "PM5" },
-    Pin { name: "PM6" },
-    Pin { name: "PM8" },
-    Pin { name: "PM9" },
     Pin { name: "PM11" },
     Pin { name: "PM12" },
     Pin { name: "PM13" },
     Pin { name: "PM14" },
+    Pin { name: "PN0" },
+    Pin { name: "PN1" },
+    Pin { name: "PN2" },
+    Pin { name: "PN3" },
+    Pin { name: "PN4" },
+    Pin { name: "PN5" },
+    Pin { name: "PN6" },
+    Pin { name: "PN7" },
+    Pin { name: "PN8" },
+    Pin { name: "PN9" },
+    Pin { name: "PN10" },
+    Pin { name: "PN11" },
     Pin { name: "PO0" },
     Pin { name: "PO1" },
     Pin { name: "PO2" },
@@ -11810,6 +11885,8 @@ pub(crate) static PINS: &[Pin] = &[
 pub mod adc;
 #[path = "../registers/adccommon_v3.rs"]
 pub mod adccommon;
+#[path = "../registers/adf_v1.rs"]
+pub mod adf;
 #[path = "../registers/can_fdcan_v1.rs"]
 pub mod can;
 #[path = "../registers/cec_v2.rs"]
@@ -11822,7 +11899,7 @@ pub mod crc;
 pub mod crs;
 #[path = "../registers/cryp_v4.rs"]
 pub mod cryp;
-#[path = "../registers/dbgmcu_h7.rs"]
+#[path = "../registers/dbgmcu_h7rs.rs"]
 pub mod dbgmcu;
 #[path = "../registers/dlyb_v1.rs"]
 pub mod dlyb;
@@ -11840,12 +11917,16 @@ pub mod fdcanram;
 pub mod flash;
 #[path = "../registers/fmc_v3x1.rs"]
 pub mod fmc;
+#[path = "../registers/gfxmmu_n6.rs"]
+pub mod gfxmmu;
 #[path = "../registers/gfxtim_v1.rs"]
 pub mod gfxtim;
 #[path = "../registers/gpdma_v1.rs"]
 pub mod gpdma;
 #[path = "../registers/gpio_v2.rs"]
 pub mod gpio;
+#[path = "../registers/gpu2d_v1.rs"]
+pub mod gpu2d;
 #[path = "../registers/hash_v3.rs"]
 pub mod hash;
 #[path = "../registers/i2c_v3.rs"]
@@ -11856,15 +11937,17 @@ pub mod i3c;
 pub mod iwdg;
 #[path = "../registers/jpeg_v1.rs"]
 pub mod jpeg;
-#[path = "../registers/lptim_v1b_h7.rs"]
+#[path = "../registers/lptim_v2a.rs"]
 pub mod lptim;
+#[path = "../registers/ltdc_v1.rs"]
+pub mod ltdc;
 #[path = "../registers/mdios_v1.rs"]
 pub mod mdios;
 #[path = "../registers/otg_v1.rs"]
 pub mod otg;
 #[path = "../registers/pka_v1a.rs"]
 pub mod pka;
-#[path = "../registers/pssi_v1_h7rs.rs"]
+#[path = "../registers/pssi_v2.rs"]
 pub mod pssi;
 #[path = "../registers/pwr_h7rs.rs"]
 pub mod pwr;
@@ -11874,9 +11957,11 @@ pub mod rcc;
 pub mod rng;
 #[path = "../registers/rtc_v3_h7rs.rs"]
 pub mod rtc;
-#[path = "../registers/sai_v4_4pdm.rs"]
+#[path = "../registers/saes_n6.rs"]
+pub mod saes;
+#[path = "../registers/sai_v4_2pdm.rs"]
 pub mod sai;
-#[path = "../registers/sdmmc_v2.rs"]
+#[path = "../registers/sdmmc_v3_u5.rs"]
 pub mod sdmmc;
 #[path = "../registers/spdifrx_h7.rs"]
 pub mod spdifrx;
@@ -11884,17 +11969,15 @@ pub mod spdifrx;
 pub mod spi;
 #[path = "../registers/syscfg_h7rs.rs"]
 pub mod syscfg;
-#[path = "../registers/timer_v3.rs"]
+#[path = "../registers/timer_v2.rs"]
 pub mod timer;
 #[path = "../registers/tscal_v1.rs"]
 pub mod tscal;
-#[path = "../registers/ucpd_v1.rs"]
-pub mod ucpd;
 #[path = "../registers/uid_v1.rs"]
 pub mod uid;
 #[path = "../registers/usart_v4.rs"]
 pub mod usart;
-#[path = "../registers/vrefbuf_v2a1.rs"]
+#[path = "../registers/vrefbuf_v2a2.rs"]
 pub mod vrefbuf;
 #[path = "../registers/vrefintcal_v1.rs"]
 pub mod vrefintcal;

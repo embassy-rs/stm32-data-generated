@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Hardware semaphore."]
+#[doc = "Hardware semaphore (HSEM)."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Hsem {
     ptr: *mut u8,
@@ -19,7 +19,7 @@ impl Hsem {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "HSEM register HSEM_R%s HSEM_R31."]
+    #[doc = "HSEM semaphore register."]
     #[inline(always)]
     pub const fn r(self, n: usize) -> crate::common::Reg<regs::R, crate::common::RW> {
         assert!(n < 16usize);
@@ -60,7 +60,7 @@ impl Hsem {
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
     }
-    #[doc = "HSEM Interrupt clear register."]
+    #[doc = "HSEM clear semaphore key register."]
     #[inline(always)]
     pub const fn keyr(self) -> crate::common::Reg<regs::Keyr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0144usize) as _) }
@@ -72,14 +72,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "COREID."]
+        #[doc = "Core ID of semaphores to be cleared."]
         #[must_use]
         #[inline(always)]
         pub const fn coreid(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "COREID."]
+        #[doc = "Core ID of semaphores to be cleared."]
         #[inline(always)]
         pub const fn set_coreid(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
@@ -123,7 +123,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Icr(pub u32);
     impl Icr {
-        #[doc = "Interrupt semaphore x clear bit."]
+        #[doc = "Interrupt semaphore n clear bit."]
         #[must_use]
         #[inline(always)]
         pub const fn isc(&self, n: usize) -> bool {
@@ -132,7 +132,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt semaphore x clear bit."]
+        #[doc = "Interrupt semaphore n clear bit."]
         #[inline(always)]
         pub const fn set_isc(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -199,7 +199,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier(pub u32);
     impl Ier {
-        #[doc = "Interrupt semaphore x enable bit."]
+        #[doc = "Interrupt semaphore n enable bit."]
         #[must_use]
         #[inline(always)]
         pub const fn ise(&self, n: usize) -> bool {
@@ -208,7 +208,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt semaphore x enable bit."]
+        #[doc = "Interrupt semaphore n enable bit."]
         #[inline(always)]
         pub const fn set_ise(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -275,7 +275,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr(pub u32);
     impl Isr {
-        #[doc = "Interrupt semaphore x status bit before enable (mask)."]
+        #[doc = "Interrupt semaphore n status bit before enable (mask)."]
         #[must_use]
         #[inline(always)]
         pub const fn isf(&self, n: usize) -> bool {
@@ -284,7 +284,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt semaphore x status bit before enable (mask)."]
+        #[doc = "Interrupt semaphore n status bit before enable (mask)."]
         #[inline(always)]
         pub const fn set_isf(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -346,7 +346,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "HSEM Interrupt clear register."]
+    #[doc = "HSEM clear semaphore key register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Keyr(pub u32);
@@ -387,7 +387,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misr(pub u32);
     impl Misr {
-        #[doc = "masked interrupt semaphore x status bit after enable (mask)."]
+        #[doc = "Masked interrupt semaphore n status bit after enable (mask)."]
         #[must_use]
         #[inline(always)]
         pub const fn misf(&self, n: usize) -> bool {
@@ -396,7 +396,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "masked interrupt semaphore x status bit after enable (mask)."]
+        #[doc = "Masked interrupt semaphore n status bit after enable (mask)."]
         #[inline(always)]
         pub const fn set_misf(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -458,7 +458,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "HSEM register HSEM_R%s HSEM_R31."]
+    #[doc = "HSEM semaphore register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct R(pub u32);
@@ -475,14 +475,14 @@ pub mod regs {
         pub const fn set_procid(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "COREID."]
+        #[doc = "Semaphore core ID."]
         #[must_use]
         #[inline(always)]
         pub const fn coreid(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "COREID."]
+        #[doc = "Semaphore core ID."]
         #[inline(always)]
         pub const fn set_coreid(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
@@ -545,14 +545,14 @@ pub mod regs {
         pub const fn set_procid(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "COREID."]
+        #[doc = "Semaphore core ID."]
         #[must_use]
         #[inline(always)]
         pub const fn coreid(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "COREID."]
+        #[doc = "Semaphore core ID."]
         #[inline(always)]
         pub const fn set_coreid(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);

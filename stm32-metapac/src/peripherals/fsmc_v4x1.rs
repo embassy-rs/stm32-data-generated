@@ -41,7 +41,7 @@ impl Fsmc {
     pub const fn pcscntr(self) -> crate::common::Reg<regs::Pcscntr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[inline(always)]
     pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
@@ -521,18 +521,6 @@ pub mod regs {
         pub const fn set_nblset(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
         }
-        #[doc = "FMC controller enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmcen(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FMC controller enable"]
-        #[inline(always)]
-        pub const fn set_fmcen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Bcr1 {
         #[inline(always)]
@@ -561,7 +549,6 @@ pub mod regs {
                 .field("cclken", &self.cclken())
                 .field("wfdis", &self.wfdis())
                 .field("nblset", &self.nblset())
-                .field("fmcen", &self.fmcen())
                 .finish()
         }
     }
@@ -570,7 +557,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, cclken: {=bool:?}, wfdis: {=bool:?}, nblset: {=u8:?}, fmcen: {=bool:?} }}",
+                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, cclken: {=bool:?}, wfdis: {=bool:?}, nblset: {=u8:?} }}",
                 self.mbken(),
                 self.muxen(),
                 self.mtyp(),
@@ -587,8 +574,7 @@ pub mod regs {
                 self.cburstrw(),
                 self.cclken(),
                 self.wfdis(),
-                self.nblset(),
-                self.fmcen()
+                self.nblset()
             )
         }
     }
@@ -964,7 +950,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pcr(pub u32);
@@ -1121,53 +1107,21 @@ pub mod regs {
         pub const fn set_cscount(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "Counter Bank 1 enable"]
+        #[doc = "Counter bank enable. Enables the chip select counter for PSRAM/NOR bank n+1 (index 0 = bank 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cntb1en(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn cntben(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Counter Bank 1 enable"]
+        #[doc = "Counter bank enable. Enables the chip select counter for PSRAM/NOR bank n+1 (index 0 = bank 1)."]
         #[inline(always)]
-        pub const fn set_cntb1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Counter Bank 2 enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cntb2en(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Counter Bank 2 enable"]
-        #[inline(always)]
-        pub const fn set_cntb2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Counter Bank 3 enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cntb3en(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Counter Bank 3 enable"]
-        #[inline(always)]
-        pub const fn set_cntb3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Counter Bank 4 enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cntb4en(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Counter Bank 4 enable"]
-        #[inline(always)]
-        pub const fn set_cntb4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_cntben(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Pcscntr {
@@ -1181,10 +1135,10 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pcscntr")
                 .field("cscount", &self.cscount())
-                .field("cntb1en", &self.cntb1en())
-                .field("cntb2en", &self.cntb2en())
-                .field("cntb3en", &self.cntb3en())
-                .field("cntb4en", &self.cntb4en())
+                .field("cntben[0]", &self.cntben(0usize))
+                .field("cntben[1]", &self.cntben(1usize))
+                .field("cntben[2]", &self.cntben(2usize))
+                .field("cntben[3]", &self.cntben(3usize))
                 .finish()
         }
     }
@@ -1193,12 +1147,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pcscntr {{ cscount: {=u16:?}, cntb1en: {=bool:?}, cntb2en: {=bool:?}, cntb3en: {=bool:?}, cntb4en: {=bool:?} }}",
+                "Pcscntr {{ cscount: {=u16:?}, cntben[0]: {=bool:?}, cntben[1]: {=bool:?}, cntben[2]: {=bool:?}, cntben[3]: {=bool:?} }}",
                 self.cscount(),
-                self.cntb1en(),
-                self.cntb2en(),
-                self.cntb3en(),
-                self.cntb4en()
+                self.cntben(0usize),
+                self.cntben(1usize),
+                self.cntben(2usize),
+                self.cntben(3usize)
             )
         }
     }
@@ -1577,8 +1531,7 @@ pub mod vals {
         Bits8 = 0x0,
         #[doc = "Memory data bus width 16 bits"]
         Bits16 = 0x01,
-        #[doc = "Memory data bus width 32 bits"]
-        Bits32 = 0x02,
+        _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Mwid {

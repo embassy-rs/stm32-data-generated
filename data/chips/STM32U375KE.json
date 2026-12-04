@@ -675,7 +675,7 @@
           "address": 1073885184,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -952,19 +952,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR1",
-              "field": "FDCAN1SEL"
+              "field": "FDCANSEL"
             },
             "enable": {
               "register": "APB1ENR2",
-              "field": "FDCAN1EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1RSTR2",
-              "field": "FDCAN1RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1SLPENR2",
-              "field": "FDCAN1SLPEN"
+              "field": "FDCANSLPEN"
             }
           },
           "pins": [
@@ -1387,8 +1387,24 @@
           "address": 1073947648,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
-            "block": "GTZC1_TZSC"
+            "version": "u3",
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR1",
+              "field": "GTZC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1SLPENR1",
+              "field": "GTZC1SLPEN"
+            },
+            "autonomous_enable": {
+              "register": "AHB1STPENR1",
+              "field": "GTZC1STPEN"
+            }
           }
         },
         {
@@ -1396,7 +1412,7 @@
           "address": 1073949696,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u3",
             "block": "MPCBB"
           }
         },
@@ -1405,7 +1421,7 @@
           "address": 1073950720,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u3",
             "block": "MPCBB"
           }
         },
@@ -1414,7 +1430,7 @@
           "address": 1342384128,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u3",
             "block": "TZIC"
           },
           "interrupts": [
@@ -1437,8 +1453,8 @@
           "address": 1073947648,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
-            "block": "GTZC1_TZSC"
+            "version": "u3",
+            "block": "TZSC"
           }
         },
         {
@@ -1484,7 +1500,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1582,7 +1598,7 @@
           "address": 1074014208,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1829,7 +1845,7 @@
           "address": 1073939456,
           "registers": {
             "kind": "icache",
-            "version": "v1_3crr",
+            "version": "v1_4crr",
             "block": "ICACHE"
           },
           "interrupts": [
@@ -2655,7 +2671,7 @@
           "address": 1073897472,
           "registers": {
             "kind": "ramcfg",
-            "version": "u5",
+            "version": "u3",
             "block": "RAMCFG"
           },
           "rcc": {
@@ -2755,7 +2771,7 @@
           "address": 1108084736,
           "registers": {
             "kind": "rng",
-            "version": "v3",
+            "version": "v4",
             "block": "RNG"
           },
           "rcc": {
@@ -2853,7 +2869,7 @@
           "address": 1073828864,
           "registers": {
             "kind": "sai",
-            "version": "v3_2pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -3234,7 +3250,7 @@
           "address": 1073773568,
           "registers": {
             "kind": "tamp",
-            "version": "l5",
+            "version": "u3",
             "block": "TAMP"
           },
           "pins": [
@@ -4175,7 +4191,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v1",
+            "version": "v2",
             "block": "TSC"
           },
           "rcc": {
@@ -4671,6 +4687,35 @@
             "kind": "vrefbuf",
             "version": "v2a1",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR1",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB1RSTR1",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB1SLPENR1",
+              "field": "VREFSLPEN"
+            },
+            "autonomous_enable": {
+              "register": "APB1STPENR1",
+              "field": "VREFSTPEN"
+            },
+            "low_power": {
+              "modes": {
+                "stop0": true,
+                "stop1": true,
+                "stop2": true
+              },
+              "autonomous": true,
+              "wake_capable": true
+            }
           }
         },
         {

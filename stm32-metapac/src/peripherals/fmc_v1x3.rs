@@ -195,14 +195,14 @@ pub mod regs {
         pub const fn set_waitpol(&mut self, val: super::vals::Waitpol) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "WRAPMOD"]
+        #[doc = "Wrapped burst mode support"]
         #[must_use]
         #[inline(always)]
         pub const fn wrapmod(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "WRAPMOD"]
+        #[doc = "Wrapped burst mode support"]
         #[inline(always)]
         pub const fn set_wrapmod(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -433,14 +433,14 @@ pub mod regs {
         pub const fn set_waitpol(&mut self, val: super::vals::Waitpol) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "WRAPMOD"]
+        #[doc = "Wrapped burst mode support"]
         #[must_use]
         #[inline(always)]
         pub const fn wrapmod(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "WRAPMOD"]
+        #[doc = "Wrapped burst mode support"]
         #[inline(always)]
         pub const fn set_wrapmod(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -1085,52 +1085,52 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pio4(pub u32);
     impl Pio4 {
-        #[doc = "IOSETx"]
+        #[doc = "I/O setup time"]
         #[must_use]
         #[inline(always)]
-        pub const fn iose_tx(&self) -> u8 {
+        pub const fn ioset(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "IOSETx"]
+        #[doc = "I/O setup time"]
         #[inline(always)]
-        pub const fn set_iose_tx(&mut self, val: u8) {
+        pub const fn set_ioset(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "IOWAITx"]
+        #[doc = "I/O wait time"]
         #[must_use]
         #[inline(always)]
-        pub const fn iowai_tx(&self) -> u8 {
+        pub const fn iowait(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0xff;
             val as u8
         }
-        #[doc = "IOWAITx"]
+        #[doc = "I/O wait time"]
         #[inline(always)]
-        pub const fn set_iowai_tx(&mut self, val: u8) {
+        pub const fn set_iowait(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
         }
-        #[doc = "IOHOLDx"]
+        #[doc = "I/O hold time"]
         #[must_use]
         #[inline(always)]
-        pub const fn iohol_dx(&self) -> u8 {
+        pub const fn iohold(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0xff;
             val as u8
         }
-        #[doc = "IOHOLDx"]
+        #[doc = "I/O hold time"]
         #[inline(always)]
-        pub const fn set_iohol_dx(&mut self, val: u8) {
+        pub const fn set_iohold(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
         }
-        #[doc = "IOHIZx"]
+        #[doc = "I/O data bus Hi-Z time"]
         #[must_use]
         #[inline(always)]
-        pub const fn iohi_zx(&self) -> u8 {
+        pub const fn iohiz(&self) -> u8 {
             let val = (self.0 >> 24usize) & 0xff;
             val as u8
         }
-        #[doc = "IOHIZx"]
+        #[doc = "I/O data bus Hi-Z time"]
         #[inline(always)]
-        pub const fn set_iohi_zx(&mut self, val: u8) {
+        pub const fn set_iohiz(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
         }
     }
@@ -1144,10 +1144,10 @@ pub mod regs {
     impl core::fmt::Debug for Pio4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pio4")
-                .field("iose_tx", &self.iose_tx())
-                .field("iowai_tx", &self.iowai_tx())
-                .field("iohol_dx", &self.iohol_dx())
-                .field("iohi_zx", &self.iohi_zx())
+                .field("ioset", &self.ioset())
+                .field("iowait", &self.iowait())
+                .field("iohold", &self.iohold())
+                .field("iohiz", &self.iohiz())
                 .finish()
         }
     }
@@ -1156,11 +1156,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pio4 {{ iose_tx: {=u8:?}, iowai_tx: {=u8:?}, iohol_dx: {=u8:?}, iohi_zx: {=u8:?} }}",
-                self.iose_tx(),
-                self.iowai_tx(),
-                self.iohol_dx(),
-                self.iohi_zx()
+                "Pio4 {{ ioset: {=u8:?}, iowait: {=u8:?}, iohold: {=u8:?}, iohiz: {=u8:?} }}",
+                self.ioset(),
+                self.iowait(),
+                self.iohold(),
+                self.iohiz()
             )
         }
     }
@@ -2075,7 +2075,7 @@ pub mod vals {
         Pall = 0x02,
         #[doc = "Auto-refresh command"]
         AutoRefreshCommand = 0x03,
-        #[doc = "Load Mode Resgier"]
+        #[doc = "Load Mode Register"]
         LoadModeRegister = 0x04,
         #[doc = "Self-refresh command"]
         SelfRefreshCommand = 0x05,
@@ -2318,7 +2318,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ptyp {
-        _RESERVED_0 = 0x0,
+        #[doc = "PC Card, CompactFlash, CF+ or PCMCIA"]
+        PcCard = 0x0,
         #[doc = "NAND Flash"]
         NandFlash = 0x01,
     }
@@ -2419,7 +2420,7 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Sdclk {
         #[doc = "SDCLK clock disabled"]
-        Disabled = 0x0,
+        Disable = 0x0,
         _RESERVED_1 = 0x01,
         #[doc = "SDCLK period = 2 x HCLK period"]
         Div2 = 0x02,

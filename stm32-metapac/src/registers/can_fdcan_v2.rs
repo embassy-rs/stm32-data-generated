@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "endn",
-                description: Some("FDCAN Core Release Register"),
+                description: Some("FDCAN Endian Register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -481,7 +481,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tttmc",
-                description: Some("FDCAN TT Trigger Memory Configuration Register"),
+                description: Some("FDCAN TT Trigger Memory Configuration Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
@@ -492,7 +492,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttrmc",
-                description: Some("FDCAN TT Reference Message Configuration Register"),
+                description: Some("FDCAN TT Reference Message Configuration Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
@@ -503,7 +503,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttocf",
-                description: Some("FDCAN TT Operation Configuration Register"),
+                description: Some("FDCAN TT Operation Configuration Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x108,
                 inner: BlockItemInner::Register(Register {
@@ -514,7 +514,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttmlm",
-                description: Some("FDCAN TT Matrix Limits Register"),
+                description: Some("FDCAN TT Matrix Limits Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x10c,
                 inner: BlockItemInner::Register(Register {
@@ -525,7 +525,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "turcf",
-                description: Some("FDCAN TUR Configuration Register"),
+                description: Some("FDCAN TUR Configuration Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x110,
                 inner: BlockItemInner::Register(Register {
@@ -536,7 +536,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttocn",
-                description: Some("FDCAN TT Operation Control Register"),
+                description: Some("FDCAN TT Operation Control Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x114,
                 inner: BlockItemInner::Register(Register {
@@ -547,7 +547,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttgtp",
-                description: Some("FDCAN TT Global Time Preset Register"),
+                description: Some("FDCAN TT Global Time Preset Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x118,
                 inner: BlockItemInner::Register(Register {
@@ -558,7 +558,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tttmk",
-                description: Some("FDCAN TT Time Mark Register"),
+                description: Some("FDCAN TT Time Mark Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x11c,
                 inner: BlockItemInner::Register(Register {
@@ -569,7 +569,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttir",
-                description: Some("FDCAN TT Interrupt Register"),
+                description: Some("FDCAN TT Interrupt Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x120,
                 inner: BlockItemInner::Register(Register {
@@ -580,7 +580,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttie",
-                description: Some("FDCAN TT Interrupt Enable Register"),
+                description: Some("FDCAN TT Interrupt Enable Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x124,
                 inner: BlockItemInner::Register(Register {
@@ -591,7 +591,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttils",
-                description: Some("FDCAN TT Interrupt Line Select Register"),
+                description: Some("FDCAN TT Interrupt Line Select Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x128,
                 inner: BlockItemInner::Register(Register {
@@ -602,7 +602,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttost",
-                description: Some("FDCAN TT Operation Status Register"),
+                description: Some("FDCAN TT Operation Status Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x12c,
                 inner: BlockItemInner::Register(Register {
@@ -613,7 +613,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "turna",
-                description: Some("FDCAN TUR Numerator Actual Register"),
+                description: Some("FDCAN TUR Numerator Actual Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x130,
                 inner: BlockItemInner::Register(Register {
@@ -624,7 +624,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttlgt",
-                description: Some("FDCAN TT Local and Global Time Register"),
+                description: Some("FDCAN TT Local and Global Time Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x134,
                 inner: BlockItemInner::Register(Register {
@@ -635,7 +635,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttctc",
-                description: Some("FDCAN TT Cycle Time and Count Register"),
+                description: Some("FDCAN TT Cycle Time and Count Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x138,
                 inner: BlockItemInner::Register(Register {
@@ -646,7 +646,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttcpt",
-                description: Some("FDCAN TT Capture Time Register"),
+                description: Some("FDCAN TT Capture Time Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x13c,
                 inner: BlockItemInner::Register(Register {
@@ -657,7 +657,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttcsm",
-                description: Some("FDCAN TT Cycle Sync Mark Register"),
+                description: Some("FDCAN TT Cycle Sync Mark Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x140,
                 inner: BlockItemInner::Register(Register {
@@ -668,7 +668,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ttts",
-                description: Some("FDCAN TT Trigger Select Register"),
+                description: Some("FDCAN TT Trigger Select Register (FDCAN1 only)"),
                 array: None,
                 byte_offset: 0x300,
                 inner: BlockItemInner::Register(Register {
@@ -759,7 +759,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "bse",
+                    name: "brse",
                     description: Some("FDCAN Bit Rate Switching"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -880,7 +880,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dtseg1",
-                    description: Some("Data time segment after sample point"),
+                    description: Some("Data time segment before sample point"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
                     array: None,
@@ -888,7 +888,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbrp",
-                    description: Some("Data BIt Rate Prescaler"),
+                    description: Some("Data Bit Rate Prescaler"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 5,
                     array: None,
@@ -936,7 +936,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cel",
-                    description: Some("AN Error Logging"),
+                    description: Some("CAN Error Logging"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -947,11 +947,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Endn",
             extends: None,
-            description: Some("FDCAN Core Release Register"),
+            description: Some("FDCAN Endian Register"),
             bit_size: 32,
             fields: &[Field {
                 name: "etv",
-                description: Some("Endiannes Test Value"),
+                description: Some("Endianness Test Value"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -986,7 +986,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Anfe"),
                 },
                 Field {
                     name: "anfs",
@@ -994,7 +994,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Anfs"),
                 },
             ],
         },
@@ -1018,7 +1018,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Msi"),
                 },
                 Field {
                     name: "fidx",
@@ -1101,7 +1101,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tefe",
+                    name: "tfee",
                     description: Some("Tx FIFO Empty Enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -1168,22 +1168,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "drxe",
                     description: Some("Message stored to Dedicated Rx Buffer Enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "bece",
-                    description: Some("Bit Error Corrected Interrupt Enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "beue",
-                    description: Some("Bit Error Uncorrected Interrupt Enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1341,7 +1325,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tefl",
+                    name: "tfel",
                     description: Some("Tx FIFO Empty Interrupt Line"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -1408,22 +1392,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "drxl",
                     description: Some("Message stored to Dedicated Rx Buffer Interrupt Line"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "becl",
-                    description: Some("Bit Error Corrected Interrupt Line"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "beul",
-                    description: Some("Bit Error Uncorrected Interrupt Line"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1557,7 +1525,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tef",
+                    name: "tfe",
                     description: Some("Tx FIFO Empty"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -1774,7 +1742,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lec"),
                 },
                 Field {
                     name: "act",
@@ -1782,7 +1750,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Act"),
                 },
                 Field {
                     name: "ep",
@@ -1814,7 +1782,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lec"),
                 },
                 Field {
                     name: "resi",
@@ -1908,7 +1876,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: Some(Array::Cursed(CursedArray { offsets: &[0, 4] })),
-                    enumm: None,
+                    enumm: Some("Dfs"),
                 },
                 Field {
                     name: "rbds",
@@ -1916,7 +1884,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dfs"),
                 },
             ],
         },
@@ -1970,7 +1938,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fom"),
                 },
             ],
         },
@@ -2022,11 +1990,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dms",
-                    description: Some("Debug message status"),
+                    description: Some("Debug message status (only valid for RXFS[1], reserved in RXF0S)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dms"),
                 },
             ],
         },
@@ -2094,15 +2062,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tx",
-                    description: Some("Loop Back mode"),
+                    description: Some("Control of Transmit Pin"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tx"),
                 },
                 Field {
                     name: "rx",
-                    description: Some("Control of Transmit Pin"),
+                    description: Some("Receive Pin"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -2130,7 +2098,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tos"),
                 },
                 Field {
                     name: "top",
@@ -2168,7 +2136,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tss"),
                 },
                 Field {
                     name: "tcp",
@@ -2263,7 +2231,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "ncl",
+                    name: "tp",
                     description: Some("Time Preset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
@@ -2804,7 +2772,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Css"),
                 },
                 Field {
                     name: "txew",
@@ -2836,7 +2804,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Om"),
                 },
                 Field {
                     name: "gaen",
@@ -2948,7 +2916,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sws"),
                 },
                 Field {
                     name: "rtie",
@@ -2964,7 +2932,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tmc"),
                 },
                 Field {
                     name: "ttie",
@@ -3036,7 +3004,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("El"),
                 },
                 Field {
                     name: "ms",
@@ -3044,7 +3012,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ms"),
                 },
                 Field {
                     name: "sys",
@@ -3052,7 +3020,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sys"),
                 },
                 Field {
                     name: "qgtp",
@@ -3376,7 +3344,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("FDCAN Tx Buffer Cancellation Finished Interrupt Enable Register"),
             bit_size: 32,
             fields: &[Field {
-                name: "cf",
+                name: "cfie",
                 description: Some("Cancellation Finished Interrupt Enable"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -3545,7 +3513,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: None,
-                enumm: None,
+                enumm: Some("Dfs"),
             }],
         },
         FieldSet {
@@ -3564,7 +3532,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tfgi",
-                    description: Some("TFGI"),
+                    description: Some("Tx FIFO Get Index"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
                     array: None,
@@ -3610,7 +3578,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "flesa",
-                    description: Some("Filter List Standard Start Address"),
+                    description: Some("Filter List Extended Start Address"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 14,
                     array: None,
@@ -3627,21 +3595,537 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Tfqm",
-        description: None,
-        bit_size: 1,
-        variants: &[
-            EnumVariant {
-                name: "Fifo",
-                description: Some("Tx FIFO operation"),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Queue",
-                description: Some("Tx queue operation"),
-                value: 1,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Act",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Idle",
+                    description: Some("Idle: node is neither receiver nor transmitter."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Rx",
+                    description: Some("Receiver: node is operating as receiver."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Sync",
+                    description: Some("Synchronizing: node is synchronizing on CAN communication."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Tx",
+                    description: Some("Transmitter: node is operating as transmitter."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Anfe",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AcceptFifo0",
+                    description: Some("Accept in Rx FIFO 0"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "AcceptFifo1",
+                    description: Some("Accept in Rx FIFO 1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Reject",
+                    description: Some("Reject (value 3 also rejects)"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Anfs",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AcceptFifo0",
+                    description: Some("Accept in Rx FIFO 0"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "AcceptFifo1",
+                    description: Some("Accept in Rx FIFO 1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Reject",
+                    description: Some("Reject (value 3 also rejects)"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Css",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BasicCycle",
+                    description: Some("Sync pulse at start of basic cycle"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "MatrixCycle",
+                    description: Some("Sync pulse at start of matrix cycle"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "NoSync",
+                    description: Some("No sync pulse"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Dfs",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Bytes12",
+                    description: Some("12-byte data field"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Bytes16",
+                    description: Some("16-byte data field"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bytes20",
+                    description: Some("20-byte data field"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Bytes24",
+                    description: Some("24-byte data field"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Bytes32",
+                    description: Some("32-byte data field"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Bytes48",
+                    description: Some("48-byte data field"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Bytes64",
+                    description: Some("64-byte data field"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Bytes8",
+                    description: Some("8-byte data field"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Dms",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "A",
+                    description: Some("Debug message A received"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Ab",
+                    description: Some("Debug messages A, B received"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Abc",
+                    description: Some("Debug messages A, B, C received"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Idle",
+                    description: Some("Idle state, wait for reception of debug messages"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "El",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Error",
+                    description: Some("Severity 2 - Error"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "NoError",
+                    description: Some("Severity 0 - No error"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "SevereError",
+                    description: Some("Severity 3 - Severe error"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Warning",
+                    description: Some("Severity 1 - Warning"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Fom",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Blocking",
+                    description: Some("FIFO blocking mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Overwrite",
+                    description: Some("FIFO overwrite mode"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Lec",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Ack",
+                    description: Some(
+                        "AckError: The message transmitted by the FDCAN was not acknowledged by another node.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "BitDominant",
+                    description: Some(
+                        "Bit0Error: During the transmission of a message (or acknowledge bit, or active error flag, or overload flag), the device wanted to send a dominant level (data or identifier bit logical value 0), but the monitored bus value was recessive. During Bus_Off recovery this status is set each time a sequence of 11 recessive bits has been monitored. This enables the CPU to monitor the proceeding of the Bus_Off recovery sequence (indicating the bus is not stuck at dominant or continuously disturbed).",
+                    ),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "BitRecessive",
+                    description: Some(
+                        "Bit1Error: During the transmission of a message (with the exception of the arbitration field), the device wanted to send a recessive level (bit of logical value 1), but the monitored bus value was dominant.",
+                    ),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Crc",
+                    description: Some(
+                        "CRCError: The CRC check sum of a received message was incorrect. The CRC of an incoming message does not match with the CRC calculated from the received data.",
+                    ),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Form",
+                    description: Some("Form Error: A fixed format part of a received frame has the wrong format."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "NoChange",
+                    description: Some(
+                        "NoChange: Any read access to the Protocol status register re-initializes the LEC to ‘7’. When the LEC shows the value ‘7’, no CAN bus event was detected since the last CPU read access to the Protocol status register.",
+                    ),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "NoError",
+                    description: Some(
+                        "No Error: No error occurred since LEC has been reset by successful reception or transmission.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Stuff",
+                    description: Some(
+                        "Stuff Error: More than 5 equal bits in a sequence have occurred in a part of a received message where this is not allowed.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ms",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BackupTimeMaster",
+                    description: Some("Operating as backup time master"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "CurrentTimeMaster",
+                    description: Some("Operating as current time master"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "MasterOff",
+                    description: Some("Master_Off, no master properties relevant"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "TimeSlave",
+                    description: Some("Operating as time slave"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Msi",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Fifo0",
+                    description: Some("Message stored in FIFO 0"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Fifo1",
+                    description: Some("Message stored in FIFO 1"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "NoFifo",
+                    description: Some("No FIFO selected"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Overrun",
+                    description: Some("FIFO overrun"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Om",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "EventDriven",
+                    description: Some("Event-driven CAN communication"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("TTCAN level 0"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("TTCAN level 1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("TTCAN level 2"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Sws",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "CycleTime",
+                    description: Some("Actual value of cycle time is copied to TTCPT.SWV"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Disabled",
+                    description: Some("Stop watch disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "GlobalTime",
+                    description: Some("Actual value of global time is copied to TTCPT.SWV"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "LocalTime",
+                    description: Some("Actual value of local time is copied to TTCPT.SWV"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Sys",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "InGap",
+                    description: Some("Schedule suspended by gap (In_Gap)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "InSchedule",
+                    description: Some("Synchronized to schedule (In_Schedule)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "OutOfSync",
+                    description: Some("Out of synchronization"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Synchronizing",
+                    description: Some("Synchronizing to FDCAN communication"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Tfqm",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Fifo",
+                    description: Some("Tx FIFO operation"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Queue",
+                    description: Some("Tx queue operation"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Tmc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "CycleTime",
+                    description: Some("Register time mark interrupt if time mark = cycle time"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Disabled",
+                    description: Some("No register time mark interrupt generated"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "GlobalTime",
+                    description: Some("Register time mark interrupt if time mark = global time"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "LocalTime",
+                    description: Some("Register time mark interrupt if time mark = local time"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Tos",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Continuous",
+                    description: Some("Continuous operation"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "RxFifo0",
+                    description: Some("Timeout controlled by Rx FIFO 0"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "RxFifo1",
+                    description: Some("Timeout controlled by Rx FIFO 1"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "TxEventFifo",
+                    description: Some("Timeout controlled by Tx event FIFO"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Tss",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some(
+                        "External timestamp counter from TIM3 value (tim3_cnt[0:15]). Value 3 is the same as ZERO.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Increment",
+                    description: Some("Timestamp counter value incremented according to TCP"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Zero",
+                    description: Some("Timestamp counter value always 0x0000"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Tx",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Dominant",
+                    description: Some("Dominant (0) level at pin FDCANx_TX"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Recessive",
+                    description: Some("Recessive (1) at pin FDCANx_TX"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Reset",
+                    description: Some(
+                        "Reset value, FDCANx_TX TX is controlled by the CAN core, updated at the end of the CAN bit time",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "SamplePoint",
+                    description: Some("Sample point can be monitored at pin FDCANx_TX"),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

@@ -71,7 +71,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvde",
-                    description: Some("Power voltage detector enable"),
+                    description: Some("Power voltage detector enable (no effect on STM32F0x8)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -79,11 +79,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pls",
-                    description: Some("PVD level selection"),
+                    description: Some("PVD level selection (no effect on STM32F0x8)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pls"),
                 },
                 Field {
                     name: "dbp",
@@ -119,14 +119,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvdo",
-                    description: Some("PVD output"),
+                    description: Some("PVD output (not functional on STM32F0x8)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "vrefintrdy",
+                    name: "vrefintrdyf",
                     description: Some("VREFINT reference voltage ready"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -135,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewup",
-                    description: Some("Enable WKUP pin 1"),
+                    description: Some("Enable WKUPx pin"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -144,21 +144,70 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Pdds",
-        description: None,
-        bit_size: 1,
-        variants: &[
-            EnumVariant {
-                name: "StandbyMode",
-                description: Some("Enter Standby mode when the CPU enters deepsleep"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "StopMode",
-                description: Some("Enter Stop mode when the CPU enters deepsleep"),
-                value: 0,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Pdds",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "StandbyMode",
+                    description: Some("Enter Standby mode when the CPU enters deepsleep"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "StopMode",
+                    description: Some("Enter Stop mode when the CPU enters deepsleep"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("PVD threshold 0"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("PVD threshold 1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("PVD threshold 2"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("PVD threshold 3"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("PVD threshold 4"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("PVD threshold 5"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("PVD threshold 6"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Level7",
+                    description: Some("PVD threshold 7"),
+                    value: 7,
+                },
+            ],
+        },
+    ],
 };

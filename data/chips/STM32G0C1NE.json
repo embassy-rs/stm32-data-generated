@@ -938,7 +938,7 @@
             },
             "stop_enable": {
               "register": "APBSMENR1",
-              "field": "CRSSSMEN"
+              "field": "CRSSMEN"
             }
           }
         },
@@ -1578,6 +1578,29 @@
             "kind": "gpio",
             "version": "v2",
             "block": "GPIO"
+          },
+          "rcc": {
+            "bus_clock": "GPIO",
+            "kernel_clock": "GPIO",
+            "enable": {
+              "register": "GPIOENR",
+              "field": "GPIOEEN"
+            },
+            "reset": {
+              "register": "GPIORSTR",
+              "field": "GPIOERST"
+            },
+            "stop_enable": {
+              "register": "GPIOSMENR",
+              "field": "GPIOESMEN"
+            },
+            "low_power": {
+              "modes": {
+                "stop0": true,
+                "stop1": true
+              },
+              "wake_capable": true
+            }
           }
         },
         {

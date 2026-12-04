@@ -66,7 +66,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ced",
-                    description: Some("Clock error detection"),
+                    description: Some(
+                        "Clock error detection (reserved on STM32F2 and STM32F405/407/415/417/427/429/437/439)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,

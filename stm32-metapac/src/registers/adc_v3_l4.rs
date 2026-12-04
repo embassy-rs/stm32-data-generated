@@ -75,7 +75,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "tr",
                 description: Some(
-                    "Analog watchdog threshold register. TR[1] and TR[2] (watchdogs 2 and 3) only use the 8 most significant bits of each threshold.",
+                    "Analog watchdog threshold register. For TR[1] and TR[2] (watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4).",
                 ),
                 array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x20,
@@ -296,7 +296,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dfsdmcfg",
-                    description: Some("DFSDM mode configuration"),
+                    description: Some(
+                        "DFSDM mode configuration (not on STM32WB, and on STM32L41x-L46x only on L451/L452/L462)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -868,7 +870,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "smp",
-                    description: Some("Channel x sampling time selection"),
+                    description: Some("Channel x sampling time selection (SMPR[1] only has channels 10 to 18)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: Some(Array::Regular(RegularArray { len: 10, stride: 3 })),
@@ -876,7 +878,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "smpplus",
-                    description: Some("Addition of one clock cycle to the sampling time (SMPR[0] only)"),
+                    description: Some(
+                        "Addition of one clock cycle to the sampling time (SMPR[0] only; only on STM32L49x/L4Ax/L412/L422/L4P5/L4Q5)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,

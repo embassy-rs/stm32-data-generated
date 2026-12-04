@@ -1094,7 +1094,7 @@
           "address": 1073885184,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -1545,7 +1545,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1634,7 +1634,7 @@
           "address": 1073764352,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1760,7 +1760,7 @@
           "address": 1073776640,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -2923,7 +2923,7 @@
           "address": 1073818624,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_ADV"
           },
           "rcc": {
@@ -3083,7 +3083,7 @@
           "address": 1073823744,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_2CH_CMP"
           },
           "rcc": {
@@ -3209,7 +3209,7 @@
           "address": 1073824768,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -3307,7 +3307,7 @@
           "address": 1073741824,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -3460,7 +3460,7 @@
           "address": 1073742848,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_GP16"
           },
           "rcc": {
@@ -3608,7 +3608,7 @@
           "address": 1073745920,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -3674,7 +3674,7 @@
           "address": 1073746944,
           "registers": {
             "kind": "timer",
-            "version": "v2",
+            "version": "v3",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -3740,7 +3740,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v2",
+            "version": "v1",
             "block": "TSC"
           },
           "rcc": {

@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Icr"),
                 }),
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pecr"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Rxdr"),
                 }),
@@ -127,9 +127,72 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("Txdr"),
                 }),
             },
+            BlockItem {
+                name: "autocr",
+                description: Some("Autonomous mode control register (only on STM32U3, U5, WBA)"),
+                array: None,
+                byte_offset: 0x2c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Autocr"),
+                }),
+            },
         ],
     }],
     fieldsets: &[
+        FieldSet {
+            name: "Autocr",
+            extends: None,
+            description: Some("Autonomous mode control register (only on STM32U3, U5, WBA)"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "tcdmaen",
+                    description: Some("DMA request enable on Transfer Complete event"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tcrdmaen",
+                    description: Some("DMA request enable on Transfer Complete Reload event"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trigsel",
+                    description: Some(
+                        "Trigger selection (i2c_trgN, see the I2C interconnection table). Can be written only when PE = 0.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trigpol",
+                    description: Some("Trigger polarity. Can be written only when PE = 0."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Trigpol"),
+                },
+                Field {
+                    name: "trigen",
+                    description: Some(
+                        "Trigger enable. When a trigger is detected, a START condition is sent and the transfer is launched as defined in CR2.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
         FieldSet {
             name: "Cr1",
             extends: None,
@@ -298,15 +361,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmp",
-                    description: Some("Fast-mode Plus 20 mA drive enable."),
+                    description: Some("Fast-mode Plus 20 mA drive enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "smb3",
+                    description: Some("SMBus specification 3.0 I/O compliance enable (only on STM32H7P)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "addraclr",
-                    description: Some("Address match flag (ADDR) automatic clear."),
+                    description: Some("Address match flag (ADDR) automatic clear"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -314,7 +385,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stopfaclr",
-                    description: Some("STOP detection flag (STOPF) automatic clear."),
+                    description: Some("STOP detection flag (STOPF) automatic clear"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -891,12 +962,16 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Read",
-                    description: Some("Read transfer, slave enters transmitter mode"),
+                    description: Some(
+                        "Read transfer (CR2, master mode - master requests a read; ISR, slave mode - slave enters transmitter mode)",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Write",
-                    description: Some("Write transfer, slave enters receiver mode"),
+                    description: Some(
+                        "Write transfer (CR2, master mode - master requests a write; ISR, slave mode - slave enters receiver mode)",
+                    ),
                     value: 0,
                 },
             ],
@@ -1074,6 +1149,23 @@ pub(crate) static REGISTERS: IR = IR {
                         "The transfer is not completed after the NBYTES data transfer (NBYTES will be reloaded)",
                     ),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Trigpol",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "FallingEdge",
+                    description: Some("Trigger active on falling edge"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "RisingEdge",
+                    description: Some("Trigger active on rising edge"),
+                    value: 0,
                 },
             ],
         },

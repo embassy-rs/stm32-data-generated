@@ -126,7 +126,7 @@ mod _vectors {
 }
 pub const SYSCFG: syscfg::Syscfg = unsafe { syscfg::Syscfg::from_ptr(0x4000_0000usize as _) };
 pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x4000_1000usize as _) };
-pub const TIM2: timer::TimGp32 = unsafe { timer::TimGp32::from_ptr(0x4000_2000usize as _) };
+pub const TIM2: timer::TimGp16 = unsafe { timer::TimGp16::from_ptr(0x4000_2000usize as _) };
 pub const IWDG: iwdg::Iwdg = unsafe { iwdg::Iwdg::from_ptr(0x4000_3000usize as _) };
 pub const RTC: rtc::Rtc = unsafe { rtc::Rtc::from_ptr(0x4000_4000usize as _) };
 pub const TIM16: timer::Tim1chCmp = unsafe { timer::Tim1chCmp::from_ptr(0x4000_5000usize as _) };
@@ -166,25 +166,25 @@ pub mod dmamux;
 pub mod flash;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/i2c_v1.rs"]
+#[path = "../../peripherals/i2c_v2.rs"]
 pub mod i2c;
 #[path = "../../peripherals/iwdg_v2.rs"]
 pub mod iwdg;
-#[path = "../../peripherals/pka_v1c.rs"]
+#[path = "../../peripherals/pka_wb09.rs"]
 pub mod pka;
-#[path = "../../peripherals/pwr_wb0.rs"]
+#[path = "../../peripherals/pwr_wb09.rs"]
 pub mod pwr;
 #[path = "../../peripherals/radio_v1.rs"]
 pub mod radio;
 #[path = "../../peripherals/rcc_wb0.rs"]
 pub mod rcc;
-#[path = "../../peripherals/rng_v1.rs"]
+#[path = "../../peripherals/rng_wb0.rs"]
 pub mod rng;
 #[path = "../../peripherals/rrm_v1.rs"]
 pub mod rrm;
 #[path = "../../peripherals/rtc_v2_wb0.rs"]
 pub mod rtc;
-#[path = "../../peripherals/spi_v3.rs"]
+#[path = "../../peripherals/spi_v3_i2s.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_wb0.rs"]
 pub mod syscfg;

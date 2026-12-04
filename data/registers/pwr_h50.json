@@ -12,6 +12,7 @@
         "name": "PMSR",
         "description": "PWR status register.",
         "byte_offset": 4,
+        "access": "Read",
         "fieldset": "PMSR"
       },
       {
@@ -24,6 +25,7 @@
         "name": "VOSSR",
         "description": "PWR voltage scaling status register.",
         "byte_offset": 20,
+        "access": "Read",
         "fieldset": "VOSSR"
       },
       {
@@ -60,18 +62,21 @@
         "name": "VMSR",
         "description": "PWR voltage monitor status register.",
         "byte_offset": 60,
+        "access": "Read",
         "fieldset": "VMSR"
       },
       {
         "name": "WUSCR",
         "description": "PWR wakeup status clear register.",
         "byte_offset": 64,
+        "access": "Write",
         "fieldset": "WUSCR"
       },
       {
         "name": "WUSR",
         "description": "PWR wakeup status register.",
         "byte_offset": 68,
+        "access": "Read",
         "fieldset": "WUSR"
       },
       {
@@ -235,14 +240,14 @@
         "description": "AHB SRAM2 shut-off in Stop mode.",
         "bit_offset": 25,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
         "name": "SRAM1SO",
         "description": "AHB SRAM1 shut-off in Stop mode.",
         "bit_offset": 26,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       }
     ]
   },
@@ -488,6 +493,21 @@
       }
     ]
   },
+  "enum/PDS": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Retained",
+        "description": "Content is retained.",
+        "value": 0
+      },
+      {
+        "name": "Lost",
+        "description": "Content is lost.",
+        "value": 1
+      }
+    ]
+  },
   "enum/PLS": {
     "bit_size": 3,
     "variants": [
@@ -527,8 +547,8 @@
         "value": 6
       },
       {
-        "name": "PVDInPin",
-        "description": "PVD_IN pin",
+        "name": "External",
+        "description": "External input analog voltage on PVD_IN pin (compared internally to VREFINT).",
         "value": 7
       }
     ]
@@ -583,21 +603,6 @@
       }
     ]
   },
-  "enum/ShutOff": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Kept",
-        "description": "Content is kept.",
-        "value": 0
-      },
-      {
-        "name": "Lost",
-        "description": "Content is lost.",
-        "value": 1
-      }
-    ]
-  },
   "enum/VBRS": {
     "bit_size": 1,
     "variants": [
@@ -618,18 +623,22 @@
     "variants": [
       {
         "name": "Scale3",
+        "description": "Scale 3 (lowest power, default).",
         "value": 0
       },
       {
         "name": "Scale2",
+        "description": "Scale 2.",
         "value": 1
       },
       {
         "name": "Scale1",
+        "description": "Scale 1.",
         "value": 2
       },
       {
         "name": "Scale0",
+        "description": "Scale 0 (highest frequency).",
         "value": 3
       }
     ]
@@ -653,15 +662,18 @@
     "bit_size": 2,
     "variants": [
       {
-        "name": "NoPullUp",
+        "name": "NoPull",
+        "description": "No pull-up or pull-down.",
         "value": 0
       },
       {
         "name": "PullUp",
+        "description": "Pull-up.",
         "value": 1
       },
       {
         "name": "PullDown",
+        "description": "Pull-down.",
         "value": 2
       }
     ]

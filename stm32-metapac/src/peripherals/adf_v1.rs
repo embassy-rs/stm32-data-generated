@@ -29,6 +29,11 @@ impl Adf {
     pub const fn ckgcr(self) -> crate::common::Reg<regs::Ckgcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
+    #[doc = "ADF trigger input selection register (only on STM32U3, reserved on other chips)."]
+    #[inline(always)]
+    pub const fn trgisel(self) -> crate::common::Reg<regs::Trgisel, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
+    }
     #[doc = "ADF serial interface control register 0."]
     #[inline(always)]
     pub const fn sitfcr(self) -> crate::common::Reg<regs::Sitfcr, crate::common::RW> {
@@ -174,26 +179,26 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
         #[doc = "CCK0 clock enable. This bit is set and reset by software. It is used to control the generation of the bitstream clock on the CCK pin."]
         #[must_use]
         #[inline(always)]
-        pub const fn cck0en(&self) -> super::vals::Ccken {
+        pub const fn cck0en(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Ccken::from_bits(val as u8)
+            val != 0
         }
         #[doc = "CCK0 clock enable. This bit is set and reset by software. It is used to control the generation of the bitstream clock on the CCK pin."]
         #[inline(always)]
-        pub const fn set_cck0en(&mut self, val: super::vals::Ccken) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_cck0en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "CCK1 clock enable. This bit is set and reset by software. It is used to control the generation of the bitstream clock on the CCK pin."]
         #[must_use]
         #[inline(always)]
-        pub const fn cck1en(&self) -> super::vals::Ccken {
+        pub const fn cck1en(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Ccken::from_bits(val as u8)
+            val != 0
         }
         #[doc = "CCK1 clock enable. This bit is set and reset by software. It is used to control the generation of the bitstream clock on the CCK pin."]
         #[inline(always)]
-        pub const fn set_cck1en(&mut self, val: super::vals::Ccken) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_cck1en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Clock generator mode. This bit is set and reset by software. It is used to define the way the clock generator is enabled. This bit must not be changed if the filter is enabled (DFTEN = 1)."]
         #[must_use]
@@ -321,7 +326,7 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ckgcr {{ ckgden: {=bool:?}, cck0en: {:?}, cck1en: {:?}, ckgmod: {:?}, cck0dir: {:?}, cck1dir: {:?}, trgsens: {:?}, trgsrc: {:?}, cckdiv: {:?}, procdiv: {=u8:?}, ckgactive: {=bool:?} }}",
+                "Ckgcr {{ ckgden: {=bool:?}, cck0en: {=bool:?}, cck1en: {=bool:?}, ckgmod: {:?}, cck0dir: {:?}, cck1dir: {:?}, trgsens: {:?}, trgsrc: {:?}, cckdiv: {:?}, procdiv: {=u8:?}, ckgactive: {=bool:?} }}",
                 self.ckgden(),
                 self.cck0en(),
                 self.cck1en(),
@@ -473,17 +478,29 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
         pub const fn set_acqmod(&mut self, val: super::vals::Acqmod) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
+        #[doc = "DFLT trigger sensitivity selection. When the trigger source is TRGO, TRGSENS is not taken into account (sensitivity forced to falling edge)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trgsens(&self) -> super::vals::Trgsens {
+            let val = (self.0 >> 8usize) & 0x01;
+            super::vals::Trgsens::from_bits(val as u8)
+        }
+        #[doc = "DFLT trigger sensitivity selection. When the trigger source is TRGO, TRGSENS is not taken into account (sensitivity forced to falling edge)."]
+        #[inline(always)]
+        pub const fn set_trgsens(&mut self, val: super::vals::Trgsens) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        }
         #[doc = "DFLT trigger signal selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn trgsrc(&self) -> u8 {
+        pub const fn trgsrc(&self) -> super::vals::Trgsrc {
             let val = (self.0 >> 12usize) & 0x0f;
-            val as u8
+            super::vals::Trgsrc::from_bits(val as u8)
         }
         #[doc = "DFLT trigger signal selection."]
         #[inline(always)]
-        pub const fn set_trgsrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
+        pub const fn set_trgsrc(&mut self, val: super::vals::Trgsrc) {
+            self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
         }
         #[doc = "Number of samples to be discarded."]
         #[must_use]
@@ -536,6 +553,7 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
                 .field("dmaen", &self.dmaen())
                 .field("fth", &self.fth())
                 .field("acqmod", &self.acqmod())
+                .field("trgsens", &self.trgsens())
                 .field("trgsrc", &self.trgsrc())
                 .field("nbdis", &self.nbdis())
                 .field("dfltrun", &self.dfltrun())
@@ -548,11 +566,12 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dfltcr {{ dflten: {=bool:?}, dmaen: {=bool:?}, fth: {:?}, acqmod: {:?}, trgsrc: {=u8:?}, nbdis: {=u8:?}, dfltrun: {=bool:?}, dfltactive: {=bool:?} }}",
+                "Dfltcr {{ dflten: {=bool:?}, dmaen: {=bool:?}, fth: {:?}, acqmod: {:?}, trgsens: {:?}, trgsrc: {:?}, nbdis: {=u8:?}, dfltrun: {=bool:?}, dfltactive: {=bool:?} }}",
                 self.dflten(),
                 self.dmaen(),
                 self.fth(),
                 self.acqmod(),
+                self.trgsens(),
                 self.trgsrc(),
                 self.nbdis(),
                 self.dfltrun(),
@@ -565,14 +584,14 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dfltdr(pub u32);
     impl Dfltdr {
-        #[doc = "DR. Data processed by DFT"]
+        #[doc = "Data processed by DFLT0."]
         #[must_use]
         #[inline(always)]
         pub const fn dr(&self) -> u32 {
             let val = (self.0 >> 8usize) & 0x00ff_ffff;
             val as u32
         }
-        #[doc = "DR. Data processed by DFT"]
+        #[doc = "Data processed by DFLT0."]
         #[inline(always)]
         pub const fn set_dr(&mut self, val: u32) {
             self.0 = (self.0 & !(0x00ff_ffff << 8usize)) | (((val as u32) & 0x00ff_ffff) << 8usize);
@@ -1007,14 +1026,14 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Gcr(pub u32);
     impl Gcr {
-        #[doc = "Trigger output control Set by software and reset by."]
+        #[doc = "Trigger output control. Set by software and reset by hardware. Writing 1 generates a positive pulse on adf_trgo and triggers the acquisition on enabled filters having ACQMOD = 01x and TRGO selected as trigger."]
         #[must_use]
         #[inline(always)]
         pub const fn trgo(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Trigger output control Set by software and reset by."]
+        #[doc = "Trigger output control. Set by software and reset by hardware. Writing 1 generates a positive pulse on adf_trgo and triggers the acquisition on enabled filters having ACQMOD = 01x and TRGO selected as trigger."]
         #[inline(always)]
         pub const fn set_trgo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -1038,19 +1057,19 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
             defmt::write!(f, "Gcr {{ trgo: {=bool:?} }}", self.trgo())
         }
     }
-    #[doc = "ADF SAD ambient noise level register. This bitfield is set by hardware. It contains the latest ambient noise level computed by the SAD. To refresh this bitfield, the SDLVLF flag must be cleared."]
+    #[doc = "ADF SAD ambient noise level register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sadanlvr(pub u32);
     impl Sadanlvr {
-        #[doc = "ANLVL."]
+        #[doc = "Ambient noise level estimation. Set by hardware, contains the latest ambient noise level computed by the SAD. To refresh this bitfield, the SDLVLF flag must be cleared."]
         #[must_use]
         #[inline(always)]
         pub const fn anlvl(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x7fff;
             val as u16
         }
-        #[doc = "ANLVL."]
+        #[doc = "Ambient noise level estimation. Set by hardware, contains the latest ambient noise level computed by the SAD. To refresh this bitfield, the SDLVLF flag must be cleared."]
         #[inline(always)]
         pub const fn set_anlvl(&mut self, val: u16) {
             self.0 = (self.0 & !(0x7fff << 0usize)) | (((val as u32) & 0x7fff) << 0usize);
@@ -1079,38 +1098,38 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sadcfgr(pub u32);
     impl Sadcfgr {
-        #[doc = "SNTHR."]
+        #[doc = "Signal to noise threshold."]
         #[must_use]
         #[inline(always)]
         pub const fn snthr(&self) -> super::vals::Snthr {
             let val = (self.0 >> 0usize) & 0x0f;
             super::vals::Snthr::from_bits(val as u8)
         }
-        #[doc = "SNTHR."]
+        #[doc = "Signal to noise threshold."]
         #[inline(always)]
         pub const fn set_snthr(&mut self, val: super::vals::Snthr) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
         }
-        #[doc = "ANSLP."]
+        #[doc = "Ambient noise slope control."]
         #[must_use]
         #[inline(always)]
         pub const fn anslp(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x07;
             val as u8
         }
-        #[doc = "ANSLP."]
+        #[doc = "Ambient noise slope control."]
         #[inline(always)]
         pub const fn set_anslp(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
         }
-        #[doc = "LFRNB."]
+        #[doc = "Number of learning frames."]
         #[must_use]
         #[inline(always)]
         pub const fn lfrnb(&self) -> super::vals::Lfrnb {
             let val = (self.0 >> 8usize) & 0x07;
             super::vals::Lfrnb::from_bits(val as u8)
         }
-        #[doc = "LFRNB."]
+        #[doc = "Number of learning frames."]
         #[inline(always)]
         pub const fn set_lfrnb(&mut self, val: super::vals::Lfrnb) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
@@ -1127,14 +1146,14 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
         pub const fn set_hgovr(&mut self, val: super::vals::Hgovr) {
             self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
         }
-        #[doc = "ANMIN."]
+        #[doc = "Minimum noise level."]
         #[must_use]
         #[inline(always)]
         pub const fn anmin(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0x1fff;
             val as u16
         }
-        #[doc = "ANMIN."]
+        #[doc = "Minimum noise level."]
         #[inline(always)]
         pub const fn set_anmin(&mut self, val: u16) {
             self.0 = (self.0 & !(0x1fff << 16usize)) | (((val as u32) & 0x1fff) << 16usize);
@@ -1353,32 +1372,38 @@ can only be updated when BSMXACTIVE is set to 0. This BSMXACTIVE flag cannot go 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sitfcr(pub u32);
     impl Sitfcr {
+        #[doc = "Serial interface enable."]
         #[must_use]
         #[inline(always)]
         pub const fn sitfen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
+        #[doc = "Serial interface enable."]
         #[inline(always)]
         pub const fn set_sitfen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "Serial clock source."]
         #[must_use]
         #[inline(always)]
         pub const fn scksrc(&self) -> super::vals::Scksrc {
             let val = (self.0 >> 1usize) & 0x03;
             super::vals::Scksrc::from_bits(val as u8)
         }
+        #[doc = "Serial clock source."]
         #[inline(always)]
         pub const fn set_scksrc(&mut self, val: super::vals::Scksrc) {
             self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
+        #[doc = "Serial interface type."]
         #[must_use]
         #[inline(always)]
         pub const fn sitfmod(&self) -> super::vals::Sitfmod {
             let val = (self.0 >> 4usize) & 0x03;
             super::vals::Sitfmod::from_bits(val as u8)
         }
+        #[doc = "Serial interface type."]
         #[inline(always)]
         pub const fn set_sitfmod(&mut self, val: super::vals::Sitfmod) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
@@ -1397,14 +1422,14 @@ values lower than four are invalid."]
         pub const fn set_sth(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
-        #[doc = "SITFACTIVE."]
+        #[doc = "Serial interface active flag."]
         #[must_use]
         #[inline(always)]
         pub const fn sitfactive(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "SITFACTIVE."]
+        #[doc = "Serial interface active flag."]
         #[inline(always)]
         pub const fn set_sitfactive(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1442,6 +1467,42 @@ values lower than four are invalid."]
             )
         }
     }
+    #[doc = "ADF trigger input selection register (only on STM32U3, reserved on other chips)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Trgisel(pub u32);
+    impl Trgisel {
+        #[doc = "Input selection for adf_trgi. The filter must be disabled (DFLTEN = 0) before changing this field."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trgisel(&self) -> super::vals::Trgisel {
+            let val = (self.0 >> 0usize) & 0x07;
+            super::vals::Trgisel::from_bits(val as u8)
+        }
+        #[doc = "Input selection for adf_trgi. The filter must be disabled (DFLTEN = 0) before changing this field."]
+        #[inline(always)]
+        pub const fn set_trgisel(&mut self, val: super::vals::Trgisel) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        }
+    }
+    impl Default for Trgisel {
+        #[inline(always)]
+        fn default() -> Trgisel {
+            Trgisel(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Trgisel {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Trgisel").field("trgisel", &self.trgisel()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Trgisel {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Trgisel {{ trgisel: {:?} }}", self.trgisel())
+        }
+    }
 }
 pub mod vals {
     #[doc = "DFLT trigger mode. This bitfield is set and cleared by software. It is used to select the trigger mode of the DFLT0."]
@@ -1455,9 +1516,9 @@ pub mod vals {
         #[doc = "Asynchronous single-shot acquisition mode"]
         AsynchronousSingleShot = 0x01,
         #[doc = "Synchronous continuous acquisition mode."]
-        SyncronousContinuous = 0x02,
+        SynchronousContinuous = 0x02,
         #[doc = "Synchronous single-shot acquisition mode."]
-        SyncronousSingleShot = 0x03,
+        SynchronousSingleShot = 0x03,
         #[doc = "Window continuous acquisition mode."]
         WindowContinuous = 0x04,
         _RESERVED_5 = 0x05,
@@ -1579,7 +1640,7 @@ pub mod vals {
             Bssel::to_bits(val)
         }
     }
-    #[doc = "CCK1 direction. This bit is set and reset by software. It is used to control the direction of the ADF_CCK1 pin."]
+    #[doc = "CCKx direction. It is used to control the direction of the ADF_CCKx pin."]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -1671,39 +1732,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Cckdiv) -> u8 {
             Cckdiv::to_bits(val)
-        }
-    }
-    #[doc = "CCK clock enable. This bit is set and reset by software. It is used to control the generation of the bitstream clock on the CCK pin."]
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ccken {
-        #[doc = "Bitstream clock not generated."]
-        NotGenerated = 0x0,
-        #[doc = "Bitstream clock generated on the CCK pin."]
-        Generated = 0x01,
-    }
-    impl Ccken {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ccken {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ccken {
-        #[inline(always)]
-        fn from(val: u8) -> Ccken {
-            Ccken::from_bits(val)
-        }
-    }
-    impl From<Ccken> for u8 {
-        #[inline(always)]
-        fn from(val: Ccken) -> u8 {
-            Ccken::to_bits(val)
         }
     }
     #[doc = "Select the CIC order. This bitfield is set and cleared by software. It is used to select the MCIC order."]
@@ -1889,7 +1917,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Frsize {
-        #[doc = "8 sample."]
+        #[doc = "8 samples."]
         Samples8 = 0x0,
         #[doc = "16 samples."]
         Samples16 = 0x01,
@@ -1935,19 +1963,19 @@ pub mod vals {
     pub enum Hgovr {
         #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
         Frames4 = 0x0,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 8 frames."]
         Frames8 = 0x01,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 16 frames."]
         Frames16 = 0x02,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 32 frames."]
         Frames32 = 0x03,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 64 frames."]
         Frames64 = 0x04,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 128 frames."]
         Frames128 = 0x05,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 256 frames."]
         Frames256 = 0x06,
-        #[doc = "SAD back to MONITOR state if sound is below threshold for 4 frames."]
+        #[doc = "SAD back to MONITOR state if sound is below threshold for 512 frames."]
         Frames512 = 0x07,
     }
     impl Hgovr {
@@ -2009,21 +2037,21 @@ pub mod vals {
             Hpfc::to_bits(val)
         }
     }
-    #[doc = "LFRNB. This bitfield is set and cleared by software. It is used to define the number of learning frames to perform the first estimate of the noise level."]
+    #[doc = "Number of learning frames. This bitfield is set and cleared by software. It is used to define the number of learning frames to perform the first estimate of the noise level."]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lfrnb {
-        #[doc = "2 samples."]
+        #[doc = "2 frames used to compute the initial noise level."]
         Frames2 = 0x0,
-        #[doc = "4 samples."]
+        #[doc = "4 frames used to compute the initial noise level."]
         Frames4 = 0x01,
-        #[doc = "8 samples."]
+        #[doc = "8 frames used to compute the initial noise level."]
         Frames8 = 0x02,
-        #[doc = "16 samples."]
+        #[doc = "16 frames used to compute the initial noise level."]
         Frames16 = 0x03,
-        #[doc = "32 samples."]
+        #[doc = "32 frames used to compute the initial noise level."]
         Frames32 = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
@@ -2165,9 +2193,9 @@ is bigger than the defined threshold. In this mode, the SAD is working like an a
         Learn = 0x0,
         #[doc = "SAD in MONITOR state."]
         Monitor = 0x01,
+        _RESERVED_2 = 0x02,
         #[doc = "SAD in DETECT state."]
-        Detect = 0x02,
-        _RESERVED_3 = 0x03,
+        Detect = 0x03,
     }
     impl Sadst {
         #[inline(always)]
@@ -2265,32 +2293,32 @@ is bigger than the defined threshold. In this mode, the SAD is working like an a
             Sitfmod::to_bits(val)
         }
     }
-    #[doc = "SNTHR. This bitfield is set and cleared by software. It is used to select the gain to be applied at CIC output. If the application attempts to write a new gain value while the previous one is not yet applied, this new gain value is ignored. Reading back this bitfield informs the application on the current gain value."]
+    #[doc = "Signal to noise threshold. It is used to define THR_H (and THR_L if hysteresis is enabled)."]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Snthr {
-        #[doc = "Threshold is 3.5 dB higher than ANLVL"]
-        NoisePlus3_5 = 0x0,
-        #[doc = "Threshold is 6.0 dB higher than ANLVL"]
-        NoisePlus6_0 = 0x01,
-        #[doc = "Threshold is 9.5 dB higher than ANLVL"]
-        NoisePlus9_5 = 0x02,
-        #[doc = "Threshold is 12 dB higher than ANLVL"]
-        NoisePlus12 = 0x03,
-        #[doc = "Threshold is 15.6 dB higher than ANLVL"]
-        NoisePlus15_6 = 0x04,
-        #[doc = "Threshold is 18 dB higher than ANLVL"]
-        NoisePlus18 = 0x05,
-        #[doc = "Threshold is 21.6 dB higher than ANLVL"]
-        NoisePlus21_6 = 0x06,
-        #[doc = "Threshold is 24.1 dB higher than ANLVL"]
-        NoisePlus24_1 = 0x07,
-        #[doc = "Threshold is 27.6 dB higher than ANLVL"]
-        NoisePlus27_6 = 0x08,
-        #[doc = "Threshold is 30.1 dB higher than ANLVL"]
-        NoisePlus30_1 = 0x09,
+        #[doc = "THR_H is 3.5 dB higher than ANLVL."]
+        Plus3p5dB = 0x0,
+        #[doc = "THR_H is 6.0 dB higher than ANLVL."]
+        Plus6p0dB = 0x01,
+        #[doc = "THR_H is 9.5 dB higher than ANLVL."]
+        Plus9p5dB = 0x02,
+        #[doc = "THR_H is 12 dB higher than ANLVL."]
+        Plus12dB = 0x03,
+        #[doc = "THR_H is 15.6 dB higher than ANLVL."]
+        Plus15p6dB = 0x04,
+        #[doc = "THR_H is 18 dB higher than ANLVL."]
+        Plus18dB = 0x05,
+        #[doc = "THR_H is 21.6 dB higher than ANLVL."]
+        Plus21p6dB = 0x06,
+        #[doc = "THR_H is 24.1 dB higher than ANLVL."]
+        Plus24p1dB = 0x07,
+        #[doc = "THR_H is 27.6 dB higher than ANLVL."]
+        Plus27p6dB = 0x08,
+        #[doc = "THR_H is 30.1 dB higher than ANLVL."]
+        Plus30p1dB = 0x09,
         _RESERVED_a = 0x0a,
         _RESERVED_b = 0x0b,
         _RESERVED_c = 0x0c,
@@ -2320,15 +2348,57 @@ is bigger than the defined threshold. In this mode, the SAD is working like an a
             Snthr::to_bits(val)
         }
     }
-    #[doc = "CKGEN trigger sensitivity selection. This bit is set and cleared by software. It is used to select the trigger sensitivity of the trigger signals. This bit is not significant if the CKGMOD = 0."]
+    #[doc = "Input selection for adf_trgi."]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trgisel {
+        #[doc = "adf_trgi0 selected."]
+        Trgi0 = 0x0,
+        #[doc = "adf_trgi1 selected."]
+        Trgi1 = 0x01,
+        #[doc = "adf_trgi2 selected."]
+        Trgi2 = 0x02,
+        #[doc = "adf_trgi3 selected."]
+        Trgi3 = 0x03,
+        #[doc = "adf_trgi4 selected."]
+        Trgi4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Trgisel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trgisel {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trgisel {
+        #[inline(always)]
+        fn from(val: u8) -> Trgisel {
+            Trgisel::from_bits(val)
+        }
+    }
+    impl From<Trgisel> for u8 {
+        #[inline(always)]
+        fn from(val: Trgisel) -> u8 {
+            Trgisel::to_bits(val)
+        }
+    }
+    #[doc = "Trigger sensitivity selection."]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Trgsens {
-        #[doc = "A rising edge event triggers the activation of CKGEN dividers."]
+        #[doc = "A rising edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR)."]
         RisingEdge = 0x0,
-        #[doc = "A falling edge even triggers the activation of CKGEN dividers."]
+        #[doc = "A falling edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR)."]
         FallingEdge = 0x01,
     }
     impl Trgsens {
@@ -2362,8 +2432,8 @@ is bigger than the defined threshold. In this mode, the SAD is working like an a
         #[doc = "TRGO Selected."]
         Trgo = 0x0,
         _RESERVED_1 = 0x01,
-        #[doc = "adf_trg1 selected."]
-        Trg1 = 0x02,
+        #[doc = "adf_trgi selected."]
+        Trgi = 0x02,
         _RESERVED_3 = 0x03,
         _RESERVED_4 = 0x04,
         _RESERVED_5 = 0x05,

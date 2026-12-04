@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Svmsr"),
                 }),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Wusr"),
                 }),
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Wuscr"),
                 }),
@@ -194,157 +194,25 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "pucra",
-                description: Some("PWR port A pull-up control register."),
-                array: None,
+                name: "pucr",
+                description: Some("PWR port x pull-up control register (ports A..H). Port F only on STM32U3B5/3C5."),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 8 })),
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Pucra"),
+                    fieldset: Some("Pcr"),
                 }),
             },
             BlockItem {
-                name: "pdcra",
-                description: Some("PWR port A pull-down control register."),
-                array: None,
+                name: "pdcr",
+                description: Some("PWR port x pull-down control register (ports A..H). Port F only on STM32U3B5/3C5."),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 8 })),
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Pdcra"),
-                }),
-            },
-            BlockItem {
-                name: "pucrb",
-                description: Some("PWR port B pull-up control register."),
-                array: None,
-                byte_offset: 0x58,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pucrb"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrb",
-                description: Some("PWR port B pull-down control register."),
-                array: None,
-                byte_offset: 0x5c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pdcrb"),
-                }),
-            },
-            BlockItem {
-                name: "pucrc",
-                description: Some("PWR port C pull-up control register."),
-                array: None,
-                byte_offset: 0x60,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pucrc"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrc",
-                description: Some("PWR port C pull-down control register."),
-                array: None,
-                byte_offset: 0x64,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pdcrc"),
-                }),
-            },
-            BlockItem {
-                name: "pucrd",
-                description: Some("PWR port D pull-up control register."),
-                array: None,
-                byte_offset: 0x68,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pucrd"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrd",
-                description: Some("PWR port D pull-down control register."),
-                array: None,
-                byte_offset: 0x6c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pdcrd"),
-                }),
-            },
-            BlockItem {
-                name: "pucre",
-                description: Some("PWR port E pull-up control register."),
-                array: None,
-                byte_offset: 0x70,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pucre"),
-                }),
-            },
-            BlockItem {
-                name: "pdcre",
-                description: Some("PWR port E pull-down control register."),
-                array: None,
-                byte_offset: 0x74,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pdcre"),
-                }),
-            },
-            BlockItem {
-                name: "pucrg",
-                description: Some("PWR port G pull-up control register."),
-                array: None,
-                byte_offset: 0x80,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pucrg"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrg",
-                description: Some("PWR port G pull-down control register."),
-                array: None,
-                byte_offset: 0x84,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pdcrg"),
-                }),
-            },
-            BlockItem {
-                name: "pucrh",
-                description: Some("PWR port H pull-up control register."),
-                array: None,
-                byte_offset: 0x88,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pucrh"),
-                }),
-            },
-            BlockItem {
-                name: "pdcrh",
-                description: Some("PWR port H pull-down control register."),
-                array: None,
-                byte_offset: 0x8c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pdcrh"),
+                    fieldset: Some("Pcr"),
                 }),
             },
             BlockItem {
@@ -396,7 +264,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "vbe",
-                    description: Some("None 0: VBAT battery charging disabled 1: VBAT battery charging enabled."),
+                    description: Some(
+                        "VBAT charging enable. 0: VBAT battery charging disabled 1: VBAT battery charging enabled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -405,7 +275,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vbrs",
                     description: Some(
-                        "None 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor.",
+                        "VBAT charging resistor selection. 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -490,6 +360,26 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: Some("Srampd"),
                 },
+                Field {
+                    name: "sram3pd",
+                    description: Some(
+                        "SRAM3 power down. 0: SRAM3 powered on 1: SRAM3 powered off. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Srampd"),
+                },
+                Field {
+                    name: "sram4pd",
+                    description: Some(
+                        "SRAM4 power down. 0: SRAM4 powered on 1: SRAM4 powered off. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Srampd"),
+                },
             ],
         },
         FieldSet {
@@ -499,79 +389,29 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "sram1pds1",
+                    name: "sram1pds",
                     description: Some(
-                        "None 0: SRAM1 page 1 content retained in Stop modes 1: SRAM1 page 1 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
+                        "SRAM1 page x power-down in Stop 1, Stop 2, and Stop 3 modes. Pages 1 to 2 are 16 Kbytes, pages 3 to 7 are 32 Kbytes. Pages 6 and 7 are not available on STM32U356/366.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 7, stride: 1 })),
                     enumm: Some("Pds"),
                 },
                 Field {
-                    name: "sram1pds2",
+                    name: "sram3pds",
                     description: Some(
-                        "None 0: SRAM1 page 2 content retained in Stop modes 1: SRAM1 page 2 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
+                        "SRAM3 page x (64 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5.",
                     ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: Some("Pds"),
-                },
-                Field {
-                    name: "sram1pds3",
-                    description: Some(
-                        "None 0: SRAM1 page 3 content retained in Stop modes 1: SRAM1 page 3 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Pds"),
-                },
-                Field {
-                    name: "sram1pds4",
-                    description: Some(
-                        "None 0: SRAM1 page 4 content retained in Stop modes 1: SRAM1 page 4 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Pds"),
-                },
-                Field {
-                    name: "sram1pds5",
-                    description: Some(
-                        "None 0: SRAM1 page 5 content retained in Stop modes 1: SRAM1 page 5 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Pds"),
-                },
-                Field {
-                    name: "sram1pds6",
-                    description: Some(
-                        "None 0: SRAM1 page 6 content retained in Stop modes 1: SRAM1 page 6 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Pds"),
-                },
-                Field {
-                    name: "sram1pds7",
-                    description: Some(
-                        "None 0: SRAM1 page 7 content retained in Stop modes 1: SRAM1 page 7 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: Some("Pds"),
                 },
                 Field {
                     name: "sram2pds1",
                     description: Some(
-                        "None 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes.",
+                        "SRAM2 page 1 (32 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -581,7 +421,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram2pds2",
                     description: Some(
-                        "None 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes.",
+                        "SRAM2 page 2 (24 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -591,7 +431,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram2pds3",
                     description: Some(
-                        "None 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes.",
+                        "SRAM2 page 3 (8 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -599,9 +439,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Pds"),
                 },
                 Field {
+                    name: "sram4pds",
+                    description: Some(
+                        "SRAM4 power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Pds"),
+                },
+                Field {
                     name: "icrampds",
                     description: Some(
-                        "None 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes.",
+                        "ICACHE SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -611,7 +461,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "prampds",
                     description: Some(
-                        "None 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes.",
+                        "FDCAN and USB SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -621,7 +471,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pkarampds",
                     description: Some(
-                        "None 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes.",
+                        "PKA SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -659,7 +509,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "regsel",
                     description: Some(
-                        "None 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS.",
+                        "Regulator selection. 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -669,7 +519,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fsten",
                     description: Some(
-                        "None 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled.",
+                        "Fast soft start. 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -788,6 +638,14 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "pb7_i3cpu",
+                    description: Some("Port B pin 7 I3C pull-up. Not available on STM32U375/385."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -871,1000 +729,20 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Pdcra",
+            name: "Pcr",
             extends: None,
-            description: Some("PWR port A pull-down control register."),
+            description: Some("PWR port pull control register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd0",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd1",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd2",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd4",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd5",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd6",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd7",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd8",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd9",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd10",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd11",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd12",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd14",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PA14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pdcrb",
-            extends: None,
-            description: Some("PWR port B pull-down control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd0",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd1",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd2",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd5",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd6",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd7",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd8",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd9",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd10",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd11",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd12",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd13",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd14",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd15",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PB15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pdcrc",
-            extends: None,
-            description: Some("PWR port C pull-down control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd0",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd1",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd2",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd4",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd5",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd6",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd7",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd8",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd9",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd10",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd11",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd12",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd13",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd14",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd15",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PC15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pdcrd",
-            extends: None,
-            description: Some("PWR port D pull-down control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd0",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd1",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd2",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd4",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd5",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd6",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd7",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd8",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd9",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd10",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd11",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd12",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd13",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd14",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd15",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PD15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pdcre",
-            extends: None,
-            description: Some("PWR port E pull-down control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd0",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd1",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd2",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd4",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd5",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd6",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd7",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd8",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd9",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd10",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd11",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd12",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd13",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd14",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd15",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PE15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pdcrg",
-            extends: None,
-            description: Some("PWR port G pull-down control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd2",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd4",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd5",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd6",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd7",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd8",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd9",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd10",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd11",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd12",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd13",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd14",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd15",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PG15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pdcrh",
-            extends: None,
-            description: Some("PWR port H pull-down control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pd0",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PH0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd1",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PH1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pd3",
-                    description: Some(
-                        "When set, each bit activates the pull-down on PH3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "p",
+                description: Some(
+                    "Port pull bit y (y=0..15). Activates the pull-up/pull-down on Pxy when APC is set in PWR_APCR. Reserved bits: PA14 pull-up, PA13/PA15 pull-down, PB4 pull-down, PH2 and PH4..15; PG0/PG1 only on STM32U3B5/3C5.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Privcfgr",
@@ -1895,1131 +773,25 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Pucra",
-            extends: None,
-            description: Some("PWR port A pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu0",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu1",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu2",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu4",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu5",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu6",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu7",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu8",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu9",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu10",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu11",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu12",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu13",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu15",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PA15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pucrb",
-            extends: None,
-            description: Some("PWR port B pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu0",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu1",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu2",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu4",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu5",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu6",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu7",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu8",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu9",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu10",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu11",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu12",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu13",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu14",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu15",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PB15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pucrc",
-            extends: None,
-            description: Some("PWR port C pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu0",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu1",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu2",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu4",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu5",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu6",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu7",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu8",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu9",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu10",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu11",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu12",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu13",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu14",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu15",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PC15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pucrd",
-            extends: None,
-            description: Some("PWR port D pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu0",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu1",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu2",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu4",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu5",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu6",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu7",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu8",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu9",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu10",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu11",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu12",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu13",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu14",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu15",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PD15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pucre",
-            extends: None,
-            description: Some("PWR port E pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu0",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu1",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu2",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu4",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu5",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu6",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu7",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu8",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu9",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu10",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu11",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu12",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu13",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu14",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu15",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PE15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pucrg",
-            extends: None,
-            description: Some("PWR port G pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu2",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu4",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu5",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu6",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu7",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu8",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu9",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu10",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu11",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu12",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu13",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu14",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu15",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PG15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pucrh",
-            extends: None,
-            description: Some("PWR port H pull-up control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pu0",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PH0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu1",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PH1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pu3",
-                    description: Some(
-                        "When set, each bit activates the pull-up on PH3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Seccfgr",
             extends: None,
             description: Some("PWR security configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "wup1sec",
+                    name: "wupsec",
                     description: Some(
-                        "None 0: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
+                        "WKUPx secure protection. 0: bits related to the WKUPx line in WUCR1, WUCR2, WUCR3 and WUSCR can be accessed with secure or nonsecure access. 1: secure access only.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup2sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup3sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup4sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup5sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup6sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup7sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup8sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup9sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wup10sec",
-                    description: Some(
-                        "None 0: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
                     enumm: None,
                 },
                 Field {
                     name: "lpmsec",
                     description: Some(
-                        "None 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access.",
+                        "Low-power mode secure protection. 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -3029,7 +801,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vdmsec",
                     description: Some(
-                        "None 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access.",
+                        "Voltage detection and monitoring secure protection. 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -3039,7 +811,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vbsec",
                     description: Some(
-                        "None 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access.",
+                        "Backup domain secure protection. 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -3049,7 +821,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apcsec",
                     description: Some(
-                        "None 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access.",
+                        "Pull-up/pull-down secure protection. 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -3104,7 +876,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "pvde",
-                    description: Some("None 0: PVD disabled 1: PVD enabled."),
+                    description: Some("Programmable voltage detector enable. 0: PVD disabled 1: PVD enabled."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -3122,7 +894,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "uvmen",
-                    description: Some("None 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled."),
+                    description: Some(
+                        "VDDUSB independent USB voltage monitor enable. 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -3130,7 +904,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "io2vmen",
-                    description: Some("None 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled."),
+                    description: Some(
+                        "VDDIO2 independent I/O voltage monitor enable. 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -3138,7 +914,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "avm1en",
-                    description: Some("None 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled."),
+                    description: Some(
+                        "VDDA independent analog supply voltage monitor 1 enable (1.6 V threshold). 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -3146,7 +924,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "avm2en",
-                    description: Some("None 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled."),
+                    description: Some(
+                        "VDDA independent analog supply voltage monitor 2 enable (1.8 V threshold). 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -3192,7 +972,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "regs",
-                    description: Some("None 0: LDO selected 1: SMPS selected."),
+                    description: Some("Regulator selection. 0: LDO selected 1: SMPS selected."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -3201,17 +981,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pvdo",
                     description: Some(
-                        "None 0: VDD is equal or above the PVD threshold selected by PVDLS[2:0]. 1: VDD is below the PVD threshold selected by PVDLS[2:0].",
+                        "Programmable voltage detector output. 0: VDD is equal or above the PVD threshold selected by PVDLS[2:0]. 1: VDD is below the PVD threshold selected by PVDLS[2:0].",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Pvdo"),
+                    enumm: None,
                 },
                 Field {
                     name: "vddusbrdy",
                     description: Some(
-                        "None 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor.",
+                        "VDDUSB ready. 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -3221,7 +1001,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vddio2rdy",
                     description: Some(
-                        "None 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor.",
+                        "VDDIO2 ready. 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -3231,7 +1011,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vdda1rdy",
                     description: Some(
-                        "None 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V).",
+                        "VDDA ready versus 1.6 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -3241,7 +1021,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vdda2rdy",
                     description: Some(
-                        "None 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V).",
+                        "VDDA ready versus 1.8 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -3289,7 +1069,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "r1rdy",
                     description: Some(
-                        "None 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time.",
+                        "Ready bit for VCORE voltage range 1 selection. 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -3299,7 +1079,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "r2rdy",
                     description: Some(
-                        "None 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time.",
+                        "Ready bit for VCORE voltage range 2 selection. 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -3323,88 +1103,14 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("PWR wakeup control register 1."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "wupen1",
-                    description: Some("None 0: Wakeup line WKUP1 disabled 1: Wakeup line WKUP1 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen2",
-                    description: Some("None 0: Wakeup line WKUP2 disabled 1: Wakeup line WKUP2 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen3",
-                    description: Some("None 0: Wakeup line WKUP3 disabled 1: Wakeup line WKUP3 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen4",
-                    description: Some("None 0: Wakeup line WKUP4 disabled 1: Wakeup line WKUP4 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen5",
-                    description: Some("None 0: Wakeup line WKUP5 disabled 1: Wakeup line WKUP5 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen6",
-                    description: Some("None 0: Wakeup line WKUP6 disabled 1: Wakeup line WKUP6 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen7",
-                    description: Some("None 0: Wakeup line WKUP7 disabled 1: Wakeup line WKUP7 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen8",
-                    description: Some("None 0: Wakeup line WKUP8 disabled 1: Wakeup line WKUP8 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen9",
-                    description: Some("None 0: Wakeup line WKUP9 disabled 1: Wakeup line WKUP9 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wupen10",
-                    description: Some("None 0: Wakeup line WKUP10 disabled 1: Wakeup line WKUP10 enabled."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "wupen",
+                description: Some("Wake-up line WKUPx enable. 0: disabled 1: enabled. WKUP10 only on STM32U356/366."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Wucr2",
@@ -3414,11 +1120,11 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "wupp",
                 description: Some(
-                    "This bit must be configured when WUPEN1 = 0. It has no effect when WUSEL1 = 11. 0: Detection on high level (rising edge) 1: Detection on low level (falling edge).",
+                    "Wake-up pin WKUPx polarity. Must be configured when WUPENx = 0. Index 8 (WKUP9) is reserved; WKUP10 only on STM32U356/366.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
                 enumm: Some("Wupp"),
             }],
         },
@@ -3515,196 +1221,30 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("PWR wakeup status clear register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "cwuf1",
-                    description: Some("Writing 1 to this bit clears the WUF1 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf2",
-                    description: Some("Writing 1 to this bit clears the WUF2 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf3",
-                    description: Some("Writing 1 to this bit clears the WUF3 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf4",
-                    description: Some("Writing 1 to this bit clears the WUF4 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf5",
-                    description: Some("Writing 1 to this bit clears the WUF5 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf6",
-                    description: Some("Writing 1 to this bit clears the WUF6 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf7",
-                    description: Some("Writing 1 to this bit clears the WUF7 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf8",
-                    description: Some("Writing 1 to this bit clears the WUF8 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf9",
-                    description: Some("Writing 1 to this bit clears the WUF9 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf10",
-                    description: Some("Writing 1 to this bit clears the WUF10 flag in WUSR."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "cwuf",
+                description: Some("Wake-up flag x clear. Writing 1 clears WUFx in PWR_WUSR."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Wusr",
             extends: None,
             description: Some("PWR wakeup status register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "wuf1",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP1 line. This bit is cleared by writing 1 in the CWUF1 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN1=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf2",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP2 line. This bit is cleared by writing 1 in the CWUF2 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN2=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf3",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP3 line. This bit is cleared by writing 1 in the CWUF3 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN3=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf4",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP4 line. This bit is cleared by writing 1 in the CWUF4 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN4=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf5",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP5 line. This bit is cleared by writing 1 in the CWUF5 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN5=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf6",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP6 line. This bit is cleared by writing 1 in the CWUF6 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN6=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf7",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP7 line. This bit is cleared by writing 1 in the CWUF7 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN7=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf8",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP8 line. This bit is cleared by writing 1 in the CWUF8 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN8=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf9",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP9 line. This bit is cleared by writing 1 in the CWUF9 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN9=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wuf10",
-                    description: Some(
-                        "This bit is set when a wakeup event is detected on WKUP10 line. This bit is cleared by writing 1 in the CWUF10 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN10=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "wuf",
+                description: Some(
+                    "Wake-up flag x. Set when a wake-up event is detected on WKUPx; cleared by writing 1 in CWUFx.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
+                enumm: None,
+            }],
         },
     ],
     enums: &[
@@ -3735,6 +1275,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
+                    name: "Shutdown",
+                    description: Some("Shutdown mode"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Standby",
+                    description: Some("Standby mode"),
+                    value: 4,
+                },
+                EnumVariant {
                     name: "Stop0",
                     description: Some("Stop 0 mode."),
                     value: 0,
@@ -3753,26 +1303,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Stop3",
                     description: Some("Stop 3 mode."),
                     value: 3,
-                },
-                EnumVariant {
-                    name: "Stop4",
-                    description: Some("Standby mode."),
-                    value: 4,
-                },
-                EnumVariant {
-                    name: "Stop5",
-                    description: Some("Standby mode."),
-                    value: 5,
-                },
-                EnumVariant {
-                    name: "Stop6",
-                    description: Some("Shutdown mode."),
-                    value: 6,
-                },
-                EnumVariant {
-                    name: "Stop7",
-                    description: Some("Shutdown mode."),
-                    value: 7,
                 },
             ],
         },
@@ -3799,7 +1329,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "PvdIn",
+                    name: "External",
                     description: Some("External input analog voltage PVD_IN (compared internally to VREFINT)."),
                     value: 7,
                 },
@@ -3837,23 +1367,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "V2_9",
                     description: Some("VPVD6 around 2.9V."),
                     value: 6,
-                },
-            ],
-        },
-        Enum {
-            name: "Pvdo",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "AboveOrEqual",
-                    description: Some("VDD is equal or above the PVD threshold selected by PVDLS[2:0]."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Below",
-                    description: Some("VDD is below the PVD threshold selected by PVDLS[2:0]."),
-                    value: 1,
                 },
             ],
         },
@@ -3918,12 +1431,12 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Charge1_5k",
+                    name: "R1_5kOhm",
                     description: Some("Charge VBAT through a 1.5 k ohm resistor."),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Charge5k",
+                    name: "R5kOhm",
                     description: Some("Charge VBAT through a 5 k ohm resistor."),
                     value: 0,
                 },

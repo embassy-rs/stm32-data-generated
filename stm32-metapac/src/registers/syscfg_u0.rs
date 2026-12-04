@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Skr"),
                 }),
@@ -67,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline0"),
                 }),
@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline1"),
                 }),
@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x88,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline2"),
                 }),
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline3"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x90,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline4"),
                 }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x94,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline5"),
                 }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x98,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline6"),
                 }),
@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x9c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline7"),
                 }),
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xa0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline8"),
                 }),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xa4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline9"),
                 }),
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xa8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline10"),
                 }),
@@ -188,7 +188,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xac,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline11"),
                 }),
@@ -199,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xb0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline12"),
                 }),
@@ -210,7 +210,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xb4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline13"),
                 }),
@@ -221,7 +221,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xb8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline14"),
                 }),
@@ -232,7 +232,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xbc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline15"),
                 }),
@@ -243,7 +243,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline16"),
                 }),
@@ -254,7 +254,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline17"),
                 }),
@@ -265,7 +265,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline18"),
                 }),
@@ -276,7 +276,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xcc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline19"),
                 }),
@@ -287,7 +287,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xd0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline20"),
                 }),
@@ -298,7 +298,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xd4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline21"),
                 }),
@@ -309,7 +309,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xd8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline22"),
                 }),
@@ -320,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xdc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline23"),
                 }),
@@ -331,7 +331,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xe0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline24"),
                 }),
@@ -342,7 +342,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xe4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline25"),
                 }),
@@ -353,7 +353,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xe8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline26"),
                 }),
@@ -364,7 +364,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xec,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline27"),
                 }),
@@ -375,7 +375,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xf0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline28"),
                 }),
@@ -386,7 +386,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xf4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline29"),
                 }),
@@ -397,7 +397,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xf8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline30"),
                 }),
@@ -408,7 +408,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline31"),
                 }),
@@ -425,7 +425,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mem_mode",
                     description: Some(
-                        "Memory mapping selection bits These bits are set and cleared by software. They control the memory internal mapping at address 0x000010000. After reset these bits take on the value selected by the actual boot mode configuration. Refer to Section12.5: Boot configuration for more details. X0: Main flash memory mapped at 0x000010000",
+                        "Memory mapping selection bits. They control the memory internal mapping at address 0x0000 0000. After reset these bits take on the value selected by the actual boot mode configuration. Refer to Section 2.5: Boot configuration for more details.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -462,9 +462,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ir_mod",
-                    description: Some(
-                        "IR Modulation Envelope signal selection This bitfield selects the signal for IR modulation envelope:",
-                    ),
+                    description: Some("IR modulation envelope signal selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
@@ -559,9 +557,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "ccl",
+                    name: "cll",
                     description: Some(
-                        "Cortex<Superscript>1<Default 1 Font>-M0+ LOCKUP bit enable bit This bit is set by software and cleared by a system reset. It can be use to enable and lock the connection of Cortex<Superscript>1<Default 1 Font>-M0+ LOCKUP (Hardfault) output to TIM1/15/16 Break input.",
+                        "Cortex-M0+ LOCKUP bit enable bit. This bit is set by software and cleared by a system reset. It can be used to enable and lock the connection of Cortex-M0+ LOCKUP (Hardfault) output to TIM1/15/16 Break input.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1245,16 +1243,16 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "flash_itf",
-                    description: Some("Flash interface interrupt request pending"),
+                    name: "flash_ecc",
+                    description: Some("Flash interface ECC interrupt request pending"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "flash_ecc",
-                    description: Some("Flash interface ECC interrupt request pending"),
+                    name: "flash_itf",
+                    description: Some("Flash interface interrupt request pending"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1548,7 +1546,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "key",
                 description: Some(
-                    "SRAM2 write protection key for software erase The following steps are required to unlock the write protection of the SRAM2ER bit in the SYSCFG_CFGR2 register: Write 0xCA into KEY[7:0] Write 0x53 into KEY[7:0] Writing a wrong key reactivates the write protection.",
+                    "SRAM2 write protection key for software erase The following steps are required to unlock the write protection of the SRAM2ER bit in the SYSCFG_SCSR register: Write 0xCA into KEY[7:0] Write 0x53 into KEY[7:0] Writing a wrong key reactivates the write protection.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
@@ -1632,8 +1630,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Usart2",
-                    description: Some("USART2"),
+                    name: "Usart4",
+                    description: Some("USART4"),
                     value: 2,
                 },
             ],
@@ -1644,13 +1642,23 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
+                    name: "MainFlash",
+                    description: Some("Main flash memory mapped at 0x0000 0000"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "MainFlash2",
+                    description: Some("Main flash memory mapped at 0x0000 0000"),
+                    value: 2,
+                },
+                EnumVariant {
                     name: "Sram",
-                    description: Some("Embedded SRAM mapped at 0x000010000"),
+                    description: Some("Embedded SRAM mapped at 0x0000 0000"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "SystemFlash",
-                    description: Some("System flash memory mapped at 0x000010000"),
+                    description: Some("System flash memory mapped at 0x0000 0000"),
                     value: 1,
                 },
             ],

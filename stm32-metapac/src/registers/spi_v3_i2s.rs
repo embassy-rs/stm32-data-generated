@@ -413,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2se",
-                    description: Some("I2S Enabled"),
+                    description: Some("I2S Enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -429,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "astrten",
-                    description: Some("Asynchronous start enable"),
+                    description: Some("Asynchronous start enable (not available on STM32F0/F3)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -555,7 +555,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fre",
-                    description: Some("frame format error"),
+                    description: Some("Frame format error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,

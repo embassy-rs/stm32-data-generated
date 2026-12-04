@@ -19,19 +19,19 @@ impl Vrefbuf {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "control and status register."]
+    #[doc = "VREFBUF control and status register."]
     #[inline(always)]
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "calibration control register."]
+    #[doc = "VREFBUF calibration control register."]
     #[inline(always)]
     pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "calibration control register."]
+    #[doc = "VREFBUF calibration control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -67,7 +67,7 @@ pub mod regs {
             defmt::write!(f, "Ccr {{ trim: {=u8:?} }}", self.trim())
         }
     }
-    #[doc = "control and status register."]
+    #[doc = "VREFBUF control and status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Csr(pub u32);

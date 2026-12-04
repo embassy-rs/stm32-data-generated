@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfgr2",
-                description: Some("CFGR2"),
+                description: Some("SYSCFG peripheral mode configuration register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfgr3",
-                description: Some("CFGR3"),
+                description: Some("Reference control and status register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -65,7 +65,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("MemMode"),
                 },
                 Field {
                     name: "ufb",
@@ -77,18 +77,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "boot_mode",
-                    description: Some("Boot mode selected by the boot pins status bits"),
+                    description: Some("Boot mode selected by the boot pins status bits (read-only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BootMode"),
                 },
             ],
         },
         FieldSet {
             name: "Cfgr2",
             extends: None,
-            description: Some("CFGR2"),
+            description: Some("SYSCFG peripheral mode configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -96,6 +96,16 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("Firewall disable bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lcd_capa",
+                    description: Some(
+                        "LCD decoupling capacitance connection (only on STM32L0x3). Bit 1: VLCDrail2 on PB2, bit 2: VLCDrail1 on PB12, bit 3: VLCDrail3 on PB0, bit 4: VLCDrail1 on PE11, bit 5: VLCDrail3 on PE12.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 5,
                     array: None,
                     enumm: None,
                 },
@@ -160,7 +170,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfgr3",
             extends: None,
-            description: Some("CFGR3"),
+            description: Some("Reference control and status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -177,7 +187,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SelVrefOut"),
                 },
                 Field {
                     name: "enbuf_vrefint_adc",
@@ -213,7 +223,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefint_rdyf",
-                    description: Some("VREFINT ready flag"),
+                    description: Some("VREFINT ready flag (read-only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -232,7 +242,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 1-4"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
@@ -244,5 +254,77 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "BootMode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "MainFlash",
+                    description: Some("Main Flash memory boot mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sram",
+                    description: Some("Embedded SRAM boot mode"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "SystemFlash",
+                    description: Some("System Flash memory boot mode"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "MemMode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "MainFlash",
+                    description: Some("Main Flash memory mapped at 0x0000 0000"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sram",
+                    description: Some("SRAM mapped at 0x0000 0000"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "SystemFlash",
+                    description: Some("System Flash memory mapped at 0x0000 0000"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "SelVrefOut",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("No pad connected"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Pb0",
+                    description: Some("PB0 connected"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Pb0Pb1",
+                    description: Some("PB0 and PB1 connected"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Pb1",
+                    description: Some("PB1 connected"),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

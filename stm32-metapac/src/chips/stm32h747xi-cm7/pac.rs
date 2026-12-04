@@ -779,7 +779,7 @@ pub mod crs;
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_h7rm0399.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dfsdm_v1.rs"]
 pub mod dfsdm;
@@ -837,7 +837,7 @@ pub mod rcc;
 pub mod rng;
 #[path = "../../peripherals/rtc_v2_h7.rs"]
 pub mod rtc;
-#[path = "../../peripherals/sai_v3_4pdm.rs"]
+#[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
 #[path = "../../peripherals/sdmmc_v2.rs"]
 pub mod sdmmc;
@@ -855,7 +855,7 @@ pub mod tscal;
 pub mod uid;
 #[path = "../../peripherals/usart_v4.rs"]
 pub mod usart;
-#[path = "../../peripherals/vrefbuf_v2a1.rs"]
+#[path = "../../peripherals/vrefbuf_v2a3.rs"]
 pub mod vrefbuf;
 #[path = "../../peripherals/vrefintcal_v1.rs"]
 pub mod vrefintcal;

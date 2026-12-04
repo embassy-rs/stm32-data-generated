@@ -71,17 +71,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Peripheral Block Enable"]
+        #[doc = "Peripheral block enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn spdifen(&self) -> u8 {
+        pub const fn spdifrxen(&self) -> super::vals::Spdifrxen {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Spdifrxen::from_bits(val as u8)
         }
-        #[doc = "Peripheral Block Enable"]
+        #[doc = "Peripheral block enable"]
         #[inline(always)]
-        pub const fn set_spdifen(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_spdifrxen(&mut self, val: super::vals::Spdifrxen) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Receiver DMA ENable for data flow"]
         #[must_use]
@@ -107,17 +107,17 @@ pub mod regs {
         pub const fn set_rxsteo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "RX Data format"]
+        #[doc = "RX data format"]
         #[must_use]
         #[inline(always)]
-        pub const fn drfmt(&self) -> u8 {
+        pub const fn drfmt(&self) -> super::vals::Drfmt {
             let val = (self.0 >> 4usize) & 0x03;
-            val as u8
+            super::vals::Drfmt::from_bits(val as u8)
         }
-        #[doc = "RX Data format"]
+        #[doc = "RX data format"]
         #[inline(always)]
-        pub const fn set_drfmt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_drfmt(&mut self, val: super::vals::Drfmt) {
+            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Mask Parity error bit"]
         #[must_use]
@@ -194,14 +194,14 @@ pub mod regs {
         #[doc = "Maximum allowed re-tries during synchronization phase"]
         #[must_use]
         #[inline(always)]
-        pub const fn nbtr(&self) -> u8 {
+        pub const fn nbtr(&self) -> super::vals::Nbtr {
             let val = (self.0 >> 12usize) & 0x03;
-            val as u8
+            super::vals::Nbtr::from_bits(val as u8)
         }
         #[doc = "Maximum allowed re-tries during synchronization phase"]
         #[inline(always)]
-        pub const fn set_nbtr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
+        pub const fn set_nbtr(&mut self, val: super::vals::Nbtr) {
+            self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "Wait For Activity"]
         #[must_use]
@@ -215,38 +215,38 @@ pub mod regs {
         pub const fn set_wfa(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "input selection"]
+        #[doc = "SPDIFRX input selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn insel(&self) -> u8 {
+        pub const fn insel(&self) -> super::vals::Insel {
             let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+            super::vals::Insel::from_bits(val as u8)
         }
-        #[doc = "input selection"]
+        #[doc = "SPDIFRX input selection"]
         #[inline(always)]
-        pub const fn set_insel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_insel(&mut self, val: super::vals::Insel) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
-        #[doc = "Symbol Clock Enable"]
+        #[doc = "Symbol clock enable (not documented in RM0433/RM0399 for STM32H742/743/745/747/750/753/755/757)"]
         #[must_use]
         #[inline(always)]
         pub const fn cksen(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Symbol Clock Enable"]
+        #[doc = "Symbol clock enable (not documented in RM0433/RM0399 for STM32H742/743/745/747/750/753/755/757)"]
         #[inline(always)]
         pub const fn set_cksen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Backup Symbol Clock Enable"]
+        #[doc = "Backup symbol clock enable (not documented in RM0433/RM0399 for STM32H742/743/745/747/750/753/755/757)"]
         #[must_use]
         #[inline(always)]
         pub const fn cksbkpen(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "Backup Symbol Clock Enable"]
+        #[doc = "Backup symbol clock enable (not documented in RM0433/RM0399 for STM32H742/743/745/747/750/753/755/757)"]
         #[inline(always)]
         pub const fn set_cksbkpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
@@ -262,7 +262,7 @@ pub mod regs {
     impl core::fmt::Debug for Cr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr")
-                .field("spdifen", &self.spdifen())
+                .field("spdifrxen", &self.spdifrxen())
                 .field("rxdmaen", &self.rxdmaen())
                 .field("rxsteo", &self.rxsteo())
                 .field("drfmt", &self.drfmt())
@@ -285,8 +285,8 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ spdifen: {=u8:?}, rxdmaen: {=bool:?}, rxsteo: {=bool:?}, drfmt: {=u8:?}, pmsk: {=bool:?}, vmsk: {=bool:?}, cumsk: {=bool:?}, ptmsk: {=bool:?}, cbdmaen: {=bool:?}, chsel: {=bool:?}, nbtr: {=u8:?}, wfa: {=bool:?}, insel: {=u8:?}, cksen: {=bool:?}, cksbkpen: {=bool:?} }}",
-                self.spdifen(),
+                "Cr {{ spdifrxen: {:?}, rxdmaen: {=bool:?}, rxsteo: {=bool:?}, drfmt: {:?}, pmsk: {=bool:?}, vmsk: {=bool:?}, cumsk: {=bool:?}, ptmsk: {=bool:?}, cbdmaen: {=bool:?}, chsel: {=bool:?}, nbtr: {:?}, wfa: {=bool:?}, insel: {:?}, cksen: {=bool:?}, cksbkpen: {=bool:?} }}",
+                self.spdifrxen(),
                 self.rxdmaen(),
                 self.rxsteo(),
                 self.drfmt(),
@@ -430,14 +430,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fmt0Dr(pub u32);
     impl Fmt0Dr {
-        #[doc = "Parity Error bit"]
+        #[doc = "Data value"]
         #[must_use]
         #[inline(always)]
         pub const fn dr(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0x00ff_ffff;
             val as u32
         }
-        #[doc = "Parity Error bit"]
+        #[doc = "Data value"]
         #[inline(always)]
         pub const fn set_dr(&mut self, val: u32) {
             self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
@@ -602,14 +602,14 @@ pub mod regs {
         pub const fn set_pt(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
         }
-        #[doc = "Parity Error bit"]
+        #[doc = "Data value"]
         #[must_use]
         #[inline(always)]
         pub const fn dr(&self) -> u32 {
             let val = (self.0 >> 8usize) & 0x00ff_ffff;
             val as u32
         }
-        #[doc = "Parity Error bit"]
+        #[doc = "Data value"]
         #[inline(always)]
         pub const fn set_dr(&mut self, val: u32) {
             self.0 = (self.0 & !(0x00ff_ffff << 8usize)) | (((val as u32) & 0x00ff_ffff) << 8usize);
@@ -654,26 +654,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fmt2Dr(pub u32);
     impl Fmt2Dr {
-        #[doc = "Channel A data value"]
+        #[doc = "Data value (channel B per RM)"]
         #[must_use]
         #[inline(always)]
         pub const fn drnl1(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Channel A data value"]
+        #[doc = "Data value (channel B per RM)"]
         #[inline(always)]
         pub const fn set_drnl1(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "Channel B data value"]
+        #[doc = "Data value (channel A per RM)"]
         #[must_use]
         #[inline(always)]
         pub const fn drnl2(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Channel B data value"]
+        #[doc = "Data value (channel A per RM)"]
         #[inline(always)]
         pub const fn set_drnl2(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -1031,13 +1031,13 @@ pub mod regs {
         #[doc = "Duration of 5 symbols counted with SPDIF_CLK"]
         #[must_use]
         #[inline(always)]
-        pub const fn width(&self) -> u16 {
+        pub const fn width5(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0x7fff;
             val as u16
         }
         #[doc = "Duration of 5 symbols counted with SPDIF_CLK"]
         #[inline(always)]
-        pub const fn set_width(&mut self, val: u16) {
+        pub const fn set_width5(&mut self, val: u16) {
             self.0 = (self.0 & !(0x7fff << 16usize)) | (((val as u32) & 0x7fff) << 16usize);
         }
     }
@@ -1060,7 +1060,7 @@ pub mod regs {
                 .field("ferr", &self.ferr())
                 .field("serr", &self.serr())
                 .field("terr", &self.terr())
-                .field("width", &self.width())
+                .field("width5", &self.width5())
                 .finish()
         }
     }
@@ -1069,7 +1069,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ rxne: {=bool:?}, csrne: {=bool:?}, perr: {=bool:?}, ovr: {=bool:?}, sbd: {=bool:?}, syncd: {=bool:?}, ferr: {=bool:?}, serr: {=bool:?}, terr: {=bool:?}, width: {=u16:?} }}",
+                "Sr {{ rxne: {=bool:?}, csrne: {=bool:?}, perr: {=bool:?}, ovr: {=bool:?}, sbd: {=bool:?}, syncd: {=bool:?}, ferr: {=bool:?}, serr: {=bool:?}, terr: {=bool:?}, width5: {=u16:?} }}",
                 self.rxne(),
                 self.csrne(),
                 self.perr(),
@@ -1079,8 +1079,156 @@ pub mod regs {
                 self.ferr(),
                 self.serr(),
                 self.terr(),
-                self.width()
+                self.width5()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Drfmt {
+        #[doc = "Data samples are aligned in the right (LSB)"]
+        RightAligned = 0x0,
+        #[doc = "Data samples are aligned in the left (MSB)"]
+        LeftAligned = 0x01,
+        #[doc = "Data samples are packed by setting two 16-bit samples into a 32-bit word"]
+        Packed = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Drfmt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Drfmt {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Drfmt {
+        #[inline(always)]
+        fn from(val: u8) -> Drfmt {
+            Drfmt::from_bits(val)
+        }
+    }
+    impl From<Drfmt> for u8 {
+        #[inline(always)]
+        fn from(val: Drfmt) -> u8 {
+            Drfmt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Insel {
+        #[doc = "SPDIFRX_IN0 selected (SPDIFRX_IN1 in older RMs)"]
+        In0 = 0x0,
+        #[doc = "SPDIFRX_IN1 selected (SPDIFRX_IN2 in older RMs)"]
+        In1 = 0x01,
+        #[doc = "SPDIFRX_IN2 selected (SPDIFRX_IN3 in older RMs)"]
+        In2 = 0x02,
+        #[doc = "SPDIFRX_IN3 selected (SPDIFRX_IN4 in older RMs)"]
+        In3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Insel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Insel {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Insel {
+        #[inline(always)]
+        fn from(val: u8) -> Insel {
+            Insel::from_bits(val)
+        }
+    }
+    impl From<Insel> for u8 {
+        #[inline(always)]
+        fn from(val: Insel) -> u8 {
+            Insel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Nbtr {
+        #[doc = "No re-try is allowed (only one attempt)"]
+        NoRetry = 0x0,
+        #[doc = "3 re-tries allowed"]
+        Retry3 = 0x01,
+        #[doc = "15 re-tries allowed"]
+        Retry15 = 0x02,
+        #[doc = "63 re-tries allowed"]
+        Retry63 = 0x03,
+    }
+    impl Nbtr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Nbtr {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Nbtr {
+        #[inline(always)]
+        fn from(val: u8) -> Nbtr {
+            Nbtr::from_bits(val)
+        }
+    }
+    impl From<Nbtr> for u8 {
+        #[inline(always)]
+        fn from(val: Nbtr) -> u8 {
+            Nbtr::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Spdifrxen {
+        #[doc = "Disable SPDIFRX (STATE_IDLE)"]
+        Disable = 0x0,
+        #[doc = "Enable SPDIFRX synchronization only"]
+        Sync = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Enable SPDIF receiver"]
+        Receive = 0x03,
+    }
+    impl Spdifrxen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Spdifrxen {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Spdifrxen {
+        #[inline(always)]
+        fn from(val: u8) -> Spdifrxen {
+            Spdifrxen::from_bits(val)
+        }
+    }
+    impl From<Spdifrxen> for u8 {
+        #[inline(always)]
+        fn from(val: Spdifrxen) -> u8 {
+            Spdifrxen::to_bits(val)
         }
     }
 }

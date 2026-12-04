@@ -97,14 +97,14 @@ pub mod regs {
         #[doc = "PVD level selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn pls(&self) -> u8 {
+        pub const fn pls(&self) -> super::vals::Pls {
             let val = (self.0 >> 5usize) & 0x07;
-            val as u8
+            super::vals::Pls::from_bits(val as u8)
         }
         #[doc = "PVD level selection"]
         #[inline(always)]
-        pub const fn set_pls(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 5usize)) | (((val as u32) & 0x07) << 5usize);
+        pub const fn set_pls(&mut self, val: super::vals::Pls) {
+            self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
         }
         #[doc = "Disable backup domain write protection"]
         #[must_use]
@@ -154,14 +154,14 @@ pub mod regs {
         pub const fn set_mruds(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "ADCDC1"]
+        #[doc = "ADC DC-coupling improvement, refer to AN4073. Can only be set at 2.7 to 3.6 V supply with the prefetch off."]
         #[must_use]
         #[inline(always)]
         pub const fn adcdc1(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "ADCDC1"]
+        #[doc = "ADC DC-coupling improvement, refer to AN4073. Can only be set at 2.7 to 3.6 V supply with the prefetch off."]
         #[inline(always)]
         pub const fn set_adcdc1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
@@ -205,14 +205,14 @@ pub mod regs {
         #[doc = "Under-drive enable in stop mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn uden(&self) -> u8 {
+        pub const fn uden(&self) -> super::vals::Uden {
             let val = (self.0 >> 18usize) & 0x03;
-            val as u8
+            super::vals::Uden::from_bits(val as u8)
         }
         #[doc = "Under-drive enable in stop mode"]
         #[inline(always)]
-        pub const fn set_uden(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
+        pub const fn set_uden(&mut self, val: super::vals::Uden) {
+            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
     }
     impl Default for Cr1 {
@@ -247,7 +247,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpds: {=bool:?}, pdds: {:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {=u8:?}, dbp: {=bool:?}, fpds: {=bool:?}, lpuds: {=bool:?}, mruds: {=bool:?}, adcdc1: {=bool:?}, vos: {:?}, oden: {=bool:?}, odswen: {=bool:?}, uden: {=u8:?} }}",
+                "Cr1 {{ lpds: {=bool:?}, pdds: {:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, fpds: {=bool:?}, lpuds: {=bool:?}, mruds: {=bool:?}, adcdc1: {=bool:?}, vos: {:?}, oden: {=bool:?}, odswen: {=bool:?}, uden: {:?} }}",
                 self.lpds(),
                 self.pdds(),
                 self.csbf(),
@@ -270,7 +270,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr2(pub u32);
     impl Cr2 {
-        #[doc = "Clear Wakeup Pin flag for PA0"]
+        #[doc = "Clear Wakeup Pin flag for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[must_use]
         #[inline(always)]
         pub const fn cwupf(&self, n: usize) -> bool {
@@ -279,28 +279,28 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear Wakeup Pin flag for PA0"]
+        #[doc = "Clear Wakeup Pin flag for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[inline(always)]
         pub const fn set_cwupf(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Wakeup pin polarity bit for PA0"]
+        #[doc = "Wakeup pin polarity bit for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[must_use]
         #[inline(always)]
-        pub const fn wupp(&self, n: usize) -> bool {
+        pub const fn wupp(&self, n: usize) -> super::vals::Wupp {
             assert!(n < 6usize);
             let offs = 8usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            val != 0
+            super::vals::Wupp::from_bits(val as u8)
         }
-        #[doc = "Wakeup pin polarity bit for PA0"]
+        #[doc = "Wakeup pin polarity bit for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[inline(always)]
-        pub const fn set_wupp(&mut self, n: usize, val: bool) {
+        pub const fn set_wupp(&mut self, n: usize, val: super::vals::Wupp) {
             assert!(n < 6usize);
             let offs = 8usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
     }
     impl Default for Cr2 {
@@ -333,7 +333,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ cwupf[0]: {=bool:?}, cwupf[1]: {=bool:?}, cwupf[2]: {=bool:?}, cwupf[3]: {=bool:?}, cwupf[4]: {=bool:?}, cwupf[5]: {=bool:?}, wupp[0]: {=bool:?}, wupp[1]: {=bool:?}, wupp[2]: {=bool:?}, wupp[3]: {=bool:?}, wupp[4]: {=bool:?}, wupp[5]: {=bool:?} }}",
+                "Cr2 {{ cwupf[0]: {=bool:?}, cwupf[1]: {=bool:?}, cwupf[2]: {=bool:?}, cwupf[3]: {=bool:?}, cwupf[4]: {=bool:?}, cwupf[5]: {=bool:?}, wupp[0]: {:?}, wupp[1]: {:?}, wupp[2]: {:?}, wupp[3]: {:?}, wupp[4]: {:?}, wupp[5]: {:?} }}",
                 self.cwupf(0usize),
                 self.cwupf(1usize),
                 self.cwupf(2usize),
@@ -402,14 +402,14 @@ pub mod regs {
         pub const fn set_brr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Enable internal wakeup"]
+        #[doc = "Enable internal wakeup (not available on STM32F76x/F77x)"]
         #[must_use]
         #[inline(always)]
         pub const fn eiwup(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable internal wakeup"]
+        #[doc = "Enable internal wakeup (not available on STM32F76x/F77x)"]
         #[inline(always)]
         pub const fn set_eiwup(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -462,17 +462,17 @@ pub mod regs {
         pub const fn set_odswrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Under-drive ready flag"]
+        #[doc = "Under-drive ready flag, cleared by writing 1s"]
         #[must_use]
         #[inline(always)]
-        pub const fn udrdy(&self) -> u8 {
+        pub const fn udrdy(&self) -> super::vals::Udrdy {
             let val = (self.0 >> 18usize) & 0x03;
-            val as u8
+            super::vals::Udrdy::from_bits(val as u8)
         }
-        #[doc = "Under-drive ready flag"]
+        #[doc = "Under-drive ready flag, cleared by writing 1s"]
         #[inline(always)]
-        pub const fn set_udrdy(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val as u32) & 0x03) << 18usize);
+        pub const fn set_udrdy(&mut self, val: super::vals::Udrdy) {
+            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
     }
     impl Default for Csr1 {
@@ -503,7 +503,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr1 {{ wuif: {=bool:?}, sbf: {=bool:?}, pvdo: {=bool:?}, brr: {=bool:?}, eiwup: {=bool:?}, bre: {=bool:?}, vosrdy: {=bool:?}, odrdy: {=bool:?}, odswrdy: {=bool:?}, udrdy: {=u8:?} }}",
+                "Csr1 {{ wuif: {=bool:?}, sbf: {=bool:?}, pvdo: {=bool:?}, brr: {=bool:?}, eiwup: {=bool:?}, bre: {=bool:?}, vosrdy: {=bool:?}, odrdy: {=bool:?}, odswrdy: {=bool:?}, udrdy: {:?} }}",
                 self.wuif(),
                 self.sbf(),
                 self.pvdo(),
@@ -522,7 +522,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Csr2(pub u32);
     impl Csr2 {
-        #[doc = "Wakeup Pin flag for PA0"]
+        #[doc = "Wakeup Pin flag for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[must_use]
         #[inline(always)]
         pub const fn wupf(&self, n: usize) -> bool {
@@ -531,14 +531,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup Pin flag for PA0"]
+        #[doc = "Wakeup Pin flag for WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[inline(always)]
         pub const fn set_wupf(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Enable Wakeup pin for PA0"]
+        #[doc = "Enable Wakeup pin WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[must_use]
         #[inline(always)]
         pub const fn ewup(&self, n: usize) -> bool {
@@ -547,7 +547,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable Wakeup pin for PA0"]
+        #[doc = "Enable Wakeup pin WKUPx (PA0, PA2, PC1, PC13, PI8, PI11)"]
         #[inline(always)]
         pub const fn set_ewup(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -639,6 +639,118 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pls {
+        #[doc = "PVD threshold 0 (2.0 V)"]
+        Level0 = 0x0,
+        #[doc = "PVD threshold 1 (2.1 V)"]
+        Level1 = 0x01,
+        #[doc = "PVD threshold 2 (2.3 V)"]
+        Level2 = 0x02,
+        #[doc = "PVD threshold 3 (2.5 V)"]
+        Level3 = 0x03,
+        #[doc = "PVD threshold 4 (2.6 V)"]
+        Level4 = 0x04,
+        #[doc = "PVD threshold 5 (2.7 V)"]
+        Level5 = 0x05,
+        #[doc = "PVD threshold 6 (2.8 V)"]
+        Level6 = 0x06,
+        #[doc = "PVD threshold 7 (2.9 V)"]
+        Level7 = 0x07,
+    }
+    impl Pls {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pls {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pls {
+        #[inline(always)]
+        fn from(val: u8) -> Pls {
+            Pls::from_bits(val)
+        }
+    }
+    impl From<Pls> for u8 {
+        #[inline(always)]
+        fn from(val: Pls) -> u8 {
+            Pls::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Uden {
+        #[doc = "Under-drive disable"]
+        Disable = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Under-drive enable"]
+        Enable = 0x03,
+    }
+    impl Uden {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Uden {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Uden {
+        #[inline(always)]
+        fn from(val: u8) -> Uden {
+            Uden::from_bits(val)
+        }
+    }
+    impl From<Uden> for u8 {
+        #[inline(always)]
+        fn from(val: Uden) -> u8 {
+            Uden::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Udrdy {
+        #[doc = "Under-drive is disabled"]
+        Disable = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Under-drive mode is activated in Stop mode"]
+        Activated = 0x03,
+    }
+    impl Udrdy {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Udrdy {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Udrdy {
+        #[inline(always)]
+        fn from(val: u8) -> Udrdy {
+            Udrdy::from_bits(val)
+        }
+    }
+    impl From<Udrdy> for u8 {
+        #[inline(always)]
+        fn from(val: Udrdy) -> u8 {
+            Udrdy::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vos {
         _RESERVED_0 = 0x0,
         #[doc = "Scale 3 mode"]
@@ -668,6 +780,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Vos) -> u8 {
             Vos::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Wupp {
+        #[doc = "Detection on rising edge"]
+        High = 0x0,
+        #[doc = "Detection on falling edge"]
+        Low = 0x01,
+    }
+    impl Wupp {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Wupp {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Wupp {
+        #[inline(always)]
+        fn from(val: u8) -> Wupp {
+            Wupp::from_bits(val)
+        }
+    }
+    impl From<Wupp> for u8 {
+        #[inline(always)]
+        fn from(val: Wupp) -> u8 {
+            Wupp::to_bits(val)
         }
     }
 }

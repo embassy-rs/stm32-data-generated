@@ -535,14 +535,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dac2en",
-                    description: Some("DAC2 interface clock enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "pwren",
                     description: Some("Power interface clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
@@ -551,8 +543,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dacen",
-                    description: Some("DAC interface clock enable"),
+                    name: "dac1en",
+                    description: Some("DAC1 interface clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -592,7 +584,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4rst",
-                    description: Some("Timer 14 reset"),
+                    description: Some("Timer 4 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -703,14 +695,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dac2rst",
-                    description: Some("DAC2 interface reset"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "pwrrst",
                     description: Some("Power interface reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
@@ -719,8 +703,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dacrst",
-                    description: Some("DAC interface reset"),
+                    name: "dac1rst",
+                    description: Some("DAC1 interface reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -815,33 +799,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tim19en",
-                    description: Some("TIM19 timer clock enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "tim20en",
                     description: Some("TIM20 timer clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dbgmcuen",
-                    description: Some("MCU debug module clock enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hrtim1en",
-                    description: Some("High Resolution Timer 1 clock enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -927,33 +887,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "tim19rst",
-                    description: Some("TIM19 timer reset"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "tim20rst",
                     description: Some("TIM20 timer reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dbgmcurst",
-                    description: Some("Debug MCU reset"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hrtim1rst",
-                    description: Some("High Resolution Timer1 reset"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1071,14 +1007,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Ppre"),
                 },
                 Field {
-                    name: "adcpre",
-                    description: Some("ADC prescaler"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Adcpre"),
-                },
-                Field {
                     name: "pllsrc",
                     description: Some("PLL entry clock source"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
@@ -1098,7 +1026,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllmul",
-                    description: Some("PLL Multiplication Factor"),
+                    description: Some("PLL multiplication factor. Value 0b1111 also selects x16."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 4,
                     array: None,
@@ -1118,7 +1046,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Issrc"),
+                    enumm: Some("I2ssrc"),
                 },
                 Field {
                     name: "mcosel",
@@ -1137,12 +1065,12 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Mcopre"),
                 },
                 Field {
-                    name: "pllmcodiv",
+                    name: "pllnodiv",
                     description: Some("Do not divide PLL to MCO"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Pllmcodiv"),
+                    enumm: Some("Pllnodiv"),
                 },
             ],
         },
@@ -1163,14 +1091,6 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc12pres",
                     description: Some("ADC1 and ADC2 prescaler"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: Some("Adcpres"),
-                },
-                Field {
-                    name: "adc1pres",
-                    description: Some("ADC1 prescaler"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 5,
                     array: None,
@@ -1217,16 +1137,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Icsw"),
                 },
                 Field {
-                    name: "cecsw",
-                    description: Some("HDMI CEC clock source selection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Cecsw"),
-                },
-                Field {
                     name: "i2c3sw",
-                    description: Some("I2C3 clock source selection"),
+                    description: Some("I2C3 clock source selection (STM32F303xD/E only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1265,14 +1177,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Timsw"),
                 },
                 Field {
-                    name: "hrtim1sw",
-                    description: Some("Hrtim1 clock source selection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Timsw"),
-                },
-                Field {
                     name: "tim17sw",
                     description: Some("Timer17 clock source selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
@@ -1282,7 +1186,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim20sw",
-                    description: Some("Timer20 clock source selection"),
+                    description: Some("Timer20 clock source selection (STM32F303xD/E only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -1594,7 +1498,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "v18pwrrstf",
-                    description: Some("Reset flag of the 1.8 V domain"),
+                    description: Some("1.8 V domain reset flag (reserved on STM32F398xE)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1669,37 +1573,15 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "Adcpre",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Div2",
-                    description: Some("PCLK divided by 2"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Div4",
-                    description: Some("PCLK divided by 4"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Div6",
-                    description: Some("PCLK divided by 6"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Div8",
-                    description: Some("PCLK divided by 8"),
-                    value: 3,
-                },
-            ],
-        },
-        Enum {
             name: "Adcpres",
             description: None,
             bit_size: 5,
             variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("ADC clock disabled, the ADC can use the AHB clock (ADC_CCR.CKMODE)"),
+                    value: 0,
+                },
                 EnumVariant {
                     name: "Div1",
                     description: Some("PLL clock not divided"),
@@ -1763,23 +1645,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Cecsw",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "HsiDiv244",
-                    description: Some("HSI clock divided by 244 selected as CEC clock source"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Lse",
-                    description: Some("LSE clock selected as CEC clock source"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Hpre",
             description: None,
             bit_size: 4,
@@ -1832,6 +1697,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "I2ssrc",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "I2sCkin",
+                    description: Some("External clock mapped on the I2S_CKIN pin used as I2S clock source"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Sys",
+                    description: Some("System clock used as I2S clock source"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Icsw",
             description: None,
             bit_size: 1,
@@ -1845,23 +1727,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Sys",
                     description: Some("SYSCLK clock selected as I2C clock source"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Issrc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Ckin",
-                    description: Some("External clock mapped on the I2S_CKIN pin used as I2S clock source"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Sys",
-                    description: Some("System clock used as I2S clock source"),
-                    value: 0,
                 },
             ],
         },
@@ -1971,30 +1836,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pll",
-                    description: Some("PLL clock selected (divided by 1 or 2, depending en PLLMCODIV)"),
+                    description: Some("PLL clock selected (divided by 1 or 2, depending on PLLNODIV)"),
                     value: 7,
                 },
                 EnumVariant {
                     name: "Sys",
                     description: Some("System clock selected"),
                     value: 4,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllmcodiv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Div1",
-                    description: Some("PLL is not divided for MCO"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Div2",
-                    description: Some("PLL is divided by 2 for MCO"),
-                    value: 0,
                 },
             ],
         },
@@ -2077,6 +1925,23 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Mul9",
                     description: Some("PLL input clock x9"),
                     value: 7,
+                },
+            ],
+        },
+        Enum {
+            name: "Pllnodiv",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Div1",
+                    description: Some("PLL is not divided for MCO"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div2",
+                    description: Some("PLL is divided by 2 for MCO"),
+                    value: 0,
                 },
             ],
         },
@@ -2249,8 +2114,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
-                    description: Some("HSE oscillator clock divided by a prescaler used as RTC clock"),
+                    name: "HseDiv32",
+                    description: Some("HSE oscillator clock divided by 32 used as RTC clock"),
                     value: 3,
                 },
                 EnumVariant {

@@ -325,25 +325,25 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn calfact_s(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x03ff;
+            let val = (self.0 >> 0usize) & 0x01ff;
             val as u16
         }
         #[doc = "Calibration factor in single-ended mode"]
         #[inline(always)]
         pub const fn set_calfact_s(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+            self.0 = (self.0 & !(0x01ff << 0usize)) | (((val as u32) & 0x01ff) << 0usize);
         }
         #[doc = "Calibration factor in differential mode"]
         #[must_use]
         #[inline(always)]
         pub const fn calfact_d(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x03ff;
+            let val = (self.0 >> 16usize) & 0x01ff;
             val as u16
         }
         #[doc = "Calibration factor in differential mode"]
         #[inline(always)]
         pub const fn set_calfact_d(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
+            self.0 = (self.0 & !(0x01ff << 16usize)) | (((val as u32) & 0x01ff) << 16usize);
         }
         #[doc = "Calibration additional offset"]
         #[must_use]
@@ -1767,40 +1767,40 @@ only)"]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Or(pub u32);
     impl Or {
-        #[doc = "Reference voltage selection"]
+        #[doc = "Option bit 0. Internal reference voltage buffer enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn selref(&self) -> bool {
+        pub const fn op0(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Reference voltage selection"]
+        #[doc = "Option bit 0. Internal reference voltage buffer enable."]
         #[inline(always)]
-        pub const fn set_selref(&mut self, val: bool) {
+        pub const fn set_op0(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Bandgap selection"]
+        #[doc = "Option bit 1. Internal bandgap enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn selbg(&self) -> bool {
+        pub const fn op1(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Bandgap selection"]
+        #[doc = "Option bit 1. Internal bandgap enable."]
         #[inline(always)]
-        pub const fn set_selbg(&mut self, val: bool) {
+        pub const fn set_op1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "VDDCORE channel enable"]
+        #[doc = "Option bit 2. VDDCORE channel enable (ADC2 only)."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddcoreen(&self) -> bool {
+        pub const fn op2(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "VDDCORE channel enable"]
+        #[doc = "Option bit 2. VDDCORE channel enable (ADC2 only)."]
         #[inline(always)]
-        pub const fn set_vddcoreen(&mut self, val: bool) {
+        pub const fn set_op2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
     }
@@ -1814,9 +1814,9 @@ only)"]
     impl core::fmt::Debug for Or {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Or")
-                .field("selref", &self.selref())
-                .field("selbg", &self.selbg())
-                .field("vddcoreen", &self.vddcoreen())
+                .field("op0", &self.op0())
+                .field("op1", &self.op1())
+                .field("op2", &self.op2())
                 .finish()
         }
     }
@@ -1825,10 +1825,10 @@ only)"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Or {{ selref: {=bool:?}, selbg: {=bool:?}, vddcoreen: {=bool:?} }}",
-                self.selref(),
-                self.selbg(),
-                self.vddcoreen()
+                "Or {{ op0: {=bool:?}, op1: {=bool:?}, op2: {=bool:?} }}",
+                self.op0(),
+                self.op1(),
+                self.op2()
             )
         }
     }
@@ -2349,22 +2349,22 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum SampleTime {
+        #[doc = "1.5 ADC clock cycles"]
+        Cycles1_5 = 0x0,
         #[doc = "2.5 ADC clock cycles"]
-        Cycles2_5 = 0x0,
-        #[doc = "3.5 ADC clock cycles"]
-        Cycles3_5 = 0x01,
-        #[doc = "7.5 ADC clock cycles"]
-        Cycles7_5 = 0x02,
-        #[doc = "12.5 ADC clock cycles"]
-        Cycles12_5 = 0x03,
-        #[doc = "24.5 ADC clock cycles"]
-        Cycles24_5 = 0x04,
-        #[doc = "47.5 ADC clock cycles"]
-        Cycles47_5 = 0x05,
-        #[doc = "247.5 ADC clock cycles"]
-        Cycles247_5 = 0x06,
-        #[doc = "1501.5 ADC clock cycles"]
-        Cycles1501_5 = 0x07,
+        Cycles2_5 = 0x01,
+        #[doc = "6.5 ADC clock cycles"]
+        Cycles6_5 = 0x02,
+        #[doc = "11.5 ADC clock cycles"]
+        Cycles11_5 = 0x03,
+        #[doc = "23.5 ADC clock cycles"]
+        Cycles23_5 = 0x04,
+        #[doc = "46.5 ADC clock cycles"]
+        Cycles46_5 = 0x05,
+        #[doc = "246.5 ADC clock cycles"]
+        Cycles246_5 = 0x06,
+        #[doc = "1499.5 ADC clock cycles"]
+        Cycles1499_5 = 0x07,
     }
     impl SampleTime {
         #[inline(always)]

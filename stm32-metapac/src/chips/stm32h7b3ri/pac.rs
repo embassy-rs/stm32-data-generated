@@ -692,7 +692,7 @@ pub const OCTOSPI2: octospi::Octospi = unsafe { octospi::Octospi::from_ptr(0x520
 pub const DLYB_OCTOSPI2: dlyb::Dlyb = unsafe { dlyb::Dlyb::from_ptr(0x5200_b000usize as _) };
 pub const OCTOSPIM: octospim::Octospim = unsafe { octospim::Octospim::from_ptr(0x5200_b400usize as _) };
 pub const OTFDEC1: otfdec::Otfdec = unsafe { otfdec::Otfdec::from_ptr(0x5200_b800usize as _) };
-pub const GFXMMU: *mut () = 0x5200_c000usize as _;
+pub const GFXMMU: gfxmmu::Gfxmmu = unsafe { gfxmmu::Gfxmmu::from_ptr(0x5200_c000usize as _) };
 pub const EXTI: exti::Exti = unsafe { exti::Exti::from_ptr(0x5800_0000usize as _) };
 pub const SYSCFG: syscfg::Syscfg = unsafe { syscfg::Syscfg::from_ptr(0x5800_0400usize as _) };
 pub const LPUART1: usart::Lpuart = unsafe { usart::Lpuart::from_ptr(0x5800_0c00usize as _) };
@@ -752,7 +752,7 @@ pub mod cryp;
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_h7.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dfsdm_v1.rs"]
 pub mod dfsdm;
@@ -772,11 +772,13 @@ pub mod exti;
 pub mod fdcanram;
 #[path = "../../peripherals/flash_v5_h7ab.rs"]
 pub mod flash;
+#[path = "../../peripherals/gfxmmu_v2.rs"]
+pub mod gfxmmu;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
 #[path = "../../peripherals/hash_v2.rs"]
 pub mod hash;
-#[path = "../../peripherals/hsem_v2.rs"]
+#[path = "../../peripherals/hsem_v4.rs"]
 pub mod hsem;
 #[path = "../../peripherals/i2c_v2.rs"]
 pub mod i2c;
@@ -798,7 +800,7 @@ pub mod octospi;
 pub mod octospim;
 #[path = "../../peripherals/opamp_v4.rs"]
 pub mod opamp;
-#[path = "../../peripherals/otfdec_v1.rs"]
+#[path = "../../peripherals/otfdec_h7.rs"]
 pub mod otfdec;
 #[path = "../../peripherals/otg_v1.rs"]
 pub mod otg;
@@ -812,7 +814,7 @@ pub mod rcc;
 pub mod rng;
 #[path = "../../peripherals/rtc_v3_h7ab.rs"]
 pub mod rtc;
-#[path = "../../peripherals/sai_v4_4pdm.rs"]
+#[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
 #[path = "../../peripherals/sdmmc_v2.rs"]
 pub mod sdmmc;
@@ -830,7 +832,7 @@ pub mod tscal;
 pub mod uid;
 #[path = "../../peripherals/usart_v4.rs"]
 pub mod usart;
-#[path = "../../peripherals/vrefbuf_v2a1.rs"]
+#[path = "../../peripherals/vrefbuf_v2a3.rs"]
 pub mod vrefbuf;
 #[path = "../../peripherals/vrefintcal_v1.rs"]
 pub mod vrefintcal;

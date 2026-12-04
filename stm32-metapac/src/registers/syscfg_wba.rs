@@ -51,14 +51,14 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "cslockr",
+                name: "cslckr",
                 description: Some("CPU secure lock register"),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Cslockr"),
+                    fieldset: Some("Cslckr"),
                 }),
             },
             BlockItem {
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Ccvr"),
                 }),
@@ -118,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rsscmdr",
-                description: Some("RSS command register"),
+                description: Some("RSS command register (not on STM32WBA2)"),
                 array: None,
                 byte_offset: 0x2c,
                 inner: BlockItemInner::Register(Register {
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "otghsphycr",
-                description: Some("OTG_HS PHY register"),
+                description: Some("OTG_HS PHY register (only on STM32WBA62/64/65)"),
                 array: None,
                 byte_offset: 0x74,
                 inner: BlockItemInner::Register(Register {
@@ -140,13 +140,24 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "otghsphytuner2",
-                description: Some("OTG_HS PHY tune register 2"),
+                description: Some("OTG_HS PHY tune register 2 (only on STM32WBA62/64/65)"),
                 array: None,
                 byte_offset: 0x7c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Otghsphytuner2"),
+                }),
+            },
+            BlockItem {
+                name: "faier",
+                description: Some("flash abort interrupt enable register (only on STM32WBA2)"),
+                array: None,
+                byte_offset: 0x110,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Faier"),
                 }),
             },
         ],
@@ -161,7 +172,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ncc1",
                     description: Some(
-                        "NMOS compensation code of the I/Os supplied by V<sub>DD</sub>\r These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is set.",
+                        "NMOS compensation code of the I/Os supplied by V<sub>DD</sub> These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
@@ -171,7 +182,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pcc1",
                     description: Some(
-                        "PMOS compensation code of the I/Os supplied by V<sub>DD</sub>\r These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is set.",
+                        "PMOS compensation code of the I/Os supplied by V<sub>DD</sub> These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -181,7 +192,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ncc2",
                     description: Some(
-                        "NMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub>\r These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set.",
+                        "NMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) These bits are written by software to define an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -191,7 +202,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pcc2",
                     description: Some(
-                        "PMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub>\r These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set.",
+                        "PMOS compensation code of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) These bits are written by software to define an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
@@ -209,7 +220,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "en1",
                     description: Some(
-                        "VDD I/Os compensation cell enable\r This bit enables the compensation cell of the I/Os supplied by V<sub>DD</sub>.",
+                        "VDD I/Os compensation cell enable This bit enables the compensation cell of the I/Os supplied by V<sub>DD</sub>.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -219,17 +230,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cs1",
                     description: Some(
-                        "VDD I/Os code selection\r This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DD</sub>.",
+                        "VDD I/Os code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DD</sub>.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "en2",
                     description: Some(
-                        "VDDIO2 I/Os compensation cell enable\r This bit enables the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>.",
+                        "VDDIO2 I/Os (only on STM32WBA6) compensation cell enable This bit enables the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -239,17 +250,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cs2",
                     description: Some(
-                        "VDDIO2 I/Os code selection\r This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>.",
+                        "VDDIO2 I/Os (only on STM32WBA6) code selection This bit selects the code to be applied for the compensation cell of the I/Os supplied by V<sub>DDIO2</sub>.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "rdy1",
                     description: Some(
-                        "VDD I/Os compensation cell ready flag\r This bit provides the compensation cell status of the I/Os supplied by V<sub>DD</sub>.\r Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY1) is not set if the HSI clock is not enabled (HSION).",
+                        "VDD I/Os compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DD</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY1) is not set if the HSI clock is not enabled (HSION).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -259,7 +270,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rdy2",
                     description: Some(
-                        "VDDIO2 I/Os compensation cell ready flag\r This bit provides the compensation cell status of the I/Os supplied by V<sub>DDIO2</sub>.\r Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY2) is not set if the HSI clock is not enabled (HSION).",
+                        "VDDIO2 I/Os (only on STM32WBA6) compensation cell ready flag This bit provides the compensation cell status of the I/Os supplied by V<sub>DDIO2</sub>. Note: The HSI clock is required for the compensation cell to work properly. The compensation cell ready bit (RDY2) is not set if the HSI clock is not enabled (HSION).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -277,7 +288,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ncv1",
                     description: Some(
-                        "NMOS compensation value of the I/Os supplied by V<sub>DD</sub>\r This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is reset.",
+                        "NMOS compensation value of the I/Os supplied by V<sub>DD</sub> This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
@@ -287,7 +298,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pcv1",
                     description: Some(
-                        "PMOS compensation value of the I/Os supplied by V<sub>DD</sub>\r This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is reset.",
+                        "PMOS compensation value of the I/Os supplied by V<sub>DD</sub> This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS1 bit of the CCCSR is reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -297,7 +308,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ncv2",
                     description: Some(
-                        "NMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub>\r This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset.",
+                        "NMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for NMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -307,7 +318,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pcv2",
                     description: Some(
-                        "PMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub>\r This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset.",
+                        "PMOS compensation value of the I/Os supplied by V<sub>DDIO2</sub> (only on STM32WBA6) This value is provided by the cell and can be used by the CPU to compute an I/Os compensation cell code for PMOS transistors. This code is applied to the I/Os compensation cell when the CS2 bit of the CCCSR is reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
@@ -325,7 +336,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "boosten",
                     description: Some(
-                        "I/O analog switch voltage booster enable\r Access can be protected by GTZC_TZSC ADC4SEC.\r Note: Refer to Table�121 for setting.",
+                        "I/O analog switch voltage booster enable Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table 121 for setting.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -335,7 +346,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "anaswvdd",
                     description: Some(
-                        "GPIO analog switch control voltage selection\r Access can be protected by GTZC_TZSC ADC4SEC.\r Note: Refer to Table�121 for setting.",
+                        "GPIO analog switch control voltage selection Access can be protected by GTZC_TZSC ADC4SEC. Note: Refer to Table 121 for setting.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -345,7 +356,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pa6_fmp",
                     description: Some(
-                        "Fast-mode Plus drive capability activation on PA6\r This bit can be read and written only with secure access if PA6 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA6 when PA6 is not used by I2C peripheral. This can be used to dive a LED for instance.\r Access can be protected by GPIOA SEC6.",
+                        "Fast-mode Plus drive capability activation on PA6 This bit can be read and written only with secure access if PA6 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA6 when PA6 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC6.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -355,7 +366,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pa7_fmp",
                     description: Some(
-                        "Fast-mode Plus drive capability activation on PA7\r This bit can be read and written only with secure access if PA7 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA7 when PA7 is not used by I2C peripheral. This can be used to dive a LED for instance.\r Access can be protected by GPIOA SEC7.",
+                        "Fast-mode Plus drive capability activation on PA7 This bit can be read and written only with secure access if PA7 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA7 when PA7 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC7.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -365,7 +376,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pa15_fmp",
                     description: Some(
-                        "Fast-mode Plus drive capability activation on PA15\r This bit can be read and written only with secure access if PA15 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA15 when PA15 is not used by I2C peripheral. This can be used to dive a LED for instance.\r Access can be protected by GPIOA SEC15.",
+                        "Fast-mode Plus drive capability activation on PA15 This bit can be read and written only with secure access if PA15 is secure in GPIOA. This bit enables the Fast-mode Plus drive mode for PA15 when PA15 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOA SEC15.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -375,9 +386,25 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pb3_fmp",
                     description: Some(
-                        "Fast-mode Plus drive capability activation on PB3\r This bit can be read and written only with secure access if PB3 is secure in GPIOB. This bit enables the Fast-mode Plus drive mode for PB3 when PB3 is not used by I2C peripheral. This can be used to dive a LED for instance.\r Access can be protected by GPIOB SEC3.",
+                        "Fast-mode Plus drive capability activation on PB3 This bit can be read and written only with secure access if PB3 is secure in GPIOB. This bit enables the Fast-mode Plus drive mode for PB3 when PB3 is not used by I2C peripheral. This can be used to drive a LED for instance. Access can be protected by GPIOB SEC3.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rf_extpabyp1_inv",
+                    description: Some("RF_EXTPABYP1 signal inversion selection (only on STM32WBA2)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rf_extpabyp2_inv",
+                    description: Some("RF_EXTPABYP2 signal inversion selection (only on STM32WBA2)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -393,7 +420,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cll",
                     description: Some(
-                        "Cortex-M33 LOCKUP (hardfault) output enable\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the connection of Cortex-M33 LOCKUP (hardfault) output to TIM1/16/17 break input.",
+                        "Cortex-M33 LOCKUP (hardfault) output enable This bit is set by software and cleared only by a system reset. It can be used to enable and lock the connection of Cortex-M33 LOCKUP (hardfault) output to TIM1/16/17 break input.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -403,7 +430,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spl",
                     description: Some(
-                        "SRAM2 parity lock bit\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the SRAM2 parity error signal connection to TIM1/16/17 break inputs.",
+                        "SRAM2 parity lock bit This bit is set by software and cleared only by a system reset. It can be used to enable and lock the SRAM2 parity error signal connection to TIM1/16/17 break inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -413,7 +440,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pvdl",
                     description: Some(
-                        "PVD lock enable bit\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the PVD connection to TIM1/16/17 break input, as well as the PVDE and PVDLS[2:0] in the PWR register.",
+                        "PVD lock enable bit This bit is set by software and cleared only by a system reset. It can be used to enable and lock the PVD connection to TIM1/16/17 break input, as well as the PVDE and PVDLS[2:0] in the PWR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -423,7 +450,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eccl",
                     description: Some(
-                        "ECC lock\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the Flash ECC double error signal connection to TIM1/16/17 break input.",
+                        "ECC lock This bit is set by software and cleared only by a system reset. It can be used to enable and lock the Flash ECC double error signal connection to TIM1/16/17 break input.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -441,7 +468,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locknsvtor",
                     description: Some(
-                        "VTOR_NS register lock\r This bit is set by software and cleared only by a system reset.",
+                        "VTOR_NS register lock This bit is set by software and cleared only by a system reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -451,7 +478,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locknsmpu",
                     description: Some(
-                        "Non-secure MPU registers lock\r This bit is set by software and cleared only by a system reset. When set, this bit disables write access to non-secure MPU_CTRL_NS, MPU_RNR_NS and MPU_RBAR_NS registers.",
+                        "Non-secure MPU registers lock This bit is set by software and cleared only by a system reset. When set, this bit disables write access to non-secure MPU_CTRL_NS, MPU_RNR_NS and MPU_RBAR_NS registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -461,7 +488,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Cslockr",
+            name: "Cslckr",
             extends: None,
             description: Some("CPU secure lock register"),
             bit_size: 32,
@@ -469,7 +496,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locksvtaircr",
                     description: Some(
-                        "VTOR_S register and AIRCR register bits lock\r This bit is set by software and cleared only by a system reset. When set, it disables write access to VTOR_S register, PRIS and BFHFNMINS bits in the AIRCR register.",
+                        "VTOR_S register and AIRCR register bits lock This bit is set by software and cleared only by a system reset. When set, it disables write access to VTOR_S register, PRIS and BFHFNMINS bits in the AIRCR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -479,7 +506,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locksmpu",
                     description: Some(
-                        "Secure MPU registers lock\r This bit is set by software and cleared only by a system reset. When set, it disables write access to secure MPU_CTRL, MPU_RNR and MPU_RBAR registers.",
+                        "Secure MPU registers lock This bit is set by software and cleared only by a system reset. When set, it disables write access to secure MPU_CTRL, MPU_RNR and MPU_RBAR registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -489,9 +516,169 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locksau",
                     description: Some(
-                        "SAU registers lock\r This bit is set by software and cleared only by a system reset. When set, it disables write access to SAU_CTRL, SAU_RNR, SAU_RBAR and SAU_RLAR registers.",
+                        "SAU registers lock This bit is set by software and cleared only by a system reset. When set, it disables write access to SAU_CTRL, SAU_RNR, SAU_RBAR and SAU_RLAR registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Faier",
+            extends: None,
+            description: Some("flash abort interrupt enable register (only on STM32WBA2)"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "pvd",
+                    description: Some("Enable EXTI16 PVD interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti2",
+                    description: Some("Enable EXTI2 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti3",
+                    description: Some("Enable EXTI3 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti4",
+                    description: Some("Enable EXTI4 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti5",
+                    description: Some("Enable EXTI5 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lpdma_ch0",
+                    description: Some("Enable LPDMA_CH0 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lpdma_ch1",
+                    description: Some("Enable LPDMA_CH1 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lpdma_ch2",
+                    description: Some("Enable LPDMA_CH2 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lpdma_ch3",
+                    description: Some("Enable LPDMA_CH3 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "i2c1_ev",
+                    description: Some("Enable I2C1_EV interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "usart1",
+                    description: Some("Enable USART1 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lpuart1",
+                    description: Some("Enable LPUART1 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "i2c3_ev",
+                    description: Some("Enable I2C3_EV interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sai1",
+                    description: Some("Enable SAI1 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "spi3",
+                    description: Some("Enable SPI3 interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "radio",
+                    description: Some("Enable RADIO interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "wkup",
+                    description: Some("Enable PWR WKUP interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "wkup_s",
+                    description: Some("Enable PWR WKUP secure interrupt to abort flash operation"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "usb",
+                    description: Some("Enable USB interrupt to abort flash operation (not on STM32WBA23)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -506,7 +693,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "fpu_ie",
                 description: Some(
-                    "Floating point unit interrupts enable bits\r FPU_IE[5]: Inexact interrupt enable (interrupt disable at reset)\r FPU_IE[4]: Input abnormal interrupt enable\r FPU_IE[3]: Overflow interrupt enable\r FPU_IE[2]: Underflow interrupt enable\r FPU_IE[1]: Divide-by-zero interrupt enable\r FPU_IE[0]: Invalid operation Interrupt enable",
+                    "Floating point unit interrupts enable bits FPU_IE[5]: Inexact interrupt enable (interrupt disable at reset) FPU_IE[4]: Input abnormal interrupt enable FPU_IE[3]: Overflow interrupt enable FPU_IE[2]: Underflow interrupt enable FPU_IE[1]: Divide-by-zero interrupt enable FPU_IE[0]: Invalid operation Interrupt enable",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 6,
@@ -523,7 +710,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mclr",
                     description: Some(
-                        "Device memories erase status\r This bit is set by hardware when SRAM2, ICACHE, PKA SRAM erase is completed after power-on reset or tamper detection (refer to Section�75: Tamper and backup registers (TAMP) for more details). This bit is not reset by system reset and is cleared by software by writing 1 to it.",
+                        "Device memories erase status This bit is set by hardware when SRAM2, ICACHE, PKA SRAM erase is completed after power-on reset or tamper detection (refer to Section 75: Tamper and backup registers (TAMP) for more details). This bit is not reset by system reset and is cleared by software by writing 1 to it.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -533,7 +720,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ipmee",
                     description: Some(
-                        "ICACHE and PKA SRAM erase status\r This bit is set by hardware when ICACHE and PKA SRAM erase is completed after potential tamper detection (refer to Section�75: Tamper and backup registers (TAMP) for more details). This bit is cleared by software by writing 1 to it.",
+                        "ICACHE and PKA SRAM erase status This bit is set by hardware when ICACHE and PKA SRAM erase is completed after potential tamper detection (refer to Section 75: Tamper and backup registers (TAMP) for more details). This bit is cleared by software by writing 1 to it.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -586,7 +773,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Compdistune"),
                 },
                 Field {
                     name: "sqrxtune",
@@ -594,7 +781,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sqrxtune"),
                 },
                 Field {
                     name: "txpreempamptune",
@@ -602,7 +789,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txpreempamptune"),
                 },
             ],
         },
@@ -613,7 +800,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "rsscmd",
-                description: Some("RSS commands\r This field defines a command to be executed by the RSS."),
+                description: Some("RSS commands This field defines a command to be executed by the RSS."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -653,43 +840,126 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Usbrefcksel",
-        description: None,
-        bit_size: 4,
-        variants: &[
-            EnumVariant {
-                name: "Mhz16",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 16 MHz."),
-                value: 3,
-            },
-            EnumVariant {
-                name: "Mhz19_2",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 19.2 MHz."),
-                value: 8,
-            },
-            EnumVariant {
-                name: "Mhz20",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 20MHz."),
-                value: 9,
-            },
-            EnumVariant {
-                name: "Mhz24",
-                description: Some(
-                    "The kernel clock frequency provided to the OTG_HS PHY is 24 MHz (default after reset).",
-                ),
-                value: 10,
-            },
-            EnumVariant {
-                name: "Mhz26",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 26 MHz."),
-                value: 14,
-            },
-            EnumVariant {
-                name: "Mhz32",
-                description: Some("The kernel clock frequency provided to the OTG_HS PHY is 32 MHz."),
-                value: 11,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Compdistune",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plus5_9percent",
+                    description: Some("+5.9% (recommended value)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "ZeroPercent",
+                    description: Some("0% (default value)"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Cs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Cell",
+                    description: Some("I/O code from the cell (available in SYSCFG_CCVR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("I/O code from SYSCFG_CCCR"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Sqrxtune",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plus15percent",
+                    description: Some("+15% (recommended value)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ZeroPercent",
+                    description: Some("0% (default value)"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Txpreempamptune",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("HS transmitter preemphasis circuit disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "X1",
+                    description: Some("HS transmitter preemphasis circuit sources 1x preemphasis current"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "X2",
+                    description: Some("HS transmitter preemphasis circuit sources 2x preemphasis current"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "X3",
+                    description: Some("HS transmitter preemphasis circuit sources 3x preemphasis current"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Usbrefcksel",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("No clock"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mhz16",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 16 MHz."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mhz19_2",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 19.2 MHz."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Mhz20",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 20 MHz."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Mhz24",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 24 MHz."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Mhz26",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 26 MHz."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Mhz32",
+                    description: Some("The kernel clock frequency provided to the OTG_HS PHY is 32 MHz."),
+                    value: 11,
+                },
+            ],
+        },
+    ],
 };

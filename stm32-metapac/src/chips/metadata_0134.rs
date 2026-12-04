@@ -2787,7 +2787,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40013800,
         registers: Some(PeripheralRegisters {
             kind: "usart",
-            version: "v1",
+            version: "v2",
             block: "USART",
             ir: &usart::REGISTERS,
         }),
@@ -2897,7 +2897,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40004400,
         registers: Some(PeripheralRegisters {
             kind: "usart",
-            version: "v1",
+            version: "v2",
             block: "USART",
             ir: &usart::REGISTERS,
         }),
@@ -3022,7 +3022,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40004800,
         registers: Some(PeripheralRegisters {
             kind: "usart",
-            version: "v1",
+            version: "v2",
             block: "USART",
             ir: &usart::REGISTERS,
         }),
@@ -3547,7 +3547,7 @@ pub mod spi;
 pub mod timer;
 #[path = "../registers/uid_v1.rs"]
 pub mod uid;
-#[path = "../registers/usart_v1.rs"]
+#[path = "../registers/usart_v2.rs"]
 pub mod usart;
 #[path = "../registers/wwdg_v1.rs"]
 pub mod wwdg;

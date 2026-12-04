@@ -718,7 +718,7 @@
           "address": 1073885184,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v2",
             "block": "CRC"
           },
           "rcc": {
@@ -764,7 +764,7 @@
             "kernel_clock": "HCLK1",
             "enable": {
               "register": "AHBENR",
-              "field": "DMAEN"
+              "field": "DMA1EN"
             }
           },
           "interrupts": [
@@ -2551,10 +2551,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART2SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART2EN"
@@ -2647,10 +2644,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART3SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART3EN"

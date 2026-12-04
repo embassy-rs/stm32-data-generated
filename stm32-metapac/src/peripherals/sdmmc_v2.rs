@@ -90,7 +90,7 @@ impl Sdmmc {
     pub const fn acktimer(self) -> crate::common::Reg<regs::Acktimer, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "The receive and transmit FIFOs can be read or written as 32-bit wide registers. The FIFOs contain 32 entries on 32 sequential addresses. This allows the CPU to use its load and store multiple operands to read from/write to the FIFO."]
+    #[doc = "SDMMC DMA control register"]
     #[inline(always)]
     pub const fn idmactrlr(self) -> crate::common::Reg<regs::Idmactrlr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
@@ -110,17 +110,18 @@ impl Sdmmc {
     pub const fn idmabase1r(self) -> crate::common::Reg<regs::Idmabase1r, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
     }
-    #[doc = "The receive and transmit FIFOs can be only read or written as word (32-bit) wide registers. The FIFOs contain 16 entries on sequential addresses. This allows the CPU to use its load and store multiple operands to read from/write to the FIFO.When accessing SDMMC_FIFOR with half word or byte access an AHB bus fault is generated."]
+    #[doc = "SDMMC data FIFO registers. The FIFO contains 16 entries on sequential addresses; accessing it with half word or byte access generates an AHB bus fault."]
     #[inline(always)]
-    pub const fn fifor(self) -> crate::common::Reg<regs::Fifor, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
+    pub const fn fifor(self, n: usize) -> crate::common::Reg<regs::Fifor, crate::common::RW> {
+        assert!(n < 16usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 4usize) as _) }
     }
-    #[doc = "SDMMC IP version register"]
+    #[doc = "SDMMC IP version register (not documented in the reference manuals)"]
     #[inline(always)]
     pub const fn ver(self) -> crate::common::Reg<regs::Ver, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f4usize) as _) }
     }
-    #[doc = "SDMMC IP identification register"]
+    #[doc = "SDMMC IP identification register (not documented in the reference manuals)"]
     #[inline(always)]
     pub const fn id(self) -> crate::common::Reg<regs::Id, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f8usize) as _) }
@@ -231,14 +232,14 @@ pub mod regs {
         #[doc = "Wide bus mode enable bit This bit can only be written when the CPSM and DPSM are not active (CPSMACT = 0 and DPSMACT = 0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn widbus(&self) -> u8 {
+        pub const fn widbus(&self) -> super::vals::Widbus {
             let val = (self.0 >> 14usize) & 0x03;
-            val as u8
+            super::vals::Widbus::from_bits(val as u8)
         }
         #[doc = "Wide bus mode enable bit This bit can only be written when the CPSM and DPSM are not active (CPSMACT = 0 and DPSMACT = 0)"]
         #[inline(always)]
-        pub const fn set_widbus(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 14usize)) | (((val as u32) & 0x03) << 14usize);
+        pub const fn set_widbus(&mut self, val: super::vals::Widbus) {
+            self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
         #[doc = "SDMMC_CK dephasing selection bit for data and Command. This bit can only be written when the CPSM and DPSM are not active (CPSMACT = 0 and DPSMACT = 0). When clock division = 1 (CLKDIV = 0), this bit has no effect. Data and Command change on SDMMC_CK falling edge. When clock division &gt;1 (CLKDIV &gt; 0) &amp; DDR = 0: - SDMMC_CK edge occurs on SDMMCCLK rising edge. When clock division >1 (CLKDIV > 0) & DDR = 1: - Data changed on the SDMMCCLK falling edge succeeding a SDMMC_CK edge. - SDMMC_CK edge occurs on SDMMCCLK rising edge. - Data changed on the SDMMC_CK falling edge succeeding a SDMMC_CK edge. - SDMMC_CK edge occurs on SDMMCCLK rising edge."]
         #[must_use]
@@ -291,14 +292,14 @@ pub mod regs {
         #[doc = "Receive clock selection. These bits can only be written when the CPSM and DPSM are not active (CPSMACT = 0 and DPSMACT = 0)"]
         #[must_use]
         #[inline(always)]
-        pub const fn selclkrx(&self) -> u8 {
+        pub const fn selclkrx(&self) -> super::vals::Selclkrx {
             let val = (self.0 >> 20usize) & 0x03;
-            val as u8
+            super::vals::Selclkrx::from_bits(val as u8)
         }
         #[doc = "Receive clock selection. These bits can only be written when the CPSM and DPSM are not active (CPSMACT = 0 and DPSMACT = 0)"]
         #[inline(always)]
-        pub const fn set_selclkrx(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val as u32) & 0x03) << 20usize);
+        pub const fn set_selclkrx(&mut self, val: super::vals::Selclkrx) {
+            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
     }
     impl Default for Clkcr {
@@ -327,7 +328,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Clkcr {{ clkdiv: {=u16:?}, pwrsav: {=bool:?}, widbus: {=u8:?}, negedge: {=bool:?}, hwfc_en: {=bool:?}, ddr: {=bool:?}, busspeed: {=bool:?}, selclkrx: {=u8:?} }}",
+                "Clkcr {{ clkdiv: {=u16:?}, pwrsav: {=bool:?}, widbus: {:?}, negedge: {=bool:?}, hwfc_en: {=bool:?}, ddr: {=bool:?}, busspeed: {=bool:?}, selclkrx: {:?} }}",
                 self.clkdiv(),
                 self.pwrsav(),
                 self.widbus(),
@@ -383,14 +384,14 @@ pub mod regs {
         #[doc = "Wait for response bits. This bit can only be written by firmware when CPSM is disabled (CPSMEN = 0). They are used to configure whether the CPSM is to wait for a response, and if yes, which kind of response."]
         #[must_use]
         #[inline(always)]
-        pub const fn waitresp(&self) -> u8 {
+        pub const fn waitresp(&self) -> super::vals::Waitresp {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::Waitresp::from_bits(val as u8)
         }
         #[doc = "Wait for response bits. This bit can only be written by firmware when CPSM is disabled (CPSMEN = 0). They are used to configure whether the CPSM is to wait for a response, and if yes, which kind of response."]
         #[inline(always)]
-        pub const fn set_waitresp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_waitresp(&mut self, val: super::vals::Waitresp) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "CPSM waits for interrupt request. If this bit is set, the CPSM disables command timeout and waits for an card interrupt request (Response). If this bit is cleared in the CPSM Wait state, will cause the abort of the interrupt mode."]
         #[must_use]
@@ -506,7 +507,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cmdr {{ cmdindex: {=u8:?}, cmdtrans: {=bool:?}, cmdstop: {=bool:?}, waitresp: {=u8:?}, waitint: {=bool:?}, waitpend: {=bool:?}, cpsmen: {=bool:?}, dthold: {=bool:?}, bootmode: {=bool:?}, booten: {=bool:?}, cmdsuspend: {=bool:?} }}",
+                "Cmdr {{ cmdindex: {=u8:?}, cmdtrans: {=bool:?}, cmdstop: {=bool:?}, waitresp: {:?}, waitint: {=bool:?}, waitpend: {=bool:?}, cpsmen: {=bool:?}, dthold: {=bool:?}, bootmode: {=bool:?}, booten: {=bool:?}, cmdsuspend: {=bool:?} }}",
                 self.cmdindex(),
                 self.cmdtrans(),
                 self.cmdstop(),
@@ -589,23 +590,23 @@ pub mod regs {
         #[doc = "Data transfer mode selection. This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
         #[must_use]
         #[inline(always)]
-        pub const fn dtmode(&self) -> u8 {
+        pub const fn dtmode(&self) -> super::vals::Dtmode {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::Dtmode::from_bits(val as u8)
         }
         #[doc = "Data transfer mode selection. This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
         #[inline(always)]
-        pub const fn set_dtmode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_dtmode(&mut self, val: super::vals::Dtmode) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
-        #[doc = "Data block size This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0). Define the data block length when the block data transfer mode is selected: When DATALENGTH is not a multiple of DBLOCKSIZE, the transfered data is truncated at a multiple of DBLOCKSIZE. (Any remain data will not be transfered.) When DDR = 1, DBLOCKSIZE = 0000 shall not be used. (No data will be transfered)"]
+        #[doc = "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved). Can only be written when DPSM is inactive (DPSMACT = 0). When DDR = 1, 0 must not be used."]
         #[must_use]
         #[inline(always)]
         pub const fn dblocksize(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "Data block size This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0). Define the data block length when the block data transfer mode is selected: When DATALENGTH is not a multiple of DBLOCKSIZE, the transfered data is truncated at a multiple of DBLOCKSIZE. (Any remain data will not be transfered.) When DDR = 1, DBLOCKSIZE = 0000 shall not be used. (No data will be transfered)"]
+        #[doc = "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved). Can only be written when DPSM is inactive (DPSMACT = 0). When DDR = 1, 0 must not be used."]
         #[inline(always)]
         pub const fn set_dblocksize(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
@@ -711,7 +712,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dctrl {{ dten: {=bool:?}, dtdir: {=bool:?}, dtmode: {=u8:?}, dblocksize: {=u8:?}, rwstart: {=bool:?}, rwstop: {=bool:?}, rwmod: {=bool:?}, sdioen: {=bool:?}, bootacken: {=bool:?}, fiforst: {=bool:?} }}",
+                "Dctrl {{ dten: {=bool:?}, dtdir: {=bool:?}, dtmode: {:?}, dblocksize: {=u8:?}, rwstart: {=bool:?}, rwstop: {=bool:?}, rwmod: {=bool:?}, sdioen: {=bool:?}, bootacken: {=bool:?}, fiforst: {=bool:?} }}",
                 self.dten(),
                 self.dtdir(),
                 self.dtmode(),
@@ -1262,14 +1263,14 @@ are always 0 and read only). This register can be written by firmware when DPSM 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Idmabsizer(pub u32);
     impl Idmabsizer {
-        #[doc = "Number of transfers per buffer. This 8-bit value shall be multiplied by 8 to get the size of the buffer in 32-bit words and by 32 to get the size of the buffer in bytes. Example: IDMABNDT = 0x01: buffer size = 8 words = 32 bytes. These bits can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
+        #[doc = "Number of bytes per buffer. This 8-bit value must be multiplied by 8 to get the size of the buffer in 32-bit words and by 32 to get the size of the buffer in bytes. Example: IDMABNDT = 0x01: buffer size = 8 words = 32 bytes. These bits can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
         #[must_use]
         #[inline(always)]
         pub const fn idmabndt(&self) -> u8 {
             let val = (self.0 >> 5usize) & 0xff;
             val as u8
         }
-        #[doc = "Number of transfers per buffer. This 8-bit value shall be multiplied by 8 to get the size of the buffer in 32-bit words and by 32 to get the size of the buffer in bytes. Example: IDMABNDT = 0x01: buffer size = 8 words = 32 bytes. These bits can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
+        #[doc = "Number of bytes per buffer. This 8-bit value must be multiplied by 8 to get the size of the buffer in 32-bit words and by 32 to get the size of the buffer in bytes. Example: IDMABNDT = 0x01: buffer size = 8 words = 32 bytes. These bits can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
         #[inline(always)]
         pub const fn set_idmabndt(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 5usize)) | (((val as u32) & 0xff) << 5usize);
@@ -1312,14 +1313,14 @@ are always 0 and read only). This register can be written by firmware when DPSM 
         pub const fn set_idmaen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Buffer mode selection. This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
+        #[doc = "Buffer mode selection (0 = single buffer mode, 1 = double buffer mode). Can only be written when DPSM is inactive (DPSMACT = 0)."]
         #[must_use]
         #[inline(always)]
         pub const fn idmabmode(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Buffer mode selection. This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0)."]
+        #[doc = "Buffer mode selection (0 = single buffer mode, 1 = double buffer mode). Can only be written when DPSM is inactive (DPSMACT = 0)."]
         #[inline(always)]
         pub const fn set_idmabmode(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -1720,17 +1721,17 @@ are always 0 and read only). This register can be written by firmware when DPSM 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Power(pub u32);
     impl Power {
-        #[doc = "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL?11). These bits are used to define the functional state of the SDMMC signals: Any further write will be ignored, PWRCTRL value will keep 11."]
+        #[doc = "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL != 11)."]
         #[must_use]
         #[inline(always)]
-        pub const fn pwrctrl(&self) -> u8 {
+        pub const fn pwrctrl(&self) -> super::vals::Pwrctrl {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Pwrctrl::from_bits(val as u8)
         }
-        #[doc = "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL?11). These bits are used to define the functional state of the SDMMC signals: Any further write will be ignored, PWRCTRL value will keep 11."]
+        #[doc = "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL != 11)."]
         #[inline(always)]
-        pub const fn set_pwrctrl(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_pwrctrl(&mut self, val: super::vals::Pwrctrl) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Voltage switch sequence start. This bit is used to start the timing critical section of the voltage switch sequence:"]
         #[must_use]
@@ -1791,7 +1792,7 @@ are always 0 and read only). This register can be written by firmware when DPSM 
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Power {{ pwrctrl: {=u8:?}, vswitch: {=bool:?}, vswitchen: {=bool:?}, dirpol: {=bool:?} }}",
+                "Power {{ pwrctrl: {:?}, vswitch: {=bool:?}, vswitchen: {=bool:?}, dirpol: {=bool:?} }}",
                 self.pwrctrl(),
                 self.vswitch(),
                 self.vswitchen(),
@@ -1804,14 +1805,14 @@ are always 0 and read only). This register can be written by firmware when DPSM 
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ResPxR(pub u32);
     impl ResPxR {
-        #[doc = "see Table 432"]
+        #[doc = "Card status (part of the received response)"]
         #[must_use]
         #[inline(always)]
         pub const fn cardstatus(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "see Table 432"]
+        #[doc = "Card status (part of the received response)"]
         #[inline(always)]
         pub const fn set_cardstatus(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -2361,6 +2362,188 @@ are always 0 and read only). This register can be written by firmware when DPSM 
                 self.minrev(),
                 self.majrev()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dtmode {
+        #[doc = "Block data transfer ending on block count"]
+        Block = 0x0,
+        #[doc = "SDIO multibyte data transfer"]
+        SdioMultibyte = 0x01,
+        #[doc = "e-MMC stream data transfer (WIDBUS must select 1-bit wide bus mode)"]
+        EmmcStream = 0x02,
+        #[doc = "Block data transfer ending with STOP_TRANSMISSION command (not to be used with DTEN initiated data transfers)"]
+        BlockStop = 0x03,
+    }
+    impl Dtmode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dtmode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dtmode {
+        #[inline(always)]
+        fn from(val: u8) -> Dtmode {
+            Dtmode::from_bits(val)
+        }
+    }
+    impl From<Dtmode> for u8 {
+        #[inline(always)]
+        fn from(val: Dtmode) -> u8 {
+            Dtmode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pwrctrl {
+        #[doc = "After reset, reset state (SDMMC disabled, D\\[7:0\\]
+and CMD HiZ, CK driven low). When written, power-off (SDMMC disabled, D\\[7:0\\], CMD and CK driven high)"]
+        PowerOff = 0x0,
+        _RESERVED_1 = 0x01,
+        #[doc = "Power-cycle (SDMMC disabled, D\\[7:0\\], CMD and CK driven low)"]
+        PowerCycle = 0x02,
+        #[doc = "Power-on, the card is clocked"]
+        PowerOn = 0x03,
+    }
+    impl Pwrctrl {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pwrctrl {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pwrctrl {
+        #[inline(always)]
+        fn from(val: u8) -> Pwrctrl {
+            Pwrctrl::from_bits(val)
+        }
+    }
+    impl From<Pwrctrl> for u8 {
+        #[inline(always)]
+        fn from(val: Pwrctrl) -> u8 {
+            Pwrctrl::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Selclkrx {
+        #[doc = "sdmmc_io_in_ck selected as receive clock"]
+        IoInCk = 0x0,
+        #[doc = "SDMMC_CKIN feedback clock selected as receive clock"]
+        Ckin = 0x01,
+        #[doc = "sdmmc_fb_ck tuned feedback clock selected as receive clock"]
+        FbCk = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Selclkrx {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Selclkrx {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Selclkrx {
+        #[inline(always)]
+        fn from(val: u8) -> Selclkrx {
+            Selclkrx::from_bits(val)
+        }
+    }
+    impl From<Selclkrx> for u8 {
+        #[inline(always)]
+        fn from(val: Selclkrx) -> u8 {
+            Selclkrx::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Waitresp {
+        #[doc = "No response, expect CMDSENT flag"]
+        NoResponse = 0x0,
+        #[doc = "Short response, expect CMDREND or CCRCFAIL flag"]
+        ShortResponse = 0x01,
+        #[doc = "Short response, expect CMDREND flag (no CRC)"]
+        ShortResponseNoCrc = 0x02,
+        #[doc = "Long response, expect CMDREND or CCRCFAIL flag"]
+        LongResponse = 0x03,
+    }
+    impl Waitresp {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Waitresp {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Waitresp {
+        #[inline(always)]
+        fn from(val: u8) -> Waitresp {
+            Waitresp::from_bits(val)
+        }
+    }
+    impl From<Waitresp> for u8 {
+        #[inline(always)]
+        fn from(val: Waitresp) -> u8 {
+            Waitresp::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Widbus {
+        #[doc = "Default 1-bit wide bus mode, D0 used (does not support DDR)"]
+        BusWidth1 = 0x0,
+        #[doc = "4-bit wide bus mode, D\\[3:0\\]
+used"]
+        BusWidth4 = 0x01,
+        #[doc = "8-bit wide bus mode, D\\[7:0\\]
+used"]
+        BusWidth8 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Widbus {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Widbus {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Widbus {
+        #[inline(always)]
+        fn from(val: u8) -> Widbus {
+            Widbus::from_bits(val)
+        }
+    }
+    impl From<Widbus> for u8 {
+        #[inline(always)]
+        fn from(val: Widbus) -> u8 {
+            Widbus::to_bits(val)
         }
     }
 }

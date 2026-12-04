@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "csr",
-                description: Some("VREFBUF Control and Status Register."),
+                description: Some("VREFBUF control and status register."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccr",
-                description: Some("VREFBUF Calibration Control Register."),
+                description: Some("VREFBUF calibration control register."),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("VREFBUF Calibration Control Register."),
+            description: Some("VREFBUF calibration control register."),
             bit_size: 32,
             fields: &[Field {
                 name: "trim",
@@ -48,12 +48,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Csr",
             extends: None,
-            description: Some("VREFBUF Control and Status Register."),
+            description: Some("VREFBUF control and status register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "envr",
-                    description: Some("Enable Voltage Reference."),
+                    description: Some("Voltage reference buffer mode enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -61,7 +61,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hiz",
-                    description: Some("High impedence mode for the VREFBUF."),
+                    description: Some("High impedance mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,

@@ -48,25 +48,14 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "agates0",
-                    description: Some("Group-A infrastructure clock gates (lower 32)."),
-                    array: None,
+                    name: "agates",
+                    description: Some("Group-A infrastructure clock gates (index 0: lower 32, index 1: upper 32)."),
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Agates"),
-                    }),
-                },
-                BlockItem {
-                    name: "agates1",
-                    description: Some("Group-A infrastructure clock gates (upper 32)."),
-                    array: None,
-                    byte_offset: 0xc,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Agates"),
+                        fieldset: Some("Gates"),
                     }),
                 },
                 BlockItem {
@@ -77,7 +66,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Bgates"),
+                        fieldset: Some("Gates"),
                     }),
                 },
             ],
@@ -220,7 +209,9 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Npu",
             extends: None,
-            description: Some("ST Neural-ART accelerator (ATON) host interface."),
+            description: Some(
+                "ST Neural-ART accelerator (ATON) host interface. Only the host-control units are modelled. Register offsets inside the units and bit positions are not documented in RM0486 or the SVDs (apparently taken from ST ll_aton ATON.h) and are unverified.",
+            ),
             items: &[
                 BlockItem {
                     name: "clkctrl",
@@ -278,34 +269,6 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     fieldsets: &[
         FieldSet {
-            name: "Agates",
-            extends: None,
-            description: Some("Group-A clock gating register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "gates",
-                description: Some("Clock enable mask."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Bgates",
-            extends: None,
-            description: Some("Group-B unit clock gating register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "gates",
-                description: Some("Unit clock enable mask."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "BusifCtrl",
             extends: None,
             description: Some("Bus interface control register."),
@@ -349,7 +312,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "clr",
-                    description: Some("Clock controller synchronous clear."),
+                    description: Some("Global NPU synchronous reset (clear)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -440,7 +403,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "irq",
-                description: Some("IRQ flag (write back read value to ack)."),
+                description: Some(
+                    "IRQ flags (write back read value to ack). Per RM0486 a dedicated bit of this register also triggers one microinstruction in step-by-step mode (bit position undocumented).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -455,6 +420,20 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "label",
                 description: Some("Current blob section label."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Gates",
+            extends: None,
+            description: Some("Clock gating register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "gates",
+                description: Some("Clock enable mask."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -501,26 +480,26 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "streng_evt",
-                    description: Some("Streaming engine completion events (engines 0..9)."),
+                    description: Some("Streaming engine n completion event."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 10,
-                    array: None,
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
                     enumm: None,
                 },
                 Field {
                     name: "streng_err",
-                    description: Some("Streaming engine errors (engines 0..9)."),
+                    description: Some("Streaming engine n error."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 10,
-                    array: None,
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 10, stride: 1 })),
                     enumm: None,
                 },
                 Field {
                     name: "busif_err",
-                    description: Some("Bus interface error flags (BUSIF 0..1)."),
+                    description: Some("Bus interface n error."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                    bit_size: 2,
-                    array: None,
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {

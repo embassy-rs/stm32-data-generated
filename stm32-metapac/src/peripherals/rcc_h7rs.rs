@@ -31,7 +31,7 @@ impl Rcc {
     }
     #[doc = "RCC clock recovery RC register."]
     #[inline(always)]
-    pub const fn crrcr(self) -> crate::common::Reg<regs::Crrcr, crate::common::RW> {
+    pub const fn crrcr(self) -> crate::common::Reg<regs::Crrcr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "RCC CSI calibration register."]
@@ -108,12 +108,12 @@ impl Rcc {
     }
     #[doc = "RCC clock source interrupt flag register."]
     #[inline(always)]
-    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::RW> {
+    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
     }
     #[doc = "RCC clock source interrupt clear register."]
     #[inline(always)]
-    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::RW> {
+    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
     }
     #[doc = "RCC Backup domain control register."]
@@ -298,7 +298,7 @@ impl Rcc {
     pub const fn apb4lpenr(self) -> crate::common::Reg<regs::Apb4lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x017cusize) as _) }
     }
-    #[doc = "RCC APB5 sleep clock register."]
+    #[doc = "RCC APB5 low-power clock enable register."]
     #[inline(always)]
     pub const fn apb5lpenr(self) -> crate::common::Reg<regs::Apb5lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0180usize) as _) }
@@ -409,13 +409,13 @@ pub mod regs {
         #[doc = "ADF clocks enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn adfen(&self) -> bool {
+        pub const fn adf1en(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
         #[doc = "ADF clocks enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_adfen(&mut self, val: bool) {
+        pub const fn set_adf1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -437,7 +437,7 @@ pub mod regs {
                 .field("usb_otg_hsen", &self.usb_otg_hsen())
                 .field("usbphycen", &self.usbphycen())
                 .field("usb_otg_fsen", &self.usb_otg_fsen())
-                .field("adfen", &self.adfen())
+                .field("adf1en", &self.adf1en())
                 .finish()
         }
     }
@@ -446,7 +446,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1enr {{ gpdma1en: {=bool:?}, adc12en: {=bool:?}, ethen: {=bool:?}, ethtxen: {=bool:?}, ethrxen: {=bool:?}, usb_otg_hsen: {=bool:?}, usbphycen: {=bool:?}, usb_otg_fsen: {=bool:?}, adfen: {=bool:?} }}",
+                "Ahb1enr {{ gpdma1en: {=bool:?}, adc12en: {=bool:?}, ethen: {=bool:?}, ethtxen: {=bool:?}, ethrxen: {=bool:?}, usb_otg_hsen: {=bool:?}, usbphycen: {=bool:?}, usb_otg_fsen: {=bool:?}, adf1en: {=bool:?} }}",
                 self.gpdma1en(),
                 self.adc12en(),
                 self.ethen(),
@@ -455,7 +455,7 @@ pub mod regs {
                 self.usb_otg_hsen(),
                 self.usbphycen(),
                 self.usb_otg_fsen(),
-                self.adfen()
+                self.adf1en()
             )
         }
     }
@@ -575,13 +575,13 @@ pub mod regs {
         #[doc = "ADF clock enable in low-power mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn adflpen(&self) -> bool {
+        pub const fn adf1lpen(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
         #[doc = "ADF clock enable in low-power mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_adflpen(&mut self, val: bool) {
+        pub const fn set_adf1lpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -604,7 +604,7 @@ pub mod regs {
                 .field("usb_otg_hslpen", &self.usb_otg_hslpen())
                 .field("usbphyclpen", &self.usbphyclpen())
                 .field("usb_otg_fslpen", &self.usb_otg_fslpen())
-                .field("adflpen", &self.adflpen())
+                .field("adf1lpen", &self.adf1lpen())
                 .finish()
         }
     }
@@ -613,7 +613,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1lpenr {{ gpdma1lpen: {=bool:?}, adc12lpen: {=bool:?}, ethlpen: {=bool:?}, ethtxlpen: {=bool:?}, ethrxlpen: {=bool:?}, usbpdctrl: {:?}, usb_otg_hslpen: {=bool:?}, usbphyclpen: {=bool:?}, usb_otg_fslpen: {=bool:?}, adflpen: {=bool:?} }}",
+                "Ahb1lpenr {{ gpdma1lpen: {=bool:?}, adc12lpen: {=bool:?}, ethlpen: {=bool:?}, ethtxlpen: {=bool:?}, ethrxlpen: {=bool:?}, usbpdctrl: {:?}, usb_otg_hslpen: {=bool:?}, usbphyclpen: {=bool:?}, usb_otg_fslpen: {=bool:?}, adf1lpen: {=bool:?} }}",
                 self.gpdma1lpen(),
                 self.adc12lpen(),
                 self.ethlpen(),
@@ -623,7 +623,7 @@ pub mod regs {
                 self.usb_otg_hslpen(),
                 self.usbphyclpen(),
                 self.usb_otg_fslpen(),
-                self.adflpen()
+                self.adf1lpen()
             )
         }
     }
@@ -707,13 +707,13 @@ pub mod regs {
         #[doc = "ADF block reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn adfrst(&self) -> bool {
+        pub const fn adf1rst(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
         #[doc = "ADF block reset Set and reset by software."]
         #[inline(always)]
-        pub const fn set_adfrst(&mut self, val: bool) {
+        pub const fn set_adf1rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -733,7 +733,7 @@ pub mod regs {
                 .field("usb_otg_hsrst", &self.usb_otg_hsrst())
                 .field("usbphycrst", &self.usbphycrst())
                 .field("usb_otg_fsrst", &self.usb_otg_fsrst())
-                .field("adfrst", &self.adfrst())
+                .field("adf1rst", &self.adf1rst())
                 .finish()
         }
     }
@@ -742,14 +742,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb1rstr {{ gpdma1rst: {=bool:?}, adc12rst: {=bool:?}, ethrst: {=bool:?}, usb_otg_hsrst: {=bool:?}, usbphycrst: {=bool:?}, usb_otg_fsrst: {=bool:?}, adfrst: {=bool:?} }}",
+                "Ahb1rstr {{ gpdma1rst: {=bool:?}, adc12rst: {=bool:?}, ethrst: {=bool:?}, usb_otg_hsrst: {=bool:?}, usbphycrst: {=bool:?}, usb_otg_fsrst: {=bool:?}, adf1rst: {=bool:?} }}",
                 self.gpdma1rst(),
                 self.adc12rst(),
                 self.ethrst(),
                 self.usb_otg_hsrst(),
                 self.usbphycrst(),
                 self.usb_otg_fsrst(),
-                self.adfrst()
+                self.adf1rst()
             )
         }
     }
@@ -1477,13 +1477,13 @@ pub mod regs {
         #[doc = "Backup RAM clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn bkpramen(&self) -> bool {
+        pub const fn bkpsramen(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
         #[doc = "Backup RAM clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_bkpramen(&mut self, val: bool) {
+        pub const fn set_bkpsramen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
     }
@@ -1510,7 +1510,7 @@ pub mod regs {
                 .field("gpiooen", &self.gpiooen())
                 .field("gpiopen", &self.gpiopen())
                 .field("crcen", &self.crcen())
-                .field("bkpramen", &self.bkpramen())
+                .field("bkpsramen", &self.bkpsramen())
                 .finish()
         }
     }
@@ -1519,7 +1519,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb4enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpioeen: {=bool:?}, gpiofen: {=bool:?}, gpiogen: {=bool:?}, gpiohen: {=bool:?}, gpiomen: {=bool:?}, gpionen: {=bool:?}, gpiooen: {=bool:?}, gpiopen: {=bool:?}, crcen: {=bool:?}, bkpramen: {=bool:?} }}",
+                "Ahb4enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpioeen: {=bool:?}, gpiofen: {=bool:?}, gpiogen: {=bool:?}, gpiohen: {=bool:?}, gpiomen: {=bool:?}, gpionen: {=bool:?}, gpiooen: {=bool:?}, gpiopen: {=bool:?}, crcen: {=bool:?}, bkpsramen: {=bool:?} }}",
                 self.gpioaen(),
                 self.gpioben(),
                 self.gpiocen(),
@@ -1533,7 +1533,7 @@ pub mod regs {
                 self.gpiooen(),
                 self.gpiopen(),
                 self.crcen(),
-                self.bkpramen()
+                self.bkpsramen()
             )
         }
     }
@@ -1701,13 +1701,13 @@ pub mod regs {
         #[doc = "Backup RAM clock enable in low-power mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn bkpramlpen(&self) -> bool {
+        pub const fn bkpsramlpen(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
         #[doc = "Backup RAM clock enable in low-power mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_bkpramlpen(&mut self, val: bool) {
+        pub const fn set_bkpsramlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
     }
@@ -1734,7 +1734,7 @@ pub mod regs {
                 .field("gpioolpen", &self.gpioolpen())
                 .field("gpioplpen", &self.gpioplpen())
                 .field("crclpen", &self.crclpen())
-                .field("bkpramlpen", &self.bkpramlpen())
+                .field("bkpsramlpen", &self.bkpsramlpen())
                 .finish()
         }
     }
@@ -1743,7 +1743,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb4lpenr {{ gpioalpen: {=bool:?}, gpioblpen: {=bool:?}, gpioclpen: {=bool:?}, gpiodlpen: {=bool:?}, gpioelpen: {=bool:?}, gpioflpen: {=bool:?}, gpioglpen: {=bool:?}, gpiohlpen: {=bool:?}, gpiomlpen: {=bool:?}, gpionlpen: {=bool:?}, gpioolpen: {=bool:?}, gpioplpen: {=bool:?}, crclpen: {=bool:?}, bkpramlpen: {=bool:?} }}",
+                "Ahb4lpenr {{ gpioalpen: {=bool:?}, gpioblpen: {=bool:?}, gpioclpen: {=bool:?}, gpiodlpen: {=bool:?}, gpioelpen: {=bool:?}, gpioflpen: {=bool:?}, gpioglpen: {=bool:?}, gpiohlpen: {=bool:?}, gpiomlpen: {=bool:?}, gpionlpen: {=bool:?}, gpioolpen: {=bool:?}, gpioplpen: {=bool:?}, crclpen: {=bool:?}, bkpsramlpen: {=bool:?} }}",
                 self.gpioalpen(),
                 self.gpioblpen(),
                 self.gpioclpen(),
@@ -1757,7 +1757,7 @@ pub mod regs {
                 self.gpioolpen(),
                 self.gpioplpen(),
                 self.crclpen(),
-                self.bkpramlpen()
+                self.bkpsramlpen()
             )
         }
     }
@@ -2063,13 +2063,13 @@ pub mod regs {
         #[doc = "XSPIM peripheral clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn iomngren(&self) -> bool {
+        pub const fn xspimen(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
         #[doc = "XSPIM peripheral clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_iomngren(&mut self, val: bool) {
+        pub const fn set_xspimen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
         #[doc = "GFXMMU peripheral clock enable Set and reset by software."]
@@ -2114,7 +2114,7 @@ pub mod regs {
                 .field("xspi1en", &self.xspi1en())
                 .field("sdmmc1en", &self.sdmmc1en())
                 .field("xspi2en", &self.xspi2en())
-                .field("iomngren", &self.iomngren())
+                .field("xspimen", &self.xspimen())
                 .field("gfxmmuen", &self.gfxmmuen())
                 .field("gpu2den", &self.gpu2den())
                 .finish()
@@ -2125,7 +2125,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5enr {{ hpdma1en: {=bool:?}, dma2den: {=bool:?}, jpegen: {=bool:?}, fmcen: {=bool:?}, xspi1en: {=bool:?}, sdmmc1en: {=bool:?}, xspi2en: {=bool:?}, iomngren: {=bool:?}, gfxmmuen: {=bool:?}, gpu2den: {=bool:?} }}",
+                "Ahb5enr {{ hpdma1en: {=bool:?}, dma2den: {=bool:?}, jpegen: {=bool:?}, fmcen: {=bool:?}, xspi1en: {=bool:?}, sdmmc1en: {=bool:?}, xspi2en: {=bool:?}, xspimen: {=bool:?}, gfxmmuen: {=bool:?}, gpu2den: {=bool:?} }}",
                 self.hpdma1en(),
                 self.dma2den(),
                 self.jpegen(),
@@ -2133,7 +2133,7 @@ pub mod regs {
                 self.xspi1en(),
                 self.sdmmc1en(),
                 self.xspi2en(),
-                self.iomngren(),
+                self.xspimen(),
                 self.gfxmmuen(),
                 self.gpu2den()
             )
@@ -2168,16 +2168,16 @@ pub mod regs {
         pub const fn set_dma2dlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "FLITF low-power peripheral clock enable Set and reset by software."]
+        #[doc = "FLASH low-power peripheral clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn flitflpen(&self) -> bool {
+        pub const fn flashlpen(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "FLITF low-power peripheral clock enable Set and reset by software."]
+        #[doc = "FLASH low-power peripheral clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_flitflpen(&mut self, val: bool) {
+        pub const fn set_flashlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "JPEG clock enable during Sleep mode Set and reset by software."]
@@ -2339,7 +2339,7 @@ low-power peripheral clock enable Set and reset by software."]
             f.debug_struct("Ahb5lpenr")
                 .field("hpdma1lpen", &self.hpdma1lpen())
                 .field("dma2dlpen", &self.dma2dlpen())
-                .field("flitflpen", &self.flitflpen())
+                .field("flashlpen", &self.flashlpen())
                 .field("jpeglpen", &self.jpeglpen())
                 .field("fmclpen", &self.fmclpen())
                 .field("xspi1lpen", &self.xspi1lpen())
@@ -2360,10 +2360,10 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5lpenr {{ hpdma1lpen: {=bool:?}, dma2dlpen: {=bool:?}, flitflpen: {=bool:?}, jpeglpen: {=bool:?}, fmclpen: {=bool:?}, xspi1lpen: {=bool:?}, sdmmc1lpen: {=bool:?}, xspi2lpen: {=bool:?}, xspimlpen: {=bool:?}, gfxmmulpen: {=bool:?}, gpu2dlpen: {=bool:?}, dtcm1lpen: {=bool:?}, dtcm2lpen: {=bool:?}, itcmlpen: {=bool:?}, axisramlpen: {=bool:?} }}",
+                "Ahb5lpenr {{ hpdma1lpen: {=bool:?}, dma2dlpen: {=bool:?}, flashlpen: {=bool:?}, jpeglpen: {=bool:?}, fmclpen: {=bool:?}, xspi1lpen: {=bool:?}, sdmmc1lpen: {=bool:?}, xspi2lpen: {=bool:?}, xspimlpen: {=bool:?}, gfxmmulpen: {=bool:?}, gpu2dlpen: {=bool:?}, dtcm1lpen: {=bool:?}, dtcm2lpen: {=bool:?}, itcmlpen: {=bool:?}, axisramlpen: {=bool:?} }}",
                 self.hpdma1lpen(),
                 self.dma2dlpen(),
-                self.flitflpen(),
+                self.flashlpen(),
                 self.jpeglpen(),
                 self.fmclpen(),
                 self.xspi1lpen(),
@@ -2471,13 +2471,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "XSPIM reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn iomngrrst(&self) -> bool {
+        pub const fn xspimrst(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
         #[doc = "XSPIM reset Set and reset by software."]
         #[inline(always)]
-        pub const fn set_iomngrrst(&mut self, val: bool) {
+        pub const fn set_xspimrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
         #[doc = "GFXMMU block reset Set and reset by software."]
@@ -2522,7 +2522,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("xspi1rst", &self.xspi1rst())
                 .field("sdmmc1rst", &self.sdmmc1rst())
                 .field("xspi2rst", &self.xspi2rst())
-                .field("iomngrrst", &self.iomngrrst())
+                .field("xspimrst", &self.xspimrst())
                 .field("gfxmmurst", &self.gfxmmurst())
                 .field("gpu2drst", &self.gpu2drst())
                 .finish()
@@ -2533,7 +2533,7 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5rstr {{ hpdma1rst: {=bool:?}, dma2drst: {=bool:?}, jpegrst: {=bool:?}, fmcrst: {=bool:?}, xspi1rst: {=bool:?}, sdmmc1rst: {=bool:?}, xspi2rst: {=bool:?}, iomngrrst: {=bool:?}, gfxmmurst: {=bool:?}, gpu2drst: {=bool:?} }}",
+                "Ahb5rstr {{ hpdma1rst: {=bool:?}, dma2drst: {=bool:?}, jpegrst: {=bool:?}, fmcrst: {=bool:?}, xspi1rst: {=bool:?}, sdmmc1rst: {=bool:?}, xspi2rst: {=bool:?}, xspimrst: {=bool:?}, gfxmmurst: {=bool:?}, gpu2drst: {=bool:?} }}",
                 self.hpdma1rst(),
                 self.dma2drst(),
                 self.jpegrst(),
@@ -2541,7 +2541,7 @@ low-power peripheral clock enable Set and reset by software."]
                 self.xspi1rst(),
                 self.sdmmc1rst(),
                 self.xspi2rst(),
-                self.iomngrrst(),
+                self.xspimrst(),
                 self.gfxmmurst(),
                 self.gpu2drst()
             )
@@ -2955,13 +2955,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "UCPD peripheral clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn ucpden(&self) -> bool {
+        pub const fn ucpd1en(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
         #[doc = "UCPD peripheral clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_ucpden(&mut self, val: bool) {
+        pub const fn set_ucpd1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
     }
@@ -2978,7 +2978,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("crsen", &self.crsen())
                 .field("mdiosen", &self.mdiosen())
                 .field("fdcanen", &self.fdcanen())
-                .field("ucpden", &self.ucpden())
+                .field("ucpd1en", &self.ucpd1en())
                 .finish()
         }
     }
@@ -2987,11 +2987,11 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1enr2 {{ crsen: {=bool:?}, mdiosen: {=bool:?}, fdcanen: {=bool:?}, ucpden: {=bool:?} }}",
+                "Apb1enr2 {{ crsen: {=bool:?}, mdiosen: {=bool:?}, fdcanen: {=bool:?}, ucpd1en: {=bool:?} }}",
                 self.crsen(),
                 self.mdiosen(),
                 self.fdcanen(),
-                self.ucpden()
+                self.ucpd1en()
             )
         }
     }
@@ -3403,13 +3403,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "UCPD peripheral clock enable in low-power mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn ucpdlpen(&self) -> bool {
+        pub const fn ucpd1lpen(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
         #[doc = "UCPD peripheral clock enable in low-power mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_ucpdlpen(&mut self, val: bool) {
+        pub const fn set_ucpd1lpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
     }
@@ -3426,7 +3426,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("crslpen", &self.crslpen())
                 .field("mdioslpen", &self.mdioslpen())
                 .field("fdcanlpen", &self.fdcanlpen())
-                .field("ucpdlpen", &self.ucpdlpen())
+                .field("ucpd1lpen", &self.ucpd1lpen())
                 .finish()
         }
     }
@@ -3435,11 +3435,11 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1lpenr2 {{ crslpen: {=bool:?}, mdioslpen: {=bool:?}, fdcanlpen: {=bool:?}, ucpdlpen: {=bool:?} }}",
+                "Apb1lpenr2 {{ crslpen: {=bool:?}, mdioslpen: {=bool:?}, fdcanlpen: {=bool:?}, ucpd1lpen: {=bool:?} }}",
                 self.crslpen(),
                 self.mdioslpen(),
                 self.fdcanlpen(),
-                self.ucpdlpen()
+                self.ucpd1lpen()
             )
         }
     }
@@ -3837,13 +3837,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "UCPD block reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn ucpdrst(&self) -> bool {
+        pub const fn ucpd1rst(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
         #[doc = "UCPD block reset Set and reset by software."]
         #[inline(always)]
-        pub const fn set_ucpdrst(&mut self, val: bool) {
+        pub const fn set_ucpd1rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
     }
@@ -3860,7 +3860,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("crsrst", &self.crsrst())
                 .field("mdiosrst", &self.mdiosrst())
                 .field("fdcanrst", &self.fdcanrst())
-                .field("ucpdrst", &self.ucpdrst())
+                .field("ucpd1rst", &self.ucpd1rst())
                 .finish()
         }
     }
@@ -3869,11 +3869,11 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1rstr2 {{ crsrst: {=bool:?}, mdiosrst: {=bool:?}, fdcanrst: {=bool:?}, ucpdrst: {=bool:?} }}",
+                "Apb1rstr2 {{ crsrst: {=bool:?}, mdiosrst: {=bool:?}, fdcanrst: {=bool:?}, ucpd1rst: {=bool:?} }}",
                 self.crsrst(),
                 self.mdiosrst(),
                 self.fdcanrst(),
-                self.ucpdrst()
+                self.ucpd1rst()
             )
         }
     }
@@ -4539,13 +4539,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "Temperature Sensor peripheral clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn tmpsensen(&self) -> bool {
+        pub const fn dtsen(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
         #[doc = "Temperature Sensor peripheral clock enable Set and reset by software."]
         #[inline(always)]
-        pub const fn set_tmpsensen(&mut self, val: bool) {
+        pub const fn set_dtsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
     }
@@ -4568,7 +4568,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("lptim5en", &self.lptim5en())
                 .field("vrefen", &self.vrefen())
                 .field("rtcapben", &self.rtcapben())
-                .field("tmpsensen", &self.tmpsensen())
+                .field("dtsen", &self.dtsen())
                 .finish()
         }
     }
@@ -4577,7 +4577,7 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4enr {{ syscfgen: {=bool:?}, lpuart1en: {=bool:?}, spi6en: {=bool:?}, lptim2en: {=bool:?}, lptim3en: {=bool:?}, lptim4en: {=bool:?}, lptim5en: {=bool:?}, vrefen: {=bool:?}, rtcapben: {=bool:?}, tmpsensen: {=bool:?} }}",
+                "Apb4enr {{ syscfgen: {=bool:?}, lpuart1en: {=bool:?}, spi6en: {=bool:?}, lptim2en: {=bool:?}, lptim3en: {=bool:?}, lptim4en: {=bool:?}, lptim5en: {=bool:?}, vrefen: {=bool:?}, rtcapben: {=bool:?}, dtsen: {=bool:?} }}",
                 self.syscfgen(),
                 self.lpuart1en(),
                 self.spi6en(),
@@ -4587,7 +4587,7 @@ low-power peripheral clock enable Set and reset by software."]
                 self.lptim5en(),
                 self.vrefen(),
                 self.rtcapben(),
-                self.tmpsensen()
+                self.dtsen()
             )
         }
     }
@@ -4707,13 +4707,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "temperature sensor peripheral clock enable in low-power mode Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn tmpsenslpen(&self) -> bool {
+        pub const fn dtslpen(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
         #[doc = "temperature sensor peripheral clock enable in low-power mode Set and reset by software."]
         #[inline(always)]
-        pub const fn set_tmpsenslpen(&mut self, val: bool) {
+        pub const fn set_dtslpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
     }
@@ -4736,7 +4736,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("lptim5lpen", &self.lptim5lpen())
                 .field("vreflpen", &self.vreflpen())
                 .field("rtcapblpen", &self.rtcapblpen())
-                .field("tmpsenslpen", &self.tmpsenslpen())
+                .field("dtslpen", &self.dtslpen())
                 .finish()
         }
     }
@@ -4745,7 +4745,7 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lpenr {{ syscfglpen: {=bool:?}, lpuart1lpen: {=bool:?}, spi6lpen: {=bool:?}, lptim2lpen: {=bool:?}, lptim3lpen: {=bool:?}, lptim4lpen: {=bool:?}, lptim5lpen: {=bool:?}, vreflpen: {=bool:?}, rtcapblpen: {=bool:?}, tmpsenslpen: {=bool:?} }}",
+                "Apb4lpenr {{ syscfglpen: {=bool:?}, lpuart1lpen: {=bool:?}, spi6lpen: {=bool:?}, lptim2lpen: {=bool:?}, lptim3lpen: {=bool:?}, lptim4lpen: {=bool:?}, lptim5lpen: {=bool:?}, vreflpen: {=bool:?}, rtcapblpen: {=bool:?}, dtslpen: {=bool:?} }}",
                 self.syscfglpen(),
                 self.lpuart1lpen(),
                 self.spi6lpen(),
@@ -4755,7 +4755,7 @@ low-power peripheral clock enable Set and reset by software."]
                 self.lptim5lpen(),
                 self.vreflpen(),
                 self.rtcapblpen(),
-                self.tmpsenslpen()
+                self.dtslpen()
             )
         }
     }
@@ -4863,13 +4863,13 @@ low-power peripheral clock enable Set and reset by software."]
         #[doc = "TMPSENS block reset Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn tmpsensrst(&self) -> bool {
+        pub const fn dtsrst(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
         #[doc = "TMPSENS block reset Set and reset by software."]
         #[inline(always)]
-        pub const fn set_tmpsensrst(&mut self, val: bool) {
+        pub const fn set_dtsrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
     }
@@ -4891,7 +4891,7 @@ low-power peripheral clock enable Set and reset by software."]
                 .field("lptim4rst", &self.lptim4rst())
                 .field("lptim5rst", &self.lptim5rst())
                 .field("vrefrst", &self.vrefrst())
-                .field("tmpsensrst", &self.tmpsensrst())
+                .field("dtsrst", &self.dtsrst())
                 .finish()
         }
     }
@@ -4900,7 +4900,7 @@ low-power peripheral clock enable Set and reset by software."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4rstr {{ syscfgrst: {=bool:?}, lpuart1rst: {=bool:?}, spi6rst: {=bool:?}, lptim2rst: {=bool:?}, lptim3rst: {=bool:?}, lptim4rst: {=bool:?}, lptim5rst: {=bool:?}, vrefrst: {=bool:?}, tmpsensrst: {=bool:?} }}",
+                "Apb4rstr {{ syscfgrst: {=bool:?}, lpuart1rst: {=bool:?}, spi6rst: {=bool:?}, lptim2rst: {=bool:?}, lptim3rst: {=bool:?}, lptim4rst: {=bool:?}, lptim5rst: {=bool:?}, vrefrst: {=bool:?}, dtsrst: {=bool:?} }}",
                 self.syscfgrst(),
                 self.lpuart1rst(),
                 self.spi6rst(),
@@ -4909,7 +4909,7 @@ low-power peripheral clock enable Set and reset by software."]
                 self.lptim4rst(),
                 self.lptim5rst(),
                 self.vrefrst(),
-                self.tmpsensrst()
+                self.dtsrst()
             )
         }
     }
@@ -4983,7 +4983,7 @@ low-power peripheral clock enable Set and reset by software."]
             )
         }
     }
-    #[doc = "RCC APB5 sleep clock register."]
+    #[doc = "RCC APB5 low-power clock enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5lpenr(pub u32);
@@ -5545,13 +5545,13 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         #[doc = "ADF kernel clock source selection Set and reset by software. Note: I2S_CKIN is an external clock taken from a pin."]
         #[must_use]
         #[inline(always)]
-        pub const fn adfsel(&self) -> super::vals::Adfsel {
+        pub const fn adf1sel(&self) -> super::vals::Adfsel {
             let val = (self.0 >> 20usize) & 0x07;
             super::vals::Adfsel::from_bits(val as u8)
         }
         #[doc = "ADF kernel clock source selection Set and reset by software. Note: I2S_CKIN is an external clock taken from a pin."]
         #[inline(always)]
-        pub const fn set_adfsel(&mut self, val: super::vals::Adfsel) {
+        pub const fn set_adf1sel(&mut self, val: super::vals::Adfsel) {
             self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
         }
         #[doc = "SAR ADC kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
@@ -5610,7 +5610,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
                 .field("usb_otg_fssel", &self.usb_otg_fssel())
                 .field("eth_ref_clk_sel", &self.eth_ref_clk_sel())
                 .field("ethphy_clk_sel", &self.ethphy_clk_sel())
-                .field("adfsel", &self.adfsel())
+                .field("adf1sel", &self.adf1sel())
                 .field("adcsel", &self.adcsel())
                 .field("pssisel", &self.pssisel())
                 .field("persel", &self.persel())
@@ -5622,7 +5622,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccipr1 {{ fmcsel: {:?}, sdmmcsel: {:?}, xspi1sel: {:?}, xspi2sel: {:?}, usbrefcksel: {:?}, usbphycsel: {:?}, usb_otg_fssel: {:?}, eth_ref_clk_sel: {:?}, ethphy_clk_sel: {:?}, adfsel: {:?}, adcsel: {:?}, pssisel: {:?}, persel: {:?} }}",
+                "Ccipr1 {{ fmcsel: {:?}, sdmmcsel: {:?}, xspi1sel: {:?}, xspi2sel: {:?}, usbrefcksel: {:?}, usbphycsel: {:?}, usb_otg_fssel: {:?}, eth_ref_clk_sel: {:?}, ethphy_clk_sel: {:?}, adf1sel: {:?}, adcsel: {:?}, pssisel: {:?}, persel: {:?} }}",
                 self.fmcsel(),
                 self.sdmmcsel(),
                 self.xspi1sel(),
@@ -5632,7 +5632,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
                 self.usb_otg_fssel(),
                 self.eth_ref_clk_sel(),
                 self.ethphy_clk_sel(),
-                self.adfsel(),
+                self.adf1sel(),
                 self.adcsel(),
                 self.pssisel(),
                 self.persel()
@@ -5683,25 +5683,25 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         #[doc = "I2C1 or I3C1 kernel clock source selection Set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c1_i3c1sel(&self) -> super::vals::I2c1I3c1sel {
+        pub const fn i2c1_i3c1sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 12usize) & 0x03;
-            super::vals::I2c1I3c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "I2C1 or I3C1 kernel clock source selection Set and reset by software."]
         #[inline(always)]
-        pub const fn set_i2c1_i3c1sel(&mut self, val: super::vals::I2c1I3c1sel) {
+        pub const fn set_i2c1_i3c1sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "LPTIM1 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim1sel(&self) -> super::vals::Lptim1sel {
+        pub const fn lptim1sel(&self) -> super::vals::Lptimsel {
             let val = (self.0 >> 16usize) & 0x07;
-            super::vals::Lptim1sel::from_bits(val as u8)
+            super::vals::Lptimsel::from_bits(val as u8)
         }
         #[doc = "LPTIM1 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
         #[inline(always)]
-        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptim1sel) {
+        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptimsel) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "FDCAN kernel clock source selection."]
@@ -5909,25 +5909,25 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         #[doc = "LPTIM2 and LPTIM3 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim23sel(&self) -> super::vals::Lptimsel {
+        pub const fn lptim23sel(&self) -> super::vals::Lptim2sel {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::Lptimsel::from_bits(val as u8)
+            super::vals::Lptim2sel::from_bits(val as u8)
         }
         #[doc = "LPTIM2 and LPTIM3 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
         #[inline(always)]
-        pub const fn set_lptim23sel(&mut self, val: super::vals::Lptimsel) {
+        pub const fn set_lptim23sel(&mut self, val: super::vals::Lptim2sel) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "LPTIM4, and LPTIM5 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim45sel(&self) -> super::vals::Lptimsel {
+        pub const fn lptim45sel(&self) -> super::vals::Lptim2sel {
             let val = (self.0 >> 12usize) & 0x07;
-            super::vals::Lptimsel::from_bits(val as u8)
+            super::vals::Lptim2sel::from_bits(val as u8)
         }
         #[doc = "LPTIM4, and LPTIM5 kernel clock source selection Set and reset by software. others: reserved, the kernel clock is disabled."]
         #[inline(always)]
-        pub const fn set_lptim45sel(&mut self, val: super::vals::Lptimsel) {
+        pub const fn set_lptim45sel(&mut self, val: super::vals::Lptim2sel) {
             self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
         }
     }
@@ -6705,37 +6705,37 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         #[doc = "AXI master 0 GPU clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn gpus0ckg(&self) -> bool {
+        pub const fn gpu2ds0ckg(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "AXI master 0 GPU clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_gpus0ckg(&mut self, val: bool) {
+        pub const fn set_gpu2ds0ckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "AXI master 1 GPU clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn gpus1ckg(&self) -> bool {
+        pub const fn gpu2ds1ckg(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "AXI master 1 GPU clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_gpus1ckg(&mut self, val: bool) {
+        pub const fn set_gpu2ds1ckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "AXI master cache GPU clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn gpuclckg(&self) -> bool {
+        pub const fn gpu2dclkg(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "AXI master cache GPU clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_gpuclckg(&mut self, val: bool) {
+        pub const fn set_gpu2dclkg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "AXI master DCMIPP clock gating disable This bit is set and reset by software."]
@@ -6849,61 +6849,61 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         #[doc = "AXI matrix slave SRAM4 clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn axiram4ckg(&self) -> bool {
+        pub const fn axisram4ckg(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "AXI matrix slave SRAM4 clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_axiram4ckg(&mut self, val: bool) {
+        pub const fn set_axisram4ckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "AXI matrix slave SRAM3 clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn axiram3ckg(&self) -> bool {
+        pub const fn axisram3ckg(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
         #[doc = "AXI matrix slave SRAM3 clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_axiram3ckg(&mut self, val: bool) {
+        pub const fn set_axisram3ckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "AXI slave SRAM2 clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn axiram2ckg(&self) -> bool {
+        pub const fn axisram2ckg(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
         #[doc = "AXI slave SRAM2 clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_axiram2ckg(&mut self, val: bool) {
+        pub const fn set_axisram2ckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
         #[doc = "AXI slave SRAM1 / error code correction (ECC) clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn axiram1ckg(&self) -> bool {
+        pub const fn axisram1ckg(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
         #[doc = "AXI slave SRAM1 / error code correction (ECC) clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_axiram1ckg(&mut self, val: bool) {
+        pub const fn set_axisram1ckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
         #[doc = "AXI slave Flash interface (FLIFT) clock gating disable This bit is set and reset by software."]
         #[must_use]
         #[inline(always)]
-        pub const fn flitfckg(&self) -> bool {
+        pub const fn flashckg(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
         #[doc = "AXI slave Flash interface (FLIFT) clock gating disable This bit is set and reset by software."]
         #[inline(always)]
-        pub const fn set_flitfckg(&mut self, val: bool) {
+        pub const fn set_flashckg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "EXTI clock gating disable This bit is set and reset by software."]
@@ -6946,9 +6946,9 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
                 .field("sdmmc1ckg", &self.sdmmc1ckg())
                 .field("hpdma1ckg", &self.hpdma1ckg())
                 .field("cpuckg", &self.cpuckg())
-                .field("gpus0ckg", &self.gpus0ckg())
-                .field("gpus1ckg", &self.gpus1ckg())
-                .field("gpuclckg", &self.gpuclckg())
+                .field("gpu2ds0ckg", &self.gpu2ds0ckg())
+                .field("gpu2ds1ckg", &self.gpu2ds1ckg())
+                .field("gpu2dclkg", &self.gpu2dclkg())
                 .field("dcmippckg", &self.dcmippckg())
                 .field("dma2dckg", &self.dma2dckg())
                 .field("gfxmmusckg", &self.gfxmmusckg())
@@ -6958,11 +6958,11 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
                 .field("fmcckg", &self.fmcckg())
                 .field("xspi1ckg", &self.xspi1ckg())
                 .field("xspi2ckg", &self.xspi2ckg())
-                .field("axiram4ckg", &self.axiram4ckg())
-                .field("axiram3ckg", &self.axiram3ckg())
-                .field("axiram2ckg", &self.axiram2ckg())
-                .field("axiram1ckg", &self.axiram1ckg())
-                .field("flitfckg", &self.flitfckg())
+                .field("axisram4ckg", &self.axisram4ckg())
+                .field("axisram3ckg", &self.axisram3ckg())
+                .field("axisram2ckg", &self.axisram2ckg())
+                .field("axisram1ckg", &self.axisram1ckg())
+                .field("flashckg", &self.flashckg())
                 .field("extickg", &self.extickg())
                 .field("jtagckg", &self.jtagckg())
                 .finish()
@@ -6973,15 +6973,15 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ckgdisr {{ axickg: {=bool:?}, ahbmckg: {=bool:?}, sdmmc1ckg: {=bool:?}, hpdma1ckg: {=bool:?}, cpuckg: {=bool:?}, gpus0ckg: {=bool:?}, gpus1ckg: {=bool:?}, gpuclckg: {=bool:?}, dcmippckg: {=bool:?}, dma2dckg: {=bool:?}, gfxmmusckg: {=bool:?}, ltdcckg: {=bool:?}, gfxmmumckg: {=bool:?}, ahbsckg: {=bool:?}, fmcckg: {=bool:?}, xspi1ckg: {=bool:?}, xspi2ckg: {=bool:?}, axiram4ckg: {=bool:?}, axiram3ckg: {=bool:?}, axiram2ckg: {=bool:?}, axiram1ckg: {=bool:?}, flitfckg: {=bool:?}, extickg: {=bool:?}, jtagckg: {=bool:?} }}",
+                "Ckgdisr {{ axickg: {=bool:?}, ahbmckg: {=bool:?}, sdmmc1ckg: {=bool:?}, hpdma1ckg: {=bool:?}, cpuckg: {=bool:?}, gpu2ds0ckg: {=bool:?}, gpu2ds1ckg: {=bool:?}, gpu2dclkg: {=bool:?}, dcmippckg: {=bool:?}, dma2dckg: {=bool:?}, gfxmmusckg: {=bool:?}, ltdcckg: {=bool:?}, gfxmmumckg: {=bool:?}, ahbsckg: {=bool:?}, fmcckg: {=bool:?}, xspi1ckg: {=bool:?}, xspi2ckg: {=bool:?}, axisram4ckg: {=bool:?}, axisram3ckg: {=bool:?}, axisram2ckg: {=bool:?}, axisram1ckg: {=bool:?}, flashckg: {=bool:?}, extickg: {=bool:?}, jtagckg: {=bool:?} }}",
                 self.axickg(),
                 self.ahbmckg(),
                 self.sdmmc1ckg(),
                 self.hpdma1ckg(),
                 self.cpuckg(),
-                self.gpus0ckg(),
-                self.gpus1ckg(),
-                self.gpuclckg(),
+                self.gpu2ds0ckg(),
+                self.gpu2ds1ckg(),
+                self.gpu2dclkg(),
                 self.dcmippckg(),
                 self.dma2dckg(),
                 self.gfxmmusckg(),
@@ -6991,11 +6991,11 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
                 self.fmcckg(),
                 self.xspi1ckg(),
                 self.xspi2ckg(),
-                self.axiram4ckg(),
-                self.axiram3ckg(),
-                self.axiram2ckg(),
-                self.axiram1ckg(),
-                self.flitfckg(),
+                self.axisram4ckg(),
+                self.axisram3ckg(),
+                self.axisram2ckg(),
+                self.axisram1ckg(),
+                self.flashckg(),
                 self.extickg(),
                 self.jtagckg()
             )
@@ -7030,14 +7030,14 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         pub const fn set_fmcckp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "XSPI1 kernel clock switch position Set by hardware. This field can be used to verify the real position of XSPI2 kernel switch selector."]
+        #[doc = "XSPI1 kernel clock switch position Set by hardware. This field can be used to verify the real position of XSPI1 kernel switch selector."]
         #[must_use]
         #[inline(always)]
         pub const fn xspi1swp(&self) -> super::vals::Xspiswp {
             let val = (self.0 >> 4usize) & 0x07;
             super::vals::Xspiswp::from_bits(val as u8)
         }
-        #[doc = "XSPI1 kernel clock switch position Set by hardware. This field can be used to verify the real position of XSPI2 kernel switch selector."]
+        #[doc = "XSPI1 kernel clock switch position Set by hardware. This field can be used to verify the real position of XSPI1 kernel switch selector."]
         #[inline(always)]
         pub const fn set_xspi1swp(&mut self, val: super::vals::Xspiswp) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
@@ -7606,7 +7606,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
             let offs = 0usize + n * 11usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1. It allows the application to select the VCO range: VCOH: working from 400 to 1600 MHz (F<sub>ref1_ck</sub> must be between 2 and 16 MHz) VCOL: working from 150 to 420 MHz (F<sub>ref1_ck</sub> must be between 1 and 2 MHz)."]
+        #[doc = "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1. It allows the application to select the VCO range: VCOH: working from 384 to 1672 MHz (F<sub>ref1_ck</sub> must be between 2 and 16 MHz) VCOL: working from 150 to 420 MHz (F<sub>ref1_ck</sub> must be between 1 and 2 MHz)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllvcosel(&self, n: usize) -> super::vals::Pllvcosel {
@@ -7615,7 +7615,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
             let val = (self.0 >> offs) & 0x01;
             super::vals::Pllvcosel::from_bits(val as u8)
         }
-        #[doc = "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1. It allows the application to select the VCO range: VCOH: working from 400 to 1600 MHz (F<sub>ref1_ck</sub> must be between 2 and 16 MHz) VCOL: working from 150 to 420 MHz (F<sub>ref1_ck</sub> must be between 1 and 2 MHz)."]
+        #[doc = "PLL1 VCO selection Set and reset by software to select the proper VCO frequency range used for PLL1. This bit must be written before enabling the PLL1. It allows the application to select the VCO range: VCOH: working from 384 to 1672 MHz (F<sub>ref1_ck</sub> must be between 2 and 16 MHz) VCOL: working from 150 to 420 MHz (F<sub>ref1_ck</sub> must be between 1 and 2 MHz)."]
         #[inline(always)]
         pub const fn set_pllvcosel(&mut self, n: usize, val: super::vals::Pllvcosel) {
             assert!(n < 3usize);
@@ -7686,7 +7686,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
             let offs = 6usize + n * 11usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "PLL1 DIVR divider output enable Set and reset by software to enable the pll1_r_ck output of the PLL1. To save power, PLL1DIVREN and DIVR1 bits must be set to 0 when the pll1_r_ck is not used."]
+        #[doc = "PLLx DIVR divider output enable. Set and reset by software to enable the pllx_r_ck output of the PLLx. Only PLL2 and PLL3 have a DIVR output: element 0 (PLL1, bit 7) is reserved on STM32H7Rx/7Sx."]
         #[must_use]
         #[inline(always)]
         pub const fn divren(&self, n: usize) -> bool {
@@ -7695,7 +7695,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 DIVR divider output enable Set and reset by software to enable the pll1_r_ck output of the PLL1. To save power, PLL1DIVREN and DIVR1 bits must be set to 0 when the pll1_r_ck is not used."]
+        #[doc = "PLLx DIVR divider output enable. Set and reset by software to enable the pllx_r_ck output of the PLLx. Only PLL2 and PLL3 have a DIVR output: element 0 (PLL1, bit 7) is reserved on STM32H7Rx/7Sx."]
         #[inline(always)]
         pub const fn set_divren(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -7718,7 +7718,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
             let offs = 8usize + n * 11usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "PLL1 DIVT divider output enable Set and reset by software to enable the pll1_t_ck output of the PLL1. To save power, PLL1DIVTEN must be set to 0 when the pll1_t_ck is not used."]
+        #[doc = "PLLx DIVT divider output enable. Set and reset by software to enable the pllx_t_ck output of the PLLx. Only PLL2 has a DIVT output: elements 0 (PLL1, bit 9) and 2 (PLL3, bit 31) are reserved on STM32H7Rx/7Sx."]
         #[must_use]
         #[inline(always)]
         pub const fn divten(&self, n: usize) -> bool {
@@ -7727,7 +7727,7 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 DIVT divider output enable Set and reset by software to enable the pll1_t_ck output of the PLL1. To save power, PLL1DIVTEN must be set to 0 when the pll1_t_ck is not used."]
+        #[doc = "PLLx DIVT divider output enable. Set and reset by software to enable the pllx_t_ck output of the PLLx. Only PLL2 has a DIVT output: elements 0 (PLL1, bit 9) and 2 (PLL3, bit 31) are reserved on STM32H7Rx/7Sx."]
         #[inline(always)]
         pub const fn set_divten(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -7892,14 +7892,14 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         pub const fn set_plln(&mut self, val: super::vals::Plln) {
             self.0 = (self.0 & !(0x01ff << 0usize)) | (((val.to_bits() as u32) & 0x01ff) << 0usize);
         }
-        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1DIVPEN = 0. ..."]
+        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1DIVPEN = 0. For PLL1, odd division factors (Div3, Div5, ...) are not allowed."]
         #[must_use]
         #[inline(always)]
         pub const fn pllp(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 9usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1DIVPEN = 0. ..."]
+        #[doc = "PLL1 DIVP division factor Set and reset by software to control the frequency of the pll1_p_ck clock. These bits can be written only when the PLL1DIVPEN = 0. For PLL1, odd division factors (Div3, Div5, ...) are not allowed."]
         #[inline(always)]
         pub const fn set_pllp(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 9usize)) | (((val.to_bits() as u32) & 0x7f) << 9usize);
@@ -7916,14 +7916,16 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         pub const fn set_pllq(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 16usize)) | (((val.to_bits() as u32) & 0x7f) << 16usize);
         }
-        #[doc = "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1DIVREN = 0. ..."]
+        #[doc = "PLLx DIVR division factor. Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when PLLCFGR.DIVREN\\[x\\]
+= 0. Only PLL2 and PLL3 have a DIVR output: reserved in RCC_PLL1DIVR1 (array element 0)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllr(&self) -> super::vals::Plldiv {
             let val = (self.0 >> 24usize) & 0x7f;
             super::vals::Plldiv::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVR division factor Set and reset by software to control the frequency of the pll1_r_ck clock. These bits can be written only when the PLL1DIVREN = 0. ..."]
+        #[doc = "PLLx DIVR division factor. Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when PLLCFGR.DIVREN\\[x\\]
+= 0. Only PLL2 and PLL3 have a DIVR output: reserved in RCC_PLL1DIVR1 (array element 0)."]
         #[inline(always)]
         pub const fn set_pllr(&mut self, val: super::vals::Plldiv) {
             self.0 = (self.0 & !(0x7f << 24usize)) | (((val.to_bits() as u32) & 0x7f) << 24usize);
@@ -7976,14 +7978,16 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         pub const fn set_plls(&mut self, val: super::vals::Plldivst) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "PLL1 DIVT division factor Set and reset by software to control the frequency of the pll1_t_ck clock. This post-divider performs divisions with 50% duty-cycle. The duty-cycle of 50% is guaranteed only in the following conditions: With VCOL, if (DIVT+1) is even, With VCOH, for all DIVT values These bits can be written only when the PLL1DIVTEN = 0."]
+        #[doc = "PLLx DIVT division factor. Set and reset by software to control the frequency of the pllx_t_ck clock. These bits can be written only when PLLCFGR.DIVTEN\\[x\\]
+= 0. Only PLL2 has a DIVT output: reserved in RCC_PLL1DIVR2 and RCC_PLL3DIVR2 (array elements 0 and 2)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllt(&self) -> super::vals::Plldivst {
             let val = (self.0 >> 8usize) & 0x07;
             super::vals::Plldivst::from_bits(val as u8)
         }
-        #[doc = "PLL1 DIVT division factor Set and reset by software to control the frequency of the pll1_t_ck clock. This post-divider performs divisions with 50% duty-cycle. The duty-cycle of 50% is guaranteed only in the following conditions: With VCOL, if (DIVT+1) is even, With VCOH, for all DIVT values These bits can be written only when the PLL1DIVTEN = 0."]
+        #[doc = "PLLx DIVT division factor. Set and reset by software to control the frequency of the pllx_t_ck clock. These bits can be written only when PLLCFGR.DIVTEN\\[x\\]
+= 0. Only PLL2 has a DIVT output: reserved in RCC_PLL1DIVR2 and RCC_PLL3DIVR2 (array elements 0 and 2)."]
         #[inline(always)]
         pub const fn set_pllt(&mut self, val: super::vals::Plldivst) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
@@ -8054,61 +8058,61 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         #[doc = "Modulation Period Adjustment for PLL1 Set and reset by software to adjust the modulation period of the clock spreading generator."]
         #[must_use]
         #[inline(always)]
-        pub const fn mod_per(&self) -> u16 {
+        pub const fn modper(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x1fff;
             val as u16
         }
         #[doc = "Modulation Period Adjustment for PLL1 Set and reset by software to adjust the modulation period of the clock spreading generator."]
         #[inline(always)]
-        pub const fn set_mod_per(&mut self, val: u16) {
+        pub const fn set_modper(&mut self, val: u16) {
             self.0 = (self.0 & !(0x1fff << 0usize)) | (((val as u32) & 0x1fff) << 0usize);
         }
         #[doc = "Dithering TPDF noise control for PLL1 Set and reset by software. This bit is used to enable or disable the injection of a dithering noise into the SSCG modulator. This dithering noise is generated using a triangular probability density function."]
         #[must_use]
         #[inline(always)]
-        pub const fn tpdfn_dis1(&self) -> bool {
+        pub const fn tpdfndis(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
         #[doc = "Dithering TPDF noise control for PLL1 Set and reset by software. This bit is used to enable or disable the injection of a dithering noise into the SSCG modulator. This dithering noise is generated using a triangular probability density function."]
         #[inline(always)]
-        pub const fn set_tpdfn_dis1(&mut self, val: bool) {
+        pub const fn set_tpdfndis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
         #[doc = "Dithering RPDF noise control for PLL1 Set and reset by software. This bit is used to enable or disable the injection of a dithering noise into the SSCG modulator. This dithering noise is generated using a rectangular probability density function."]
         #[must_use]
         #[inline(always)]
-        pub const fn rpdfn_dis1(&self) -> bool {
+        pub const fn rpdfndis(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
         #[doc = "Dithering RPDF noise control for PLL1 Set and reset by software. This bit is used to enable or disable the injection of a dithering noise into the SSCG modulator. This dithering noise is generated using a rectangular probability density function."]
         #[inline(always)]
-        pub const fn set_rpdfn_dis1(&mut self, val: bool) {
+        pub const fn set_rpdfndis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
         #[doc = "Spread spectrum clock generator mode for PLL1 Set and reset by software to select the clock spreading mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn dwnspread1(&self) -> super::vals::Dwnspread {
+        pub const fn spreadsel(&self) -> super::vals::Spreadsel {
             let val = (self.0 >> 15usize) & 0x01;
-            super::vals::Dwnspread::from_bits(val as u8)
+            super::vals::Spreadsel::from_bits(val as u8)
         }
         #[doc = "Spread spectrum clock generator mode for PLL1 Set and reset by software to select the clock spreading mode."]
         #[inline(always)]
-        pub const fn set_dwnspread1(&mut self, val: super::vals::Dwnspread) {
+        pub const fn set_spreadsel(&mut self, val: super::vals::Spreadsel) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
         }
         #[doc = "Modulation Depth Adjustment for PLL1 Set and reset by software to adjust the modulation depth of the clock spreading generator."]
         #[must_use]
         #[inline(always)]
-        pub const fn inc_step(&self) -> u16 {
+        pub const fn incstep(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0x7fff;
             val as u16
         }
         #[doc = "Modulation Depth Adjustment for PLL1 Set and reset by software to adjust the modulation depth of the clock spreading generator."]
         #[inline(always)]
-        pub const fn set_inc_step(&mut self, val: u16) {
+        pub const fn set_incstep(&mut self, val: u16) {
             self.0 = (self.0 & !(0x7fff << 16usize)) | (((val as u32) & 0x7fff) << 16usize);
         }
     }
@@ -8122,11 +8126,11 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
     impl core::fmt::Debug for Pllsscgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pllsscgr")
-                .field("mod_per", &self.mod_per())
-                .field("tpdfn_dis1", &self.tpdfn_dis1())
-                .field("rpdfn_dis1", &self.rpdfn_dis1())
-                .field("dwnspread1", &self.dwnspread1())
-                .field("inc_step", &self.inc_step())
+                .field("modper", &self.modper())
+                .field("tpdfndis", &self.tpdfndis())
+                .field("rpdfndis", &self.rpdfndis())
+                .field("spreadsel", &self.spreadsel())
+                .field("incstep", &self.incstep())
                 .finish()
         }
     }
@@ -8135,12 +8139,12 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pllsscgr {{ mod_per: {=u16:?}, tpdfn_dis1: {=bool:?}, rpdfn_dis1: {=bool:?}, dwnspread1: {:?}, inc_step: {=u16:?} }}",
-                self.mod_per(),
-                self.tpdfn_dis1(),
-                self.rpdfn_dis1(),
-                self.dwnspread1(),
-                self.inc_step()
+                "Pllsscgr {{ modper: {=u16:?}, tpdfndis: {=bool:?}, rpdfndis: {=bool:?}, spreadsel: {:?}, incstep: {=u16:?} }}",
+                self.modper(),
+                self.tpdfndis(),
+                self.rpdfndis(),
+                self.spreadsel(),
+                self.incstep()
             )
         }
     }
@@ -8161,86 +8165,86 @@ and rcc_aclk. This group of clocks is also named sys_bus_ck. Changing this divis
         pub const fn set_rmvf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Option byte loading reset flag <sup>(1)</sup> Reset by software by the RMVF bit. Set by hardware when a reset from the option byte loading occurs."]
+        #[doc = "Option byte loading reset flag Reset by software by the RMVF bit. Set by hardware when a reset from the option byte loading occurs."]
         #[must_use]
         #[inline(always)]
         pub const fn oblrstf(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Option byte loading reset flag <sup>(1)</sup> Reset by software by the RMVF bit. Set by hardware when a reset from the option byte loading occurs."]
+        #[doc = "Option byte loading reset flag Reset by software by the RMVF bit. Set by hardware when a reset from the option byte loading occurs."]
         #[inline(always)]
         pub const fn set_oblrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "BOR reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a BOR reset occurs (pwr_bor_rst)."]
+        #[doc = "BOR reset flag Reset by software by writing the RMVF bit. Set by hardware when a BOR reset occurs (pwr_bor_rst)."]
         #[must_use]
         #[inline(always)]
         pub const fn borrstf(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "BOR reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a BOR reset occurs (pwr_bor_rst)."]
+        #[doc = "BOR reset flag Reset by software by writing the RMVF bit. Set by hardware when a BOR reset occurs (pwr_bor_rst)."]
         #[inline(always)]
         pub const fn set_borrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "pin reset flag (NRST) <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a reset from pin occurs."]
+        #[doc = "pin reset flag (NRST) Reset by software by writing the RMVF bit. Set by hardware when a reset from pin occurs."]
         #[must_use]
         #[inline(always)]
         pub const fn pinrstf(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "pin reset flag (NRST) <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a reset from pin occurs."]
+        #[doc = "pin reset flag (NRST) Reset by software by writing the RMVF bit. Set by hardware when a reset from pin occurs."]
         #[inline(always)]
         pub const fn set_pinrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "POR/PDR reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a POR/PDR reset occurs."]
+        #[doc = "POR/PDR reset flag Reset by software by writing the RMVF bit. Set by hardware when a POR/PDR reset occurs."]
         #[must_use]
         #[inline(always)]
         pub const fn porrstf(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "POR/PDR reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a POR/PDR reset occurs."]
+        #[doc = "POR/PDR reset flag Reset by software by writing the RMVF bit. Set by hardware when a POR/PDR reset occurs."]
         #[inline(always)]
         pub const fn set_porrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "system reset from CPU reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when the system reset is due to CPU.The CPU can generate a system reset by writing SYSRESETREQ bit of AIRCR register of the core M7."]
+        #[doc = "system reset from CPU reset flag Reset by software by writing the RMVF bit. Set by hardware when the system reset is due to CPU.The CPU can generate a system reset by writing SYSRESETREQ bit of AIRCR register of the core M7."]
         #[must_use]
         #[inline(always)]
         pub const fn sftrstf(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "system reset from CPU reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when the system reset is due to CPU.The CPU can generate a system reset by writing SYSRESETREQ bit of AIRCR register of the core M7."]
+        #[doc = "system reset from CPU reset flag Reset by software by writing the RMVF bit. Set by hardware when the system reset is due to CPU.The CPU can generate a system reset by writing SYSRESETREQ bit of AIRCR register of the core M7."]
         #[inline(always)]
         pub const fn set_sftrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "independent watchdog reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when an independent watchdog reset occurs."]
+        #[doc = "independent watchdog reset flag Reset by software by writing the RMVF bit. Set by hardware when an independent watchdog reset occurs."]
         #[must_use]
         #[inline(always)]
         pub const fn iwdgrstf(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "independent watchdog reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when an independent watchdog reset occurs."]
+        #[doc = "independent watchdog reset flag Reset by software by writing the RMVF bit. Set by hardware when an independent watchdog reset occurs."]
         #[inline(always)]
         pub const fn set_iwdgrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "window watchdog reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a window watchdog reset occurs."]
+        #[doc = "window watchdog reset flag Reset by software by writing the RMVF bit. Set by hardware when a window watchdog reset occurs."]
         #[must_use]
         #[inline(always)]
         pub const fn wwdgrstf(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "window watchdog reset flag <sup>(1)</sup> Reset by software by writing the RMVF bit. Set by hardware when a window watchdog reset occurs."]
+        #[doc = "window watchdog reset flag Reset by software by writing the RMVF bit. Set by hardware when a window watchdog reset occurs."]
         #[inline(always)]
         pub const fn set_wwdgrstf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
@@ -8344,10 +8348,14 @@ pub mod vals {
         Hclk1 = 0x0,
         #[doc = "pll2_p_ck selected as ADF kernel clock."]
         Pll2P = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
+        #[doc = "pll3_p_ck selected as ADF kernel clock."]
+        Pll3P = 0x02,
+        #[doc = "I2S_CKIN selected as ADF kernel clock."]
+        I2sCkin = 0x03,
+        #[doc = "csi_ker_ck selected as ADF kernel clock."]
+        Csi = 0x04,
+        #[doc = "hsi_ker_ck selected as ADF kernel clock."]
+        Hsi = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
@@ -8382,8 +8390,8 @@ pub mod vals {
         Lse = 0x0,
         #[doc = "LSI selected as peripheral clock"]
         Lsi = 0x01,
-        #[doc = "csi_ker selected as peripheral clock"]
-        Csi = 0x02,
+        #[doc = "csi_ker_ck divided by 122 selected as peripheral clock"]
+        CsiDiv122 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Cecsel {
@@ -8412,45 +8420,13 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Dwnspread {
-        #[doc = "Center-spread modulation selected (default after reset)."]
-        CenterSpread = 0x0,
-        #[doc = "Down-spread modulation selected."]
-        DownSpread = 0x01,
-    }
-    impl Dwnspread {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Dwnspread {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Dwnspread {
-        #[inline(always)]
-        fn from(val: u8) -> Dwnspread {
-            Dwnspread::from_bits(val)
-        }
-    }
-    impl From<Dwnspread> for u8 {
-        #[inline(always)]
-        fn from(val: Dwnspread) -> u8 {
-            Dwnspread::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum EthRefClkSel {
         #[doc = "PAD ETH_RMII_REF_CLK selected as kernel peripheral clock (default after reset)."]
         EthRmiiRef = 0x0,
         #[doc = "hse_ker_ck selected as kernel peripheral clock."]
         Hse = 0x01,
         #[doc = "eth_clk_fb selected as kernel peripheral clock."]
-        Eth = 0x02,
+        EthClkFb = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl EthRefClkSel {
@@ -8736,42 +8712,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum I2c1I3c1sel {
-        #[doc = "rcc_pclk1 selected as peripheral clock"]
-        Pclk1 = 0x0,
-        #[doc = "pll3_r selected as peripheral clock"]
-        Pll3R = 0x01,
-        #[doc = "hsi_ker selected as peripheral clock"]
-        Hsi = 0x02,
-        #[doc = "csi_ker selected as peripheral clock"]
-        Csi = 0x03,
-    }
-    impl I2c1I3c1sel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> I2c1I3c1sel {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for I2c1I3c1sel {
-        #[inline(always)]
-        fn from(val: u8) -> I2c1I3c1sel {
-            I2c1I3c1sel::from_bits(val)
-        }
-    }
-    impl From<I2c1I3c1sel> for u8 {
-        #[inline(always)]
-        fn from(val: I2c1I3c1sel) -> u8 {
-            I2c1I3c1sel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum I2csel {
         #[doc = "pclk1 selected as kernel clock (default after reset)."]
         Pclk1 = 0x0,
@@ -8808,9 +8748,9 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lptim1sel {
-        #[doc = "rcc_pclk1 selected as peripheral clock"]
-        Pclk1 = 0x0,
+    pub enum Lptim2sel {
+        #[doc = "rcc_pclk4 selected as peripheral clock"]
+        Pclk4 = 0x0,
         #[doc = "pll2_p selected as peripheral clock"]
         Pll2P = 0x01,
         #[doc = "pll3_r selected as peripheral clock"]
@@ -8824,9 +8764,9 @@ pub mod vals {
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Lptim1sel {
+    impl Lptim2sel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lptim1sel {
+        pub const fn from_bits(val: u8) -> Lptim2sel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -8834,16 +8774,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Lptim1sel {
+    impl From<u8> for Lptim2sel {
         #[inline(always)]
-        fn from(val: u8) -> Lptim1sel {
-            Lptim1sel::from_bits(val)
+        fn from(val: u8) -> Lptim2sel {
+            Lptim2sel::from_bits(val)
         }
     }
-    impl From<Lptim1sel> for u8 {
+    impl From<Lptim2sel> for u8 {
         #[inline(always)]
-        fn from(val: Lptim1sel) -> u8 {
-            Lptim1sel::to_bits(val)
+        fn from(val: Lptim2sel) -> u8 {
+            Lptim2sel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -8851,8 +8791,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lptimsel {
-        #[doc = "rcc_pclk4 selected as peripheral clock"]
-        Pclk4 = 0x0,
+        #[doc = "rcc_pclk1 selected as peripheral clock"]
+        Pclk1 = 0x0,
         #[doc = "pll2_p selected as peripheral clock"]
         Pll2P = 0x01,
         #[doc = "pll3_r selected as peripheral clock"]
@@ -9054,7 +8994,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mcopre {
-        _RESERVED_0 = 0x0,
+        #[doc = "Prescaler disabled (default after reset)"]
+        Disable = 0x0,
         #[doc = "Divide by 1"]
         Div1 = 0x01,
         #[doc = "Divide by 2"]
@@ -9340,7 +9281,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pllm {
-        _RESERVED_0 = 0x0,
+        #[doc = "Prescaler disabled"]
+        Disable = 0x0,
         Div1 = 0x01,
         Div2 = 0x02,
         Div3 = 0x03,
@@ -10156,7 +10098,7 @@ pub mod vals {
         #[doc = "LSI oscillator clock used as RTC clock"]
         Lsi = 0x02,
         #[doc = "HSE oscillator clock divided by a prescaler used as RTC clock"]
-        Hse = 0x03,
+        HseDivRtcpre = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]
@@ -10454,6 +10396,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Spi6sel) -> u8 {
             Spi6sel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Spreadsel {
+        #[doc = "Center-spread modulation selected (default after reset)."]
+        CenterSpread = 0x0,
+        #[doc = "Down-spread modulation selected."]
+        DownSpread = 0x01,
+    }
+    impl Spreadsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Spreadsel {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Spreadsel {
+        #[inline(always)]
+        fn from(val: u8) -> Spreadsel {
+            Spreadsel::from_bits(val)
+        }
+    }
+    impl From<Spreadsel> for u8 {
+        #[inline(always)]
+        fn from(val: Spreadsel) -> u8 {
+            Spreadsel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -10838,7 +10812,8 @@ pub mod vals {
         Hclk5 = 0x0,
         #[doc = "pll2_s_ck selected as kernel peripheral clock."]
         Pll2S = 0x01,
-        _RESERVED_2 = 0x02,
+        #[doc = "pll2_t_ck selected as kernel peripheral clock."]
+        Pll2T = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Xspisel {

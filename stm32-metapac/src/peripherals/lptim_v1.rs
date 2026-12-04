@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Low power timer with Output Compare"]
+#[doc = "Low-power timer."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Lptim {
     ptr: *mut u8,
@@ -21,12 +21,12 @@ impl Lptim {
     }
     #[doc = "LPTIM interrupt and status register."]
     #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "LPTIM interrupt clear register."]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "LPTIM interrupt enable register."]
@@ -44,7 +44,7 @@ impl Lptim {
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "LPTIM compare register 1."]
+    #[doc = "LPTIM compare register."]
     #[inline(always)]
     pub const fn cmp(self) -> crate::common::Reg<regs::Cmp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
@@ -66,7 +66,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Arr(pub u32);
     impl Arr {
-        #[doc = "Auto reload value ARR is the autoreload value for the LPTIM. This value must be strictly greater than the CCRx\\[15:0\\]
+        #[doc = "Auto reload value ARR is the autoreload value for the LPTIM. This value must be strictly greater than the CMP\\[15:0\\]
 value."]
         #[must_use]
         #[inline(always)]
@@ -74,7 +74,7 @@ value."]
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Auto reload value ARR is the autoreload value for the LPTIM. This value must be strictly greater than the CCRx\\[15:0\\]
+        #[doc = "Auto reload value ARR is the autoreload value for the LPTIM. This value must be strictly greater than the CMP\\[15:0\\]
 value."]
         #[inline(always)]
         pub const fn set_arr(&mut self, val: u16) {
@@ -164,14 +164,14 @@ value."]
         pub const fn set_presc(&mut self, val: super::vals::Presc) {
             self.0 = (self.0 & !(0x07 << 9usize)) | (((val.to_bits() as u32) & 0x07) << 9usize);
         }
-        #[doc = "Trigger selector The TRIGSEL bits select the trigger source that serves as a trigger event for the LPTIM among the below 8 available sources: See for details."]
+        #[doc = "Trigger selector. Selects which of the 8 lptim_ext_trigN sources serves as a trigger event for the LPTIM. The mapping of lptim_ext_trigN to signals is device-specific."]
         #[must_use]
         #[inline(always)]
         pub const fn trigsel(&self) -> u8 {
             let val = (self.0 >> 13usize) & 0x07;
             val as u8
         }
-        #[doc = "Trigger selector The TRIGSEL bits select the trigger source that serves as a trigger event for the LPTIM among the below 8 available sources: See for details."]
+        #[doc = "Trigger selector. Selects which of the 8 lptim_ext_trigN sources serves as a trigger event for the LPTIM. The mapping of lptim_ext_trigN to signals is device-specific."]
         #[inline(always)]
         pub const fn set_trigsel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 13usize)) | (((val as u32) & 0x07) << 13usize);
@@ -212,26 +212,26 @@ value."]
         pub const fn set_wave(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Waveform shape polarity The WAVEPOL bit controls the output polarity Note: If the LPTIM implements at least one capture/compare channel, this bit is reserved. Please refer to."]
+        #[doc = "Waveform shape polarity The WAVPOL bit controls the output polarity."]
         #[must_use]
         #[inline(always)]
         pub const fn wavpol(&self) -> super::vals::Wavpol {
             let val = (self.0 >> 21usize) & 0x01;
             super::vals::Wavpol::from_bits(val as u8)
         }
-        #[doc = "Waveform shape polarity The WAVEPOL bit controls the output polarity Note: If the LPTIM implements at least one capture/compare channel, this bit is reserved. Please refer to."]
+        #[doc = "Waveform shape polarity The WAVPOL bit controls the output polarity."]
         #[inline(always)]
         pub const fn set_wavpol(&mut self, val: super::vals::Wavpol) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val.to_bits() as u32) & 0x01) << 21usize);
         }
-        #[doc = "Registers update mode The PRELOAD bit controls the LPTIM_ARR, LPTIM_RCR and the LPTIM_CCRx registers update modality."]
+        #[doc = "Registers update mode The PRELOAD bit controls the LPTIM_ARR and the LPTIM_CMP registers update modality."]
         #[must_use]
         #[inline(always)]
         pub const fn preload(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Registers update mode The PRELOAD bit controls the LPTIM_ARR, LPTIM_RCR and the LPTIM_CCRx registers update modality."]
+        #[doc = "Registers update mode The PRELOAD bit controls the LPTIM_ARR and the LPTIM_CMP registers update modality."]
         #[inline(always)]
         pub const fn set_preload(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
@@ -309,19 +309,19 @@ value."]
             )
         }
     }
-    #[doc = "LPTIM compare register 1."]
+    #[doc = "LPTIM compare register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cmp(pub u32);
     impl Cmp {
-        #[doc = "Capture/compare 1 value If channel CC1 is configured as output: CCR1 is the value to be loaded in the capture/compare 1 register. Depending on the PRELOAD option, the CCR1 register is immediately updated if the PRELOAD bit is reset and updated at next LPTIM update event if PREOAD bit is reset. The capture/compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on OC1 output. If channel CC1 is configured as input: CCR1 contains the counter value transferred by the last input capture 1 event. The LPTIM_CCR1 register is read-only and cannot be programmed. If LPTIM does not implement any channel: The compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on LPTIM output."]
+        #[doc = "Compare value. CMP is the compare value used by the LPTIM."]
         #[must_use]
         #[inline(always)]
         pub const fn cmp(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Capture/compare 1 value If channel CC1 is configured as output: CCR1 is the value to be loaded in the capture/compare 1 register. Depending on the PRELOAD option, the CCR1 register is immediately updated if the PRELOAD bit is reset and updated at next LPTIM update event if PREOAD bit is reset. The capture/compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on OC1 output. If channel CC1 is configured as input: CCR1 contains the counter value transferred by the last input capture 1 event. The LPTIM_CCR1 register is read-only and cannot be programmed. If LPTIM does not implement any channel: The compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on LPTIM output."]
+        #[doc = "Compare value. CMP is the compare value used by the LPTIM."]
         #[inline(always)]
         pub const fn set_cmp(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -464,7 +464,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Icr(pub u32);
     impl Icr {
-        #[doc = "Capture/compare 1 clear flag Writing 1 to this bit clears the CC1IF flag in the LPTIM_ISR register."]
+        #[doc = "Compare match clear flag (CMPMCF). Writing 1 to this bit clears the CCIF (CMPM) flag in the LPTIM_ISR register."]
         #[must_use]
         #[inline(always)]
         pub const fn cccf(&self, n: usize) -> bool {
@@ -473,7 +473,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/compare 1 clear flag Writing 1 to this bit clears the CC1IF flag in the LPTIM_ISR register."]
+        #[doc = "Compare match clear flag (CMPMCF). Writing 1 to this bit clears the CCIF (CMPM) flag in the LPTIM_ISR register."]
         #[inline(always)]
         pub const fn set_cccf(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -504,7 +504,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
         pub const fn set_exttrigcf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Compare register 1 update OK clear flag Writing 1 to this bit clears the CMP1OK flag in the LPTIM_ISR register."]
+        #[doc = "Compare register update OK clear flag. Writing 1 to this bit clears the CMPOK flag in the LPTIM_ISR register."]
         #[must_use]
         #[inline(always)]
         pub const fn cmpokcf(&self, n: usize) -> bool {
@@ -513,7 +513,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare register 1 update OK clear flag Writing 1 to this bit clears the CMP1OK flag in the LPTIM_ISR register."]
+        #[doc = "Compare register update OK clear flag. Writing 1 to this bit clears the CMPOK flag in the LPTIM_ISR register."]
         #[inline(always)]
         pub const fn set_cmpokcf(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -598,7 +598,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier(pub u32);
     impl Ier {
-        #[doc = "Capture/compare 1 interrupt enable."]
+        #[doc = "Compare match interrupt enable (CMPMIE)."]
         #[must_use]
         #[inline(always)]
         pub const fn ccie(&self, n: usize) -> bool {
@@ -607,7 +607,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/compare 1 interrupt enable."]
+        #[doc = "Compare match interrupt enable (CMPMIE)."]
         #[inline(always)]
         pub const fn set_ccie(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -638,7 +638,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
         pub const fn set_exttrigie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Compare register 1 update OK interrupt enable."]
+        #[doc = "Compare register update OK interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn cmpokie(&self, n: usize) -> bool {
@@ -647,7 +647,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare register 1 update OK interrupt enable."]
+        #[doc = "Compare register update OK interrupt enable."]
         #[inline(always)]
         pub const fn set_cmpokie(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -732,7 +732,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr(pub u32);
     impl Isr {
-        #[doc = "Compare 1 interrupt flag The CC1IF flag is set by hardware to inform application that LPTIM_CNT register value matches the compare register's value. The CC1IF flag can be cleared by writing 1 to the CC1CF bit in the LPTIM_ICR register."]
+        #[doc = "Compare match (CMPM). Set by hardware to inform application that LPTIM_CNT register value reached the LPTIM_CMP register's value. Cleared by writing 1 to the CCCF (CMPMCF) bit in the LPTIM_ICR register."]
         #[must_use]
         #[inline(always)]
         pub const fn ccif(&self, n: usize) -> bool {
@@ -741,7 +741,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare 1 interrupt flag The CC1IF flag is set by hardware to inform application that LPTIM_CNT register value matches the compare register's value. The CC1IF flag can be cleared by writing 1 to the CC1CF bit in the LPTIM_ICR register."]
+        #[doc = "Compare match (CMPM). Set by hardware to inform application that LPTIM_CNT register value reached the LPTIM_CMP register's value. Cleared by writing 1 to the CCCF (CMPMCF) bit in the LPTIM_ICR register."]
         #[inline(always)]
         pub const fn set_ccif(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -772,7 +772,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
         pub const fn set_exttrig(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Compare register 1 update OK CMP1OK is set by hardware to inform application that the APB bus write operation to the LPTIM_CCR1 register has been successfully completed. CMP1OK flag can be cleared by writing 1 to the CMP1OKCF bit in the LPTIM_ICR register."]
+        #[doc = "Compare register update OK. CMPOK is set by hardware to inform application that the APB bus write operation to the LPTIM_CMP register has been successfully completed. CMPOK flag can be cleared by writing 1 to the CMPOKCF bit in the LPTIM_ICR register."]
         #[must_use]
         #[inline(always)]
         pub const fn cmpok(&self, n: usize) -> bool {
@@ -781,7 +781,7 @@ different than ‘00’), setting this bit starts the timer in Continuous mode a
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Compare register 1 update OK CMP1OK is set by hardware to inform application that the APB bus write operation to the LPTIM_CCR1 register has been successfully completed. CMP1OK flag can be cleared by writing 1 to the CMP1OKCF bit in the LPTIM_ICR register."]
+        #[doc = "Compare register update OK. CMPOK is set by hardware to inform application that the APB bus write operation to the LPTIM_CMP register has been successfully completed. CMPOK flag can be cleared by writing 1 to the CMPOKCF bit in the LPTIM_ICR register."]
         #[inline(always)]
         pub const fn set_cmpok(&mut self, n: usize, val: bool) {
             assert!(n < 1usize);
@@ -1039,9 +1039,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wavpol {
-        #[doc = "The LPTIM output reflects the compare results between LPTIM_ARR and LPTIM_CMP registers."]
+        #[doc = "The LPTIM output reflects the compare results between LPTIM_CNT and LPTIM_CMP registers."]
         Positive = 0x0,
-        #[doc = "The LPTIM output reflects the inverse of the compare results between LPTIM_ARR and LPTIM_CMP registers."]
+        #[doc = "The LPTIM output reflects the inverse of the compare results between LPTIM_CNT and LPTIM_CMP registers."]
         Negative = 0x01,
     }
     impl Wavpol {

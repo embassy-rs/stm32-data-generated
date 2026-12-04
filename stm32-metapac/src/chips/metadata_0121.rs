@@ -644,7 +644,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Clock("HCLK1"),
             enable: Some(PeripheralRccRegister {
                 register: "AHBENR",
-                field: "DMAEN",
+                field: "DMA1EN",
             }),
             reset: None,
             stop_enable: None,
@@ -1378,7 +1378,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40021000,
         registers: Some(PeripheralRegisters {
             kind: "rcc",
-            version: "f0v4",
+            version: "f0v4_f07",
             block: "RCC",
             ir: &rcc::REGISTERS,
         }),
@@ -3337,7 +3337,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40024000,
         registers: Some(PeripheralRegisters {
             kind: "tsc",
-            version: "v1",
+            version: "v3",
             block: "TSC",
             ir: &tsc::REGISTERS,
         }),
@@ -3842,12 +3842,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("CFGR3"),
-                field: Some("USART3SW"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PCLK1"),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
                 field: "USART3EN",
@@ -4551,7 +4546,7 @@ pub mod i2c;
 pub mod iwdg;
 #[path = "../registers/pwr_f0.rs"]
 pub mod pwr;
-#[path = "../registers/rcc_f0v4.rs"]
+#[path = "../registers/rcc_f0v4_f07.rs"]
 pub mod rcc;
 #[path = "../registers/rtc_v2_f0.rs"]
 pub mod rtc;
@@ -4561,7 +4556,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../registers/timer_v1.rs"]
 pub mod timer;
-#[path = "../registers/tsc_v1.rs"]
+#[path = "../registers/tsc_v3.rs"]
 pub mod tsc;
 #[path = "../registers/tscal_v1.rs"]
 pub mod tscal;

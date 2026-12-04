@@ -180,26 +180,26 @@ pub mod regs {
         #[doc = "Frame capture rate control"]
         #[must_use]
         #[inline(always)]
-        pub const fn fcrc(&self) -> u8 {
+        pub const fn fcrc(&self) -> super::vals::Fcrc {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::Fcrc::from_bits(val as u8)
         }
         #[doc = "Frame capture rate control"]
         #[inline(always)]
-        pub const fn set_fcrc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_fcrc(&mut self, val: super::vals::Fcrc) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "Extended data mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn edm(&self) -> u8 {
+        pub const fn edm(&self) -> super::vals::Edm {
             let val = (self.0 >> 10usize) & 0x03;
-            val as u8
+            super::vals::Edm::from_bits(val as u8)
         }
         #[doc = "Extended data mode"]
         #[inline(always)]
-        pub const fn set_edm(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 10usize)) | (((val as u32) & 0x03) << 10usize);
+        pub const fn set_edm(&mut self, val: super::vals::Edm) {
+            self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
         #[doc = "DCMI enable"]
         #[must_use]
@@ -243,7 +243,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ capture: {=bool:?}, cm: {=bool:?}, crop: {=bool:?}, jpeg: {=bool:?}, ess: {=bool:?}, pckpol: {=bool:?}, hspol: {=bool:?}, vspol: {=bool:?}, fcrc: {=u8:?}, edm: {=u8:?}, enable: {=bool:?} }}",
+                "Cr {{ capture: {=bool:?}, cm: {=bool:?}, crop: {=bool:?}, jpeg: {=bool:?}, ess: {=bool:?}, pckpol: {=bool:?}, hspol: {=bool:?}, vspol: {=bool:?}, fcrc: {:?}, edm: {:?}, enable: {=bool:?} }}",
                 self.capture(),
                 self.cm(),
                 self.crop(),
@@ -375,53 +375,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dr(pub u32);
     impl Dr {
-        #[doc = "Data byte 0"]
+        #[doc = "Data byte n"]
         #[must_use]
         #[inline(always)]
-        pub const fn byte0(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
+        pub const fn byte(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "Data byte 0"]
+        #[doc = "Data byte n"]
         #[inline(always)]
-        pub const fn set_byte0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-        #[doc = "Data byte 1"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn byte1(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Data byte 1"]
-        #[inline(always)]
-        pub const fn set_byte1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
-        }
-        #[doc = "Data byte 2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn byte2(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Data byte 2"]
-        #[inline(always)]
-        pub const fn set_byte2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
-        }
-        #[doc = "Data byte 3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn byte3(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Data byte 3"]
-        #[inline(always)]
-        pub const fn set_byte3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
+        pub const fn set_byte(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
         }
     }
     impl Default for Dr {
@@ -434,10 +402,10 @@ pub mod regs {
     impl core::fmt::Debug for Dr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Dr")
-                .field("byte0", &self.byte0())
-                .field("byte1", &self.byte1())
-                .field("byte2", &self.byte2())
-                .field("byte3", &self.byte3())
+                .field("byte[0]", &self.byte(0usize))
+                .field("byte[1]", &self.byte(1usize))
+                .field("byte[2]", &self.byte(2usize))
+                .field("byte[3]", &self.byte(3usize))
                 .finish()
         }
     }
@@ -446,11 +414,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dr {{ byte0: {=u8:?}, byte1: {=u8:?}, byte2: {=u8:?}, byte3: {=u8:?} }}",
-                self.byte0(),
-                self.byte1(),
-                self.byte2(),
-                self.byte3()
+                "Dr {{ byte[0]: {=u8:?}, byte[1]: {=u8:?}, byte[2]: {=u8:?}, byte[3]: {=u8:?} }}",
+                self.byte(0usize),
+                self.byte(1usize),
+                self.byte(2usize),
+                self.byte(3usize)
             )
         }
     }
@@ -1019,26 +987,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "HSYNC"]
+        #[doc = "Horizontal synchronization. State of the HSYNC pin with the programmed polarity; with embedded synchronization codes 0: active line, 1: synchronization between lines"]
         #[must_use]
         #[inline(always)]
         pub const fn hsync(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "HSYNC"]
+        #[doc = "Horizontal synchronization. State of the HSYNC pin with the programmed polarity; with embedded synchronization codes 0: active line, 1: synchronization between lines"]
         #[inline(always)]
         pub const fn set_hsync(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "VSYNC"]
+        #[doc = "Vertical synchronization. State of the VSYNC pin with the programmed polarity; with embedded synchronization codes 0: active frame, 1: synchronization between frames"]
         #[must_use]
         #[inline(always)]
         pub const fn vsync(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "VSYNC"]
+        #[doc = "Vertical synchronization. State of the VSYNC pin with the programmed polarity; with embedded synchronization codes 0: active frame, 1: synchronization between frames"]
         #[inline(always)]
         pub const fn set_vsync(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -1082,6 +1050,79 @@ pub mod regs {
                 self.vsync(),
                 self.fne()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Edm {
+        #[doc = "Interface captures 8-bit data on every pixel clock"]
+        BitWidth8 = 0x0,
+        #[doc = "Interface captures 10-bit data on every pixel clock"]
+        BitWidth10 = 0x01,
+        #[doc = "Interface captures 12-bit data on every pixel clock"]
+        BitWidth12 = 0x02,
+        #[doc = "Interface captures 14-bit data on every pixel clock"]
+        BitWidth14 = 0x03,
+    }
+    impl Edm {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Edm {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Edm {
+        #[inline(always)]
+        fn from(val: u8) -> Edm {
+            Edm::from_bits(val)
+        }
+    }
+    impl From<Edm> for u8 {
+        #[inline(always)]
+        fn from(val: Edm) -> u8 {
+            Edm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Fcrc {
+        #[doc = "All frames are captured"]
+        All = 0x0,
+        #[doc = "Every alternate frame captured (50% bandwidth reduction)"]
+        OneOfTwo = 0x01,
+        #[doc = "One frame out of 4 captured (75% bandwidth reduction)"]
+        OneOfFour = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Fcrc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Fcrc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Fcrc {
+        #[inline(always)]
+        fn from(val: u8) -> Fcrc {
+            Fcrc::from_bits(val)
+        }
+    }
+    impl From<Fcrc> for u8 {
+        #[inline(always)]
+        fn from(val: Fcrc) -> u8 {
+            Fcrc::to_bits(val)
         }
     }
 }

@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Rtc",
         extends: None,
-        description: Some("RTC register block."),
+        description: Some("RTC register block"),
         items: &[
             BlockItem {
                 name: "tr",
-                description: Some("RTC time register."),
+                description: Some("Time register"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "dr",
-                description: Some("RTC date register."),
+                description: Some("Date register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ssr",
-                description: Some("RTC subsecond register."),
+                description: Some("Subsecond register"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "icsr",
-                description: Some("RTC initialization control and status register."),
+                description: Some("Initialization control and status register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "prer",
-                description: Some("RTC prescaler register."),
+                description: Some("Prescaler register"),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wutr",
-                description: Some("RTC wake-up timer register."),
+                description: Some("Wake-up timer register"),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr",
-                description: Some("RTC control register."),
+                description: Some("Control register"),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -84,19 +84,19 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "privcr",
-                description: Some("RTC privilege mode control register."),
+                name: "privcfgr",
+                description: Some("Privilege mode control register"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Privcr"),
+                    fieldset: Some("Privcfgr"),
                 }),
             },
             BlockItem {
                 name: "seccfgr",
-                description: Some("RTC secure configuration register."),
+                description: Some("Secure configuration register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -107,7 +107,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wpr",
-                description: Some("RTC write protection register."),
+                description: Some("Write protection register"),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -118,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "calr",
-                description: Some("RTC calibration register."),
+                description: Some("Calibration register"),
                 array: None,
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "shiftr",
-                description: Some("RTC shift control register."),
+                description: Some("Shift control register"),
                 array: None,
                 byte_offset: 0x2c,
                 inner: BlockItemInner::Register(Register {
@@ -140,7 +140,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tstr",
-                description: Some("RTC timestamp time register."),
+                description: Some("Timestamp time register"),
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
@@ -151,7 +151,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tsdr",
-                description: Some("RTC timestamp date register."),
+                description: Some("Timestamp date register"),
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
@@ -162,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tsssr",
-                description: Some("RTC timestamp subsecond register."),
+                description: Some("Timestamp subsecond register"),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -173,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "alrmr",
-                description: Some("RTC alarm register."),
+                description: Some("Alarm register"),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "alrmssr",
-                description: Some("RTC alarm subsecond register."),
+                description: Some("Alarm sub second register"),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
@@ -195,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "sr",
-                description: Some("RTC status register."),
+                description: Some("Status register"),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -206,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "misr",
-                description: Some("RTC nonsecure masked interrupt status register."),
+                description: Some("Nonsecure masked interrupt status register"),
                 array: None,
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
@@ -217,7 +217,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "smisr",
-                description: Some("RTC secure masked interrupt status register."),
+                description: Some("Secure masked interrupt status register"),
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
@@ -228,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "scr",
-                description: Some("RTC status clear register."),
+                description: Some("Status clear register"),
                 array: None,
                 byte_offset: 0x5c,
                 inner: BlockItemInner::Register(Register {
@@ -239,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tamptscr",
-                description: Some("RTC timestamp on tamper control register."),
+                description: Some("Timestamp on tamper control register"),
                 array: None,
                 byte_offset: 0x64,
                 inner: BlockItemInner::Register(Register {
@@ -250,7 +250,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tsidr",
-                description: Some("RTC timestamp status register."),
+                description: Some("Timestamp status register"),
                 array: None,
                 byte_offset: 0x68,
                 inner: BlockItemInner::Register(Register {
@@ -261,7 +261,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "alrbinr",
-                description: Some("RTC alarm binary mode register."),
+                description: Some("Alarm binary mode register"),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x70,
                 inner: BlockItemInner::Register(Register {
@@ -276,11 +276,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Alrbinr",
             extends: None,
-            description: Some("RTC alarm binary mode register."),
+            description: Some("Alarm binary mode register"),
             bit_size: 32,
             fields: &[Field {
                 name: "ss",
-                description: Some("Synchronous counter alarm value in Binary mode."),
+                description: Some("Synchronous counter alarm value in Binary mode"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -290,12 +290,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Alrmr",
             extends: None,
-            description: Some("RTC alarm register."),
+            description: Some("Alarm register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "su",
-                    description: Some("Second units in BCD format."),
+                    description: Some("Second units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -303,7 +303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "st",
-                    description: Some("Second tens in BCD format."),
+                    description: Some("Second tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -311,15 +311,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "msk1",
-                    description: Some("Alarm seconds mask."),
+                    description: Some("Alarm seconds mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AlrmrMsk"),
                 },
                 Field {
                     name: "mnu",
-                    description: Some("Minute units in BCD format."),
+                    description: Some("Minute units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -327,7 +327,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mnt",
-                    description: Some("Minute tens in BCD format."),
+                    description: Some("Minute tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
@@ -335,15 +335,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "msk2",
-                    description: Some("Alarm A minutes mask."),
+                    description: Some("Alarm minutes mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AlrmrMsk"),
                 },
                 Field {
                     name: "hu",
-                    description: Some("Hour units in BCD format."),
+                    description: Some("Hour units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
@@ -351,7 +351,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ht",
-                    description: Some("Hour tens in BCD format."),
+                    description: Some("Hour tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
@@ -359,7 +359,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pm",
-                    description: Some("AM/PM notation."),
+                    description: Some("AM/PM notation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -367,15 +367,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "msk3",
-                    description: Some("Alarm hours mask."),
+                    description: Some("Alarm hours mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AlrmrMsk"),
                 },
                 Field {
                     name: "du",
-                    description: Some("Date units or day in BCD format."),
+                    description: Some("Date units or day in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 4,
                     array: None,
@@ -383,7 +383,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dt",
-                    description: Some("Date tens in BCD format."),
+                    description: Some("Date tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 2,
                     array: None,
@@ -391,7 +391,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdsel",
-                    description: Some("Week day selection."),
+                    description: Some("Week day selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -399,23 +399,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "msk4",
-                    description: Some("Alarm date mask."),
+                    description: Some("Alarm date mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AlrmrMsk"),
                 },
             ],
         },
         FieldSet {
             name: "Alrmssr",
             extends: None,
-            description: Some("RTC alarm A subsecond register."),
+            description: Some("Alarm sub second register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ss",
-                    description: Some("Subseconds value."),
+                    description: Some("Subseconds value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 15,
                     array: None,
@@ -423,7 +423,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "maskss",
-                    description: Some("Mask the most-significant bits starting at this bit."),
+                    description: Some("Mask the most-significant bits starting at this bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 6,
                     array: None,
@@ -431,7 +431,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ssclr",
-                    description: Some("Clear synchronous counter on alarm (Binary mode only)."),
+                    description: Some("Clear synchronous counter on alarm (Binary mode only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -442,12 +442,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Calr",
             extends: None,
-            description: Some("RTC calibration register."),
+            description: Some("Calibration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "calm",
-                    description: Some("Calibration minus."),
+                    description: Some("Calibration minus"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 9,
                     array: None,
@@ -455,7 +455,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lpcal",
-                    description: Some("RTC low-power mode."),
+                    description: Some("RTC low-power mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -463,39 +463,39 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "calw16",
-                    description: Some("Use a 16-second calibration cycle period."),
+                    description: Some("Use a 16-second calibration cycle period (must not be set if CALW8 = 1)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calw16"),
+                    enumm: None,
                 },
                 Field {
                     name: "calw8",
-                    description: Some("Use an 8-second calibration cycle period."),
+                    description: Some("Use an 8-second calibration cycle period"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calw8"),
+                    enumm: None,
                 },
                 Field {
                     name: "calp",
-                    description: Some("Increase frequency of RTC by 488."),
+                    description: Some("Increase frequency of RTC by 488.5 ppm"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calp"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("RTC control register."),
+            description: Some("Control register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wucksel",
-                    description: Some("ck_wut wake-up clock selection."),
+                    description: Some("Ck_wut wake-up clock selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -503,7 +503,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsedge",
-                    description: Some("Timestamp event active edge."),
+                    description: Some("Timestamp event active edge"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -511,7 +511,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "refckon",
-                    description: Some("REFIN reference clock detection enable (50 or 60Hz)."),
+                    description: Some("REFIN reference clock detection enable (50 or 60Hz)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -519,7 +519,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bypshad",
-                    description: Some("Bypass the shadow registers."),
+                    description: Some("Bypass the shadow registers"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -527,7 +527,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmt",
-                    description: Some("Hour format."),
+                    description: Some("Hour format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -535,7 +535,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ssruie",
-                    description: Some("SSR underflow interrupt enable."),
+                    description: Some("SSR underflow interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -543,7 +543,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "alre",
-                    description: Some("Alarm enable."),
+                    description: Some("Alarm enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -551,7 +551,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wute",
-                    description: Some("Wake-up timer enable."),
+                    description: Some("Wake-up timer enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -559,7 +559,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tse",
-                    description: Some("timestamp enable."),
+                    description: Some("Timestamp enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -567,7 +567,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "alrie",
-                    description: Some("Alarm interrupt enable."),
+                    description: Some("Alarm interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -575,7 +575,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutie",
-                    description: Some("Wake-up timer interrupt enable."),
+                    description: Some("Wake-up timer interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -583,7 +583,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsie",
-                    description: Some("Timestamp interrupt enable."),
+                    description: Some("Timestamp interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -591,7 +591,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "add1h",
-                    description: Some("Add 1 hour (summer time change)."),
+                    description: Some("Add 1 hour (summer time change)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -599,7 +599,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sub1h",
-                    description: Some("Subtract 1 hour (winter time change)."),
+                    description: Some("Subtract 1 hour (winter time change)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -607,7 +607,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkp",
-                    description: Some("Backup."),
+                    description: Some("Backup"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -615,7 +615,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cosel",
-                    description: Some("Calibration output selection."),
+                    description: Some("Calibration output selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -623,7 +623,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pol",
-                    description: Some("Output polarity."),
+                    description: Some("Output polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -631,7 +631,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "osel",
-                    description: Some("Output selection."),
+                    description: Some("Output selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 2,
                     array: None,
@@ -639,7 +639,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "coe",
-                    description: Some("Calibration output enable."),
+                    description: Some("Calibration output enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -647,7 +647,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itse",
-                    description: Some("timestamp on internal event enable."),
+                    description: Some("Timestamp on internal event enable (not on STM32G5, per SVD)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -655,7 +655,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampts",
-                    description: Some("Activate timestamp on tamper detection event."),
+                    description: Some("Activate timestamp on tamper detection event"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -663,7 +663,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampoe",
-                    description: Some("Tamper detection output enable on TAMPALRM."),
+                    description: Some("Tamper detection output enable on TAMPALRM"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -671,7 +671,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "alrfclr",
-                    description: Some("Alarm A flag automatic clear."),
+                    description: Some("Alarm x flag automatic clear"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -679,7 +679,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampalrm_pu",
-                    description: Some("TAMPALRM pull-up enable."),
+                    description: Some("TAMPALRM pull-up enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -687,7 +687,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampalrm_type",
-                    description: Some("TAMPALRM output type."),
+                    description: Some("TAMPALRM output type"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -695,7 +695,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "out2en",
-                    description: Some("OUT2 output enable."),
+                    description: Some("OUT2 output enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -706,12 +706,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Dr",
             extends: None,
-            description: Some("RTC date register."),
+            description: Some("Date register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "du",
-                    description: Some("Date units in BCD format."),
+                    description: Some("Date units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -719,7 +719,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dt",
-                    description: Some("Date tens in BCD format."),
+                    description: Some("Date tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
@@ -727,7 +727,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mu",
-                    description: Some("Month units in BCD format."),
+                    description: Some("Month units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -735,7 +735,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mt",
-                    description: Some("Month tens in BCD format."),
+                    description: Some("Month tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -743,7 +743,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdu",
-                    description: Some("Week day units."),
+                    description: Some("Week day units"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
                     array: None,
@@ -751,7 +751,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "yu",
-                    description: Some("Year units in BCD format."),
+                    description: Some("Year units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
@@ -759,7 +759,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "yt",
-                    description: Some("Year tens in BCD format."),
+                    description: Some("Year tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 4,
                     array: None,
@@ -770,12 +770,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Icsr",
             extends: None,
-            description: Some("RTC initialization control and status register."),
+            description: Some("Initialization control and status register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wutwf",
-                    description: Some("Wake-up timer write flag."),
+                    description: Some("Wakeup timer write flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -783,7 +783,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "shpf",
-                    description: Some("Shift operation pending."),
+                    description: Some("Shift operation pending"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -791,7 +791,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "inits",
-                    description: Some("Initialization status flag."),
+                    description: Some("Initialization status flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -799,7 +799,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rsf",
-                    description: Some("Registers synchronization flag."),
+                    description: Some("Registers synchronization flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -807,7 +807,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "initf",
-                    description: Some("Initialization flag."),
+                    description: Some("Initialization flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -815,7 +815,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "init",
-                    description: Some("Initialization mode."),
+                    description: Some("Initialization mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -823,7 +823,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bin",
-                    description: Some("Binary mode."),
+                    description: Some("Binary mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
@@ -831,7 +831,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bcdu",
-                    description: Some("BCD update (BIN = 10 or 11)."),
+                    description: Some("BCD update (BIN = 10 or 11)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 3,
                     array: None,
@@ -839,7 +839,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "recalpf",
-                    description: Some("Recalibration pending Flag."),
+                    description: Some("Recalibration pending Flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -850,12 +850,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Misr",
             extends: None,
-            description: Some("RTC nonsecure masked interrupt status register."),
+            description: Some("Nonsecure masked interrupt status register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "alrmf",
-                    description: Some("Alarm A masked flag."),
+                    description: Some("Alarm x masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -863,7 +863,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutmf",
-                    description: Some("Wake-up timer nonsecure masked flag."),
+                    description: Some("Wake-up timer nonsecure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -871,7 +871,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsmf",
-                    description: Some("Timestamp nonsecure masked flag."),
+                    description: Some("Timestamp nonsecure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -879,7 +879,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsovmf",
-                    description: Some("Timestamp overflow nonsecure masked flag."),
+                    description: Some("Timestamp overflow nonsecure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -887,7 +887,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itsmf",
-                    description: Some("Internal timestamp nonsecure masked flag."),
+                    description: Some("Internal timestamp nonsecure masked flag (not on STM32G5, per SVD)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -895,7 +895,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ssrumf",
-                    description: Some("SSR underflow nonsecure masked flag."),
+                    description: Some("SSR underflow nonsecure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -906,12 +906,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Prer",
             extends: None,
-            description: Some("RTC prescaler register."),
+            description: Some("Prescaler register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "prediv_s",
-                    description: Some("Synchronous prescaler factor."),
+                    description: Some("Synchronous prescaler factor"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 15,
                     array: None,
@@ -919,7 +919,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prediv_a",
-                    description: Some("Asynchronous prescaler factor."),
+                    description: Some("Asynchronous prescaler factor"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -928,14 +928,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Privcr",
+            name: "Privcfgr",
             extends: None,
-            description: Some("RTC privilege mode control register."),
+            description: Some("Privilege mode control register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "alrpriv",
-                    description: Some("Alarm and SSR underflow privilege protection."),
+                    description: Some("Alarm x privilege protection (alarm A also covers SSR underflow)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -943,7 +943,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutpriv",
-                    description: Some("Wake-up timer privilege protection."),
+                    description: Some("Wakeup timer privilege protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -951,7 +951,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tspriv",
-                    description: Some("Timestamp privilege protection."),
+                    description: Some("Timestamp privilege protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -960,7 +960,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "calpriv",
                     description: Some(
-                        "Shift register, Delight saving, calibration and reference clock privilege protection.",
+                        "Shift register, daylight saving, calibration and reference clock privilege protection",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -969,7 +969,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "initpriv",
-                    description: Some("Initialization privilege protection."),
+                    description: Some("Initialization privilege protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -977,7 +977,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "priv_",
-                    description: Some("RTC privilege protection."),
+                    description: Some("RTC privilege protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -988,84 +988,76 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Scr",
             extends: None,
-            description: Some("RTC status clear register."),
+            description: Some("Status clear register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "calrf",
-                    description: Some("Clear alarm A flag."),
+                    description: Some("Clear alarm x flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
-                    enumm: Some("Calrf"),
+                    enumm: None,
                 },
                 Field {
                     name: "cwutf",
-                    description: Some("Clear wake-up timer flag."),
+                    description: Some("Clear wake-up timer flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calrf"),
+                    enumm: None,
                 },
                 Field {
                     name: "ctsf",
-                    description: Some("Clear timestamp flag."),
+                    description: Some("Clear timestamp flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calrf"),
+                    enumm: None,
                 },
                 Field {
                     name: "ctsovf",
-                    description: Some("Clear timestamp overflow flag."),
+                    description: Some("Clear timestamp overflow flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calrf"),
+                    enumm: None,
                 },
                 Field {
                     name: "citsf",
-                    description: Some("Clear internal timestamp flag."),
+                    description: Some("Clear internal timestamp flag (not on STM32G5, per SVD)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calrf"),
+                    enumm: None,
                 },
                 Field {
                     name: "cssruf",
-                    description: Some("Clear SSR underflow flag."),
+                    description: Some("Clear SSR underflow flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Calrf"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Seccfgr",
             extends: None,
-            description: Some("RTC secure configuration register."),
+            description: Some("Secure configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "alrasec",
-                    description: Some("Alarm A and SSR underflow protection."),
+                    name: "alrsec",
+                    description: Some("Alarm x protection (alarm A also covers SSR underflow)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "alrbsec",
-                    description: Some("Alarm B protection."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
                     name: "wutsec",
-                    description: Some("Wake-up timer protection."),
+                    description: Some("Wakeup timer protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1073,7 +1065,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tssec",
-                    description: Some("Timestamp protection."),
+                    description: Some("Timestamp protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1081,7 +1073,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "calsec",
-                    description: Some("Shift register, daylight saving, calibration and reference clock protection."),
+                    description: Some("Shift register, daylight saving, calibration and reference clock protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -1089,7 +1081,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "initsec",
-                    description: Some("Initialization protection."),
+                    description: Some("Initialization protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1097,7 +1089,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sec",
-                    description: Some("RTC global protection."),
+                    description: Some("RTC global protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -1108,12 +1100,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Shiftr",
             extends: None,
-            description: Some("RTC shift control register."),
+            description: Some("Shift control register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "subfs",
-                    description: Some("Subtract a fraction of a second."),
+                    description: Some("Subtract a fraction of a second"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 15,
                     array: None,
@@ -1121,7 +1113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "add1s",
-                    description: Some("Add one second."),
+                    description: Some("Add one second"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1132,12 +1124,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Smisr",
             extends: None,
-            description: Some("RTC secure masked interrupt status register."),
+            description: Some("Secure masked interrupt status register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "alrmf",
-                    description: Some("Alarm A interrupt secure masked flag."),
+                    description: Some("Alarm x interrupt secure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -1145,7 +1137,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutmf",
-                    description: Some("Wake-up timer interrupt secure masked flag."),
+                    description: Some("Wakeup timer interrupt secure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1153,7 +1145,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsmf",
-                    description: Some("Timestamp interrupt secure masked flag."),
+                    description: Some("Timestamp interrupt secure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1161,7 +1153,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsovmf",
-                    description: Some("Timestamp overflow interrupt secure masked flag."),
+                    description: Some("Timestamp overflow interrupt secure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1169,7 +1161,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itsmf",
-                    description: Some("Internal timestamp interrupt secure masked flag."),
+                    description: Some("Internal timestamp interrupt secure masked flag (not on STM32G5, per SVD)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1177,7 +1169,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ssrumf",
-                    description: Some("SSR underflow secure masked flag."),
+                    description: Some("SSR underflow interrupt secure masked flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1188,12 +1180,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sr",
             extends: None,
-            description: Some("RTC status register."),
+            description: Some("Status register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "alrf",
-                    description: Some("Alarm flag."),
+                    description: Some("Alarm flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -1201,7 +1193,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutf",
-                    description: Some("Wake-up timer flag."),
+                    description: Some("Wake-up timer flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1209,7 +1201,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsf",
-                    description: Some("Timestamp flag."),
+                    description: Some("Timestamp flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1217,7 +1209,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsovf",
-                    description: Some("Timestamp overflow flag."),
+                    description: Some("Timestamp overflow flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1225,7 +1217,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itsf",
-                    description: Some("Internal timestamp flag."),
+                    description: Some("Internal timestamp flag (not on STM32G5, per SVD)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1233,7 +1225,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ssruf",
-                    description: Some("SSR underflow flag."),
+                    description: Some("SSR underflow flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1244,11 +1236,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ssr",
             extends: None,
-            description: Some("RTC subsecond register."),
+            description: Some("Subsecond register"),
             bit_size: 32,
             fields: &[Field {
                 name: "ss",
-                description: Some("Synchronous binary counter."),
+                description: Some("Synchronous binary counter"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -1258,12 +1250,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Tamptscr",
             extends: None,
-            description: Some("RTC timestamp on tamper control register."),
+            description: Some("Timestamp on tamper control register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tampts",
-                    description: Some("Timestamp on external tamper TAMP1 event."),
+                    description: Some("Timestamp on external tamper TAMPx event (TAMP3..5 not on STM32G5, per SVD)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
@@ -1271,7 +1263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itampts",
-                    description: Some("Timestamp on internal tamper event."),
+                    description: Some("Timestamp on internal tamper event"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1282,12 +1274,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Tr",
             extends: None,
-            description: Some("RTC time register."),
+            description: Some("Time register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "su",
-                    description: Some("Second units in BCD format."),
+                    description: Some("Second units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -1295,7 +1287,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "st",
-                    description: Some("Second tens in BCD format."),
+                    description: Some("Second tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -1303,7 +1295,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mnu",
-                    description: Some("Minute units in BCD format."),
+                    description: Some("Minute units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -1311,7 +1303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mnt",
-                    description: Some("Minute tens in BCD format."),
+                    description: Some("Minute tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
@@ -1319,7 +1311,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hu",
-                    description: Some("Hour units in BCD format."),
+                    description: Some("Hour units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
@@ -1327,7 +1319,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ht",
-                    description: Some("Hour tens in BCD format."),
+                    description: Some("Hour tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
@@ -1335,7 +1327,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pm",
-                    description: Some("AM/PM notation."),
+                    description: Some("AM/PM notation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -1346,12 +1338,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Tsdr",
             extends: None,
-            description: Some("RTC timestamp date register."),
+            description: Some("Timestamp date register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "du",
-                    description: Some("Date units in BCD format."),
+                    description: Some("Date units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -1359,7 +1351,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dt",
-                    description: Some("Date tens in BCD format."),
+                    description: Some("Date tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
@@ -1367,7 +1359,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mu",
-                    description: Some("Month units in BCD format."),
+                    description: Some("Month units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -1375,7 +1367,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mt",
-                    description: Some("Month tens in BCD format."),
+                    description: Some("Month tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -1383,7 +1375,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdu",
-                    description: Some("Week day units."),
+                    description: Some("Week day units"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
                     array: None,
@@ -1394,25 +1386,25 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Tsidr",
             extends: None,
-            description: Some("RTC timestamp status register."),
+            description: Some("Timestamp status register"),
             bit_size: 32,
             fields: &[Field {
                 name: "tsid",
-                description: Some("Timestamp flag source identification."),
+                description: Some("Timestamp flag source identification"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 6,
                 array: None,
-                enumm: None,
+                enumm: Some("Tsid"),
             }],
         },
         FieldSet {
             name: "Tsssr",
             extends: None,
-            description: Some("RTC timestamp subsecond register."),
+            description: Some("Timestamp subsecond register"),
             bit_size: 32,
             fields: &[Field {
                 name: "ss",
-                description: Some("Subsecond value/synchronous binary counter values."),
+                description: Some("Subsecond value/synchronous binary counter values"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -1422,12 +1414,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Tstr",
             extends: None,
-            description: Some("RTC timestamp time register."),
+            description: Some("Timestamp time register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "su",
-                    description: Some("Second units in BCD format."),
+                    description: Some("Second units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -1435,7 +1427,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "st",
-                    description: Some("Second tens in BCD format."),
+                    description: Some("Second tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -1443,7 +1435,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mnu",
-                    description: Some("Minute units in BCD format."),
+                    description: Some("Minute units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -1451,7 +1443,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mnt",
-                    description: Some("Minute tens in BCD format."),
+                    description: Some("Minute tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
@@ -1459,7 +1451,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hu",
-                    description: Some("Hour units in BCD format."),
+                    description: Some("Hour units in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
@@ -1467,7 +1459,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ht",
-                    description: Some("Hour tens in BCD format."),
+                    description: Some("Hour tens in BCD format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
@@ -1475,7 +1467,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pm",
-                    description: Some("AM/PM notation."),
+                    description: Some("AM/PM notation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -1486,11 +1478,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wpr",
             extends: None,
-            description: Some("RTC write protection register."),
+            description: Some("Write protection register"),
             bit_size: 32,
             fields: &[Field {
                 name: "key",
-                description: Some("Write protection key."),
+                description: Some("Write protection key"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -1500,12 +1492,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wutr",
             extends: None,
-            description: Some("RTC wake-up timer register."),
+            description: Some("Wake-up timer register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wut",
-                    description: Some("Wake-up auto-reload value bits."),
+                    description: Some("Wake-up auto-reload value bits"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
                     array: None,
@@ -1513,7 +1505,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutoclr",
-                    description: Some("Wake-up auto-reload output clear value."),
+                    description: Some("Wake-up auto-reload output clear value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
@@ -1524,18 +1516,35 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
+            name: "AlrmrMsk",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "NotMatch",
+                    description: Some("This field is don't care in the alarm comparison"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "ToMatch",
+                    description: Some("Alarm is set only if this field matches"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "AlrmrWdsel",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "DateUnits",
-                    description: Some("DU[3:0] represents the date units."),
+                    description: Some("DU[3:0] represents the date units"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "WeekDay",
-                    description: Some("DU[3:0] represents the week day."),
+                    description: Some("DU[3:0] represents the week day"),
                     value: 1,
                 },
             ],
@@ -1548,13 +1557,13 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Alrmbinr",
                     description: Some(
-                        "The synchronous binary counter (SS[31:0] in SSR) is running from 0xFFFFFFFF to ALRBBINR.",
+                        "The synchronous binary counter (SS[31:0] in RTC_SSR) is running from 0xFFFF FFFF to the RTC_ALRxBINR.SS[31:0] value and is automatically reloaded with 0xFFFF FFFF when reaching it",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "FreeRunning",
-                    description: Some("The synchronous binary counter (SS[31:0] in SSR) is free-running."),
+                    description: Some("The synchronous binary counter (SS[31:0] in RTC_SSR) is free-running"),
                     value: 0,
                 },
             ],
@@ -1566,12 +1575,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Am",
-                    description: Some("AM or 24-hour format."),
+                    description: Some("AM or 24-hour format"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Pm",
-                    description: Some("PM."),
+                    description: Some("PM"),
                     value: 1,
                 },
             ],
@@ -1583,42 +1592,42 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Bit10",
-                    description: Some("1s calendar increment is generated each time SS[10:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[10:0] = 0"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Bit11",
-                    description: Some("1s calendar increment is generated each time SS[11:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[11:0] = 0"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Bit12",
-                    description: Some("1s calendar increment is generated each time SS[12:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[12:0] = 0"),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Bit13",
-                    description: Some("1s calendar increment is generated each time SS[13:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[13:0] = 0"),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Bit14",
-                    description: Some("1s calendar increment is generated each time SS[14:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[14:0] = 0"),
                     value: 7,
                 },
                 EnumVariant {
                     name: "Bit7",
-                    description: Some("1s calendar increment is generated each time SS[7:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[7:0] = 0"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Bit8",
-                    description: Some("1s calendar increment is generated each time SS[8:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[8:0] = 0"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Bit9",
-                    description: Some("1s calendar increment is generated each time SS[9:0] = 0."),
+                    description: Some("1s calendar increment is generated each time SS[9:0] = 0"),
                     value: 2,
                 },
             ],
@@ -1630,76 +1639,25 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Bcd",
-                    description: Some("Free running BCD calendar mode (Binary mode disabled)."),
+                    description: Some("Free running BCD calendar mode (Binary mode disabled)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "BinBcd",
-                    description: Some("Free running BCD calendar and Binary modes."),
+                    description: Some("Free running BCD calendar and Binary modes"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "BinBcd2",
-                    description: Some("Free running BCD calendar and Binary modes."),
+                    description: Some("Free running BCD calendar and Binary modes (same as BinBCD)"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Binary",
-                    description: Some("Free running Binary mode (BCD mode disabled)."),
+                    description: Some("Free running Binary mode (BCD mode disabled)"),
                     value: 1,
                 },
             ],
-        },
-        Enum {
-            name: "Calp",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "IncreaseFreq",
-                    description: Some(
-                        "One RTCCLK pulse is effectively inserted every 2less thansup>11less than/sup> pulses (frequency increased by 488.",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoChange",
-                    description: Some("No RTCCLK pulses are added."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Calrf",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear interrupt flag by writing 1"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Calw16",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "SixteenSeconds",
-                description: Some(
-                    "When CALW16 is set to ‘1’, the 16-second calibration cycle period is selected.This bit must not be set to ‘1’ if CALW8=1",
-                ),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Calw8",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "EightSeconds",
-                description: Some("When CALW8 is set to ‘1’, the 8-second calibration cycle period is selected"),
-                value: 1,
-            }],
         },
         Enum {
             name: "Cosel",
@@ -1708,12 +1666,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "CalFreq1hz",
-                    description: Some("Calibration output is 1Hz."),
+                    description: Some("Calibration output is 1Hz"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "CalFreq512hz",
-                    description: Some("Calibration output is 512Hz."),
+                    description: Some("Calibration output is 512Hz"),
                     value: 0,
                 },
             ],
@@ -1725,12 +1683,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "AmPm",
-                    description: Some("AM/PM hour format."),
+                    description: Some("AM/PM hour format"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "TwentyFourHour",
-                    description: Some("24 hour/day format."),
+                    description: Some("24 hour/day format"),
                     value: 0,
                 },
             ],
@@ -1765,14 +1723,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "CkApre",
                     description: Some(
-                        "Calibration window is 2less thansup>20less than/sup> ck_apre, which is the required configuration for ultra-low consumption mode.",
+                        "Calibration window is 2^20 ck_apre, which is the required configuration for ultra-low consumption mode",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Rtcclk",
                     description: Some(
-                        "Calibration window is 2less thansup>20less than/sup> RTCCLK, which is a high-consumption mode.",
+                        "Calibration window is 2^20 RTCCLK, which is a high-consumption mode. This mode should be set only when less than 32s calibration window is required",
                     ),
                     value: 0,
                 },
@@ -1785,22 +1743,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "AlarmA",
-                    description: Some("Alarm A output enabled."),
+                    description: Some("Alarm A output enabled"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "AlarmB",
-                    description: Some("Alarm B output enabled."),
+                    description: Some("Alarm B output enabled"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Disabled",
-                    description: Some("Output disabled."),
+                    description: Some("Output disabled"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "WakeUp",
-                    description: Some("Wake-up output enabled."),
+                    name: "Wakeup",
+                    description: Some("Wake-up output enabled"),
                     value: 3,
                 },
             ],
@@ -1813,14 +1771,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "High",
                     description: Some(
-                        "The pin is high when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1).",
+                        "The pin is high when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1)",
                     ),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Low",
                     description: Some(
-                        "The pin is low when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1).",
+                        "The pin is low when ALRAF/ALRBF/WUTF is asserted (depending on OSEL[1:0]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1)",
                     ),
                     value: 1,
                 },
@@ -1833,12 +1791,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "OpenDrain",
-                    description: Some("TAMPALRM is open-drain output."),
+                    description: Some("TAMPALRM is open-drain output"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "PushPull",
-                    description: Some("TAMPALRM is push-pull output."),
+                    description: Some("TAMPALRM is push-pull output"),
                     value: 0,
                 },
             ],
@@ -1850,13 +1808,60 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "FallingEdge",
-                    description: Some("TS input falling edge generates a timestamp event."),
+                    description: Some("TS input falling edge generates a timestamp event"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "RisingEdge",
-                    description: Some("TS input rising edge generates a timestamp event."),
+                    description: Some("TS input rising edge generates a timestamp event"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Tsid",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "InternalTamper",
+                    description: Some("Internal tamper event"),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "InternalTimestamp",
+                    description: Some("Internal timestamp event (from rtc_its internal signal)"),
+                    value: 32,
+                },
+                EnumVariant {
+                    name: "RtcTs",
+                    description: Some("RTC_TS pin event"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Tamp1",
+                    description: Some("TAMP1F event"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Tamp2",
+                    description: Some("TAMP2F event"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Tamp3",
+                    description: Some("TAMP3F event"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Tamp4",
+                    description: Some("TAMP4F event"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Tamp5",
+                    description: Some("TAMP5F event"),
+                    value: 5,
                 },
             ],
         },
@@ -1867,34 +1872,46 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "ClockSpare",
-                    description: Some("ck_spre (usually 1 Hz) clock is selected."),
+                    description: Some("Ck_spre (usually 1 Hz) clock is selected"),
                     value: 4,
+                },
+                EnumVariant {
+                    name: "ClockSpareAlt",
+                    description: Some("Ck_spre (usually 1 Hz) clock is selected (same as ClockSpare)"),
+                    value: 5,
                 },
                 EnumVariant {
                     name: "ClockSpareWithOffset",
                     description: Some(
-                        "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value.",
+                        "Ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value",
                     ),
                     value: 6,
                 },
                 EnumVariant {
+                    name: "ClockSpareWithOffsetAlt",
+                    description: Some(
+                        "Ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value (same as ClockSpareWithOffset)",
+                    ),
+                    value: 7,
+                },
+                EnumVariant {
                     name: "Div16",
-                    description: Some("RTC/16 clock is selected."),
+                    description: Some("RTC/16 clock is selected"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("RTC/2 clock is selected."),
+                    description: Some("RTC/2 clock is selected"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("RTC/4 clock is selected."),
+                    description: Some("RTC/4 clock is selected"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div8",
-                    description: Some("RTC/8 clock is selected."),
+                    description: Some("RTC/8 clock is selected"),
                     value: 1,
                 },
             ],

@@ -182,6 +182,17 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("Wrp2br"),
                 }),
             },
+            BlockItem {
+                name: "cfgr",
+                description: Some("Flash configuration register"),
+                array: None,
+                byte_offset: 0x130,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cfgr"),
+                }),
+            },
         ],
     }],
     fieldsets: &[
@@ -241,7 +252,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "run_pd",
-                    description: Some("Flash Power-down mode during Low-power run mode"),
+                    description: Some("Flash Power-down mode during Run or Low-power run mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -249,13 +260,27 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sleep_pd",
-                    description: Some("Flash Power-down mode during Low-power sleep mode"),
+                    description: Some("Flash Power-down mode during Sleep or Low-power sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Cfgr",
+            extends: None,
+            description: Some("Flash configuration register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "lven",
+                description: Some("Low voltage enable. Only to be used with an external SMPS"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Cr",
@@ -469,19 +494,19 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rdp"),
                 },
                 Field {
                     name: "bor_lev",
-                    description: Some("BOR reset Level"),
+                    description: Some("BOR reset level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -489,7 +514,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -497,14 +522,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_shdw",
-                    description: Some("nRST_SHDW"),
+                    description: Some("Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "idwg_sw",
+                    name: "iwdg_sw",
                     description: Some("Independent watchdog selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -569,7 +594,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2_pe",
-                    description: Some("SRAM2 parity check enable"),
+                    description: Some("SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -577,7 +602,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2_rst",
-                    description: Some("SRAM2 Erase when system reset"),
+                    description: Some("SRAM2 erase when system reset (0: erased, 1: not erased)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -611,7 +636,7 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "pcrop1_end",
                     description: Some("Bank 1 PCROP area end offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 17,
                     array: None,
                     enumm: None,
                 },
@@ -634,7 +659,7 @@ pub(crate) static REGISTERS: IR = IR {
                 name: "pcrop1_strt",
                 description: Some("Bank 1 PCROP area start offset"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 17,
                 array: None,
                 enumm: None,
             }],
@@ -648,7 +673,7 @@ pub(crate) static REGISTERS: IR = IR {
                 name: "pcrop2_end",
                 description: Some("Bank 2 PCROP area end offset"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 17,
                 array: None,
                 enumm: None,
             }],
@@ -662,7 +687,7 @@ pub(crate) static REGISTERS: IR = IR {
                 name: "pcrop2_strt",
                 description: Some("Bank 2 PCROP area start offset"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 17,
                 array: None,
                 enumm: None,
             }],
@@ -769,6 +794,14 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "pempty",
+                    description: Some("Program EMPTY: set if the main flash is not programmed. Writing 1 toggles it"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -779,7 +812,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "wrp1a_strt",
-                    description: Some("Bank 1 WRP first area tart offset"),
+                    description: Some("Bank 1 WRP first area A start offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -868,5 +901,62 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("BOR level 0 (reset level threshold around 1.7 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (reset level threshold around 2.0 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (reset level threshold around 2.2 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (reset level threshold around 2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("BOR level 4 (reset level threshold around 2.8 V)"),
+                    value: 4,
+                },
+            ],
+        },
+        Enum {
+            name: "Rdp",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("Level 0 (readout protection not active)"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some(
+                        "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1",
+                    ),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("Level 2 (chip readout protection active)"),
+                    value: 204,
+                },
+            ],
+        },
+    ],
 };

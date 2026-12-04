@@ -189,7 +189,7 @@
         "name": "CFGR1",
         "description": "Configuration register 1",
         "byte_offset": 12,
-        "fieldset": "ADC4_CFGR1"
+        "fieldset": "CFGR1"
       },
       {
         "name": "CFGR2",
@@ -214,19 +214,19 @@
           ]
         },
         "byte_offset": 32,
-        "fieldset": "ADC4_TR"
+        "fieldset": "TR"
       },
       {
         "name": "CHSELR",
         "description": "Channel selection register (CHSELRMOD = 0: one bit per channel)",
         "byte_offset": 40,
-        "fieldset": "ADC4_CHSELR"
+        "fieldset": "CHSELR"
       },
       {
         "name": "CHSELR_SQ",
         "description": "Channel selection register (CHSELRMOD = 1: fully configurable 8-conversion sequencer)",
         "byte_offset": 40,
-        "fieldset": "ADC4_CHSELR_SQ"
+        "fieldset": "CHSELR_SQ"
       },
       {
         "name": "DR",
@@ -239,7 +239,7 @@
         "name": "PWRR",
         "description": "Power register",
         "byte_offset": 68,
-        "fieldset": "ADC4_PWRR"
+        "fieldset": "PWRR"
       },
       {
         "name": "AWD2CR",
@@ -263,13 +263,13 @@
         "name": "OR",
         "description": "Option register",
         "byte_offset": 208,
-        "fieldset": "ADC4_OR"
+        "fieldset": "OR"
       },
       {
         "name": "CCR",
         "description": "Common configuration register",
         "byte_offset": 776,
-        "fieldset": "ADC4_CCR"
+        "fieldset": "CCR"
       }
     ]
   },
@@ -314,148 +314,6 @@
       }
     ]
   },
-  "fieldset/ADC4_CCR": {
-    "description": "Common configuration register",
-    "fields": [
-      {
-        "name": "PRESC",
-        "description": "ADC prescaler (asynchronous clock only)",
-        "bit_offset": 18,
-        "bit_size": 4,
-        "enum": "ADC4_PRESC"
-      },
-      {
-        "name": "VREFEN",
-        "description": "VREFINT enable",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "TSEN",
-        "description": "Temperature sensor enable",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "VBATEN",
-        "description": "VBAT enable",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "LFMEN",
-        "description": "Low frequency mode enable",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "VDDCOREN",
-        "description": "VDDCORE enable",
-        "bit_offset": 26,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/ADC4_CFGR1": {
-    "description": "Configuration register 1",
-    "fields": [
-      {
-        "name": "DMAEN",
-        "description": "Direct memory access enable",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "DMACFG",
-        "description": "Direct memory access configuration",
-        "bit_offset": 1,
-        "bit_size": 1,
-        "enum": "ADC4_DMACFG"
-      },
-      {
-        "name": "RES",
-        "description": "Data resolution",
-        "bit_offset": 2,
-        "bit_size": 2,
-        "enum": "ADC4_RES"
-      },
-      {
-        "name": "SCANDIR",
-        "description": "Scan sequence direction",
-        "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "ADC4_SCANDIR"
-      },
-      {
-        "name": "ALIGN",
-        "description": "Data alignment",
-        "bit_offset": 5,
-        "bit_size": 1,
-        "enum": "ADC4_ALIGN"
-      },
-      {
-        "name": "EXTSEL",
-        "description": "External trigger selection",
-        "bit_offset": 6,
-        "bit_size": 3
-      },
-      {
-        "name": "EXTEN",
-        "description": "External trigger enable and polarity selection",
-        "bit_offset": 10,
-        "bit_size": 2,
-        "enum": "ADC4_EXTEN"
-      },
-      {
-        "name": "OVRMOD",
-        "description": "Overrun management mode (0: ADC_DR is preserved when an overrun is detected, 1: ADC_DR is overwritten with the last conversion result)",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "CONT",
-        "description": "Continuous conversion mode",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "WAIT",
-        "description": "Wait conversion mode",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "DISCEN",
-        "description": "Discontinuous mode",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "CHSELRMOD",
-        "description": "Mode selection of the ADC_CHSELR register (0: one bit per channel, 1: fully configurable sequencer)",
-        "bit_offset": 21,
-        "bit_size": 1
-      },
-      {
-        "name": "AWD1SGL",
-        "description": "Enable the analog watchdog 1 on a single channel (1) or on all channels (0)",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "AWD1EN",
-        "description": "Analog watchdog 1 enable",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "AWD1CH",
-        "description": "Analog watchdog 1 channel selection",
-        "bit_offset": 26,
-        "bit_size": 5
-      }
-    ]
-  },
   "fieldset/ADC4_CFGR2": {
     "description": "Configuration register 2",
     "fields": [
@@ -470,7 +328,7 @@
         "description": "Oversampling ratio",
         "bit_offset": 2,
         "bit_size": 3,
-        "enum": "ADC4_OVSR"
+        "enum": "OVSR"
       },
       {
         "name": "OVSS",
@@ -480,45 +338,16 @@
       },
       {
         "name": "TOVS",
-        "description": "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)",
+        "description": "Triggered oversampling",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "TROVS"
       },
       {
         "name": "LFTRIG",
         "description": "Low frequency trigger mode enable",
         "bit_offset": 29,
         "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/ADC4_CHSELR": {
-    "description": "Channel selection register (CHSELRMOD = 0)",
-    "fields": [
-      {
-        "name": "CHSEL",
-        "description": "Channel-x selection",
-        "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 24,
-          "stride": 1
-        }
-      }
-    ]
-  },
-  "fieldset/ADC4_CHSELR_SQ": {
-    "description": "Channel selection register (CHSELRMOD = 1)",
-    "fields": [
-      {
-        "name": "SQ",
-        "description": "Channel number of the x-th conversion in the sequence (0b1111: end of sequence)",
-        "bit_offset": 0,
-        "bit_size": 4,
-        "array": {
-          "len": 8,
-          "stride": 4
-        }
       }
     ]
   },
@@ -688,52 +517,12 @@
       }
     ]
   },
-  "fieldset/ADC4_OR": {
-    "description": "Option register",
-    "fields": [
-      {
-        "name": "CHN21SEL",
-        "description": "Channel 21 selection (0: DAC1 OUT1, 1: DAC1 OUT2)",
-        "bit_offset": 0,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/ADC4_PWRR": {
-    "description": "Power register",
-    "fields": [
-      {
-        "name": "AUTOFF",
-        "description": "Auto-off mode",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "DPD",
-        "description": "Deep-power-down mode",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "VREFPROT",
-        "description": "VREF+ protection: prevents the internal reference buffer from being disturbed by a conversion",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "VREFSECSMP",
-        "description": "VREF+ second sample: doubles the sampling time of the reference",
-        "bit_offset": 3,
-        "bit_size": 1
-      }
-    ]
-  },
   "fieldset/ADC4_SMPR": {
     "description": "Sampling time register",
     "fields": [
       {
         "name": "SMP",
-        "description": "Sampling time selection (SMP[1] is only available when SMPSEL is present)",
+        "description": "Sampling time selection x (selected per channel by SMPSEL)",
         "bit_offset": 0,
         "bit_size": 3,
         "array": {
@@ -751,23 +540,6 @@
           "len": 24,
           "stride": 1
         }
-      }
-    ]
-  },
-  "fieldset/ADC4_TR": {
-    "description": "Analog watchdog threshold register",
-    "fields": [
-      {
-        "name": "LT",
-        "description": "Analog watchdog lower threshold",
-        "bit_offset": 0,
-        "bit_size": 12
-      },
-      {
-        "name": "HT",
-        "description": "Analog watchdog higher threshold",
-        "bit_offset": 16,
-        "bit_size": 12
       }
     ]
   },
@@ -844,6 +616,48 @@
         "description": "Calibration factor selected by CALINDEX",
         "bit_offset": 0,
         "bit_size": 32
+      }
+    ]
+  },
+  "fieldset/CCR": {
+    "description": "Common configuration register",
+    "fields": [
+      {
+        "name": "PRESC",
+        "description": "ADC prescaler (asynchronous clock only)",
+        "bit_offset": 18,
+        "bit_size": 4,
+        "enum": "PRESC"
+      },
+      {
+        "name": "VREFEN",
+        "description": "VREFINT enable",
+        "bit_offset": 22,
+        "bit_size": 1
+      },
+      {
+        "name": "TSEN",
+        "description": "Temperature sensor enable (VSENSESEL in the RM)",
+        "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "VBATEN",
+        "description": "VBAT enable",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "LFMEN",
+        "description": "Low frequency mode enable (undocumented in RM0456, CMSIS header only)",
+        "bit_offset": 25,
+        "bit_size": 1
+      },
+      {
+        "name": "VDDCOREN",
+        "description": "VDDCORE enable (undocumented in RM0456, CMSIS header only)",
+        "bit_offset": 26,
+        "bit_size": 1
       }
     ]
   },
@@ -945,6 +759,106 @@
       }
     ]
   },
+  "fieldset/CFGR1": {
+    "description": "Configuration register 1",
+    "fields": [
+      {
+        "name": "DMAEN",
+        "description": "Direct memory access enable",
+        "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "DMACFG",
+        "description": "Direct memory access configuration",
+        "bit_offset": 1,
+        "bit_size": 1,
+        "enum": "DMACFG"
+      },
+      {
+        "name": "RES",
+        "description": "Data resolution",
+        "bit_offset": 2,
+        "bit_size": 2,
+        "enum": "ADC4_RES"
+      },
+      {
+        "name": "SCANDIR",
+        "description": "Scan sequence direction",
+        "bit_offset": 4,
+        "bit_size": 1,
+        "enum": "SCANDIR"
+      },
+      {
+        "name": "ALIGN",
+        "description": "Data alignment",
+        "bit_offset": 5,
+        "bit_size": 1,
+        "enum": "ALIGN"
+      },
+      {
+        "name": "EXTSEL",
+        "description": "External trigger selection",
+        "bit_offset": 6,
+        "bit_size": 3
+      },
+      {
+        "name": "EXTEN",
+        "description": "External trigger enable and polarity selection",
+        "bit_offset": 10,
+        "bit_size": 2,
+        "enum": "EXTEN"
+      },
+      {
+        "name": "OVRMOD",
+        "description": "Overrun management mode (0: ADC_DR is preserved when an overrun is detected, 1: ADC_DR is overwritten with the last conversion result)",
+        "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "CONT",
+        "description": "Continuous conversion mode",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
+        "name": "WAIT",
+        "description": "Wait conversion mode",
+        "bit_offset": 14,
+        "bit_size": 1
+      },
+      {
+        "name": "DISCEN",
+        "description": "Discontinuous mode",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "CHSELRMOD",
+        "description": "Mode selection of the ADC_CHSELR register (0: one bit per channel, 1: fully configurable sequencer)",
+        "bit_offset": 21,
+        "bit_size": 1
+      },
+      {
+        "name": "AWD1SGL",
+        "description": "Enable the analog watchdog 1 on a single channel (1) or on all channels (0)",
+        "bit_offset": 22,
+        "bit_size": 1
+      },
+      {
+        "name": "AWD1EN",
+        "description": "Analog watchdog 1 enable",
+        "bit_offset": 23,
+        "bit_size": 1
+      },
+      {
+        "name": "AWD1CH",
+        "description": "Analog watchdog 1 channel selection",
+        "bit_offset": 26,
+        "bit_size": 5
+      }
+    ]
+  },
   "fieldset/CFGR2": {
     "description": "Configuration register 2",
     "fields": [
@@ -1007,7 +921,7 @@
       },
       {
         "name": "LFTRIG",
-        "description": "Low frequency trigger mode enable",
+        "description": "Low frequency trigger mode enable (undocumented in RM0456, present in SVD and CMSIS header)",
         "bit_offset": 27,
         "bit_size": 1
       },
@@ -1016,6 +930,36 @@
         "description": "Left shift factor",
         "bit_offset": 28,
         "bit_size": 4
+      }
+    ]
+  },
+  "fieldset/CHSELR": {
+    "description": "Channel selection register (CHSELRMOD = 0)",
+    "fields": [
+      {
+        "name": "CHSEL",
+        "description": "Channel-x selection",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 24,
+          "stride": 1
+        }
+      }
+    ]
+  },
+  "fieldset/CHSELR_SQ": {
+    "description": "Channel selection register (CHSELRMOD = 1)",
+    "fields": [
+      {
+        "name": "SQ",
+        "description": "Channel number of the x-th conversion in the sequence (0b1111: end of sequence)",
+        "bit_offset": 0,
+        "bit_size": 4,
+        "array": {
+          "len": 8,
+          "stride": 4
+        }
       }
     ]
   },
@@ -1068,7 +1012,8 @@
         "name": "CALINDEX",
         "description": "Calibration factor index",
         "bit_offset": 24,
-        "bit_size": 4
+        "bit_size": 4,
+        "enum": "CALINDEX"
       },
       {
         "name": "ADVREGEN",
@@ -1204,24 +1149,6 @@
           "len": 3,
           "stride": 1
         }
-      },
-      {
-        "name": "JQOVFIE",
-        "description": "Injected context queue overflow interrupt enable",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "EOCALIE",
-        "description": "End of calibration interrupt enable",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "LDORDYIE",
-        "description": "Voltage regulator ready interrupt enable",
-        "bit_offset": 12,
-        "bit_size": 1
       }
     ]
   },
@@ -1279,18 +1206,6 @@
           "len": 3,
           "stride": 1
         }
-      },
-      {
-        "name": "JQOVF",
-        "description": "Injected context queue overflow flag",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "EOCAL",
-        "description": "End of calibration flag",
-        "bit_offset": 11,
-        "bit_size": 1
       },
       {
         "name": "LDORDY",
@@ -1391,6 +1306,17 @@
       }
     ]
   },
+  "fieldset/OR": {
+    "description": "Option register",
+    "fields": [
+      {
+        "name": "CHN21SEL",
+        "description": "Channel 21 selection (0: DAC1 OUT1, 1: DAC1 OUT2)",
+        "bit_offset": 0,
+        "bit_size": 1
+      }
+    ]
+  },
   "fieldset/PCSEL": {
     "description": "Channel preselection register",
     "fields": [
@@ -1403,6 +1329,35 @@
           "len": 20,
           "stride": 1
         }
+      }
+    ]
+  },
+  "fieldset/PWRR": {
+    "description": "Power register",
+    "fields": [
+      {
+        "name": "AUTOFF",
+        "description": "Auto-off mode",
+        "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "DPD",
+        "description": "Deep-power-down mode",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
+        "name": "VREFPROT",
+        "description": "VREF+ protection: prevents the internal reference buffer from being disturbed by a conversion",
+        "bit_offset": 2,
+        "bit_size": 1
+      },
+      {
+        "name": "VREFSECSMP",
+        "description": "VREF+ second sample: doubles the sampling time of the reference",
+        "bit_offset": 3,
+        "bit_size": 1
       }
     ]
   },
@@ -1488,168 +1443,20 @@
       }
     ]
   },
-  "enum/ADC4_ALIGN": {
-    "bit_size": 1,
-    "variants": [
+  "fieldset/TR": {
+    "description": "Analog watchdog threshold register",
+    "fields": [
       {
-        "name": "Right",
-        "description": "Right alignment",
-        "value": 0
+        "name": "LT",
+        "description": "Analog watchdog lower threshold",
+        "bit_offset": 0,
+        "bit_size": 12
       },
       {
-        "name": "Left",
-        "description": "Left alignment",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ADC4_DMACFG": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "OneShot",
-        "description": "DMA one shot mode selected",
-        "value": 0
-      },
-      {
-        "name": "Circular",
-        "description": "DMA circular mode selected",
-        "value": 1
-      }
-    ]
-  },
-  "enum/ADC4_EXTEN": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "Disabled",
-        "description": "Hardware trigger detection disabled (conversions can be launched by software)",
-        "value": 0
-      },
-      {
-        "name": "RisingEdge",
-        "description": "Hardware trigger detection on the rising edge",
-        "value": 1
-      },
-      {
-        "name": "FallingEdge",
-        "description": "Hardware trigger detection on the falling edge",
-        "value": 2
-      },
-      {
-        "name": "BothEdges",
-        "description": "Hardware trigger detection on both the rising and falling edges",
-        "value": 3
-      }
-    ]
-  },
-  "enum/ADC4_OVSR": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "Mul2",
-        "description": "2x oversampling ratio",
-        "value": 0
-      },
-      {
-        "name": "Mul4",
-        "description": "4x oversampling ratio",
-        "value": 1
-      },
-      {
-        "name": "Mul8",
-        "description": "8x oversampling ratio",
-        "value": 2
-      },
-      {
-        "name": "Mul16",
-        "description": "16x oversampling ratio",
-        "value": 3
-      },
-      {
-        "name": "Mul32",
-        "description": "32x oversampling ratio",
-        "value": 4
-      },
-      {
-        "name": "Mul64",
-        "description": "64x oversampling ratio",
-        "value": 5
-      },
-      {
-        "name": "Mul128",
-        "description": "128x oversampling ratio",
-        "value": 6
-      },
-      {
-        "name": "Mul256",
-        "description": "256x oversampling ratio",
-        "value": 7
-      }
-    ]
-  },
-  "enum/ADC4_PRESC": {
-    "bit_size": 4,
-    "variants": [
-      {
-        "name": "Div1",
-        "description": "Input ADC clock not divided",
-        "value": 0
-      },
-      {
-        "name": "Div2",
-        "description": "Input ADC clock divided by 2",
-        "value": 1
-      },
-      {
-        "name": "Div4",
-        "description": "Input ADC clock divided by 4",
-        "value": 2
-      },
-      {
-        "name": "Div6",
-        "description": "Input ADC clock divided by 6",
-        "value": 3
-      },
-      {
-        "name": "Div8",
-        "description": "Input ADC clock divided by 8",
-        "value": 4
-      },
-      {
-        "name": "Div10",
-        "description": "Input ADC clock divided by 10",
-        "value": 5
-      },
-      {
-        "name": "Div12",
-        "description": "Input ADC clock divided by 12",
-        "value": 6
-      },
-      {
-        "name": "Div16",
-        "description": "Input ADC clock divided by 16",
-        "value": 7
-      },
-      {
-        "name": "Div32",
-        "description": "Input ADC clock divided by 32",
-        "value": 8
-      },
-      {
-        "name": "Div64",
-        "description": "Input ADC clock divided by 64",
-        "value": 9
-      },
-      {
-        "name": "Div128",
-        "description": "Input ADC clock divided by 128",
-        "value": 10
-      },
-      {
-        "name": "Div256",
-        "description": "Input ADC clock divided by 256",
-        "value": 11
+        "name": "HT",
+        "description": "Analog watchdog higher threshold",
+        "bit_offset": 16,
+        "bit_size": 12
       }
     ]
   },
@@ -1723,17 +1530,87 @@
       }
     ]
   },
-  "enum/ADC4_SCANDIR": {
+  "enum/ALIGN": {
     "bit_size": 1,
     "variants": [
       {
-        "name": "Upward",
-        "description": "Upward scan (from channel 0 to the highest channel)",
+        "name": "Right",
+        "description": "Right alignment",
         "value": 0
       },
       {
-        "name": "Backward",
-        "description": "Backward scan (from the highest channel to channel 0)",
+        "name": "Left",
+        "description": "Left alignment",
+        "value": 1
+      }
+    ]
+  },
+  "enum/CALINDEX": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Offset",
+        "description": "Offset calibration factor",
+        "value": 0
+      },
+      {
+        "name": "Linearity1",
+        "description": "Linearity calibration factor 1",
+        "value": 1
+      },
+      {
+        "name": "Linearity2",
+        "description": "Linearity calibration factor 2",
+        "value": 2
+      },
+      {
+        "name": "Linearity3",
+        "description": "Linearity calibration factor 3",
+        "value": 3
+      },
+      {
+        "name": "Linearity4",
+        "description": "Linearity calibration factor 4",
+        "value": 4
+      },
+      {
+        "name": "Linearity5",
+        "description": "Linearity calibration factor 5",
+        "value": 5
+      },
+      {
+        "name": "Linearity6",
+        "description": "Linearity calibration factor 6",
+        "value": 6
+      },
+      {
+        "name": "Linearity7",
+        "description": "Linearity calibration factor 7 and internal offset (write access only)",
+        "value": 7
+      },
+      {
+        "name": "InternalOffset",
+        "description": "Internal offset (read access only)",
+        "value": 8
+      },
+      {
+        "name": "CalibrationMode",
+        "description": "Calibration mode selection",
+        "value": 9
+      }
+    ]
+  },
+  "enum/DMACFG": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "OneShot",
+        "description": "DMA one shot mode selected",
+        "value": 0
+      },
+      {
+        "name": "Circular",
+        "description": "DMA circular mode selected",
         "value": 1
       }
     ]
@@ -1785,6 +1662,116 @@
         "name": "BothEdges",
         "description": "Hardware trigger detection on both the rising and falling edges",
         "value": 3
+      }
+    ]
+  },
+  "enum/OVSR": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "Mul2",
+        "description": "2x oversampling ratio",
+        "value": 0
+      },
+      {
+        "name": "Mul4",
+        "description": "4x oversampling ratio",
+        "value": 1
+      },
+      {
+        "name": "Mul8",
+        "description": "8x oversampling ratio",
+        "value": 2
+      },
+      {
+        "name": "Mul16",
+        "description": "16x oversampling ratio",
+        "value": 3
+      },
+      {
+        "name": "Mul32",
+        "description": "32x oversampling ratio",
+        "value": 4
+      },
+      {
+        "name": "Mul64",
+        "description": "64x oversampling ratio",
+        "value": 5
+      },
+      {
+        "name": "Mul128",
+        "description": "128x oversampling ratio",
+        "value": 6
+      },
+      {
+        "name": "Mul256",
+        "description": "256x oversampling ratio",
+        "value": 7
+      }
+    ]
+  },
+  "enum/PRESC": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Div1",
+        "description": "Input ADC clock not divided",
+        "value": 0
+      },
+      {
+        "name": "Div2",
+        "description": "Input ADC clock divided by 2",
+        "value": 1
+      },
+      {
+        "name": "Div4",
+        "description": "Input ADC clock divided by 4",
+        "value": 2
+      },
+      {
+        "name": "Div6",
+        "description": "Input ADC clock divided by 6",
+        "value": 3
+      },
+      {
+        "name": "Div8",
+        "description": "Input ADC clock divided by 8",
+        "value": 4
+      },
+      {
+        "name": "Div10",
+        "description": "Input ADC clock divided by 10",
+        "value": 5
+      },
+      {
+        "name": "Div12",
+        "description": "Input ADC clock divided by 12",
+        "value": 6
+      },
+      {
+        "name": "Div16",
+        "description": "Input ADC clock divided by 16",
+        "value": 7
+      },
+      {
+        "name": "Div32",
+        "description": "Input ADC clock divided by 32",
+        "value": 8
+      },
+      {
+        "name": "Div64",
+        "description": "Input ADC clock divided by 64",
+        "value": 9
+      },
+      {
+        "name": "Div128",
+        "description": "Input ADC clock divided by 128",
+        "value": 10
+      },
+      {
+        "name": "Div256",
+        "description": "Input ADC clock divided by 256",
+        "value": 11
       }
     ]
   },
@@ -1870,6 +1857,21 @@
         "name": "Cycles814",
         "description": "814 ADC clock cycles",
         "value": 7
+      }
+    ]
+  },
+  "enum/SCANDIR": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Upward",
+        "description": "Upward scan (from channel 0 to the highest channel)",
+        "value": 0
+      },
+      {
+        "name": "Backward",
+        "description": "Backward scan (from the highest channel to channel 0)",
+        "value": 1
       }
     ]
   },

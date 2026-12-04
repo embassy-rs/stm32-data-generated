@@ -26,7 +26,7 @@ impl Dcache {
     }
     #[doc = "DCACHE status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "DCACHE interrupt enable register."]
@@ -36,27 +36,27 @@ impl Dcache {
     }
     #[doc = "DCACHE flag clear register."]
     #[inline(always)]
-    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::RW> {
+    pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "DCACHE read-hit monitor register."]
     #[inline(always)]
-    pub const fn rhmonr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn rhmonr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "DCACHE read-miss monitor register."]
     #[inline(always)]
-    pub const fn rmmonr(self) -> crate::common::Reg<regs::Rmmonr, crate::common::RW> {
+    pub const fn rmmonr(self) -> crate::common::Reg<regs::Rmmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "DCACHE write-hit monitor register."]
     #[inline(always)]
-    pub const fn whmonr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn whmonr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "DCACHE write-miss monitor register."]
     #[inline(always)]
-    pub const fn wmmonr(self) -> crate::common::Reg<regs::Wmmonr, crate::common::RW> {
+    pub const fn wmmonr(self) -> crate::common::Reg<regs::Wmmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
     #[doc = "DCACHE command range start address register."]
@@ -76,14 +76,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cmdreaddrr(pub u32);
     impl Cmdreaddrr {
-        #[doc = "end address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written."]
+        #[doc = "end address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written. Bit 4 is reserved on STM32U59x/5Ax/5Fx/5Gx (32-byte cache lines)."]
         #[must_use]
         #[inline(always)]
         pub const fn cmdendaddr(&self) -> u32 {
             let val = (self.0 >> 4usize) & 0x0fff_ffff;
             val as u32
         }
-        #[doc = "end address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written."]
+        #[doc = "end address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written. Bit 4 is reserved on STM32U59x/5Ax/5Fx/5Gx (32-byte cache lines)."]
         #[inline(always)]
         pub const fn set_cmdendaddr(&mut self, val: u32) {
             self.0 = (self.0 & !(0x0fff_ffff << 4usize)) | (((val as u32) & 0x0fff_ffff) << 4usize);
@@ -114,14 +114,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cmdrsaddrr(pub u32);
     impl Cmdrsaddrr {
-        #[doc = "start address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written.."]
+        #[doc = "start address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written. Bit 4 is reserved on STM32U59x/5Ax/5Fx/5Gx (32-byte cache lines)."]
         #[must_use]
         #[inline(always)]
         pub const fn cmdstartaddr(&self) -> u32 {
             let val = (self.0 >> 4usize) & 0x0fff_ffff;
             val as u32
         }
-        #[doc = "start address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written.."]
+        #[doc = "start address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written. Bit 4 is reserved on STM32U59x/5Ax/5Fx/5Gx (32-byte cache lines)."]
         #[inline(always)]
         pub const fn set_cmdstartaddr(&mut self, val: u32) {
             self.0 = (self.0 & !(0x0fff_ffff << 4usize)) | (((val as u32) & 0x0fff_ffff) << 4usize);
@@ -176,17 +176,29 @@ pub mod regs {
         pub const fn set_cacheinv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "cache command maintenance operation (cleans and/or invalidates an address range) Can be set and cleared by software, only when no maintenance command is ongoing (BUSYCMDF = 0). others: reserved."]
+        #[doc = "ECC enable (only on STM32G5)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cachecmd(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+        pub const fn eccen(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
         }
-        #[doc = "cache command maintenance operation (cleans and/or invalidates an address range) Can be set and cleared by software, only when no maintenance command is ongoing (BUSYCMDF = 0). others: reserved."]
+        #[doc = "ECC enable (only on STM32G5)."]
         #[inline(always)]
-        pub const fn set_cachecmd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_eccen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "cache command maintenance operation (cleans and/or invalidates an address range) Can be set and cleared by software, only when no maintenance command is ongoing (BUSYCMDF = 0)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cachecmd(&self) -> super::vals::Cachecmd {
+            let val = (self.0 >> 8usize) & 0x07;
+            super::vals::Cachecmd::from_bits(val as u8)
+        }
+        #[doc = "cache command maintenance operation (cleans and/or invalidates an address range) Can be set and cleared by software, only when no maintenance command is ongoing (BUSYCMDF = 0)."]
+        #[inline(always)]
+        pub const fn set_cachecmd(&mut self, val: super::vals::Cachecmd) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "starts maintenance command (maintenance operation defined in CACHECMD). Can be set by software, only when EN = 1, BUSYCMDF = 0, BUSYF = 0 and CACHECMD = 0b001, 0b010 or 0b011. Cleared by hardware when the BUSYCMDF flag is set (during cache maintenance operation). Writing 0 has no effect."]
         #[must_use]
@@ -299,14 +311,14 @@ pub mod regs {
         #[doc = "output burst type for cache master port read accesses Write access is always done in INCR burst type."]
         #[must_use]
         #[inline(always)]
-        pub const fn hburst(&self) -> bool {
+        pub const fn hburst(&self) -> super::vals::Hburst {
             let val = (self.0 >> 31usize) & 0x01;
-            val != 0
+            super::vals::Hburst::from_bits(val as u8)
         }
         #[doc = "output burst type for cache master port read accesses Write access is always done in INCR burst type."]
         #[inline(always)]
-        pub const fn set_hburst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_hburst(&mut self, val: super::vals::Hburst) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Cr {
@@ -321,6 +333,7 @@ pub mod regs {
             f.debug_struct("Cr")
                 .field("en", &self.en())
                 .field("cacheinv", &self.cacheinv())
+                .field("eccen", &self.eccen())
                 .field("cachecmd", &self.cachecmd())
                 .field("startcmd", &self.startcmd())
                 .field("rhitmen", &self.rhitmen())
@@ -340,9 +353,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, cacheinv: {=bool:?}, cachecmd: {=u8:?}, startcmd: {=bool:?}, rhitmen: {=bool:?}, rmissmen: {=bool:?}, rhitmrst: {=bool:?}, rmissmrst: {=bool:?}, whitmen: {=bool:?}, wmissmen: {=bool:?}, whitmrst: {=bool:?}, wmissmrst: {=bool:?}, hburst: {=bool:?} }}",
+                "Cr {{ en: {=bool:?}, cacheinv: {=bool:?}, eccen: {=bool:?}, cachecmd: {:?}, startcmd: {=bool:?}, rhitmen: {=bool:?}, rmissmen: {=bool:?}, rhitmrst: {=bool:?}, rmissmrst: {=bool:?}, whitmen: {=bool:?}, wmissmen: {=bool:?}, whitmrst: {=bool:?}, wmissmrst: {=bool:?}, hburst: {:?} }}",
                 self.en(),
                 self.cacheinv(),
+                self.eccen(),
                 self.cachecmd(),
                 self.startcmd(),
                 self.rhitmen(),
@@ -398,6 +412,30 @@ pub mod regs {
         pub const fn set_ccmdendf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
+        #[doc = "clear ECC single-bit error flag (only on STM32G5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cserrf(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "clear ECC single-bit error flag (only on STM32G5)."]
+        #[inline(always)]
+        pub const fn set_cserrf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "clear ECC double-bit error flag (only on STM32G5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cderrf(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "clear ECC double-bit error flag (only on STM32G5)."]
+        #[inline(always)]
+        pub const fn set_cderrf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
     }
     impl Default for Fcr {
         #[inline(always)]
@@ -412,6 +450,8 @@ pub mod regs {
                 .field("cbsyendf", &self.cbsyendf())
                 .field("cerrf", &self.cerrf())
                 .field("ccmdendf", &self.ccmdendf())
+                .field("cserrf", &self.cserrf())
+                .field("cderrf", &self.cderrf())
                 .finish()
         }
     }
@@ -420,10 +460,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fcr {{ cbsyendf: {=bool:?}, cerrf: {=bool:?}, ccmdendf: {=bool:?} }}",
+                "Fcr {{ cbsyendf: {=bool:?}, cerrf: {=bool:?}, ccmdendf: {=bool:?}, cserrf: {=bool:?}, cderrf: {=bool:?} }}",
                 self.cbsyendf(),
                 self.cerrf(),
-                self.ccmdendf()
+                self.ccmdendf(),
+                self.cserrf(),
+                self.cderrf()
             )
         }
     }
@@ -468,6 +510,30 @@ pub mod regs {
         pub const fn set_cmdendie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
+        #[doc = "interrupt enable on ECC single-bit error detection (only on STM32G5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn serrie(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "interrupt enable on ECC single-bit error detection (only on STM32G5)."]
+        #[inline(always)]
+        pub const fn set_serrie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "interrupt enable on ECC double-bit error detection (only on STM32G5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn derrie(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "interrupt enable on ECC double-bit error detection (only on STM32G5)."]
+        #[inline(always)]
+        pub const fn set_derrie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
     }
     impl Default for Ier {
         #[inline(always)]
@@ -482,6 +548,8 @@ pub mod regs {
                 .field("bsyendie", &self.bsyendie())
                 .field("errie", &self.errie())
                 .field("cmdendie", &self.cmdendie())
+                .field("serrie", &self.serrie())
+                .field("derrie", &self.derrie())
                 .finish()
         }
     }
@@ -490,10 +558,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ier {{ bsyendie: {=bool:?}, errie: {=bool:?}, cmdendie: {=bool:?} }}",
+                "Ier {{ bsyendie: {=bool:?}, errie: {=bool:?}, cmdendie: {=bool:?}, serrie: {=bool:?}, derrie: {=bool:?} }}",
                 self.bsyendie(),
                 self.errie(),
-                self.cmdendie()
+                self.cmdendie(),
+                self.serrie(),
+                self.derrie()
             )
         }
     }
@@ -598,6 +668,30 @@ pub mod regs {
         pub const fn set_cmdendf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
+        #[doc = "ECC single-bit error flag (only on STM32G5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn serrf(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "ECC single-bit error flag (only on STM32G5)."]
+        #[inline(always)]
+        pub const fn set_serrf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "ECC double-bit error flag (only on STM32G5)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn derrf(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "ECC double-bit error flag (only on STM32G5)."]
+        #[inline(always)]
+        pub const fn set_derrf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
     }
     impl Default for Sr {
         #[inline(always)]
@@ -614,6 +708,8 @@ pub mod regs {
                 .field("errf", &self.errf())
                 .field("busycmdf", &self.busycmdf())
                 .field("cmdendf", &self.cmdendf())
+                .field("serrf", &self.serrf())
+                .field("derrf", &self.derrf())
                 .finish()
         }
     }
@@ -622,12 +718,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ busyf: {=bool:?}, bsyendf: {=bool:?}, errf: {=bool:?}, busycmdf: {=bool:?}, cmdendf: {=bool:?} }}",
+                "Sr {{ busyf: {=bool:?}, bsyendf: {=bool:?}, errf: {=bool:?}, busycmdf: {=bool:?}, cmdendf: {=bool:?}, serrf: {=bool:?}, derrf: {=bool:?} }}",
                 self.busyf(),
                 self.bsyendf(),
                 self.errf(),
                 self.busycmdf(),
-                self.cmdendf()
+                self.cmdendf(),
+                self.serrf(),
+                self.derrf()
             )
         }
     }
@@ -665,6 +763,74 @@ pub mod regs {
     impl defmt::Format for Wmmonr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Wmmonr {{ wmissmon: {=u16:?} }}", self.wmissmon())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cachecmd {
+        NoOperation = 0x0,
+        CleanRange = 0x01,
+        InvalidateRange = 0x02,
+        CleanAndInvalidateRange = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Cachecmd {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cachecmd {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cachecmd {
+        #[inline(always)]
+        fn from(val: u8) -> Cachecmd {
+            Cachecmd::from_bits(val)
+        }
+    }
+    impl From<Cachecmd> for u8 {
+        #[inline(always)]
+        fn from(val: Cachecmd) -> u8 {
+            Cachecmd::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Hburst {
+        Wrap = 0x0,
+        Increment = 0x01,
+    }
+    impl Hburst {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Hburst {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Hburst {
+        #[inline(always)]
+        fn from(val: u8) -> Hburst {
+            Hburst::from_bits(val)
+        }
+    }
+    impl From<Hburst> for u8 {
+        #[inline(always)]
+        fn from(val: Hburst) -> u8 {
+            Hburst::to_bits(val)
         }
     }
 }

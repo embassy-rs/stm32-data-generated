@@ -51,6 +51,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "itline1",
+                description: Some("interrupt line 1 status register"),
+                array: None,
+                byte_offset: 0x84,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline1"),
+                }),
+            },
+            BlockItem {
                 name: "itline2",
                 description: Some("interrupt line 2 status register"),
                 array: None,
@@ -114,6 +125,17 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline7"),
+                }),
+            },
+            BlockItem {
+                name: "itline8",
+                description: Some("interrupt line 8 status register"),
+                array: None,
+                byte_offset: 0xa0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline8"),
                 }),
             },
             BlockItem {
@@ -183,6 +205,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "itline15",
+                description: Some("interrupt line 15 status register"),
+                array: None,
+                byte_offset: 0xbc,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline15"),
+                }),
+            },
+            BlockItem {
                 name: "itline16",
                 description: Some("interrupt line 16 status register"),
                 array: None,
@@ -202,6 +235,17 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline19"),
+                }),
+            },
+            BlockItem {
+                name: "itline20",
+                description: Some("interrupt line 20 status register"),
+                array: None,
+                byte_offset: 0xd0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline20"),
                 }),
             },
             BlockItem {
@@ -238,6 +282,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "itline24",
+                description: Some("interrupt line 24 status register"),
+                array: None,
+                byte_offset: 0xe0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline24"),
+                }),
+            },
+            BlockItem {
                 name: "itline25",
                 description: Some("interrupt line 25 status register"),
                 array: None,
@@ -246,6 +301,17 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Itline25"),
+                }),
+            },
+            BlockItem {
+                name: "itline26",
+                description: Some("interrupt line 26 status register"),
+                array: None,
+                byte_offset: 0xe8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline26"),
                 }),
             },
             BlockItem {
@@ -270,6 +336,39 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("Itline28"),
                 }),
             },
+            BlockItem {
+                name: "itline29",
+                description: Some("interrupt line 29 status register"),
+                array: None,
+                byte_offset: 0xf4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline29"),
+                }),
+            },
+            BlockItem {
+                name: "itline30",
+                description: Some("interrupt line 30 status register"),
+                array: None,
+                byte_offset: 0xf8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline30"),
+                }),
+            },
+            BlockItem {
+                name: "itline31",
+                description: Some("interrupt line 31 status register"),
+                array: None,
+                byte_offset: 0xfc,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Itline31"),
+                }),
+            },
         ],
     }],
     fieldsets: &[
@@ -282,7 +381,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mem_mode",
                     description: Some(
-                        "Memory mapping selection bits. This bitfield controlled by software selects the memory internally mapped at the address 0x0000_0000. Its reset value is determined by the boot mode configuration. Refer to Reference Manual section 2.5 for more details.",
+                        "Memory mapping selection bits. This bitfield controlled by software selects the memory internally mapped at the address 0x0000_0000. Its reset value is determined by the boot mode configuration. Refer to Reference Manual section 3 (Boot modes) for more details.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -292,7 +391,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pa11_rmp",
                     description: Some(
-                        "PA11 pin remapping\r This bit is set and cleared by software. When set, it remaps the PA11 pin to operate as PA9 GPIO port, instead as PA11 GPIO port.",
+                        "PA11 pin remapping This bit is set and cleared by software. When set, it remaps the PA11 pin to operate as PA9 GPIO port, instead as PA11 GPIO port.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -302,7 +401,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pa12_rmp",
                     description: Some(
-                        "PA12 pin remapping\r This bit is set and cleared by software. When set, it remaps the PA12 pin to operate as PA10 GPIO port, instead as PA12 GPIO port.",
+                        "PA12 pin remapping This bit is set and cleared by software. When set, it remaps the PA12 pin to operate as PA10 GPIO port, instead as PA12 GPIO port.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -320,7 +419,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ir_mod",
                     description: Some(
-                        "IR Modulation Envelope signal selection\r This bitfield selects the signal for IR modulation envelope:",
+                        "IR Modulation Envelope signal selection This bitfield selects the signal for IR modulation envelope:",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
@@ -330,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c_pb6_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PB6\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PB6 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PB6 This bit is set and cleared by software. It enables I2C FM+ driving capability on PB6 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -340,7 +439,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c_pb7_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PB7\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PB7 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PB7 This bit is set and cleared by software. It enables I2C FM+ driving capability on PB7 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -350,7 +449,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c_pb8_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PB8\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PB8 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PB8 This bit is set and cleared by software. It enables I2C FM+ driving capability on PB8 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -360,7 +459,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c_pb9_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PB9\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PB9 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PB9 This bit is set and cleared by software. It enables I2C FM+ driving capability on PB9 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -370,7 +469,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c1_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for I2C1\r This bit is set and cleared by software. It enables I2C FM+ driving capability on I/O ports configured as I2C1 through GPIOx_AFR registers.\r With this bit in disable state, the I2C FM+ driving capability on I/O ports configured as I2C1 can be enabled through their corresponding I2Cx_FMP bit. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for I2C1 This bit is set and cleared by software. It enables I2C FM+ driving capability on I/O ports configured as I2C1 through GPIOx_AFR registers. With this bit in disable state, the I2C FM+ driving capability on I/O ports configured as I2C1 can be enabled through their corresponding I2Cx_FMP bit. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -378,9 +477,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "i2c2_fmp",
+                    description: Some(
+                        "Fast Mode Plus (FM+) enable for I2C2. It enables I2C FM+ driving capability on I/O ports configured as I2C2 through GPIOx_AFR registers. Only on STM32C051, STM32C071 and STM32C09x.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "i2c_pa9_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PA9\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PA9 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PA9 This bit is set and cleared by software. It enables I2C FM+ driving capability on PA9 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -390,7 +499,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c_pa10_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PA10\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PA10 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PA10 This bit is set and cleared by software. It enables I2C FM+ driving capability on PA10 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -400,7 +509,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c_pc14_fmp",
                     description: Some(
-                        "Fast Mode Plus (FM+) enable for PC14\r This bit is set and cleared by software. It enables I2C FM+ driving capability on PC14 I/O port.\r With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored.",
+                        "Fast Mode Plus (FM+) enable for PC14 This bit is set and cleared by software. It enables I2C FM+ driving capability on PC14 I/O port. With this bit in disable state, the I2C FM+ driving capability on this I/O port can be enabled through one of I2Cx_FMP bits. When I2C FM+ is enabled, the speed control is ignored. Not available on STM32C011.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -417,7 +526,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "lockup_lock",
                 description: Some(
-                    "Cortex<Superscript>�<Default � Font>-M0+ LOCKUP enable\r This bit is set by software and cleared by system reset. When set, it enables the connection of Cortex<Superscript>�<Default � Font>-M0+ LOCKUP (HardFault) output to the TIM1/16/17 Break input.",
+                    "Cortex-M0+ LOCKUP enable. This bit is set by software and cleared by system reset. When set, it enables the connection of Cortex-M0+ LOCKUP (HardFault) output to the TIM1/16/17 Break input.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -434,62 +543,82 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pinmux0",
                     description: Some(
-                        "Pin GPIO multiplexer 0\r This bit is set by software and cleared by system reset. It assigns a GPIO to a pin.\r 1x: Reserved\r Pin F2 of WLCSP14 package GPIO assignment\r 1x: Reserved",
+                        "Pin GPIO multiplexer 0. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C011 (SO8 pin 1): 0=PB7, 1=PC14. C051/C071 (WLCSP): 0=PF2-NRST, 1=PA0. C09x (TSSOP20 pin 19): 0=PA14, 1=PA15.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pinmux0"),
+                    enumm: None,
                 },
                 Field {
                     name: "pinmux1",
                     description: Some(
-                        "Pin GPIO multiplexer 1\r This bit is set by software and cleared by system reset. It assigns a GPIO to a pin.\r 1x: Reserved",
+                        "Pin GPIO multiplexer 1. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C011: 0=PF2-NRST, 1=PA0, 2=PA1, 3=PA2. C051: 0=PA1, 1=PA2. C071: 0=PA14, 1=PA15. C09x TSSOP20 pin 15: 0=PA8, 1=PB0, 2=PB1, 3=PB2. C09x WLCSP24: 0=PA8, 1=PB2.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pinmux1"),
+                    enumm: None,
                 },
                 Field {
                     name: "pinmux2",
                     description: Some(
-                        "Pin GPIO multiplexer 2\r This bit is set by software and cleared by system reset. It assigns a GPIO to a pin.\r 1x: Reserved\r 1x: Reserved",
+                        "Pin GPIO multiplexer 2. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C011: 0=PA8, 1=PA11. C051: 0=PA3, 1=PA4. C071 and C09x TSSOP20 pin 20: 0=PB6, 1=PB3, 2=PB4, 3=PB5. C09x WLCSP24: 0=PB6, 1=PB4. The PA11_RMP bit of SYSCFG_CFGR1 takes priority over this selection.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pinmux2"),
+                    enumm: None,
                 },
                 Field {
                     name: "pinmux3",
                     description: Some(
-                        "Pin GPIO multiplexer 3\r This bit is set by software and cleared by system reset. It assigns a GPIO to a pin.\r 1x: Reserved",
+                        "Pin GPIO multiplexer 3. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C011: 0=PA14, 1=PB6, 2=PC15. C051: 0=PA5, 1=PA6. C071: 0=PB7, 1=PB8. C09x WLCSP24: 0=PB5, 1=PB3.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pinmux3"),
+                    enumm: None,
                 },
                 Field {
                     name: "pinmux4",
                     description: Some(
-                        "Pin GPIO multiplexer 4\r This bit is set by software and cleared by system reset. It assigns a GPIO to a pin.\r 1x: Reserved\r 1x: Reserved",
+                        "Pin GPIO multiplexer 4. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C011 and C051: 0=PA7, 1=PA12. C09x: 0=PB7, 1=PB8. The PA12_RMP bit of SYSCFG_CFGR1 takes priority over this selection.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pinmux4"),
+                    enumm: None,
                 },
                 Field {
                     name: "pinmux5",
                     description: Some(
-                        "Pin GPIO multiplexer 5\r This bit is set by software and cleared by system reset. It assigns a GPIO to a pin.\r 1x: Reserved",
+                        "Pin GPIO multiplexer 5. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C011: 0=PA3, 1=PA4, 2=PA5, 3=PA6. C051: 0=PA14-BOOT0, 1=PA15.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Pinmux5"),
+                    enumm: None,
+                },
+                Field {
+                    name: "pinmux6",
+                    description: Some(
+                        "Pin GPIO multiplexer 6. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C051: 0=PB6, 1=PB3, 2=PB4, 3=PB5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pinmux7",
+                    description: Some(
+                        "Pin GPIO multiplexer 7. Selects the active GPIO on a pin shared by several GPIOs. The meaning of each value depends on the device and package; on devices/packages not listed it is reserved. C051: 0=PB7, 1=PB8.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: None,
                 },
             ],
         },
@@ -502,6 +631,22 @@ pub(crate) static REGISTERS: IR = IR {
                 name: "wwdg",
                 description: Some("Window watchdog interrupt pending flag"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Itline1",
+            extends: None,
+            description: Some("interrupt line 1 status register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "pvmout",
+                description: Some(
+                    "VDDIO2 supply monitoring interrupt request pending (EXTI line 34). Only on STM32C071.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                 bit_size: 1,
                 array: None,
                 enumm: None,
@@ -536,14 +681,48 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("interrupt line 11 status register"),
             bit_size: 32,
-            fields: &[Field {
-                name: "dmamux",
-                description: Some("DMAMUX interrupt request pending"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "dmamux",
+                    description: Some("DMAMUX interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dma1_ch4",
+                    description: Some("DMA1 channel 4 interrupt request pending. Only on devices with DMA1 channel 4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dma1_ch5",
+                    description: Some("DMA1 channel 5 interrupt request pending. Only on devices with DMA1 channel 5."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dma1_ch6",
+                    description: Some("DMA1 channel 6 interrupt request pending. Only on devices with DMA1 channel 6."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dma1_ch7",
+                    description: Some("DMA1 channel 7 interrupt request pending. Only on devices with DMA1 channel 7."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Itline12",
@@ -614,6 +793,20 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Itline15",
+            extends: None,
+            description: Some("interrupt line 15 status register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "tim2",
+                description: Some("Timer 2 interrupt request pending. Only on STM32C051, STM32C071 and STM32C09x."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Itline16",
             extends: None,
             description: Some("interrupt line 16 status register"),
@@ -650,6 +843,20 @@ pub(crate) static REGISTERS: IR = IR {
                 name: "rtc",
                 description: Some("RTC interrupt request pending (EXTI line 19)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Itline20",
+            extends: None,
+            description: Some("interrupt line 20 status register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "tim15",
+                description: Some("Timer 15 interrupt request pending. Only on STM32C09x."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
                 enumm: None,
@@ -698,6 +905,20 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Itline24",
+            extends: None,
+            description: Some("interrupt line 24 status register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "i2c2",
+                description: Some("I2C2 interrupt request pending. Only on STM32C051, STM32C071 and STM32C09x."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Itline25",
             extends: None,
             description: Some("interrupt line 25 status register"),
@@ -705,6 +926,20 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "spi1",
                 description: Some("SPI1 interrupt request pending"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Itline26",
+            extends: None,
+            description: Some("interrupt line 26 status register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "spi2",
+                description: Some("SPI2 interrupt request pending. Only on STM32C051, STM32C071 and STM32C09x."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -740,6 +975,30 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Itline29",
+            extends: None,
+            description: Some("interrupt line 29 status register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "usart3",
+                    description: Some("USART3 interrupt request pending. Only on STM32C09x."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "usart4",
+                    description: Some("USART4 interrupt request pending. Only on STM32C09x."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Itline3",
             extends: None,
             description: Some("interrupt line 3 status register"),
@@ -754,13 +1013,13 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Itline4",
+            name: "Itline30",
             extends: None,
-            description: Some("interrupt line 4 status register"),
+            description: Some("interrupt line 30 status register"),
             bit_size: 32,
             fields: &[Field {
-                name: "rcc",
-                description: Some("Reset and clock control interrupt request pending"),
+                name: "fdcan1_it0",
+                description: Some("FDCAN1 interrupt 0 request pending. Only on STM32C092."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -768,44 +1027,206 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Itline31",
+            extends: None,
+            description: Some("interrupt line 31 status register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "fdcan1_it1",
+                description: Some("FDCAN1 interrupt 1 request pending. Only on STM32C092."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Itline4",
+            extends: None,
+            description: Some("interrupt line 4 status register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "rcc",
+                    description: Some("Reset and clock control interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "crs",
+                    description: Some("CRS interrupt request pending. Only on STM32C071."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Itline5",
             extends: None,
             description: Some("interrupt line 5 status register"),
             bit_size: 32,
-            fields: &[Field {
-                name: "exti",
-                description: Some("EXTI"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "exti0",
+                    description: Some("EXTI line 0 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti1",
+                    description: Some("EXTI line 1 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Itline6",
             extends: None,
             description: Some("interrupt line 6 status register"),
             bit_size: 32,
-            fields: &[Field {
-                name: "exti",
-                description: Some("EXTI"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "exti2",
+                    description: Some("EXTI line 2 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti3",
+                    description: Some("EXTI line 3 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Itline7",
             extends: None,
             description: Some("interrupt line 7 status register"),
             bit_size: 32,
+            fields: &[
+                Field {
+                    name: "exti4",
+                    description: Some("EXTI line 4 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti5",
+                    description: Some("EXTI line 5 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti6",
+                    description: Some("EXTI line 6 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti7",
+                    description: Some("EXTI line 7 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti8",
+                    description: Some("EXTI line 8 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti9",
+                    description: Some("EXTI line 9 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti10",
+                    description: Some("EXTI line 10 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti11",
+                    description: Some("EXTI line 11 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti12",
+                    description: Some("EXTI line 12 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti13",
+                    description: Some("EXTI line 13 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti14",
+                    description: Some("EXTI line 14 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "exti15",
+                    description: Some("EXTI line 15 interrupt request pending"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Itline8",
+            extends: None,
+            description: Some("interrupt line 8 status register"),
+            bit_size: 32,
             fields: &[Field {
-                name: "exti",
-                description: Some("EXTI"),
+                name: "usb",
+                description: Some("USB interrupt request pending. Only on STM32C071."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 1 })),
+                array: None,
                 enumm: None,
             }],
         },
@@ -816,7 +1237,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "dma1_ch1",
-                description: Some("DMA1 channel 1interrupt request pending"),
+                description: Some("DMA1 channel 1 interrupt request pending"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -858,7 +1279,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "MainFlashAlt",
+                    name: "MainFlash2",
                     description: Some("Main Flash memory mapped at address 0 (alternate encoding)"),
                     value: 2,
                 },
@@ -871,133 +1292,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "SystemFlash",
                     description: Some("System Flash memory mapped at address 0"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Pinmux0",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pb7",
-                    description: Some("PB7"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pc14",
-                    description: Some("PC14"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Pinmux1",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pa0",
-                    description: Some("PA0"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Pa1",
-                    description: Some("PA1"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Pa2",
-                    description: Some("PA2"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Pf2",
-                    description: Some("PF2"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Pinmux2",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pa11",
-                    description: Some("PA11"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Pa8",
-                    description: Some("PA8"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Pinmux3",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pa14",
-                    description: Some("PA14"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pb6",
-                    description: Some("PB6"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Pc15",
-                    description: Some("PC15"),
-                    value: 2,
-                },
-            ],
-        },
-        Enum {
-            name: "Pinmux4",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pa12",
-                    description: Some("PA12"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Pa7",
-                    description: Some("PA7"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Pinmux5",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Pa3",
-                    description: Some("PA3"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pa4",
-                    description: Some("PA4"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Pa5",
-                    description: Some("PA5"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Pa6",
-                    description: Some("PA6"),
-                    value: 3,
                 },
             ],
         },

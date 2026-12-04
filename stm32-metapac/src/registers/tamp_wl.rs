@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "cr1",
-                description: Some("control register 1"),
+                description: Some("TAMP control register 1."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr2",
-                description: Some("control register 2"),
+                description: Some("TAMP control register 2."),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr3",
-                description: Some("TAMP control register 3"),
+                description: Some("TAMP control register 3."),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "fltcr",
-                description: Some("TAMP filter control register"),
+                description: Some("TAMP filter control register."),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ier",
-                description: Some("TAMP interrupt enable register"),
+                description: Some("TAMP interrupt enable register."),
                 array: None,
                 byte_offset: 0x2c,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "sr",
-                description: Some("TAMP status register"),
+                description: Some("TAMP status register."),
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "misr",
-                description: Some("TAMP masked interrupt status register"),
+                description: Some("TAMP masked interrupt status register."),
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "scr",
-                description: Some("TAMP status clear register"),
+                description: Some("TAMP status clear register."),
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
@@ -96,18 +96,18 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "countr",
-                description: Some("monotonic counter register"),
+                description: Some("TAMP monotonic counter register."),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Countr"),
                 }),
             },
             BlockItem {
                 name: "bkpr",
-                description: Some("TAMP backup register"),
+                description: Some("TAMP backup X register."),
                 array: Some(Array::Regular(RegularArray { len: 20, stride: 4 })),
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
@@ -122,11 +122,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bkpr",
             extends: None,
-            description: Some("TAMP backup register"),
+            description: Some("TAMP backup X register."),
             bit_size: 32,
             fields: &[Field {
                 name: "bkp",
-                description: Some("BKP"),
+                description: Some(
+                    "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -136,11 +138,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Countr",
             extends: None,
-            description: Some("monotonic counter register"),
+            description: Some("TAMP monotonic counter register."),
             bit_size: 32,
             fields: &[Field {
                 name: "count",
-                description: Some("COUNT"),
+                description: Some(
+                    "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -150,12 +154,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr1",
             extends: None,
-            description: Some("control register 1"),
+            description: Some("TAMP control register 1."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tampe",
-                    description: Some("Tamper detection on IN X enable"),
+                    description: Some("Tamper detection on TAMP_INx enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
@@ -163,7 +167,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itampe",
-                    description: Some("Internal tamper X enable"),
+                    description: Some("Internal tamper X enable. Only ITAMP3/5/6/8 exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -174,7 +178,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr2",
             extends: None,
-            description: Some("control register 2"),
+            description: Some("TAMP control register 2."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -187,19 +191,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampmsk",
-                    description: Some("Tamper X mask. The tamper X interrupt must not be enabled when TAMPMSK is set."),
+                    description: Some(
+                        "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
-                    enumm: Some("Tampmsk"),
+                    enumm: None,
                 },
                 Field {
                     name: "bkerase",
-                    description: Some("Backup registers erase"),
+                    description: Some(
+                        "Backup registers erase. Writing 1 to this bit resets the backup registers. Writing 0 has no effect. This bit is always read as 0.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Bkerase"),
+                    enumm: None,
                 },
                 Field {
                     name: "tamptrg",
@@ -214,11 +222,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr3",
             extends: None,
-            description: Some("TAMP control register 3"),
+            description: Some("TAMP control register 3."),
             bit_size: 32,
             fields: &[Field {
                 name: "itampnoer",
-                description: Some("Internal Tamper X no erase"),
+                description: Some("Internal Tamper X no erase. Only ITAMP3/5/6/8 exist."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -228,13 +236,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Fltcr",
             extends: None,
-            description: Some("TAMP filter control register"),
+            description: Some("TAMP filter control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tampfreq",
                     description: Some(
-                        "Tamper sampling frequency. Determines the frequency at which each of the INx inputs are sampled.",
+                        "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
@@ -244,7 +252,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampflt",
                     description: Some(
-                        "INx filter count. These bits determines the number of consecutive samples at the specified level (TAMP*TRG) needed to activate a tamper event. TAMPFLT is valid for each of the INx inputs.",
+                        "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
@@ -254,7 +262,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampprch",
                     description: Some(
-                        "INx precharge duration. These bit determines the duration of time during which the pull-up/is activated before each sample. TAMPPRCH is valid for each of the INx inputs.",
+                        "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
@@ -264,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tamppudis",
                     description: Some(
-                        "INx pull-up disable. This bit determines if each of the TAMPx pins are precharged before each sample.",
+                        "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -276,7 +284,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ier",
             extends: None,
-            description: Some("TAMP interrupt enable register"),
+            description: Some("TAMP interrupt enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -289,7 +297,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itampie",
-                    description: Some("Internal tamper X interrupt enable"),
+                    description: Some("Internal tamper X interrupt enable. Only ITAMP3/5/6/8 exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -300,7 +308,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Misr",
             extends: None,
-            description: Some("TAMP masked interrupt status register"),
+            description: Some("TAMP masked interrupt status register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -313,7 +321,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itampmf",
-                    description: Some("Internal tamper X interrupt masked flag"),
+                    description: Some("Internal tamper X interrupt masked flag. Only ITAMP3/5/6/8 exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -324,7 +332,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Scr",
             extends: None,
-            description: Some("TAMP status clear register"),
+            description: Some("TAMP status clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -337,7 +345,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "citampf",
-                    description: Some("Clear internal tamper X detection flag"),
+                    description: Some("Clear internal tamper X detection flag. Only ITAMP3/5/6/8 exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -348,7 +356,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sr",
             extends: None,
-            description: Some("TAMP status register"),
+            description: Some("TAMP status register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -361,7 +369,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "itampf",
-                    description: Some("Internal tamper X detection flag"),
+                    description: Some("Internal tamper X detection flag. Only ITAMP3/5/6/8 exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -372,39 +380,29 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "Bkerase",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Reset",
-                description: Some("Reset backup registers"),
-                value: 1,
-            }],
-        },
-        Enum {
             name: "Tampflt",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "Filter2",
-                    description: Some("Tamper event is activated after 2 consecutive samples at the active level\""),
+                    description: Some("Tamper event is activated after 2 consecutive samples at the active level."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Filter4",
-                    description: Some("Tamper event is activated after 4 consecutive samples at the active level\""),
+                    description: Some("Tamper event is activated after 4 consecutive samples at the active level."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Filter8",
-                    description: Some("Tamper event is activated after 8 consecutive samples at the active level\""),
+                    description: Some("Tamper event is activated after 8 consecutive samples at the active level."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "NoFilter",
                     description: Some(
-                        "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input)\"",
+                        "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input).",
                     ),
                     value: 0,
                 },
@@ -458,27 +456,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Tampmsk",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "ResetByHardware",
-                    description: Some(
-                        "Tamper x event generates a trigger event. TAMPxF is masked and internally cleared by hardware. The backup registers are not erased. The tamper x interrupt must not be enabled when TAMP3MSK is set",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "ResetBySoftware",
-                    description: Some(
-                        "Tamper x event generates a trigger event and TAMPxF must be cleared by software to allow next tamper event detection",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Tampprch",
             description: None,
             bit_size: 2,
@@ -513,14 +490,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "FilteredHighOrUnfilteredLow",
                     description: Some(
-                        "If TAMPFLT != 00 Tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00 Tamper x input falling edge and low level triggers a tamper detection event",
+                        "If TAMPFLT != 00, tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00, tamper x input falling edge triggers a tamper detection event.",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "FilteredLowOrUnfilteredHigh",
                     description: Some(
-                        "If TAMPFLT != 00 Tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00 Tamper x input rising edge and high level triggers a tamper detection event",
+                        "If TAMPFLT != 00, tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00, tamper x input rising edge triggers a tamper detection event.",
                     ),
                     value: 0,
                 },

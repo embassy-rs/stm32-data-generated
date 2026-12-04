@@ -2067,7 +2067,7 @@
           "address": 1342504960,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -2772,7 +2772,7 @@
           "address": 1073917952,
           "registers": {
             "kind": "dma2d",
-            "version": "v1",
+            "version": "v2",
             "block": "DMA2D"
           },
           "rcc": {
@@ -5184,7 +5184,7 @@
           "address": 1073828864,
           "registers": {
             "kind": "sai",
-            "version": "v1",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -5451,7 +5451,7 @@
           "address": 1073829888,
           "registers": {
             "kind": "sai",
-            "version": "v1",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -5634,8 +5634,8 @@
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": {
-              "register": "CCIPR",
-              "field": "CLK48SEL"
+              "register": "CCIPR2",
+              "field": "SDMMCSEL"
             },
             "enable": {
               "register": "AHB2ENR",
@@ -6035,7 +6035,7 @@
             },
             "stop_enable": {
               "register": "APB1SMENR1",
-              "field": "SP3SMEN"
+              "field": "SPI3SMEN"
             }
           },
           "pins": [

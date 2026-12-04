@@ -41,35 +41,35 @@ impl Syscfg {
     }
     #[doc = "SYSCFG CPU secure lock register"]
     #[inline(always)]
-    pub const fn cslockr(self) -> crate::common::Reg<regs::Cslockr, crate::common::RW> {
+    pub const fn cslckr(self) -> crate::common::Reg<regs::Cslckr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "CFGR2"]
+    #[doc = "configuration register 2"]
     #[inline(always)]
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "SCSR"]
+    #[doc = "SRAM2 control and status register"]
     #[inline(always)]
     pub const fn scsr(self) -> crate::common::Reg<regs::Scsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "SKR"]
+    #[doc = "SRAM2 key register"]
     #[inline(always)]
     pub const fn skr(self) -> crate::common::Reg<regs::Skr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
-    #[doc = "SWPR"]
+    #[doc = "SRAM2 write protection register"]
     #[inline(always)]
-    pub const fn swpr(self) -> crate::common::Reg<regs::Swpr, crate::common::W> {
+    pub const fn swpr(self) -> crate::common::Reg<regs::Swpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "SWPR2"]
+    #[doc = "SRAM2 write protection register 2"]
     #[inline(always)]
-    pub const fn swpr2(self) -> crate::common::Reg<regs::Swpr2, crate::common::W> {
+    pub const fn swpr2(self) -> crate::common::Reg<regs::Swpr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "RSSCMDR"]
+    #[doc = "RSS command register"]
     #[inline(always)]
     pub const fn rsscmdr(self) -> crate::common::Reg<regs::Rsscmdr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
@@ -189,14 +189,14 @@ pub mod regs {
         pub const fn set_i2c3_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "I2C4_FMP"]
+        #[doc = "I2C4 Fast-mode Plus driving capability activation"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c4_fmp(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C4_FMP"]
+        #[doc = "I2C4 Fast-mode Plus driving capability activation"]
         #[inline(always)]
         pub const fn set_i2c4_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
@@ -244,7 +244,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CFGR2"]
+    #[doc = "configuration register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
@@ -401,55 +401,55 @@ pub mod regs {
     #[doc = "SYSCFG CPU secure lock register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Cslockr(pub u32);
-    impl Cslockr {
-        #[doc = "LOCKSVTAIRCR"]
+    pub struct Cslckr(pub u32);
+    impl Cslckr {
+        #[doc = "VTOR_S register and AIRCR register bits lock"]
         #[must_use]
         #[inline(always)]
         pub const fn locksvtaircr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "LOCKSVTAIRCR"]
+        #[doc = "VTOR_S register and AIRCR register bits lock"]
         #[inline(always)]
         pub const fn set_locksvtaircr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "LOCKSMPU"]
+        #[doc = "Secure MPU registers lock"]
         #[must_use]
         #[inline(always)]
         pub const fn locksmpu(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "LOCKSMPU"]
+        #[doc = "Secure MPU registers lock"]
         #[inline(always)]
         pub const fn set_locksmpu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "LOCKSAU"]
+        #[doc = "SAU registers lock"]
         #[must_use]
         #[inline(always)]
         pub const fn locksau(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "LOCKSAU"]
+        #[doc = "SAU registers lock"]
         #[inline(always)]
         pub const fn set_locksau(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
     }
-    impl Default for Cslockr {
+    impl Default for Cslckr {
         #[inline(always)]
-        fn default() -> Cslockr {
-            Cslockr(0)
+        fn default() -> Cslckr {
+            Cslckr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cslockr {
+    impl core::fmt::Debug for Cslckr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cslockr")
+            f.debug_struct("Cslckr")
                 .field("locksvtaircr", &self.locksvtaircr())
                 .field("locksmpu", &self.locksmpu())
                 .field("locksau", &self.locksau())
@@ -457,11 +457,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Cslockr {
+    impl defmt::Format for Cslckr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cslockr {{ locksvtaircr: {=bool:?}, locksmpu: {=bool:?}, locksau: {=bool:?} }}",
+                "Cslckr {{ locksvtaircr: {=bool:?}, locksmpu: {=bool:?}, locksau: {=bool:?} }}",
                 self.locksvtaircr(),
                 self.locksmpu(),
                 self.locksau()
@@ -504,22 +504,22 @@ pub mod regs {
             defmt::write!(f, "Fpuimr {{ fpu_ie: {=u8:?} }}", self.fpu_ie())
         }
     }
-    #[doc = "RSSCMDR"]
+    #[doc = "RSS command register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rsscmdr(pub u32);
     impl Rsscmdr {
-        #[doc = "RSS commands"]
+        #[doc = "RSS commands. 0x01C0: request boot from RSS with jump to bootloader."]
         #[must_use]
         #[inline(always)]
-        pub const fn rsscmd(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+        pub const fn rsscmd(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
         }
-        #[doc = "RSS commands"]
+        #[doc = "RSS commands. 0x01C0: request boot from RSS with jump to bootloader."]
         #[inline(always)]
-        pub const fn set_rsscmd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_rsscmd(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
     }
     impl Default for Rsscmdr {
@@ -537,10 +537,10 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Rsscmdr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Rsscmdr {{ rsscmd: {=u8:?} }}", self.rsscmd())
+            defmt::write!(f, "Rsscmdr {{ rsscmd: {=u16:?} }}", self.rsscmd())
         }
     }
-    #[doc = "SCSR"]
+    #[doc = "SRAM2 control and status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scsr(pub u32);
@@ -637,14 +637,14 @@ pub mod regs {
         pub const fn set_sram2sec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "FPUSEC"]
+        #[doc = "FPU security"]
         #[must_use]
         #[inline(always)]
         pub const fn fpusec(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "FPUSEC"]
+        #[doc = "FPU security"]
         #[inline(always)]
         pub const fn set_fpusec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -680,7 +680,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SKR"]
+    #[doc = "SRAM2 key register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Skr(pub u32);
@@ -716,394 +716,26 @@ pub mod regs {
             defmt::write!(f, "Skr {{ key: {=u8:?} }}", self.key())
         }
     }
-    #[doc = "SWPR"]
+    #[doc = "SRAM2 write protection register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Swpr(pub u32);
     impl Swpr {
-        #[doc = "P0WP"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 0 to 31)"]
         #[must_use]
         #[inline(always)]
-        pub const fn p0wp(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn pwp(&self, n: usize) -> bool {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "P0WP"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 0 to 31)"]
         #[inline(always)]
-        pub const fn set_p0wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "P1WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p1wp(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P1WP"]
-        #[inline(always)]
-        pub const fn set_p1wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "P2WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p2wp(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P2WP"]
-        #[inline(always)]
-        pub const fn set_p2wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "P3WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p3wp(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P3WP"]
-        #[inline(always)]
-        pub const fn set_p3wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "P4WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p4wp(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P4WP"]
-        #[inline(always)]
-        pub const fn set_p4wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "P5WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p5wp(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P5WP"]
-        #[inline(always)]
-        pub const fn set_p5wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "P6WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p6wp(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P6WP"]
-        #[inline(always)]
-        pub const fn set_p6wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "P7WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p7wp(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P7WP"]
-        #[inline(always)]
-        pub const fn set_p7wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "P8WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p8wp(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P8WP"]
-        #[inline(always)]
-        pub const fn set_p8wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "P9WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p9wp(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P9WP"]
-        #[inline(always)]
-        pub const fn set_p9wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "P10WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p10wp(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P10WP"]
-        #[inline(always)]
-        pub const fn set_p10wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "P11WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p11wp(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P11WP"]
-        #[inline(always)]
-        pub const fn set_p11wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "P12WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p12wp(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P12WP"]
-        #[inline(always)]
-        pub const fn set_p12wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "P13WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p13wp(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P13WP"]
-        #[inline(always)]
-        pub const fn set_p13wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "P14WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p14wp(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P14WP"]
-        #[inline(always)]
-        pub const fn set_p14wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "P15WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p15wp(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P15WP"]
-        #[inline(always)]
-        pub const fn set_p15wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "P16WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p16wp(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P16WP"]
-        #[inline(always)]
-        pub const fn set_p16wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "P17WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p17wp(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P17WP"]
-        #[inline(always)]
-        pub const fn set_p17wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "P18WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p18wp(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P18WP"]
-        #[inline(always)]
-        pub const fn set_p18wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "P19WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p19wp(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P19WP"]
-        #[inline(always)]
-        pub const fn set_p19wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "P20WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p20wp(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P20WP"]
-        #[inline(always)]
-        pub const fn set_p20wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "P21WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p21wp(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P21WP"]
-        #[inline(always)]
-        pub const fn set_p21wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "P22WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p22wp(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P22WP"]
-        #[inline(always)]
-        pub const fn set_p22wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "P23WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p23wp(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P23WP"]
-        #[inline(always)]
-        pub const fn set_p23wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "P24WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p24wp(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P24WP"]
-        #[inline(always)]
-        pub const fn set_p24wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "P25WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p25wp(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P25WP"]
-        #[inline(always)]
-        pub const fn set_p25wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "P26WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p26wp(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P26WP"]
-        #[inline(always)]
-        pub const fn set_p26wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "P27WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p27wp(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P27WP"]
-        #[inline(always)]
-        pub const fn set_p27wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
-        #[doc = "P28WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p28wp(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P28WP"]
-        #[inline(always)]
-        pub const fn set_p28wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-        #[doc = "P29WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p29wp(&self) -> bool {
-            let val = (self.0 >> 29usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P29WP"]
-        #[inline(always)]
-        pub const fn set_p29wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-        }
-        #[doc = "P30WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p30wp(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P30WP"]
-        #[inline(always)]
-        pub const fn set_p30wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "SRAM2 page 31 write protection"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p31wp(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAM2 page 31 write protection"]
-        #[inline(always)]
-        pub const fn set_p31wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_pwp(&mut self, n: usize, val: bool) {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Swpr {
@@ -1116,38 +748,38 @@ pub mod regs {
     impl core::fmt::Debug for Swpr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Swpr")
-                .field("p0wp", &self.p0wp())
-                .field("p1wp", &self.p1wp())
-                .field("p2wp", &self.p2wp())
-                .field("p3wp", &self.p3wp())
-                .field("p4wp", &self.p4wp())
-                .field("p5wp", &self.p5wp())
-                .field("p6wp", &self.p6wp())
-                .field("p7wp", &self.p7wp())
-                .field("p8wp", &self.p8wp())
-                .field("p9wp", &self.p9wp())
-                .field("p10wp", &self.p10wp())
-                .field("p11wp", &self.p11wp())
-                .field("p12wp", &self.p12wp())
-                .field("p13wp", &self.p13wp())
-                .field("p14wp", &self.p14wp())
-                .field("p15wp", &self.p15wp())
-                .field("p16wp", &self.p16wp())
-                .field("p17wp", &self.p17wp())
-                .field("p18wp", &self.p18wp())
-                .field("p19wp", &self.p19wp())
-                .field("p20wp", &self.p20wp())
-                .field("p21wp", &self.p21wp())
-                .field("p22wp", &self.p22wp())
-                .field("p23wp", &self.p23wp())
-                .field("p24wp", &self.p24wp())
-                .field("p25wp", &self.p25wp())
-                .field("p26wp", &self.p26wp())
-                .field("p27wp", &self.p27wp())
-                .field("p28wp", &self.p28wp())
-                .field("p29wp", &self.p29wp())
-                .field("p30wp", &self.p30wp())
-                .field("p31wp", &self.p31wp())
+                .field("pwp[0]", &self.pwp(0usize))
+                .field("pwp[1]", &self.pwp(1usize))
+                .field("pwp[2]", &self.pwp(2usize))
+                .field("pwp[3]", &self.pwp(3usize))
+                .field("pwp[4]", &self.pwp(4usize))
+                .field("pwp[5]", &self.pwp(5usize))
+                .field("pwp[6]", &self.pwp(6usize))
+                .field("pwp[7]", &self.pwp(7usize))
+                .field("pwp[8]", &self.pwp(8usize))
+                .field("pwp[9]", &self.pwp(9usize))
+                .field("pwp[10]", &self.pwp(10usize))
+                .field("pwp[11]", &self.pwp(11usize))
+                .field("pwp[12]", &self.pwp(12usize))
+                .field("pwp[13]", &self.pwp(13usize))
+                .field("pwp[14]", &self.pwp(14usize))
+                .field("pwp[15]", &self.pwp(15usize))
+                .field("pwp[16]", &self.pwp(16usize))
+                .field("pwp[17]", &self.pwp(17usize))
+                .field("pwp[18]", &self.pwp(18usize))
+                .field("pwp[19]", &self.pwp(19usize))
+                .field("pwp[20]", &self.pwp(20usize))
+                .field("pwp[21]", &self.pwp(21usize))
+                .field("pwp[22]", &self.pwp(22usize))
+                .field("pwp[23]", &self.pwp(23usize))
+                .field("pwp[24]", &self.pwp(24usize))
+                .field("pwp[25]", &self.pwp(25usize))
+                .field("pwp[26]", &self.pwp(26usize))
+                .field("pwp[27]", &self.pwp(27usize))
+                .field("pwp[28]", &self.pwp(28usize))
+                .field("pwp[29]", &self.pwp(29usize))
+                .field("pwp[30]", &self.pwp(30usize))
+                .field("pwp[31]", &self.pwp(31usize))
                 .finish()
         }
     }
@@ -1156,430 +788,62 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Swpr {{ p0wp: {=bool:?}, p1wp: {=bool:?}, p2wp: {=bool:?}, p3wp: {=bool:?}, p4wp: {=bool:?}, p5wp: {=bool:?}, p6wp: {=bool:?}, p7wp: {=bool:?}, p8wp: {=bool:?}, p9wp: {=bool:?}, p10wp: {=bool:?}, p11wp: {=bool:?}, p12wp: {=bool:?}, p13wp: {=bool:?}, p14wp: {=bool:?}, p15wp: {=bool:?}, p16wp: {=bool:?}, p17wp: {=bool:?}, p18wp: {=bool:?}, p19wp: {=bool:?}, p20wp: {=bool:?}, p21wp: {=bool:?}, p22wp: {=bool:?}, p23wp: {=bool:?}, p24wp: {=bool:?}, p25wp: {=bool:?}, p26wp: {=bool:?}, p27wp: {=bool:?}, p28wp: {=bool:?}, p29wp: {=bool:?}, p30wp: {=bool:?}, p31wp: {=bool:?} }}",
-                self.p0wp(),
-                self.p1wp(),
-                self.p2wp(),
-                self.p3wp(),
-                self.p4wp(),
-                self.p5wp(),
-                self.p6wp(),
-                self.p7wp(),
-                self.p8wp(),
-                self.p9wp(),
-                self.p10wp(),
-                self.p11wp(),
-                self.p12wp(),
-                self.p13wp(),
-                self.p14wp(),
-                self.p15wp(),
-                self.p16wp(),
-                self.p17wp(),
-                self.p18wp(),
-                self.p19wp(),
-                self.p20wp(),
-                self.p21wp(),
-                self.p22wp(),
-                self.p23wp(),
-                self.p24wp(),
-                self.p25wp(),
-                self.p26wp(),
-                self.p27wp(),
-                self.p28wp(),
-                self.p29wp(),
-                self.p30wp(),
-                self.p31wp()
+                "Swpr {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?}, pwp[16]: {=bool:?}, pwp[17]: {=bool:?}, pwp[18]: {=bool:?}, pwp[19]: {=bool:?}, pwp[20]: {=bool:?}, pwp[21]: {=bool:?}, pwp[22]: {=bool:?}, pwp[23]: {=bool:?}, pwp[24]: {=bool:?}, pwp[25]: {=bool:?}, pwp[26]: {=bool:?}, pwp[27]: {=bool:?}, pwp[28]: {=bool:?}, pwp[29]: {=bool:?}, pwp[30]: {=bool:?}, pwp[31]: {=bool:?} }}",
+                self.pwp(0usize),
+                self.pwp(1usize),
+                self.pwp(2usize),
+                self.pwp(3usize),
+                self.pwp(4usize),
+                self.pwp(5usize),
+                self.pwp(6usize),
+                self.pwp(7usize),
+                self.pwp(8usize),
+                self.pwp(9usize),
+                self.pwp(10usize),
+                self.pwp(11usize),
+                self.pwp(12usize),
+                self.pwp(13usize),
+                self.pwp(14usize),
+                self.pwp(15usize),
+                self.pwp(16usize),
+                self.pwp(17usize),
+                self.pwp(18usize),
+                self.pwp(19usize),
+                self.pwp(20usize),
+                self.pwp(21usize),
+                self.pwp(22usize),
+                self.pwp(23usize),
+                self.pwp(24usize),
+                self.pwp(25usize),
+                self.pwp(26usize),
+                self.pwp(27usize),
+                self.pwp(28usize),
+                self.pwp(29usize),
+                self.pwp(30usize),
+                self.pwp(31usize)
             )
         }
     }
-    #[doc = "SWPR2"]
+    #[doc = "SRAM2 write protection register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Swpr2(pub u32);
     impl Swpr2 {
-        #[doc = "P32WP"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 32 to 63)"]
         #[must_use]
         #[inline(always)]
-        pub const fn p32wp(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn pwp(&self, n: usize) -> bool {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "P32WP"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 32 to 63)"]
         #[inline(always)]
-        pub const fn set_p32wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "P33WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p33wp(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P33WP"]
-        #[inline(always)]
-        pub const fn set_p33wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "P34WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p34wp(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P34WP"]
-        #[inline(always)]
-        pub const fn set_p34wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "P35WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p35wp(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P35WP"]
-        #[inline(always)]
-        pub const fn set_p35wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "P36WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p36wp(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P36WP"]
-        #[inline(always)]
-        pub const fn set_p36wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "P37WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p37wp(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P37WP"]
-        #[inline(always)]
-        pub const fn set_p37wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "P38WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p38wp(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P38WP"]
-        #[inline(always)]
-        pub const fn set_p38wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "P39WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p39wp(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P39WP"]
-        #[inline(always)]
-        pub const fn set_p39wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "P40WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p40wp(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P40WP"]
-        #[inline(always)]
-        pub const fn set_p40wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "P41WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p41wp(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P41WP"]
-        #[inline(always)]
-        pub const fn set_p41wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "P42WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p42wp(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P42WP"]
-        #[inline(always)]
-        pub const fn set_p42wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "P43WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p43wp(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P43WP"]
-        #[inline(always)]
-        pub const fn set_p43wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "P44WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p44wp(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P44WP"]
-        #[inline(always)]
-        pub const fn set_p44wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "P45WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p45wp(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P45WP"]
-        #[inline(always)]
-        pub const fn set_p45wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "P46WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p46wp(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P46WP"]
-        #[inline(always)]
-        pub const fn set_p46wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "P47WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p47wp(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P47WP"]
-        #[inline(always)]
-        pub const fn set_p47wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "P48WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p48wp(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P48WP"]
-        #[inline(always)]
-        pub const fn set_p48wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "P49WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p49wp(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P49WP"]
-        #[inline(always)]
-        pub const fn set_p49wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "P50WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p50wp(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P50WP"]
-        #[inline(always)]
-        pub const fn set_p50wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "P51WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p51wp(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P51WP"]
-        #[inline(always)]
-        pub const fn set_p51wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "P52WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p52wp(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P52WP"]
-        #[inline(always)]
-        pub const fn set_p52wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "P53WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p53wp(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P53WP"]
-        #[inline(always)]
-        pub const fn set_p53wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "P54WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p54wp(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P54WP"]
-        #[inline(always)]
-        pub const fn set_p54wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "P55WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p55wp(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P55WP"]
-        #[inline(always)]
-        pub const fn set_p55wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "P56WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p56wp(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P56WP"]
-        #[inline(always)]
-        pub const fn set_p56wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "P57WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p57wp(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P57WP"]
-        #[inline(always)]
-        pub const fn set_p57wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "P58WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p58wp(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P58WP"]
-        #[inline(always)]
-        pub const fn set_p58wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "P59WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p59wp(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P59WP"]
-        #[inline(always)]
-        pub const fn set_p59wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
-        #[doc = "P60WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p60wp(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P60WP"]
-        #[inline(always)]
-        pub const fn set_p60wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-        #[doc = "P61WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p61wp(&self) -> bool {
-            let val = (self.0 >> 29usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P61WP"]
-        #[inline(always)]
-        pub const fn set_p61wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-        }
-        #[doc = "P62WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p62wp(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P62WP"]
-        #[inline(always)]
-        pub const fn set_p62wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "P63WP"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn p63wp(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "P63WP"]
-        #[inline(always)]
-        pub const fn set_p63wp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_pwp(&mut self, n: usize, val: bool) {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Swpr2 {
@@ -1592,38 +856,38 @@ pub mod regs {
     impl core::fmt::Debug for Swpr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Swpr2")
-                .field("p32wp", &self.p32wp())
-                .field("p33wp", &self.p33wp())
-                .field("p34wp", &self.p34wp())
-                .field("p35wp", &self.p35wp())
-                .field("p36wp", &self.p36wp())
-                .field("p37wp", &self.p37wp())
-                .field("p38wp", &self.p38wp())
-                .field("p39wp", &self.p39wp())
-                .field("p40wp", &self.p40wp())
-                .field("p41wp", &self.p41wp())
-                .field("p42wp", &self.p42wp())
-                .field("p43wp", &self.p43wp())
-                .field("p44wp", &self.p44wp())
-                .field("p45wp", &self.p45wp())
-                .field("p46wp", &self.p46wp())
-                .field("p47wp", &self.p47wp())
-                .field("p48wp", &self.p48wp())
-                .field("p49wp", &self.p49wp())
-                .field("p50wp", &self.p50wp())
-                .field("p51wp", &self.p51wp())
-                .field("p52wp", &self.p52wp())
-                .field("p53wp", &self.p53wp())
-                .field("p54wp", &self.p54wp())
-                .field("p55wp", &self.p55wp())
-                .field("p56wp", &self.p56wp())
-                .field("p57wp", &self.p57wp())
-                .field("p58wp", &self.p58wp())
-                .field("p59wp", &self.p59wp())
-                .field("p60wp", &self.p60wp())
-                .field("p61wp", &self.p61wp())
-                .field("p62wp", &self.p62wp())
-                .field("p63wp", &self.p63wp())
+                .field("pwp[0]", &self.pwp(0usize))
+                .field("pwp[1]", &self.pwp(1usize))
+                .field("pwp[2]", &self.pwp(2usize))
+                .field("pwp[3]", &self.pwp(3usize))
+                .field("pwp[4]", &self.pwp(4usize))
+                .field("pwp[5]", &self.pwp(5usize))
+                .field("pwp[6]", &self.pwp(6usize))
+                .field("pwp[7]", &self.pwp(7usize))
+                .field("pwp[8]", &self.pwp(8usize))
+                .field("pwp[9]", &self.pwp(9usize))
+                .field("pwp[10]", &self.pwp(10usize))
+                .field("pwp[11]", &self.pwp(11usize))
+                .field("pwp[12]", &self.pwp(12usize))
+                .field("pwp[13]", &self.pwp(13usize))
+                .field("pwp[14]", &self.pwp(14usize))
+                .field("pwp[15]", &self.pwp(15usize))
+                .field("pwp[16]", &self.pwp(16usize))
+                .field("pwp[17]", &self.pwp(17usize))
+                .field("pwp[18]", &self.pwp(18usize))
+                .field("pwp[19]", &self.pwp(19usize))
+                .field("pwp[20]", &self.pwp(20usize))
+                .field("pwp[21]", &self.pwp(21usize))
+                .field("pwp[22]", &self.pwp(22usize))
+                .field("pwp[23]", &self.pwp(23usize))
+                .field("pwp[24]", &self.pwp(24usize))
+                .field("pwp[25]", &self.pwp(25usize))
+                .field("pwp[26]", &self.pwp(26usize))
+                .field("pwp[27]", &self.pwp(27usize))
+                .field("pwp[28]", &self.pwp(28usize))
+                .field("pwp[29]", &self.pwp(29usize))
+                .field("pwp[30]", &self.pwp(30usize))
+                .field("pwp[31]", &self.pwp(31usize))
                 .finish()
         }
     }
@@ -1632,39 +896,39 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Swpr2 {{ p32wp: {=bool:?}, p33wp: {=bool:?}, p34wp: {=bool:?}, p35wp: {=bool:?}, p36wp: {=bool:?}, p37wp: {=bool:?}, p38wp: {=bool:?}, p39wp: {=bool:?}, p40wp: {=bool:?}, p41wp: {=bool:?}, p42wp: {=bool:?}, p43wp: {=bool:?}, p44wp: {=bool:?}, p45wp: {=bool:?}, p46wp: {=bool:?}, p47wp: {=bool:?}, p48wp: {=bool:?}, p49wp: {=bool:?}, p50wp: {=bool:?}, p51wp: {=bool:?}, p52wp: {=bool:?}, p53wp: {=bool:?}, p54wp: {=bool:?}, p55wp: {=bool:?}, p56wp: {=bool:?}, p57wp: {=bool:?}, p58wp: {=bool:?}, p59wp: {=bool:?}, p60wp: {=bool:?}, p61wp: {=bool:?}, p62wp: {=bool:?}, p63wp: {=bool:?} }}",
-                self.p32wp(),
-                self.p33wp(),
-                self.p34wp(),
-                self.p35wp(),
-                self.p36wp(),
-                self.p37wp(),
-                self.p38wp(),
-                self.p39wp(),
-                self.p40wp(),
-                self.p41wp(),
-                self.p42wp(),
-                self.p43wp(),
-                self.p44wp(),
-                self.p45wp(),
-                self.p46wp(),
-                self.p47wp(),
-                self.p48wp(),
-                self.p49wp(),
-                self.p50wp(),
-                self.p51wp(),
-                self.p52wp(),
-                self.p53wp(),
-                self.p54wp(),
-                self.p55wp(),
-                self.p56wp(),
-                self.p57wp(),
-                self.p58wp(),
-                self.p59wp(),
-                self.p60wp(),
-                self.p61wp(),
-                self.p62wp(),
-                self.p63wp()
+                "Swpr2 {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?}, pwp[16]: {=bool:?}, pwp[17]: {=bool:?}, pwp[18]: {=bool:?}, pwp[19]: {=bool:?}, pwp[20]: {=bool:?}, pwp[21]: {=bool:?}, pwp[22]: {=bool:?}, pwp[23]: {=bool:?}, pwp[24]: {=bool:?}, pwp[25]: {=bool:?}, pwp[26]: {=bool:?}, pwp[27]: {=bool:?}, pwp[28]: {=bool:?}, pwp[29]: {=bool:?}, pwp[30]: {=bool:?}, pwp[31]: {=bool:?} }}",
+                self.pwp(0usize),
+                self.pwp(1usize),
+                self.pwp(2usize),
+                self.pwp(3usize),
+                self.pwp(4usize),
+                self.pwp(5usize),
+                self.pwp(6usize),
+                self.pwp(7usize),
+                self.pwp(8usize),
+                self.pwp(9usize),
+                self.pwp(10usize),
+                self.pwp(11usize),
+                self.pwp(12usize),
+                self.pwp(13usize),
+                self.pwp(14usize),
+                self.pwp(15usize),
+                self.pwp(16usize),
+                self.pwp(17usize),
+                self.pwp(18usize),
+                self.pwp(19usize),
+                self.pwp(20usize),
+                self.pwp(21usize),
+                self.pwp(22usize),
+                self.pwp(23usize),
+                self.pwp(24usize),
+                self.pwp(25usize),
+                self.pwp(26usize),
+                self.pwp(27usize),
+                self.pwp(28usize),
+                self.pwp(29usize),
+                self.pwp(30usize),
+                self.pwp(31usize)
             )
         }
     }

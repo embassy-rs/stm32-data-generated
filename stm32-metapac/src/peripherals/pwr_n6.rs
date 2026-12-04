@@ -111,65 +111,65 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bdcr1(pub u32);
     impl Bdcr1 {
-        #[doc = "V less than sub>BAT less than /sub> and temperature monitoring enable."]
+        #[doc = "VBAT and temperature monitoring enable."]
         #[must_use]
         #[inline(always)]
         pub const fn monen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>BAT less than /sub> and temperature monitoring enable."]
+        #[doc = "VBAT and temperature monitoring enable."]
         #[inline(always)]
         pub const fn set_monen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "V less than sub>BAT less than /sub> level monitoring versus low threshold."]
+        #[doc = "V08CAP level monitoring versus low threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn vbatl(&self) -> super::vals::Vbatl {
+        pub const fn v08capl(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Vbatl::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>BAT less than /sub> level monitoring versus low threshold."]
+        #[doc = "V08CAP level monitoring versus low threshold."]
         #[inline(always)]
-        pub const fn set_vbatl(&mut self, val: super::vals::Vbatl) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_v08capl(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "V less than sub>BAT less than /sub> level monitoring versus high threshold."]
+        #[doc = "V08CAP level monitoring versus high threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn vbath(&self) -> super::vals::Vbath {
+        pub const fn v08caph(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Vbath::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>BAT less than /sub> level monitoring versus high threshold."]
+        #[doc = "V08CAP level monitoring versus high threshold."]
         #[inline(always)]
-        pub const fn set_vbath(&mut self, val: super::vals::Vbath) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
+        pub const fn set_v08caph(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "Temperature level monitoring versus low threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn templ(&self) -> super::vals::Templ {
+        pub const fn templ(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Templ::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Temperature level monitoring versus low threshold."]
         #[inline(always)]
-        pub const fn set_templ(&mut self, val: super::vals::Templ) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
+        pub const fn set_templ(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "Temperature level monitoring versus high threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn temph(&self) -> super::vals::Temph {
+        pub const fn temph(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Temph::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Temperature level monitoring versus high threshold."]
         #[inline(always)]
-        pub const fn set_temph(&mut self, val: super::vals::Temph) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_temph(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
     }
     impl Default for Bdcr1 {
@@ -183,8 +183,8 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Bdcr1")
                 .field("monen", &self.monen())
-                .field("vbatl", &self.vbatl())
-                .field("vbath", &self.vbath())
+                .field("v08capl", &self.v08capl())
+                .field("v08caph", &self.v08caph())
                 .field("templ", &self.templ())
                 .field("temph", &self.temph())
                 .finish()
@@ -195,10 +195,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bdcr1 {{ monen: {=bool:?}, vbatl: {:?}, vbath: {:?}, templ: {:?}, temph: {:?} }}",
+                "Bdcr1 {{ monen: {=bool:?}, v08capl: {=bool:?}, v08caph: {=bool:?}, templ: {=bool:?}, temph: {=bool:?} }}",
                 self.monen(),
-                self.vbatl(),
-                self.vbath(),
+                self.v08capl(),
+                self.v08caph(),
                 self.templ(),
                 self.temph()
             )
@@ -209,14 +209,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bdcr2(pub u32);
     impl Bdcr2 {
-        #[doc = "Backup RAM backup supply enable (used to maintain BKPRAM content in Standby and V less than sub>BAT less than /sub> modes)."]
+        #[doc = "Backup RAM backup supply enable (used to maintain BKPRAM content in Standby and VBAT modes)."]
         #[must_use]
         #[inline(always)]
         pub const fn bkprbsen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Backup RAM backup supply enable (used to maintain BKPRAM content in Standby and V less than sub>BAT less than /sub> modes)."]
+        #[doc = "Backup RAM backup supply enable (used to maintain BKPRAM content in Standby and VBAT modes)."]
         #[inline(always)]
         pub const fn set_bkprbsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -260,38 +260,38 @@ pub mod regs {
         #[doc = "Clear Standby and Stop flags (always read as 0)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cssf(&self) -> super::vals::Cssf {
+        pub const fn cssf(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Cssf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear Standby and Stop flags (always read as 0)."]
         #[inline(always)]
-        pub const fn set_cssf(&mut self, val: super::vals::Cssf) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_cssf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Stop flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn stopf(&self) -> super::vals::Stopf {
+        pub const fn stopf(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Stopf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Stop flag."]
         #[inline(always)]
-        pub const fn set_stopf(&mut self, val: super::vals::Stopf) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_stopf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Standby flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn sbf(&self) -> super::vals::Sbf {
+        pub const fn sbf(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Sbf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Standby flag."]
         #[inline(always)]
-        pub const fn set_sbf(&mut self, val: super::vals::Sbf) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_sbf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "System Stop mode voltage scaling selection."]
         #[must_use]
@@ -329,7 +329,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cpucr {{ pdds: {:?}, cssf: {:?}, stopf: {:?}, sbf: {:?}, svos: {:?} }}",
+                "Cpucr {{ pdds: {:?}, cssf: {=bool:?}, stopf: {=bool:?}, sbf: {=bool:?}, svos: {:?} }}",
                 self.pdds(),
                 self.cssf(),
                 self.stopf(),
@@ -382,14 +382,14 @@ pub mod regs {
         #[doc = "pwr_on pulse low configuration."]
         #[must_use]
         #[inline(always)]
-        pub const fn popl(&self) -> super::vals::Popl {
+        pub const fn popl(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x1f;
-            super::vals::Popl::from_bits(val as u8)
+            val as u8
         }
         #[doc = "pwr_on pulse low configuration."]
         #[inline(always)]
-        pub const fn set_popl(&mut self, val: super::vals::Popl) {
-            self.0 = (self.0 & !(0x1f << 16usize)) | (((val.to_bits() as u32) & 0x1f) << 16usize);
+        pub const fn set_popl(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
         }
     }
     impl Default for Cr1 {
@@ -414,7 +414,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ sden: {=bool:?}, mode_pdn: {=bool:?}, lpds08v: {=bool:?}, popl: {:?} }}",
+                "Cr1 {{ sden: {=bool:?}, mode_pdn: {=bool:?}, lpds08v: {=bool:?}, popl: {=u8:?} }}",
                 self.sden(),
                 self.mode_pdn(),
                 self.lpds08v(),
@@ -442,14 +442,14 @@ pub mod regs {
         #[doc = "Programmable voltage detect output."]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdo(&self) -> super::vals::Pvdo {
+        pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Pvdo::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Programmable voltage detect output."]
         #[inline(always)]
-        pub const fn set_pvdo(&mut self, val: super::vals::Pvdo) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_pvdo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
     }
     impl Default for Cr2 {
@@ -470,7 +470,12 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Cr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Cr2 {{ pvden: {=bool:?}, pvdo: {:?} }}", self.pvden(), self.pvdo())
+            defmt::write!(
+                f,
+                "Cr2 {{ pvden: {=bool:?}, pvdo: {=bool:?} }}",
+                self.pvden(),
+                self.pvdo()
+            )
         }
     }
     #[doc = "PWR control register 3."]
@@ -478,53 +483,53 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr3(pub u32);
     impl Cr3 {
-        #[doc = "V less than sub>DDCORE less than /sub> monitoring enable."]
+        #[doc = "VDDCORE monitoring enable."]
         #[must_use]
         #[inline(always)]
         pub const fn vcoremonen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDCORE less than /sub> monitoring enable."]
+        #[doc = "VDDCORE monitoring enable."]
         #[inline(always)]
         pub const fn set_vcoremonen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "V less than sub>DDCORE less than /sub> voltage detector low-level selection."]
+        #[doc = "VDDCORE voltage detector low-level selection."]
         #[must_use]
         #[inline(always)]
         pub const fn vcorells(&self) -> super::vals::Vcorells {
             let val = (self.0 >> 4usize) & 0x01;
             super::vals::Vcorells::from_bits(val as u8)
         }
-        #[doc = "V less than sub>DDCORE less than /sub> voltage detector low-level selection."]
+        #[doc = "VDDCORE voltage detector low-level selection."]
         #[inline(always)]
         pub const fn set_vcorells(&mut self, val: super::vals::Vcorells) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
-        #[doc = "Monitored V less than sub>DDCORE less than /sub> level above low threshold."]
+        #[doc = "Monitored VDDCORE level above low threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn vcorel(&self) -> super::vals::Vcorel {
+        pub const fn vcorel(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Vcorel::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Monitored V less than sub>DDCORE less than /sub> level above low threshold."]
+        #[doc = "Monitored VDDCORE level above low threshold."]
         #[inline(always)]
-        pub const fn set_vcorel(&mut self, val: super::vals::Vcorel) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_vcorel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Monitored V less than sub>DDCORE less than /sub> level above high threshold."]
+        #[doc = "Monitored VDDCORE level above high threshold."]
         #[must_use]
         #[inline(always)]
-        pub const fn vcoreh(&self) -> super::vals::Vcoreh {
+        pub const fn vcoreh(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Vcoreh::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Monitored V less than sub>DDCORE less than /sub> level above high threshold."]
+        #[doc = "Monitored VDDCORE level above high threshold."]
         #[inline(always)]
-        pub const fn set_vcoreh(&mut self, val: super::vals::Vcoreh) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_vcoreh(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
     }
     impl Default for Cr3 {
@@ -549,7 +554,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ vcoremonen: {=bool:?}, vcorells: {:?}, vcorel: {:?}, vcoreh: {:?} }}",
+                "Cr3 {{ vcoremonen: {=bool:?}, vcorells: {:?}, vcorel: {=bool:?}, vcoreh: {=bool:?} }}",
                 self.vcoremonen(),
                 self.vcorells(),
                 self.vcorel(),
@@ -654,149 +659,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr(pub u32);
     impl Privcfgr {
-        #[doc = "System supply configuration privileged protection."]
+        #[doc = "Privileged protection (0: system supply configuration, 1: programmable voltage detector, 2: VDDCORE monitor, 3: I-TCM, D-TCM and I-TCM FLEXMEM low power control, 4: voltage scaling selection, 5: backup domain, 6: CPU power control, 7: peripheral voltage monitor)."]
         #[must_use]
         #[inline(always)]
-        pub const fn priv0(&self) -> super::vals::Priv0 {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Priv0::from_bits(val as u8)
+        pub const fn priv_(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "System supply configuration privileged protection."]
+        #[doc = "Privileged protection (0: system supply configuration, 1: programmable voltage detector, 2: VDDCORE monitor, 3: I-TCM, D-TCM and I-TCM FLEXMEM low power control, 4: voltage scaling selection, 5: backup domain, 6: CPU power control, 7: peripheral voltage monitor)."]
         #[inline(always)]
-        pub const fn set_priv0(&mut self, val: super::vals::Priv0) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_priv_(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Programmable voltage detector privileged protection."]
+        #[doc = "WKUPn pin privileged protection."]
         #[must_use]
         #[inline(always)]
-        pub const fn priv1(&self) -> super::vals::Priv1 {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Priv1::from_bits(val as u8)
+        pub const fn wkuppriv(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Programmable voltage detector privileged protection."]
+        #[doc = "WKUPn pin privileged protection."]
         #[inline(always)]
-        pub const fn set_priv1(&mut self, val: super::vals::Priv1) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "V less than sub>DDCORE less than /sub> monitor privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn priv2(&self) -> super::vals::Priv2 {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Priv2::from_bits(val as u8)
-        }
-        #[doc = "V less than sub>DDCORE less than /sub> monitor privileged protection."]
-        #[inline(always)]
-        pub const fn set_priv2(&mut self, val: super::vals::Priv2) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "I-TCM, D-TCM, and I-TCM FLEX MEM low power control privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn priv3(&self) -> super::vals::Priv3 {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Priv3::from_bits(val as u8)
-        }
-        #[doc = "I-TCM, D-TCM, and I-TCM FLEX MEM low power control privileged protection."]
-        #[inline(always)]
-        pub const fn set_priv3(&mut self, val: super::vals::Priv3) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Voltage scaling selection privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn priv4(&self) -> super::vals::Priv4 {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Priv4::from_bits(val as u8)
-        }
-        #[doc = "Voltage scaling selection privileged protection."]
-        #[inline(always)]
-        pub const fn set_priv4(&mut self, val: super::vals::Priv4) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Backup domain privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn priv5(&self) -> super::vals::Priv5 {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Priv5::from_bits(val as u8)
-        }
-        #[doc = "Backup domain privileged protection."]
-        #[inline(always)]
-        pub const fn set_priv5(&mut self, val: super::vals::Priv5) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "CPU power control privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn priv6(&self) -> super::vals::Priv6 {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Priv6::from_bits(val as u8)
-        }
-        #[doc = "CPU power control privileged protection."]
-        #[inline(always)]
-        pub const fn set_priv6(&mut self, val: super::vals::Priv6) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Peripheral voltage monitor privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn priv7(&self) -> super::vals::Priv7 {
-            let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Priv7::from_bits(val as u8)
-        }
-        #[doc = "Peripheral voltage monitor privileged protection."]
-        #[inline(always)]
-        pub const fn set_priv7(&mut self, val: super::vals::Priv7) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
-        }
-        #[doc = "WKUP1 pin privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppriv1(&self) -> super::vals::Wkuppriv1 {
-            let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Wkuppriv1::from_bits(val as u8)
-        }
-        #[doc = "WKUP1 pin privileged protection."]
-        #[inline(always)]
-        pub const fn set_wkuppriv1(&mut self, val: super::vals::Wkuppriv1) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
-        }
-        #[doc = "WKUP2 pin privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppriv2(&self) -> super::vals::Wkuppriv2 {
-            let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Wkuppriv2::from_bits(val as u8)
-        }
-        #[doc = "WKUP2 pin privileged protection."]
-        #[inline(always)]
-        pub const fn set_wkuppriv2(&mut self, val: super::vals::Wkuppriv2) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
-        }
-        #[doc = "WKUP3 pin privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppriv3(&self) -> super::vals::Wkuppriv3 {
-            let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Wkuppriv3::from_bits(val as u8)
-        }
-        #[doc = "WKUP3 pin privileged protection."]
-        #[inline(always)]
-        pub const fn set_wkuppriv3(&mut self, val: super::vals::Wkuppriv3) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
-        }
-        #[doc = "WKUP4 pin privileged protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppriv4(&self) -> super::vals::Wkuppriv4 {
-            let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Wkuppriv4::from_bits(val as u8)
-        }
-        #[doc = "WKUP4 pin privileged protection."]
-        #[inline(always)]
-        pub const fn set_wkuppriv4(&mut self, val: super::vals::Wkuppriv4) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_wkuppriv(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Privcfgr {
@@ -809,18 +702,18 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgr")
-                .field("priv0", &self.priv0())
-                .field("priv1", &self.priv1())
-                .field("priv2", &self.priv2())
-                .field("priv3", &self.priv3())
-                .field("priv4", &self.priv4())
-                .field("priv5", &self.priv5())
-                .field("priv6", &self.priv6())
-                .field("priv7", &self.priv7())
-                .field("wkuppriv1", &self.wkuppriv1())
-                .field("wkuppriv2", &self.wkuppriv2())
-                .field("wkuppriv3", &self.wkuppriv3())
-                .field("wkuppriv4", &self.wkuppriv4())
+                .field("priv_[0]", &self.priv_(0usize))
+                .field("priv_[1]", &self.priv_(1usize))
+                .field("priv_[2]", &self.priv_(2usize))
+                .field("priv_[3]", &self.priv_(3usize))
+                .field("priv_[4]", &self.priv_(4usize))
+                .field("priv_[5]", &self.priv_(5usize))
+                .field("priv_[6]", &self.priv_(6usize))
+                .field("priv_[7]", &self.priv_(7usize))
+                .field("wkuppriv[0]", &self.wkuppriv(0usize))
+                .field("wkuppriv[1]", &self.wkuppriv(1usize))
+                .field("wkuppriv[2]", &self.wkuppriv(2usize))
+                .field("wkuppriv[3]", &self.wkuppriv(3usize))
                 .finish()
         }
     }
@@ -829,19 +722,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgr {{ priv0: {:?}, priv1: {:?}, priv2: {:?}, priv3: {:?}, priv4: {:?}, priv5: {:?}, priv6: {:?}, priv7: {:?}, wkuppriv1: {:?}, wkuppriv2: {:?}, wkuppriv3: {:?}, wkuppriv4: {:?} }}",
-                self.priv0(),
-                self.priv1(),
-                self.priv2(),
-                self.priv3(),
-                self.priv4(),
-                self.priv5(),
-                self.priv6(),
-                self.priv7(),
-                self.wkuppriv1(),
-                self.wkuppriv2(),
-                self.wkuppriv3(),
-                self.wkuppriv4()
+                "Privcfgr {{ priv_[0]: {=bool:?}, priv_[1]: {=bool:?}, priv_[2]: {=bool:?}, priv_[3]: {=bool:?}, priv_[4]: {=bool:?}, priv_[5]: {=bool:?}, priv_[6]: {=bool:?}, priv_[7]: {=bool:?}, wkuppriv[0]: {=bool:?}, wkuppriv[1]: {=bool:?}, wkuppriv[2]: {=bool:?}, wkuppriv[3]: {=bool:?} }}",
+                self.priv_(0usize),
+                self.priv_(1usize),
+                self.priv_(2usize),
+                self.priv_(3usize),
+                self.priv_(4usize),
+                self.priv_(5usize),
+                self.priv_(6usize),
+                self.priv_(7usize),
+                self.wkuppriv(0usize),
+                self.wkuppriv(1usize),
+                self.wkuppriv(2usize),
+                self.wkuppriv(3usize)
             )
         }
     }
@@ -850,149 +743,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "System supply configuration secure protection."]
+        #[doc = "Secure protection (0: system supply configuration, 1: programmable voltage detector, 2: VDDCORE monitor, 3: I-TCM, D-TCM and I-TCM FLEXMEM low power control, 4: voltage scaling selection, 5: backup domain, 6: CPU power control, 7: peripheral voltage monitor)."]
         #[must_use]
         #[inline(always)]
-        pub const fn sec0(&self) -> super::vals::Sec0 {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Sec0::from_bits(val as u8)
+        pub const fn sec(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "System supply configuration secure protection."]
+        #[doc = "Secure protection (0: system supply configuration, 1: programmable voltage detector, 2: VDDCORE monitor, 3: I-TCM, D-TCM and I-TCM FLEXMEM low power control, 4: voltage scaling selection, 5: backup domain, 6: CPU power control, 7: peripheral voltage monitor)."]
         #[inline(always)]
-        pub const fn set_sec0(&mut self, val: super::vals::Sec0) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_sec(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Programmable voltage detector secure protection."]
+        #[doc = "WKUPn pin secure protection."]
         #[must_use]
         #[inline(always)]
-        pub const fn sec1(&self) -> super::vals::Sec1 {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Sec1::from_bits(val as u8)
+        pub const fn wkupsec(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Programmable voltage detector secure protection."]
+        #[doc = "WKUPn pin secure protection."]
         #[inline(always)]
-        pub const fn set_sec1(&mut self, val: super::vals::Sec1) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "V less than sub>DDCORE less than /sub> monitor secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec2(&self) -> super::vals::Sec2 {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Sec2::from_bits(val as u8)
-        }
-        #[doc = "V less than sub>DDCORE less than /sub> monitor secure protection."]
-        #[inline(always)]
-        pub const fn set_sec2(&mut self, val: super::vals::Sec2) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "I-TCM, D-TCM, and I-TCM FLEXMEM low power control secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec3(&self) -> super::vals::Sec3 {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Sec3::from_bits(val as u8)
-        }
-        #[doc = "I-TCM, D-TCM, and I-TCM FLEXMEM low power control secure protection."]
-        #[inline(always)]
-        pub const fn set_sec3(&mut self, val: super::vals::Sec3) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Voltage scaling selection secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec4(&self) -> super::vals::Sec4 {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Sec4::from_bits(val as u8)
-        }
-        #[doc = "Voltage scaling selection secure protection."]
-        #[inline(always)]
-        pub const fn set_sec4(&mut self, val: super::vals::Sec4) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Backup domain secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec5(&self) -> super::vals::Sec5 {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Sec5::from_bits(val as u8)
-        }
-        #[doc = "Backup domain secure protection."]
-        #[inline(always)]
-        pub const fn set_sec5(&mut self, val: super::vals::Sec5) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "CPU power control secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec6(&self) -> super::vals::Sec6 {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Sec6::from_bits(val as u8)
-        }
-        #[doc = "CPU power control secure protection."]
-        #[inline(always)]
-        pub const fn set_sec6(&mut self, val: super::vals::Sec6) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Peripheral voltage monitor secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec7(&self) -> super::vals::Sec7 {
-            let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Sec7::from_bits(val as u8)
-        }
-        #[doc = "Peripheral voltage monitor secure protection."]
-        #[inline(always)]
-        pub const fn set_sec7(&mut self, val: super::vals::Sec7) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
-        }
-        #[doc = "WKUP1 pin secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupsec1(&self) -> super::vals::Wkupsec1 {
-            let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Wkupsec1::from_bits(val as u8)
-        }
-        #[doc = "WKUP1 pin secure protection."]
-        #[inline(always)]
-        pub const fn set_wkupsec1(&mut self, val: super::vals::Wkupsec1) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
-        }
-        #[doc = "WKUP2 pin secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupsec2(&self) -> super::vals::Wkupsec2 {
-            let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Wkupsec2::from_bits(val as u8)
-        }
-        #[doc = "WKUP2 pin secure protection."]
-        #[inline(always)]
-        pub const fn set_wkupsec2(&mut self, val: super::vals::Wkupsec2) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
-        }
-        #[doc = "WKUP3 pin secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupsec3(&self) -> super::vals::Wkupsec3 {
-            let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Wkupsec3::from_bits(val as u8)
-        }
-        #[doc = "WKUP3 pin secure protection."]
-        #[inline(always)]
-        pub const fn set_wkupsec3(&mut self, val: super::vals::Wkupsec3) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
-        }
-        #[doc = "WKUP4 pin secure protection."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupsec4(&self) -> super::vals::Wkupsec4 {
-            let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Wkupsec4::from_bits(val as u8)
-        }
-        #[doc = "WKUP4 pin secure protection."]
-        #[inline(always)]
-        pub const fn set_wkupsec4(&mut self, val: super::vals::Wkupsec4) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_wkupsec(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Seccfgr {
@@ -1005,18 +786,18 @@ pub mod regs {
     impl core::fmt::Debug for Seccfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Seccfgr")
-                .field("sec0", &self.sec0())
-                .field("sec1", &self.sec1())
-                .field("sec2", &self.sec2())
-                .field("sec3", &self.sec3())
-                .field("sec4", &self.sec4())
-                .field("sec5", &self.sec5())
-                .field("sec6", &self.sec6())
-                .field("sec7", &self.sec7())
-                .field("wkupsec1", &self.wkupsec1())
-                .field("wkupsec2", &self.wkupsec2())
-                .field("wkupsec3", &self.wkupsec3())
-                .field("wkupsec4", &self.wkupsec4())
+                .field("sec[0]", &self.sec(0usize))
+                .field("sec[1]", &self.sec(1usize))
+                .field("sec[2]", &self.sec(2usize))
+                .field("sec[3]", &self.sec(3usize))
+                .field("sec[4]", &self.sec(4usize))
+                .field("sec[5]", &self.sec(5usize))
+                .field("sec[6]", &self.sec(6usize))
+                .field("sec[7]", &self.sec(7usize))
+                .field("wkupsec[0]", &self.wkupsec(0usize))
+                .field("wkupsec[1]", &self.wkupsec(1usize))
+                .field("wkupsec[2]", &self.wkupsec(2usize))
+                .field("wkupsec[3]", &self.wkupsec(3usize))
                 .finish()
         }
     }
@@ -1025,19 +806,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr {{ sec0: {:?}, sec1: {:?}, sec2: {:?}, sec3: {:?}, sec4: {:?}, sec5: {:?}, sec6: {:?}, sec7: {:?}, wkupsec1: {:?}, wkupsec2: {:?}, wkupsec3: {:?}, wkupsec4: {:?} }}",
-                self.sec0(),
-                self.sec1(),
-                self.sec2(),
-                self.sec3(),
-                self.sec4(),
-                self.sec5(),
-                self.sec6(),
-                self.sec7(),
-                self.wkupsec1(),
-                self.wkupsec2(),
-                self.wkupsec3(),
-                self.wkupsec4()
+                "Seccfgr {{ sec[0]: {=bool:?}, sec[1]: {=bool:?}, sec[2]: {=bool:?}, sec[3]: {=bool:?}, sec[4]: {=bool:?}, sec[5]: {=bool:?}, sec[6]: {=bool:?}, sec[7]: {=bool:?}, wkupsec[0]: {=bool:?}, wkupsec[1]: {=bool:?}, wkupsec[2]: {=bool:?}, wkupsec[3]: {=bool:?} }}",
+                self.sec(0usize),
+                self.sec(1usize),
+                self.sec(2usize),
+                self.sec(3usize),
+                self.sec(4usize),
+                self.sec(5usize),
+                self.sec(6usize),
+                self.sec(7usize),
+                self.wkupsec(0usize),
+                self.wkupsec(1usize),
+                self.wkupsec(2usize),
+                self.wkupsec(3usize)
             )
         }
     }
@@ -1046,65 +827,65 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Svmcr1(pub u32);
     impl Svmcr1 {
-        #[doc = "V less than sub>DDIO4 less than /sub>independent I/O voltage monitor enable."]
+        #[doc = "VDDIO4 independent I/O voltage monitor enable."]
         #[must_use]
         #[inline(always)]
         pub const fn vddio4vmen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDIO4 less than /sub>independent I/O voltage monitor enable."]
+        #[doc = "VDDIO4 independent I/O voltage monitor enable."]
         #[inline(always)]
         pub const fn set_vddio4vmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "V less than sub>DDIO4 less than /sub>independent I/O supply valid."]
+        #[doc = "VDDIO4 independent I/O supply valid."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio4sv(&self) -> super::vals::Vddio4sv {
+        pub const fn vddio4sv(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Vddio4sv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO4 less than /sub>independent I/O supply valid."]
+        #[doc = "VDDIO4 independent I/O supply valid."]
         #[inline(always)]
-        pub const fn set_vddio4sv(&mut self, val: super::vals::Vddio4sv) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_vddio4sv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "V less than sub>DDIO4 less than /sub>ready."]
+        #[doc = "VDDIO4 ready."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio4rdy(&self) -> super::vals::Vddio4rdy {
+        pub const fn vddio4rdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Vddio4rdy::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO4 less than /sub>ready."]
+        #[doc = "VDDIO4 ready."]
         #[inline(always)]
-        pub const fn set_vddio4rdy(&mut self, val: super::vals::Vddio4rdy) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_vddio4rdy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "V less than sub>DDIO4 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO4 I/O voltage range selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio4vrsel(&self) -> super::vals::Vddio4vrsel {
+        pub const fn vddio4vrsel(&self) -> super::vals::Vddiovrsel {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Vddio4vrsel::from_bits(val as u8)
+            super::vals::Vddiovrsel::from_bits(val as u8)
         }
-        #[doc = "V less than sub>DDIO4 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO4 I/O voltage range selection."]
         #[inline(always)]
-        pub const fn set_vddio4vrsel(&mut self, val: super::vals::Vddio4vrsel) {
+        pub const fn set_vddio4vrsel(&mut self, val: super::vals::Vddiovrsel) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
         }
-        #[doc = "V less than sub>DDIO4 less than /sub> I/O voltage range Standby mode."]
+        #[doc = "VDDIO4 I/O voltage range Standby mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio4vrstby(&self) -> super::vals::Vddio4vrstby {
+        pub const fn vddio4vrstby(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
-            super::vals::Vddio4vrstby::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO4 less than /sub> I/O voltage range Standby mode."]
+        #[doc = "VDDIO4 I/O voltage range Standby mode."]
         #[inline(always)]
-        pub const fn set_vddio4vrstby(&mut self, val: super::vals::Vddio4vrstby) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
+        pub const fn set_vddio4vrstby(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
     }
     impl Default for Svmcr1 {
@@ -1130,7 +911,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Svmcr1 {{ vddio4vmen: {=bool:?}, vddio4sv: {:?}, vddio4rdy: {:?}, vddio4vrsel: {:?}, vddio4vrstby: {:?} }}",
+                "Svmcr1 {{ vddio4vmen: {=bool:?}, vddio4sv: {=bool:?}, vddio4rdy: {=bool:?}, vddio4vrsel: {:?}, vddio4vrstby: {=bool:?} }}",
                 self.vddio4vmen(),
                 self.vddio4sv(),
                 self.vddio4rdy(),
@@ -1144,65 +925,65 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Svmcr2(pub u32);
     impl Svmcr2 {
-        #[doc = "V less than sub>DDIO5 less than /sub>independent voltage monitor enable."]
+        #[doc = "VDDIO5 independent voltage monitor enable."]
         #[must_use]
         #[inline(always)]
         pub const fn vddio5vmen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDIO5 less than /sub>independent voltage monitor enable."]
+        #[doc = "VDDIO5 independent voltage monitor enable."]
         #[inline(always)]
         pub const fn set_vddio5vmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "V less than sub>DDIO5 less than /sub>independent supply valid."]
+        #[doc = "VDDIO5 independent supply valid."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio5sv(&self) -> super::vals::Vddio5sv {
+        pub const fn vddio5sv(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Vddio5sv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO5 less than /sub>independent supply valid."]
+        #[doc = "VDDIO5 independent supply valid."]
         #[inline(always)]
-        pub const fn set_vddio5sv(&mut self, val: super::vals::Vddio5sv) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_vddio5sv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "V less than sub>DDIO5 less than /sub>ready."]
+        #[doc = "VDDIO5 ready."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio5rdy(&self) -> super::vals::Vddio5rdy {
+        pub const fn vddio5rdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Vddio5rdy::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO5 less than /sub>ready."]
+        #[doc = "VDDIO5 ready."]
         #[inline(always)]
-        pub const fn set_vddio5rdy(&mut self, val: super::vals::Vddio5rdy) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_vddio5rdy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "V less than sub>DDIO5 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO5 I/O voltage range selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio5vrsel(&self) -> super::vals::Vddio5vrsel {
+        pub const fn vddio5vrsel(&self) -> super::vals::Vddiovrsel {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Vddio5vrsel::from_bits(val as u8)
+            super::vals::Vddiovrsel::from_bits(val as u8)
         }
-        #[doc = "V less than sub>DDIO5 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO5 I/O voltage range selection."]
         #[inline(always)]
-        pub const fn set_vddio5vrsel(&mut self, val: super::vals::Vddio5vrsel) {
+        pub const fn set_vddio5vrsel(&mut self, val: super::vals::Vddiovrsel) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
         }
-        #[doc = "V less than sub>DDIO5 less than /sub> I/O voltage range Standby mode."]
+        #[doc = "VDDIO5 I/O voltage range Standby mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio5vrstby(&self) -> super::vals::Vddio5vrstby {
+        pub const fn vddio5vrstby(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
-            super::vals::Vddio5vrstby::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO5 less than /sub> I/O voltage range Standby mode."]
+        #[doc = "VDDIO5 I/O voltage range Standby mode."]
         #[inline(always)]
-        pub const fn set_vddio5vrstby(&mut self, val: super::vals::Vddio5vrstby) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
+        pub const fn set_vddio5vrstby(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
     }
     impl Default for Svmcr2 {
@@ -1228,7 +1009,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Svmcr2 {{ vddio5vmen: {=bool:?}, vddio5sv: {:?}, vddio5rdy: {:?}, vddio5vrsel: {:?}, vddio5vrstby: {:?} }}",
+                "Svmcr2 {{ vddio5vmen: {=bool:?}, vddio5sv: {=bool:?}, vddio5rdy: {=bool:?}, vddio5vrsel: {:?}, vddio5vrstby: {=bool:?} }}",
                 self.vddio5vmen(),
                 self.vddio5sv(),
                 self.vddio5rdy(),
@@ -1242,184 +1023,184 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Svmcr3(pub u32);
     impl Svmcr3 {
-        #[doc = "V less than sub>DDIO2 less than /sub>independent voltage monitor enable."]
+        #[doc = "VDDIO2 independent voltage monitor enable."]
         #[must_use]
         #[inline(always)]
         pub const fn vddio2vmen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDIO2 less than /sub>independent voltage monitor enable."]
+        #[doc = "VDDIO2 independent voltage monitor enable."]
         #[inline(always)]
         pub const fn set_vddio2vmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "V less than sub>DDIO3 less than /sub>independent voltage monitor enable."]
+        #[doc = "VDDIO3 independent voltage monitor enable."]
         #[must_use]
         #[inline(always)]
         pub const fn vddio3vmen(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDIO3 less than /sub>independent voltage monitor enable."]
+        #[doc = "VDDIO3 independent voltage monitor enable."]
         #[inline(always)]
         pub const fn set_vddio3vmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "V less than sub>DD33USB less than /sub>independent USB 33 voltage monitor enable."]
+        #[doc = "VDD33USB independent USB 33 voltage monitor enable."]
         #[must_use]
         #[inline(always)]
         pub const fn usb33vmen(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DD33USB less than /sub>independent USB 33 voltage monitor enable."]
+        #[doc = "VDD33USB independent USB 33 voltage monitor enable."]
         #[inline(always)]
         pub const fn set_usb33vmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "V less than sub>DDA18ADC less than /sub>independent ADC voltage monitor enable."]
+        #[doc = "VDDA18ADC independent ADC voltage monitor enable."]
         #[must_use]
         #[inline(always)]
         pub const fn avmen(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDA18ADC less than /sub>independent ADC voltage monitor enable."]
+        #[doc = "VDDA18ADC independent ADC voltage monitor enable."]
         #[inline(always)]
         pub const fn set_avmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "V less than sub>DDIO2 less than /sub>independent supply valid."]
+        #[doc = "VDDIO2 independent supply valid."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio2sv(&self) -> super::vals::Vddio2sv {
+        pub const fn vddio2sv(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Vddio2sv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO2 less than /sub>independent supply valid."]
+        #[doc = "VDDIO2 independent supply valid."]
         #[inline(always)]
-        pub const fn set_vddio2sv(&mut self, val: super::vals::Vddio2sv) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_vddio2sv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "V less than sub>DDIO3 less than /sub>independent supply valid."]
+        #[doc = "VDDIO3 independent supply valid."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio3sv(&self) -> super::vals::Vddio3sv {
+        pub const fn vddio3sv(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Vddio3sv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO3 less than /sub>independent supply valid."]
+        #[doc = "VDDIO3 independent supply valid."]
         #[inline(always)]
-        pub const fn set_vddio3sv(&mut self, val: super::vals::Vddio3sv) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_vddio3sv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "V less than sub>DD33USB less than /sub>independent supply valid."]
+        #[doc = "VDD33USB independent supply valid."]
         #[must_use]
         #[inline(always)]
-        pub const fn usb33sv(&self) -> super::vals::Usb33sv {
+        pub const fn usb33sv(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Usb33sv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DD33USB less than /sub>independent supply valid."]
+        #[doc = "VDD33USB independent supply valid."]
         #[inline(always)]
-        pub const fn set_usb33sv(&mut self, val: super::vals::Usb33sv) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_usb33sv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "V less than sub>DDA18ADC less than /sub>independent supply valid."]
+        #[doc = "VDDA18ADC independent supply valid."]
         #[must_use]
         #[inline(always)]
-        pub const fn asv(&self) -> super::vals::Asv {
+        pub const fn asv(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Asv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDA18ADC less than /sub>independent supply valid."]
+        #[doc = "VDDA18ADC independent supply valid."]
         #[inline(always)]
-        pub const fn set_asv(&mut self, val: super::vals::Asv) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
+        pub const fn set_asv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "V less than sub>DDIO2 less than /sub>ready."]
+        #[doc = "VDDIO2 ready."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio2rdy(&self) -> super::vals::Vddio2rdy {
+        pub const fn vddio2rdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Vddio2rdy::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO2 less than /sub>ready."]
+        #[doc = "VDDIO2 ready."]
         #[inline(always)]
-        pub const fn set_vddio2rdy(&mut self, val: super::vals::Vddio2rdy) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_vddio2rdy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "V less than sub>DDIO3 less than /sub>ready."]
+        #[doc = "VDDIO3 ready."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio3rdy(&self) -> super::vals::Vddio3rdy {
+        pub const fn vddio3rdy(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Vddio3rdy::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DDIO3 less than /sub>ready."]
+        #[doc = "VDDIO3 ready."]
         #[inline(always)]
-        pub const fn set_vddio3rdy(&mut self, val: super::vals::Vddio3rdy) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
+        pub const fn set_vddio3rdy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "V less than sub>DD33USB less than /sub>ready."]
+        #[doc = "VDD33USB ready."]
         #[must_use]
         #[inline(always)]
-        pub const fn usb33rdy(&self) -> super::vals::Usb33rdy {
+        pub const fn usb33rdy(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Usb33rdy::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "V less than sub>DD33USB less than /sub>ready."]
+        #[doc = "VDD33USB ready."]
         #[inline(always)]
-        pub const fn set_usb33rdy(&mut self, val: super::vals::Usb33rdy) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
+        pub const fn set_usb33rdy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "V less than sub>DDA18ADC less than /sub>ready."]
+        #[doc = "VDDA18ADC ready."]
         #[must_use]
         #[inline(always)]
         pub const fn ardy(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "V less than sub>DDA18ADC less than /sub>ready."]
+        #[doc = "VDDA18ADC ready."]
         #[inline(always)]
         pub const fn set_ardy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "V less than sub>DD less than /sub> I/O voltage range selection."]
+        #[doc = "VDD I/O voltage range selection."]
         #[must_use]
         #[inline(always)]
         pub const fn vddiovrsel(&self) -> super::vals::Vddiovrsel {
             let val = (self.0 >> 24usize) & 0x01;
             super::vals::Vddiovrsel::from_bits(val as u8)
         }
-        #[doc = "V less than sub>DD less than /sub> I/O voltage range selection."]
+        #[doc = "VDD I/O voltage range selection."]
         #[inline(always)]
         pub const fn set_vddiovrsel(&mut self, val: super::vals::Vddiovrsel) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
         }
-        #[doc = "V less than sub>DDIO2 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO2 I/O voltage range selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio2vrsel(&self) -> super::vals::Vddio2vrsel {
+        pub const fn vddio2vrsel(&self) -> super::vals::Vddiovrsel {
             let val = (self.0 >> 25usize) & 0x01;
-            super::vals::Vddio2vrsel::from_bits(val as u8)
+            super::vals::Vddiovrsel::from_bits(val as u8)
         }
-        #[doc = "V less than sub>DDIO2 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO2 I/O voltage range selection."]
         #[inline(always)]
-        pub const fn set_vddio2vrsel(&mut self, val: super::vals::Vddio2vrsel) {
+        pub const fn set_vddio2vrsel(&mut self, val: super::vals::Vddiovrsel) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
-        #[doc = "V less than sub>DDIO3 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO3 I/O voltage range selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddio3vrsel(&self) -> super::vals::Vddio3vrsel {
+        pub const fn vddio3vrsel(&self) -> super::vals::Vddiovrsel {
             let val = (self.0 >> 26usize) & 0x01;
-            super::vals::Vddio3vrsel::from_bits(val as u8)
+            super::vals::Vddiovrsel::from_bits(val as u8)
         }
-        #[doc = "V less than sub>DDIO3 less than /sub> I/O voltage range selection."]
+        #[doc = "VDDIO3 I/O voltage range selection."]
         #[inline(always)]
-        pub const fn set_vddio3vrsel(&mut self, val: super::vals::Vddio3vrsel) {
+        pub const fn set_vddio3vrsel(&mut self, val: super::vals::Vddiovrsel) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val.to_bits() as u32) & 0x01) << 26usize);
         }
     }
@@ -1456,7 +1237,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Svmcr3 {{ vddio2vmen: {=bool:?}, vddio3vmen: {=bool:?}, usb33vmen: {=bool:?}, avmen: {=bool:?}, vddio2sv: {:?}, vddio3sv: {:?}, usb33sv: {:?}, asv: {:?}, vddio2rdy: {:?}, vddio3rdy: {:?}, usb33rdy: {:?}, ardy: {=bool:?}, vddiovrsel: {:?}, vddio2vrsel: {:?}, vddio3vrsel: {:?} }}",
+                "Svmcr3 {{ vddio2vmen: {=bool:?}, vddio3vmen: {=bool:?}, usb33vmen: {=bool:?}, avmen: {=bool:?}, vddio2sv: {=bool:?}, vddio3sv: {=bool:?}, usb33sv: {=bool:?}, asv: {=bool:?}, vddio2rdy: {=bool:?}, vddio3rdy: {=bool:?}, usb33rdy: {=bool:?}, ardy: {=bool:?}, vddiovrsel: {:?}, vddio2vrsel: {:?}, vddio3vrsel: {:?} }}",
                 self.vddio2vmen(),
                 self.vddio3vmen(),
                 self.usb33vmen(),
@@ -1492,26 +1273,26 @@ pub mod regs {
         pub const fn set_vos(&mut self, val: super::vals::Vos) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
         }
-        #[doc = "VOS ready bit for V less than sub>CORE less than /sub> voltage scaling output selection."]
+        #[doc = "VOS ready bit for VCORE voltage scaling output selection."]
         #[must_use]
         #[inline(always)]
         pub const fn vosrdy(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "VOS ready bit for V less than sub>CORE less than /sub> voltage scaling output selection."]
+        #[doc = "VOS ready bit for VCORE voltage scaling output selection."]
         #[inline(always)]
         pub const fn set_vosrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "VOS currently applied for V less than sub>CORE less than /sub> voltage scaling selection."]
+        #[doc = "VOS currently applied for VCORE voltage scaling selection."]
         #[must_use]
         #[inline(always)]
         pub const fn actvos(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "VOS currently applied for V less than sub>CORE less than /sub> voltage scaling selection."]
+        #[doc = "VOS currently applied for VCORE voltage scaling selection."]
         #[inline(always)]
         pub const fn set_actvos(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
@@ -1564,53 +1345,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wkupcr(pub u32);
     impl Wkupcr {
-        #[doc = "Clear wake-up flag for WKUP1 pin."]
+        #[doc = "Clear wake-up pin flag for WKUPn (always read as 0)."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupc1(&self) -> super::vals::Wkupc1 {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Wkupc1::from_bits(val as u8)
+        pub const fn wkupc(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Clear wake-up flag for WKUP1 pin."]
+        #[doc = "Clear wake-up pin flag for WKUPn (always read as 0)."]
         #[inline(always)]
-        pub const fn set_wkupc1(&mut self, val: super::vals::Wkupc1) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Clear wake-up flag for WKUP2 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupc2(&self) -> super::vals::Wkupc2 {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Wkupc2::from_bits(val as u8)
-        }
-        #[doc = "Clear wake-up flag for WKUP2 pin."]
-        #[inline(always)]
-        pub const fn set_wkupc2(&mut self, val: super::vals::Wkupc2) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Clear wake-up flag for WKUP3 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupc3(&self) -> super::vals::Wkupc3 {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Wkupc3::from_bits(val as u8)
-        }
-        #[doc = "Clear wake-up flag for WKUP3 pin."]
-        #[inline(always)]
-        pub const fn set_wkupc3(&mut self, val: super::vals::Wkupc3) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Clear wake-up flag for WKUP4 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupc4(&self) -> super::vals::Wkupc4 {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Wkupc4::from_bits(val as u8)
-        }
-        #[doc = "Clear wake-up flag for WKUP4 pin."]
-        #[inline(always)]
-        pub const fn set_wkupc4(&mut self, val: super::vals::Wkupc4) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_wkupc(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wkupcr {
@@ -1623,10 +1372,10 @@ pub mod regs {
     impl core::fmt::Debug for Wkupcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wkupcr")
-                .field("wkupc1", &self.wkupc1())
-                .field("wkupc2", &self.wkupc2())
-                .field("wkupc3", &self.wkupc3())
-                .field("wkupc4", &self.wkupc4())
+                .field("wkupc[0]", &self.wkupc(0usize))
+                .field("wkupc[1]", &self.wkupc(1usize))
+                .field("wkupc[2]", &self.wkupc(2usize))
+                .field("wkupc[3]", &self.wkupc(3usize))
                 .finish()
         }
     }
@@ -1635,11 +1384,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wkupcr {{ wkupc1: {:?}, wkupc2: {:?}, wkupc3: {:?}, wkupc4: {:?} }}",
-                self.wkupc1(),
-                self.wkupc2(),
-                self.wkupc3(),
-                self.wkupc4()
+                "Wkupcr {{ wkupc[0]: {=bool:?}, wkupc[1]: {=bool:?}, wkupc[2]: {=bool:?}, wkupc[3]: {=bool:?} }}",
+                self.wkupc(0usize),
+                self.wkupc(1usize),
+                self.wkupc(2usize),
+                self.wkupc(3usize)
             )
         }
     }
@@ -1648,149 +1397,53 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wkupepr(pub u32);
     impl Wkupepr {
-        #[doc = "Enable WKUP1 pin."]
+        #[doc = "Enable wake-up pin WKUPn."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupen1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wkupen(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable WKUP1 pin."]
+        #[doc = "Enable wake-up pin WKUPn."]
         #[inline(always)]
-        pub const fn set_wkupen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_wkupen(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Enable WKUP2 pin."]
+        #[doc = "Wake-up pin polarity for WKUPn."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupen2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable WKUP2 pin."]
-        #[inline(always)]
-        pub const fn set_wkupen2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Enable WKUP3 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupen3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable WKUP3 pin."]
-        #[inline(always)]
-        pub const fn set_wkupen3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Enable WKUP4 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupen4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable WKUP4 pin."]
-        #[inline(always)]
-        pub const fn set_wkupen4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Wake-up polarity bit for WKUP1 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupp1(&self) -> super::vals::Wkupp {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn wkupp(&self, n: usize) -> super::vals::Wkupp {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             super::vals::Wkupp::from_bits(val as u8)
         }
-        #[doc = "Wake-up polarity bit for WKUP1 pin."]
+        #[doc = "Wake-up pin polarity for WKUPn."]
         #[inline(always)]
-        pub const fn set_wkupp1(&mut self, val: super::vals::Wkupp) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_wkupp(&mut self, n: usize, val: super::vals::Wkupp) {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
-        #[doc = "Wake-up polarity bit for WKUP2 pin."]
+        #[doc = "Wake-up pin pull configuration for WKUPn."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupp2(&self) -> super::vals::Wkupp {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Wkupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up polarity bit for WKUP2 pin."]
-        #[inline(always)]
-        pub const fn set_wkupp2(&mut self, val: super::vals::Wkupp) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Wake-up polarity bit for WKUP3 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupp3(&self) -> super::vals::Wkupp {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Wkupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up polarity bit for WKUP3 pin."]
-        #[inline(always)]
-        pub const fn set_wkupp3(&mut self, val: super::vals::Wkupp) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Wake-up polarity bit for WKUP4 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupp4(&self) -> super::vals::Wkupp {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Wkupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up polarity bit for WKUP4 pin."]
-        #[inline(always)]
-        pub const fn set_wkupp4(&mut self, val: super::vals::Wkupp) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Wake-up pull configuration for WKUP1 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppupd1(&self) -> super::vals::Wkuppupd {
-            let val = (self.0 >> 16usize) & 0x03;
+        pub const fn wkuppupd(&self, n: usize) -> super::vals::Wkuppupd {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x03;
             super::vals::Wkuppupd::from_bits(val as u8)
         }
-        #[doc = "Wake-up pull configuration for WKUP1 pin."]
+        #[doc = "Wake-up pin pull configuration for WKUPn."]
         #[inline(always)]
-        pub const fn set_wkuppupd1(&mut self, val: super::vals::Wkuppupd) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
-        }
-        #[doc = "Wake-up pull configuration for WKUP2 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppupd2(&self) -> super::vals::Wkuppupd {
-            let val = (self.0 >> 18usize) & 0x03;
-            super::vals::Wkuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pull configuration for WKUP2 pin."]
-        #[inline(always)]
-        pub const fn set_wkuppupd2(&mut self, val: super::vals::Wkuppupd) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-        }
-        #[doc = "Wake-up pull configuration for WKUP3 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppupd3(&self) -> super::vals::Wkuppupd {
-            let val = (self.0 >> 20usize) & 0x03;
-            super::vals::Wkuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pull configuration for WKUP3 pin."]
-        #[inline(always)]
-        pub const fn set_wkuppupd3(&mut self, val: super::vals::Wkuppupd) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-        }
-        #[doc = "Wake-up pull configuration for WKUP4 pin."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkuppupd4(&self) -> super::vals::Wkuppupd {
-            let val = (self.0 >> 22usize) & 0x03;
-            super::vals::Wkuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pull configuration for WKUP4 pin."]
-        #[inline(always)]
-        pub const fn set_wkuppupd4(&mut self, val: super::vals::Wkuppupd) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
+        pub const fn set_wkuppupd(&mut self, n: usize, val: super::vals::Wkuppupd) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 2usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for Wkupepr {
@@ -1803,18 +1456,18 @@ pub mod regs {
     impl core::fmt::Debug for Wkupepr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wkupepr")
-                .field("wkupen1", &self.wkupen1())
-                .field("wkupen2", &self.wkupen2())
-                .field("wkupen3", &self.wkupen3())
-                .field("wkupen4", &self.wkupen4())
-                .field("wkupp1", &self.wkupp1())
-                .field("wkupp2", &self.wkupp2())
-                .field("wkupp3", &self.wkupp3())
-                .field("wkupp4", &self.wkupp4())
-                .field("wkuppupd1", &self.wkuppupd1())
-                .field("wkuppupd2", &self.wkuppupd2())
-                .field("wkuppupd3", &self.wkuppupd3())
-                .field("wkuppupd4", &self.wkuppupd4())
+                .field("wkupen[0]", &self.wkupen(0usize))
+                .field("wkupen[1]", &self.wkupen(1usize))
+                .field("wkupen[2]", &self.wkupen(2usize))
+                .field("wkupen[3]", &self.wkupen(3usize))
+                .field("wkupp[0]", &self.wkupp(0usize))
+                .field("wkupp[1]", &self.wkupp(1usize))
+                .field("wkupp[2]", &self.wkupp(2usize))
+                .field("wkupp[3]", &self.wkupp(3usize))
+                .field("wkuppupd[0]", &self.wkuppupd(0usize))
+                .field("wkuppupd[1]", &self.wkuppupd(1usize))
+                .field("wkuppupd[2]", &self.wkuppupd(2usize))
+                .field("wkuppupd[3]", &self.wkuppupd(3usize))
                 .finish()
         }
     }
@@ -1823,19 +1476,19 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wkupepr {{ wkupen1: {=bool:?}, wkupen2: {=bool:?}, wkupen3: {=bool:?}, wkupen4: {=bool:?}, wkupp1: {:?}, wkupp2: {:?}, wkupp3: {:?}, wkupp4: {:?}, wkuppupd1: {:?}, wkuppupd2: {:?}, wkuppupd3: {:?}, wkuppupd4: {:?} }}",
-                self.wkupen1(),
-                self.wkupen2(),
-                self.wkupen3(),
-                self.wkupen4(),
-                self.wkupp1(),
-                self.wkupp2(),
-                self.wkupp3(),
-                self.wkupp4(),
-                self.wkuppupd1(),
-                self.wkuppupd2(),
-                self.wkuppupd3(),
-                self.wkuppupd4()
+                "Wkupepr {{ wkupen[0]: {=bool:?}, wkupen[1]: {=bool:?}, wkupen[2]: {=bool:?}, wkupen[3]: {=bool:?}, wkupp[0]: {:?}, wkupp[1]: {:?}, wkupp[2]: {:?}, wkupp[3]: {:?}, wkuppupd[0]: {:?}, wkuppupd[1]: {:?}, wkuppupd[2]: {:?}, wkuppupd[3]: {:?} }}",
+                self.wkupen(0usize),
+                self.wkupen(1usize),
+                self.wkupen(2usize),
+                self.wkupen(3usize),
+                self.wkupp(0usize),
+                self.wkupp(1usize),
+                self.wkupp(2usize),
+                self.wkupp(3usize),
+                self.wkuppupd(0usize),
+                self.wkuppupd(1usize),
+                self.wkuppupd(2usize),
+                self.wkuppupd(3usize)
             )
         }
     }
@@ -1844,53 +1497,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wkupsr(pub u32);
     impl Wkupsr {
-        #[doc = "Wake-up flag for WKUP1 pin before enable."]
+        #[doc = "Wake-up pin WKUPn flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupf1(&self) -> super::vals::Wkupf1 {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Wkupf1::from_bits(val as u8)
+        pub const fn wkupf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Wake-up flag for WKUP1 pin before enable."]
+        #[doc = "Wake-up pin WKUPn flag."]
         #[inline(always)]
-        pub const fn set_wkupf1(&mut self, val: super::vals::Wkupf1) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Wake-up flag for WKUP2 pin before enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupf2(&self) -> super::vals::Wkupf2 {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Wkupf2::from_bits(val as u8)
-        }
-        #[doc = "Wake-up flag for WKUP2 pin before enable."]
-        #[inline(always)]
-        pub const fn set_wkupf2(&mut self, val: super::vals::Wkupf2) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Wake-up flag for WKUP3 pin before enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupf3(&self) -> super::vals::Wkupf3 {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Wkupf3::from_bits(val as u8)
-        }
-        #[doc = "Wake-up flag for WKUP3 pin before enable."]
-        #[inline(always)]
-        pub const fn set_wkupf3(&mut self, val: super::vals::Wkupf3) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Wake-up flag for WKUP4 pin before enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wkupf4(&self) -> super::vals::Wkupf4 {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Wkupf4::from_bits(val as u8)
-        }
-        #[doc = "Wake-up flag for WKUP4 pin before enable."]
-        #[inline(always)]
-        pub const fn set_wkupf4(&mut self, val: super::vals::Wkupf4) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_wkupf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wkupsr {
@@ -1903,10 +1524,10 @@ pub mod regs {
     impl core::fmt::Debug for Wkupsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wkupsr")
-                .field("wkupf1", &self.wkupf1())
-                .field("wkupf2", &self.wkupf2())
-                .field("wkupf3", &self.wkupf3())
-                .field("wkupf4", &self.wkupf4())
+                .field("wkupf[0]", &self.wkupf(0usize))
+                .field("wkupf[1]", &self.wkupf(1usize))
+                .field("wkupf[2]", &self.wkupf(2usize))
+                .field("wkupf[3]", &self.wkupf(3usize))
                 .finish()
         }
     }
@@ -1915,80 +1536,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wkupsr {{ wkupf1: {:?}, wkupf2: {:?}, wkupf3: {:?}, wkupf4: {:?} }}",
-                self.wkupf1(),
-                self.wkupf2(),
-                self.wkupf3(),
-                self.wkupf4()
+                "Wkupsr {{ wkupf[0]: {=bool:?}, wkupf[1]: {=bool:?}, wkupf[2]: {=bool:?}, wkupf[3]: {=bool:?} }}",
+                self.wkupf(0usize),
+                self.wkupf(1usize),
+                self.wkupf(2usize),
+                self.wkupf(3usize)
             )
         }
     }
 }
 pub mod vals {
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Asv {
-        #[doc = "V less than sub>DDA18ADC less than /sub> is not present. Logical and electrical isolation is applied to ignore this supply."]
-        NotValid = 0x0,
-        #[doc = "V less than sub>DDA18ADC less than /sub> is valid."]
-        Valid = 0x01,
-    }
-    impl Asv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Asv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Asv {
-        #[inline(always)]
-        fn from(val: u8) -> Asv {
-            Asv::from_bits(val)
-        }
-    }
-    impl From<Asv> for u8 {
-        #[inline(always)]
-        fn from(val: Asv) -> u8 {
-            Asv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cssf {
-        #[doc = "No effect."]
-        NoEffect = 0x0,
-        #[doc = "When written, clear the CPU flags (STOPF, SBF)."]
-        Clear = 0x01,
-    }
-    impl Cssf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cssf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cssf {
-        #[inline(always)]
-        fn from(val: u8) -> Cssf {
-            Cssf::from_bits(val)
-        }
-    }
-    impl From<Cssf> for u8 {
-        #[inline(always)]
-        fn from(val: Cssf) -> u8 {
-            Cssf::to_bits(val)
-        }
-    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -2019,678 +1576,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pdds) -> u8 {
             Pdds::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Popl {
-        #[doc = "No guaranteed minimum low time."]
-        NoMinimum = 0x0,
-        #[doc = "~ 1 ms guaranteed minimum low time (1 x 32 LSI cycles)."]
-        Ms1 = 0x01,
-        #[doc = "~ 2 ms guaranteed minimum low time (2 x 32 LSI cycles)."]
-        Ms2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        #[doc = "~ 31 ms guaranteed minimum low time (31 x 32 LSI cycles)."]
-        Ms31 = 0x1f,
-    }
-    impl Popl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Popl {
-            unsafe { core::mem::transmute(val & 0x1f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Popl {
-        #[inline(always)]
-        fn from(val: u8) -> Popl {
-            Popl::from_bits(val)
-        }
-    }
-    impl From<Popl> for u8 {
-        #[inline(always)]
-        fn from(val: Popl) -> u8 {
-            Popl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv0 {
-        #[doc = "CR1 can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "CR1 can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv0 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv0 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv0 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv0 {
-            Priv0::from_bits(val)
-        }
-    }
-    impl From<Priv0> for u8 {
-        #[inline(always)]
-        fn from(val: Priv0) -> u8 {
-            Priv0::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv1 {
-        #[doc = "CR2 can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "CR2 can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv1 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv1 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv1 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv1 {
-            Priv1::from_bits(val)
-        }
-    }
-    impl From<Priv1> for u8 {
-        #[inline(always)]
-        fn from(val: Priv1) -> u8 {
-            Priv1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv2 {
-        #[doc = "CR3 can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "CR3 can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv2 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv2 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv2 {
-            Priv2::from_bits(val)
-        }
-    }
-    impl From<Priv2> for u8 {
-        #[inline(always)]
-        fn from(val: Priv2) -> u8 {
-            Priv2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv3 {
-        #[doc = "CR4 can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "CR4 can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv3 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv3 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv3 {
-            Priv3::from_bits(val)
-        }
-    }
-    impl From<Priv3> for u8 {
-        #[inline(always)]
-        fn from(val: Priv3) -> u8 {
-            Priv3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv4 {
-        #[doc = "VOSCR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "VOSCR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv4 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv4 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv4 {
-            Priv4::from_bits(val)
-        }
-    }
-    impl From<Priv4> for u8 {
-        #[inline(always)]
-        fn from(val: Priv4) -> u8 {
-            Priv4::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv5 {
-        #[doc = "BDCR1, BDCR2, and DBPCR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "BDCR1, BDCR2, and DBPCR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv5 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv5 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv5 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv5 {
-            Priv5::from_bits(val)
-        }
-    }
-    impl From<Priv5> for u8 {
-        #[inline(always)]
-        fn from(val: Priv5) -> u8 {
-            Priv5::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv6 {
-        #[doc = "CPUCR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "CPUCR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv6 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv6 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv6 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv6 {
-            Priv6::from_bits(val)
-        }
-    }
-    impl From<Priv6> for u8 {
-        #[inline(always)]
-        fn from(val: Priv6) -> u8 {
-            Priv6::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Priv7 {
-        #[doc = "SVMCR1, SVMCR2, and SVMCR3 can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "SVMCR1, SVMCR2, and SVMCR3 can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Priv7 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Priv7 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Priv7 {
-        #[inline(always)]
-        fn from(val: u8) -> Priv7 {
-            Priv7::from_bits(val)
-        }
-    }
-    impl From<Priv7> for u8 {
-        #[inline(always)]
-        fn from(val: Priv7) -> u8 {
-            Priv7::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pvdo {
-        #[doc = "Voltage level on PVD_IN is equal or higher than the internal VREFINT."]
-        AboveOrEqual = 0x0,
-        #[doc = "Voltage level on PVD_IN is lower than the internal VREFINT."]
-        Below = 0x01,
-    }
-    impl Pvdo {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pvdo {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pvdo {
-        #[inline(always)]
-        fn from(val: u8) -> Pvdo {
-            Pvdo::from_bits(val)
-        }
-    }
-    impl From<Pvdo> for u8 {
-        #[inline(always)]
-        fn from(val: Pvdo) -> u8 {
-            Pvdo::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sbf {
-        #[doc = "System has not been in Standby mode."]
-        NotEntered = 0x0,
-        #[doc = "System has been in Standby mode."]
-        Entered = 0x01,
-    }
-    impl Sbf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sbf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sbf {
-        #[inline(always)]
-        fn from(val: u8) -> Sbf {
-            Sbf::from_bits(val)
-        }
-    }
-    impl From<Sbf> for u8 {
-        #[inline(always)]
-        fn from(val: Sbf) -> u8 {
-            Sbf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec0 {
-        #[doc = "CR1 can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "CR1 can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec0 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec0 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec0 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec0 {
-            Sec0::from_bits(val)
-        }
-    }
-    impl From<Sec0> for u8 {
-        #[inline(always)]
-        fn from(val: Sec0) -> u8 {
-            Sec0::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec1 {
-        #[doc = "CR2 can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "CR2 can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec1 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec1 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec1 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec1 {
-            Sec1::from_bits(val)
-        }
-    }
-    impl From<Sec1> for u8 {
-        #[inline(always)]
-        fn from(val: Sec1) -> u8 {
-            Sec1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec2 {
-        #[doc = "CR3 can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "CR3 can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec2 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec2 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec2 {
-            Sec2::from_bits(val)
-        }
-    }
-    impl From<Sec2> for u8 {
-        #[inline(always)]
-        fn from(val: Sec2) -> u8 {
-            Sec2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec3 {
-        #[doc = "CR4 can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "CR4 can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec3 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec3 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec3 {
-            Sec3::from_bits(val)
-        }
-    }
-    impl From<Sec3> for u8 {
-        #[inline(always)]
-        fn from(val: Sec3) -> u8 {
-            Sec3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec4 {
-        #[doc = "VOSCR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "VOSCR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec4 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec4 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec4 {
-            Sec4::from_bits(val)
-        }
-    }
-    impl From<Sec4> for u8 {
-        #[inline(always)]
-        fn from(val: Sec4) -> u8 {
-            Sec4::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec5 {
-        #[doc = "BDCR1, BDCR2, and DBPCR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "BDCR1, BDCR2, and DBPCR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec5 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec5 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec5 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec5 {
-            Sec5::from_bits(val)
-        }
-    }
-    impl From<Sec5> for u8 {
-        #[inline(always)]
-        fn from(val: Sec5) -> u8 {
-            Sec5::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec6 {
-        #[doc = "CPUCR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "CPUCR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec6 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec6 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec6 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec6 {
-            Sec6::from_bits(val)
-        }
-    }
-    impl From<Sec6> for u8 {
-        #[inline(always)]
-        fn from(val: Sec6) -> u8 {
-            Sec6::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec7 {
-        #[doc = "SVMCR1, SVMCR2, and SVMCR3 can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "SVMCR1, SVMCR2, and SVMCR3 can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Sec7 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec7 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec7 {
-        #[inline(always)]
-        fn from(val: u8) -> Sec7 {
-            Sec7::from_bits(val)
-        }
-    }
-    impl From<Sec7> for u8 {
-        #[inline(always)]
-        fn from(val: Sec7) -> u8 {
-            Sec7::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Stopf {
-        #[doc = "System has not been in Stop mode."]
-        NotEntered = 0x0,
-        #[doc = "System has been in Stop mode."]
-        Entered = 0x01,
-    }
-    impl Stopf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Stopf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Stopf {
-        #[inline(always)]
-        fn from(val: u8) -> Stopf {
-            Stopf::from_bits(val)
-        }
-    }
-    impl From<Stopf> for u8 {
-        #[inline(always)]
-        fn from(val: Stopf) -> u8 {
-            Stopf::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2729,266 +1614,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Temph {
-        #[doc = "Temperature below high threshold level."]
-        NotReached = 0x0,
-        #[doc = "Temperature equal or above high threshold level."]
-        Reached = 0x01,
-    }
-    impl Temph {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Temph {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Temph {
-        #[inline(always)]
-        fn from(val: u8) -> Temph {
-            Temph::from_bits(val)
-        }
-    }
-    impl From<Temph> for u8 {
-        #[inline(always)]
-        fn from(val: Temph) -> u8 {
-            Temph::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Templ {
-        #[doc = "Temperature above low threshold level."]
-        NotReached = 0x0,
-        #[doc = "Temperature equal or below low threshold level."]
-        Reached = 0x01,
-    }
-    impl Templ {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Templ {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Templ {
-        #[inline(always)]
-        fn from(val: u8) -> Templ {
-            Templ::from_bits(val)
-        }
-    }
-    impl From<Templ> for u8 {
-        #[inline(always)]
-        fn from(val: Templ) -> u8 {
-            Templ::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Usb33rdy {
-        #[doc = "V less than sub>DD33USB less than /sub> is below the threshold of the USB33 voltage monitor."]
-        NotReady = 0x0,
-        #[doc = "V less than sub>DD33USB less than /sub> is equal or above the threshold of the USB33 voltage monitor."]
-        Ready = 0x01,
-    }
-    impl Usb33rdy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Usb33rdy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Usb33rdy {
-        #[inline(always)]
-        fn from(val: u8) -> Usb33rdy {
-            Usb33rdy::from_bits(val)
-        }
-    }
-    impl From<Usb33rdy> for u8 {
-        #[inline(always)]
-        fn from(val: Usb33rdy) -> u8 {
-            Usb33rdy::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Usb33sv {
-        #[doc = "V less than sub>DD33USB less than /sub> is not present. Logical and electrical isolation is applied to ignore this supply."]
-        NotValid = 0x0,
-        #[doc = "V less than sub>DD33USB less than /sub> is valid."]
-        Valid = 0x01,
-    }
-    impl Usb33sv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Usb33sv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Usb33sv {
-        #[inline(always)]
-        fn from(val: u8) -> Usb33sv {
-            Usb33sv::from_bits(val)
-        }
-    }
-    impl From<Usb33sv> for u8 {
-        #[inline(always)]
-        fn from(val: Usb33sv) -> u8 {
-            Usb33sv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vbath {
-        #[doc = "V less than sub>BAT less than /sub> level below high threshold level."]
-        NotReached = 0x0,
-        #[doc = "V less than sub>BAT less than /sub> level equal or above high threshold level."]
-        Reached = 0x01,
-    }
-    impl Vbath {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vbath {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vbath {
-        #[inline(always)]
-        fn from(val: u8) -> Vbath {
-            Vbath::from_bits(val)
-        }
-    }
-    impl From<Vbath> for u8 {
-        #[inline(always)]
-        fn from(val: Vbath) -> u8 {
-            Vbath::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vbatl {
-        #[doc = "V less than sub>BAT less than /sub> level above low threshold level."]
-        NotReached = 0x0,
-        #[doc = "V less than sub>BAT less than /sub> level equal or below low threshold level."]
-        Reached = 0x01,
-    }
-    impl Vbatl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vbatl {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vbatl {
-        #[inline(always)]
-        fn from(val: u8) -> Vbatl {
-            Vbatl::from_bits(val)
-        }
-    }
-    impl From<Vbatl> for u8 {
-        #[inline(always)]
-        fn from(val: Vbatl) -> u8 {
-            Vbatl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vcoreh {
-        #[doc = "V less than sub>DDCORE less than /sub> level below high threshold level, or monitor disabled."]
-        NotReached = 0x0,
-        #[doc = "V less than sub>DDCORE less than /sub> level equal or above high threshold level."]
-        Reached = 0x01,
-    }
-    impl Vcoreh {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vcoreh {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vcoreh {
-        #[inline(always)]
-        fn from(val: u8) -> Vcoreh {
-            Vcoreh::from_bits(val)
-        }
-    }
-    impl From<Vcoreh> for u8 {
-        #[inline(always)]
-        fn from(val: Vcoreh) -> u8 {
-            Vcoreh::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vcorel {
-        #[doc = "V less than sub>DDCORE less than /sub> level above low threshold level, or monitor disabled."]
-        NotReached = 0x0,
-        #[doc = "V less than sub>DDCORE less than /sub> level equal or below low threshold level."]
-        Reached = 0x01,
-    }
-    impl Vcorel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vcorel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vcorel {
-        #[inline(always)]
-        fn from(val: u8) -> Vcorel {
-            Vcorel::from_bits(val)
-        }
-    }
-    impl From<Vcorel> for u8 {
-        #[inline(always)]
-        fn from(val: Vcorel) -> u8 {
-            Vcorel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vcorells {
-        #[doc = "V less than sub>DDCORE less than /sub> low-voltage threshold 1 selected (VOS low)."]
+        #[doc = "VDDCORE low-voltage threshold 1 selected (VOS low)."]
         Threshold1 = 0x0,
-        #[doc = "V less than sub>DDCORE less than /sub> low-voltage threshold 2 selected (VOS high)."]
+        #[doc = "VDDCORE low-voltage threshold 2 selected (VOS high)."]
         Threshold2 = 0x01,
     }
     impl Vcorells {
@@ -3017,458 +1646,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio2rdy {
-        #[doc = "V less than sub>DDIO2 less than /sub> is below the threshold of the VDDIO2 voltage monitor."]
-        NotReady = 0x0,
-        #[doc = "V less than sub>DDIO2 less than /sub> is equal or above the threshold of the VDDIO2 voltage monitor."]
-        Ready = 0x01,
-    }
-    impl Vddio2rdy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio2rdy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio2rdy {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio2rdy {
-            Vddio2rdy::from_bits(val)
-        }
-    }
-    impl From<Vddio2rdy> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio2rdy) -> u8 {
-            Vddio2rdy::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio2sv {
-        #[doc = "V less than sub>DDIO2 less than /sub> is not present. Logical and electrical isolation is applied to ignore this supply."]
-        NotValid = 0x0,
-        #[doc = "V less than sub>DDIO2 less than /sub> is valid."]
-        Valid = 0x01,
-    }
-    impl Vddio2sv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio2sv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio2sv {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio2sv {
-            Vddio2sv::from_bits(val)
-        }
-    }
-    impl From<Vddio2sv> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio2sv) -> u8 {
-            Vddio2sv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio2vrsel {
-        #[doc = "3v3 voltage range selected. If V less than sub>DDIO2 less than /sub> is in 1v8 range with this setting, I/Os work in degraded mode."]
-        Range3v3 = 0x0,
-        #[doc = "1v8 voltage range selected. HSLV_VDDIO2 option bit must be set to allow 1v8 voltage range operation. Setting this configuration while V less than sub>DDIO2 less than /sub> is in 3v3 range damages the device."]
-        Range1v8 = 0x01,
-    }
-    impl Vddio2vrsel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio2vrsel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio2vrsel {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio2vrsel {
-            Vddio2vrsel::from_bits(val)
-        }
-    }
-    impl From<Vddio2vrsel> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio2vrsel) -> u8 {
-            Vddio2vrsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio3rdy {
-        #[doc = "V less than sub>DDIO3 less than /sub> is below the threshold of the VDDIO3 voltage monitor."]
-        NotReady = 0x0,
-        #[doc = "V less than sub>DDIO3 less than /sub> is equal or above the threshold of the VDDIO3 voltage monitor."]
-        Ready = 0x01,
-    }
-    impl Vddio3rdy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio3rdy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio3rdy {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio3rdy {
-            Vddio3rdy::from_bits(val)
-        }
-    }
-    impl From<Vddio3rdy> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio3rdy) -> u8 {
-            Vddio3rdy::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio3sv {
-        #[doc = "V less than sub>DDIO3 less than /sub> is not present. Logical and electrical isolation is applied to ignore this supply."]
-        NotValid = 0x0,
-        #[doc = "V less than sub>DDIO3 less than /sub> is valid."]
-        Valid = 0x01,
-    }
-    impl Vddio3sv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio3sv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio3sv {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio3sv {
-            Vddio3sv::from_bits(val)
-        }
-    }
-    impl From<Vddio3sv> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio3sv) -> u8 {
-            Vddio3sv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio3vrsel {
-        #[doc = "3v3 voltage range selected. If V less than sub>DDIO3 less than /sub> is in 1v8 range with this setting, I/Os work in degraded mode."]
-        Range3v3 = 0x0,
-        #[doc = "1v8 voltage range selected. HSLV_VDDIO3 option bit must be set to allow 1v8 voltage range operation. Setting this configuration while V less than sub>DDIO3 less than /sub> is in 3v3 range damages the device."]
-        Range1v8 = 0x01,
-    }
-    impl Vddio3vrsel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio3vrsel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio3vrsel {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio3vrsel {
-            Vddio3vrsel::from_bits(val)
-        }
-    }
-    impl From<Vddio3vrsel> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio3vrsel) -> u8 {
-            Vddio3vrsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio4rdy {
-        #[doc = "V less than sub>DDIO4 less than /sub> is below the threshold of the V less than sub>DDIO4 less than /sub> voltage monitor."]
-        NotReady = 0x0,
-        #[doc = "V less than sub>DDIO4 less than /sub> is equal or above the threshold of the V less than sub>DDIO4 less than /sub> voltage monitor."]
-        Ready = 0x01,
-    }
-    impl Vddio4rdy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio4rdy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio4rdy {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio4rdy {
-            Vddio4rdy::from_bits(val)
-        }
-    }
-    impl From<Vddio4rdy> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio4rdy) -> u8 {
-            Vddio4rdy::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio4sv {
-        #[doc = "V less than sub>DDIO4 less than /sub> is not present. Logical and electrical isolation is applied to ignore this supply."]
-        NotValid = 0x0,
-        #[doc = "V less than sub>DDIO4 less than /sub> is valid."]
-        Valid = 0x01,
-    }
-    impl Vddio4sv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio4sv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio4sv {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio4sv {
-            Vddio4sv::from_bits(val)
-        }
-    }
-    impl From<Vddio4sv> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio4sv) -> u8 {
-            Vddio4sv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio4vrsel {
-        #[doc = "3v3 voltage range selected. If V less than sub>DDIO4 less than /sub> is in 1v8 range with this setting, I/Os work in degraded mode."]
-        Range3v3 = 0x0,
-        #[doc = "1v8 voltage range selected. HSLV_VDDIO4 option bit must be set to allow 1v8 voltage range operation. Setting this configuration while V less than sub>DDIO4 less than /sub> is in 3v3 range damages the device."]
-        Range1v8 = 0x01,
-    }
-    impl Vddio4vrsel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio4vrsel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio4vrsel {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio4vrsel {
-            Vddio4vrsel::from_bits(val)
-        }
-    }
-    impl From<Vddio4vrsel> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio4vrsel) -> u8 {
-            Vddio4vrsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio4vrstby {
-        #[doc = "VDDIO4VRSEL not retained in Standby mode."]
-        NotRetained = 0x0,
-        #[doc = "VDDIO4VRSEL retained in Standby mode."]
-        Retained = 0x01,
-    }
-    impl Vddio4vrstby {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio4vrstby {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio4vrstby {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio4vrstby {
-            Vddio4vrstby::from_bits(val)
-        }
-    }
-    impl From<Vddio4vrstby> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio4vrstby) -> u8 {
-            Vddio4vrstby::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio5rdy {
-        #[doc = "V less than sub>DDIO5 less than /sub> is below the threshold of the V less than sub>DDIO5 less than /sub> voltage monitor."]
-        NotReady = 0x0,
-        #[doc = "V less than sub>DDIO5 less than /sub> is equal or above the threshold of the V less than sub>DDIO5 less than /sub> voltage monitor."]
-        Ready = 0x01,
-    }
-    impl Vddio5rdy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio5rdy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio5rdy {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio5rdy {
-            Vddio5rdy::from_bits(val)
-        }
-    }
-    impl From<Vddio5rdy> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio5rdy) -> u8 {
-            Vddio5rdy::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio5sv {
-        #[doc = "V less than sub>DDIO5 less than /sub> is not present. Logical and electrical isolation is applied to ignore this supply."]
-        NotValid = 0x0,
-        #[doc = "V less than sub>DDIO5 less than /sub> is valid."]
-        Valid = 0x01,
-    }
-    impl Vddio5sv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio5sv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio5sv {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio5sv {
-            Vddio5sv::from_bits(val)
-        }
-    }
-    impl From<Vddio5sv> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio5sv) -> u8 {
-            Vddio5sv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio5vrsel {
-        #[doc = "3v3 voltage range selected. If V less than sub>DDIO5 less than /sub> is in 1v8 range with this setting, I/Os work in degraded mode."]
-        Range3v3 = 0x0,
-        #[doc = "1v8 voltage range selected. HSLV_VDDIO5 option bit must be set to allow 1v8 voltage range operation. Setting this configuration while V less than sub>DDIO5 less than /sub> is in 3v3 range damages the device."]
-        Range1v8 = 0x01,
-    }
-    impl Vddio5vrsel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio5vrsel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio5vrsel {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio5vrsel {
-            Vddio5vrsel::from_bits(val)
-        }
-    }
-    impl From<Vddio5vrsel> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio5vrsel) -> u8 {
-            Vddio5vrsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vddio5vrstby {
-        #[doc = "VDDIO5VRSEL not retained in Standby mode."]
-        NotRetained = 0x0,
-        #[doc = "VDDIO5VRSEL retained in Standby mod."]
-        Retained = 0x01,
-    }
-    impl Vddio5vrstby {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vddio5vrstby {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vddio5vrstby {
-        #[inline(always)]
-        fn from(val: u8) -> Vddio5vrstby {
-            Vddio5vrstby::from_bits(val)
-        }
-    }
-    impl From<Vddio5vrstby> for u8 {
-        #[inline(always)]
-        fn from(val: Vddio5vrstby) -> u8 {
-            Vddio5vrstby::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vddiovrsel {
-        #[doc = "3v3 voltage range selected. If V less than sub>DD less than /sub> is in 1v8 range with this setting, I/Os work in degraded mode."]
+        #[doc = "3v3 voltage range selected. If VDD is in 1v8 range with this setting, I/Os work in degraded mode."]
         Range3v3 = 0x0,
-        #[doc = "1v8 voltage range selected. HSLV_VDD option bit must be set to allow 1v8 voltage range operation. Setting this configuration while V less than sub>DD less than /sub> is in 3v3 range damages the device."]
+        #[doc = "1v8 voltage range selected. HSLV_VDD option bit must be set to allow 1v8 voltage range operation. Setting this configuration while VDD is in 3v3 range damages the device."]
         Range1v8 = 0x01,
     }
     impl Vddiovrsel {
@@ -3529,262 +1710,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupc1 {
-        #[doc = "No effect."]
-        NoEffect = 0x0,
-        #[doc = "Writing 1 clears WKUPF1 in WKUPSR."]
-        Clear = 0x01,
-    }
-    impl Wkupc1 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupc1 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupc1 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupc1 {
-            Wkupc1::from_bits(val)
-        }
-    }
-    impl From<Wkupc1> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupc1) -> u8 {
-            Wkupc1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupc2 {
-        #[doc = "No effect."]
-        NoEffect = 0x0,
-        #[doc = "Writing 1 clears WKUPF2 in WKUPSR."]
-        Clear = 0x01,
-    }
-    impl Wkupc2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupc2 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupc2 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupc2 {
-            Wkupc2::from_bits(val)
-        }
-    }
-    impl From<Wkupc2> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupc2) -> u8 {
-            Wkupc2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupc3 {
-        #[doc = "No effect."]
-        NoEffect = 0x0,
-        #[doc = "Writing 1 clears WKUPF3 in WKUPSR."]
-        Clear = 0x01,
-    }
-    impl Wkupc3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupc3 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupc3 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupc3 {
-            Wkupc3::from_bits(val)
-        }
-    }
-    impl From<Wkupc3> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupc3) -> u8 {
-            Wkupc3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupc4 {
-        #[doc = "No effect."]
-        NoEffect = 0x0,
-        #[doc = "Writing 1 clears WKUPF4 in WKUPSR."]
-        Clear = 0x01,
-    }
-    impl Wkupc4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupc4 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupc4 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupc4 {
-            Wkupc4::from_bits(val)
-        }
-    }
-    impl From<Wkupc4> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupc4) -> u8 {
-            Wkupc4::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupf1 {
-        #[doc = "No wake-up event occurred."]
-        NoEvent = 0x0,
-        #[doc = "A wake-up event was received from WKUP1 pin."]
-        Event = 0x01,
-    }
-    impl Wkupf1 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupf1 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupf1 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupf1 {
-            Wkupf1::from_bits(val)
-        }
-    }
-    impl From<Wkupf1> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupf1) -> u8 {
-            Wkupf1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupf2 {
-        #[doc = "No wake-up event occurred."]
-        NoEvent = 0x0,
-        #[doc = "A wake-up event was received from WKUP2 pin."]
-        Event = 0x01,
-    }
-    impl Wkupf2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupf2 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupf2 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupf2 {
-            Wkupf2::from_bits(val)
-        }
-    }
-    impl From<Wkupf2> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupf2) -> u8 {
-            Wkupf2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupf3 {
-        #[doc = "No wake-up event occurred."]
-        NoEvent = 0x0,
-        #[doc = "A wake-up event was received from WKUP3 pin."]
-        Event = 0x01,
-    }
-    impl Wkupf3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupf3 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupf3 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupf3 {
-            Wkupf3::from_bits(val)
-        }
-    }
-    impl From<Wkupf3> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupf3) -> u8 {
-            Wkupf3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupf4 {
-        #[doc = "No wake-up event occurred."]
-        NoEvent = 0x0,
-        #[doc = "A wake-up event was received from WKUP4 pin."]
-        Event = 0x01,
-    }
-    impl Wkupf4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupf4 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupf4 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupf4 {
-            Wkupf4::from_bits(val)
-        }
-    }
-    impl From<Wkupf4> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupf4) -> u8 {
-            Wkupf4::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wkupp {
         #[doc = "Detection on high level (rising edge)."]
         High = 0x0,
@@ -3811,134 +1736,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Wkupp) -> u8 {
             Wkupp::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkuppriv1 {
-        #[doc = "Bits related to WKUP1 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP1 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Wkuppriv1 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkuppriv1 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkuppriv1 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkuppriv1 {
-            Wkuppriv1::from_bits(val)
-        }
-    }
-    impl From<Wkuppriv1> for u8 {
-        #[inline(always)]
-        fn from(val: Wkuppriv1) -> u8 {
-            Wkuppriv1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkuppriv2 {
-        #[doc = "Bits related to WKUP2 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP2 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Wkuppriv2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkuppriv2 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkuppriv2 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkuppriv2 {
-            Wkuppriv2::from_bits(val)
-        }
-    }
-    impl From<Wkuppriv2> for u8 {
-        #[inline(always)]
-        fn from(val: Wkuppriv2) -> u8 {
-            Wkuppriv2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkuppriv3 {
-        #[doc = "Bits related to WKUP3 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP3 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Wkuppriv3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkuppriv3 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkuppriv3 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkuppriv3 {
-            Wkuppriv3::from_bits(val)
-        }
-    }
-    impl From<Wkuppriv3> for u8 {
-        #[inline(always)]
-        fn from(val: Wkuppriv3) -> u8 {
-            Wkuppriv3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkuppriv4 {
-        #[doc = "Bits related to WKUP4 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with privileged or unprivileged access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP4 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with privileged access."]
-        Privileged = 0x01,
-    }
-    impl Wkuppriv4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkuppriv4 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkuppriv4 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkuppriv4 {
-            Wkuppriv4::from_bits(val)
-        }
-    }
-    impl From<Wkuppriv4> for u8 {
-        #[inline(always)]
-        fn from(val: Wkuppriv4) -> u8 {
-            Wkuppriv4::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3974,134 +1771,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Wkuppupd) -> u8 {
             Wkuppupd::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupsec1 {
-        #[doc = "Bits related to WKUP1 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP1 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Wkupsec1 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupsec1 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupsec1 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupsec1 {
-            Wkupsec1::from_bits(val)
-        }
-    }
-    impl From<Wkupsec1> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupsec1) -> u8 {
-            Wkupsec1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupsec2 {
-        #[doc = "Bits related to WKUP2 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP2 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Wkupsec2 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupsec2 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupsec2 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupsec2 {
-            Wkupsec2::from_bits(val)
-        }
-    }
-    impl From<Wkupsec2> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupsec2) -> u8 {
-            Wkupsec2::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupsec3 {
-        #[doc = "Bits related to WKUP3 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP3 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Wkupsec3 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupsec3 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupsec3 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupsec3 {
-            Wkupsec3::from_bits(val)
-        }
-    }
-    impl From<Wkupsec3> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupsec3) -> u8 {
-            Wkupsec3::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupsec4 {
-        #[doc = "Bits related to WKUP4 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written with secure or non-secure access."]
-        Any = 0x0,
-        #[doc = "Bits related to WKUP4 pin in WKUPCR, WKUPSR, and WKUPEPR can be read and written only with secure access."]
-        Secure = 0x01,
-    }
-    impl Wkupsec4 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupsec4 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupsec4 {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupsec4 {
-            Wkupsec4::from_bits(val)
-        }
-    }
-    impl From<Wkupsec4> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupsec4) -> u8 {
-            Wkupsec4::to_bits(val)
         }
     }
 }

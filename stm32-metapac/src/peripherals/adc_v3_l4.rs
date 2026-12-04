@@ -51,9 +51,9 @@ holds the sample times of channels 10*i to 10*i+9."]
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 4usize) as _) }
     }
-    #[doc = "Analog watchdog threshold register. TR\\[1\\]
+    #[doc = "Analog watchdog threshold register. For TR\\[1\\]
 and TR\\[2\\]
-(watchdogs 2 and 3) only use the 8 most significant bits of each threshold."]
+(watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4)."]
     #[inline(always)]
     pub const fn tr(self, n: usize) -> crate::common::Reg<regs::Tr, crate::common::RW> {
         assert!(n < 3usize);
@@ -372,14 +372,14 @@ pub mod regs {
         pub const fn set_dmacfg(&mut self, val: super::vals::Dmacfg) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
-        #[doc = "DFSDM mode configuration"]
+        #[doc = "DFSDM mode configuration (not on STM32WB, and on STM32L41x-L46x only on L451/L452/L462)"]
         #[must_use]
         #[inline(always)]
         pub const fn dfsdmcfg(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "DFSDM mode configuration"]
+        #[doc = "DFSDM mode configuration (not on STM32WB, and on STM32L41x-L46x only on L451/L452/L462)"]
         #[inline(always)]
         pub const fn set_dfsdmcfg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -1578,7 +1578,8 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Smpr(pub u32);
     impl Smpr {
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 18)"]
         #[must_use]
         #[inline(always)]
         pub const fn smp(&self, n: usize) -> super::vals::SampleTime {
@@ -1587,7 +1588,8 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x07;
             super::vals::SampleTime::from_bits(val as u8)
         }
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 18)"]
         #[inline(always)]
         pub const fn set_smp(&mut self, n: usize, val: super::vals::SampleTime) {
             assert!(n < 10usize);
@@ -1595,7 +1597,7 @@ pub mod regs {
             self.0 = (self.0 & !(0x07 << offs)) | (((val.to_bits() as u32) & 0x07) << offs);
         }
         #[doc = "Addition of one clock cycle to the sampling time (SMPR\\[0\\]
-only)"]
+only; only on STM32L49x/L4Ax/L412/L422/L4P5/L4Q5)"]
         #[must_use]
         #[inline(always)]
         pub const fn smpplus(&self) -> super::vals::Smpplus {
@@ -1603,7 +1605,7 @@ only)"]
             super::vals::Smpplus::from_bits(val as u8)
         }
         #[doc = "Addition of one clock cycle to the sampling time (SMPR\\[0\\]
-only)"]
+only; only on STM32L49x/L4Ax/L412/L422/L4P5/L4Q5)"]
         #[inline(always)]
         pub const fn set_smpplus(&mut self, val: super::vals::Smpplus) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);

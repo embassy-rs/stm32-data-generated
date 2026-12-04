@@ -1,6 +1,6 @@
 {
   "block/DAC": {
-    "description": "Digital-to-analog converter",
+    "description": "Digital-to-analog converter (channel 2 and the dual-channel registers are not available on single-channel STM32C55x/C562/C59x/C5A3)",
     "items": [
       {
         "name": "CR",
@@ -368,7 +368,8 @@
         "name": "HFSEL",
         "description": "high frequency interface mode selection",
         "bit_offset": 13,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "HFSEL"
       }
     ]
   },
@@ -480,6 +481,21 @@
           "len": 2,
           "stride": 1
         }
+      }
+    ]
+  },
+  "enum/HFSEL": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "DISABLE",
+        "description": "High frequency interface mode disabled",
+        "value": 0
+      },
+      {
+        "name": "More80Mhz",
+        "description": "High frequency interface mode enabled for 80 MHz <= dac_ker_ck <= 160 MHz",
+        "value": 1
       }
     ]
   },

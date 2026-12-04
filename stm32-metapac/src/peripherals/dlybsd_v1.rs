@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "DLYBSD address block description."]
+#[doc = "Delay block for SDMMC (DLL)"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Dlybsd {
     ptr: *mut u8,
@@ -26,7 +26,7 @@ impl Dlybsd {
     }
     #[doc = "Delay block SDMMC DLL status."]
     #[inline(always)]
-    pub const fn status(self) -> crate::common::Reg<regs::Status, crate::common::RW> {
+    pub const fn status(self) -> crate::common::Reg<regs::Status, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
 }
@@ -36,50 +36,50 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfg(pub u32);
     impl Cfg {
-        #[doc = "DLL enable."]
+        #[doc = "DLL enable, used when configured in lock mode."]
         #[must_use]
         #[inline(always)]
         pub const fn sdmmc_dll_en(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "DLL enable."]
+        #[doc = "DLL enable, used when configured in lock mode."]
         #[inline(always)]
         pub const fn set_sdmmc_dll_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "selection of RX delay."]
+        #[doc = "Selection of RX delay, in 1/32 of the clock period (values >= 32 select 32 taps)."]
         #[must_use]
         #[inline(always)]
         pub const fn sdmmc_rx_tap_sel(&self) -> u8 {
             let val = (self.0 >> 1usize) & 0x3f;
             val as u8
         }
-        #[doc = "selection of RX delay."]
+        #[doc = "Selection of RX delay, in 1/32 of the clock period (values >= 32 select 32 taps)."]
         #[inline(always)]
         pub const fn set_sdmmc_rx_tap_sel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 1usize)) | (((val as u32) & 0x3f) << 1usize);
         }
-        #[doc = "DLL configuration."]
+        #[doc = "DLL bypass enable (0 = lock mode, 1 = pure delay mode)."]
         #[must_use]
         #[inline(always)]
         pub const fn sdmmc_dll_byp_en(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "DLL configuration."]
+        #[doc = "DLL bypass enable (0 = lock mode, 1 = pure delay mode)."]
         #[inline(always)]
         pub const fn set_sdmmc_dll_byp_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Bypass command."]
+        #[doc = "Bypass command, number of delay cells activated on the RX path when SDMMC_DLL_BYP_EN = 1 (value 0 is reserved)."]
         #[must_use]
         #[inline(always)]
         pub const fn sdmmc_dll_byp_cmd(&self) -> u8 {
             let val = (self.0 >> 17usize) & 0x1f;
             val as u8
         }
-        #[doc = "Bypass command."]
+        #[doc = "Bypass command, number of delay cells activated on the RX path when SDMMC_DLL_BYP_EN = 1 (value 0 is reserved)."]
         #[inline(always)]
         pub const fn set_sdmmc_dll_byp_cmd(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 17usize)) | (((val as u32) & 0x1f) << 17usize);

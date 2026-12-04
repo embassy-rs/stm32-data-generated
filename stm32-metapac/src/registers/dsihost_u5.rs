@@ -12,7 +12,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vr"),
                 }),
@@ -287,7 +287,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x74,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Gpsr"),
                 }),
@@ -441,7 +441,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xb0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Psr"),
                 }),
@@ -452,7 +452,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xbc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Isr0"),
                 }),
@@ -463,7 +463,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Isr1"),
                 }),
@@ -496,7 +496,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xd8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Fir0"),
                 }),
@@ -507,7 +507,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xdc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Fir1"),
                 }),
@@ -540,7 +540,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x10c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Lcvcidr"),
                 }),
@@ -551,7 +551,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x110,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Lcccr"),
                 }),
@@ -562,7 +562,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x118,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Lpmccr"),
                 }),
@@ -573,7 +573,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x138,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vmccr"),
                 }),
@@ -584,7 +584,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x13c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vpccr"),
                 }),
@@ -595,7 +595,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x140,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vcccr"),
                 }),
@@ -606,7 +606,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x144,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vnpccr"),
                 }),
@@ -617,7 +617,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x148,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vhsaccr"),
                 }),
@@ -628,7 +628,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vhbpccr"),
                 }),
@@ -639,7 +639,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x150,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vlccr"),
                 }),
@@ -650,7 +650,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x154,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vvsaccr"),
                 }),
@@ -661,7 +661,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x158,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vvbpccr"),
                 }),
@@ -672,7 +672,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x15c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vvfpccr"),
                 }),
@@ -683,7 +683,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x160,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vvaccr"),
                 }),
@@ -694,7 +694,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x168,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Fbsr"),
                 }),
@@ -738,7 +738,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x40c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Wisr"),
                 }),
@@ -749,7 +749,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x410,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Wifcr"),
                 }),
@@ -767,13 +767,24 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "wrpcr",
-                description: Some("DSI Wrapper regulator and PLL control register."),
+                description: Some("DSI Wrapper PLL control register."),
                 array: None,
                 byte_offset: 0x430,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrpcr"),
+                }),
+            },
+            BlockItem {
+                name: "wptr",
+                description: Some("DSI Wrapper PLL tuning register."),
+                array: None,
+                byte_offset: 0x434,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Wptr"),
                 }),
             },
             BlockItem {
@@ -810,47 +821,47 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "dpdl0bcr",
-                description: Some("DSI D-PHY data lane 0 band control register."),
-                array: None,
+                name: "dpdlhsocr",
+                description: Some("DSI D-PHY data lane x HS offset control register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 152 })),
+                byte_offset: 0xc5c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Dpdlhsocr"),
+                }),
+            },
+            BlockItem {
+                name: "dpdllpxocr",
+                description: Some("DSI D-PHY data lane x LPX offset control register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 152 })),
+                byte_offset: 0xc60,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Dpdllpxocr"),
+                }),
+            },
+            BlockItem {
+                name: "dpdlbcr",
+                description: Some("DSI D-PHY data lane x band control register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 152 })),
                 byte_offset: 0xc70,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Dpdl0bcr"),
+                    fieldset: Some("Dpdlbcr"),
                 }),
             },
             BlockItem {
-                name: "dpdl0srcr",
-                description: Some("DSI D-PHY data lane 0 skew rate control register."),
-                array: None,
+                name: "dpdlsrcr",
+                description: Some("DSI D-PHY data lane x skew rate control register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 152 })),
                 byte_offset: 0xca0,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Dpdl0srcr"),
-                }),
-            },
-            BlockItem {
-                name: "dpdl1bcr",
-                description: Some("DSI D-PHY data lane 1 band control register."),
-                array: None,
-                byte_offset: 0xd08,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Dpdl1bcr"),
-                }),
-            },
-            BlockItem {
-                name: "dpdl1srcr",
-                description: Some("DSI D-PHY data lane 1 skew rate control register."),
-                array: None,
-                byte_offset: 0xd38,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Dpdl1srcr"),
+                    fieldset: Some("Dpdlsrcr"),
                 }),
             },
         ],
@@ -979,63 +990,23 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "gsw0tx",
+                    name: "gswtx",
                     description: Some(
-                        "Generic short write zero parameters transmission This bit configures the generic short write packet with zero parameters command transmission type:.",
+                        "Generic short write x parameters transmission (x = 0, 1, 2). Configures the transmission type (0: high-speed, 1: low-power) of generic short write packets with x parameters.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "gsw1tx",
+                    name: "gsrtx",
                     description: Some(
-                        "Generic short write one parameters transmission This bit configures the generic short write packet with one parameters command transmission type:.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gsw2tx",
-                    description: Some(
-                        "Generic short write two parameters transmission This bit configures the generic short write packet with two parameters command transmission type:.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gsr0tx",
-                    description: Some(
-                        "Generic short read zero parameters transmission This bit configures the generic short read packet with zero parameters command transmission type:.",
+                        "Generic short read x parameters transmission (x = 0, 1, 2). Configures the transmission type (0: high-speed, 1: low-power) of generic short read packets with x parameters.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gsr1tx",
-                    description: Some(
-                        "Generic short read one parameters transmission This bit configures the generic short read packet with one parameters command transmission type:.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "gsr2tx",
-                    description: Some(
-                        "Generic short read two parameters transmission This bit configures the generic short read packet with two parameters command transmission type:.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -1061,7 +1032,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsw1tx",
                     description: Some(
-                        "DCS short read one parameter transmission This bit configures the DCS short read packet with one parameter command transmission type:.",
+                        "DCS short write one parameter transmission This bit configures the DCS short write packet with one parameter command transmission type:.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -1165,13 +1136,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "bc",
-                description: Some(
-                    "Band control This field selects the frequency band used by the D-PHY. Others: Reserved.",
-                ),
+                description: Some("Band control. This field selects the frequency band used by the D-PHY."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                 bit_size: 5,
                 array: None,
-                enumm: None,
+                enumm: Some("DphyBand"),
             }],
         },
         FieldSet {
@@ -1181,9 +1150,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "src",
-                description: Some(
-                    "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved.",
-                ),
+                description: Some("Slew rate control This field selects the slew rate for HS-TX speed."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -1191,63 +1158,59 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Dpdl0bcr",
+            name: "Dpdlbcr",
             extends: None,
-            description: Some("DSI D-PHY data lane 0 band control register."),
+            description: Some("DSI D-PHY data lane x band control register."),
             bit_size: 32,
             fields: &[Field {
                 name: "bc",
-                description: Some(
-                    "Band control This field selects the frequency band used by the D-PHY. Others: Reserved.",
-                ),
+                description: Some("Band control. This field selects the frequency band used by the D-PHY."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 5,
                 array: None,
-                enumm: None,
+                enumm: Some("DphyBand"),
             }],
         },
         FieldSet {
-            name: "Dpdl0srcr",
+            name: "Dpdlhsocr",
             extends: None,
-            description: Some("DSI D-PHY data lane 0 skew rate control register."),
+            description: Some("DSI D-PHY data lane x HS offset control register."),
             bit_size: 32,
             fields: &[Field {
-                name: "src",
+                name: "hsprpo",
                 description: Some(
-                    "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved.",
+                    "HS prepare offset. Offset in lane byte clock cycles added to the HS prepare timing; depends on the D-PHY frequency band (0: 100-160 and 240-320 MHz, 1: 80-100, 160-240 and 320-390 MHz, 2: 390-510 MHz).",
                 ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                bit_size: 4,
                 array: None,
                 enumm: None,
             }],
         },
         FieldSet {
-            name: "Dpdl1bcr",
+            name: "Dpdllpxocr",
             extends: None,
-            description: Some("DSI D-PHY data lane 1 band control register."),
+            description: Some("DSI D-PHY data lane x LPX offset control register."),
             bit_size: 32,
             fields: &[Field {
-                name: "bc",
+                name: "lpxo",
                 description: Some(
-                    "Band control This field selects the frequency band used by the D-PHY. Others: Reserved.",
+                    "LPX offset. 4-bit signed (two's complement, -8 to +7) offset in lane byte clock periods added to the band-dependent LPX timing.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 5,
+                bit_size: 4,
                 array: None,
                 enumm: None,
             }],
         },
         FieldSet {
-            name: "Dpdl1srcr",
+            name: "Dpdlsrcr",
             extends: None,
-            description: Some("DSI D-PHY data lane 1 skew rate control register."),
+            description: Some("DSI D-PHY data lane x skew rate control register."),
             bit_size: 32,
             fields: &[Field {
                 name: "src",
-                description: Some(
-                    "Slew rate control This field selects the slew rate for HS-TX speed. Others: Reserved.",
-                ),
+                description: Some("Slew rate control This field selects the slew rate for HS-TX speed."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -1409,203 +1372,21 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "fae0",
+                    name: "fae",
                     description: Some(
-                        "Force acknowledge error 0 Writing one to this bit forces an acknowledge error 0.",
+                        "Force acknowledge error x Writing one to this bit forces an acknowledge error x.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "fae1",
-                    description: Some(
-                        "Force acknowledge error 1 Writing one to this bit forces an acknowledge error 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae2",
-                    description: Some(
-                        "Force acknowledge error 2 Writing one to this bit forces an acknowledge error 2.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae3",
-                    description: Some(
-                        "Force acknowledge error 3 Writing one to this bit forces an acknowledge error 3.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae4",
-                    description: Some(
-                        "Force acknowledge error 4 Writing one to this bit forces an acknowledge error 4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae5",
-                    description: Some(
-                        "Force acknowledge error 5 Writing one to this bit forces an acknowledge error 5.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae6",
-                    description: Some(
-                        "Force acknowledge error 6 Writing one to this bit forces an acknowledge error 6.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae7",
-                    description: Some(
-                        "Force acknowledge error 7 Writing one to this bit forces an acknowledge error 7.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae8",
-                    description: Some(
-                        "Force acknowledge error 8 Writing one to this bit forces an acknowledge error 8.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae9",
-                    description: Some(
-                        "Force acknowledge error 9 Writing one to this bit forces an acknowledge error 9.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae10",
-                    description: Some(
-                        "Force acknowledge error 10 Writing one to this bit forces an acknowledge error 10.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae11",
-                    description: Some(
-                        "Force acknowledge error 11 Writing one to this bit forces an acknowledge error 11.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae12",
-                    description: Some(
-                        "Force acknowledge error 12 Writing one to this bit forces an acknowledge error 12.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae13",
-                    description: Some(
-                        "Force acknowledge error 13 Writing one to this bit forces an acknowledge error 13.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae14",
-                    description: Some(
-                        "Force acknowledge error 14 Writing one to this bit forces an acknowledge error 14.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fae15",
-                    description: Some(
-                        "Force acknowledge error 15 Writing one to this bit forces an acknowledge error 15.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpe0",
-                    description: Some("Force PHY error 0 Writing one to this bit forces a PHY error 0."),
+                    name: "fpe",
+                    description: Some("Force PHY error x Writing one to this bit forces a PHY error x."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpe1",
-                    description: Some("Force PHY error 1 Writing one to this bit forces a PHY error 1."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpe2",
-                    description: Some("Force PHY error 2 Writing one to this bit forces a PHY error 2."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpe3",
-                    description: Some("Force PHY error 3 Writing one to this bit forces a PHY error 3."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpe4",
-                    description: Some("Force PHY error 4 Writing one to this bit forces a PHY error 4."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -1801,40 +1582,14 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("DSI Host generic payload data register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "data1",
-                    description: Some("Payload byte 1 This field indicates the byte 1 of the packet payload."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "data2",
-                    description: Some("Payload byte 2 This field indicates the byte 2 of the packet payload."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "data3",
-                    description: Some("Payload byte 3 This field indicates the byte 3 of the packet payload."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "data4",
-                    description: Some("Payload byte 4 This field indicates the byte 4 of the packet payload."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "data",
+                description: Some("Payload byte x+1 (DATA[0] is the RM's DATA1, the first byte)."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 8,
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Gpsr",
@@ -1989,213 +1744,23 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "ae0ie",
+                    name: "aeie",
                     description: Some(
-                        "Acknowledge error 0 interrupt enable This bit enables the interrupt generation on acknowledge error 0.",
+                        "Acknowledge error x interrupt enable This bit enables the interrupt generation on acknowledge error x.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "ae1ie",
+                    name: "peie",
                     description: Some(
-                        "Acknowledge error 1 interrupt enable This bit enables the interrupt generation on acknowledge error 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae2ie",
-                    description: Some(
-                        "Acknowledge error 2 interrupt enable This bit enables the interrupt generation on acknowledge error 2.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae3ie",
-                    description: Some(
-                        "Acknowledge error 3 interrupt enable This bit enables the interrupt generation on acknowledge error 3.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae4ie",
-                    description: Some(
-                        "Acknowledge error 4 interrupt enable This bit enables the interrupt generation on acknowledge error 4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae5ie",
-                    description: Some(
-                        "Acknowledge error 5 interrupt enable This bit enables the interrupt generation on acknowledge error 5.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae6ie",
-                    description: Some(
-                        "Acknowledge error 6 interrupt enable This bit enables the interrupt generation on acknowledge error 6.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae7ie",
-                    description: Some(
-                        "Acknowledge error 7 interrupt enable This bit enables the interrupt generation on acknowledge error 7.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae8ie",
-                    description: Some(
-                        "Acknowledge error 8 interrupt enable This bit enables the interrupt generation on acknowledge error 8.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae9ie",
-                    description: Some(
-                        "Acknowledge error 9 interrupt enable This bit enables the interrupt generation on acknowledge error 9.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae10ie",
-                    description: Some(
-                        "Acknowledge error 10 interrupt enable This bit enables the interrupt generation on acknowledge error 10.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae11ie",
-                    description: Some(
-                        "Acknowledge error 11 interrupt enable This bit enables the interrupt generation on acknowledge error 11.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae12ie",
-                    description: Some(
-                        "Acknowledge error 12 interrupt enable This bit enables the interrupt generation on acknowledge error 12.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae13ie",
-                    description: Some(
-                        "Acknowledge error 13 interrupt enable This bit enables the interrupt generation on acknowledge error 13.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae14ie",
-                    description: Some(
-                        "Acknowledge error 14 interrupt enable This bit enables the interrupt generation on acknowledge error 14.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae15ie",
-                    description: Some(
-                        "Acknowledge error 15 interrupt enable This bit enables the interrupt generation on acknowledge error 15.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe0ie",
-                    description: Some(
-                        "PHY error 0 interrupt enable This bit enables the interrupt generation on PHY error 0.",
+                        "PHY error x interrupt enable This bit enables the interrupt generation on PHY error x.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe1ie",
-                    description: Some(
-                        "PHY error 1 interrupt enable This bit enables the interrupt generation on PHY error 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe2ie",
-                    description: Some(
-                        "PHY error 2 interrupt enable This bit enables the interrupt generation on PHY error 2.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe3ie",
-                    description: Some(
-                        "PHY error 3 interrupt enable This bit enables the interrupt generation on PHY error 4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe4ie",
-                    description: Some(
-                        "PHY error 4 interrupt enable This bit enables the interrupt generation on PHY error 4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -2355,209 +1920,21 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "ae0",
+                    name: "ae",
                     description: Some(
-                        "Acknowledge error 0 This bit retrieves the SoT error from the acknowledge error report.",
+                        "Acknowledge error x This bit retrieves the SoT error from the acknowledge error report.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "ae1",
-                    description: Some(
-                        "Acknowledge error 1 This bit retrieves the SoT sync error from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae2",
-                    description: Some(
-                        "Acknowledge error 2 This bit retrieves the EoT sync error from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae3",
-                    description: Some(
-                        "Acknowledge error 3 This bit retrieves the escape mode entry command error from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae4",
-                    description: Some(
-                        "Acknowledge error 4 This bit retrieves the LP transmit sync error from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae5",
-                    description: Some(
-                        "Acknowledge error 5 This bit retrieves the peripheral timeout error from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae6",
-                    description: Some(
-                        "Acknowledge error 6 This bit retrieves the false control error from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae7",
-                    description: Some(
-                        "Acknowledge error 7 This bit retrieves the reserved (specific to the device) from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae8",
-                    description: Some(
-                        "Acknowledge error 8 This bit retrieves the ECC error, single-bit (detected and corrected) from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae9",
-                    description: Some(
-                        "Acknowledge error 9 This bit retrieves the ECC error, multi-bit (detected, not corrected) from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae10",
-                    description: Some(
-                        "Acknowledge error 10 This bit retrieves the checksum error (long packet only) from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae11",
-                    description: Some(
-                        "Acknowledge error 11 This bit retrieves the not recognized DSI data type from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae12",
-                    description: Some(
-                        "Acknowledge error 12 This bit retrieves the DSI VC ID Invalid from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae13",
-                    description: Some(
-                        "Acknowledge error 13 This bit retrieves the invalid transmission length from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae14",
-                    description: Some(
-                        "Acknowledge error 14 This bit retrieves the reserved (specific to the device) from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ae15",
-                    description: Some(
-                        "Acknowledge error 15 This bit retrieves the DSI protocol violation from the acknowledge error report.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe0",
-                    description: Some("PHY error 0 This bit indicates the ErrEsc escape entry error from lane 0."),
+                    name: "pe",
+                    description: Some("PHY error x This bit indicates the ErrEsc escape entry error from lane x."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe1",
-                    description: Some(
-                        "PHY error 1 This bit indicates the ErrSyncEsc low-power transmission synchronization error from lane 0.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe2",
-                    description: Some("PHY error 2 This bit indicates the ErrControl error from lane 0."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe3",
-                    description: Some(
-                        "PHY error 3 This bit indicates the LP0 contention error ErrContentionLP0 from lane 0.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pe4",
-                    description: Some(
-                        "PHY error 4 This bit indicates the LP1 contention error ErrContentionLP1 from lane 0.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -2724,7 +2101,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("ColorCoding"),
                 },
                 Field {
                     name: "lpe",
@@ -2762,11 +2139,11 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "colc",
-                    description: Some("Color coding This field configures the DPI color coding. Others: Reserved."),
+                    description: Some("Color coding This field configures the DPI color coding."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("ColorCoding"),
                 },
                 Field {
                     name: "lpe",
@@ -2922,13 +2299,11 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "nl",
-                    description: Some(
-                        "Number of lanes This field configures the number of active data lanes: Others: Reserved.",
-                    ),
+                    description: Some("Number of lanes This field configures the number of active data lanes:"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("NumberOfLanes"),
                 },
                 Field {
                     name: "sw_time",
@@ -3063,23 +2438,23 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pss0",
+                    name: "pss",
                     description: Some(
-                        "PHY stop state lane 0 This bit indicates the status of phystopstate0lane D-PHY signal.",
+                        "PHY stop state lane x This bit indicates the status of phystopstate0lane D-PHY signal.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 3 })),
                     enumm: None,
                 },
                 Field {
-                    name: "uan0",
+                    name: "uan",
                     description: Some(
-                        "ULPS active not lane 1 This bit indicates the status of ulpsactivenot0lane D-PHY signal.",
+                        "ULPS active not lane x This bit indicates the status of ulpsactivenot0lane D-PHY signal.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 3 })),
                     enumm: None,
                 },
                 Field {
@@ -3088,26 +2463,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "RX ULPS escape lane 0 This bit indicates the status of rxulpsesc0lane D-PHY signal.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pss1",
-                    description: Some(
-                        "PHY stop state lane 1 This bit indicates the status of phystopstate1lane D-PHY signal.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "uan1",
-                    description: Some(
-                        "ULPS active not lane 1 This bit indicates the status of ulpsactivenot1lane D-PHY signal.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -3426,13 +2781,11 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "vmt",
-                    description: Some(
-                        "Video mode type This field returns the current video mode transmission type: 1x: Burst mode.",
-                    ),
+                    description: Some("Video mode type This field returns the current video mode transmission type:"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("VideoModeType"),
                 },
                 Field {
                     name: "lpvsae",
@@ -3485,7 +2838,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "lphfe",
+                    name: "lphfpe",
                     description: Some(
                         "Low-power horizontal front-porch enable This bit returns the current state of return to low-power inside the horizontal front-porch (HFP) period when timing allows.",
                     ),
@@ -3524,13 +2877,11 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "vmt",
-                    description: Some(
-                        "Video mode type This field configures the video mode transmission type : 1x: Burst mode.",
-                    ),
+                    description: Some("Video mode type This field configures the video mode transmission type :"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("VideoModeType"),
                 },
                 Field {
                     name: "lpvsae",
@@ -3896,7 +3247,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("ColorMux"),
                 },
                 Field {
                     name: "tesrc",
@@ -4149,19 +3500,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "swdl0",
-                    description: Some("Swap data lane 0 pins This bit swaps the pins on data lane 0."),
+                    name: "swdl",
+                    description: Some("Swap data lane x pins. This bit swaps the pins on data lane x."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "swdl1",
-                    description: Some("Swap data lane 1 pins This bit swaps the pins on clock lane."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -4187,9 +3530,37 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Wptr",
+            extends: None,
+            description: Some("DSI Wrapper PLL tuning register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "cp",
+                    description: Some(
+                        "Charge pump. Controls the PLL charge pump; must be configured according to the PFD frequency range and the LPF value.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: Some("PllChargePump"),
+                },
+                Field {
+                    name: "lpf",
+                    description: Some(
+                        "Loop filter. Controls the PLL loop filter; must be configured according to the PFD frequency range.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: Some("PllLoopFilter"),
+                },
+            ],
+        },
+        FieldSet {
             name: "Wrpcr",
             extends: None,
-            description: Some("DSI Wrapper regulator and PLL control register."),
+            description: Some("DSI Wrapper PLL control register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4230,8 +3601,248 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "bc",
+                    description: Some("Band control. This field selects the VCO frequency band."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("VcoBand"),
+                },
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "ColorCoding",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Rgb565config1",
+                    description: Some("16-bit configuration 1 (RGB565)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rgb565config2",
+                    description: Some("16-bit configuration 2 (RGB565)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Rgb565config3",
+                    description: Some("16-bit configuration 3 (RGB565)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Rgb666config1",
+                    description: Some("18-bit configuration 1 (RGB666)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Rgb666config2",
+                    description: Some("18-bit configuration 2 (RGB666)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Rgb888",
+                    description: Some("24-bit (RGB888)"),
+                    value: 5,
+                },
+            ],
+        },
+        Enum {
+            name: "ColorMux",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Rgb565config1",
+                    description: Some("16-bit configuration 1 (RGB565)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rgb565config2",
+                    description: Some("16-bit configuration 2 (RGB565)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Rgb565config3",
+                    description: Some("16-bit configuration 3 (RGB565)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Rgb666config1",
+                    description: Some("18-bit configuration 1 (RGB666)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Rgb666config2",
+                    description: Some("18-bit configuration 2 (RGB666)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Rgb888",
+                    description: Some("24-bit (RGB888)"),
+                    value: 5,
+                },
+            ],
+        },
+        Enum {
+            name: "DphyBand",
+            description: None,
+            bit_size: 5,
+            variants: &[
+                EnumVariant {
+                    name: "Mhz100to120",
+                    description: Some("100 to 120 MHz"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mhz120to160",
+                    description: Some("120 to 160 MHz"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Mhz160to200",
+                    description: Some("160 to 200 MHz"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mhz200to240",
+                    description: Some("200 to 240 MHz"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Mhz240to320",
+                    description: Some("240 to 320 MHz"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Mhz320to390",
+                    description: Some("320 to 390 MHz"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Mhz390to450",
+                    description: Some("390 to 450 MHz"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Mhz450to510",
+                    description: Some("450 to 510 MHz"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Mhz80to100",
+                    description: Some("80 to 100 MHz"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "NumberOfLanes",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "OneLane",
+                    description: Some("One data lane (lane 0)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "TwoLanes",
+                    description: Some("Two data lanes (lanes 0 and 1)"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "PllChargePump",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Mhz2to4_4and14_1to30_9",
+                    description: Some("PFD 2.0 to 4.4 MHz and 14.1 to 30.9 MHz"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mhz30_9to45_7",
+                    description: Some("PFD 30.9 to 45.7 MHz"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mhz45_7to50",
+                    description: Some("PFD 45.7 to 50 MHz"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Mhz4_4to14_1",
+                    description: Some("PFD 4.4 to 14.1 MHz"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "PllLoopFilter",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Mhz2to4_4",
+                    description: Some("PFD 2.0 to 4.4 MHz"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mhz30_9to50",
+                    description: Some("PFD 30.9 to 50 MHz"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Mhz4_4to30_9",
+                    description: Some("PFD 4.4 to 30.9 MHz"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "VcoBand",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Mhz500to800",
+                    description: Some("500 to 800 MHz"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mhz800to1000",
+                    description: Some("800 to 1000 MHz"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "VideoModeType",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Burst",
+                    description: Some("Burst mode"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "NonBurstSyncEvents",
+                    description: Some("Non-burst with sync events"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "NonBurstSyncPulses",
+                    description: Some("Non-burst with sync pulses"),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

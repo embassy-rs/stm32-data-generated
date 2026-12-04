@@ -170,18 +170,6 @@
         "description": "CRC clock enable",
         "bit_offset": 12,
         "bit_size": 1
-      },
-      {
-        "name": "AESEN",
-        "description": "AES hardware accelerator",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "RNGEN",
-        "description": "Random number generator clock enable",
-        "bit_offset": 18,
-        "bit_size": 1
       }
     ]
   },
@@ -190,13 +178,13 @@
     "fields": [
       {
         "name": "DMA1RST",
-        "description": "DMA1 reset",
+        "description": "DMA1 and DMAMUX reset",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "DMA2RST",
-        "description": "DMA1 reset",
+        "description": "DMA2 and DMAMUX reset",
         "bit_offset": 1,
         "bit_size": 1
       },
@@ -210,18 +198,6 @@
         "name": "CRCRST",
         "description": "CRC reset",
         "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "AESRST",
-        "description": "AES hardware accelerator reset",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "RNGRST",
-        "description": "Random number generator reset",
-        "bit_offset": 18,
         "bit_size": 1
       }
     ]
@@ -258,30 +234,12 @@
         "description": "CRC clock enable during Sleep mode",
         "bit_offset": 12,
         "bit_size": 1
-      },
-      {
-        "name": "AESSMEN",
-        "description": "AES hardware accelerator clock enable during Sleep mode",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "RNGSMEN",
-        "description": "Random number generator clock enable during Sleep mode",
-        "bit_offset": 18,
-        "bit_size": 1
       }
     ]
   },
   "fieldset/APBENR1": {
     "description": "APB peripheral clock enable register 1",
     "fields": [
-      {
-        "name": "TIM2EN",
-        "description": "TIM2 timer clock enable",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
       {
         "name": "TIM3EN",
         "description": "TIM3 timer clock enable",
@@ -307,20 +265,14 @@
         "bit_size": 1
       },
       {
-        "name": "LPUART2EN",
-        "description": "LPUART2 clock enable",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
         "name": "USART5EN",
-        "description": "USART5EN",
+        "description": "USART5 clock enable",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "USART6EN",
-        "description": "USART6EN",
+        "description": "USART6 clock enable",
         "bit_offset": 9,
         "bit_size": 1
       },
@@ -337,14 +289,8 @@
         "bit_size": 1
       },
       {
-        "name": "FDCANEN",
-        "description": "USBEN",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
         "name": "USBEN",
-        "description": "USBEN",
+        "description": "USB clock enable",
         "bit_offset": 13,
         "bit_size": 1
       },
@@ -358,12 +304,6 @@
         "name": "SPI3EN",
         "description": "SPI3 clock enable",
         "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "CRSEN",
-        "description": "CRSEN",
-        "bit_offset": 16,
         "bit_size": 1
       },
       {
@@ -385,12 +325,6 @@
         "bit_size": 1
       },
       {
-        "name": "LPUART1EN",
-        "description": "LPUART1 clock enable",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
         "name": "I2C1EN",
         "description": "I2C1 clock enable",
         "bit_offset": 21,
@@ -409,24 +343,6 @@
         "bit_size": 1
       },
       {
-        "name": "CECEN",
-        "description": "HDMI CEC clock enable",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "UCPD1EN",
-        "description": "UCPD1 clock enable",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "UCPD2EN",
-        "description": "UCPD2 clock enable",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
         "name": "DBGEN",
         "description": "Debug support clock enable",
         "bit_offset": 27,
@@ -437,24 +353,6 @@
         "description": "Power interface clock enable",
         "bit_offset": 28,
         "bit_size": 1
-      },
-      {
-        "name": "DAC1EN",
-        "description": "DAC1 interface clock enable",
-        "bit_offset": 29,
-        "bit_size": 1
-      },
-      {
-        "name": "LPTIM2EN",
-        "description": "LPTIM2 clock enable",
-        "bit_offset": 30,
-        "bit_size": 1
-      },
-      {
-        "name": "LPTIM1EN",
-        "description": "LPTIM1 clock enable",
-        "bit_offset": 31,
-        "bit_size": 1
       }
     ]
   },
@@ -463,7 +361,7 @@
     "fields": [
       {
         "name": "SYSCFGEN",
-        "description": "SYSCFG, COMP and VREFBUF clock enable",
+        "description": "SYSCFG clock enable",
         "bit_offset": 0,
         "bit_size": 1
       },
@@ -505,7 +403,7 @@
       },
       {
         "name": "TIM17EN",
-        "description": "TIM16 timer clock enable",
+        "description": "TIM17 timer clock enable",
         "bit_offset": 18,
         "bit_size": 1
       },
@@ -520,12 +418,6 @@
   "fieldset/APBRSTR1": {
     "description": "APB peripheral reset register 1",
     "fields": [
-      {
-        "name": "TIM2RST",
-        "description": "TIM2 timer reset",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
       {
         "name": "TIM3RST",
         "description": "TIM3 timer reset",
@@ -551,32 +443,20 @@
         "bit_size": 1
       },
       {
-        "name": "LPUART2RST",
-        "description": "LPUART2RST",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
         "name": "USART5RST",
-        "description": "USART5RST",
+        "description": "USART5 reset",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "USART6RST",
-        "description": "USART6RST",
+        "description": "USART6 reset",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
-        "name": "FDCANRST",
-        "description": "FDCANRST",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
         "name": "USBRST",
-        "description": "USBRST",
+        "description": "USB reset",
         "bit_offset": 13,
         "bit_size": 1
       },
@@ -590,12 +470,6 @@
         "name": "SPI3RST",
         "description": "SPI3 reset",
         "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "CRSRST",
-        "description": "CRSRST",
-        "bit_offset": 16,
         "bit_size": 1
       },
       {
@@ -617,12 +491,6 @@
         "bit_size": 1
       },
       {
-        "name": "LPUART1RST",
-        "description": "LPUART1 reset",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
         "name": "I2C1RST",
         "description": "I2C1 reset",
         "bit_offset": 21,
@@ -636,26 +504,8 @@
       },
       {
         "name": "I2C3RST",
-        "description": "I2C3RST reset",
+        "description": "I2C3 reset",
         "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "CECRST",
-        "description": "HDMI CEC reset",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "UCPD1RST",
-        "description": "UCPD1 reset",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "UCPD2RST",
-        "description": "UCPD2 reset",
-        "bit_offset": 26,
         "bit_size": 1
       },
       {
@@ -669,24 +519,6 @@
         "description": "Power interface reset",
         "bit_offset": 28,
         "bit_size": 1
-      },
-      {
-        "name": "DAC1RST",
-        "description": "DAC1 interface reset",
-        "bit_offset": 29,
-        "bit_size": 1
-      },
-      {
-        "name": "LPTIM2RST",
-        "description": "Low Power Timer 2 reset",
-        "bit_offset": 30,
-        "bit_size": 1
-      },
-      {
-        "name": "LPTIM1RST",
-        "description": "Low Power Timer 1 reset",
-        "bit_offset": 31,
-        "bit_size": 1
       }
     ]
   },
@@ -695,7 +527,7 @@
     "fields": [
       {
         "name": "SYSCFGRST",
-        "description": "SYSCFG, COMP and VREFBUF reset",
+        "description": "SYSCFG reset",
         "bit_offset": 0,
         "bit_size": 1
       },
@@ -753,12 +585,6 @@
     "description": "APB peripheral clock enable in Sleep mode register 1",
     "fields": [
       {
-        "name": "TIM2SMEN",
-        "description": "TIM2 timer clock enable during Sleep mode",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
         "name": "TIM3SMEN",
         "description": "TIM3 timer clock enable during Sleep mode",
         "bit_offset": 1,
@@ -783,20 +609,14 @@
         "bit_size": 1
       },
       {
-        "name": "LPUART2SMEN",
-        "description": "LPUART2 clock enable",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
         "name": "USART5SMEN",
-        "description": "USART5 clock enable",
+        "description": "USART5 clock enable during Sleep mode",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "USART6SMEN",
-        "description": "USART6 clock enable",
+        "description": "USART6 clock enable during Sleep mode",
         "bit_offset": 9,
         "bit_size": 1
       },
@@ -810,12 +630,6 @@
         "name": "WWDGSMEN",
         "description": "WWDG clock enable during Sleep mode",
         "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "FDCANSMEN",
-        "description": "FDCAN clock enable during Sleep mode",
-        "bit_offset": 12,
         "bit_size": 1
       },
       {
@@ -837,12 +651,6 @@
         "bit_size": 1
       },
       {
-        "name": "CRSSSMEN",
-        "description": "CRSS clock enable during Sleep mode",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
         "name": "USART2SMEN",
         "description": "USART2 clock enable during Sleep mode",
         "bit_offset": 17,
@@ -858,12 +666,6 @@
         "name": "USART4SMEN",
         "description": "USART4 clock enable during Sleep mode",
         "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "LPUART1SMEN",
-        "description": "LPUART1 clock enable during Sleep mode",
-        "bit_offset": 20,
         "bit_size": 1
       },
       {
@@ -885,24 +687,6 @@
         "bit_size": 1
       },
       {
-        "name": "CECSMEN",
-        "description": "HDMI CEC clock enable during Sleep mode",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "UCPD1SMEN",
-        "description": "UCPD1 clock enable during Sleep mode",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "UCPD2SMEN",
-        "description": "UCPD2 clock enable during Sleep mode",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
         "name": "DBGSMEN",
         "description": "Debug support clock enable during Sleep mode",
         "bit_offset": 27,
@@ -913,24 +697,6 @@
         "description": "Power interface clock enable during Sleep mode",
         "bit_offset": 28,
         "bit_size": 1
-      },
-      {
-        "name": "DAC1SMEN",
-        "description": "DAC1 interface clock enable during Sleep mode",
-        "bit_offset": 29,
-        "bit_size": 1
-      },
-      {
-        "name": "LPTIM2SMEN",
-        "description": "Low Power Timer 2 clock enable during Sleep mode",
-        "bit_offset": 30,
-        "bit_size": 1
-      },
-      {
-        "name": "LPTIM1SMEN",
-        "description": "Low Power Timer 1 clock enable during Sleep mode",
-        "bit_offset": 31,
-        "bit_size": 1
       }
     ]
   },
@@ -939,7 +705,7 @@
     "fields": [
       {
         "name": "SYSCFGSMEN",
-        "description": "SYSCFG, COMP and VREFBUF clock enable during Sleep mode",
+        "description": "SYSCFG clock enable during Sleep and Stop modes",
         "bit_offset": 0,
         "bit_size": 1
       },
@@ -981,7 +747,7 @@
       },
       {
         "name": "TIM17SMEN",
-        "description": "TIM16 timer clock enable during Sleep mode",
+        "description": "TIM17 timer clock enable during Sleep mode",
         "bit_offset": 18,
         "bit_size": 1
       },
@@ -1091,81 +857,32 @@
         "enum": "USARTSEL"
       },
       {
-        "name": "CECSEL",
-        "description": "HDMI CEC clock source selection",
-        "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "CECSEL"
-      },
-      {
-        "name": "LPUART2SEL",
-        "description": "LPUART2 clock source selection",
-        "bit_offset": 8,
-        "bit_size": 2,
-        "enum": "LPUART2SEL"
-      },
-      {
-        "name": "LPUART1SEL",
-        "description": "LPUART1 clock source selection",
-        "bit_offset": 10,
-        "bit_size": 2,
-        "enum": "LPUART1SEL"
-      },
-      {
         "name": "I2C1SEL",
         "description": "I2C1 clock source selection",
         "bit_offset": 12,
         "bit_size": 2,
-        "enum": "I2C1SEL"
+        "enum": "I2CSEL"
       },
       {
         "name": "I2C2I2S1SEL",
-        "description": "I2C2 or I2S1 clock source selection",
+        "description": "I2C2/I2S1 clock source selection. Selects the I2C2 clock on STM32G0B0, and the I2S1 clock on the other devices (see the variant descriptions for the per-device meaning)",
         "bit_offset": 14,
         "bit_size": 2,
         "enum": "I2C2I2S1SEL"
-      },
-      {
-        "name": "LPTIM1SEL",
-        "description": "LPTIM1 clock source selection",
-        "bit_offset": 18,
-        "bit_size": 2,
-        "enum": "LPTIM1SEL"
-      },
-      {
-        "name": "LPTIM2SEL",
-        "description": "LPTIM2 clock source selection",
-        "bit_offset": 20,
-        "bit_size": 2,
-        "enum": "LPTIM2SEL"
       },
       {
         "name": "TIM1SEL",
         "description": "TIM1 clock source selection",
         "bit_offset": 22,
         "bit_size": 1,
-        "enum": "TIM1SEL"
+        "enum": "TIMSEL"
       },
       {
         "name": "TIM15SEL",
         "description": "TIM15 clock source selection",
         "bit_offset": 24,
         "bit_size": 1,
-        "enum": "TIM15SEL"
-      },
-      {
-        "name": "RNGSEL",
-        "description": "RNG clock source selection",
-        "bit_offset": 26,
-        "bit_size": 2,
-        "enum": "RNGSEL"
-      },
-      {
-        "name": "RNGDIV",
-        "description": "Division factor of RNG clock divider",
-        "bit_offset": 28,
-        "bit_size": 2,
-        "enum": "RNGDIV"
+        "enum": "TIMSEL"
       },
       {
         "name": "ADCSEL",
@@ -1181,28 +898,21 @@
     "fields": [
       {
         "name": "I2S1SEL",
-        "description": "I2S1SEL",
+        "description": "I2S1 clock source selection",
         "bit_offset": 0,
         "bit_size": 2,
         "enum": "I2S1SEL"
       },
       {
         "name": "I2S2SEL",
-        "description": "I2S2SEL",
+        "description": "I2S2 clock source selection",
         "bit_offset": 2,
         "bit_size": 2,
         "enum": "I2S2SEL"
       },
       {
-        "name": "FDCANSEL",
-        "description": "FDCANSEL",
-        "bit_offset": 8,
-        "bit_size": 2,
-        "enum": "FDCANSEL"
-      },
-      {
         "name": "USBSEL",
-        "description": "USBSEL",
+        "description": "USB clock source selection",
         "bit_offset": 12,
         "bit_size": 2,
         "enum": "USBSEL"
@@ -1242,21 +952,21 @@
       },
       {
         "name": "MCO2SEL",
-        "description": "MCO2SEL",
+        "description": "Microcontroller clock output 2 clock selector",
         "bit_offset": 16,
         "bit_size": 4,
         "enum": "MCOSEL"
       },
       {
         "name": "MCO2PRE",
-        "description": "MCO2PRE",
+        "description": "Microcontroller clock output 2 prescaler",
         "bit_offset": 20,
         "bit_size": 4,
         "enum": "MCOPRE"
       },
       {
         "name": "MCO1SEL",
-        "description": "Microcontroller clock output",
+        "description": "Microcontroller clock output clock selector",
         "bit_offset": 24,
         "bit_size": 4,
         "enum": "MCOSEL"
@@ -1298,7 +1008,7 @@
         "bit_size": 1
       },
       {
-        "name": "PLLSYSRDYC",
+        "name": "PLLRDYC",
         "description": "PLL ready interrupt clear",
         "bit_offset": 5,
         "bit_size": 1
@@ -1345,7 +1055,7 @@
         "bit_size": 1
       },
       {
-        "name": "PLLSYSRDYIE",
+        "name": "PLLRDYIE",
         "description": "PLL ready interrupt enable",
         "bit_offset": 5,
         "bit_size": 1
@@ -1380,7 +1090,7 @@
         "bit_size": 1
       },
       {
-        "name": "PLLSYSRDYF",
+        "name": "PLLRDYF",
         "description": "PLL ready interrupt flag",
         "bit_offset": 5,
         "bit_size": 1
@@ -1500,7 +1210,7 @@
       },
       {
         "name": "PWRRSTF",
-        "description": "BOR or POR/PDR flag",
+        "description": "POR/PDR flag",
         "bit_offset": 27,
         "bit_size": 1
       },
@@ -1558,6 +1268,12 @@
         "bit_size": 1
       },
       {
+        "name": "GPIOEEN",
+        "description": "I/O port E clock enable",
+        "bit_offset": 4,
+        "bit_size": 1
+      },
+      {
         "name": "GPIOFEN",
         "description": "I/O port F clock enable",
         "bit_offset": 5,
@@ -1593,6 +1309,12 @@
         "bit_size": 1
       },
       {
+        "name": "GPIOERST",
+        "description": "I/O port E reset",
+        "bit_offset": 4,
+        "bit_size": 1
+      },
+      {
         "name": "GPIOFRST",
         "description": "I/O port F reset",
         "bit_offset": 5,
@@ -1625,6 +1347,12 @@
         "name": "GPIODSMEN",
         "description": "I/O port D clock enable during Sleep mode",
         "bit_offset": 3,
+        "bit_size": 1
+      },
+      {
+        "name": "GPIOESMEN",
+        "description": "I/O port E clock enable during Sleep mode",
+        "bit_offset": 4,
         "bit_size": 1
       },
       {
@@ -1737,41 +1465,6 @@
       }
     ]
   },
-  "enum/CECSEL": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "HSI_DIV_488",
-        "description": "HSI divided by 488 used as CEC clock",
-        "value": 0
-      },
-      {
-        "name": "LSE",
-        "description": "LSE used as CEC clock",
-        "value": 1
-      }
-    ]
-  },
-  "enum/FDCANSEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK used as FDCAN clock source",
-        "value": 0
-      },
-      {
-        "name": "PLL1_Q",
-        "description": "PLLQCLK used as FDCAN clock source",
-        "value": 1
-      },
-      {
-        "name": "HSE",
-        "description": "HSE used as FDCAN clock source",
-        "value": 2
-      }
-    ]
-  },
   "enum/HPRE": {
     "bit_size": 4,
     "variants": [
@@ -1867,7 +1560,32 @@
       }
     ]
   },
-  "enum/I2C1SEL": {
+  "enum/I2C2I2S1SEL": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "PCLK1",
+        "description": "PCLK used as I2C2 clock (STM32G0B0). On the other devices: SYSCLK used as I2S1 clock",
+        "value": 0
+      },
+      {
+        "name": "SYS",
+        "description": "SYSCLK used as I2C2 clock (STM32G0B0). On the other devices: PLLPCLK used as I2S1 clock",
+        "value": 1
+      },
+      {
+        "name": "HSI",
+        "description": "HSI16 used as I2C2 clock (STM32G0B0) or I2S1 clock (other devices)",
+        "value": 2
+      },
+      {
+        "name": "I2S_CKIN",
+        "description": "External I2S_CKIN used as I2S1 clock (not on STM32G0B0, reserved there)",
+        "value": 3
+      }
+    ]
+  },
+  "enum/I2CSEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -1884,31 +1602,6 @@
         "name": "HSI",
         "description": "HSI used as I2C1 clock source",
         "value": 2
-      }
-    ]
-  },
-  "enum/I2C2I2S1SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK used as I2C2/I2S2 clock source",
-        "value": 0
-      },
-      {
-        "name": "SYS",
-        "description": "SYSCLK used as I2C2/I2S2 clock source",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI used as I2C2/I2S2 clock source",
-        "value": 2
-      },
-      {
-        "name": "I2S_CKIN",
-        "description": "External clock used as I2C2/I2S2 clock source",
-        "value": 3
       }
     ]
   },
@@ -1958,106 +1651,6 @@
       {
         "name": "I2S_CKIN",
         "description": "External clock used as I2S2 clock source",
-        "value": 3
-      }
-    ]
-  },
-  "enum/LPTIM1SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK used as LPTIM1 clock source",
-        "value": 0
-      },
-      {
-        "name": "LSI",
-        "description": "LSI used as LPTIM1 clock source",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI used as LPTIM1 clock source",
-        "value": 2
-      },
-      {
-        "name": "LSE",
-        "description": "LSE used as LPTIM1 clock source",
-        "value": 3
-      }
-    ]
-  },
-  "enum/LPTIM2SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK used as LPTIM2 clock source",
-        "value": 0
-      },
-      {
-        "name": "LSI",
-        "description": "LSI used as LPTIM2 clock source",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI used as LPTIM2 clock source",
-        "value": 2
-      },
-      {
-        "name": "LSE",
-        "description": "LSE used as LPTIM2 clock source",
-        "value": 3
-      }
-    ]
-  },
-  "enum/LPUART1SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK used as LPUART1 clock source",
-        "value": 0
-      },
-      {
-        "name": "SYS",
-        "description": "SYSCLK used as LPUART1 clock source",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI used as LPUART1 clock source",
-        "value": 2
-      },
-      {
-        "name": "LSE",
-        "description": "LSE used as LPUART1 clock source",
-        "value": 3
-      }
-    ]
-  },
-  "enum/LPUART2SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK used as LPUART2 clock source",
-        "value": 0
-      },
-      {
-        "name": "SYS",
-        "description": "SYSCLK used as LPUART2 clock source",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI used as LPUART2 clock source",
-        "value": 2
-      },
-      {
-        "name": "LSE",
-        "description": "LSE used as LPUART2 clock source",
         "value": 3
       }
     ]
@@ -2171,7 +1764,7 @@
         "value": 4
       },
       {
-        "name": "PLLRCLK",
+        "name": "PLL1_R",
         "description": "PLLRCLK selected as MCO source",
         "value": 5
       },
@@ -2196,7 +1789,7 @@
         "value": 9
       },
       {
-        "name": "RTCCLK",
+        "name": "RTC",
         "description": "RTCCLK selected as MCO source",
         "value": 10
       },
@@ -2810,56 +2403,6 @@
       }
     ]
   },
-  "enum/RNGDIV": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "Div1",
-        "description": "RNG clock is not divided",
-        "value": 0
-      },
-      {
-        "name": "Div2",
-        "description": "RNG clock is divided by 2",
-        "value": 1
-      },
-      {
-        "name": "Div4",
-        "description": "RNG clock is divided by 4",
-        "value": 2
-      },
-      {
-        "name": "Div8",
-        "description": "RNG clock is divided by 8",
-        "value": 3
-      }
-    ]
-  },
-  "enum/RNGSEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "DISABLE",
-        "description": "No clock used as RNG clock source",
-        "value": 0
-      },
-      {
-        "name": "HSI_DIV_8",
-        "description": "HSI divided by 8 used as RNG clock source",
-        "value": 1
-      },
-      {
-        "name": "SYS",
-        "description": "SYSCLK used as RNG clock source",
-        "value": 2
-      },
-      {
-        "name": "PLL1_Q",
-        "description": "PLLQCLK used as RNG clock source",
-        "value": 3
-      }
-    ]
-  },
   "enum/RTCSEL": {
     "bit_size": 2,
     "variants": [
@@ -2915,22 +2458,7 @@
       }
     ]
   },
-  "enum/TIM15SEL": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "PCLK1_TIM",
-        "description": "TIMPCLK used as TIM15 clock source",
-        "value": 0
-      },
-      {
-        "name": "PLL1_Q",
-        "description": "PLLQCLK used as TIM15 clock source",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TIM1SEL": {
+  "enum/TIMSEL": {
     "bit_size": 1,
     "variants": [
       {

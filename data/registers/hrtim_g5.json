@@ -112,12 +112,14 @@
         "name": "ODISR",
         "description": "High Resolution Timer: Output Disable Register",
         "byte_offset": 1816,
+        "access": "Write",
         "fieldset": "HRTIM_ODISR"
       },
       {
         "name": "ODSR",
         "description": "High Resolution Timer: Output Disable Status Register",
         "byte_offset": 1820,
+        "access": "Read",
         "fieldset": "HRTIM_ODSR"
       },
       {
@@ -188,7 +190,7 @@
       },
       {
         "name": "DLLCR",
-        "description": "High Resolution Timer: DLL Control Register",
+        "description": "High Resolution Timer: DLL Control Register (not available on STM32H7P)",
         "byte_offset": 1868,
         "fieldset": "HRTIM_DLLCR"
       },
@@ -214,8 +216,14 @@
         "name": "BDTUPR",
         "description": "High Resolution Timer: Burst DMA Timer X update Register",
         "array": {
-          "len": 5,
-          "stride": 4
+          "offsets": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            24
+          ]
         },
         "byte_offset": 1884,
         "fieldset": "HRTIM_BDTUPR"
@@ -226,12 +234,6 @@
         "byte_offset": 1904,
         "access": "Write",
         "fieldset": "HRTIM_BDMADR"
-      },
-      {
-        "name": "BDTFUPR",
-        "description": "High Resolution Timer: Burst DMA Timer F update Register",
-        "byte_offset": 1908,
-        "fieldset": "HRTIM_BDTFUPR"
       },
       {
         "name": "ADCER",
@@ -376,7 +378,12 @@
       },
       {
         "name": "CMPC",
-        "description": "Timer X Compare X Compound Register",
+        "description": "Timer X Compare 1 Compound Register",
+        "array": {
+          "offsets": [
+            0
+          ]
+        },
         "byte_offset": 32,
         "fieldset": "TIMXCMPC"
       },
@@ -508,394 +515,326 @@
     ]
   },
   "fieldset/HRTIM_ADC1R": {
-    "description": "High Resolution Timer: ADC Trigger 1 Register",
+    "description": "High Resolution Timer: ADC Trigger 1 and 3 Register",
     "fields": [
       {
-        "name": "ADC1MC1",
-        "description": "ADC trigger 1 on master compare 1.",
+        "name": "ADCMC",
+        "description": "ADC trigger 1/3 on master compare X",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC1MC2",
-        "description": "ADC trigger 1 on master compare 2.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC1MC3",
-        "description": "ADC trigger 1 on master compare 3.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC1MC4",
-        "description": "ADC trigger 1 on master compare 4.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "ADCMPER",
-        "description": "ADC trigger 1 on master period.",
+        "description": "ADC trigger 1/3 on master period",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
-        "name": "ADC1EEV1",
-        "description": "ADC trigger 1 on external event 1less thansup>(1)less than/sup>.",
+        "name": "ADCEEV",
+        "description": "ADC trigger 1/3 on external event X+1 (X = 0..4)",
         "bit_offset": 5,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 5,
+          "stride": 1
+        }
       },
       {
-        "name": "ADC1EEV2",
-        "description": "ADC trigger 1 on external event 2less thansup>(1)less than/sup>.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC1EEV3",
-        "description": "ADC trigger 1 on external event 3less thansup>(1)less than/sup>.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC1EEV4",
-        "description": "ADC trigger 1 on external event 4less thansup>(1)less than/sup>.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC1EEV5",
-        "description": "ADC trigger 1 on external event 5less thansup>(1)less than/sup>.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "ADCTC2",
-        "description": "ADC trigger 1 on timer F compare 2.",
+        "name": "ADCTFC2",
+        "description": "ADC trigger 1/3 on timer F compare 2",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
-        "name": "ADC1TAC3",
-        "description": "ADC trigger 1 on timer A compare 3.",
+        "name": "ADCTAC3",
+        "description": "ADC trigger 1/3 on timer A compare 3",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
-        "name": "ADC1TAC4",
-        "description": "ADC trigger 1 on timer A compare 4.",
+        "name": "ADCTAC4",
+        "description": "ADC trigger 1/3 on timer A compare 4",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
-        "name": "ADC1TAPER",
-        "description": "ADC trigger 1 on timer A period.",
+        "name": "ADCTAPER",
+        "description": "ADC trigger 1/3 on timer A period",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
-        "name": "ADC1TARST",
-        "description": "ADC trigger 1 on timer A reset and counter roll-overless thansup>(1)less than/sup>.",
+        "name": "ADCTARST",
+        "description": "ADC trigger 1/3 on timer A reset and counter roll-over",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
-        "name": "ADC1TFC3",
-        "description": "ADC trigger 1 on timer F compare 3.",
+        "name": "ADCTFC3",
+        "description": "ADC trigger 1/3 on timer F compare 3",
         "bit_offset": 15,
         "bit_size": 1
       },
       {
-        "name": "ADC1TBC3",
-        "description": "ADC trigger 1 on timer B compare 3.",
+        "name": "ADCTBC3",
+        "description": "ADC trigger 1/3 on timer B compare 3",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
-        "name": "ADC1TBC4",
-        "description": "ADC trigger 1 on timer B compare 4.",
+        "name": "ADCTBC4",
+        "description": "ADC trigger 1/3 on timer B compare 4",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
-        "name": "ADC1TBPER",
-        "description": "ADC trigger 1 on timer B period.",
+        "name": "ADCTBPER",
+        "description": "ADC trigger 1/3 on timer B period",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
-        "name": "ADC1TBRST",
-        "description": "ADC trigger 1 on timer B reset and counter roll-overless thansup>(1)less than/sup>.",
+        "name": "ADCTBRST",
+        "description": "ADC trigger 1/3 on timer B reset and counter roll-over",
         "bit_offset": 19,
         "bit_size": 1
       },
       {
-        "name": "ADC1TFC4",
-        "description": "ADC trigger 1 on timer F compare 4.",
+        "name": "ADCTFC4",
+        "description": "ADC trigger 1/3 on timer F compare 4",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
-        "name": "ADC1TCC3",
-        "description": "ADC trigger 1 on timer C compare 3.",
+        "name": "ADCTCC3",
+        "description": "ADC trigger 1/3 on timer C compare 3",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
-        "name": "ADC1TCC4",
-        "description": "ADC trigger 1 on timer C compare 4.",
+        "name": "ADCTCC4",
+        "description": "ADC trigger 1/3 on timer C compare 4",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
-        "name": "ADC1TCPER",
-        "description": "ADC trigger 1 on timer C period.",
+        "name": "ADCTCPER",
+        "description": "ADC trigger 1/3 on timer C period",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
-        "name": "ADC1TFPER",
-        "description": "ADC trigger 1 on timer F period.",
+        "name": "ADCTFPER",
+        "description": "ADC trigger 1/3 on timer F period",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
-        "name": "ADC1TDC3",
-        "description": "ADC trigger 1 on timer D compare 3.",
+        "name": "ADCTDC3",
+        "description": "ADC trigger 1/3 on timer D compare 3",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
-        "name": "ADC1TDC4",
-        "description": "ADC trigger 1 on timer D compare 4.",
+        "name": "ADCTDC4",
+        "description": "ADC trigger 1/3 on timer D compare 4",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
-        "name": "ADC1TDPER",
-        "description": "ADC trigger 1 on timer D period.",
+        "name": "ADCTDPER",
+        "description": "ADC trigger 1/3 on timer D period",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
-        "name": "ADC1TFRST",
-        "description": "ADC trigger 1 on timer F reset and counter roll-over.",
+        "name": "ADCTFRST",
+        "description": "ADC trigger 1/3 on timer F reset and counter roll-over",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
-        "name": "ADC1TEC3",
-        "description": "ADC trigger 1 on timer E compare 3.",
+        "name": "ADCTEC3",
+        "description": "ADC trigger 1/3 on timer E compare 3",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
-        "name": "ADC1TEC4",
-        "description": "ADC trigger 1 on timer E compare 4.",
+        "name": "ADCTEC4",
+        "description": "ADC trigger 1/3 on timer E compare 4",
         "bit_offset": 30,
         "bit_size": 1
       },
       {
-        "name": "ADC1TEPER",
-        "description": "ADC trigger 1 on timer E period.",
+        "name": "ADCTEPER",
+        "description": "ADC trigger 1/3 on timer E period",
         "bit_offset": 31,
         "bit_size": 1
       }
     ]
   },
   "fieldset/HRTIM_ADC2R": {
-    "description": "High Resolution Timer: ADC Trigger 2 Register",
+    "description": "High Resolution Timer: ADC Trigger 2 and 4 Register",
     "fields": [
       {
-        "name": "ADC2MC1",
-        "description": "ADC trigger 2 on master compare 1.",
+        "name": "ADCMC",
+        "description": "ADC trigger 2/4 on master compare X",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2MC2",
-        "description": "ADC trigger 2 on master compare 2.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2MC3",
-        "description": "ADC trigger 2 on master compare 3.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2MC4",
-        "description": "ADC trigger 2 on master compare 4.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "ADCMPER",
-        "description": "ADC trigger 2 on master period.",
+        "description": "ADC trigger 2/4 on master period",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
-        "name": "ADC2EEV6",
-        "description": "ADC trigger 2 on external event 6less thansup>(1)less than/sup>.",
+        "name": "ADCEEV",
+        "description": "ADC trigger 2/4 on external event X+6 (X = 0..4)",
         "bit_offset": 5,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 5,
+          "stride": 1
+        }
       },
       {
-        "name": "ADC2EEV7",
-        "description": "ADC trigger 2 on external event 7less thansup>(1)less than/sup>.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2EEV8",
-        "description": "ADC trigger 2 on external event 8less thansup>(1)less than/sup>.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2EEV9",
-        "description": "ADC trigger 2 on external event 9less thansup>(1)less than/sup>.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2EEV10",
-        "description": "ADC trigger 2 on external event 10less thansup>(1)less than/sup>.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "ADC2TAC2",
-        "description": "ADC trigger 2 on timer A compare 2.",
+        "name": "ADCTAC2",
+        "description": "ADC trigger 2/4 on timer A compare 2",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
-        "name": "ADC2TFC2",
-        "description": "ADC trigger 2 on timer F compare 2.",
+        "name": "ADCTFC2",
+        "description": "ADC trigger 2/4 on timer F compare 2",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
-        "name": "ADC2TAC4",
-        "description": "ADC trigger 2 on timer A compare 4.",
+        "name": "ADCTAC4",
+        "description": "ADC trigger 2/4 on timer A compare 4",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
-        "name": "ADC2TAPER",
-        "description": "ADC trigger 2 on timer A period.",
+        "name": "ADCTAPER",
+        "description": "ADC trigger 2/4 on timer A period",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
-        "name": "ADC2TBC2",
-        "description": "ADC trigger 2 on timer B compare 2.",
+        "name": "ADCTBC2",
+        "description": "ADC trigger 2/4 on timer B compare 2",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
-        "name": "ADC2TFC3",
-        "description": "ADC trigger 2 on timer F compare 3.",
+        "name": "ADCTFC3",
+        "description": "ADC trigger 2/4 on timer F compare 3",
         "bit_offset": 15,
         "bit_size": 1
       },
       {
-        "name": "ADC2TBC4",
-        "description": "ADC trigger 2 on timer B compare 4.",
+        "name": "ADCTBC4",
+        "description": "ADC trigger 2/4 on timer B compare 4",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
-        "name": "ADC2TBPER",
-        "description": "ADC trigger 2 on timer B period.",
+        "name": "ADCTBPER",
+        "description": "ADC trigger 2/4 on timer B period",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
-        "name": "ADC2TCC2",
-        "description": "ADC trigger 2 on timer C compare 2.",
+        "name": "ADCTCC2",
+        "description": "ADC trigger 2/4 on timer C compare 2",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
-        "name": "ADC2TFC4",
-        "description": "ADC trigger 2 on timer F compare 4.",
+        "name": "ADCTFC4",
+        "description": "ADC trigger 2/4 on timer F compare 4",
         "bit_offset": 19,
         "bit_size": 1
       },
       {
-        "name": "ADC2TCC4",
-        "description": "ADC trigger 2 on timer C compare 4.",
+        "name": "ADCTCC4",
+        "description": "ADC trigger 2/4 on timer C compare 4",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
-        "name": "ADC2TCPER",
-        "description": "ADC trigger 2 on timer C period.",
+        "name": "ADCTCPER",
+        "description": "ADC trigger 2/4 on timer C period",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
-        "name": "ADC2TCRST",
-        "description": "ADC trigger 2 on timer C reset and counter roll-overless thansup>(1)less than/sup>.",
+        "name": "ADCTCRST",
+        "description": "ADC trigger 2/4 on timer C reset and counter roll-over",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
-        "name": "ADC2TDC2",
-        "description": "ADC trigger 2 on timer D compare 2.",
+        "name": "ADCTDC2",
+        "description": "ADC trigger 2/4 on timer D compare 2",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
-        "name": "ADC2TFPER",
-        "description": "ADC trigger 2 on timer F period.",
+        "name": "ADCTFPER",
+        "description": "ADC trigger 2/4 on timer F period",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
-        "name": "ADC2TDC4",
-        "description": "ADC trigger 2 on timer D compare 4.",
+        "name": "ADCTDC4",
+        "description": "ADC trigger 2/4 on timer D compare 4",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
-        "name": "ADC2TDPER",
-        "description": "ADC trigger 2 on timer D period.",
+        "name": "ADCTDPER",
+        "description": "ADC trigger 2/4 on timer D period",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
-        "name": "ADC2TDRST",
-        "description": "ADC trigger 2 on timer D reset and counter roll-overless thansup>(1)less than/sup>.",
+        "name": "ADCTDRST",
+        "description": "ADC trigger 2/4 on timer D reset and counter roll-over",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
-        "name": "ADC2TEC2",
-        "description": "ADC trigger 2 on timer E compare 2.",
+        "name": "ADCTEC2",
+        "description": "ADC trigger 2/4 on timer E compare 2",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
-        "name": "ADC2TEC3",
-        "description": "ADC trigger 2 on timer E compare 3.",
+        "name": "ADCTEC3",
+        "description": "ADC trigger 2/4 on timer E compare 3",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
-        "name": "ADC2TEC4",
-        "description": "ADC trigger 2 on timer E compare 4.",
+        "name": "ADCTEC4",
+        "description": "ADC trigger 2/4 on timer E compare 4",
         "bit_offset": 30,
         "bit_size": 1
       },
       {
-        "name": "ADC2TERST",
-        "description": "ADC trigger 2 on timer E reset and counter roll-over.",
+        "name": "ADCTERST",
+        "description": "ADC trigger 2/4 on timer E reset and counter roll-over",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -1019,37 +958,43 @@
         "name": "AD5USRC",
         "description": "ADC trigger 5 update source.",
         "bit_offset": 0,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "ADUSRC"
       },
       {
         "name": "AD6USRC",
         "description": "ADC trigger 6 update source.",
         "bit_offset": 4,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "ADUSRC"
       },
       {
         "name": "AD7USRC",
         "description": "ADC trigger 7 update source.",
         "bit_offset": 8,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "ADUSRC"
       },
       {
         "name": "AD8USRC",
         "description": "ADC trigger 8 update source.",
         "bit_offset": 12,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "ADUSRC"
       },
       {
         "name": "AD9USRC",
         "description": "ADC trigger 9 update source.",
         "bit_offset": 16,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "ADUSRC"
       },
       {
         "name": "AD10USRC",
         "description": "ADC trigger 10 update source.",
         "bit_offset": 20,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "ADUSRC"
       }
     ]
   },
@@ -1069,395 +1014,200 @@
     "fields": [
       {
         "name": "MCR",
-        "description": "MCR register update enable.",
+        "description": "MCR register update enable",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "MICR",
-        "description": "MICR register update enable.",
+        "description": "MICR register update enable",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "MDIER",
-        "description": "MDIER register update enable.",
+        "description": "MDIER register update enable",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
         "name": "MCNT",
-        "description": "MCNTR register update enable.",
+        "description": "MCNT register update enable",
         "bit_offset": 3,
         "bit_size": 1
       },
       {
         "name": "MPER",
-        "description": "MPER register update enable.",
+        "description": "MPER register update enable",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "MREP",
-        "description": "MREP register update enable.",
+        "description": "MREP register update enable",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
-        "name": "MCMP1",
-        "description": "MCMP1R register update enable.",
+        "name": "MCMP",
+        "description": "MCMP register X update enable",
         "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "MCMP2",
-        "description": "MCMP2R register update enable.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "MCMP3",
-        "description": "MCMP3R register update enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "MCMP4",
-        "description": "MCMP4R register update enable.",
-        "bit_offset": 9,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/HRTIM_BDTFUPR": {
-    "description": "HRTIM burst DMA timer F update register.",
-    "fields": [
-      {
-        "name": "TIMFCR",
-        "description": "HRTIM_TIMxCR register update enable timer x.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFICR",
-        "description": "HRTIM_TIMxICR register update enable timer x.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFDIER",
-        "description": "HRTIM_TIMxDIER register update enable timer x.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCNT",
-        "description": "HRTIM_CNTxR register update enable timer x.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFPER",
-        "description": "HRTIM_PERxR register update enable timer x.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFREP",
-        "description": "HRTIM_REPxR register update enable timer x.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCMP1",
-        "description": "HRTIM_CMP1xR register update enable timer x.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCMP2",
-        "description": "HRTIM_CMP2xR register update enable timer x.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCMP3",
-        "description": "HRTIM_CMP3xR register update enable timer x.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCMP4",
-        "description": "HRTIM_CMP4xR register update enable timer x.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFDTR",
-        "description": "HRTIM_DTxR register update enable timer x.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFSET1R",
-        "description": "HRTIM_SET1xR register update enable timer x.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFRST1R",
-        "description": "HRTIM_RST1xR register update enable timer x.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFSET2R",
-        "description": "HRTIM_SET2xR register update enable timer x.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFRST2R",
-        "description": "HRTIM_RST2xR register update enable timer x.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFEEFR1",
-        "description": "HRTIM_EEFxR1 register update enable timer x.",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFEEFR2",
-        "description": "HRTIM_EEFxR2 register update enable timer x.",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFRSTR",
-        "description": "HRTIM_RSTxR register update enable timer x.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCHPR",
-        "description": "HRTIM_CHPxR register update enable timer x.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFOUTR",
-        "description": "HRTIM_OUTxR register update enable timer x.",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFFLTR",
-        "description": "HRTIM_FLTxR register update enable timer x.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCR2",
-        "description": "HRTIM_TIMxCR2 register update enable timer x.",
-        "bit_offset": 21,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFEEFR3",
-        "description": "HRTIM_EEFxR3 register update enable timer x.",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFEESELR",
-        "description": "HRTIM_EESELxR register update enable timer x.",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCOTRGR",
-        "description": "HRTIM_COTRGxR register update enable timer x.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCOFER",
-        "description": "HRTIM_COFExR register update enable timer x.",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMFCODER",
-        "description": "HRTIM_CODExR register update enable timer x.",
-        "bit_offset": 26,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       }
     ]
   },
   "fieldset/HRTIM_BDTUPR": {
-    "description": "High Resolution Timer: Burst DMA Master timer update Register",
+    "description": "High Resolution Timer: Burst DMA Timer X update Register",
     "fields": [
       {
         "name": "CR",
-        "description": "HRTIM_TIMxCR register update enable timer x.",
+        "description": "CR register update enable",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "ICR",
-        "description": "HRTIM_TIMxICR register update enable timer x.",
+        "description": "ICR register update enable",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "DIER",
-        "description": "HRTIM_TIMxDIER register update enable timer x.",
+        "description": "DIER register update enable",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
         "name": "CNT",
-        "description": "HRTIM_CNTxR register update enable timer x.",
+        "description": "CNT register update enable",
         "bit_offset": 3,
         "bit_size": 1
       },
       {
         "name": "PER",
-        "description": "HRTIM_PERxR register update enable timer x.",
+        "description": "PER register update enable",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "REP",
-        "description": "HRTIM_REPxR register update enable timer x.",
+        "description": "REP register update enable",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
-        "name": "TIMCMP1",
-        "description": "HRTIM_CMP1xR register update enable timer x.",
+        "name": "CMP",
+        "description": "CMP register X update enable",
         "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMCMP2",
-        "description": "HRTIM_CMP2xR register update enable timer x.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMCMP3",
-        "description": "HRTIM_CMP3xR register update enable timer x.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "TIMCMP4",
-        "description": "HRTIM_CMP4xR register update enable timer x.",
-        "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "TIMDTR",
-        "description": "HRTIM_DTxR register update enable timer x.",
+        "description": "DTxR register update enable",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
         "name": "TIMSET1R",
-        "description": "HRTIM_SET1xR register update enable timer x.",
+        "description": "SET1xR register update enable",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "TIMRST1R",
-        "description": "HRTIM_RST1xR register update enable timer x.",
+        "description": "RST1xR register update enable",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "TIMSET2R",
-        "description": "HRTIM_SET2xR register update enable timer x.",
+        "description": "SET2xR register update enable",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "TIMRST2R",
-        "description": "HRTIM_RST2xR register update enable timer x.",
+        "description": "RST2xR register update enable",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "TIMEEFR1",
-        "description": "HRTIM_EEFxR1 register update enable timer x.",
+        "description": "EEFxR1 register update enable",
         "bit_offset": 15,
         "bit_size": 1
       },
       {
         "name": "TIMEEFR2",
-        "description": "HRTIM_EEFxR2 register update enable timer x.",
+        "description": "EEFxR2 register update enable",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "TIMRSTR",
-        "description": "HRTIM_RSTxR register update enable timer x.",
+        "description": "RSTxR register update enable",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "TIMCHPR",
-        "description": "HRTIM_CHPxR register update enable timer x.",
+        "description": "CHPxR register update enable",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
         "name": "TIMOUTR",
-        "description": "HRTIM_OUTxR register update enable timer x.",
+        "description": "OUTxR register update enable",
         "bit_offset": 19,
         "bit_size": 1
       },
       {
         "name": "TIMFLTR",
-        "description": "HRTIM_FLTxR register update enable timer x.",
+        "description": "FLTxR register update enable",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "TIMCR2",
-        "description": "HRTIM_TIMxCR2 register update enable timer x.",
+        "description": "CR2 register update enable",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
         "name": "TIMEEFR3",
-        "description": "HRTIM_EEFxR3 register update enable timer x.",
+        "description": "EEFxR3 register update enable",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
         "name": "TIMEESELR",
-        "description": "HRTIM_EESELxR register update enable timer x.",
+        "description": "EESELxR register update enable",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
         "name": "TIMCOTRGR",
-        "description": "HRTIM_COTRGxR register update enable timer x.",
+        "description": "COTRGxR register update enable",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "TIMCOFER",
-        "description": "HRTIM_COFExR register update enable timer x.",
+        "description": "COFExR register update enable",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
         "name": "TIMCODER",
-        "description": "HRTIM_CODExR register update enable timer x.",
+        "description": "CODExR register update enable",
         "bit_offset": 26,
         "bit_size": 1
       }
@@ -1479,79 +1229,55 @@
     "fields": [
       {
         "name": "BME",
-        "description": "Burst mode enable.",
+        "description": "Burst Mode Enable",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "BMOM",
-        "description": "Burst mode operating mode.",
+        "description": "Burst Mode Operating Mode",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "BMCLK",
-        "description": "Burst mode clock source.",
+        "description": "Burst Mode Clock source",
         "bit_offset": 2,
-        "bit_size": 4
+        "bit_size": 4,
+        "enum": "BMCLK"
       },
       {
         "name": "BMPRSC",
-        "description": "Burst mode prescaler.",
+        "description": "Burst Mode Prescaler",
         "bit_offset": 6,
-        "bit_size": 4
+        "bit_size": 4,
+        "enum": "BMPRSC"
       },
       {
         "name": "BMPREN",
-        "description": "Burst mode preload enable.",
+        "description": "Burst Mode Preload Enable",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
         "name": "MTBM",
-        "description": "Master timer burst mode.",
+        "description": "Master Timer Burst Mode",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
-        "name": "TABM",
-        "description": "Timer A burst mode.",
+        "name": "TBM",
+        "description": "Timer X Burst Mode",
         "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "TBBM",
-        "description": "Timer B burst mode.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "TCBM",
-        "description": "Timer C burst mode.",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "TDBM",
-        "description": "Timer D burst mode.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "TEBM",
-        "description": "Timer E burst mode.",
-        "bit_offset": 21,
-        "bit_size": 1
-      },
-      {
-        "name": "TFBM",
-        "description": "Timer F burst mode.",
-        "bit_offset": 22,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       },
       {
         "name": "BMSTAT",
-        "description": "Burst mode status.",
+        "description": "Burst Mode Status",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -1573,193 +1299,179 @@
     "fields": [
       {
         "name": "SW",
-        "description": "Software start.",
+        "description": "Software start",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "MSTRST",
-        "description": "Master reset or roll-over.",
+        "description": "Master reset or roll-over",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "MSTREP",
-        "description": "Master repetition.",
+        "description": "Master repetition",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
-        "name": "MSTCMP1",
-        "description": "Master compare 1.",
+        "name": "MSTCMP",
+        "description": "Master Compare X",
         "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "MSTCMP2",
-        "description": "Master compare 2.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "MSTCMP3",
-        "description": "Master compare 3.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "MSTCMP4",
-        "description": "Master compare 4.",
-        "bit_offset": 6,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "TARST",
-        "description": "Timer A reset or roll-over.",
+        "description": "Timer A reset or roll-over",
         "bit_offset": 7,
         "bit_size": 1
       },
       {
         "name": "TAREP",
-        "description": "Timer A repetition.",
+        "description": "Timer A repetition",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "TACMP1",
-        "description": "Timer A compare 1 event.",
+        "description": "Timer A compare 1 event",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "TACMP2",
-        "description": "Timer A compare 2 event.",
+        "description": "Timer A compare 2 event",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
         "name": "TBRST",
-        "description": "Timer B reset or roll-over.",
+        "description": "Timer B reset or roll-over",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "TBREP",
-        "description": "Timer B repetition.",
+        "description": "Timer B repetition",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "TBCMP1",
-        "description": "Timer B compare 1 event.",
+        "description": "Timer B compare 1 event",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "TBCMP2",
-        "description": "Timer B compare 2 event.",
+        "description": "Timer B compare 2 event",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "TCRST",
-        "description": "Timer C reset or roll-over.",
+        "description": "Timer C reset or roll-over",
         "bit_offset": 15,
         "bit_size": 1
       },
       {
         "name": "TCREP",
-        "description": "Timer C repetition.",
+        "description": "Timer C repetition",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "TCCMP1",
-        "description": "Timer C compare 1 event.",
+        "description": "Timer C compare 1 event",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "TFRST",
-        "description": "Timer F reset.",
+        "description": "Timer F reset or roll-over",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
         "name": "TDRST",
-        "description": "Timer D reset or roll-over.",
+        "description": "Timer D reset or roll-over",
         "bit_offset": 19,
         "bit_size": 1
       },
       {
         "name": "TDREP",
-        "description": "Timer D repetition.",
+        "description": "Timer D repetition",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "TFREP",
-        "description": "Timer F repetition.",
+        "description": "Timer F repetition",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
         "name": "TDCMP2",
-        "description": "Timer D compare 2 event.",
+        "description": "Timer D compare 2 event",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
         "name": "TFCMP1",
-        "description": "Timer F compare 1 event.",
+        "description": "Timer F compare 1 event",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
         "name": "TEREP",
-        "description": "Timer E repetition.",
+        "description": "Timer E repetition",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "TECMP1",
-        "description": "Timer E compare 1 event.",
+        "description": "Timer E compare 1 event",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
         "name": "TECMP2",
-        "description": "Timer E compare 2 event.",
+        "description": "Timer E compare 2 event",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
-        "name": "TAEEVG",
-        "description": "Timer A period following external event G.",
+        "name": "TAEEV7",
+        "description": "Timer A period following external event G",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
-        "name": "TDEEVH",
-        "description": "Timer D period following external event H.",
+        "name": "TDEEV8",
+        "description": "Timer D period following external event H",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
-        "name": "EEVG",
-        "description": "External event G (TIMA filters applied).",
+        "name": "EEV7",
+        "description": "External event G (TIMA filters applied)",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
-        "name": "EEVH",
-        "description": "External event H (TIMD filters applied).",
+        "name": "EEV8",
+        "description": "External event H (TIMD filters applied)",
         "bit_offset": 30,
         "bit_size": 1
       },
       {
         "name": "OCHPEV",
-        "description": "On-chip event.",
+        "description": "On-chip event",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -1770,111 +1482,46 @@
     "fields": [
       {
         "name": "MUDIS",
-        "description": "Master update disable.",
+        "description": "Master Update Disable",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
-        "name": "TAUDIS",
-        "description": "Timer A update disable.",
+        "name": "TUDIS",
+        "description": "Timer X Update Disable",
         "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "TBUDIS",
-        "description": "Timer B update disable.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "TCUDIS",
-        "description": "Timer C update disable.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "TDUDIS",
-        "description": "Timer D update disable.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "TEUDIS",
-        "description": "Timer E update disable.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "TFUDIS",
-        "description": "Timer F update disable.",
-        "bit_offset": 6,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       },
       {
         "name": "RMUDIS",
-        "description": "Remote master update disable.",
+        "description": "Remote master update disable",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
-        "name": "RTAUDIS",
-        "description": "Remote timer A update disable.",
+        "name": "RTUDIS",
+        "description": "Remote timer X update disable",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       },
       {
-        "name": "RTBUDIS",
-        "description": "Remote Timer B update disable.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "RTCUDIS",
-        "description": "Remote Timer C update disable.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "RTDUDIS",
-        "description": "Remote Timer D update disable.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "RTEUDIS",
-        "description": "Remote Timer E update disable.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "RTFUDIS",
-        "description": "Remote Timer F update disable.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "AD1USRC",
-        "description": "ADC trigger 1 update source.",
+        "name": "ADUSRC",
+        "description": "ADC Trigger X Update Source",
         "bit_offset": 16,
-        "bit_size": 3
-      },
-      {
-        "name": "AD2USRC",
-        "description": "ADC trigger 2 update source.",
-        "bit_offset": 19,
-        "bit_size": 3
-      },
-      {
-        "name": "AD3USRC",
-        "description": "ADC trigger 3 update source.",
-        "bit_offset": 22,
-        "bit_size": 3
-      },
-      {
-        "name": "AD4USRC",
-        "description": "ADC trigger 4 update source.",
-        "bit_offset": 25,
-        "bit_size": 3
+        "bit_size": 3,
+        "array": {
+          "len": 4,
+          "stride": 3
+        },
+        "enum": "ADUSRC"
       }
     ]
   },
@@ -1883,129 +1530,52 @@
     "fields": [
       {
         "name": "MSWU",
-        "description": "Master timer software update.",
+        "description": "Master Timer Software Update",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
-        "name": "TASWU",
-        "description": "Timer A software update.",
+        "name": "TSWU",
+        "description": "Timer X Software Update",
         "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "TBSWU",
-        "description": "Timer B software update.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "TCSWU",
-        "description": "Timer C software update.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "TDSWU",
-        "description": "Timer D software update.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "TESWU",
-        "description": "Timer E software update.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "TFSWU",
-        "description": "Timer F software update.",
-        "bit_offset": 6,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       },
       {
         "name": "MRST",
-        "description": "Master counter software reset.",
+        "description": "Master Counter Software Reset",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
-        "name": "TARST",
-        "description": "Timer A counter software reset.",
+        "name": "TRST",
+        "description": "Timer X Counter Software Reset",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       },
       {
-        "name": "TBRST",
-        "description": "Timer B counter software reset.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "TCRST",
-        "description": "Timer C counter software reset.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "TDRST",
-        "description": "Timer D counter software reset.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "TERST",
-        "description": "Timer E counter software reset.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "TFRST",
-        "description": "Timer F counter software reset.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "SWPA",
-        "description": "Swap timer A outputs.",
+        "name": "SWP",
+        "description": "Swap timer X outputs",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "SWPB",
-        "description": "Swap timer B outputs.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "SWPC",
-        "description": "Swap timer C outputs.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "SWPD",
-        "description": "Swap timer D outputs.",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "SWPE",
-        "description": "Swap timer E outputs.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "SWPF",
-        "description": "Swap timer F outputs.",
-        "bit_offset": 21,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       },
       {
         "name": "DBSS",
-        "description": "DMA burst source selection.",
+        "description": "DMA burst source selection",
         "bit_offset": 24,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "DBSS"
       }
     ]
   },
@@ -2014,45 +1584,19 @@
     "fields": [
       {
         "name": "RMUDISA",
-        "description": "Remote master update disable authorization.",
+        "description": "Remote master update disable authorization",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
-        "name": "RTAUDISA",
-        "description": "Remote timer A update disable authorization.",
+        "name": "RTUDISA",
+        "description": "Remote timer X update disable authorization",
         "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "RTBUDISA",
-        "description": "Remote timer B update disable authorization.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "RTCUDISA",
-        "description": "Remote timer C update disable authorization.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "RTDUDISA",
-        "description": "Remote timer D update disable authorization.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "RTEUDISA",
-        "description": "Remote timer E update disable authorization.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "RTFUDISA",
-        "description": "Remote timer F update disable authorization.",
-        "bit_offset": 6,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 6,
+          "stride": 1
+        }
       }
     ]
   },
@@ -2075,7 +1619,8 @@
         "name": "CALRTE",
         "description": "DLL Calibration rate.",
         "bit_offset": 2,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "CALRTE"
       }
     ]
   },
@@ -2083,124 +1628,65 @@
     "description": "High Resolution Timer: External Events Control Register 1",
     "fields": [
       {
-        "name": "EE1SRC",
-        "description": "External event 1 source.",
+        "name": "EESRC",
+        "description": "External Event X Source (bits 1:0)",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        }
       },
       {
-        "name": "EE1POL",
-        "description": "External event 1 polarity.",
+        "name": "EEPOL",
+        "description": "External Event X Polarity",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        }
       },
       {
-        "name": "EE1SNS",
-        "description": "External event 1 sensitivity.",
+        "name": "EESNS",
+        "description": "External Event X Sensitivity",
         "bit_offset": 3,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        },
+        "enum": "EESNS"
       },
       {
-        "name": "EE1FAST",
-        "description": "External event 1 fast mode.",
+        "name": "EEFAST",
+        "description": "External Event X Fast Mode",
         "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "EE2SRC",
-        "description": "External event 2 source.",
-        "bit_offset": 6,
-        "bit_size": 2
-      },
-      {
-        "name": "EE2POL",
-        "description": "External event 2 polarity.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "EE2SNS",
-        "description": "External event 2 sensitivity.",
-        "bit_offset": 9,
-        "bit_size": 2
-      },
-      {
-        "name": "EE2FAST",
-        "description": "External event 2 fast mode.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "EE3SRC",
-        "description": "External event 3 source.",
-        "bit_offset": 12,
-        "bit_size": 2
-      },
-      {
-        "name": "EE3POL",
-        "description": "External event 3 polarity.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "EE3SNS",
-        "description": "External event 3 sensitivity.",
-        "bit_offset": 15,
-        "bit_size": 2
-      },
-      {
-        "name": "EE3FAST",
-        "description": "External event 3 fast mode.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "EE4SRC",
-        "description": "External event 4 source.",
-        "bit_offset": 18,
-        "bit_size": 2
-      },
-      {
-        "name": "EE4POL",
-        "description": "External event 4 polarity.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "EE4SNS",
-        "description": "External event 4 sensitivity.",
-        "bit_offset": 21,
-        "bit_size": 2
-      },
-      {
-        "name": "EE4FAST",
-        "description": "External event 4 fast mode.",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "EE5SRC",
-        "description": "External event 5 source.",
-        "bit_offset": 24,
-        "bit_size": 2
-      },
-      {
-        "name": "EE5POL",
-        "description": "External event 5 polarity.",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
-        "name": "EE5SNS",
-        "description": "External event 5 sensitivity.",
-        "bit_offset": 27,
-        "bit_size": 2
-      },
-      {
-        "name": "EE5FAST",
-        "description": "External event 5 fast mode.",
-        "bit_offset": 29,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        }
       }
     ]
   },
@@ -2208,135 +1694,78 @@
     "description": "High Resolution Timer: External Events Control Register 2",
     "fields": [
       {
-        "name": "EE6SRC",
-        "description": "External event 6 source.",
+        "name": "EESRC",
+        "description": "External Event X Source (bits 1:0)",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        }
       },
       {
-        "name": "EE6POL",
-        "description": "External event 6 polarity.",
+        "name": "EEPOL",
+        "description": "External Event X Polarity",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        }
       },
       {
-        "name": "EE6SNS",
-        "description": "External event 6 sensitivity.",
+        "name": "EESNS",
+        "description": "External Event X Sensitivity",
         "bit_offset": 3,
-        "bit_size": 2
-      },
-      {
-        "name": "EE7SRC",
-        "description": "External event 7 source.",
-        "bit_offset": 6,
-        "bit_size": 2
-      },
-      {
-        "name": "EE7POL",
-        "description": "External event 7 polarity.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "EE7SNS",
-        "description": "External event 7 sensitivity.",
-        "bit_offset": 9,
-        "bit_size": 2
-      },
-      {
-        "name": "EE8SRC",
-        "description": "External event 8 source.",
-        "bit_offset": 12,
-        "bit_size": 2
-      },
-      {
-        "name": "EE8POL",
-        "description": "External event 8 polarity.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "EE8SNS",
-        "description": "External event 8 sensitivity.",
-        "bit_offset": 15,
-        "bit_size": 2
-      },
-      {
-        "name": "EE9SRC",
-        "description": "External event 9 source.",
-        "bit_offset": 18,
-        "bit_size": 2
-      },
-      {
-        "name": "EE9POL",
-        "description": "External event 9 polarity.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "EE9SNS",
-        "description": "External event 9 sensitivity.",
-        "bit_offset": 21,
-        "bit_size": 2
-      },
-      {
-        "name": "EE10SRC",
-        "description": "External event 10 source.",
-        "bit_offset": 24,
-        "bit_size": 2
-      },
-      {
-        "name": "EE10POL",
-        "description": "External event 10 polarity.",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
-        "name": "EE10SNS",
-        "description": "External event 10 sensitivity.",
-        "bit_offset": 27,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        },
+        "enum": "EESNS"
       }
     ]
   },
   "fieldset/HRTIM_EECR3": {
-    "description": "High Resolution Timer: External Events Control Register 2",
+    "description": "High Resolution Timer: External Events Control Register 3",
     "fields": [
       {
-        "name": "EE6F",
-        "description": "External event 6 filter.",
+        "name": "EEF",
+        "description": "External Event X filter",
         "bit_offset": 0,
-        "bit_size": 4
-      },
-      {
-        "name": "EE7F",
-        "description": "External event 7 filter.",
-        "bit_offset": 6,
-        "bit_size": 4
-      },
-      {
-        "name": "EE8F",
-        "description": "External event 8 filter.",
-        "bit_offset": 12,
-        "bit_size": 4
-      },
-      {
-        "name": "EE9F",
-        "description": "External event 9 filter.",
-        "bit_offset": 18,
-        "bit_size": 4
-      },
-      {
-        "name": "EE10F",
-        "description": "External event 10 filter.",
-        "bit_offset": 24,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ]
+        },
+        "enum": "FILTER"
       },
       {
         "name": "EEVSD",
-        "description": "External event sampling clock division.",
+        "description": "External Event Sampling Clock Division",
         "bit_offset": 30,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "SAMPLINGDIV"
       }
     ]
   },
@@ -2344,76 +1773,57 @@
     "description": "HRTIM timer external event control register 4.",
     "fields": [
       {
-        "name": "EE11SRC",
-        "description": "External event 11 source.",
+        "name": "EESRC",
+        "description": "External Event X+11 Source (bits 1:0)",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        }
       },
       {
-        "name": "EE11POL",
-        "description": "External event 11 polarity.",
+        "name": "EEPOL",
+        "description": "External Event X+11 Polarity",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        }
       },
       {
-        "name": "EE11SNS",
-        "description": "External event 11 sensitivity.",
+        "name": "EESNS",
+        "description": "External Event X+11 Sensitivity",
         "bit_offset": 3,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        },
+        "enum": "EESNS"
       },
       {
-        "name": "EE11FAST",
-        "description": "External event 11 fast mode.",
+        "name": "EEFAST",
+        "description": "External Event X+11 Fast Mode",
         "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "EE12SRC",
-        "description": "External event 2 source.",
-        "bit_offset": 6,
-        "bit_size": 2
-      },
-      {
-        "name": "EE12POL",
-        "description": "External event 2 polarity.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "EE12SNS",
-        "description": "External event 2 sensitivity.",
-        "bit_offset": 9,
-        "bit_size": 2
-      },
-      {
-        "name": "EE12FAST",
-        "description": "External event 2 fast mode.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "EE13SRC",
-        "description": "External event 3 source.",
-        "bit_offset": 12,
-        "bit_size": 2
-      },
-      {
-        "name": "EE13POL",
-        "description": "External event 3 polarity.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "EE13SNS",
-        "description": "External event 3 sensitivity.",
-        "bit_offset": 15,
-        "bit_size": 2
-      },
-      {
-        "name": "EE13FAST",
-        "description": "External event 3 fast mode.",
-        "bit_offset": 17,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        }
       }
     ]
   },
@@ -2421,58 +1831,44 @@
     "description": "HRTIM timer external event control register 5.",
     "fields": [
       {
-        "name": "EE14SRC",
-        "description": "External event 14 source.",
+        "name": "EESRC",
+        "description": "External Event X+14 Source (bits 1:0)",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        }
       },
       {
-        "name": "EE14POL",
-        "description": "External event 14 polarity.",
+        "name": "EEPOL",
+        "description": "External Event X+14 Polarity",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        }
       },
       {
-        "name": "EE14SNS",
-        "description": "External event 14 sensitivity.",
+        "name": "EESNS",
+        "description": "External Event X+14 Sensitivity",
         "bit_offset": 3,
-        "bit_size": 2
-      },
-      {
-        "name": "EE15SRC",
-        "description": "External event 15 source.",
-        "bit_offset": 6,
-        "bit_size": 2
-      },
-      {
-        "name": "EE15POL",
-        "description": "External event 15 polarity.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "EE15SNS",
-        "description": "External event 15 sensitivity.",
-        "bit_offset": 9,
-        "bit_size": 2
-      },
-      {
-        "name": "EE16SRC",
-        "description": "External event 16 source.",
-        "bit_offset": 12,
-        "bit_size": 2
-      },
-      {
-        "name": "EE16POL",
-        "description": "External event 16 polarity.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "EE16SNS",
-        "description": "External event 16 sensitivity.",
-        "bit_offset": 15,
-        "bit_size": 2
+        "bit_size": 2,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        },
+        "enum": "EESNS"
       }
     ]
   },
@@ -2480,22 +1876,18 @@
     "description": "HRTIM timer external event control register 6.",
     "fields": [
       {
-        "name": "EE14F",
-        "description": "External event 14 filter.",
+        "name": "EEF",
+        "description": "External Event X+14 filter",
         "bit_offset": 0,
-        "bit_size": 4
-      },
-      {
-        "name": "EE15F",
-        "description": "External event 15 filter.",
-        "bit_offset": 6,
-        "bit_size": 4
-      },
-      {
-        "name": "EE16F",
-        "description": "External event 16 filter.",
-        "bit_offset": 12,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            6,
+            12
+          ]
+        },
+        "enum": "FILTER"
       }
     ]
   },
@@ -2503,100 +1895,14 @@
     "description": "HRTIM timer external event control register 7.",
     "fields": [
       {
-        "name": "EE1SRC",
-        "description": "External event 1 source - bit 2.",
+        "name": "EESRC_2",
+        "description": "External Event X source (bit 2)",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "EE2SRC",
-        "description": "External event 2 source - bit 2.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "EE3SRC",
-        "description": "External event 3 source - bit 2.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "EE4SRC",
-        "description": "External event 4 source - bit 2.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "EE5SRC",
-        "description": "External event 5 source - bit 2.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "EE6SRC",
-        "description": "External event 6 source - bit 2.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "EE7SRC",
-        "description": "External event 7 source - bit 2.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "EE8SRC",
-        "description": "External event 8 source - bit 2.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "EE9SRC",
-        "description": "External event 9 source - bit 2.",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "EE10SRC",
-        "description": "External event 10 source - bit 2.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "EE11SRC",
-        "description": "External event 11 source - bit 2.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "EE12SRC",
-        "description": "External event 12 source - bit 2.",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "EE13SRC",
-        "description": "External event 13 source - bit 2.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "EE14SRC",
-        "description": "External event 14 source - bit 2.",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
-        "name": "EE15SRC",
-        "description": "External event 15 source - bit 2.",
-        "bit_offset": 28,
-        "bit_size": 1
-      },
-      {
-        "name": "EE16SRC",
-        "description": "External event 16 source - bit 2.",
-        "bit_offset": 30,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 16,
+          "stride": 2
+        }
       }
     ]
   },
@@ -2604,124 +1910,75 @@
     "description": "High Resolution Timer: Fault Input Register 1",
     "fields": [
       {
-        "name": "FLT1E",
-        "description": "Fault 1 enable.",
+        "name": "FLTE",
+        "description": "Fault X enable",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1P",
-        "description": "Fault 1 polarity.",
+        "name": "FLTP",
+        "description": "Fault X polarity",
         "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1SRC",
-        "description": "Fault 1 source bit 0.",
+        "name": "FLTSRC",
+        "description": "Fault X source bit 0",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1F",
-        "description": "Fault 1 filter.",
+        "name": "FLTF",
+        "description": "Fault X filter",
         "bit_offset": 3,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        },
+        "enum": "FILTER"
       },
       {
-        "name": "FLT1LCK",
-        "description": "Fault 1 lock.",
+        "name": "FLTLCK",
+        "description": "Fault X Lock",
         "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2E",
-        "description": "Fault 2 enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2P",
-        "description": "Fault 2 polarity.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2SRC",
-        "description": "Fault 2 source bit 0.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2F",
-        "description": "Fault 2 filter.",
-        "bit_offset": 11,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT2LCK",
-        "description": "Fault 2 lock.",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3E",
-        "description": "Fault 3 enable.",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3P",
-        "description": "Fault 3 polarity.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3SRC",
-        "description": "Fault 3 source bit 0.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3F",
-        "description": "Fault 3 filter.",
-        "bit_offset": 19,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT3LCK",
-        "description": "Fault 3 lock.",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4E",
-        "description": "Fault 4 enable.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4P",
-        "description": "Fault 4 polarity.",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4SRC",
-        "description": "Fault 4 source bit 0.",
-        "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4F",
-        "description": "Fault 4 filter.",
-        "bit_offset": 27,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT4LCK",
-        "description": "Fault 4 lock.",
-        "bit_offset": 31,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       }
     ]
   },
@@ -2730,117 +1987,81 @@
     "fields": [
       {
         "name": "FLTE",
-        "description": "Fault 5 enable.",
+        "description": "Fault X+5 enable",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
         "name": "FLTP",
-        "description": "Fault 5 polarity.",
+        "description": "Fault X+5 polarity",
         "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
         "name": "FLTSRC",
-        "description": "FLT5SRC[0]: Fault 5 source bit 0.",
+        "description": "Fault X+5 source bit 0",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
         "name": "FLTF",
-        "description": "Fault 5 filter.",
+        "description": "Fault X+5 filter",
         "bit_offset": 3,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        },
+        "enum": "FILTER"
       },
       {
         "name": "FLTLCK",
-        "description": "Fault 5 lock.",
+        "description": "Fault X+5 Lock",
         "bit_offset": 7,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
-        "name": "FLT6E",
-        "description": "Fault 6 enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6P",
-        "description": "Fault 6 polarity.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6SRC",
-        "description": "FLT6SRC[0]: Fault 6 source bit 0.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6F",
-        "description": "Fault 6 filter.",
-        "bit_offset": 11,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT6LCK",
-        "description": "Fault 6 lock.",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT1SRC",
-        "description": "Fault 1 source bit 1.",
+        "name": "FLTSRC_1",
+        "description": "Fault X source bit 1",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2SRC",
-        "description": "Fault 2 source bit 1.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3SRC",
-        "description": "Fault 3 source bit 1.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4SRC",
-        "description": "Fault 4 source bit 1.",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT5SRC_1",
-        "description": "FLT5SRC[1].",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6SRC_1",
-        "description": "FLT6SRC[1].",
-        "bit_offset": 21,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7SRC",
-        "description": "Fault 7 source bit 1.",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8SRC",
-        "description": "Fault 8 source bit 1.",
-        "bit_offset": 23,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 8,
+          "stride": 1
+        }
       },
       {
         "name": "FLTSD",
-        "description": "Fault sampling clock division.",
+        "description": "Fault Sampling clock division",
         "bit_offset": 24,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "SAMPLINGDIV"
       }
     ]
   },
@@ -2848,124 +2069,74 @@
     "description": "HRTIM fault input register 3.",
     "fields": [
       {
-        "name": "FLT1BLKE",
-        "description": "Fault 1 blanking enable.",
+        "name": "FLTBLKE",
+        "description": "Fault X blanking enable",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1BLKS",
-        "description": "Fault 1 blanking source.",
+        "name": "FLTBLKS",
+        "description": "Fault X blanking source",
         "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1CNT",
-        "description": "Fault 1 counter.",
+        "name": "FLTCNT",
+        "description": "Fault X counter",
         "bit_offset": 2,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1CRES",
-        "description": "Fault 1 counter reset.",
+        "name": "FLTCRES",
+        "description": "Fault X counter reset",
         "bit_offset": 6,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT1RSTM",
-        "description": "Fault 1 reset mode.",
+        "name": "FLTRSTM",
+        "description": "Fault X reset mode",
         "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2BLKE",
-        "description": "Fault 2 blanking enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2BLKS",
-        "description": "Fault 2 blanking source.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2CNT",
-        "description": "Fault 2 counter.",
-        "bit_offset": 10,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT2CRES",
-        "description": "Fault 2 counter reset.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2RSTM",
-        "description": "Fault 2 reset mode.",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3BLKE",
-        "description": "Fault 3 blanking enable.",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3BLKS",
-        "description": "Fault 3 blanking source.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3CNT",
-        "description": "Fault 3 counter.",
-        "bit_offset": 18,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT3CRES",
-        "description": "Fault 3 counter reset.",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3RSTM",
-        "description": "Fault 3 reset mode.",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4BLKE",
-        "description": "Fault 4 blanking enable.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4BLKS",
-        "description": "Fault 4 blanking source.",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4CNT",
-        "description": "Fault 4 counter.",
-        "bit_offset": 26,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT4CRES",
-        "description": "Fault 4 counter reset.",
-        "bit_offset": 30,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4RSTM",
-        "description": "Fault 4 reset mode.",
-        "bit_offset": 31,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       }
     ]
   },
@@ -2973,124 +2144,74 @@
     "description": "HRTIM fault input register 4.",
     "fields": [
       {
-        "name": "FLT5BLKE",
-        "description": "Fault 5 blanking enable.",
+        "name": "FLTBLKE",
+        "description": "Fault X+5 blanking enable",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT5BLKS",
-        "description": "Fault 5 blanking source.",
+        "name": "FLTBLKS",
+        "description": "Fault X+5 blanking source",
         "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT5CNT",
-        "description": "Fault 5 counter.",
+        "name": "FLTCNT",
+        "description": "Fault X+5 counter",
         "bit_offset": 2,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT5CRES",
-        "description": "Fault 5 counter reset.",
+        "name": "FLTCRES",
+        "description": "Fault X+5 counter reset",
         "bit_offset": 6,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       },
       {
-        "name": "FLT5RSTM",
-        "description": "Fault 5 reset mode.",
+        "name": "FLTRSTM",
+        "description": "Fault X+5 reset mode",
         "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6BLKE",
-        "description": "Fault 6 blanking enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6BLKS",
-        "description": "Fault 6 blanking source.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6CNT",
-        "description": "Fault 6 counter.",
-        "bit_offset": 10,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT6CRES",
-        "description": "Fault 6 counter reset.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6RSTM",
-        "description": "Fault 6 reset mode.",
-        "bit_offset": 15,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7BLKE",
-        "description": "Fault 7 blanking enable.",
-        "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7BLKS",
-        "description": "Fault 7 blanking source.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7CNT",
-        "description": "Fault 7 counter.",
-        "bit_offset": 18,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT7CRES",
-        "description": "Fault 7 counter reset.",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7RSTM",
-        "description": "Fault 7 reset mode.",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8BLKE",
-        "description": "Fault 8 blanking enable.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8BLKS",
-        "description": "Fault 8 blanking source.",
-        "bit_offset": 25,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8CNT",
-        "description": "Fault 8 counter.",
-        "bit_offset": 26,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT8CRES",
-        "description": "Fault 8 counter reset.",
-        "bit_offset": 30,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8RSTM",
-        "description": "Fault 8 reset mode.",
-        "bit_offset": 31,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8,
+            16,
+            24
+          ]
+        }
       }
     ]
   },
@@ -3098,64 +2219,65 @@
     "description": "HRTIM fault input register 5.",
     "fields": [
       {
-        "name": "FLT7E",
-        "description": "Fault 7 enable.",
+        "name": "FLTE",
+        "description": "Fault X+7 enable",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
-        "name": "FLT7P",
-        "description": "Fault 7 polarity.",
+        "name": "FLTP",
+        "description": "Fault X+7 polarity",
         "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
-        "name": "FLT7SRC",
-        "description": "Fault 7 source bit 0.",
+        "name": "FLTSRC",
+        "description": "Fault X+7 source bit 0",
         "bit_offset": 2,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       },
       {
-        "name": "FLT7F",
-        "description": "Fault 7 filter.",
+        "name": "FLTF",
+        "description": "Fault X+7 filter",
         "bit_offset": 3,
-        "bit_size": 4
+        "bit_size": 4,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        },
+        "enum": "FILTER"
       },
       {
-        "name": "FLT7LCK",
-        "description": "Fault 7 lock.",
+        "name": "FLTLCK",
+        "description": "Fault X+7 Lock",
         "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8E",
-        "description": "Fault 8 enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8P",
-        "description": "Fault 8 polarity.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8SRC",
-        "description": "Fault 8 source bit 0.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8F",
-        "description": "Fault 8 filter.",
-        "bit_offset": 11,
-        "bit_size": 4
-      },
-      {
-        "name": "FLT8LCK",
-        "description": "Fault 8 lock.",
-        "bit_offset": 15,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            8
+          ]
+        }
       }
     ]
   },
@@ -3163,68 +2285,38 @@
     "description": "High Resolution Timer: Interrupt Clear Register",
     "fields": [
       {
-        "name": "FLT1C",
-        "description": "Fault 1 interrupt flag clear.",
+        "name": "FLT",
+        "description": "Fault X Interrupt Flag Clear (index 5..7 = faults 6..8)",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2C",
-        "description": "Fault 2 interrupt flag clear.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3C",
-        "description": "Fault 3 interrupt flag clear.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4C",
-        "description": "Fault 4 interrupt flag clear.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT5C",
-        "description": "Fault 5 interrupt flag clear.",
-        "bit_offset": 4,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ]
+        }
       },
       {
         "name": "SYSFLT",
-        "description": "System fault interrupt flag clear.",
+        "description": "System Fault Interrupt Flag Clear",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
-        "name": "FLT6C",
-        "description": "Fault 6 interrupt flag clear.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7C",
-        "description": "Fault 7 interrupt flag clear.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8C",
-        "description": "Fault 8 interrupt flag clear.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
         "name": "DLLRDY",
-        "description": "DLL Ready Interrupt flag Clear.",
+        "description": "DLL Ready Interrupt Flag Clear (not available on STM32H7P)",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "BMPER",
-        "description": "Burst mode period flag clear.",
+        "description": "Burst Mode Period Interrupt Flag Clear",
         "bit_offset": 17,
         "bit_size": 1
       }
@@ -3234,68 +2326,38 @@
     "description": "High Resolution Timer: Interrupt Enable Register",
     "fields": [
       {
-        "name": "FLT1IE",
-        "description": "Fault 1 interrupt enable.",
+        "name": "FLT",
+        "description": "Fault X Interrupt Flag Enable (index 5..7 = faults 6..8)",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2IE",
-        "description": "Fault 2 interrupt enable.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3IE",
-        "description": "Fault 3 interrupt enable.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4IE",
-        "description": "Fault 4 interrupt enable.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT5IE",
-        "description": "Fault 5 interrupt enable.",
-        "bit_offset": 4,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ]
+        }
       },
       {
         "name": "SYSFLT",
-        "description": "System fault interrupt enable.",
+        "description": "System Fault Interrupt Flag Enable",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
-        "name": "FLT6IE",
-        "description": "Fault 6 interrupt enable.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7IE",
-        "description": "Fault 7 interrupt enable.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8IE",
-        "description": "Fault 8 interrupt enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
         "name": "DLLRDY",
-        "description": "DLL Ready Interrupt Enable.",
+        "description": "DLL Ready Interrupt Flag Enable (not available on STM32H7P)",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "BMPER",
-        "description": "Burst mode period interrupt enable.",
+        "description": "Burst Mode Period Interrupt Flag Enable",
         "bit_offset": 17,
         "bit_size": 1
       }
@@ -3305,68 +2367,38 @@
     "description": "High Resolution Timer: Interrupt Status Register",
     "fields": [
       {
-        "name": "FLT1",
-        "description": "Fault 1 interrupt flag.",
+        "name": "FLT",
+        "description": "Fault X Interrupt Flag (index 5..7 = faults 6..8)",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2",
-        "description": "Fault 2 interrupt flag.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3",
-        "description": "Fault 3 interrupt flag.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4",
-        "description": "Fault 4 interrupt flag.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT5",
-        "description": "Fault 5 interrupt flag.",
-        "bit_offset": 4,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8
+          ]
+        }
       },
       {
         "name": "SYSFLT",
-        "description": "System fault interrupt flag.",
+        "description": "System Fault Interrupt Flag",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
-        "name": "FLT6",
-        "description": "Fault 6 interrupt flag.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7",
-        "description": "Fault 7 interrupt flag.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8",
-        "description": "Fault 8 interrupt flag.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
         "name": "DLLRDY",
-        "description": "DLL Ready Interrupt Flag.",
+        "description": "DLL Ready Interrupt Flag (not available on STM32H7P)",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "BMPER",
-        "description": "Burst mode period interrupt flag.",
+        "description": "Burst Mode Period Interrupt Flag",
         "bit_offset": 17,
         "bit_size": 1
       }
@@ -3401,7 +2433,7 @@
     "description": "High Resolution Timer: Output Disable Status Register",
     "fields": [
       {
-        "name": "T1ODS",
+        "name": "T1ODIS",
         "description": "Timer X output 1 disable status.",
         "bit_offset": 0,
         "bit_size": 1,
@@ -3411,7 +2443,7 @@
         }
       },
       {
-        "name": "T2ODS",
+        "name": "T2ODIS",
         "description": "Timer X output 2 disable status.",
         "bit_offset": 1,
         "bit_size": 1,
@@ -3452,19 +2484,19 @@
     "fields": [
       {
         "name": "BMTRGSEL",
-        "description": "Update Enable Selection.",
+        "description": "Burst mode trigger selection (STM32G5). On STM32H7P this bit is HSPBKSEL (HSP break selection)",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "UPDENSEL",
-        "description": "Update Enable Selection.",
+        "description": "Update enable selection (STM32G5 only)",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "INSYNCSEL",
-        "description": "Synchronization Input Selection.",
+        "description": "Synchronization input selection (STM32G5 only)",
         "bit_offset": 2,
         "bit_size": 1
       }
@@ -3475,7 +2507,7 @@
     "fields": [
       {
         "name": "MCMP",
-        "description": "Master timer compare 1 value.",
+        "description": "Master timer compare X value.",
         "bit_offset": 0,
         "bit_size": 16
       }
@@ -3523,7 +2555,8 @@
         "name": "INTLVD",
         "description": "Interleaved mode.",
         "bit_offset": 6,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "INTLVD"
       },
       {
         "name": "SYNCIN",
@@ -3752,17 +2785,17 @@
     ]
   },
   "fieldset/TIMXCCR": {
-    "description": "Timerx Capture 2 Control Register",
+    "description": "Timerx Capture X Control Register",
     "fields": [
       {
         "name": "SWCPT",
-        "description": "Software capture.",
+        "description": "Software Capture",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "UPDCPT",
-        "description": "Update capture.",
+        "description": "Update Capture",
         "bit_offset": 1,
         "bit_size": 1
       },
@@ -3778,123 +2811,113 @@
       },
       {
         "name": "TWSET",
-        "description": "Timer F output 1 set.",
+        "description": "Timer A output 1 set (timer F in timer A)",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "TWRST",
-        "description": "Timer F output 1 reset.",
+        "description": "Timer A output 1 reset (timer F in timer A)",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
-        "name": "TWCMP1",
-        "description": "Timer F compare 1.",
+        "name": "TWCMP",
+        "description": "Timer A compare X (timer F in timer A)",
         "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "TWCMP2",
-        "description": "Timer E compare 2.",
-        "bit_offset": 15,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "TXSET",
-        "description": "Timer B output 1 set.",
+        "description": "Timer B output 1 set (timer F in timer B)",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "TXRST",
-        "description": "Timer B output 1 reset.",
+        "description": "Timer B output 1 reset (timer F in timer B)",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
-        "name": "TXCMP1",
-        "description": "Timer B compare 1.",
+        "name": "TXCMP",
+        "description": "Timer B compare X (timer F in timer B)",
         "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "TXCMP2",
-        "description": "Timer B compare 2.",
-        "bit_offset": 19,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "TYSET",
-        "description": "Timer C output 1 set.",
+        "description": "Timer C output 1 set (timer F in timer C)",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "TYRST",
-        "description": "Timer C output 1 reset.",
+        "description": "Timer C output 1 reset (timer F in timer C)",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
-        "name": "TCCMP1",
-        "description": "Timer C compare 1.",
+        "name": "TYCMP",
+        "description": "Timer C compare X (timer F in timer C)",
         "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "TCCMP2",
-        "description": "Timer C compare 2.",
-        "bit_offset": 23,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "TZSET",
-        "description": "Timer D output 1 set.",
+        "description": "Timer D output 1 set (timer F in timer D)",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "TZRST",
-        "description": "Timer D output 1 reset.",
+        "description": "Timer D output 1 reset (timer F in timer D)",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
-        "name": "TDCMP1",
-        "description": "Timer D compare 1.",
+        "name": "TZCMP",
+        "description": "Timer D compare X (timer F in timer D)",
         "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
-        "name": "TDCMP2",
-        "description": "Timer D compare 2.",
-        "bit_offset": 27,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "TTSET",
-        "description": "Timer E output 1 set.",
+        "description": "Timer E output 1 set (timer F in timer E)",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
         "name": "TTRST",
-        "description": "Timer E output 1 reset.",
+        "description": "Timer E output 1 reset (timer F in timer E)",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
-        "name": "TECMP1",
-        "description": "Timer E compare 1.",
+        "name": "TTCMP",
+        "description": "Timer E compare X (timer F in timer E)",
         "bit_offset": 30,
-        "bit_size": 1
-      },
-      {
-        "name": "TECMP2",
-        "description": "Timer E compare 2.",
-        "bit_offset": 31,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       }
     ]
   },
@@ -3926,7 +2949,7 @@
     "fields": [
       {
         "name": "CMP",
-        "description": "Timer x compare 1 value.",
+        "description": "Timer x compare X value.",
         "bit_offset": 0,
         "bit_size": 16
       }
@@ -3937,7 +2960,7 @@
     "fields": [
       {
         "name": "CMP",
-        "description": "Timer x compare 1 value.",
+        "description": "Timer x compare 1 value",
         "bit_offset": 0,
         "bit_size": 16
       },
@@ -3961,7 +2984,7 @@
     ]
   },
   "fieldset/TIMXCODE": {
-    "description": "HRTIM timer A crossbar override delayed fault event register.",
+    "description": "HRTIM timer x crossbar override delayed fault event register.",
     "fields": [
       {
         "name": "DLY1FLTD",
@@ -3978,144 +3001,146 @@
     ]
   },
   "fieldset/TIMXCOFE": {
-    "description": "HRTIM timer A crossbar override forcing event register.",
+    "description": "HRTIM timer x crossbar override forcing event register.",
     "fields": [
       {
         "name": "COFMA",
-        "description": "Crossbar override force mode output A.",
+        "description": "Crossbar override force mode output 1.",
         "bit_offset": 0,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "COFM"
       },
       {
         "name": "EEVAFRCA",
-        "description": "External event A forces output A.",
+        "description": "External event A forces output 1.",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "EEVBFRCA",
-        "description": "External event B forces output A.",
+        "description": "External event B forces output 1.",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
         "name": "EEVCFRCA",
-        "description": "External event C forces output A.",
+        "description": "External event C forces output 1.",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
         "name": "EEVDFRCA",
-        "description": "External event D forces output A.",
+        "description": "External event D forces output 1.",
         "bit_offset": 7,
         "bit_size": 1
       },
       {
         "name": "EEVEFRCA",
-        "description": "External event E forces output A.",
+        "description": "External event E forces output 1.",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "EEVFFRCA",
-        "description": "External event F forces output A.",
+        "description": "External event F forces output 1.",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "EEVGFRCA",
-        "description": "External event G forces output A.",
+        "description": "External event G forces output 1.",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
         "name": "EEVHFRCA",
-        "description": "External event H forces output A.",
+        "description": "External event H forces output 1.",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "EEVIFRCA",
-        "description": "External event I forces output A.",
+        "description": "External event I forces output 1.",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "EEVJFRCA",
-        "description": "External event J forces output A.",
+        "description": "External event J forces output 1.",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "COFMB",
-        "description": "Crossbar override force mode output B.",
+        "description": "Crossbar override force mode output 2.",
         "bit_offset": 16,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "COFM"
       },
       {
         "name": "EEVAFRCB",
-        "description": "External event A forces output B.",
+        "description": "External event A forces output 2.",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "EEVBFRCB",
-        "description": "External event B forces output B.",
+        "description": "External event B forces output 2.",
         "bit_offset": 21,
         "bit_size": 1
       },
       {
         "name": "EEVCFRCB",
-        "description": "External event C forces output B.",
+        "description": "External event C forces output 2.",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
         "name": "EEVDFRCB",
-        "description": "External event D forces output B.",
+        "description": "External event D forces output 2.",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
         "name": "EEVEFRCB",
-        "description": "External event E forces output B.",
+        "description": "External event E forces output 2.",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "EEVFFRCB",
-        "description": "External event F forces output B.",
+        "description": "External event F forces output 2.",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
         "name": "EEVGFRCB",
-        "description": "External event G forces output B.",
+        "description": "External event G forces output 2.",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
         "name": "EEVHFRCB",
-        "description": "External event H forces output B.",
+        "description": "External event H forces output 2.",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
         "name": "EEVIFRCB",
-        "description": "External event I forces output B.",
+        "description": "External event I forces output 2.",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
         "name": "EEVJFRCB",
-        "description": "External event J forces output B.",
+        "description": "External event J forces output 2.",
         "bit_offset": 29,
         "bit_size": 1
       }
     ]
   },
   "fieldset/TIMXCOTRG": {
-    "description": "HRTIM timer A crossbar override trigger register.",
+    "description": "HRTIM timer x crossbar override trigger register.",
     "fields": [
       {
         "name": "SWT",
@@ -4185,7 +3210,7 @@
       },
       {
         "name": "FLT3A4",
-        "description": "FLT2A3 trigger.",
+        "description": "FLT3A4 trigger.",
         "bit_offset": 11,
         "bit_size": 1
       },
@@ -4316,13 +3341,13 @@
     "fields": [
       {
         "name": "CPT",
-        "description": "Timer x capture 1 value.",
+        "description": "Timerx Capture X value",
         "bit_offset": 0,
         "bit_size": 16
       },
       {
         "name": "DIR",
-        "description": "Timer x capture 1 direction status.",
+        "description": "Timer x capture X direction status (up-down mode)",
         "bit_offset": 16,
         "bit_size": 1
       }
@@ -4333,142 +3358,123 @@
     "fields": [
       {
         "name": "CKPSC",
-        "description": "HRTIM timer x clock prescaler.",
+        "description": "HRTIM Timer x Clock prescaler",
         "bit_offset": 0,
         "bit_size": 3
       },
       {
         "name": "CONT",
-        "description": "Continuous mode.",
+        "description": "Continuous mode",
         "bit_offset": 3,
         "bit_size": 1
       },
       {
         "name": "RETRIG",
-        "description": "Re-triggerable mode.",
+        "description": "Re-triggerable mode",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "HALF",
-        "description": "Half mode enable.",
+        "description": "Half mode enable",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
         "name": "PSHPLL",
-        "description": "Push-pull mode enable.",
+        "description": "Push-Pull mode enable",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
         "name": "INTLVD",
-        "description": "Interleaved mode.",
+        "description": "Interleaved mode",
         "bit_offset": 7,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "INTLVD"
       },
       {
         "name": "RSYNCU",
-        "description": "Re-synchronized update.",
+        "description": "Re-synchronized update",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "SYNCRST",
-        "description": "Synchronization resets timer x.",
+        "description": "Synchronization Resets Timer X",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
         "name": "SYNCSTRT",
-        "description": "Synchronization starts timer x.",
+        "description": "Synchronization Starts Timer X",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "DELCMP2",
-        "description": "CMP2 auto-delayed mode.",
+        "description": "Delayed CMP2 mode",
         "bit_offset": 12,
         "bit_size": 2,
         "enum": "DELCMP"
       },
       {
         "name": "DELCMP4",
-        "description": "CMP4 auto-delayed mode.",
+        "description": "Delayed CMP4 mode",
         "bit_offset": 14,
         "bit_size": 2,
         "enum": "DELCMP"
       },
       {
-        "name": "TFU",
-        "description": "Timer F update.",
+        "name": "TU",
+        "description": "Timer X update",
         "bit_offset": 16,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ]
+        }
       },
       {
         "name": "REPU",
-        "description": "Timer x repetition update.",
+        "description": "Timer X Repetition update",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "RSTU",
-        "description": "Timer x reset update.",
+        "description": "Timer X reset update",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
-        "name": "TAU",
-        "description": "Timer A update.",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "TBU",
-        "description": "Timer B update.",
-        "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "TCU",
-        "description": "Timer C update.",
-        "bit_offset": 21,
-        "bit_size": 1
-      },
-      {
-        "name": "TDU",
-        "description": "Timer D update.",
-        "bit_offset": 22,
-        "bit_size": 1
-      },
-      {
-        "name": "TEU",
-        "description": "Timer E update.",
-        "bit_offset": 23,
-        "bit_size": 1
-      },
-      {
         "name": "MSTU",
-        "description": "Master timer update.",
+        "description": "Master Timer update",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "DACSYNC",
-        "description": "DAC synchronization.",
+        "description": "DAC Synchronization",
         "bit_offset": 25,
         "bit_size": 2,
         "enum": "DACSYNC"
       },
       {
         "name": "PREEN",
-        "description": "Preload enable.",
+        "description": "Preload enable",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
         "name": "UPDGAT",
-        "description": "Update gating.",
+        "description": "Update Gating",
         "bit_offset": 28,
         "bit_size": 4,
         "enum": "UPDGAT"
@@ -4506,31 +3512,36 @@
         "name": "ROM",
         "description": "Roll-over mode.",
         "bit_offset": 6,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "ROM"
       },
       {
         "name": "OUTROM",
         "description": "Output roll-over mode.",
         "bit_offset": 8,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "ROM"
       },
       {
         "name": "ADROM",
         "description": "ADC roll-over mode.",
         "bit_offset": 10,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "ROM"
       },
       {
         "name": "BMROM",
         "description": "Burst mode roll-over mode.",
         "bit_offset": 12,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "ROM"
       },
       {
         "name": "FEROM",
         "description": "Fault and event roll-over mode.",
         "bit_offset": 14,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "ROM"
       },
       {
         "name": "GTCMP1",
@@ -4598,32 +3609,18 @@
     "description": "Timerx DMA / Interrupt Enable Register",
     "fields": [
       {
-        "name": "CMP1IE",
-        "description": "Compare 1 interrupt enable.",
+        "name": "CMPIE",
+        "description": "Compare X Interrupt Enable",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP2IE",
-        "description": "Compare 2 interrupt enable.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP3IE",
-        "description": "Compare 3 interrupt enable.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP4IE",
-        "description": "Compare 4 interrupt enable.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "REPIE",
-        "description": "Repetition interrupt enable.",
+        "description": "Repetition Interrupt Enable",
         "bit_offset": 4,
         "bit_size": 1
       },
@@ -4635,55 +3632,53 @@
       },
       {
         "name": "UPDIE",
-        "description": "Update interrupt enable.",
+        "description": "Update Interrupt Enable",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
-        "name": "CPT1IE",
-        "description": "Capture interrupt enable.",
+        "name": "CPTIE",
+        "description": "Capture Interrupt Enable",
         "bit_offset": 7,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "CPT2IE",
-        "description": "Capture interrupt enable.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "SET1IE",
-        "description": "Output 1 set interrupt enable timer x.",
+        "name": "SETRIE",
+        "description": "Output X Set Interrupt Enable",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
-        "name": "RST1IE",
-        "description": "Output 1 reset interrupt enable timer x.",
+        "name": "RSTRIE",
+        "description": "Output X Reset Interrupt Enable",
         "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "SET2IE",
-        "description": "Output 2 set interrupt enable timer x.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "RST2IE",
-        "description": "Output 2 reset interrupt enable timer x.",
-        "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
         "name": "RSTIE",
-        "description": "Reset/roll-over interrupt enable.",
+        "description": "Reset/roll-over Interrupt Enable",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "DLYPRTIE",
-        "description": "Delayed protection interrupt enable.",
+        "description": "Delayed Protection Interrupt Enable",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -4694,32 +3689,18 @@
         "bit_size": 1
       },
       {
-        "name": "CMP1DE",
-        "description": "Compare 1 DMA request enable.",
+        "name": "CMPDE",
+        "description": "Compare X DMA request Enable",
         "bit_offset": 16,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP2DE",
-        "description": "Compare 2 DMA request enable.",
-        "bit_offset": 17,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP3DE",
-        "description": "Compare 3 DMA request enable.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP4DE",
-        "description": "Compare 4 DMA request enable.",
-        "bit_offset": 19,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "REPDE",
-        "description": "Repetition DMA request enable.",
+        "description": "Repetition DMA request Enable",
         "bit_offset": 20,
         "bit_size": 1
       },
@@ -4731,55 +3712,53 @@
       },
       {
         "name": "UPDDE",
-        "description": "Update DMA request enable.",
+        "description": "Update DMA request Enable",
         "bit_offset": 22,
         "bit_size": 1
       },
       {
-        "name": "CPT1DE",
-        "description": "Capture 1 DMA request enable.",
+        "name": "CPTDE",
+        "description": "Capture X DMA request Enable",
         "bit_offset": 23,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "CPT2DE",
-        "description": "Capture 2 DMA request enable.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "SET1DE",
-        "description": "Output 1 set DMA request enable timer x.",
+        "name": "SETRDE",
+        "description": "Output X Set DMA request Enable",
         "bit_offset": 25,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
-        "name": "RST1DE",
-        "description": "Output 1 reset DMA request enable timer x.",
+        "name": "RSTRDE",
+        "description": "Output X Reset DMA request Enable",
         "bit_offset": 26,
-        "bit_size": 1
-      },
-      {
-        "name": "SET2DE",
-        "description": "Output 2 set DMA request enable timer x.",
-        "bit_offset": 27,
-        "bit_size": 1
-      },
-      {
-        "name": "RST2DE",
-        "description": "Output 2 reset DMA request enable timer x.",
-        "bit_offset": 28,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
         "name": "RSTDE",
-        "description": "Reset/roll-over DMA request enable.",
+        "description": "Reset/roll-over DMA request Enable",
         "bit_offset": 29,
         "bit_size": 1
       },
       {
         "name": "DLYPRTDE",
-        "description": "Delayed protection DMA request enable.",
+        "description": "Delayed Protection DMA request Enable",
         "bit_offset": 30,
         "bit_size": 1
       },
@@ -4842,7 +3821,8 @@
         "name": "DTM",
         "description": "Deadtime mode.",
         "bit_offset": 26,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "DTM"
       },
       {
         "name": "DTFSLK",
@@ -4862,69 +3842,30 @@
     "description": "Timer X External Event Filtering Register",
     "fields": [
       {
-        "name": "EEALTCH",
-        "description": "External event A latch.",
+        "name": "LTCH",
+        "description": "External Event X latch",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 5,
+          "stride": 6
+        }
       },
       {
-        "name": "EEAFLTR",
-        "description": "External event A filter.",
+        "name": "FLTR",
+        "description": "External Event X filter",
         "bit_offset": 1,
-        "bit_size": 5
-      },
-      {
-        "name": "EEBLTCH",
-        "description": "External event B latch.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "EEBFLTR",
-        "description": "External event B filter.",
-        "bit_offset": 7,
-        "bit_size": 5
-      },
-      {
-        "name": "EECLTCH",
-        "description": "External event C latch.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "EECFLTR",
-        "description": "External event C filter.",
-        "bit_offset": 13,
-        "bit_size": 5
-      },
-      {
-        "name": "EEDLTCH",
-        "description": "External event D latch.",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
-        "name": "EEDFLTR",
-        "description": "External event D filter.",
-        "bit_offset": 19,
-        "bit_size": 5
-      },
-      {
-        "name": "EEELTCH",
-        "description": "External event E latch.",
-        "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "EEEFLTR",
-        "description": "External event E filter.",
-        "bit_offset": 25,
-        "bit_size": 5
+        "bit_size": 5,
+        "array": {
+          "len": 5,
+          "stride": 6
+        },
+        "enum": "EEFLTR"
       }
     ]
   },
   "fieldset/TIMXEEFR3": {
-    "description": "HRTIM timer A external event filtering register 3.",
+    "description": "HRTIM timer x external event filtering register 3.",
     "fields": [
       {
         "name": "EEVYCE",
@@ -4989,67 +3930,77 @@
     ]
   },
   "fieldset/TIMXEESEL": {
-    "description": "HRTIM timer A external event selection register.",
+    "description": "HRTIM timer x external event selection register.",
     "fields": [
       {
         "name": "EEVASEL",
-        "description": "External event A selection.",
+        "description": "External event A selection",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVBSEL",
-        "description": "External event B selection.",
+        "description": "External event B selection",
         "bit_offset": 3,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVCSEL",
-        "description": "External event C selection.",
+        "description": "External event C selection",
         "bit_offset": 6,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVDSEL",
-        "description": "External event D selection.",
+        "description": "External event D selection",
         "bit_offset": 9,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVESEL",
-        "description": "External event E selection.",
+        "description": "External event E selection",
         "bit_offset": 12,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVFSEL",
-        "description": "External event F selection.",
+        "description": "External event F selection",
         "bit_offset": 16,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVGSEL",
-        "description": "External event G selection.",
+        "description": "External event G selection",
         "bit_offset": 19,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVHSEL",
-        "description": "External event H selection.",
+        "description": "External event H selection",
         "bit_offset": 22,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVISEL",
-        "description": "External event I selection.",
+        "description": "External event I selection",
         "bit_offset": 25,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       },
       {
         "name": "EEVJSEL",
-        "description": "External event J selection.",
+        "description": "External event J selection",
         "bit_offset": 28,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "EEVSEL"
       }
     ]
   },
@@ -5057,52 +4008,14 @@
     "description": "Timerx Fault Register",
     "fields": [
       {
-        "name": "FLT1EN",
-        "description": "Fault 1 enable.",
+        "name": "FLTEN",
+        "description": "Fault X enable",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT2EN",
-        "description": "Fault 2 enable.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT3EN",
-        "description": "Fault 3 enable.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT4EN",
-        "description": "Fault 4 enable.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT5EN",
-        "description": "Fault 5 enable.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT6EN",
-        "description": "Fault 6 enable.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT7EN",
-        "description": "Fault 7 enable.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "FLT8EN",
-        "description": "Fault 8 enable.",
-        "bit_offset": 7,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 8,
+          "stride": 1
+        }
       },
       {
         "name": "FLT1A2EN",
@@ -5148,7 +4061,7 @@
       },
       {
         "name": "FLTLCK",
-        "description": "Fault sources lock.",
+        "description": "Fault sources Lock",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -5158,32 +4071,18 @@
     "description": "Timerx Interrupt Clear Register",
     "fields": [
       {
-        "name": "CMP1C",
-        "description": "Compare 1 interrupt flag clear.",
+        "name": "CMPC",
+        "description": "Compare X Interrupt flag Clear",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP2C",
-        "description": "Compare 2 interrupt flag clear.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP3C",
-        "description": "Compare 3 interrupt flag clear.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP4C",
-        "description": "Compare 4 interrupt flag clear.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "REPC",
-        "description": "Repetition interrupt flag clear.",
+        "description": "Repetition Interrupt flag Clear",
         "bit_offset": 4,
         "bit_size": 1
       },
@@ -5195,55 +4094,53 @@
       },
       {
         "name": "UPDC",
-        "description": "Update interrupt flag clear.",
+        "description": "Update Interrupt flag Clear",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
-        "name": "CPT1C",
-        "description": "Capture 1 interrupt flag clear.",
+        "name": "CPTC",
+        "description": "Capture X Interrupt flag Clear",
         "bit_offset": 7,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "CPT2C",
-        "description": "Capture 2 interrupt flag clear.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "SET1C",
-        "description": "Output 1 set flag clear timer x.",
+        "name": "SETRC",
+        "description": "Output X Set flag Clear",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
-        "name": "RST1C",
-        "description": "Output 1 reset flag clear timer x.",
+        "name": "RSTRC",
+        "description": "Output X Reset flag Clear",
         "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "SET2C",
-        "description": "Output 2 set flag clear timer x.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "RST2C",
-        "description": "Output 2 reset flag clear timer x.",
-        "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
         "name": "RSTC",
-        "description": "Reset interrupt flag clear.",
+        "description": "Reset Interrupt flag Clear",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "DLYPRTC",
-        "description": "Delayed protection flag clear.",
+        "description": "Delayed Protection Flag Clear",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -5259,32 +4156,18 @@
     "description": "Timerx Interrupt Status Register",
     "fields": [
       {
-        "name": "CMP1",
-        "description": "Compare 1 interrupt flag.",
+        "name": "CMP",
+        "description": "Compare X Interrupt Flag",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP2",
-        "description": "Compare 2 interrupt flag.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP3",
-        "description": "Compare 3 interrupt flag.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP4",
-        "description": "Compare 4 interrupt flag.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 4,
+          "stride": 1
+        }
       },
       {
         "name": "REP",
-        "description": "Repetition interrupt flag.",
+        "description": "Repetition Interrupt Flag",
         "bit_offset": 4,
         "bit_size": 1
       },
@@ -5296,55 +4179,53 @@
       },
       {
         "name": "UPD",
-        "description": "Update interrupt flag.",
+        "description": "Update Interrupt Flag",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
-        "name": "CPT1",
-        "description": "Capture 1 interrupt flag.",
+        "name": "CPT",
+        "description": "Capture X Interrupt Flag",
         "bit_offset": 7,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "CPT2",
-        "description": "Capture 2 interrupt flag.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "SET1",
-        "description": "Output 1 set interrupt flag timer x.",
+        "name": "SETR",
+        "description": "Output X Set Interrupt Flag",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
-        "name": "RST1",
-        "description": "Output 1 reset interrupt flag timer x.",
+        "name": "RSTR",
+        "description": "Output X Reset Interrupt Flag",
         "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "SET2",
-        "description": "Output 2 set interrupt flag timer x.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "RST2",
-        "description": "Output 2 reset interrupt flag timer x.",
-        "bit_offset": 12,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "offsets": [
+            0,
+            2
+          ]
+        }
       },
       {
         "name": "RST",
-        "description": "Reset and/or roll-over interrupt flag.",
+        "description": "Reset Interrupt Flag",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "DLYPRT",
-        "description": "Delayed protection flag.",
+        "description": "Delayed Protection Flag",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -5356,41 +4237,37 @@
       },
       {
         "name": "CPPSTAT",
-        "description": "Current push-pull status.",
+        "description": "Current Push Pull Status",
         "bit_offset": 16,
         "bit_size": 1,
         "enum": "CPPSTAT"
       },
       {
         "name": "IPPSTAT",
-        "description": "Idle push-pull Status.",
+        "description": "Idle Push Pull Status",
         "bit_offset": 17,
         "bit_size": 1,
         "enum": "IPPSTAT"
       },
       {
-        "name": "O1STAT",
-        "description": "Output 1 status.",
+        "name": "OSTAT",
+        "description": "Output X State",
         "bit_offset": 18,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
-        "name": "O2STAT",
-        "description": "Output 2 status.",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
-        "name": "O1CPY",
-        "description": "Output 1 copy.",
+        "name": "OCPY",
+        "description": "Output X Copy",
         "bit_offset": 20,
-        "bit_size": 1
-      },
-      {
-        "name": "O2CPY",
-        "description": "Output 2 copy.",
-        "bit_offset": 21,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "COS",
@@ -5557,16 +4434,14 @@
         "bit_size": 1
       },
       {
-        "name": "CMP2",
-        "description": "Timer X compare 2 reset",
+        "name": "CMP",
+        "description": "Timer X compare 2 (index 0) / compare 4 (index 1) reset",
         "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "CMP4",
-        "description": "Timer X compare 4 reset",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "MSTPER",
@@ -5700,6 +4575,199 @@
       }
     ]
   },
+  "enum/ADUSRC": {
+    "description": "ADC trigger update source",
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "MASTER",
+        "description": "Master timer",
+        "value": 0
+      },
+      {
+        "name": "TIMER_A",
+        "description": "Timer A",
+        "value": 1
+      },
+      {
+        "name": "TIMER_B",
+        "description": "Timer B",
+        "value": 2
+      },
+      {
+        "name": "TIMER_C",
+        "description": "Timer C",
+        "value": 3
+      },
+      {
+        "name": "TIMER_D",
+        "description": "Timer D",
+        "value": 4
+      },
+      {
+        "name": "TIMER_E",
+        "description": "Timer E",
+        "value": 5
+      },
+      {
+        "name": "TIMER_F",
+        "description": "Timer F",
+        "value": 6
+      }
+    ]
+  },
+  "enum/BMCLK": {
+    "description": "Burst mode clock source",
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "MASTER",
+        "description": "Master timer counter reset/roll-over",
+        "value": 0
+      },
+      {
+        "name": "TIMER_A",
+        "description": "Timer A counter reset/roll-over",
+        "value": 1
+      },
+      {
+        "name": "TIMER_B",
+        "description": "Timer B counter reset/roll-over",
+        "value": 2
+      },
+      {
+        "name": "TIMER_C",
+        "description": "Timer C counter reset/roll-over",
+        "value": 3
+      },
+      {
+        "name": "TIMER_D",
+        "description": "Timer D counter reset/roll-over",
+        "value": 4
+      },
+      {
+        "name": "TIMER_E",
+        "description": "Timer E counter reset/roll-over",
+        "value": 5
+      },
+      {
+        "name": "ON_CHIP_EVENT1",
+        "description": "On-chip event 1 (hrtim_bm_ck1), acting as a burst mode counter clock",
+        "value": 6
+      },
+      {
+        "name": "ON_CHIP_EVENT2",
+        "description": "On-chip event 2 (hrtim_bm_ck2), acting as a burst mode counter clock",
+        "value": 7
+      },
+      {
+        "name": "ON_CHIP_EVENT3",
+        "description": "On-chip event 3 (hrtim_bm_ck3), acting as a burst mode counter clock",
+        "value": 8
+      },
+      {
+        "name": "ON_CHIP_EVENT4",
+        "description": "On-chip event 4 (hrtim_bm_ck4), acting as a burst mode counter clock",
+        "value": 9
+      },
+      {
+        "name": "PRESCALED",
+        "description": "Prescaled f_HRTIM clock (as per BMPRSC setting)",
+        "value": 10
+      },
+      {
+        "name": "TIMER_F",
+        "description": "Timer F counter reset/roll-over",
+        "value": 11
+      }
+    ]
+  },
+  "enum/BMPRSC": {
+    "description": "Burst mode prescaler",
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Div1",
+        "description": "Clock not divided",
+        "value": 0
+      },
+      {
+        "name": "Div2",
+        "description": "Division by 2",
+        "value": 1
+      },
+      {
+        "name": "Div4",
+        "description": "Division by 4",
+        "value": 2
+      },
+      {
+        "name": "Div8",
+        "description": "Division by 8",
+        "value": 3
+      },
+      {
+        "name": "Div16",
+        "description": "Division by 16",
+        "value": 4
+      },
+      {
+        "name": "Div32",
+        "description": "Division by 32",
+        "value": 5
+      },
+      {
+        "name": "Div64",
+        "description": "Division by 64",
+        "value": 6
+      },
+      {
+        "name": "Div128",
+        "description": "Division by 128",
+        "value": 7
+      },
+      {
+        "name": "Div256",
+        "description": "Division by 256",
+        "value": 8
+      },
+      {
+        "name": "Div512",
+        "description": "Division by 512",
+        "value": 9
+      },
+      {
+        "name": "Div1024",
+        "description": "Division by 1024",
+        "value": 10
+      },
+      {
+        "name": "Div2048",
+        "description": "Division by 2048",
+        "value": 11
+      },
+      {
+        "name": "Div4096",
+        "description": "Division by 4096",
+        "value": 12
+      },
+      {
+        "name": "Div8192",
+        "description": "Division by 8192",
+        "value": 13
+      },
+      {
+        "name": "Div16384",
+        "description": "Division by 16384",
+        "value": 14
+      },
+      {
+        "name": "Div32768",
+        "description": "Division by 32768",
+        "value": 15
+      }
+    ]
+  },
   "enum/BRSTDMA": {
     "bit_size": 2,
     "variants": [
@@ -5717,6 +4785,63 @@
         "name": "Rollover",
         "description": "Update done on master timer roll-over following a DMA burst transfer completion",
         "value": 2
+      }
+    ]
+  },
+  "enum/CALRTE": {
+    "description": "DLL calibration rate",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Cycles1048576",
+        "description": "1048576 * t_HRTIM",
+        "value": 0
+      },
+      {
+        "name": "Cycles131072",
+        "description": "131072 * t_HRTIM",
+        "value": 1
+      },
+      {
+        "name": "Cycles16384",
+        "description": "16384 * t_HRTIM",
+        "value": 2
+      },
+      {
+        "name": "Cycles2048",
+        "description": "2048 * t_HRTIM",
+        "value": 3
+      }
+    ]
+  },
+  "enum/COFM": {
+    "description": "Crossbar override force mode",
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "Delayed1Fault",
+        "description": "Delayed 1 fault",
+        "value": 0
+      },
+      {
+        "name": "Delayed2Fault",
+        "description": "Delayed 2 fault",
+        "value": 1
+      },
+      {
+        "name": "ForceInactive",
+        "description": "Output forced to inactive level",
+        "value": 2
+      },
+      {
+        "name": "ForceActive",
+        "description": "Output forced to active level",
+        "value": 3
+      },
+      {
+        "name": "ForceOnEvents",
+        "description": "Output forced on events, as defined with EEVxFRCy bits",
+        "value": 4
       }
     ]
   },
@@ -5760,6 +4885,47 @@
       }
     ]
   },
+  "enum/DBSS": {
+    "description": "DMA burst source selection",
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "MASTER",
+        "description": "Master timer",
+        "value": 1
+      },
+      {
+        "name": "TIMER_A",
+        "description": "Timer A",
+        "value": 2
+      },
+      {
+        "name": "TIMER_B",
+        "description": "Timer B",
+        "value": 3
+      },
+      {
+        "name": "TIMER_C",
+        "description": "Timer C",
+        "value": 4
+      },
+      {
+        "name": "TIMER_D",
+        "description": "Timer D",
+        "value": 5
+      },
+      {
+        "name": "TIMER_E",
+        "description": "Timer E",
+        "value": 6
+      },
+      {
+        "name": "TIMER_F",
+        "description": "Timer F",
+        "value": 7
+      }
+    ]
+  },
   "enum/DELCMP": {
     "bit_size": 2,
     "variants": [
@@ -5769,18 +4935,18 @@
         "value": 0
       },
       {
-        "name": "Capture1",
-        "description": "CMP is recomputed and is active following a capture 1 event",
+        "name": "CaptureX",
+        "description": "Compare value recomputed and active following a capture event (capture 1 for DELCMP2, capture 2 for DELCMP4)",
         "value": 1
       },
       {
         "name": "CaptureX_Compare1",
-        "description": "CMP is recomputed and is active following a capture 1 event or a Compare 1 match",
+        "description": "Compare value recomputed and active following a capture event, or after compare 1 match (timeout)",
         "value": 2
       },
       {
         "name": "CaptureX_Compare3",
-        "description": "CMP is recomputed and is active following a capture 1 event or a Compare 3 match",
+        "description": "Compare value recomputed and active following a capture event, or after compare 3 match (timeout)",
         "value": 3
       }
     ]
@@ -5789,44 +4955,222 @@
     "bit_size": 3,
     "variants": [
       {
-        "name": "Output1_EE6",
-        "description": "Output 1 delayed idle on external event 6",
+        "name": "Output1_Eev1st",
+        "description": "Output 1 delayed idle on external event H",
         "value": 0
       },
       {
-        "name": "Output2_EE6",
-        "description": "Output 2 delayed idle on external event 6",
+        "name": "Output2_Eev1st",
+        "description": "Output 2 delayed idle on external event H",
         "value": 1
       },
       {
-        "name": "Output1And2_EE6",
-        "description": "Output 1 and 2 delayed idle on external event 6",
+        "name": "Output1And2_Eev1st",
+        "description": "Output 1 and 2 delayed idle on external event H",
         "value": 2
       },
       {
-        "name": "Balanced_EE6",
-        "description": "Balanced idle on external event 6",
+        "name": "Balanced_Eev1st",
+        "description": "Balanced idle on external event H",
         "value": 3
       },
       {
-        "name": "Output1_EE7",
-        "description": "Output 1 delayed idle on external event 7",
+        "name": "Output1_Eev2nd",
+        "description": "Output 1 delayed idle on external event I",
         "value": 4
       },
       {
-        "name": "Output2_EE7",
-        "description": "Output 2 delayed idle on external event 7",
+        "name": "Output2_Eev2nd",
+        "description": "Output 2 delayed idle on external event I",
         "value": 5
       },
       {
-        "name": "Output1And2_EE7",
-        "description": "Output 1 and 2 delayed idle on external event 7",
+        "name": "Output1And2_Eev2nd",
+        "description": "Output 1 and 2 delayed idle on external event I",
         "value": 6
       },
       {
-        "name": "Balanced_EE7",
-        "description": "Balanced idle on external event 7",
+        "name": "Balanced_Eev2nd",
+        "description": "Balanced idle on external event I",
         "value": 7
+      }
+    ]
+  },
+  "enum/DTM": {
+    "description": "Deadtime mode",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Complementary",
+        "description": "Deadtime complementary mode",
+        "value": 0
+      },
+      {
+        "name": "Insertion",
+        "description": "Deadtime insertion mode",
+        "value": 1
+      },
+      {
+        "name": "InsertionDisarm",
+        "description": "Deadtime insertion and disarm mode",
+        "value": 2
+      }
+    ]
+  },
+  "enum/EEFLTR": {
+    "bit_size": 5,
+    "variants": [
+      {
+        "name": "Disabled",
+        "description": "No filtering",
+        "value": 0
+      },
+      {
+        "name": "BlankResetToCompare1",
+        "description": "Blanking from counter reset/roll-over to Compare 1",
+        "value": 1
+      },
+      {
+        "name": "BlankResetToCompare2",
+        "description": "Blanking from counter reset/roll-over to Compare 2",
+        "value": 2
+      },
+      {
+        "name": "BlankResetToCompare3",
+        "description": "Blanking from counter reset/roll-over to Compare 3",
+        "value": 3
+      },
+      {
+        "name": "BlankResetToCompare4",
+        "description": "Blanking from counter reset/roll-over to Compare 4",
+        "value": 4
+      },
+      {
+        "name": "WindowResetToCompare2",
+        "description": "Windowing from counter reset/roll-over to compare 2",
+        "value": 13
+      },
+      {
+        "name": "WindowResetToCompare3",
+        "description": "Windowing from counter reset/roll-over to compare 3",
+        "value": 14
+      },
+      {
+        "name": "WindowTIMWIN",
+        "description": "Windowing from another timing unit: TIMWIN source",
+        "value": 15
+      },
+      {
+        "name": "BlankCompare1ToReset",
+        "description": "Blanking from compare 1 to counter reset/roll-over",
+        "value": 16
+      },
+      {
+        "name": "BlankCompare2ToReset",
+        "description": "Blanking from compare 2 to counter reset/roll-over",
+        "value": 17
+      },
+      {
+        "name": "BlankCompare1ToCompare2",
+        "description": "Blanking from compare 1 to compare 2",
+        "value": 18
+      },
+      {
+        "name": "BlankCompare3ToCompare4",
+        "description": "Blanking from compare 3 to compare 4",
+        "value": 19
+      },
+      {
+        "name": "WindowCompare1ToReset",
+        "description": "Windowing from compare 1 to counter reset/roll-over",
+        "value": 20
+      },
+      {
+        "name": "WindowCompare2ToReset",
+        "description": "Windowing from compare 2 to counter reset/roll-over",
+        "value": 21
+      },
+      {
+        "name": "WindowCompare1ToCompare2",
+        "description": "Windowing from compare 1 to compare 2",
+        "value": 22
+      },
+      {
+        "name": "WindowCompare3ToCompare4",
+        "description": "Windowing from compare 3 to compare 4",
+        "value": 23
+      },
+      {
+        "name": "WindowTIMWIN2",
+        "description": "Windowing from another timing unit: TIMWIN2 source",
+        "value": 24
+      },
+      {
+        "name": "WindowTIMWIN3",
+        "description": "Windowing from another timing unit: TIMWIN3 source",
+        "value": 25
+      },
+      {
+        "name": "BlankPeriodToCompare1",
+        "description": "Blanking from period event to compare 1",
+        "value": 26
+      },
+      {
+        "name": "BlankPeriodToCompare2",
+        "description": "Blanking from period event to compare 2",
+        "value": 27
+      }
+    ]
+  },
+  "enum/EESNS": {
+    "description": "External event sensitivity",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Level",
+        "description": "On active level defined by EExPOL bit",
+        "value": 0
+      },
+      {
+        "name": "RisingEdge",
+        "description": "Rising edge, whatever EExPOL bit value",
+        "value": 1
+      },
+      {
+        "name": "FallingEdge",
+        "description": "Falling edge, whatever EExPOL bit value",
+        "value": 2
+      },
+      {
+        "name": "BothEdges",
+        "description": "Both edges, whatever EExPOL bit value",
+        "value": 3
+      }
+    ]
+  },
+  "enum/EEVSEL": {
+    "description": "External event selection (EEVx = timer external event, EEVn = input external event)",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "PRIMARY",
+        "description": "Primary input event (EEVA: EEV1, EEVB: EEV2, ...)",
+        "value": 0
+      },
+      {
+        "name": "ALTERNATE",
+        "description": "Alternate input event (EEVA: EEV11, ...)",
+        "value": 1
+      },
+      {
+        "name": "AND_NEXT",
+        "description": "Primary input event AND next primary input event (EEVA: EEV1 AND EEV2, ...)",
+        "value": 2
+      },
+      {
+        "name": "AND_ALTERNATE",
+        "description": "Primary input event AND alternate input event (EEVA: EEV1 AND EEV11, ...)",
+        "value": 3
       }
     ]
   },
@@ -5852,6 +5196,113 @@
         "name": "SetHighZ",
         "description": "Output goes to high-z state after a fault event",
         "value": 3
+      }
+    ]
+  },
+  "enum/FILTER": {
+    "description": "Digital filter (external events and faults)",
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Disabled",
+        "description": "Filter disabled",
+        "value": 0
+      },
+      {
+        "name": "FhrtimN2",
+        "description": "f_SAMPLING = f_HRTIM, N=2",
+        "value": 1
+      },
+      {
+        "name": "FhrtimN4",
+        "description": "f_SAMPLING = f_HRTIM, N=4",
+        "value": 2
+      },
+      {
+        "name": "FhrtimN8",
+        "description": "f_SAMPLING = f_HRTIM, N=8",
+        "value": 3
+      },
+      {
+        "name": "Div2N6",
+        "description": "f_SAMPLING = f_EEVS/2 (f_FLTS/2 for faults), N=6",
+        "value": 4
+      },
+      {
+        "name": "Div2N8",
+        "description": "f_SAMPLING = f_EEVS/2 (f_FLTS/2 for faults), N=8",
+        "value": 5
+      },
+      {
+        "name": "Div4N6",
+        "description": "f_SAMPLING = f_EEVS/4 (f_FLTS/4 for faults), N=6",
+        "value": 6
+      },
+      {
+        "name": "Div4N8",
+        "description": "f_SAMPLING = f_EEVS/4 (f_FLTS/4 for faults), N=8",
+        "value": 7
+      },
+      {
+        "name": "Div8N6",
+        "description": "f_SAMPLING = f_EEVS/8 (f_FLTS/8 for faults), N=6",
+        "value": 8
+      },
+      {
+        "name": "Div8N8",
+        "description": "f_SAMPLING = f_EEVS/8 (f_FLTS/8 for faults), N=8",
+        "value": 9
+      },
+      {
+        "name": "Div16N5",
+        "description": "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=5",
+        "value": 10
+      },
+      {
+        "name": "Div16N6",
+        "description": "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=6",
+        "value": 11
+      },
+      {
+        "name": "Div16N8",
+        "description": "f_SAMPLING = f_EEVS/16 (f_FLTS/16 for faults), N=8",
+        "value": 12
+      },
+      {
+        "name": "Div32N5",
+        "description": "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=5",
+        "value": 13
+      },
+      {
+        "name": "Div32N6",
+        "description": "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=6",
+        "value": 14
+      },
+      {
+        "name": "Div32N8",
+        "description": "f_SAMPLING = f_EEVS/32 (f_FLTS/32 for faults), N=8",
+        "value": 15
+      }
+    ]
+  },
+  "enum/INTLVD": {
+    "description": "Interleaved mode",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Disabled",
+        "description": "Interleaved mode disabled",
+        "value": 0
+      },
+      {
+        "name": "Triple",
+        "description": "Triple interleaved mode",
+        "value": 1
+      },
+      {
+        "name": "Quad",
+        "description": "Quad interleaved mode",
+        "value": 2
       }
     ]
   },
@@ -5882,6 +5333,53 @@
         "name": "ActiveLow",
         "description": "Negative polarity (output active low)",
         "value": 1
+      }
+    ]
+  },
+  "enum/ROM": {
+    "description": "Roll-over mode (up-down counting mode)",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "ZeroOrPeriod",
+        "description": "Event generated when the counter is equal to 0 or to the period value",
+        "value": 0
+      },
+      {
+        "name": "Zero",
+        "description": "Event generated when the counter is equal to 0",
+        "value": 1
+      },
+      {
+        "name": "Period",
+        "description": "Event generated when the counter is equal to the period value",
+        "value": 2
+      }
+    ]
+  },
+  "enum/SAMPLINGDIV": {
+    "description": "Sampling clock division",
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Div1",
+        "description": "f_SAMPLING = f_HRTIM",
+        "value": 0
+      },
+      {
+        "name": "Div2",
+        "description": "f_SAMPLING = f_HRTIM / 2",
+        "value": 1
+      },
+      {
+        "name": "Div4",
+        "description": "f_SAMPLING = f_HRTIM / 4",
+        "value": 2
+      },
+      {
+        "name": "Div8",
+        "description": "f_SAMPLING = f_HRTIM / 8",
+        "value": 3
       }
     ]
   },

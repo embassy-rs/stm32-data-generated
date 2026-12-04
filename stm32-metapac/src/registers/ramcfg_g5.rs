@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Ramcfg",
         extends: None,
-        description: Some("RAMCFG register block."),
+        description: Some("RAMs configuration controller."),
         items: &[
             BlockItem {
                 name: "m1cr",
-                description: Some("RAMCFG memory 1 control register."),
+                description: Some("RAMCFG memory 1 (SRAM1) control register."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1ier",
-                description: Some("RAMCFG memory 1 interrupt enable register."),
+                description: Some("RAMCFG memory 1 (SRAM1) interrupt enable register."),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1isr",
-                description: Some("RAMCFG memory 1 interrupt status register."),
+                description: Some("RAMCFG memory 1 (SRAM1) interrupt status register."),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1sear",
-                description: Some("RAMCFG memory 1 ECC single error address register."),
+                description: Some("RAMCFG memory 1 (SRAM1) ECC single error address register."),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1dear",
-                description: Some("RAMCFG memory 1 ECC double error address register."),
+                description: Some("RAMCFG memory 1 (SRAM1) ECC double error address register."),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1icr",
-                description: Some("RAMCFG memory 1 interrupt clear register."),
+                description: Some("RAMCFG memory 1 (SRAM1) interrupt clear register."),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1wpr1",
-                description: Some("RAMCFG memory 1 write protection register 1."),
+                description: Some(
+                    "RAMCFG memory 1 (SRAM1) write protection register 1. From the SVD only, unconfirmed (no RM available).",
+                ),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +87,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1ecckeyr",
-                description: Some("RAMCFG memory 1 ECC key register."),
+                description: Some("RAMCFG memory 1 (SRAM1) ECC key register."),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -96,7 +98,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m1erkeyr",
-                description: Some("RAMCFG memory 1 erase key register."),
+                description: Some("RAMCFG memory 1 (SRAM1) erase key register."),
                 array: None,
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
@@ -107,7 +109,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2cr",
-                description: Some("RAMCFG memory 2 control register."),
+                description: Some("RAMCFG memory 2 (SRAM2) control register."),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
@@ -118,7 +120,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2ier",
-                description: Some("RAMCFG memory 2 interrupt enable register."),
+                description: Some("RAMCFG memory 2 (SRAM2) interrupt enable register."),
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
@@ -129,7 +131,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2isr",
-                description: Some("RAMCFG memory 2 interrupt status register."),
+                description: Some("RAMCFG memory 2 (SRAM2) interrupt status register."),
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
@@ -140,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2sear",
-                description: Some("RAMCFG memory 2 ECC single error address register."),
+                description: Some("RAMCFG memory 2 (SRAM2) ECC single error address register."),
                 array: None,
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
@@ -151,7 +153,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2dear",
-                description: Some("RAMCFG memory 2 ECC double error address register."),
+                description: Some("RAMCFG memory 2 (SRAM2) ECC double error address register."),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -162,7 +164,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2icr",
-                description: Some("RAMCFG memory 2 interrupt clear register."),
+                description: Some("RAMCFG memory 2 (SRAM2) interrupt clear register."),
                 array: None,
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
@@ -173,7 +175,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2wpr1",
-                description: Some("RAMCFG memory 2 write protection register 1."),
+                description: Some("RAMCFG memory 2 (SRAM2) write protection register 1."),
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +186,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2wpr2",
-                description: Some("RAMCFG memory 2 write protection register 2."),
+                description: Some("RAMCFG memory 2 (SRAM2) write protection register 2."),
                 array: None,
                 byte_offset: 0x5c,
                 inner: BlockItemInner::Register(Register {
@@ -195,7 +197,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2ecckeyr",
-                description: Some("RAMCFG memory 2 ECC key register."),
+                description: Some("RAMCFG memory 2 (SRAM2) ECC key register."),
                 array: None,
                 byte_offset: 0x64,
                 inner: BlockItemInner::Register(Register {
@@ -206,7 +208,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m2erkeyr",
-                description: Some("RAMCFG memory 2 erase key register."),
+                description: Some("RAMCFG memory 2 (SRAM2) erase key register."),
                 array: None,
                 byte_offset: 0x68,
                 inner: BlockItemInner::Register(Register {
@@ -217,7 +219,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3cr",
-                description: Some("RAMCFG memory 3 control register."),
+                description: Some("RAMCFG memory 3 (SRAM3) control register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -228,7 +230,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3ier",
-                description: Some("RAMCFG memory 3 interrupt enable register."),
+                description: Some("RAMCFG memory 3 (SRAM3) interrupt enable register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
@@ -239,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3isr",
-                description: Some("RAMCFG memory 3 interrupt status register."),
+                description: Some("RAMCFG memory 3 (SRAM3) interrupt status register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0x88,
                 inner: BlockItemInner::Register(Register {
@@ -250,7 +252,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3sear",
-                description: Some("RAMCFG memory 3 ECC single error address register."),
+                description: Some("RAMCFG memory 3 (SRAM3) ECC single error address register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0x8c,
                 inner: BlockItemInner::Register(Register {
@@ -261,7 +263,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3dear",
-                description: Some("RAMCFG memory 3 ECC double error address register."),
+                description: Some("RAMCFG memory 3 (SRAM3) ECC double error address register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0x90,
                 inner: BlockItemInner::Register(Register {
@@ -272,7 +274,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3icr",
-                description: Some("RAMCFG memory 3 interrupt clear register."),
+                description: Some("RAMCFG memory 3 (SRAM3) interrupt clear register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0x94,
                 inner: BlockItemInner::Register(Register {
@@ -283,7 +285,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3ecckeyr",
-                description: Some("RAMCFG memory 3 ECC key register."),
+                description: Some("RAMCFG memory 3 (SRAM3) ECC key register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0xa4,
                 inner: BlockItemInner::Register(Register {
@@ -294,7 +296,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "m3erkeyr",
-                description: Some("RAMCFG memory 3 erase key register."),
+                description: Some("RAMCFG memory 3 (SRAM3) erase key register. Not on STM32G534/544."),
                 array: None,
                 byte_offset: 0xa8,
                 inner: BlockItemInner::Register(Register {
@@ -309,7 +311,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("RAMCFG memory control register."),
+            description: Some("RAMCFG memory control register (memories with ECC)."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -439,7 +441,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Isr",
             extends: None,
-            description: Some("RAMCFG memory interrupt status register."),
+            description: Some("RAMCFG memory interrupt status register (memories with ECC)."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -489,7 +491,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "pwp",
-                description: Some("SRAM 1-Kbyte page write protection."),
+                description: Some(
+                    "SRAM 1-Kbyte page write protection (index 0 is the lowest page covered by this register).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),

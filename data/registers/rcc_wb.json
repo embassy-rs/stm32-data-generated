@@ -54,7 +54,7 @@
       },
       {
         "name": "SMPSCR",
-        "description": "Step Down converter control register",
+        "description": "SMPS step-down converter control register",
         "byte_offset": 36,
         "fieldset": "SMPSCR"
       },
@@ -120,7 +120,7 @@
       },
       {
         "name": "APB1ENR1",
-        "description": "APB1ENR1",
+        "description": "APB1 peripheral clock enable register 1",
         "byte_offset": 88,
         "fieldset": "APB1ENR1"
       },
@@ -132,7 +132,7 @@
       },
       {
         "name": "APB2ENR",
-        "description": "APB2ENR",
+        "description": "APB2 peripheral clock enable register",
         "byte_offset": 96,
         "fieldset": "APB2ENR"
       },
@@ -156,7 +156,7 @@
       },
       {
         "name": "APB1SMENR1",
-        "description": "APB1SMENR1",
+        "description": "APB1 peripheral clocks enable in Sleep and Stop modes register 1",
         "byte_offset": 120,
         "fieldset": "APB1SMENR1"
       },
@@ -168,25 +168,25 @@
       },
       {
         "name": "APB2SMENR",
-        "description": "APB2SMENR",
+        "description": "APB2 peripheral clocks enable in Sleep and Stop modes register",
         "byte_offset": 128,
         "fieldset": "APB2SMENR"
       },
       {
         "name": "CCIPR",
-        "description": "CCIPR",
+        "description": "Peripherals independent clock configuration register",
         "byte_offset": 136,
         "fieldset": "CCIPR"
       },
       {
         "name": "BDCR",
-        "description": "BDCR",
+        "description": "Backup domain control register",
         "byte_offset": 144,
         "fieldset": "BDCR"
       },
       {
         "name": "CSR",
-        "description": "CSR",
+        "description": "Control/status register",
         "byte_offset": 148,
         "fieldset": "CSR"
       },
@@ -198,7 +198,7 @@
       },
       {
         "name": "HSECR",
-        "description": "Clock HSE register",
+        "description": "Clock HSE register. Write access is protected: write the key 0xCAFE_CAFE as a word to this register to unlock it for a single write access.",
         "byte_offset": 156,
         "fieldset": "HSECR"
       },
@@ -228,7 +228,7 @@
       },
       {
         "name": "C2APB1ENR1",
-        "description": "CPU2 APB1ENR1",
+        "description": "CPU2 APB1 peripheral clock enable register 1",
         "byte_offset": 344,
         "fieldset": "C2APB1ENR1"
       },
@@ -240,13 +240,13 @@
       },
       {
         "name": "C2APB2ENR",
-        "description": "CPU2 APB2ENR",
+        "description": "CPU2 APB2 peripheral clock enable register",
         "byte_offset": 352,
         "fieldset": "C2APB2ENR"
       },
       {
         "name": "C2APB3ENR",
-        "description": "CPU2 APB3ENR",
+        "description": "CPU2 APB3 peripheral clock enable register",
         "byte_offset": 356,
         "fieldset": "C2APB3ENR"
       },
@@ -270,7 +270,7 @@
       },
       {
         "name": "C2APB1SMENR1",
-        "description": "CPU2 APB1SMENR1",
+        "description": "CPU2 APB1 peripheral clocks enable in Sleep mode register 1",
         "byte_offset": 376,
         "fieldset": "C2APB1SMENR1"
       },
@@ -282,13 +282,13 @@
       },
       {
         "name": "C2APB2SMENR",
-        "description": "CPU2 APB2SMENR",
+        "description": "CPU2 APB2 peripheral clocks enable in Sleep mode register",
         "byte_offset": 384,
         "fieldset": "C2APB2SMENR"
       },
       {
         "name": "C2APB3SMENR",
-        "description": "CPU2 APB3SMENR",
+        "description": "CPU2 APB3 peripheral clock enable in Sleep mode register",
         "byte_offset": 388,
         "fieldset": "C2APB3SMENR"
       }
@@ -551,7 +551,7 @@
         "bit_size": 1
       },
       {
-        "name": "ADCFSSMEN",
+        "name": "ADCSMEN",
         "description": "CPU1 ADC clocks enable during Sleep and Stop modes",
         "bit_offset": 13,
         "bit_size": 1
@@ -700,7 +700,7 @@
     ]
   },
   "fieldset/APB1ENR1": {
-    "description": "APB1ENR1",
+    "description": "APB1 peripheral clock enable register 1",
     "fields": [
       {
         "name": "TIM2EN",
@@ -852,7 +852,7 @@
     ]
   },
   "fieldset/APB1SMENR1": {
-    "description": "APB1SMENR1",
+    "description": "APB1 peripheral clocks enable in Sleep and Stop modes register 1",
     "fields": [
       {
         "name": "TIM2SMEN",
@@ -897,7 +897,7 @@
         "bit_size": 1
       },
       {
-        "name": "CRSMEN",
+        "name": "CRSSMEN",
         "description": "CRS clocks enable during CPU1 Sleep mode",
         "bit_offset": 24,
         "bit_size": 1
@@ -934,7 +934,7 @@
     ]
   },
   "fieldset/APB2ENR": {
-    "description": "APB2ENR",
+    "description": "APB2 peripheral clock enable register",
     "fields": [
       {
         "name": "TIM1EN",
@@ -1016,7 +1016,7 @@
     ]
   },
   "fieldset/APB2SMENR": {
-    "description": "APB2SMENR",
+    "description": "APB2 peripheral clocks enable in Sleep and Stop modes register",
     "fields": [
       {
         "name": "TIM1SMEN",
@@ -1068,7 +1068,7 @@
     ]
   },
   "fieldset/BDCR": {
-    "description": "BDCR",
+    "description": "Backup domain control register",
     "fields": [
       {
         "name": "LSEON",
@@ -1090,19 +1090,19 @@
       },
       {
         "name": "LSEDRV",
-        "description": "SE oscillator drive capability",
+        "description": "LSE oscillator drive capability",
         "bit_offset": 3,
         "bit_size": 2,
         "enum": "LSEDRV"
       },
       {
         "name": "LSECSSON",
-        "description": "LSECSSON",
+        "description": "CSS on LSE enable",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
-        "name": "LSECSSD_",
+        "name": "LSECSSD",
         "description": "CSS on LSE failure detection",
         "bit_offset": 6,
         "bit_size": 1
@@ -1136,7 +1136,8 @@
         "name": "LSCOSEL",
         "description": "Low speed clock output selection",
         "bit_offset": 25,
-        "bit_size": 2
+        "bit_size": 1,
+        "enum": "LSCOSEL"
       }
     ]
   },
@@ -1204,7 +1205,7 @@
       },
       {
         "name": "SRAM1SMEN",
-        "description": "SRAM1 interface clock enable during CPU1 CSleep mode",
+        "description": "SRAM1 interface clock enable during CPU2 CSleep mode",
         "bit_offset": 9,
         "bit_size": 1
       },
@@ -1315,7 +1316,7 @@
         "bit_size": 1
       },
       {
-        "name": "ADCFSSMEN",
+        "name": "ADCSMEN",
         "description": "CPU2 ADC clocks enable during Sleep and Stop modes",
         "bit_offset": 13,
         "bit_size": 1
@@ -1405,7 +1406,7 @@
     ]
   },
   "fieldset/C2APB1ENR1": {
-    "description": "CPU2 APB1ENR1",
+    "description": "CPU2 APB1 peripheral clock enable register 1",
     "fields": [
       {
         "name": "TIM2EN",
@@ -1481,7 +1482,7 @@
     ]
   },
   "fieldset/C2APB1SMENR1": {
-    "description": "CPU2 APB1SMENR1",
+    "description": "CPU2 APB1 peripheral clocks enable in Sleep mode register 1",
     "fields": [
       {
         "name": "TIM2SMEN",
@@ -1520,7 +1521,7 @@
         "bit_size": 1
       },
       {
-        "name": "CRSMEN",
+        "name": "CRSSMEN",
         "description": "CRS clocks enable during CPU2 Sleep mode",
         "bit_offset": 24,
         "bit_size": 1
@@ -1557,7 +1558,7 @@
     ]
   },
   "fieldset/C2APB2ENR": {
-    "description": "CPU2 APB2ENR",
+    "description": "CPU2 APB2 peripheral clock enable register",
     "fields": [
       {
         "name": "TIM1EN",
@@ -1598,7 +1599,7 @@
     ]
   },
   "fieldset/C2APB2SMENR": {
-    "description": "CPU2 APB2SMENR",
+    "description": "CPU2 APB2 peripheral clocks enable in Sleep mode register",
     "fields": [
       {
         "name": "TIM1SMEN",
@@ -1639,7 +1640,7 @@
     ]
   },
   "fieldset/C2APB3ENR": {
-    "description": "CPU2 APB3ENR",
+    "description": "CPU2 APB3 peripheral clock enable register",
     "fields": [
       {
         "name": "BLEEN",
@@ -1656,7 +1657,7 @@
     ]
   },
   "fieldset/C2APB3SMENR": {
-    "description": "CPU2 APB3SMENR",
+    "description": "CPU2 APB3 peripheral clock enable in Sleep mode register",
     "fields": [
       {
         "name": "BLESMEN",
@@ -1673,7 +1674,7 @@
     ]
   },
   "fieldset/CCIPR": {
-    "description": "CCIPR",
+    "description": "Peripherals independent clock configuration register",
     "fields": [
       {
         "name": "USART1SEL",
@@ -1687,28 +1688,28 @@
         "description": "LPUART1 clock source selection",
         "bit_offset": 10,
         "bit_size": 2,
-        "enum": "LPUART1SEL"
+        "enum": "LPUARTSEL"
       },
       {
         "name": "I2C1SEL",
         "description": "I2C1 clock source selection",
         "bit_offset": 12,
         "bit_size": 2,
-        "enum": "I2C1SEL"
+        "enum": "I2CSEL"
       },
       {
         "name": "I2C3SEL",
         "description": "I2C3 clock source selection",
         "bit_offset": 16,
         "bit_size": 2,
-        "enum": "I2C3SEL"
+        "enum": "I2CSEL"
       },
       {
         "name": "LPTIM1SEL",
         "description": "Low power timer 1 clock source selection",
         "bit_offset": 18,
         "bit_size": 2,
-        "enum": "LPTIM1SEL"
+        "enum": "LPTIMSEL"
       },
       {
         "name": "LPTIM2SEL",
@@ -1773,7 +1774,7 @@
       },
       {
         "name": "PPRE1",
-        "description": "PB low-speed prescaler (APB1)",
+        "description": "APB low-speed prescaler (APB1)",
         "bit_offset": 8,
         "bit_size": 3,
         "enum": "PPRE"
@@ -1789,7 +1790,8 @@
         "name": "STOPWUCK",
         "description": "Wakeup from Stop and CSS backup clock selection",
         "bit_offset": 15,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "STOPWUCK"
       },
       {
         "name": "HPREF",
@@ -1871,7 +1873,7 @@
         "bit_size": 1
       },
       {
-        "name": "HSECSSC",
+        "name": "CSSC",
         "description": "HSE Clock security system interrupt clear",
         "bit_offset": 8,
         "bit_size": 1
@@ -2007,7 +2009,7 @@
         "bit_size": 1
       },
       {
-        "name": "HSECSSF",
+        "name": "CSSF",
         "description": "HSE Clock security system interrupt flag",
         "bit_offset": 8,
         "bit_size": 1
@@ -2103,12 +2105,6 @@
         "bit_size": 1
       },
       {
-        "name": "HSEBYP",
-        "description": "HSE crystal oscillator bypass",
-        "bit_offset": 18,
-        "bit_size": 1
-      },
-      {
         "name": "CSSON",
         "description": "HSE Clock security system enable",
         "bit_offset": 19,
@@ -2171,7 +2167,7 @@
     ]
   },
   "fieldset/CSR": {
-    "description": "CSR",
+    "description": "Control/status register",
     "fields": [
       {
         "name": "LSI1ON",
@@ -2198,20 +2194,8 @@
         "bit_size": 1
       },
       {
-        "name": "LSI2TRIMEN",
-        "description": "LSI2 oscillator trimming enable",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "LSI2TRIMOK",
-        "description": "LSI2 oscillator trim OK",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "LSI2BW",
-        "description": "LSI2 oscillator bias configuration",
+        "name": "LSI2TRIM",
+        "description": "LSI2 oscillator trim",
         "bit_offset": 8,
         "bit_size": 4
       },
@@ -2316,7 +2300,7 @@
     ]
   },
   "fieldset/HSECR": {
-    "description": "Clock HSE register",
+    "description": "Clock HSE register. Write access is protected: write the key 0xCAFE_CAFE as a word to this register to unlock it for a single write access.",
     "fields": [
       {
         "name": "UNLOCKED",
@@ -2328,13 +2312,15 @@
         "name": "HSES",
         "description": "HSE Sense amplifier threshold",
         "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "HSES"
       },
       {
         "name": "HSEGMC",
         "description": "HSE current control",
         "bit_offset": 4,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "HSEGMC"
       },
       {
         "name": "HSETUNE",
@@ -2490,27 +2476,27 @@
     ]
   },
   "fieldset/SMPSCR": {
-    "description": "Step Down converter control register",
+    "description": "SMPS step-down converter control register",
     "fields": [
       {
         "name": "SMPSSEL",
-        "description": "Step Down converter clock selection",
+        "description": "SMPS step-down converter clock selection",
         "bit_offset": 0,
         "bit_size": 2,
         "enum": "SMPS"
       },
       {
         "name": "SMPSDIV",
-        "description": "Step Down converter clock prescaler",
+        "description": "SMPS step-down converter clock prescaler (division factor depends on SMPSSEL, see RM table \"SMPS step-down converter clock source selection\")",
         "bit_offset": 4,
         "bit_size": 2
       },
       {
         "name": "SMPSSWS",
-        "description": "Step Down converter clock switch status",
+        "description": "SMPS step-down converter clock switch status",
         "bit_offset": 8,
         "bit_size": 2,
-        "enum": "SMPS"
+        "enum": "SMPSSWS"
       }
     ]
   },
@@ -2567,7 +2553,7 @@
     "variants": [
       {
         "name": "Div1",
-        "description": "DCLK not divided",
+        "description": "hclk = SYSCLK not divided",
         "value": 0
       },
       {
@@ -2587,7 +2573,7 @@
       },
       {
         "name": "Div10",
-        "description": "hclk = SYSCLK divided by 8",
+        "description": "hclk = SYSCLK divided by 10",
         "value": 6
       },
       {
@@ -2632,8 +2618,53 @@
       },
       {
         "name": "Div512",
-        "description": "hclk = SYSCLK divided by 256",
+        "description": "hclk = SYSCLK divided by 512",
         "value": 15
+      }
+    ]
+  },
+  "enum/HSEGMC": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "Gm0_18",
+        "description": "Current max limit 0.18 mA/V",
+        "value": 0
+      },
+      {
+        "name": "Gm0_57",
+        "description": "Current max limit 0.57 mA/V",
+        "value": 1
+      },
+      {
+        "name": "Gm0_78",
+        "description": "Current max limit 0.78 mA/V",
+        "value": 2
+      },
+      {
+        "name": "Gm1_13",
+        "description": "Current max limit 1.13 mA/V",
+        "value": 3
+      },
+      {
+        "name": "Gm0_61",
+        "description": "Current max limit 0.61 mA/V",
+        "value": 4
+      },
+      {
+        "name": "Gm1_65",
+        "description": "Current max limit 1.65 mA/V",
+        "value": 5
+      },
+      {
+        "name": "Gm2_12",
+        "description": "Current max limit 2.12 mA/V",
+        "value": 6
+      },
+      {
+        "name": "Gm2_84",
+        "description": "Current max limit 2.84 mA/V",
+        "value": 7
       }
     ]
   },
@@ -2650,7 +2681,22 @@
       }
     ]
   },
-  "enum/I2C1SEL": {
+  "enum/HSES": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Ratio1_2",
+        "description": "HSE bias current factor 1/2",
+        "value": 0
+      },
+      {
+        "name": "Ratio3_4",
+        "description": "HSE bias current factor 3/4",
+        "value": 1
+      }
+    ]
+  },
+  "enum/I2CSEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -2667,51 +2713,6 @@
         "name": "HSI",
         "description": "HSI clock selected",
         "value": 2
-      }
-    ]
-  },
-  "enum/I2C3SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK clock selected",
-        "value": 0
-      },
-      {
-        "name": "SYS",
-        "description": "SYSCLK clock selected",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI clock selected",
-        "value": 2
-      }
-    ]
-  },
-  "enum/LPTIM1SEL": {
-    "bit_size": 2,
-    "variants": [
-      {
-        "name": "PCLK1",
-        "description": "PCLK clock selected",
-        "value": 0
-      },
-      {
-        "name": "LSI",
-        "description": "LSI clock selected",
-        "value": 1
-      },
-      {
-        "name": "HSI",
-        "description": "HSI clock selected",
-        "value": 2
-      },
-      {
-        "name": "LSE",
-        "description": "LSE clock selected",
-        "value": 3
       }
     ]
   },
@@ -2740,7 +2741,32 @@
       }
     ]
   },
-  "enum/LPUART1SEL": {
+  "enum/LPTIMSEL": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "PCLK1",
+        "description": "PCLK clock selected",
+        "value": 0
+      },
+      {
+        "name": "LSI",
+        "description": "LSI clock selected",
+        "value": 1
+      },
+      {
+        "name": "HSI",
+        "description": "HSI clock selected",
+        "value": 2
+      },
+      {
+        "name": "LSE",
+        "description": "LSE clock selected",
+        "value": 3
+      }
+    ]
+  },
+  "enum/LPUARTSEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -2759,8 +2785,24 @@
         "value": 2
       },
       {
-        "name": "HSE",
+        "name": "LSE",
+        "description": "LSE clock selected",
         "value": 3
+      }
+    ]
+  },
+  "enum/LSCOSEL": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "LSI",
+        "description": "LSI clock selected",
+        "value": 0
+      },
+      {
+        "name": "LSE",
+        "description": "LSE clock selected",
+        "value": 1
       }
     ]
   },
@@ -2848,8 +2890,8 @@
         "value": 4
       },
       {
-        "name": "PLL_R",
-        "description": "PLL clock selected",
+        "name": "PLL1_R",
+        "description": "Main PLL R clock selected",
         "value": 5
       },
       {
@@ -2984,6 +3026,16 @@
   "enum/PLLN": {
     "bit_size": 7,
     "variants": [
+      {
+        "name": "Mul4",
+        "description": "Only valid for PLLSAI1 (main PLL requires PLLN >= 6)",
+        "value": 4
+      },
+      {
+        "name": "Mul5",
+        "description": "Only valid for PLLSAI1 (main PLL requires PLLN >= 6)",
+        "value": 5
+      },
       {
         "name": "Mul6",
         "value": 6
@@ -3596,6 +3648,10 @@
       {
         "name": "Div31",
         "value": 30
+      },
+      {
+        "name": "Div32",
+        "value": 31
       }
     ]
   },
@@ -3625,6 +3681,10 @@
       {
         "name": "Div7",
         "value": 6
+      },
+      {
+        "name": "Div8",
+        "value": 7
       }
     ]
   },
@@ -3654,6 +3714,10 @@
       {
         "name": "Div7",
         "value": 6
+      },
+      {
+        "name": "Div8",
+        "value": 7
       }
     ]
   },
@@ -3771,7 +3835,7 @@
         "value": 2
       },
       {
-        "name": "HSE",
+        "name": "HSE_DIV_32",
         "description": "HSE oscillator clock divided by 32 selected",
         "value": 3
       }
@@ -3803,15 +3867,58 @@
     "variants": [
       {
         "name": "HSI",
+        "description": "HSI16 selected",
         "value": 0
       },
       {
         "name": "MSI",
+        "description": "MSI selected",
         "value": 1
       },
       {
         "name": "HSE",
+        "description": "HSE selected",
         "value": 2
+      }
+    ]
+  },
+  "enum/SMPSSWS": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "HSI",
+        "description": "HSI16 oscillator used as SMPS clock",
+        "value": 0
+      },
+      {
+        "name": "MSI",
+        "description": "MSI oscillator used as SMPS clock",
+        "value": 1
+      },
+      {
+        "name": "HSE",
+        "description": "HSE used as SMPS clock",
+        "value": 2
+      },
+      {
+        "name": "NONE",
+        "description": "No clock used",
+        "value": 3
+      }
+    ]
+  },
+  "enum/STOPWUCK": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "MSI",
+        "description": "MSI oscillator selected as wake-up from Stop clock and CSS backup clock",
+        "value": 0
+      },
+      {
+        "name": "HSI",
+        "description": "HSI16 oscillator selected as wake-up from Stop clock and CSS backup clock",
+        "value": 1
       }
     ]
   },
@@ -3855,7 +3962,8 @@
         "value": 2
       },
       {
-        "name": "HSE",
+        "name": "LSE",
+        "description": "LSE clock selected",
         "value": 3
       }
     ]

@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Txcrc"),
                 }),
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Rxcrc"),
                 }),
@@ -233,7 +233,7 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "udrcfg",
                     description: Some("Behavior of slave transmitter at underrun condition"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 2,
+                    bit_size: 1,
                     array: None,
                     enumm: Some("Udrcfg"),
                 },
@@ -265,6 +265,16 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "crcen",
                     description: Some("Hardware CRC computation enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "drds",
+                    description: Some(
+                        "Data sampling delay on master input (MISO) (not available on STM32H503/H523/H533/H562/H563/H573, STM32H7Rx/7Sx and STM32N6)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -875,7 +885,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "udr",
-                    description: Some("Underrun at slave transmission mode"),
+                    description: Some("Underrun"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1138,7 +1148,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "NotFixed",
                     description: Some(
-                        "The channel length in slave mode is different from 16 or 32 bits (CHLEN not taken into account)",
+                        "The channel length in slave mode is different from 16 or 32 bits (CHLEN must be set)",
                     ),
                     value: 0,
                 },
@@ -1516,12 +1526,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "AtLeast32",
-                    description: Some("At least 32-bit data frame received"),
+                    description: Some("At least four bytes of RxFIFO space is occupied by data"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "LessThan32",
-                    description: Some("Less than 32-bit data frame received"),
+                    description: Some("Less than four bytes of RxFIFO space is occupied by data"),
                     value: 0,
                 },
             ],
@@ -1597,7 +1607,7 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Udrcfg",
             description: None,
-            bit_size: 2,
+            bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "Constant",
@@ -1608,11 +1618,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "RepeatReceived",
                     description: Some("Slave repeats last received data frame from master"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "RepeatTransmitted",
-                    description: Some("Slave repeats last transmitted data frame"),
-                    value: 2,
                 },
             ],
         },

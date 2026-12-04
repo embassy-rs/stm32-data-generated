@@ -3199,7 +3199,7 @@
           "address": 3758366720,
           "registers": {
             "kind": "dbgmcu",
-            "version": "f2",
+            "version": "f4",
             "block": "DBGMCU"
           }
         },
@@ -4984,7 +4984,7 @@
           },
           "rcc": {
             "bus_clock": "HCLK2",
-            "kernel_clock": "HCLK2",
+            "kernel_clock": "PLL1_Q",
             "enable": {
               "register": "AHB2ENR",
               "field": "RNGEN"
@@ -5059,7 +5059,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
+            "kernel_clock": "PLL1_Q",
             "enable": {
               "register": "APB2ENR",
               "field": "SDIOEN"
@@ -7171,6 +7171,11 @@
         {
           "name": "UART4",
           "address": 1073761280,
+          "registers": {
+            "kind": "usart",
+            "version": "v2",
+            "block": "USART"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1",
@@ -7231,6 +7236,11 @@
         {
           "name": "UART5",
           "address": 1073762304,
+          "registers": {
+            "kind": "usart",
+            "version": "v2",
+            "block": "USART"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1",
@@ -7387,6 +7397,10 @@
               "register": "APB1ENR",
               "field": "USART2EN"
             },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "USART2RST"
+            },
             "stop_enable": {
               "register": "APB1LPENR",
               "field": "USART2LPEN"
@@ -7477,6 +7491,10 @@
             "enable": {
               "register": "APB1ENR",
               "field": "USART3EN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "USART3RST"
             },
             "stop_enable": {
               "register": "APB1LPENR",

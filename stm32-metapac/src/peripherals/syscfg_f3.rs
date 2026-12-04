@@ -57,17 +57,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr1(pub u32);
     impl Cfgr1 {
-        #[doc = "Memory mapping selection bits"]
+        #[doc = "Memory mapping selection bits. Bit 2 only on STM32F302xD/E, STM32F303xD/E and STM32F398xE."]
         #[must_use]
         #[inline(always)]
         pub const fn mem_mode(&self) -> super::vals::MemMode {
-            let val = (self.0 >> 0usize) & 0x03;
+            let val = (self.0 >> 0usize) & 0x07;
             super::vals::MemMode::from_bits(val as u8)
         }
-        #[doc = "Memory mapping selection bits"]
+        #[doc = "Memory mapping selection bits. Bit 2 only on STM32F302xD/E, STM32F303xD/E and STM32F398xE."]
         #[inline(always)]
         pub const fn set_mem_mode(&mut self, val: super::vals::MemMode) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "USB interrupt remap 0: USB_HP, USB_LP and USB_WAKEUP interrupts are mapped on interrupt lines 19, 20 and 42 respectively 1: USB_HP, USB_LP and USB_WAKEUP interrupts are mapped on interrupt lines 74, 75 and 76 respectively"]
         #[must_use]
@@ -93,28 +93,16 @@ pub mod regs {
         pub const fn set_tim1_itr3_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "DAC trigger remap (when TSEL = 001) 0: DAC trigger is TIM8_TRGO in STM32F303xB/C and STM32F358xC devices 1: DAC trigger is TIM3_TRGO"]
+        #[doc = "DAC trigger remap (when TSEL = 001). 0: not remapped (TIM8_TRGO on STM32F303xB/C/D/E, STM32F358xC and STM32F398xE), 1: DAC trigger is TIM3_TRGO. Not on STM32F37x."]
         #[must_use]
         #[inline(always)]
         pub const fn dac1_trig_rmp(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "DAC trigger remap (when TSEL = 001) 0: DAC trigger is TIM8_TRGO in STM32F303xB/C and STM32F358xC devices 1: DAC trigger is TIM3_TRGO"]
+        #[doc = "DAC trigger remap (when TSEL = 001). 0: not remapped (TIM8_TRGO on STM32F303xB/C/D/E, STM32F358xC and STM32F398xE), 1: DAC trigger is TIM3_TRGO. Not on STM32F37x."]
         #[inline(always)]
         pub const fn set_dac1_trig_rmp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "DAC trigger remap (when TSEL = 001) 0: Not remapped 1: DAC trigger is TIM3_TRGO"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dac_trig_rmp(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DAC trigger remap (when TSEL = 001) 0: Not remapped 1: DAC trigger is TIM3_TRGO"]
-        #[inline(always)]
-        pub const fn set_dac_trig_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "ADC24 DMA remapping bit 0: ADC24 DMA requests mapped on DMA2 channels 1 and 2 1: ADC24 DMA requests mapped on DMA2 channels 3 and 4"]
@@ -129,110 +117,74 @@ pub mod regs {
         pub const fn set_adc2_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "TIM16 DMA request remapping bit 0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 3 1: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 4"]
+        #[doc = "TIM16 DMA request remapping bit. 0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA1 channel 3, 1: mapped on DMA1 channel 6 (channel 4 on STM32F37x)."]
         #[must_use]
         #[inline(always)]
         pub const fn tim16_dma_rmp(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM16 DMA request remapping bit 0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 3 1: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 4"]
+        #[doc = "TIM16 DMA request remapping bit. 0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA1 channel 3, 1: mapped on DMA1 channel 6 (channel 4 on STM32F37x)."]
         #[inline(always)]
         pub const fn set_tim16_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "TIM17 DMA request remapping bit 0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 1 1: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 2"]
+        #[doc = "TIM17 DMA request remapping bit. 0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA1 channel 1, 1: mapped on DMA1 channel 7 (channel 2 on STM32F37x)."]
         #[must_use]
         #[inline(always)]
         pub const fn tim17_dma_rmp(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM17 DMA request remapping bit 0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 1 1: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 2"]
+        #[doc = "TIM17 DMA request remapping bit. 0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA1 channel 1, 1: mapped on DMA1 channel 7 (channel 2 on STM32F37x)."]
         #[inline(always)]
         pub const fn set_tim17_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "TIM6 and DAC1 DMA request remapping bit 0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3 1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3"]
+        #[doc = "TIM6 and DAC1 channel 1 DMA request remapping bit (TIM6_DAC1_OUT1_DMA_RMP on STM32F37x). 0: TIM6_UP and DAC1_CH1 DMA requests mapped on DMA2 channel 3, 1: mapped on DMA1 channel 3."]
         #[must_use]
         #[inline(always)]
         pub const fn tim6_dac1_ch1_dma_rmp(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM6 and DAC1 DMA request remapping bit 0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3 1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3"]
+        #[doc = "TIM6 and DAC1 channel 1 DMA request remapping bit (TIM6_DAC1_OUT1_DMA_RMP on STM32F37x). 0: TIM6_UP and DAC1_CH1 DMA requests mapped on DMA2 channel 3, 1: mapped on DMA1 channel 3."]
         #[inline(always)]
         pub const fn set_tim6_dac1_ch1_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "TIM6 and DAC1 DMA request remapping bit 0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3 1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim6_dac1_dma_rmp(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM6 and DAC1 DMA request remapping bit 0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3 1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3"]
-        #[inline(always)]
-        pub const fn set_tim6_dac1_dma_rmp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "TIM6 and DAC1 DMA request remapping bit 0: TIM7 and DAC1_OUT1 DMA requests mapped on DMA2 channel 3 1: TIM7 and DAC1_OUT1 DMA requests mapped on DMA1 channel 3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim6_dac1_out1_dma_rmp(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM6 and DAC1 DMA request remapping bit 0: TIM7 and DAC1_OUT1 DMA requests mapped on DMA2 channel 3 1: TIM7 and DAC1_OUT1 DMA requests mapped on DMA1 channel 3"]
-        #[inline(always)]
-        pub const fn set_tim6_dac1_out1_dma_rmp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "TIM7 and DAC2 DMA request remapping bit 0: Not remapped 1: TIM7_UP and DAC_CH2 DMA requests mapped on DMA1 channel 4"]
+        #[doc = "TIM7 and DAC1 channel 2 DMA request remapping bit (TIM7_DAC1_OUT2_DMA_RMP on STM32F37x). 0: TIM7_UP and DAC1_CH2 DMA requests mapped on DMA2 channel 4, 1: mapped on DMA1 channel 4."]
         #[must_use]
         #[inline(always)]
         pub const fn tim7_dac1_ch2_dma_rmp(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM7 and DAC2 DMA request remapping bit 0: Not remapped 1: TIM7_UP and DAC_CH2 DMA requests mapped on DMA1 channel 4"]
+        #[doc = "TIM7 and DAC1 channel 2 DMA request remapping bit (TIM7_DAC1_OUT2_DMA_RMP on STM32F37x). 0: TIM7_UP and DAC1_CH2 DMA requests mapped on DMA2 channel 4, 1: mapped on DMA1 channel 4."]
         #[inline(always)]
         pub const fn set_tim7_dac1_ch2_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "TIM7 and DAC2 DMA request remapping bit 0: TIM7 and DAC1_OUT2 DMA requests mapped on DMA2 channel 4 1: TIM7 and DAC1_OUT2 DMA requests mapped on DMA1 channel 4"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim7_dac1_out2_dma_rmp(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM7 and DAC2 DMA request remapping bit 0: TIM7 and DAC1_OUT2 DMA requests mapped on DMA2 channel 4 1: TIM7 and DAC1_OUT2 DMA requests mapped on DMA1 channel 4"]
-        #[inline(always)]
-        pub const fn set_tim7_dac1_out2_dma_rmp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "DAC2 channel1 DMA remap 0: Not remapped 1: DAC2_CH1 DMA requests mapped on DMA1 channel 5"]
+        #[doc = "DAC2 channel 1 DMA remap. 0: not remapped, 1: DAC2_CH1 DMA requests mapped on DMA1 channel 5. Only on STM32F303x6/8, STM32F328x8 and STM32F334. On STM32F37x this bit is TIM18_DAC2_OUT1_DMA_RMP."]
         #[must_use]
         #[inline(always)]
         pub const fn dac2_ch1_dma_rmp(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "DAC2 channel1 DMA remap 0: Not remapped 1: DAC2_CH1 DMA requests mapped on DMA1 channel 5"]
+        #[doc = "DAC2 channel 1 DMA remap. 0: not remapped, 1: DAC2_CH1 DMA requests mapped on DMA1 channel 5. Only on STM32F303x6/8, STM32F328x8 and STM32F334. On STM32F37x this bit is TIM18_DAC2_OUT1_DMA_RMP."]
         #[inline(always)]
         pub const fn set_dac2_ch1_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "TIM18 and DAC2_OUT1 DMA request remapping bit 0: TIM18 and DAC2_OUT1 DMA requests mapped on DMA2 channel 5 1: TIM18 and DAC2_OUT1 DMA requests mapped on DMA1 channel 5"]
+        #[doc = "TIM18 and DAC2_OUT1 DMA request remapping bit. 0: mapped on DMA2 channel 5, 1: mapped on DMA1 channel 5. Only on STM32F37x; on other devices this bit is DAC2_CH1_DMA_RMP."]
         #[must_use]
         #[inline(always)]
         pub const fn tim18_dac2_out1_dma_rmp(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM18 and DAC2_OUT1 DMA request remapping bit 0: TIM18 and DAC2_OUT1 DMA requests mapped on DMA2 channel 5 1: TIM18 and DAC2_OUT1 DMA requests mapped on DMA1 channel 5"]
+        #[doc = "TIM18 and DAC2_OUT1 DMA request remapping bit. 0: mapped on DMA2 channel 5, 1: mapped on DMA1 channel 5. Only on STM32F37x; on other devices this bit is DAC2_CH1_DMA_RMP."]
         #[inline(always)]
         pub const fn set_tim18_dac2_out1_dma_rmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -240,126 +192,122 @@ pub mod regs {
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB6 pin operate in standard mode 1: I2C FM+ mode enabled on PB6 and the Speed control is bypassed"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c_pb6_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c_pb6_fmp(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB6 pin operate in standard mode 1: I2C FM+ mode enabled on PB6 and the Speed control is bypassed"]
         #[inline(always)]
-        pub const fn set_i2c_pb6_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_i2c_pb6_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB7 pin operate in standard mode 1: I2C FM+ mode enabled on PB7 and the Speed control is bypassed"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c_pb7_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c_pb7_fmp(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB7 pin operate in standard mode 1: I2C FM+ mode enabled on PB7 and the Speed control is bypassed"]
         #[inline(always)]
-        pub const fn set_i2c_pb7_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
+        pub const fn set_i2c_pb7_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB8 pin operate in standard mode 1: I2C FM+ mode enabled on PB8 and the Speed control is bypassed"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c_pb8_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c_pb8_fmp(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB8 pin operate in standard mode 1: I2C FM+ mode enabled on PB8 and the Speed control is bypassed"]
         #[inline(always)]
-        pub const fn set_i2c_pb8_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
+        pub const fn set_i2c_pb8_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB9 pin operate in standard mode 1: I2C FM+ mode enabled on PB9 and the Speed control is bypassed"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c_pb9_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c_pb9_fmp(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Fast Mode Plus (FM+) driving capability activation bits. 0: PB9 pin operate in standard mode 1: I2C FM+ mode enabled on PB9 and the Speed control is bypassed"]
         #[inline(always)]
-        pub const fn set_i2c_pb9_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_i2c_pb9_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "I2C1 Fast Mode Plus 0: FM+ mode is controlled by I2C_Pxx_FMP bits only 1: FM+ mode is enabled on all I2C1 pins selected through selection through IOPORT control registers AF selection bits"]
+        #[doc = "I2C1 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C1 pins selected through the GPIOx_AFR registers."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c1_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c1_fmp(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "I2C1 Fast Mode Plus 0: FM+ mode is controlled by I2C_Pxx_FMP bits only 1: FM+ mode is enabled on all I2C1 pins selected through selection through IOPORT control registers AF selection bits"]
+        #[doc = "I2C1 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C1 pins selected through the GPIOx_AFR registers."]
         #[inline(always)]
-        pub const fn set_i2c1_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
+        pub const fn set_i2c1_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "I2C2 Fast Mode Plus 0: FM+ mode is controlled by I2C_Pxx_FMP bits only 1: FM+ mode is enabled on all I2C2 pins selected through selection through IOPORT control registers AF selection bits"]
+        #[doc = "I2C2 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C2 pins selected through the GPIOx_AFR registers."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c2_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c2_fmp(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "I2C2 Fast Mode Plus 0: FM+ mode is controlled by I2C_Pxx_FMP bits only 1: FM+ mode is enabled on all I2C2 pins selected through selection through IOPORT control registers AF selection bits"]
+        #[doc = "I2C2 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C2 pins selected through the GPIOx_AFR registers."]
         #[inline(always)]
-        pub const fn set_i2c2_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val.to_bits() as u32) & 0x01) << 21usize);
+        pub const fn set_i2c2_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Encoder mode"]
+        #[doc = "Encoder mode. Not on STM32F37x."]
         #[must_use]
         #[inline(always)]
         pub const fn encoder_mode(&self) -> super::vals::EncoderMode {
             let val = (self.0 >> 22usize) & 0x03;
             super::vals::EncoderMode::from_bits(val as u8)
         }
-        #[doc = "Encoder mode"]
+        #[doc = "Encoder mode. Not on STM32F37x."]
         #[inline(always)]
         pub const fn set_encoder_mode(&mut self, val: super::vals::EncoderMode) {
             self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
         }
-        #[doc = "I2C3 Fast Mode Plus 0: FM+ mode is controlled by I2C_Pxx_FMP bits only 1: FM+ mode is enabled on all I2C3 pins selected through selection trhough IOPORT control registers AF selection bits"]
+        #[doc = "I2C3 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C3 pins selected through the GPIOx_AFR registers. Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE; on STM32F37x this bit is VBAT_MON."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c3_fmp(&self) -> super::vals::Fmp {
+        pub const fn i2c3_fmp(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Fmp::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "I2C3 Fast Mode Plus 0: FM+ mode is controlled by I2C_Pxx_FMP bits only 1: FM+ mode is enabled on all I2C3 pins selected through selection trhough IOPORT control registers AF selection bits"]
+        #[doc = "I2C3 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C3 pins selected through the GPIOx_AFR registers. Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE; on STM32F37x this bit is VBAT_MON."]
         #[inline(always)]
-        pub const fn set_i2c3_fmp(&mut self, val: super::vals::Fmp) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        pub const fn set_i2c3_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Enable the power switch to deliver VBAT voltage on ADC channel 18 input"]
+        #[doc = "Enable the power switch to deliver VBAT voltage on ADC channel 18 input. Only on STM32F37x; on other devices this bit is I2C3_FMP."]
         #[must_use]
         #[inline(always)]
         pub const fn vbat_mon(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable the power switch to deliver VBAT voltage on ADC channel 18 input"]
+        #[doc = "Enable the power switch to deliver VBAT voltage on ADC channel 18 input. Only on STM32F37x; on other devices this bit is I2C3_FMP."]
         #[inline(always)]
         pub const fn set_vbat_mon(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Idx 0: Invalid operation interrupt enable; Idx 1: Devide-by-zero interrupt enable; Idx 2: Underflow interrupt enable; Idx 3: Overflow interrupt enable; Idx 4: Input denormal interrupt enable; Idx 5: Inexact interrupt enable"]
+        #[doc = "Floating point unit interrupts enable bits. Bit 5: inexact, bit 4: input denormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation."]
         #[must_use]
         #[inline(always)]
-        pub const fn fpu_ie(&self, n: usize) -> bool {
-            assert!(n < 6usize);
-            let offs = 26usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
+        pub const fn fpu_ie(&self) -> u8 {
+            let val = (self.0 >> 26usize) & 0x3f;
+            val as u8
         }
-        #[doc = "Idx 0: Invalid operation interrupt enable; Idx 1: Devide-by-zero interrupt enable; Idx 2: Underflow interrupt enable; Idx 3: Overflow interrupt enable; Idx 4: Input denormal interrupt enable; Idx 5: Inexact interrupt enable"]
+        #[doc = "Floating point unit interrupts enable bits. Bit 5: inexact, bit 4: input denormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation."]
         #[inline(always)]
-        pub const fn set_fpu_ie(&mut self, n: usize, val: bool) {
-            assert!(n < 6usize);
-            let offs = 26usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_fpu_ie(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 26usize)) | (((val as u32) & 0x3f) << 26usize);
         }
     }
     impl Default for Cfgr1 {
@@ -376,15 +324,11 @@ pub mod regs {
                 .field("usb_it_rmp", &self.usb_it_rmp())
                 .field("tim1_itr3_rmp", &self.tim1_itr3_rmp())
                 .field("dac1_trig_rmp", &self.dac1_trig_rmp())
-                .field("dac_trig_rmp", &self.dac_trig_rmp())
                 .field("adc2_dma_rmp", &self.adc2_dma_rmp())
                 .field("tim16_dma_rmp", &self.tim16_dma_rmp())
                 .field("tim17_dma_rmp", &self.tim17_dma_rmp())
                 .field("tim6_dac1_ch1_dma_rmp", &self.tim6_dac1_ch1_dma_rmp())
-                .field("tim6_dac1_dma_rmp", &self.tim6_dac1_dma_rmp())
-                .field("tim6_dac1_out1_dma_rmp", &self.tim6_dac1_out1_dma_rmp())
                 .field("tim7_dac1_ch2_dma_rmp", &self.tim7_dac1_ch2_dma_rmp())
-                .field("tim7_dac1_out2_dma_rmp", &self.tim7_dac1_out2_dma_rmp())
                 .field("dac2_ch1_dma_rmp", &self.dac2_ch1_dma_rmp())
                 .field("tim18_dac2_out1_dma_rmp", &self.tim18_dac2_out1_dma_rmp())
                 .field("i2c_pb6_fmp", &self.i2c_pb6_fmp())
@@ -396,12 +340,7 @@ pub mod regs {
                 .field("encoder_mode", &self.encoder_mode())
                 .field("i2c3_fmp", &self.i2c3_fmp())
                 .field("vbat_mon", &self.vbat_mon())
-                .field("fpu_ie[0]", &self.fpu_ie(0usize))
-                .field("fpu_ie[1]", &self.fpu_ie(1usize))
-                .field("fpu_ie[2]", &self.fpu_ie(2usize))
-                .field("fpu_ie[3]", &self.fpu_ie(3usize))
-                .field("fpu_ie[4]", &self.fpu_ie(4usize))
-                .field("fpu_ie[5]", &self.fpu_ie(5usize))
+                .field("fpu_ie", &self.fpu_ie())
                 .finish()
         }
     }
@@ -410,20 +349,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr1 {{ mem_mode: {:?}, usb_it_rmp: {=bool:?}, tim1_itr3_rmp: {=bool:?}, dac1_trig_rmp: {=bool:?}, dac_trig_rmp: {=bool:?}, adc2_dma_rmp: {=bool:?}, tim16_dma_rmp: {=bool:?}, tim17_dma_rmp: {=bool:?}, tim6_dac1_ch1_dma_rmp: {=bool:?}, tim6_dac1_dma_rmp: {=bool:?}, tim6_dac1_out1_dma_rmp: {=bool:?}, tim7_dac1_ch2_dma_rmp: {=bool:?}, tim7_dac1_out2_dma_rmp: {=bool:?}, dac2_ch1_dma_rmp: {=bool:?}, tim18_dac2_out1_dma_rmp: {=bool:?}, i2c_pb6_fmp: {:?}, i2c_pb7_fmp: {:?}, i2c_pb8_fmp: {:?}, i2c_pb9_fmp: {:?}, i2c1_fmp: {:?}, i2c2_fmp: {:?}, encoder_mode: {:?}, i2c3_fmp: {:?}, vbat_mon: {=bool:?}, fpu_ie[0]: {=bool:?}, fpu_ie[1]: {=bool:?}, fpu_ie[2]: {=bool:?}, fpu_ie[3]: {=bool:?}, fpu_ie[4]: {=bool:?}, fpu_ie[5]: {=bool:?} }}",
+                "Cfgr1 {{ mem_mode: {:?}, usb_it_rmp: {=bool:?}, tim1_itr3_rmp: {=bool:?}, dac1_trig_rmp: {=bool:?}, adc2_dma_rmp: {=bool:?}, tim16_dma_rmp: {=bool:?}, tim17_dma_rmp: {=bool:?}, tim6_dac1_ch1_dma_rmp: {=bool:?}, tim7_dac1_ch2_dma_rmp: {=bool:?}, dac2_ch1_dma_rmp: {=bool:?}, tim18_dac2_out1_dma_rmp: {=bool:?}, i2c_pb6_fmp: {=bool:?}, i2c_pb7_fmp: {=bool:?}, i2c_pb8_fmp: {=bool:?}, i2c_pb9_fmp: {=bool:?}, i2c1_fmp: {=bool:?}, i2c2_fmp: {=bool:?}, encoder_mode: {:?}, i2c3_fmp: {=bool:?}, vbat_mon: {=bool:?}, fpu_ie: {=u8:?} }}",
                 self.mem_mode(),
                 self.usb_it_rmp(),
                 self.tim1_itr3_rmp(),
                 self.dac1_trig_rmp(),
-                self.dac_trig_rmp(),
                 self.adc2_dma_rmp(),
                 self.tim16_dma_rmp(),
                 self.tim17_dma_rmp(),
                 self.tim6_dac1_ch1_dma_rmp(),
-                self.tim6_dac1_dma_rmp(),
-                self.tim6_dac1_out1_dma_rmp(),
                 self.tim7_dac1_ch2_dma_rmp(),
-                self.tim7_dac1_out2_dma_rmp(),
                 self.dac2_ch1_dma_rmp(),
                 self.tim18_dac2_out1_dma_rmp(),
                 self.i2c_pb6_fmp(),
@@ -435,12 +370,7 @@ pub mod regs {
                 self.encoder_mode(),
                 self.i2c3_fmp(),
                 self.vbat_mon(),
-                self.fpu_ie(0usize),
-                self.fpu_ie(1usize),
-                self.fpu_ie(2usize),
-                self.fpu_ie(3usize),
-                self.fpu_ie(4usize),
-                self.fpu_ie(5usize)
+                self.fpu_ie()
             )
         }
     }
@@ -595,14 +525,14 @@ pub mod regs {
         pub const fn set_i2c1_tx_dma_rmp(&mut self, val: super::vals::I2c1TxDmaRmp) {
             self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
-        #[doc = "ADC2 DMA remapping bit"]
+        #[doc = "ADC2 DMA remapping. Bit 1 selects the DMA controller (0: DMA2, 1: DMA1), bit 0 the DMA1 channel (0: channel 2, 1: channel 4)."]
         #[must_use]
         #[inline(always)]
         pub const fn adc2_dma_rmp(&self) -> super::vals::Adc2DmaRmpCfgr3 {
             let val = (self.0 >> 8usize) & 0x03;
             super::vals::Adc2DmaRmpCfgr3::from_bits(val as u8)
         }
-        #[doc = "ADC2 DMA remapping bit"]
+        #[doc = "ADC2 DMA remapping. Bit 1 selects the DMA controller (0: DMA2, 1: DMA1), bit 0 the DMA1 channel (0: channel 2, 1: channel 4)."]
         #[inline(always)]
         pub const fn set_adc2_dma_rmp(&mut self, val: super::vals::Adc2DmaRmpCfgr3) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
@@ -949,18 +879,18 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rcr(pub u32);
     impl Rcr {
-        #[doc = "CCM SRAM page x write protection enabled"]
+        #[doc = "CCM SRAM page x write protection enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn page_wp(&self, n: usize) -> bool {
+        pub const fn pwp(&self, n: usize) -> bool {
             assert!(n < 16usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "CCM SRAM page x write protection enabled"]
+        #[doc = "CCM SRAM page x write protection enable"]
         #[inline(always)]
-        pub const fn set_page_wp(&mut self, n: usize, val: bool) {
+        pub const fn set_pwp(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -976,22 +906,22 @@ pub mod regs {
     impl core::fmt::Debug for Rcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Rcr")
-                .field("page_wp[0]", &self.page_wp(0usize))
-                .field("page_wp[1]", &self.page_wp(1usize))
-                .field("page_wp[2]", &self.page_wp(2usize))
-                .field("page_wp[3]", &self.page_wp(3usize))
-                .field("page_wp[4]", &self.page_wp(4usize))
-                .field("page_wp[5]", &self.page_wp(5usize))
-                .field("page_wp[6]", &self.page_wp(6usize))
-                .field("page_wp[7]", &self.page_wp(7usize))
-                .field("page_wp[8]", &self.page_wp(8usize))
-                .field("page_wp[9]", &self.page_wp(9usize))
-                .field("page_wp[10]", &self.page_wp(10usize))
-                .field("page_wp[11]", &self.page_wp(11usize))
-                .field("page_wp[12]", &self.page_wp(12usize))
-                .field("page_wp[13]", &self.page_wp(13usize))
-                .field("page_wp[14]", &self.page_wp(14usize))
-                .field("page_wp[15]", &self.page_wp(15usize))
+                .field("pwp[0]", &self.pwp(0usize))
+                .field("pwp[1]", &self.pwp(1usize))
+                .field("pwp[2]", &self.pwp(2usize))
+                .field("pwp[3]", &self.pwp(3usize))
+                .field("pwp[4]", &self.pwp(4usize))
+                .field("pwp[5]", &self.pwp(5usize))
+                .field("pwp[6]", &self.pwp(6usize))
+                .field("pwp[7]", &self.pwp(7usize))
+                .field("pwp[8]", &self.pwp(8usize))
+                .field("pwp[9]", &self.pwp(9usize))
+                .field("pwp[10]", &self.pwp(10usize))
+                .field("pwp[11]", &self.pwp(11usize))
+                .field("pwp[12]", &self.pwp(12usize))
+                .field("pwp[13]", &self.pwp(13usize))
+                .field("pwp[14]", &self.pwp(14usize))
+                .field("pwp[15]", &self.pwp(15usize))
                 .finish()
         }
     }
@@ -1000,23 +930,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Rcr {{ page_wp[0]: {=bool:?}, page_wp[1]: {=bool:?}, page_wp[2]: {=bool:?}, page_wp[3]: {=bool:?}, page_wp[4]: {=bool:?}, page_wp[5]: {=bool:?}, page_wp[6]: {=bool:?}, page_wp[7]: {=bool:?}, page_wp[8]: {=bool:?}, page_wp[9]: {=bool:?}, page_wp[10]: {=bool:?}, page_wp[11]: {=bool:?}, page_wp[12]: {=bool:?}, page_wp[13]: {=bool:?}, page_wp[14]: {=bool:?}, page_wp[15]: {=bool:?} }}",
-                self.page_wp(0usize),
-                self.page_wp(1usize),
-                self.page_wp(2usize),
-                self.page_wp(3usize),
-                self.page_wp(4usize),
-                self.page_wp(5usize),
-                self.page_wp(6usize),
-                self.page_wp(7usize),
-                self.page_wp(8usize),
-                self.page_wp(9usize),
-                self.page_wp(10usize),
-                self.page_wp(11usize),
-                self.page_wp(12usize),
-                self.page_wp(13usize),
-                self.page_wp(14usize),
-                self.page_wp(15usize)
+                "Rcr {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?} }}",
+                self.pwp(0usize),
+                self.pwp(1usize),
+                self.pwp(2usize),
+                self.pwp(3usize),
+                self.pwp(4usize),
+                self.pwp(5usize),
+                self.pwp(6usize),
+                self.pwp(7usize),
+                self.pwp(8usize),
+                self.pwp(9usize),
+                self.pwp(10usize),
+                self.pwp(11usize),
+                self.pwp(12usize),
+                self.pwp(13usize),
+                self.pwp(14usize),
+                self.pwp(15usize)
             )
         }
     }
@@ -1091,9 +1021,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Adc12Ext2Rmp {
-        #[doc = "Trigger source is TIM3_CC3"]
+        #[doc = "Trigger source is TIM1_CC3"]
         Tim1 = 0x0,
-        #[doc = "rigger source is TIM20_TRGO"]
+        #[doc = "Trigger source is TIM20_TRGO"]
         Tim20 = 0x01,
     }
     impl Adc12Ext2Rmp {
@@ -1125,7 +1055,7 @@ pub mod vals {
     pub enum Adc12Ext3Rmp {
         #[doc = "Trigger source is TIM2_CC2"]
         Tim2 = 0x0,
-        #[doc = "rigger source is TIM20_TRGO2"]
+        #[doc = "Trigger source is TIM20_TRGO2"]
         Tim20 = 0x01,
     }
     impl Adc12Ext3Rmp {
@@ -1283,7 +1213,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Adc2DmaRmpCfgr3 {
-        _RESERVED_0 = 0x0,
+        #[doc = "ADC2 mapped on DMA2 (value 1 also maps on DMA2). Not on STM32F334."]
+        MapDma2 = 0x0,
         _RESERVED_1 = 0x01,
         #[doc = "ADC2 mapped on DMA1 channel 2"]
         MapDma1ch2 = 0x02,
@@ -1547,7 +1478,8 @@ pub mod vals {
         MapTim2tim15 = 0x01,
         #[doc = "TIM3 IC1 and TIM3 IC2 are connected to TIM15 IC1 and TIM15 IC2 respectively"]
         MapTim3tim15 = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "TIM4 IC1 and TIM4 IC2 are connected to TIM15 IC1 and TIM15 IC2 respectively (STM32F302xB/C, STM32F303xB/C and STM32F358xC only)"]
+        MapTim4tim15 = 0x03,
     }
     impl EncoderMode {
         #[inline(always)]
@@ -1569,38 +1501,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: EncoderMode) -> u8 {
             EncoderMode::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fmp {
-        #[doc = "Standard"]
-        Standard = 0x0,
-        #[doc = "FM+"]
-        Fmp = 0x01,
-    }
-    impl Fmp {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fmp {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fmp {
-        #[inline(always)]
-        fn from(val: u8) -> Fmp {
-            Fmp::from_bits(val)
-        }
-    }
-    impl From<Fmp> for u8 {
-        #[inline(always)]
-        fn from(val: Fmp) -> u8 {
-            Fmp::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1686,11 +1586,16 @@ pub mod vals {
         MainFlash2 = 0x02,
         #[doc = "Embedded SRAM mapped at 0x0000_0000"]
         Sram = 0x03,
+        #[doc = "FMC bank (only the first two banks) mapped at 0x0000_0000 (values 5-7 alias this). Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE."]
+        Fmc = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
     }
     impl MemMode {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> MemMode {
-            unsafe { core::mem::transmute(val & 0x03) }
+            unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
@@ -1715,11 +1620,11 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Spi1RxDmaRmp {
         #[doc = "SPI1_RX mapped on DMA1 CH2"]
-        MapDma1ch3 = 0x0,
+        MapDma1ch2 = 0x0,
         #[doc = "SPI1_RX mapped on DMA1 CH4"]
-        MapDma1ch5 = 0x01,
+        MapDma1ch4 = 0x01,
         #[doc = "SPI1_RX mapped on DMA1 CH6"]
-        MapDma1ch7 = 0x02,
+        MapDma1ch6 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Spi1RxDmaRmp {

@@ -4,7 +4,9 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Gpu2d",
         extends: None,
-        description: Some("2D graphics accelerator."),
+        description: Some(
+            "2D graphics accelerator (NemaGFX). These registers are not documented in RM0456/RM0477/RM0486 or the SVDs; offsets and bits apparently follow the ST HAL GPU2D driver and are unverified.",
+        ),
         items: &[
             BlockItem {
                 name: "breakpoint",

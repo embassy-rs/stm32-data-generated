@@ -5,7 +5,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Ch",
             extends: None,
-            description: Some("Cluster CH%s, containing ?CR1, ?CR2, ?FRCR, ?SLOTR, ?IM, ?SR, ?CLRFR, ?DR"),
+            description: Some("Audio sub-block (A or B)"),
             items: &[
                 BlockItem {
                     name: "cr1",
@@ -31,7 +31,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "frcr",
-                    description: Some("This register has no meaning in AC97 and SPDIF audio protocol"),
+                    description: Some("Frame configuration register"),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "slotr",
-                    description: Some("This register has no meaning in AC97 and SPDIF audio protocol"),
+                    description: Some("Slot register"),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -53,7 +53,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "im",
-                    description: Some("Interrupt mask register 2"),
+                    description: Some("Interrupt mask register"),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
@@ -104,7 +104,9 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "gcr",
-                    description: Some("Global configuration register"),
+                    description: Some(
+                        "Global configuration register. Not present on STM32F42x/43x, F469/479, F413/423 and L43x/44x/45x/46x (single-SAI parts, offset 0x00 is reserved)",
+                    ),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -115,7 +117,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ch",
-                    description: Some("Cluster CH%s, containing ?CR1, ?CR2, ?FRCR, ?SLOTR, ?IM, ?SR, ?CLRFR, ?DR"),
+                    description: Some("Audio sub-block (A or B)"),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 32 })),
                     byte_offset: 0x4,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Ch" }),
@@ -143,7 +145,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cmutedet",
                     description: Some(
-                        "Mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.",
+                        "Clear mute detection flag. This bit is write only. Programming this bit to 1 clears the MUTEDET flag in the SAI_xSR register. Reading this bit always returns the value 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -200,7 +202,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "mode",
-                    description: Some("SAIx audio block mode immediately"),
+                    description: Some("Audio block mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -298,7 +300,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nodiv",
-                    description: Some("No fixed divider between MCLK and FS"),
+                    description: Some(
+                        "No divider. 0: Master clock generator is enabled. 1: No divider used in the clock generator (in this case MCKDIV has no effect).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -307,7 +311,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mckdiv",
                     description: Some(
-                        "Master clock divider. These bits are set and cleared by software. These bits are meaningless when the audio block operates in slave mode. They have to be configured when the audio block is disabled. Others: the master clock frequency is calculated accordingly to the following formula:",
+                        "Master clock divider. These bits are set and cleared by software. These bits are meaningless when the audio block operates in slave mode. They have to be configured when the audio block is disabled. 0000: MCLK = sai_x_ker_ck. Others: MCLK = sai_x_ker_ck / (MCKDIV * 2).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 4,
@@ -383,7 +387,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cpl",
                     description: Some(
-                        "Complement bit. This bit is set and cleared by software. It defines the type of complement to be used for companding mode Note: This bit has effect only when the companding mode is -Law algorithm or A-Law algorithm.",
+                        "Complement bit. This bit is set and cleared by software. It defines the type of complement to be used for companding mode Note: This bit has effect only when the companding mode is μ-Law algorithm or A-Law algorithm.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -393,7 +397,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "comp",
                     description: Some(
-                        "Companding mode. These bits are set and cleared by software. The -Law and the A-Law log are a part of the CCITT G.711 recommendation, the type of complement that will be used depends on CPL bit. The data expansion or data compression are determined by the state of bit MODE[0]. The data compression is applied if the audio block is configured as a transmitter. The data expansion is automatically applied when the audio block is configured as a receiver. Refer to Section: Companding mode for more details. Note: Companding mode is applicable only when TDM is selected.",
+                        "Companding mode. These bits are set and cleared by software. The μ-Law and the A-Law log are a part of the CCITT G.711 recommendation, the type of complement that will be used depends on CPL bit. The data expansion or data compression are determined by the state of bit MODE[0]. The data compression is applied if the audio block is configured as a transmitter. The data expansion is automatically applied when the audio block is configured as a receiver. Refer to Section: Companding mode for more details. Note: Companding mode is applicable only when TDM is selected.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
@@ -421,7 +425,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Frcr",
             extends: None,
-            description: Some("This register has no meaning in AC97 and SPDIF audio protocol"),
+            description: Some("Frame configuration register. Not used in AC'97 and SPDIF audio protocols"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -484,7 +488,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "syncin",
-                    description: Some("Synchronization inputs"),
+                    description: Some(
+                        "Synchronization inputs. Selects which external SAI the audio sub-blocks configured with SYNCEN = External synchronize with; the encoding depends on the SAI instance (see the \"External synchronization selection\" table in the reference manual)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -492,18 +498,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "syncout",
-                    description: Some("Synchronization outputs These bits are set and cleared by software."),
+                    description: Some("Synchronization outputs. These bits are set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Syncout"),
                 },
             ],
         },
         FieldSet {
             name: "Im",
             extends: None,
-            description: Some("Interrupt mask register 2"),
+            description: Some("Interrupt mask register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -581,7 +587,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Slotr",
             extends: None,
-            description: Some("This register has no meaning in AC97 and SPDIF audio protocol"),
+            description: Some("Slot register. Not used in AC'97 and SPDIF audio protocols"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -622,7 +628,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
                     array: None,
-                    enumm: Some("Sloten"),
+                    enumm: None,
                 },
             ],
         },
@@ -660,7 +666,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Wckcfg"),
+                    enumm: None,
                 },
                 Field {
                     name: "freq",
@@ -680,7 +686,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cnrdy"),
+                    enumm: None,
                 },
                 Field {
                     name: "afsdet",
@@ -705,7 +711,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "flvl",
                     description: Some(
-                        "FIFO level threshold. This bit is read only. The FIFO level threshold flag is managed only by hardware and its setting depends on SAI block configuration (transmitter or receiver mode). If the SAI block is configured as transmitter: If SAI block is configured as receiver:",
+                        "FIFO level threshold. This bit is read only. The FIFO level threshold flag is managed only by hardware and its setting depends on SAI block configuration (transmitter or receiver mode).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
@@ -730,23 +736,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "RisingEdge",
                     description: Some("Data strobing edge is rising edge of SCK"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Cnrdy",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotReady",
-                    description: Some("External AC’97 Codec is not ready"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Ready",
-                    description: Some("External AC’97 Codec is ready"),
-                    value: 0,
                 },
             ],
         },
@@ -779,12 +768,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "OnesComplement",
-                    description: Some("1’s complement representation"),
+                    description: Some("1's complement representation"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "TwosComplement",
-                    description: Some("2’s complement representation"),
+                    description: Some("2's complement representation"),
                     value: 1,
                 },
             ],
@@ -843,22 +832,22 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Quarter1",
-                    description: Some("FIFO <= 1⁄4 but not empty"),
+                    description: Some("FIFO <= 1/4 but not empty"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Quarter2",
-                    description: Some("1⁄4 < FIFO <= 1⁄2"),
+                    description: Some("1/4 < FIFO <= 1/2"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Quarter3",
-                    description: Some("1⁄2 < FIFO <= 3⁄4"),
+                    description: Some("1/2 < FIFO <= 3/4"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Quarter4",
-                    description: Some("3⁄4 < FIFO but not full"),
+                    description: Some("3/4 < FIFO but not full"),
                     value: 4,
                 },
             ],
@@ -914,17 +903,17 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Quarter1",
-                    description: Some("1⁄4 FIFO"),
+                    description: Some("1/4 FIFO"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Quarter2",
-                    description: Some("1⁄2 FIFO"),
+                    description: Some("1/2 FIFO"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Quarter3",
-                    description: Some("3⁄4 FIFO"),
+                    description: Some("3/4 FIFO"),
                     value: 3,
                 },
             ],
@@ -1118,7 +1107,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Ac97",
-                    description: Some("AC’97 protocol"),
+                    description: Some("AC'97 protocol"),
                     value: 2,
                 },
                 EnumVariant {
@@ -1130,25 +1119,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Spdif",
-                    description: Some("SPDIF protocol"),
+                    description: Some("SPDIF protocol. Not available on STM32F42x/43x and F413/423"),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Sloten",
-            description: None,
-            bit_size: 16,
-            variants: &[
-                EnumVariant {
-                    name: "Active",
-                    description: Some("Active slot"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Inactive",
-                    description: Some("Inactive slot"),
-                    value: 0,
                 },
             ],
         },
@@ -1189,7 +1161,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "External",
                     description: Some(
-                        "audio sub-block is synchronous with an external SAI embedded peripheral. In this case the audio sub-block should be configured in Slave mode",
+                        "audio sub-block is synchronous with an external SAI embedded peripheral. In this case the audio sub-block should be configured in Slave mode. Reserved on STM32F42x/43x, F469/479, F413/423 and L43x/44x/45x/46x",
                     ),
                     value: 2,
                 },
@@ -1203,21 +1175,26 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Wckcfg",
+            name: "Syncout",
             description: None,
-            bit_size: 1,
+            bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Correct",
-                    description: Some("Clock configuration is correct"),
-                    value: 0,
+                    name: "BlockA",
+                    description: Some("Block A used for further synchronization for other SAI"),
+                    value: 1,
                 },
                 EnumVariant {
-                    name: "Wrong",
+                    name: "BlockB",
+                    description: Some("Block B used for further synchronization for other SAI"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Disable",
                     description: Some(
-                        "Clock configuration does not respect the rule concerning the frame length specification",
+                        "No synchronization output signals. SYNCOUT[1:0] must be configured as \"No synchronization output signals\" when the audio block is configured as SPDIF",
                     ),
-                    value: 1,
+                    value: 0,
                 },
             ],
         },

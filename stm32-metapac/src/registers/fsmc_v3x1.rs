@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pcr",
-                description: Some("PC Card/NAND Flash control register"),
+                description: Some("NAND Flash control register"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -356,7 +356,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wfdis",
-                    description: Some("Write FIFO disable"),
+                    description: Some("Write FIFO disable (not available on STM32L47x/L48x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -533,7 +533,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pcr",
             extends: None,
-            description: Some("PC Card/NAND Flash control register"),
+            description: Some("NAND Flash control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -835,11 +835,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Bits16",
                     description: Some("Memory data bus width 16 bits"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "Bits32",
-                    description: Some("Memory data bus width 32 bits"),
-                    value: 2,
                 },
                 EnumVariant {
                     name: "Bits8",

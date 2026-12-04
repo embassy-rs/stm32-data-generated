@@ -505,8 +505,8 @@ pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400
 pub const PWR: pwr::Pwr = unsafe { pwr::Pwr::from_ptr(0x4003_0800usize as _) };
 pub const RCC: rcc::Rcc = unsafe { rcc::Rcc::from_ptr(0x4003_0c00usize as _) };
 pub const EXTI: exti::Exti = unsafe { exti::Exti::from_ptr(0x4003_2000usize as _) };
-pub const GTZC: gtzc::Gtzc1Tzsc = unsafe { gtzc::Gtzc1Tzsc::from_ptr(0x4003_2400usize as _) };
-pub const GTZC_TZSC: gtzc::Gtzc1Tzsc = unsafe { gtzc::Gtzc1Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_TZSC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
 pub const GTZC_MPCBB1: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_2c00usize as _) };
 pub const GTZC_MPCBB2: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_3000usize as _) };
 pub const ADF1: adf::Adf = unsafe { adf::Adf::from_ptr(0x4003_4000usize as _) };
@@ -553,7 +553,7 @@ pub mod adc;
 pub mod adccommon;
 #[path = "../../peripherals/adf_v1.rs"]
 pub mod adf;
-#[path = "../../peripherals/aes_v3a.rs"]
+#[path = "../../peripherals/aes_v3b.rs"]
 pub mod aes;
 #[path = "../../peripherals/can_fdcan_v1.rs"]
 pub mod can;
@@ -561,7 +561,7 @@ pub mod can;
 pub mod ccb;
 #[path = "../../peripherals/comp_u3.rs"]
 pub mod comp;
-#[path = "../../peripherals/crc_v3.rs"]
+#[path = "../../peripherals/crc_v3_h5_ef.rs"]
 pub mod crc;
 #[path = "../../peripherals/crs_v1.rs"]
 pub mod crs;
@@ -581,15 +581,15 @@ pub mod flash;
 pub mod gpdma;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/gtzc_v1.rs"]
+#[path = "../../peripherals/gtzc_u3.rs"]
 pub mod gtzc;
 #[path = "../../peripherals/hash_v3.rs"]
 pub mod hash;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/i3c_v1.rs"]
 pub mod i3c;
-#[path = "../../peripherals/icache_v1_3crr.rs"]
+#[path = "../../peripherals/icache_v1_4crr.rs"]
 pub mod icache;
 #[path = "../../peripherals/iwdg_v3.rs"]
 pub mod iwdg;
@@ -599,31 +599,31 @@ pub mod lptim;
 pub mod octospi;
 #[path = "../../peripherals/opamp_v3.rs"]
 pub mod opamp;
-#[path = "../../peripherals/pka_v1b.rs"]
+#[path = "../../peripherals/pka_c5.rs"]
 pub mod pka;
 #[path = "../../peripherals/pwr_u3.rs"]
 pub mod pwr;
-#[path = "../../peripherals/ramcfg_u5.rs"]
+#[path = "../../peripherals/ramcfg_u3.rs"]
 pub mod ramcfg;
 #[path = "../../peripherals/rcc_u3.rs"]
 pub mod rcc;
-#[path = "../../peripherals/rng_v3.rs"]
+#[path = "../../peripherals/rng_v4.rs"]
 pub mod rng;
 #[path = "../../peripherals/rtc_v3_u3.rs"]
 pub mod rtc;
-#[path = "../../peripherals/saes_v1b.rs"]
+#[path = "../../peripherals/saes_v1a.rs"]
 pub mod saes;
-#[path = "../../peripherals/sai_v3_2pdm.rs"]
+#[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
 #[path = "../../peripherals/spi_v6.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_u3.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/tamp_l5.rs"]
+#[path = "../../peripherals/tamp_u3.rs"]
 pub mod tamp;
 #[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;
-#[path = "../../peripherals/tsc_v1.rs"]
+#[path = "../../peripherals/tsc_v2.rs"]
 pub mod tsc;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

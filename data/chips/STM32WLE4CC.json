@@ -879,7 +879,7 @@
           "address": 3758366720,
           "registers": {
             "kind": "dbgmcu",
-            "version": "wl",
+            "version": "wb",
             "block": "DBGMCU"
           }
         },

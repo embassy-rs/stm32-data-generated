@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "RAMCFG register block."]
+#[doc = "RAMs configuration controller."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Ramcfg {
     ptr: *mut u8,
@@ -19,144 +19,144 @@ impl Ramcfg {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "RAMCFG memory 1 control register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) control register."]
     #[inline(always)]
     pub const fn m1cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 interrupt enable register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) interrupt enable register."]
     #[inline(always)]
     pub const fn m1ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 interrupt status register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) interrupt status register."]
     #[inline(always)]
     pub const fn m1isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 ECC single error address register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) ECC single error address register."]
     #[inline(always)]
     pub const fn m1sear(self) -> crate::common::Reg<regs::Sear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "RAMCFG memory 1 ECC double error address register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) ECC double error address register."]
     #[inline(always)]
     pub const fn m1dear(self) -> crate::common::Reg<regs::Dear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 interrupt clear register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) interrupt clear register."]
     #[inline(always)]
     pub const fn m1icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 write protection register 1."]
+    #[doc = "RAMCFG memory 1 (SRAM1) write protection register 1. From the SVD only, unconfirmed (no RM available)."]
     #[inline(always)]
     pub const fn m1wpr1(self) -> crate::common::Reg<regs::Wpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 ECC key register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) ECC key register."]
     #[inline(always)]
     pub const fn m1ecckeyr(self) -> crate::common::Reg<regs::Ecckeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "RAMCFG memory 1 erase key register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) erase key register."]
     #[inline(always)]
     pub const fn m1erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 control register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) control register."]
     #[inline(always)]
     pub const fn m2cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 interrupt enable register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) interrupt enable register."]
     #[inline(always)]
     pub const fn m2ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 interrupt status register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) interrupt status register."]
     #[inline(always)]
     pub const fn m2isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 ECC single error address register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) ECC single error address register."]
     #[inline(always)]
     pub const fn m2sear(self) -> crate::common::Reg<regs::Sear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
-    #[doc = "RAMCFG memory 2 ECC double error address register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) ECC double error address register."]
     #[inline(always)]
     pub const fn m2dear(self) -> crate::common::Reg<regs::Dear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 interrupt clear register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) interrupt clear register."]
     #[inline(always)]
     pub const fn m2icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 write protection register 1."]
+    #[doc = "RAMCFG memory 2 (SRAM2) write protection register 1."]
     #[inline(always)]
     pub const fn m2wpr1(self) -> crate::common::Reg<regs::Wpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 write protection register 2."]
+    #[doc = "RAMCFG memory 2 (SRAM2) write protection register 2."]
     #[inline(always)]
     pub const fn m2wpr2(self) -> crate::common::Reg<regs::Wpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
     }
-    #[doc = "RAMCFG memory 2 ECC key register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) ECC key register."]
     #[inline(always)]
     pub const fn m2ecckeyr(self) -> crate::common::Reg<regs::Ecckeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
     }
-    #[doc = "RAMCFG memory 2 erase key register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) erase key register."]
     #[inline(always)]
     pub const fn m2erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 control register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) control register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 interrupt enable register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) interrupt enable register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 interrupt status register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) interrupt status register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 ECC single error address register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) ECC single error address register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3sear(self) -> crate::common::Reg<regs::Sear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
     }
-    #[doc = "RAMCFG memory 3 ECC double error address register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) ECC double error address register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3dear(self) -> crate::common::Reg<regs::Dear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 interrupt clear register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) interrupt clear register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 ECC key register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) ECC key register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3ecckeyr(self) -> crate::common::Reg<regs::Ecckeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize) as _) }
     }
-    #[doc = "RAMCFG memory 3 erase key register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) erase key register. Not on STM32G534/544."]
     #[inline(always)]
     pub const fn m3erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa8usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "RAMCFG memory control register."]
+    #[doc = "RAMCFG memory control register (memories with ECC)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
@@ -460,7 +460,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RAMCFG memory interrupt status register."]
+    #[doc = "RAMCFG memory interrupt status register (memories with ECC)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr(pub u32);
@@ -571,7 +571,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wpr(pub u32);
     impl Wpr {
-        #[doc = "SRAM 1-Kbyte page write protection."]
+        #[doc = "SRAM 1-Kbyte page write protection (index 0 is the lowest page covered by this register)."]
         #[must_use]
         #[inline(always)]
         pub const fn pwp(&self, n: usize) -> bool {
@@ -580,7 +580,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SRAM 1-Kbyte page write protection."]
+        #[doc = "SRAM 1-Kbyte page write protection (index 0 is the lowest page covered by this register)."]
         #[inline(always)]
         pub const fn set_pwp(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);

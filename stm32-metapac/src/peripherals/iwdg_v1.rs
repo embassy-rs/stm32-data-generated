@@ -206,7 +206,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Key(u16);
     impl Key {
-        #[doc = "Enable access to PR, RLR and WINR registers (0x5555)"]
+        #[doc = "Enable access to PR and RLR registers (0x5555)"]
         pub const Enable: Self = Self(0x5555);
         #[doc = "Reset the watchdog value (0xAAAA)"]
         pub const Reset: Self = Self(0xaaaa);

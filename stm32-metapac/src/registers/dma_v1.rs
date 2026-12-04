@@ -9,7 +9,9 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "isr",
-                    description: Some("low interrupt status register"),
+                    description: Some(
+                        "interrupt status register (ISR[0] = LISR for streams 0-3, ISR[1] = HISR for streams 4-7)",
+                    ),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -20,7 +22,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ifcr",
-                    description: Some("low interrupt flag clear register"),
+                    description: Some(
+                        "interrupt flag clear register (IFCR[0] = LIFCR for streams 0-3, IFCR[1] = HIFCR for streams 4-7)",
+                    ),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -321,7 +325,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "feif",
-                    description: Some("Stream x FIFO error interrupt flag (x=3..0)"),
+                    description: Some("Stream x FIFO error interrupt flag (stream 4*n+x of ISR[n]/IFCR[n])"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray {
@@ -331,7 +335,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dmeif",
-                    description: Some("Stream x direct mode error interrupt flag (x=3..0)"),
+                    description: Some("Stream x direct mode error interrupt flag (stream 4*n+x of ISR[n]/IFCR[n])"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray {
@@ -341,7 +345,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "teif",
-                    description: Some("Stream x transfer error interrupt flag (x=3..0)"),
+                    description: Some("Stream x transfer error interrupt flag (stream 4*n+x of ISR[n]/IFCR[n])"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray {
@@ -351,7 +355,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "htif",
-                    description: Some("Stream x half transfer interrupt flag (x=3..0)"),
+                    description: Some("Stream x half transfer interrupt flag (stream 4*n+x of ISR[n]/IFCR[n])"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray {
@@ -361,7 +365,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tcif",
-                    description: Some("Stream x transfer complete interrupt flag (x = 3..0)"),
+                    description: Some("Stream x transfer complete interrupt flag (stream 4*n+x of ISR[n]/IFCR[n])"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: Some(Array::Cursed(CursedArray {

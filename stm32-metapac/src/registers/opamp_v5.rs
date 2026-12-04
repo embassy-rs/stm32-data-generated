@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "tcmr",
-                description: Some("Control/status register"),
+                description: Some("Timer controlled mode register"),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -135,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "calout",
-                    description: Some("OPAMP ouput status flag"),
+                    description: Some("Calibration output"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -143,7 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some("LOCK"),
+                    description: Some("CSR lock (write-once, makes CSR read-only until system reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -159,7 +159,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "vms_sel",
-                    description: Some("Inverting input secondary selection"),
+                    description: Some(
+                        "Inverting input secondary selection. If VM_SEL = 00 or 01: 0 = VINM0, 1 = VINM1. If VM_SEL = 10 or 11: 0 = internal resistor divider middle point (PGA mode), 1 = opamp output (follower mode)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -171,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("VpsSel"),
+                    enumm: Some("VpSel"),
                 },
                 Field {
                     name: "t1cm_en",
@@ -199,7 +201,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lock",
-                    description: Some("Configure this register as read-only"),
+                    description: Some("TCMR lock (write-once, makes TCMR read-only until system reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -243,133 +245,133 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Gain16",
-                    description: Some("Gain 16"),
+                    description: Some("Non-inverting gain 16"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Gain16FilteringVinm0",
-                    description: Some("Gain 16, with filtering on VINM0"),
+                    description: Some("Non-inverting gain 16 with filtering on VINM0"),
                     value: 19,
                 },
                 EnumVariant {
                     name: "Gain16InputVinm0",
-                    description: Some("Gain 16, input/bias connected to VINM0 or inverting gain"),
+                    description: Some("Inverting gain -15 / non-inverting gain 16 with VINM0 for input or bias"),
                     value: 11,
                 },
                 EnumVariant {
                     name: "Gain16InputVinm0filteringVinm1",
                     description: Some(
-                        "Gain 16, input/bias connected to VINM0 with filtering on VINM1 or inverting gain",
+                        "Inverting gain -15 / non-inverting gain 16 with VINM0 for input or bias, VINM1 for filtering",
                     ),
                     value: 27,
                 },
                 EnumVariant {
                     name: "Gain2",
-                    description: Some("Gain 2"),
+                    description: Some("Non-inverting gain 2"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Gain2FilteringVinm0",
-                    description: Some("Gain 2, with filtering on VINM0"),
+                    description: Some("Non-inverting gain 2 with filtering on VINM0"),
                     value: 16,
                 },
                 EnumVariant {
                     name: "Gain2InputVinm0",
-                    description: Some("Gain 2, input/bias connected to VINM0 or inverting gain"),
+                    description: Some("Inverting gain -1 / non-inverting gain 2 with VINM0 for input or bias"),
                     value: 8,
                 },
                 EnumVariant {
                     name: "Gain2InputVinm0filteringVinm1",
                     description: Some(
-                        "Gain 2, input/bias connected to VINM0 with filtering on VINM1 or inverting gain",
+                        "Inverting gain -1 / non-inverting gain 2 with VINM0 for input or bias, VINM1 for filtering",
                     ),
                     value: 24,
                 },
                 EnumVariant {
                     name: "Gain32",
-                    description: Some("Gain 32"),
+                    description: Some("Non-inverting gain 32"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Gain32FilteringVinm0",
-                    description: Some("Gain 32, with filtering on VINM0"),
+                    description: Some("Non-inverting gain 32 with filtering on VINM0"),
                     value: 20,
                 },
                 EnumVariant {
                     name: "Gain32InputVinm0",
-                    description: Some("Gain 32, input/bias connected to VINM0 or inverting gain"),
+                    description: Some("Inverting gain -31 / non-inverting gain 32 with VINM0 for input or bias"),
                     value: 12,
                 },
                 EnumVariant {
                     name: "Gain32InputVinm0filteringVinm1",
                     description: Some(
-                        "Gain 32, input/bias connected to VINM0 with filtering on VINM1 or inverting gain",
+                        "Inverting gain -31 / non-inverting gain 32 with VINM0 for input or bias, VINM1 for filtering",
                     ),
                     value: 28,
                 },
                 EnumVariant {
                     name: "Gain4",
-                    description: Some("Gain 4"),
+                    description: Some("Non-inverting gain 4"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Gain4FilteringVinm0",
-                    description: Some("Gain 4, with filtering on VINM0"),
+                    description: Some("Non-inverting gain 4 with filtering on VINM0"),
                     value: 17,
                 },
                 EnumVariant {
                     name: "Gain4InputVinm0",
-                    description: Some("Gain 4, input/bias connected to VINM0 or inverting gain"),
+                    description: Some("Inverting gain -3 / non-inverting gain 4 with VINM0 for input or bias"),
                     value: 9,
                 },
                 EnumVariant {
                     name: "Gain4InputVinm0filteringVinm1",
                     description: Some(
-                        "Gain 4, input/bias connected to VINM0 with filtering on VINM1 or inverting gain",
+                        "Inverting gain -3 / non-inverting gain 4 with VINM0 for input or bias, VINM1 for filtering",
                     ),
                     value: 25,
                 },
                 EnumVariant {
                     name: "Gain64",
-                    description: Some("Gain 64"),
+                    description: Some("Non-inverting gain 64"),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Gain64FilteringVinm0",
-                    description: Some("Gain 64, with filtering on VINM0"),
+                    description: Some("Non-inverting gain 64 with filtering on VINM0"),
                     value: 21,
                 },
                 EnumVariant {
                     name: "Gain64InputVinm0",
-                    description: Some("Gain 64, input/bias connected to VINM0 or inverting gain"),
+                    description: Some("Inverting gain -63 / non-inverting gain 64 with VINM0 for input or bias"),
                     value: 13,
                 },
                 EnumVariant {
                     name: "Gain64InputVinm0filteringVinm1",
                     description: Some(
-                        "Gain 64, input/bias connected to VINM0 with filtering on VINM1 or inverting gain",
+                        "Inverting gain -63 / non-inverting gain 64 with VINM0 for input or bias, VINM1 for filtering",
                     ),
                     value: 29,
                 },
                 EnumVariant {
                     name: "Gain8",
-                    description: Some("Gain 8"),
+                    description: Some("Non-inverting gain 8"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Gain8FilteringVinm0",
-                    description: Some("Gain 8, with filtering on VINM0"),
+                    description: Some("Non-inverting gain 8 with filtering on VINM0"),
                     value: 18,
                 },
                 EnumVariant {
                     name: "Gain8InputVinm0",
-                    description: Some("Gain 8, input/bias connected to VINM0 or inverting gain"),
+                    description: Some("Inverting gain -7 / non-inverting gain 8 with VINM0 for input or bias"),
                     value: 10,
                 },
                 EnumVariant {
                     name: "Gain8InputVinm0filteringVinm1",
                     description: Some(
-                        "Gain 8, input/bias connected to VINM0 with filtering on VINM1 or inverting gain",
+                        "Inverting gain -7 / non-inverting gain 8 with VINM0 for input or bias, VINM1 for filtering",
                     ),
                     value: 26,
                 },
@@ -381,8 +383,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Output",
-                    description: Some("OpAmp output connected to VINM (Follower mode)"),
+                    name: "Follower",
+                    description: Some("Opamp output connected to VINM (follower mode)"),
                     value: 3,
                 },
                 EnumVariant {
@@ -408,11 +410,6 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Dac3Ch1",
-                    description: Some("DAC3_CH1 connected to VINP input"),
-                    value: 3,
-                },
-                EnumVariant {
                     name: "Vinp0",
                     description: Some("VINP0 connected to VINP input"),
                     value: 0,
@@ -427,32 +424,12 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("VINP2 connected to VINP input"),
                     value: 2,
                 },
-            ],
-        },
-        Enum {
-            name: "VpsSel",
-            description: None,
-            bit_size: 2,
-            variants: &[
                 EnumVariant {
-                    name: "Dac3Ch1",
-                    description: Some("DAC3_CH1 connected to VINP input"),
+                    name: "Vinp3OrDac",
+                    description: Some(
+                        "VINP3 pin (OPAMP2) or DAC channel (OPAMP1/6 DAC3_CH1, OPAMP3 DAC3_CH2, OPAMP4 DAC4_CH1, OPAMP5 DAC4_CH2) connected to VINP input",
+                    ),
                     value: 3,
-                },
-                EnumVariant {
-                    name: "Vinp0",
-                    description: Some("VINP0 connected to VINP input"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Vinp1",
-                    description: Some("VINP1 connected to VINP input"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Vinp2",
-                    description: Some("VINP2 connected to VINP input"),
-                    value: 2,
                 },
             ],
         },

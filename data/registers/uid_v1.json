@@ -4,7 +4,7 @@
     "items": [
       {
         "name": "UID",
-        "description": "Factory programmed 96-bit unique device identifier word 0",
+        "description": "Factory programmed 96-bit unique device identifier (3 words)",
         "array": {
           "len": 3,
           "stride": 4

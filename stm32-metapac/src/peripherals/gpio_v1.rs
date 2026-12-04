@@ -19,7 +19,7 @@ impl Gpio {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Port configuration register low (GPIOn_CRL)"]
+    #[doc = "Port configuration register low/high (GPIOn_CRL/CRH). Index 0 is CRL (pins 0-7), index 1 is CRH (pins 8-15)."]
     #[inline(always)]
     pub const fn cr(self, n: usize) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         assert!(n < 2usize);

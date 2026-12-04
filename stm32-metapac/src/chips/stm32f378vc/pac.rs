@@ -348,15 +348,15 @@ pub const TIM15: timer::Tim2chCmp = unsafe { timer::Tim2chCmp::from_ptr(0x4001_4
 pub const TIM16: timer::Tim1chCmp = unsafe { timer::Tim1chCmp::from_ptr(0x4001_4400usize as _) };
 pub const TIM17: timer::Tim1chCmp = unsafe { timer::Tim1chCmp::from_ptr(0x4001_4800usize as _) };
 pub const TIM19: timer::TimGp16 = unsafe { timer::TimGp16::from_ptr(0x4001_5c00usize as _) };
-pub const SDADC1: *mut () = 0x4001_6000usize as _;
-pub const SDADC2: *mut () = 0x4001_6400usize as _;
-pub const SDADC3: *mut () = 0x4001_6800usize as _;
+pub const SDADC1: sdadc::Sdadc = unsafe { sdadc::Sdadc::from_ptr(0x4001_6000usize as _) };
+pub const SDADC2: sdadc::Sdadc = unsafe { sdadc::Sdadc::from_ptr(0x4001_6400usize as _) };
+pub const SDADC3: sdadc::Sdadc = unsafe { sdadc::Sdadc::from_ptr(0x4001_6800usize as _) };
 pub const DMA1: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x4002_0000usize as _) };
 pub const DMA2: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x4002_0400usize as _) };
 pub const RCC: rcc::Rcc = unsafe { rcc::Rcc::from_ptr(0x4002_1000usize as _) };
 pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x4002_2000usize as _) };
 pub const CRC: crc::Crc = unsafe { crc::Crc::from_ptr(0x4002_3000usize as _) };
-pub const TSC: *mut () = 0x4002_4000usize as _;
+pub const TSC: tsc::Tsc = unsafe { tsc::Tsc::from_ptr(0x4002_4000usize as _) };
 pub const GPIOA: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4800_0000usize as _) };
 pub const GPIOB: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4800_0400usize as _) };
 pub const GPIOC: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4800_0800usize as _) };
@@ -403,12 +403,16 @@ pub mod pwr;
 pub mod rcc;
 #[path = "../../peripherals/rtc_v2_f3.rs"]
 pub mod rtc;
+#[path = "../../peripherals/sdadc_v1.rs"]
+pub mod sdadc;
 #[path = "../../peripherals/spi_v3_i2s.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_f3.rs"]
 pub mod syscfg;
 #[path = "../../peripherals/timer_v1.rs"]
 pub mod timer;
+#[path = "../../peripherals/tsc_v3.rs"]
+pub mod tsc;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;
 #[path = "../../peripherals/uid_v1.rs"]

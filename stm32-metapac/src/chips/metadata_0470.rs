@@ -779,7 +779,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x4600dc00,
         registers: Some(PeripheralRegisters {
             kind: "ccb",
-            version: "v2",
+            version: "v1",
             block: "CCB",
             ir: &ccb::REGISTERS,
         }),
@@ -5019,7 +5019,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44004400,
         registers: Some(PeripheralRegisters {
             kind: "lptim",
-            version: "n6",
+            version: "v2a",
             block: "LPTIM",
             ir: &lptim::REGISTERS,
         }),
@@ -6534,7 +6534,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK3",
-            kernel_clock: Clock("PCLK3"),
+            kernel_clock: Mux(PeripheralRccMux {
+                clock: None,
+                register: Some("RTCCR"),
+                field: Some("RTCSEL"),
+                prescaler: None,
+            }),
             enable: Some(PeripheralRccRegister {
                 register: "APB3ENR",
                 field: "RTCAPBEN",
@@ -6615,7 +6620,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x46006c00,
         registers: Some(PeripheralRegisters {
             kind: "saes",
-            version: "n6",
+            version: "v1a",
             block: "SAES",
             ir: &saes::REGISTERS,
         }),
@@ -7417,12 +7422,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Clock("PCLK3"),
             enable: Some(PeripheralRccRegister {
                 register: "APB3ENR",
-                field: "SBSEN",
+                field: "SYSCFGEN",
             }),
             reset: None,
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB3LPENR",
-                field: "SBSLPEN",
+                field: "SYSCFGLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -7449,7 +7454,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x44007c00,
         registers: Some(PeripheralRegisters {
             kind: "tamp",
-            version: "n6",
+            version: "g5",
             block: "TAMP",
             ir: &tamp::REGISTERS,
         }),
@@ -12503,7 +12508,34 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "VREFBUF",
             ir: &vrefbuf::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "PCLK3",
+            kernel_clock: Clock("PCLK3"),
+            enable: Some(PeripheralRccRegister {
+                register: "APB3ENR",
+                field: "VREFEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "APB3RSTR",
+                field: "VREFRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "APB3LPENR",
+                field: "VREFLPEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -13764,7 +13796,7 @@ pub mod adccommon;
 pub mod aes;
 #[path = "../registers/can_fdcan_v1.rs"]
 pub mod can;
-#[path = "../registers/ccb_v2.rs"]
+#[path = "../registers/ccb_v1.rs"]
 pub mod ccb;
 #[path = "../registers/comp_g5.rs"]
 pub mod comp;
@@ -13808,7 +13840,7 @@ pub mod i3c;
 pub mod icache;
 #[path = "../registers/iwdg_c5.rs"]
 pub mod iwdg;
-#[path = "../registers/lptim_n6.rs"]
+#[path = "../registers/lptim_v2a.rs"]
 pub mod lptim;
 #[path = "../registers/octospi_v2.rs"]
 pub mod octospi;
@@ -13832,13 +13864,13 @@ pub mod rcc;
 pub mod rng;
 #[path = "../registers/rtc_v3_u3.rs"]
 pub mod rtc;
-#[path = "../registers/saes_n6.rs"]
+#[path = "../registers/saes_v1a.rs"]
 pub mod saes;
 #[path = "../registers/spi_v5_i2s.rs"]
 pub mod spi;
 #[path = "../registers/syscfg_g5.rs"]
 pub mod syscfg;
-#[path = "../registers/tamp_n6.rs"]
+#[path = "../registers/tamp_g5.rs"]
 pub mod tamp;
 #[path = "../registers/timer_v2.rs"]
 pub mod timer;

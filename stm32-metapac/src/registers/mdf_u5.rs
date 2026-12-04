@@ -142,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "scdcr",
-                description: Some("This register is used for the adjustment stream delays."),
+                description: Some("This register is used to control the short-circuit detector x."),
                 array: Some(Array::Regular(RegularArray { len: 6, stride: 128 })),
                 byte_offset: 0xa8,
                 inner: BlockItemInner::Register(Register {
@@ -249,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ckgden",
-                    description: Some("CKGDEN."),
+                    description: Some("CKGEN dividers enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -257,7 +257,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cck0en",
-                    description: Some("CCK0EN."),
+                    description: Some("MDF_CCK0 clock enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -265,7 +265,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cck1en",
-                    description: Some("CCK1EN."),
+                    description: Some("MDF_CCK1 clock enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -273,7 +273,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ckgmod",
-                    description: Some("CKGMOD."),
+                    description: Some("Clock generator mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -281,7 +281,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cck0dir",
-                    description: Some("CCK0DIR."),
+                    description: Some("MDF_CCK0 direction."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -289,7 +289,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cck1dir",
-                    description: Some("CCK1DIR."),
+                    description: Some("MDF_CCK1 direction."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -297,7 +297,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trgsens",
-                    description: Some("TRGSENS."),
+                    description: Some("CKGEN trigger sensitivity selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -305,15 +305,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trgsrc",
-                    description: Some("TRGSRC."),
+                    description: Some("CKGEN trigger signal selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
                     array: None,
-                    enumm: Some("Trgsrc"),
+                    enumm: Some("Ckgtrgsrc"),
                 },
                 Field {
                     name: "cckdiv",
-                    description: Some("CCKDIV."),
+                    description: Some("Divider to control the MDF_CCK clock."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
@@ -321,7 +321,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "procdiv",
-                    description: Some("PROCDIV."),
+                    description: Some("Divider to control the serial interface clock."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 7,
                     array: None,
@@ -329,7 +329,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ckgactive",
-                    description: Some("CKGACTIVE."),
+                    description: Some("Clock generator active flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -639,7 +639,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "fthf",
-                    description: Some("FTHF."),
+                    description: Some("RXFIFO threshold flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -841,7 +841,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "trgo",
-                    description: Some("TRGO."),
+                    description: Some("Trigger output control."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -849,7 +849,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ilvnb",
-                    description: Some("ILVNB."),
+                    description: Some("Interleaved number."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -882,7 +882,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "olden",
                     description: Some(
-                        "Over-Current Detector Enable Set and cleared by software. - 0: The OLD is disabled (Default value) - 1: The OLD is enabled, including the ACIC filter working in continuous mode.",
+                        "OLDx enable. Set and cleared by software. - 0: The OLD is disabled (Default value) - 1: The OLD is enabled, including the ACIC filter working in continuous mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1354,9 +1354,7 @@ pub(crate) static REGISTERS: IR = IR {
         },
         Enum {
             name: "Cckdir",
-            description: Some(
-                "CCK1 direction. This bit is set and reset by software. It is used to control the direction of the ADF_CCK1 pin.",
-            ),
+            description: Some("CCKx direction. It is used to control the direction of the MDF_CCKx pin."),
             bit_size: 1,
             variants: &[
                 EnumVariant {
@@ -1380,82 +1378,82 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("The ADF_CCK clock is adf_proc_ck."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Div10",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 10."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 10."),
                     value: 9,
                 },
                 EnumVariant {
                     name: "Div11",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 11."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 11."),
                     value: 10,
                 },
                 EnumVariant {
                     name: "Div12",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 12."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 12."),
                     value: 11,
                 },
                 EnumVariant {
                     name: "Div13",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 13."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 13."),
                     value: 12,
                 },
                 EnumVariant {
                     name: "Div14",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 14."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 14."),
                     value: 13,
                 },
                 EnumVariant {
                     name: "Div15",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 15."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 15."),
                     value: 14,
                 },
                 EnumVariant {
                     name: "Div16",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 16."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 16."),
                     value: 15,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 2."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 2."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Div3",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 3."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 3."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 4."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 4."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Div5",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 5."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 5."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Div6",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 6."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 6."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Div7",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 7."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 7."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Div8",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 8."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 8."),
                     value: 7,
                 },
                 EnumVariant {
                     name: "Div9",
-                    description: Some("The ADF_CCK clock is adf_proc_ck divided by 9."),
+                    description: Some("The MDF_CCK clock is mdf_proc_ck divided by 9."),
                     value: 8,
                 },
             ],
@@ -1515,6 +1513,88 @@ pub(crate) static REGISTERS: IR = IR {
                         "The kernel clock is provided to the dividers when CKGDEN is set to 1 and the trigger condition met.",
                     ),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ckgtrgsrc",
+            description: Some("CKGEN trigger signal selection."),
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "MdfTrg0",
+                    description: Some("mdf_trg[0] is selected."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "MdfTrg1",
+                    description: Some("mdf_trg[1] is selected."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "MdfTrg10",
+                    description: Some("mdf_trg[10] is selected."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "MdfTrg11",
+                    description: Some("mdf_trg[11] is selected."),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "MdfTrg12",
+                    description: Some("mdf_trg[12] is selected."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "MdfTrg13",
+                    description: Some("mdf_trg[13] is selected."),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "MdfTrg2",
+                    description: Some("mdf_trg[2] is selected."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "MdfTrg3",
+                    description: Some("mdf_trg[3] is selected."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "MdfTrg4",
+                    description: Some("mdf_trg[4] is selected."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "MdfTrg5",
+                    description: Some("mdf_trg[5] is selected."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "MdfTrg6",
+                    description: Some("mdf_trg[6] is selected."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "MdfTrg7",
+                    description: Some("mdf_trg[7] is selected."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "MdfTrg8",
+                    description: Some("mdf_trg[8] is selected."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "MdfTrg9",
+                    description: Some("mdf_trg[9] is selected."),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Trgo",
+                    description: Some("TRGO is selected."),
+                    value: 0,
                 },
             ],
         },
@@ -1643,23 +1723,20 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Cck0",
-                    description: Some("Serial clock source is CCK0."),
+                    description: Some("Serial clock source is MDF_CCK0."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Cck1",
-                    description: Some("Serial clock source is CCK1."),
+                    description: Some("Serial clock source is MDF_CCK1."),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Cki0",
-                    description: Some("Serial clock source is CCI0."),
+                    name: "Cki",
+                    description: Some(
+                        "Serial clock source is MDF_CKIx, the CKI pin of this SITF (not allowed in LF_MASTER SPI mode).",
+                    ),
                     value: 2,
-                },
-                EnumVariant {
-                    name: "Cki1",
-                    description: Some("Serial clock source is CCI1."),
-                    value: 3,
                 },
             ],
         },
@@ -1728,19 +1805,21 @@ pub(crate) static REGISTERS: IR = IR {
         },
         Enum {
             name: "Trgsens",
-            description: Some(
-                "CKGEN trigger sensitivity selection. This bit is set and cleared by software. It is used to select the trigger sensitivity of the trigger signals. This bit is not significant if the CKGMOD = 0.",
-            ),
+            description: Some("Trigger sensitivity selection."),
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "FallingEdge",
-                    description: Some("A falling edge even triggers the activation of CKGEN dividers."),
+                    description: Some(
+                        "A falling edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR).",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "RisingEdge",
-                    description: Some("A rising edge event triggers the activation of CKGEN dividers."),
+                    description: Some(
+                        "A rising edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR).",
+                    ),
                     value: 0,
                 },
             ],

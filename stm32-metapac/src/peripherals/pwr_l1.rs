@@ -99,14 +99,14 @@ pub mod regs {
         #[doc = "PVD level selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn pls(&self) -> u8 {
+        pub const fn pls(&self) -> super::vals::Pls {
             let val = (self.0 >> 5usize) & 0x07;
-            val as u8
+            super::vals::Pls::from_bits(val as u8)
         }
         #[doc = "PVD level selection"]
         #[inline(always)]
-        pub const fn set_pls(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 5usize)) | (((val as u32) & 0x07) << 5usize);
+        pub const fn set_pls(&mut self, val: super::vals::Pls) {
+            self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
         }
         #[doc = "Disable backup domain write protection"]
         #[must_use]
@@ -198,7 +198,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ lpsdsr: {=bool:?}, pdds: {:?}, cwuf: {=bool:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {=u8:?}, dbp: {=bool:?}, ulp: {=bool:?}, fwu: {=bool:?}, vos: {:?}, lprun: {=bool:?} }}",
+                "Cr {{ lpsdsr: {=bool:?}, pdds: {:?}, cwuf: {=bool:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, ulp: {=bool:?}, fwu: {=bool:?}, vos: {:?}, lprun: {=bool:?} }}",
                 self.lpsdsr(),
                 self.pdds(),
                 self.cwuf(),
@@ -290,7 +290,7 @@ pub mod regs {
         pub const fn set_reglpf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Enable WKUP pin 1"]
+        #[doc = "Enable WKUP pin x"]
         #[must_use]
         #[inline(always)]
         pub const fn ewup(&self, n: usize) -> bool {
@@ -299,7 +299,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable WKUP pin 1"]
+        #[doc = "Enable WKUP pin x"]
         #[inline(always)]
         pub const fn set_ewup(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -379,6 +379,50 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pdds) -> u8 {
             Pdds::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pls {
+        #[doc = "1.9 V"]
+        V1_9 = 0x0,
+        #[doc = "2.1 V"]
+        V2_1 = 0x01,
+        #[doc = "2.3 V"]
+        V2_3 = 0x02,
+        #[doc = "2.5 V"]
+        V2_5 = 0x03,
+        #[doc = "2.7 V"]
+        V2_7 = 0x04,
+        #[doc = "2.9 V"]
+        V2_9 = 0x05,
+        #[doc = "3.1 V"]
+        V3_1 = 0x06,
+        #[doc = "External input analog voltage (Compare internally to VREFINT)"]
+        External = 0x07,
+    }
+    impl Pls {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pls {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pls {
+        #[inline(always)]
+        fn from(val: u8) -> Pls {
+            Pls::from_bits(val)
+        }
+    }
+    impl From<Pls> for u8 {
+        #[inline(always)]
+        fn from(val: Pls) -> u8 {
+            Pls::to_bits(val)
         }
     }
     #[repr(u8)]

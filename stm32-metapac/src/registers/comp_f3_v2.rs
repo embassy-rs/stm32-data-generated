@@ -40,9 +40,9 @@ pub(crate) static REGISTERS: IR = IR {
                 enumm: None,
             },
             Field {
-                name: "mode",
+                name: "pwrmode",
                 description: Some(
-                    "Comparator mode (encoding differs between COMP1/2 and COMP3..7; see reference manual).",
+                    "Comparator power mode (STM32F303xB/C, F358 only). COMP1/2: 00 high speed, 01 medium, 10 low, 11 ultra-low power; COMP3..7: reversed (00 ultra-low power .. 11 high speed).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                 bit_size: 2,
@@ -51,13 +51,15 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "inmsel",
-                description: Some("Comparator inverting input selection."),
+                description: Some(
+                    "Comparator inverting input selection. INMSEL[3] (bit 22) only on COMP2/4/6 of STM32F303x6/8, F328 and F334.",
+                ),
                 bit_offset: BitOffset::Cursed(CursedBitOffset {
                     ranges: &[4..=6, 22..=22],
                 }),
                 bit_size: 4,
                 array: None,
-                enumm: None,
+                enumm: Some("Inm"),
             },
             Field {
                 name: "inpsel",
@@ -84,7 +86,7 @@ pub(crate) static REGISTERS: IR = IR {
                 enumm: None,
             },
             Field {
-                name: "pol",
+                name: "polarity",
                 description: Some("Comparator output polarity."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                 bit_size: 1,
@@ -97,7 +99,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                 bit_size: 2,
                 array: None,
-                enumm: Some("Hyst"),
+                enumm: Some("Hysteresis"),
             },
             Field {
                 name: "blanking",
@@ -108,7 +110,7 @@ pub(crate) static REGISTERS: IR = IR {
                 enumm: None,
             },
             Field {
-                name: "out",
+                name: "value",
                 description: Some("Comparator output."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                 bit_size: 1,
@@ -125,31 +127,89 @@ pub(crate) static REGISTERS: IR = IR {
             },
         ],
     }],
-    enums: &[Enum {
-        name: "Hyst",
-        description: None,
-        bit_size: 2,
-        variants: &[
-            EnumVariant {
-                name: "High",
-                description: Some("High hysteresis"),
-                value: 3,
-            },
-            EnumVariant {
-                name: "Low",
-                description: Some("Low hysteresis"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "Medium",
-                description: Some("Medium hysteresis"),
-                value: 2,
-            },
-            EnumVariant {
-                name: "None",
-                description: None,
-                value: 0,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Hysteresis",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "High",
+                    description: Some("High hysteresis"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Low",
+                    description: Some("Low hysteresis"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Medium",
+                    description: Some("Medium hysteresis"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No hysteresis"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Inm",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Dac1",
+                    description: Some("PA4 or DAC1_CH1 output if enabled."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Dac2",
+                    description: Some("PA5 or DAC1_CH2 output if enabled."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Dac2Ch1",
+                    description: Some("DAC2_CH1 output (COMP2/4/6 of STM32F303x6/8, F328 and F334 only)."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "HalfVRef",
+                    description: Some("1/2 VREFINT."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Inm1",
+                    description: Some(
+                        "GPIO. COMP1: PA0, COMP2: PA2, COMP3: PD15, COMP4: PE8, COMP5: PD13, COMP6: PD10, COMP7: PC0.",
+                    ),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Inm2",
+                    description: Some(
+                        "GPIO. COMP3: PB12, COMP4: PB2, COMP5: PB10, COMP6: PB15. Reserved on COMP1/2/7.",
+                    ),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "QuarterVRef",
+                    description: Some("1/4 VREFINT."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ThreeQuarterVRef",
+                    description: Some("3/4 VREFINT."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "VRef",
+                    description: Some("VREFINT."),
+                    value: 3,
+                },
+            ],
+        },
+    ],
 };

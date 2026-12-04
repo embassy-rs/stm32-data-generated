@@ -120,7 +120,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lpms"),
                 },
                 Field {
                     name: "fpd_stop",
@@ -148,7 +148,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbp",
-                    description: Some("Disable backup domain write protection"),
+                    description: Some("Disable RTC domain write protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -192,13 +192,49 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pvdft"),
                 },
                 Field {
                     name: "pvdrt",
                     description: Some("Power voltage detector rising threshold selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
+                    array: None,
+                    enumm: Some("Pvdrt"),
+                },
+                Field {
+                    name: "pvmendac",
+                    description: Some("DAC supply voltage monitoring enable (VDDA vs. 1.8 V) (STM32G0B1/G0C1 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pvmenusb",
+                    description: Some(
+                        "USB/VDDIO2 supply voltage monitoring enable (STM32G0B1/G0C1 only). Bits 10:8 (USV, IOSV, PVMENUSB) form PVM_VDDIO2[2:0] in the RM0444 text (000 monitoring disabled, 001 monitoring enabled, 110 monitoring bypassed).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "iosv",
+                    description: Some("VDDIO2 independent I/Os supply valid (STM32G0B1/G0C1 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "usv",
+                    description: Some(
+                        "USB supply valid. Must be set for the USB peripheral to operate on STM32G0B0 (STM32G0B0/G0B1/G0C1 only).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
                     array: None,
                     enumm: None,
                 },
@@ -220,15 +256,17 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rrs",
-                    description: Some("SRAM retention in Standby mode"),
+                    description: Some("SRAM retention in Standby mode (not on STM32G0x0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "ulpen",
-                    description: Some("Enable the periodical sampling mode for PDR detection"),
+                    name: "enulp",
+                    description: Some(
+                        "Ultra-low-power enable, periodical sampling of the supply voltage in Stop and Standby modes for PDR/BOR detection (ENB_ULP in the RM; not on STM32G0x0)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -260,7 +298,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "wp",
-                    description: Some("Wakeup pin WKUP1 polarity"),
+                    description: Some(
+                        "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -280,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Vbrs"),
                 },
             ],
         },
@@ -394,8 +434,26 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvdo",
-                    description: Some("Power voltage detector output"),
+                    description: Some("Power voltage detector output (not on STM32G0x0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pvmousb",
+                    description: Some(
+                        "USB/VDDIO2 supply voltage monitoring output flag (0: ready, 1: not ready) (STM32G0B1/G0C1 only)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pvmodac",
+                    description: Some("VDDA monitoring output flag (0: ready, 1: not ready) (STM32G0B1/G0C1 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -403,21 +461,156 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Vos",
-        description: None,
-        bit_size: 2,
-        variants: &[
-            EnumVariant {
-                name: "Range1",
-                description: None,
-                value: 1,
-            },
-            EnumVariant {
-                name: "Range2",
-                description: None,
-                value: 2,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Lpms",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Shutdown",
+                    description: Some("Shutdown mode (any value 0b1xx selects Shutdown; not on STM32G0x0)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Standby",
+                    description: Some("Standby mode"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Stop0",
+                    description: Some("Stop 0 mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Stop1",
+                    description: Some("Stop 1 mode"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Pvdft",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("VPVDF0 (around 2.0 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("VPVDF1 (around 2.2 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("VPVDF2 (around 2.4 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("VPVDF3 (around 2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("VPVDF4 (around 2.6 V)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("VPVDF5 (around 2.8 V)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("VPVDF6 (around 2.9 V)"),
+                    value: 6,
+                },
+            ],
+        },
+        Enum {
+            name: "Pvdrt",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("PVD_IN pin voltage (compared with VREFINT for both thresholds)"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("VPVDR0 (around 2.1 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("VPVDR1 (around 2.2 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("VPVDR2 (around 2.5 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("VPVDR3 (around 2.6 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("VPVDR4 (around 2.7 V)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("VPVDR5 (around 2.9 V)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("VPVDR6 (around 3.0 V)"),
+                    value: 6,
+                },
+            ],
+        },
+        Enum {
+            name: "Vbrs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "R1_5kOhm",
+                    description: Some("Charge VBAT through a 1.5 kOhm resistor"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "R5kOhm",
+                    description: Some("Charge VBAT through a 5 kOhm resistor"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Vos",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Range1",
+                    description: Some("Range 1 (high-performance)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Range2",
+                    description: Some("Range 2 (low-power)"),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

@@ -139,14 +139,14 @@ pub mod regs {
         pub const fn set_blanksel(&mut self, val: super::vals::Blanking) {
             self.0 = (self.0 & !(0x1f << 20usize)) | (((val.to_bits() as u32) & 0x1f) << 20usize);
         }
-        #[doc = "Comparator output status. (READ ONLY)"]
+        #[doc = "Comparator output status (read-only)."]
         #[must_use]
         #[inline(always)]
         pub const fn value(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Comparator output status. (READ ONLY)"]
+        #[doc = "Comparator output status (read-only)."]
         #[inline(always)]
         pub const fn set_value(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -217,17 +217,17 @@ pub mod vals {
     pub enum Blanking {
         #[doc = "No blanking."]
         NoBlanking = 0x0,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM1 OC4."]
         Blank1 = 0x01,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM1 OC5."]
         Blank2 = 0x02,
         _RESERVED_3 = 0x03,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM2 OC3."]
         Blank3 = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM3 OC3."]
         Blank4 = 0x08,
         _RESERVED_9 = 0x09,
         _RESERVED_a = 0x0a,
@@ -236,7 +236,7 @@ pub mod vals {
         _RESERVED_d = 0x0d,
         _RESERVED_e = 0x0e,
         _RESERVED_f = 0x0f,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "TIM15 OC2."]
         Blank5 = 0x10,
         _RESERVED_11 = 0x11,
         _RESERVED_12 = 0x12,
@@ -313,23 +313,23 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Inm {
-        #[doc = "Inverting input set to 1/4 VRef"]
+        #[doc = "1/4 VREFINT."]
         QuarterVRef = 0x0,
-        #[doc = "Inverting input set to 1/2 VRef"]
+        #[doc = "1/2 VREFINT."]
         HalfVRef = 0x01,
-        #[doc = "Inverting input set to 3/4 VRef"]
+        #[doc = "3/4 VREFINT."]
         ThreeQuarterVRef = 0x02,
-        #[doc = "Inverting input set to VRef"]
+        #[doc = "VREFINT."]
         VRef = 0x03,
-        #[doc = "Inverting input set to DAC1 output"]
+        #[doc = "DAC channel 1."]
         Dac1 = 0x04,
-        #[doc = "Inverting input set to DAC2 output"]
+        #[doc = "DAC channel 2."]
         Dac2 = 0x05,
-        #[doc = "Inverting input set to IO1"]
+        #[doc = "COMPx_INM1 GPIO."]
         Inm1 = 0x06,
-        #[doc = "Inverting input set to IO2"]
+        #[doc = "COMPx_INM2 GPIO."]
         Inm2 = 0x07,
-        #[doc = "Inverting input set to IO3"]
+        #[doc = "COMPx_INM3 GPIO."]
         Inm3 = 0x08,
         _RESERVED_9 = 0x09,
         _RESERVED_a = 0x0a,
@@ -428,11 +428,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum WindowMode {
-        #[doc = "Signal selected with INPSEL\\[1:0\\]
-bitfield of this register."]
+        #[doc = "Signal selected with the INPSEL bitfield of this register."]
         ThisInpsel = 0x0,
-        #[doc = "Signal selected with INPSEL\\[1:0\\]
-bitfield of the other register (required for window mode)."]
+        #[doc = "INP signal of the other comparator of the pair (required for window mode)."]
         OtherInpsel = 0x01,
     }
     impl WindowMode {
@@ -462,10 +460,10 @@ bitfield of the other register (required for window mode)."]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum WindowOut {
-        #[doc = "Comparator 1 value."]
-        Comp1Value = 0x0,
-        #[doc = "Comparator 1 value XOR comparator 2 value (required for window mode)."]
-        Comp1ValueXorComp2Value = 0x01,
+        #[doc = "This comparator's VALUE."]
+        OwnValue = 0x0,
+        #[doc = "This comparator's VALUE XOR the other comparator's VALUE of the pair (COMP1/COMP2 or COMP2/COMP3) (required for window mode)."]
+        XorValue = 0x01,
     }
     impl WindowOut {
         #[inline(always)]

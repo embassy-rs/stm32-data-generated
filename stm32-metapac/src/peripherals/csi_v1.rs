@@ -29,125 +29,23 @@ impl Csi {
     pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 1."]
+    #[doc = "CSI-2 Host virtual channel x configuration registers"]
     #[inline(always)]
-    pub const fn vc0cfgr1(self) -> crate::common::Reg<regs::Vc0cfgr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+    pub const fn vc(self, n: usize) -> Vc {
+        assert!(n < 4usize);
+        unsafe { Vc::from_ptr(self.ptr.wrapping_add(0x10usize + n * 16usize) as _) }
     }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 2."]
+    #[doc = "CSI-2 Host line/byte counter x configuration register."]
     #[inline(always)]
-    pub const fn vc0cfgr2(self) -> crate::common::Reg<regs::Vc0cfgr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+    pub const fn lbcfgr(self, n: usize) -> crate::common::Reg<regs::Lbcfgr, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize + n * 4usize) as _) }
     }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 3."]
+    #[doc = "CSI-2 Host timer x configuration register."]
     #[inline(always)]
-    pub const fn vc0cfgr3(self) -> crate::common::Reg<regs::Vc0cfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 4."]
-    #[inline(always)]
-    pub const fn vc0cfgr4(self) -> crate::common::Reg<regs::Vc0cfgr4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 1."]
-    #[inline(always)]
-    pub const fn vc1cfgr1(self) -> crate::common::Reg<regs::Vc1cfgr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 2."]
-    #[inline(always)]
-    pub const fn vc1cfgr2(self) -> crate::common::Reg<regs::Vc1cfgr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 3."]
-    #[inline(always)]
-    pub const fn vc1cfgr3(self) -> crate::common::Reg<regs::Vc1cfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 4."]
-    #[inline(always)]
-    pub const fn vc1cfgr4(self) -> crate::common::Reg<regs::Vc1cfgr4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 1."]
-    #[inline(always)]
-    pub const fn vc2cfgr1(self) -> crate::common::Reg<regs::Vc2cfgr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 2."]
-    #[inline(always)]
-    pub const fn vc2cfgr2(self) -> crate::common::Reg<regs::Vc2cfgr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 3."]
-    #[inline(always)]
-    pub const fn vc2cfgr3(self) -> crate::common::Reg<regs::Vc2cfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 4."]
-    #[inline(always)]
-    pub const fn vc2cfgr4(self) -> crate::common::Reg<regs::Vc2cfgr4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 1."]
-    #[inline(always)]
-    pub const fn vc3cfgr1(self) -> crate::common::Reg<regs::Vc3cfgr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 2."]
-    #[inline(always)]
-    pub const fn vc3cfgr2(self) -> crate::common::Reg<regs::Vc3cfgr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 3."]
-    #[inline(always)]
-    pub const fn vc3cfgr3(self) -> crate::common::Reg<regs::Vc3cfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 4."]
-    #[inline(always)]
-    pub const fn vc3cfgr4(self) -> crate::common::Reg<regs::Vc3cfgr4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
-    }
-    #[doc = "CSI-2 Host line byte 0 configuration register."]
-    #[inline(always)]
-    pub const fn lb0cfgr(self) -> crate::common::Reg<regs::Lb0cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
-    }
-    #[doc = "CSI-2 Host line byte 1 configuration register."]
-    #[inline(always)]
-    pub const fn lb1cfgr(self) -> crate::common::Reg<regs::Lb1cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
-    }
-    #[doc = "CSI-2 Host line byte 2 configuration register."]
-    #[inline(always)]
-    pub const fn lb2cfgr(self) -> crate::common::Reg<regs::Lb2cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
-    }
-    #[doc = "CSI-2 Host line byte 3 configuration register."]
-    #[inline(always)]
-    pub const fn lb3cfgr(self) -> crate::common::Reg<regs::Lb3cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
-    }
-    #[doc = "CSI-2 Host timer 0 configuration register."]
-    #[inline(always)]
-    pub const fn tim0cfgr(self) -> crate::common::Reg<regs::Tim0cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
-    }
-    #[doc = "CSI-2 Host timer 1 configuration register."]
-    #[inline(always)]
-    pub const fn tim1cfgr(self) -> crate::common::Reg<regs::Tim1cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
-    }
-    #[doc = "CSI-2 Host timer 2 configuration register."]
-    #[inline(always)]
-    pub const fn tim2cfgr(self) -> crate::common::Reg<regs::Tim2cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
-    #[doc = "CSI-2 Host timer 3 configuration register."]
-    #[inline(always)]
-    pub const fn tim3cfgr(self) -> crate::common::Reg<regs::Tim3cfgr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
+    pub const fn timcfgr(self, n: usize) -> crate::common::Reg<regs::Timcfgr, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize + n * 4usize) as _) }
     }
     #[doc = "CSI-2 Host lane merger configuration register."]
     #[inline(always)]
@@ -176,37 +74,37 @@ impl Csi {
     }
     #[doc = "CSI-2 Host status register 0."]
     #[inline(always)]
-    pub const fn sr0(self) -> crate::common::Reg<regs::Sr0, crate::common::RW> {
+    pub const fn sr0(self) -> crate::common::Reg<regs::Sr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
     }
     #[doc = "CSI-2 Host status register 1."]
     #[inline(always)]
-    pub const fn sr1(self) -> crate::common::Reg<regs::Sr1, crate::common::RW> {
+    pub const fn sr1(self) -> crate::common::Reg<regs::Sr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
     }
     #[doc = "CSI-2 Host flag clear register 0."]
     #[inline(always)]
-    pub const fn fcr0(self) -> crate::common::Reg<regs::Fcr0, crate::common::RW> {
+    pub const fn fcr0(self) -> crate::common::Reg<regs::Fcr0, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
     }
     #[doc = "CSI-2 Host flag clear register 1."]
     #[inline(always)]
-    pub const fn fcr1(self) -> crate::common::Reg<regs::Fcr1, crate::common::RW> {
+    pub const fn fcr1(self) -> crate::common::Reg<regs::Fcr1, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize) as _) }
     }
     #[doc = "CSI-2 Host short packet data field register."]
     #[inline(always)]
-    pub const fn spdfr(self) -> crate::common::Reg<regs::Spdfr, crate::common::RW> {
+    pub const fn spdfr(self) -> crate::common::Reg<regs::Spdfr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0110usize) as _) }
     }
     #[doc = "CSI-2 Host error register 1."]
     #[inline(always)]
-    pub const fn err1(self) -> crate::common::Reg<regs::Err1, crate::common::RW> {
+    pub const fn err1(self) -> crate::common::Reg<regs::Err1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0114usize) as _) }
     }
     #[doc = "CSI-2 Host error register 2."]
     #[inline(always)]
-    pub const fn err2(self) -> crate::common::Reg<regs::Err2, crate::common::RW> {
+    pub const fn err2(self) -> crate::common::Reg<regs::Err2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0118usize) as _) }
     }
     #[doc = "CSI PHY reset control register."]
@@ -236,8 +134,45 @@ impl Csi {
     }
     #[doc = "CSI PHY test status register."]
     #[inline(always)]
-    pub const fn ptsr(self) -> crate::common::Reg<regs::Ptsr, crate::common::RW> {
+    pub const fn ptsr(self) -> crate::common::Reg<regs::Ptsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1018usize) as _) }
+    }
+}
+#[doc = "CSI-2 Host virtual channel x configuration registers"]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct Vc {
+    ptr: *mut u8,
+}
+unsafe impl Send for Vc {}
+unsafe impl Sync for Vc {}
+impl Vc {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "CSI-2 Host virtual channel x configuration register 1"]
+    #[inline(always)]
+    pub const fn cfgr1(self) -> crate::common::Reg<regs::Vccfgr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
+    }
+    #[doc = "CSI-2 Host virtual channel x configuration register 2"]
+    #[inline(always)]
+    pub const fn cfgr2(self) -> crate::common::Reg<regs::Vccfgr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
+    #[doc = "CSI-2 Host virtual channel x configuration register 3"]
+    #[inline(always)]
+    pub const fn cfgr3(self) -> crate::common::Reg<regs::Vccfgr3, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
+    }
+    #[doc = "CSI-2 Host virtual channel x configuration register 4"]
+    #[inline(always)]
+    pub const fn cfgr4(self) -> crate::common::Reg<regs::Vccfgr4, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
 }
 pub mod regs {
@@ -258,101 +193,37 @@ pub mod regs {
         pub const fn set_csien(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Virtual channel 0 start."]
+        #[doc = "Start virtual channel n"]
         #[must_use]
         #[inline(always)]
-        pub const fn vc0start(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn vcstart(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 2usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Virtual channel 0 start."]
+        #[doc = "Start virtual channel n"]
         #[inline(always)]
-        pub const fn set_vc0start(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_vcstart(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 2usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Virtual channel 0 stop."]
+        #[doc = "Stop virtual channel n"]
         #[must_use]
         #[inline(always)]
-        pub const fn vc0stop(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn vcstop(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 3usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Virtual channel 0 stop."]
+        #[doc = "Stop virtual channel n"]
         #[inline(always)]
-        pub const fn set_vc0stop(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Virtual channel 1 start."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc1start(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 1 start."]
-        #[inline(always)]
-        pub const fn set_vc1start(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Virtual channel 1 stop."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc1stop(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 1 stop."]
-        #[inline(always)]
-        pub const fn set_vc1stop(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Virtual channel 2 start."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc2start(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 2 start."]
-        #[inline(always)]
-        pub const fn set_vc2start(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Virtual channel 2 stop."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc2stop(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 2 stop."]
-        #[inline(always)]
-        pub const fn set_vc2stop(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Virtual channel 3 start."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc3start(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 3 start."]
-        #[inline(always)]
-        pub const fn set_vc3start(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Virtual channel 3 stop."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc3stop(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 3 stop."]
-        #[inline(always)]
-        pub const fn set_vc3stop(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_vcstop(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 3usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Cr {
@@ -366,14 +237,14 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr")
                 .field("csien", &self.csien())
-                .field("vc0start", &self.vc0start())
-                .field("vc0stop", &self.vc0stop())
-                .field("vc1start", &self.vc1start())
-                .field("vc1stop", &self.vc1stop())
-                .field("vc2start", &self.vc2start())
-                .field("vc2stop", &self.vc2stop())
-                .field("vc3start", &self.vc3start())
-                .field("vc3stop", &self.vc3stop())
+                .field("vcstart[0]", &self.vcstart(0usize))
+                .field("vcstart[1]", &self.vcstart(1usize))
+                .field("vcstart[2]", &self.vcstart(2usize))
+                .field("vcstart[3]", &self.vcstart(3usize))
+                .field("vcstop[0]", &self.vcstop(0usize))
+                .field("vcstop[1]", &self.vcstop(1usize))
+                .field("vcstop[2]", &self.vcstop(2usize))
+                .field("vcstop[3]", &self.vcstop(3usize))
                 .finish()
         }
     }
@@ -382,16 +253,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ csien: {=bool:?}, vc0start: {=bool:?}, vc0stop: {=bool:?}, vc1start: {=bool:?}, vc1stop: {=bool:?}, vc2start: {=bool:?}, vc2stop: {=bool:?}, vc3start: {=bool:?}, vc3stop: {=bool:?} }}",
+                "Cr {{ csien: {=bool:?}, vcstart[0]: {=bool:?}, vcstart[1]: {=bool:?}, vcstart[2]: {=bool:?}, vcstart[3]: {=bool:?}, vcstop[0]: {=bool:?}, vcstop[1]: {=bool:?}, vcstop[2]: {=bool:?}, vcstop[3]: {=bool:?} }}",
                 self.csien(),
-                self.vc0start(),
-                self.vc0stop(),
-                self.vc1start(),
-                self.vc1stop(),
-                self.vc2start(),
-                self.vc2stop(),
-                self.vc3start(),
-                self.vc3stop()
+                self.vcstart(0usize),
+                self.vcstart(1usize),
+                self.vcstart(2usize),
+                self.vcstart(3usize),
+                self.vcstop(0usize),
+                self.vcstop(1usize),
+                self.vcstop(2usize),
+                self.vcstop(3usize)
             )
         }
     }
@@ -596,197 +467,69 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fcr0(pub u32);
     impl Fcr0 {
-        #[doc = "Clear line/byte counter 0 flag."]
+        #[doc = "Clear line/byte counter n flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn clb0f(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn clbf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear line/byte counter 0 flag."]
+        #[doc = "Clear line/byte counter n flag."]
         #[inline(always)]
-        pub const fn set_clb0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_clbf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear line/byte counter 1 flag."]
+        #[doc = "Clear timer n flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn clb1f(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn ctimf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear line/byte counter 1 flag."]
+        #[doc = "Clear timer n flag."]
         #[inline(always)]
-        pub const fn set_clb1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_ctimf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear line/byte counter 2 flag."]
+        #[doc = "Clear SOF flag for virtual channel n."]
         #[must_use]
         #[inline(always)]
-        pub const fn clb2f(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn csoff(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear line/byte counter 2 flag."]
+        #[doc = "Clear SOF flag for virtual channel n."]
         #[inline(always)]
-        pub const fn set_clb2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_csoff(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear line/byte counter 3 flag."]
+        #[doc = "Clear EOF flag for virtual channel n."]
         #[must_use]
         #[inline(always)]
-        pub const fn clb3f(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn ceoff(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 12usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear line/byte counter 3 flag."]
+        #[doc = "Clear EOF flag for virtual channel n."]
         #[inline(always)]
-        pub const fn set_clb3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Clear timer 0 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ctim0f(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear timer 0 flag."]
-        #[inline(always)]
-        pub const fn set_ctim0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Clear timer 1 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ctim1f(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear timer 1 flag."]
-        #[inline(always)]
-        pub const fn set_ctim1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Clear timer 2 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ctim2f(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear timer 2 flag."]
-        #[inline(always)]
-        pub const fn set_ctim2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Clear timer 3 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ctim3f(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear timer 3 flag."]
-        #[inline(always)]
-        pub const fn set_ctim3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Clear SOF flag for virtual channel 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn csof0f(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear SOF flag for virtual channel 0."]
-        #[inline(always)]
-        pub const fn set_csof0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Clear SOF flag for virtual channel 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn csof1f(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear SOF flag for virtual channel 1."]
-        #[inline(always)]
-        pub const fn set_csof1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Clear SOF flag for virtual channel 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn csof2f(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear SOF flag for virtual channel 2."]
-        #[inline(always)]
-        pub const fn set_csof2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Clear SOF flag for virtual channel 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn csof3f(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear SOF flag for virtual channel 3."]
-        #[inline(always)]
-        pub const fn set_csof3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Clear EOF flag for virtual channel 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ceof0f(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear EOF flag for virtual channel 0."]
-        #[inline(always)]
-        pub const fn set_ceof0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Clear EOF flag for virtual channel 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ceof1f(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear EOF flag for virtual channel 1."]
-        #[inline(always)]
-        pub const fn set_ceof1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Clear EOF flag for virtual channel 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ceof2f(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear EOF flag for virtual channel 2."]
-        #[inline(always)]
-        pub const fn set_ceof2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Clear EOF flag for virtual channel 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ceof3f(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear EOF flag for virtual channel 3."]
-        #[inline(always)]
-        pub const fn set_ceof3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_ceoff(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 12usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Clear short packet flag."]
         #[must_use]
@@ -907,22 +650,22 @@ pub mod regs {
     impl core::fmt::Debug for Fcr0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Fcr0")
-                .field("clb0f", &self.clb0f())
-                .field("clb1f", &self.clb1f())
-                .field("clb2f", &self.clb2f())
-                .field("clb3f", &self.clb3f())
-                .field("ctim0f", &self.ctim0f())
-                .field("ctim1f", &self.ctim1f())
-                .field("ctim2f", &self.ctim2f())
-                .field("ctim3f", &self.ctim3f())
-                .field("csof0f", &self.csof0f())
-                .field("csof1f", &self.csof1f())
-                .field("csof2f", &self.csof2f())
-                .field("csof3f", &self.csof3f())
-                .field("ceof0f", &self.ceof0f())
-                .field("ceof1f", &self.ceof1f())
-                .field("ceof2f", &self.ceof2f())
-                .field("ceof3f", &self.ceof3f())
+                .field("clbf[0]", &self.clbf(0usize))
+                .field("clbf[1]", &self.clbf(1usize))
+                .field("clbf[2]", &self.clbf(2usize))
+                .field("clbf[3]", &self.clbf(3usize))
+                .field("ctimf[0]", &self.ctimf(0usize))
+                .field("ctimf[1]", &self.ctimf(1usize))
+                .field("ctimf[2]", &self.ctimf(2usize))
+                .field("ctimf[3]", &self.ctimf(3usize))
+                .field("csoff[0]", &self.csoff(0usize))
+                .field("csoff[1]", &self.csoff(1usize))
+                .field("csoff[2]", &self.csoff(2usize))
+                .field("csoff[3]", &self.csoff(3usize))
+                .field("ceoff[0]", &self.ceoff(0usize))
+                .field("ceoff[1]", &self.ceoff(1usize))
+                .field("ceoff[2]", &self.ceoff(2usize))
+                .field("ceoff[3]", &self.ceoff(3usize))
                 .field("cspktf", &self.cspktf())
                 .field("cccfifoff", &self.cccfifoff())
                 .field("ccrcerrf", &self.ccrcerrf())
@@ -940,23 +683,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fcr0 {{ clb0f: {=bool:?}, clb1f: {=bool:?}, clb2f: {=bool:?}, clb3f: {=bool:?}, ctim0f: {=bool:?}, ctim1f: {=bool:?}, ctim2f: {=bool:?}, ctim3f: {=bool:?}, csof0f: {=bool:?}, csof1f: {=bool:?}, csof2f: {=bool:?}, csof3f: {=bool:?}, ceof0f: {=bool:?}, ceof1f: {=bool:?}, ceof2f: {=bool:?}, ceof3f: {=bool:?}, cspktf: {=bool:?}, cccfifoff: {=bool:?}, ccrcerrf: {=bool:?}, ceccerrf: {=bool:?}, cceccerrf: {=bool:?}, ciderrf: {=bool:?}, cspkterrf: {=bool:?}, cwderrf: {=bool:?}, csyncerrf: {=bool:?} }}",
-                self.clb0f(),
-                self.clb1f(),
-                self.clb2f(),
-                self.clb3f(),
-                self.ctim0f(),
-                self.ctim1f(),
-                self.ctim2f(),
-                self.ctim3f(),
-                self.csof0f(),
-                self.csof1f(),
-                self.csof2f(),
-                self.csof3f(),
-                self.ceof0f(),
-                self.ceof1f(),
-                self.ceof2f(),
-                self.ceof3f(),
+                "Fcr0 {{ clbf[0]: {=bool:?}, clbf[1]: {=bool:?}, clbf[2]: {=bool:?}, clbf[3]: {=bool:?}, ctimf[0]: {=bool:?}, ctimf[1]: {=bool:?}, ctimf[2]: {=bool:?}, ctimf[3]: {=bool:?}, csoff[0]: {=bool:?}, csoff[1]: {=bool:?}, csoff[2]: {=bool:?}, csoff[3]: {=bool:?}, ceoff[0]: {=bool:?}, ceoff[1]: {=bool:?}, ceoff[2]: {=bool:?}, ceoff[3]: {=bool:?}, cspktf: {=bool:?}, cccfifoff: {=bool:?}, ccrcerrf: {=bool:?}, ceccerrf: {=bool:?}, cceccerrf: {=bool:?}, ciderrf: {=bool:?}, cspkterrf: {=bool:?}, cwderrf: {=bool:?}, csyncerrf: {=bool:?} }}",
+                self.clbf(0usize),
+                self.clbf(1usize),
+                self.clbf(2usize),
+                self.clbf(3usize),
+                self.ctimf(0usize),
+                self.ctimf(1usize),
+                self.ctimf(2usize),
+                self.ctimf(3usize),
+                self.csoff(0usize),
+                self.csoff(1usize),
+                self.csoff(2usize),
+                self.csoff(3usize),
+                self.ceoff(0usize),
+                self.ceoff(1usize),
+                self.ceoff(2usize),
+                self.ceoff(3usize),
                 self.cspktf(),
                 self.cccfifoff(),
                 self.ccrcerrf(),
@@ -974,125 +717,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fcr1(pub u32);
     impl Fcr1 {
-        #[doc = "Clear SOT error flag on lane 0."]
+        #[doc = "Clear SOT error flag on lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn cesotdl0f(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cesotdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear SOT error flag on lane 0."]
+        #[doc = "Clear SOT error flag on lane n."]
         #[inline(always)]
-        pub const fn set_cesotdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_cesotdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear SOT synchronization error flag on lane 0."]
+        #[doc = "Clear SOT synchronization error flag on lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn cesotsyncdl0f(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn cesotsyncdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear SOT synchronization error flag on lane 0."]
+        #[doc = "Clear SOT synchronization error flag on lane n."]
         #[inline(always)]
-        pub const fn set_cesotsyncdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_cesotsyncdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear D-PHY_RX lane 0 escape entry error flag."]
+        #[doc = "Clear D-PHY_RX lane n escape entry error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn ceescdl0f(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn ceescdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear D-PHY_RX lane 0 escape entry error flag."]
+        #[doc = "Clear D-PHY_RX lane n escape entry error flag."]
         #[inline(always)]
-        pub const fn set_ceescdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_ceescdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear D-PHY_RX lane 0 low-power data transmission synchronization error flag."]
+        #[doc = "Clear D-PHY_RX lane n low-power data transmission synchronization error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn cesyncescdl0f(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn cesyncescdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 3usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear D-PHY_RX lane 0 low-power data transmission synchronization error flag."]
+        #[doc = "Clear D-PHY_RX lane n low-power data transmission synchronization error flag."]
         #[inline(always)]
-        pub const fn set_cesyncescdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_cesyncescdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 3usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear D-PHY_RX lane 0 control error flag."]
+        #[doc = "Clear D-PHY_RX lane n control error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn cectrldl0f(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
+        pub const fn cectrldlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear D-PHY_RX lane 0 control error flag."]
+        #[doc = "Clear D-PHY_RX lane n control error flag."]
         #[inline(always)]
-        pub const fn set_cectrldl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Clear SOT error flag on lane 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cesotdl1f(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear SOT error flag on lane 1."]
-        #[inline(always)]
-        pub const fn set_cesotdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Clear SOT synchronization error flag on lane 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cesotsyncdl1f(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear SOT synchronization error flag on lane 1."]
-        #[inline(always)]
-        pub const fn set_cesotsyncdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Clear D-PHY_RX lane 1 escape entry error flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ceescdl1f(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear D-PHY_RX lane 1 escape entry error flag."]
-        #[inline(always)]
-        pub const fn set_ceescdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Clear D-PHY_RX lane 1 low-power data transmission synchronization error flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cesyncescdl1f(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear D-PHY_RX lane 1 low-power data transmission synchronization error flag."]
-        #[inline(always)]
-        pub const fn set_cesyncescdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Clear D-PHY_RX lane 1 control error flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cectrldl1f(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear D-PHY_RX lane 1 control error flag."]
-        #[inline(always)]
-        pub const fn set_cectrldl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        pub const fn set_cectrldlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Fcr1 {
@@ -1105,16 +808,16 @@ pub mod regs {
     impl core::fmt::Debug for Fcr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Fcr1")
-                .field("cesotdl0f", &self.cesotdl0f())
-                .field("cesotsyncdl0f", &self.cesotsyncdl0f())
-                .field("ceescdl0f", &self.ceescdl0f())
-                .field("cesyncescdl0f", &self.cesyncescdl0f())
-                .field("cectrldl0f", &self.cectrldl0f())
-                .field("cesotdl1f", &self.cesotdl1f())
-                .field("cesotsyncdl1f", &self.cesotsyncdl1f())
-                .field("ceescdl1f", &self.ceescdl1f())
-                .field("cesyncescdl1f", &self.cesyncescdl1f())
-                .field("cectrldl1f", &self.cectrldl1f())
+                .field("cesotdlf[0]", &self.cesotdlf(0usize))
+                .field("cesotdlf[1]", &self.cesotdlf(1usize))
+                .field("cesotsyncdlf[0]", &self.cesotsyncdlf(0usize))
+                .field("cesotsyncdlf[1]", &self.cesotsyncdlf(1usize))
+                .field("ceescdlf[0]", &self.ceescdlf(0usize))
+                .field("ceescdlf[1]", &self.ceescdlf(1usize))
+                .field("cesyncescdlf[0]", &self.cesyncescdlf(0usize))
+                .field("cesyncescdlf[1]", &self.cesyncescdlf(1usize))
+                .field("cectrldlf[0]", &self.cectrldlf(0usize))
+                .field("cectrldlf[1]", &self.cectrldlf(1usize))
                 .finish()
         }
     }
@@ -1123,17 +826,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fcr1 {{ cesotdl0f: {=bool:?}, cesotsyncdl0f: {=bool:?}, ceescdl0f: {=bool:?}, cesyncescdl0f: {=bool:?}, cectrldl0f: {=bool:?}, cesotdl1f: {=bool:?}, cesotsyncdl1f: {=bool:?}, ceescdl1f: {=bool:?}, cesyncescdl1f: {=bool:?}, cectrldl1f: {=bool:?} }}",
-                self.cesotdl0f(),
-                self.cesotsyncdl0f(),
-                self.ceescdl0f(),
-                self.cesyncescdl0f(),
-                self.cectrldl0f(),
-                self.cesotdl1f(),
-                self.cesotsyncdl1f(),
-                self.ceescdl1f(),
-                self.cesyncescdl1f(),
-                self.cectrldl1f()
+                "Fcr1 {{ cesotdlf[0]: {=bool:?}, cesotdlf[1]: {=bool:?}, cesotsyncdlf[0]: {=bool:?}, cesotsyncdlf[1]: {=bool:?}, ceescdlf[0]: {=bool:?}, ceescdlf[1]: {=bool:?}, cesyncescdlf[0]: {=bool:?}, cesyncescdlf[1]: {=bool:?}, cectrldlf[0]: {=bool:?}, cectrldlf[1]: {=bool:?} }}",
+                self.cesotdlf(0usize),
+                self.cesotdlf(1usize),
+                self.cesotsyncdlf(0usize),
+                self.cesotsyncdlf(1usize),
+                self.ceescdlf(0usize),
+                self.ceescdlf(1usize),
+                self.cesyncescdlf(0usize),
+                self.cesyncescdlf(1usize),
+                self.cectrldlf(0usize),
+                self.cectrldlf(1usize)
             )
         }
     }
@@ -1142,197 +845,69 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier0(pub u32);
     impl Ier0 {
-        #[doc = "Line/byte counter 0 interrupt enable."]
+        #[doc = "Line/byte counter n interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb0ie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn lbie(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 0 interrupt enable."]
+        #[doc = "Line/byte counter n interrupt enable."]
         #[inline(always)]
-        pub const fn set_lb0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_lbie(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 1 interrupt enable."]
+        #[doc = "Timer n interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb1ie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn timie(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 1 interrupt enable."]
+        #[doc = "Timer n interrupt enable."]
         #[inline(always)]
-        pub const fn set_lb1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_timie(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 2 interrupt enable."]
+        #[doc = "SOF for virtual channel n interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb2ie(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn sofie(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 2 interrupt enable."]
+        #[doc = "SOF for virtual channel n interrupt enable."]
         #[inline(always)]
-        pub const fn set_lb2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_sofie(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 3 interrupt enable."]
+        #[doc = "EOF for virtual channel n interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb3ie(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn eofie(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 12usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 3 interrupt enable."]
+        #[doc = "EOF for virtual channel n interrupt enable."]
         #[inline(always)]
-        pub const fn set_lb3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Timer 0 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim0ie(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 0 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_tim0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Timer 1 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim1ie(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 1 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_tim1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Timer 2 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim2ie(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 2 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_tim2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Timer 3 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim3ie(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 3 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_tim3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "SOF for virtual channel 0 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof0ie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF for virtual channel 0 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_sof0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "SOF for virtual channel 1 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof1ie(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF for virtual channel 1 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_sof1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "SOF for virtual channel 2 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof2ie(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF for virtual channel 2 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_sof2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "SOF for virtual channel 3 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof3ie(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF for virtual channel 3 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_sof3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "EOF for virtual channel 0 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof0ie(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF for virtual channel 0 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_eof0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "EOF for virtual channel 1 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof1ie(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF for virtual channel 1 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_eof1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "EOF for virtual channel 2 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof2ie(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF for virtual channel 2 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_eof2ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "EOF for virtual channel 3 interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof3ie(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF for virtual channel 3 interrupt enable."]
-        #[inline(always)]
-        pub const fn set_eof3ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_eofie(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 12usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Short packet interrupt enable."]
         #[must_use]
@@ -1453,22 +1028,22 @@ pub mod regs {
     impl core::fmt::Debug for Ier0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ier0")
-                .field("lb0ie", &self.lb0ie())
-                .field("lb1ie", &self.lb1ie())
-                .field("lb2ie", &self.lb2ie())
-                .field("lb3ie", &self.lb3ie())
-                .field("tim0ie", &self.tim0ie())
-                .field("tim1ie", &self.tim1ie())
-                .field("tim2ie", &self.tim2ie())
-                .field("tim3ie", &self.tim3ie())
-                .field("sof0ie", &self.sof0ie())
-                .field("sof1ie", &self.sof1ie())
-                .field("sof2ie", &self.sof2ie())
-                .field("sof3ie", &self.sof3ie())
-                .field("eof0ie", &self.eof0ie())
-                .field("eof1ie", &self.eof1ie())
-                .field("eof2ie", &self.eof2ie())
-                .field("eof3ie", &self.eof3ie())
+                .field("lbie[0]", &self.lbie(0usize))
+                .field("lbie[1]", &self.lbie(1usize))
+                .field("lbie[2]", &self.lbie(2usize))
+                .field("lbie[3]", &self.lbie(3usize))
+                .field("timie[0]", &self.timie(0usize))
+                .field("timie[1]", &self.timie(1usize))
+                .field("timie[2]", &self.timie(2usize))
+                .field("timie[3]", &self.timie(3usize))
+                .field("sofie[0]", &self.sofie(0usize))
+                .field("sofie[1]", &self.sofie(1usize))
+                .field("sofie[2]", &self.sofie(2usize))
+                .field("sofie[3]", &self.sofie(3usize))
+                .field("eofie[0]", &self.eofie(0usize))
+                .field("eofie[1]", &self.eofie(1usize))
+                .field("eofie[2]", &self.eofie(2usize))
+                .field("eofie[3]", &self.eofie(3usize))
                 .field("spktie", &self.spktie())
                 .field("ccfifofie", &self.ccfifofie())
                 .field("crcerrie", &self.crcerrie())
@@ -1486,23 +1061,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ier0 {{ lb0ie: {=bool:?}, lb1ie: {=bool:?}, lb2ie: {=bool:?}, lb3ie: {=bool:?}, tim0ie: {=bool:?}, tim1ie: {=bool:?}, tim2ie: {=bool:?}, tim3ie: {=bool:?}, sof0ie: {=bool:?}, sof1ie: {=bool:?}, sof2ie: {=bool:?}, sof3ie: {=bool:?}, eof0ie: {=bool:?}, eof1ie: {=bool:?}, eof2ie: {=bool:?}, eof3ie: {=bool:?}, spktie: {=bool:?}, ccfifofie: {=bool:?}, crcerrie: {=bool:?}, eccerrie: {=bool:?}, ceccerrie: {=bool:?}, iderrie: {=bool:?}, spkterrie: {=bool:?}, wderrie: {=bool:?}, syncerrie: {=bool:?} }}",
-                self.lb0ie(),
-                self.lb1ie(),
-                self.lb2ie(),
-                self.lb3ie(),
-                self.tim0ie(),
-                self.tim1ie(),
-                self.tim2ie(),
-                self.tim3ie(),
-                self.sof0ie(),
-                self.sof1ie(),
-                self.sof2ie(),
-                self.sof3ie(),
-                self.eof0ie(),
-                self.eof1ie(),
-                self.eof2ie(),
-                self.eof3ie(),
+                "Ier0 {{ lbie[0]: {=bool:?}, lbie[1]: {=bool:?}, lbie[2]: {=bool:?}, lbie[3]: {=bool:?}, timie[0]: {=bool:?}, timie[1]: {=bool:?}, timie[2]: {=bool:?}, timie[3]: {=bool:?}, sofie[0]: {=bool:?}, sofie[1]: {=bool:?}, sofie[2]: {=bool:?}, sofie[3]: {=bool:?}, eofie[0]: {=bool:?}, eofie[1]: {=bool:?}, eofie[2]: {=bool:?}, eofie[3]: {=bool:?}, spktie: {=bool:?}, ccfifofie: {=bool:?}, crcerrie: {=bool:?}, eccerrie: {=bool:?}, ceccerrie: {=bool:?}, iderrie: {=bool:?}, spkterrie: {=bool:?}, wderrie: {=bool:?}, syncerrie: {=bool:?} }}",
+                self.lbie(0usize),
+                self.lbie(1usize),
+                self.lbie(2usize),
+                self.lbie(3usize),
+                self.timie(0usize),
+                self.timie(1usize),
+                self.timie(2usize),
+                self.timie(3usize),
+                self.sofie(0usize),
+                self.sofie(1usize),
+                self.sofie(2usize),
+                self.sofie(3usize),
+                self.eofie(0usize),
+                self.eofie(1usize),
+                self.eofie(2usize),
+                self.eofie(3usize),
                 self.spktie(),
                 self.ccfifofie(),
                 self.crcerrie(),
@@ -1520,125 +1095,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier1(pub u32);
     impl Ier1 {
-        #[doc = "SOT error interrupt enable on lane 0."]
+        #[doc = "SOT error interrupt enable on lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn esotdl0ie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn esotdlie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SOT error interrupt enable on lane 0."]
+        #[doc = "SOT error interrupt enable on lane n."]
         #[inline(always)]
-        pub const fn set_esotdl0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_esotdlie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "SOT synchronization interrupt error enable on lane 0."]
+        #[doc = "SOT synchronization interrupt error enable on lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn esotsyncdl0ie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn esotsyncdlie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SOT synchronization interrupt error enable on lane 0."]
+        #[doc = "SOT synchronization interrupt error enable on lane n."]
         #[inline(always)]
-        pub const fn set_esotsyncdl0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_esotsyncdlie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 0 escape entry error interrupt enable."]
+        #[doc = "D-PHY_RX lane n escape entry error interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn eescdl0ie(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn eescdlie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 0 escape entry error interrupt enable."]
+        #[doc = "D-PHY_RX lane n escape entry error interrupt enable."]
         #[inline(always)]
-        pub const fn set_eescdl0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_eescdlie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 0 low power data transmission synchronization error interrupt enable."]
+        #[doc = "D-PHY_RX lane n low power data transmission synchronization error interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn esyncescdl0ie(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn esyncescdlie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 3usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 0 low power data transmission synchronization error interrupt enable."]
+        #[doc = "D-PHY_RX lane n low power data transmission synchronization error interrupt enable."]
         #[inline(always)]
-        pub const fn set_esyncescdl0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_esyncescdlie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 3usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 0 control error interrupt enable."]
+        #[doc = "D-PHY_RX lane n control error interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn ectrldl0ie(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
+        pub const fn ectrldlie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 0 control error interrupt enable."]
+        #[doc = "D-PHY_RX lane n control error interrupt enable."]
         #[inline(always)]
-        pub const fn set_ectrldl0ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "SOT error interrupt enable on lane 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn esotdl1ie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOT error interrupt enable on lane 1."]
-        #[inline(always)]
-        pub const fn set_esotdl1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "SOT synchronization interrupt error enable on lane 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn esotsyncdl1ie(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOT synchronization interrupt error enable on lane 1."]
-        #[inline(always)]
-        pub const fn set_esotsyncdl1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "D-PHY_RX lane 1 escape entry error interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eescdl1ie(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 1 escape entry error interrupt enable."]
-        #[inline(always)]
-        pub const fn set_eescdl1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "D-PHY_RX lane 1 low-power data transmission synchronization error interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn esyncescdl1ie(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 1 low-power data transmission synchronization error interrupt enable."]
-        #[inline(always)]
-        pub const fn set_esyncescdl1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "D-PHY_RX lane 1 control error interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ectrldl1ie(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 1 control error interrupt enable."]
-        #[inline(always)]
-        pub const fn set_ectrldl1ie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        pub const fn set_ectrldlie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Ier1 {
@@ -1651,16 +1186,16 @@ pub mod regs {
     impl core::fmt::Debug for Ier1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ier1")
-                .field("esotdl0ie", &self.esotdl0ie())
-                .field("esotsyncdl0ie", &self.esotsyncdl0ie())
-                .field("eescdl0ie", &self.eescdl0ie())
-                .field("esyncescdl0ie", &self.esyncescdl0ie())
-                .field("ectrldl0ie", &self.ectrldl0ie())
-                .field("esotdl1ie", &self.esotdl1ie())
-                .field("esotsyncdl1ie", &self.esotsyncdl1ie())
-                .field("eescdl1ie", &self.eescdl1ie())
-                .field("esyncescdl1ie", &self.esyncescdl1ie())
-                .field("ectrldl1ie", &self.ectrldl1ie())
+                .field("esotdlie[0]", &self.esotdlie(0usize))
+                .field("esotdlie[1]", &self.esotdlie(1usize))
+                .field("esotsyncdlie[0]", &self.esotsyncdlie(0usize))
+                .field("esotsyncdlie[1]", &self.esotsyncdlie(1usize))
+                .field("eescdlie[0]", &self.eescdlie(0usize))
+                .field("eescdlie[1]", &self.eescdlie(1usize))
+                .field("esyncescdlie[0]", &self.esyncescdlie(0usize))
+                .field("esyncescdlie[1]", &self.esyncescdlie(1usize))
+                .field("ectrldlie[0]", &self.ectrldlie(0usize))
+                .field("ectrldlie[1]", &self.ectrldlie(1usize))
                 .finish()
         }
     }
@@ -1669,25 +1204,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ier1 {{ esotdl0ie: {=bool:?}, esotsyncdl0ie: {=bool:?}, eescdl0ie: {=bool:?}, esyncescdl0ie: {=bool:?}, ectrldl0ie: {=bool:?}, esotdl1ie: {=bool:?}, esotsyncdl1ie: {=bool:?}, eescdl1ie: {=bool:?}, esyncescdl1ie: {=bool:?}, ectrldl1ie: {=bool:?} }}",
-                self.esotdl0ie(),
-                self.esotsyncdl0ie(),
-                self.eescdl0ie(),
-                self.esyncescdl0ie(),
-                self.ectrldl0ie(),
-                self.esotdl1ie(),
-                self.esotsyncdl1ie(),
-                self.eescdl1ie(),
-                self.esyncescdl1ie(),
-                self.ectrldl1ie()
+                "Ier1 {{ esotdlie[0]: {=bool:?}, esotdlie[1]: {=bool:?}, esotsyncdlie[0]: {=bool:?}, esotsyncdlie[1]: {=bool:?}, eescdlie[0]: {=bool:?}, eescdlie[1]: {=bool:?}, esyncescdlie[0]: {=bool:?}, esyncescdlie[1]: {=bool:?}, ectrldlie[0]: {=bool:?}, ectrldlie[1]: {=bool:?} }}",
+                self.esotdlie(0usize),
+                self.esotdlie(1usize),
+                self.esotsyncdlie(0usize),
+                self.esotsyncdlie(1usize),
+                self.eescdlie(0usize),
+                self.eescdlie(1usize),
+                self.esyncescdlie(0usize),
+                self.esyncescdlie(1usize),
+                self.ectrldlie(0usize),
+                self.ectrldlie(1usize)
             )
         }
     }
-    #[doc = "CSI-2 Host line byte 0 configuration register."]
+    #[doc = "CSI-2 Host line/byte counter x configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Lb0cfgr(pub u32);
-    impl Lb0cfgr {
+    pub struct Lbcfgr(pub u32);
+    impl Lbcfgr {
         #[doc = "Byte counter."]
         #[must_use]
         #[inline(always)]
@@ -1713,195 +1248,27 @@ pub mod regs {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
         }
     }
-    impl Default for Lb0cfgr {
+    impl Default for Lbcfgr {
         #[inline(always)]
-        fn default() -> Lb0cfgr {
-            Lb0cfgr(0)
+        fn default() -> Lbcfgr {
+            Lbcfgr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Lb0cfgr {
+    impl core::fmt::Debug for Lbcfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Lb0cfgr")
+            f.debug_struct("Lbcfgr")
                 .field("bytecnt", &self.bytecnt())
                 .field("linecnt", &self.linecnt())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Lb0cfgr {
+    impl defmt::Format for Lbcfgr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lb0cfgr {{ bytecnt: {=u16:?}, linecnt: {=u16:?} }}",
-                self.bytecnt(),
-                self.linecnt()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host line byte 1 configuration register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Lb1cfgr(pub u32);
-    impl Lb1cfgr {
-        #[doc = "Byte counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bytecnt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Byte counter."]
-        #[inline(always)]
-        pub const fn set_bytecnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Line counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn linecnt(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Line counter."]
-        #[inline(always)]
-        pub const fn set_linecnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for Lb1cfgr {
-        #[inline(always)]
-        fn default() -> Lb1cfgr {
-            Lb1cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Lb1cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Lb1cfgr")
-                .field("bytecnt", &self.bytecnt())
-                .field("linecnt", &self.linecnt())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Lb1cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Lb1cfgr {{ bytecnt: {=u16:?}, linecnt: {=u16:?} }}",
-                self.bytecnt(),
-                self.linecnt()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host line byte 2 configuration register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Lb2cfgr(pub u32);
-    impl Lb2cfgr {
-        #[doc = "Byte counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bytecnt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Byte counter."]
-        #[inline(always)]
-        pub const fn set_bytecnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Line counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn linecnt(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Line counter."]
-        #[inline(always)]
-        pub const fn set_linecnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for Lb2cfgr {
-        #[inline(always)]
-        fn default() -> Lb2cfgr {
-            Lb2cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Lb2cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Lb2cfgr")
-                .field("bytecnt", &self.bytecnt())
-                .field("linecnt", &self.linecnt())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Lb2cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Lb2cfgr {{ bytecnt: {=u16:?}, linecnt: {=u16:?} }}",
-                self.bytecnt(),
-                self.linecnt()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host line byte 3 configuration register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Lb3cfgr(pub u32);
-    impl Lb3cfgr {
-        #[doc = "Byte counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bytecnt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Byte counter."]
-        #[inline(always)]
-        pub const fn set_bytecnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Line counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn linecnt(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Line counter."]
-        #[inline(always)]
-        pub const fn set_linecnt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for Lb3cfgr {
-        #[inline(always)]
-        fn default() -> Lb3cfgr {
-            Lb3cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Lb3cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Lb3cfgr")
-                .field("bytecnt", &self.bytecnt())
-                .field("linecnt", &self.linecnt())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Lb3cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Lb3cfgr {{ bytecnt: {=u16:?}, linecnt: {=u16:?} }}",
+                "Lbcfgr {{ bytecnt: {=u16:?}, linecnt: {=u16:?} }}",
                 self.bytecnt(),
                 self.linecnt()
             )
@@ -1915,38 +1282,38 @@ pub mod regs {
         #[doc = "Number of lanes."]
         #[must_use]
         #[inline(always)]
-        pub const fn lanenb(&self) -> u8 {
+        pub const fn lanenb(&self) -> super::vals::Lanenb {
             let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+            super::vals::Lanenb::from_bits(val as u8)
         }
         #[doc = "Number of lanes."]
         #[inline(always)]
-        pub const fn set_lanenb(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_lanenb(&mut self, val: super::vals::Lanenb) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Physical mapping of logical data lane 0."]
         #[must_use]
         #[inline(always)]
-        pub const fn dl0map(&self) -> u8 {
+        pub const fn dl0map(&self) -> super::vals::Dlmap {
             let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+            super::vals::Dlmap::from_bits(val as u8)
         }
         #[doc = "Physical mapping of logical data lane 0."]
         #[inline(always)]
-        pub const fn set_dl0map(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_dl0map(&mut self, val: super::vals::Dlmap) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Physical mapping of logical data lane 1."]
         #[must_use]
         #[inline(always)]
-        pub const fn dl1map(&self) -> u8 {
+        pub const fn dl1map(&self) -> super::vals::Dlmap {
             let val = (self.0 >> 20usize) & 0x07;
-            val as u8
+            super::vals::Dlmap::from_bits(val as u8)
         }
         #[doc = "Physical mapping of logical data lane 1."]
         #[inline(always)]
-        pub const fn set_dl1map(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 20usize)) | (((val as u32) & 0x07) << 20usize);
+        pub const fn set_dl1map(&mut self, val: super::vals::Dlmap) {
+            self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
         }
     }
     impl Default for Lmcfgr {
@@ -1970,7 +1337,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lmcfgr {{ lanenb: {=u8:?}, dl0map: {=u8:?}, dl1map: {=u8:?} }}",
+                "Lmcfgr {{ lanenb: {:?}, dl0map: {:?}, dl1map: {:?} }}",
                 self.lanenb(),
                 self.dl0map(),
                 self.dl1map()
@@ -1982,16 +1349,16 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pcr(pub u32);
     impl Pcr {
-        #[doc = "Power down."]
+        #[doc = "D-PHY_RX power down (active low). 0: power down the D-PHY_RX, 1: active state."]
         #[must_use]
         #[inline(always)]
-        pub const fn pwrdown(&self) -> bool {
+        pub const fn npwrdown(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Power down."]
+        #[doc = "D-PHY_RX power down (active low). 0: power down the D-PHY_RX, 1: active state."]
         #[inline(always)]
-        pub const fn set_pwrdown(&mut self, val: bool) {
+        pub const fn set_npwrdown(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Clock lane enable."]
@@ -2006,29 +1373,21 @@ pub mod regs {
         pub const fn set_clen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "D-PHY_RX data lane 0 enable."]
+        #[doc = "D-PHY_RX data lane n enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn dl0en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn dlen(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX data lane 0 enable."]
+        #[doc = "D-PHY_RX data lane n enable"]
         #[inline(always)]
-        pub const fn set_dl0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "D-PHY_RX data lane 1 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dl1en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX data lane 1 enable."]
-        #[inline(always)]
-        pub const fn set_dl1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_dlen(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Pcr {
@@ -2041,10 +1400,10 @@ pub mod regs {
     impl core::fmt::Debug for Pcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pcr")
-                .field("pwrdown", &self.pwrdown())
+                .field("npwrdown", &self.npwrdown())
                 .field("clen", &self.clen())
-                .field("dl0en", &self.dl0en())
-                .field("dl1en", &self.dl1en())
+                .field("dlen[0]", &self.dlen(0usize))
+                .field("dlen[1]", &self.dlen(1usize))
                 .finish()
         }
     }
@@ -2053,11 +1412,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pcr {{ pwrdown: {=bool:?}, clen: {=bool:?}, dl0en: {=bool:?}, dl1en: {=bool:?} }}",
-                self.pwrdown(),
+                "Pcr {{ npwrdown: {=bool:?}, clen: {=bool:?}, dlen[0]: {=bool:?}, dlen[1]: {=bool:?} }}",
+                self.npwrdown(),
                 self.clen(),
-                self.dl0en(),
-                self.dl1en()
+                self.dlen(0usize),
+                self.dlen(1usize)
             )
         }
     }
@@ -2136,29 +1495,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pmcr(pub u32);
     impl Pmcr {
-        #[doc = "Force to Rx mode the data lane 0."]
+        #[doc = "Force to Rx mode the data lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn frxmdl0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn frxmdl(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Force to Rx mode the data lane 0."]
+        #[doc = "Force to Rx mode the data lane n."]
         #[inline(always)]
-        pub const fn set_frxmdl0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Force to Rx mode the data lane 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn frxmdl1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Force to Rx mode the data lane 1."]
-        #[inline(always)]
-        pub const fn set_frxmdl1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_frxmdl(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Force to Tx Stop mode the data lane 0."]
         #[must_use]
@@ -2231,8 +1582,8 @@ pub mod regs {
     impl core::fmt::Debug for Pmcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pmcr")
-                .field("frxmdl0", &self.frxmdl0())
-                .field("frxmdl1", &self.frxmdl1())
+                .field("frxmdl[0]", &self.frxmdl(0usize))
+                .field("frxmdl[1]", &self.frxmdl(1usize))
                 .field("ftxsmdl0", &self.ftxsmdl0())
                 .field("dtdl", &self.dtdl())
                 .field("rtdl0", &self.rtdl0())
@@ -2246,9 +1597,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pmcr {{ frxmdl0: {=bool:?}, frxmdl1: {=bool:?}, ftxsmdl0: {=bool:?}, dtdl: {=bool:?}, rtdl0: {=bool:?}, tuesdl0: {=bool:?}, tuexdl0: {=bool:?} }}",
-                self.frxmdl0(),
-                self.frxmdl1(),
+                "Pmcr {{ frxmdl[0]: {=bool:?}, frxmdl[1]: {=bool:?}, ftxsmdl0: {=bool:?}, dtdl: {=bool:?}, rtdl0: {=bool:?}, tuesdl0: {=bool:?}, tuexdl0: {=bool:?} }}",
+                self.frxmdl(0usize),
+                self.frxmdl(1usize),
                 self.ftxsmdl0(),
                 self.dtdl(),
                 self.rtdl0(),
@@ -2262,14 +1613,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Prcr(pub u32);
     impl Prcr {
-        #[doc = "When set to 0, this bit places the digital section of the D-PHY in the reset state."]
+        #[doc = "PHY enable. 0: PHY is disabled (D-PHY digital section held in reset), 1: PHY is enabled (out of reset)."]
         #[must_use]
         #[inline(always)]
         pub const fn pen(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "When set to 0, this bit places the digital section of the D-PHY in the reset state."]
+        #[doc = "PHY enable. 0: PHY is disabled (D-PHY digital section held in reset), 1: PHY is enabled (out of reset)."]
         #[inline(always)]
         pub const fn set_pen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -2298,245 +1649,85 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Prgitr(pub u32);
     impl Prgitr {
-        #[doc = "Line/byte counter 0 linked to a virtual channel."]
+        #[doc = "Line/byte counter n linked to a virtual channel."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb0vc(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x03;
+        pub const fn lbvc(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "Line/byte counter 0 linked to a virtual channel."]
+        #[doc = "Line/byte counter n linked to a virtual channel."]
         #[inline(always)]
-        pub const fn set_lb0vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_lbvc(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 4usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "Line/byte 0 counter enable."]
+        #[doc = "Line/byte counter n enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb0en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn lben(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 3usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte 0 counter enable."]
+        #[doc = "Line/byte counter n enable."]
         #[inline(always)]
-        pub const fn set_lb0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_lben(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 3usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 1 linked to a virtual channel."]
+        #[doc = "TIM n base time linked to a virtual channel."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb1vc(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x03;
+        pub const fn timvc(&self, n: usize) -> u8 {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "Line/byte counter 1 linked to a virtual channel."]
+        #[doc = "TIM n base time linked to a virtual channel."]
         #[inline(always)]
-        pub const fn set_lb1vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_timvc(&mut self, n: usize, val: u8) {
+            assert!(n < 4usize);
+            let offs = 16usize + n * 4usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "Line/byte 1 counter enable."]
+        #[doc = "TIM n base time starting from the EOF."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb1en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
+        pub const fn timeof(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 18usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte 1 counter enable."]
+        #[doc = "TIM n base time starting from the EOF."]
         #[inline(always)]
-        pub const fn set_lb1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_timeof(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 18usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 2 linked to a virtual channel."]
+        #[doc = "TIM n base time enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb2vc(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Line/byte counter 2 linked to a virtual channel."]
-        #[inline(always)]
-        pub const fn set_lb2vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
-        }
-        #[doc = "Line/byte 2 counter enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lb2en(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
+        pub const fn timen(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 19usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte 2 counter enable."]
+        #[doc = "TIM n base time enable."]
         #[inline(always)]
-        pub const fn set_lb2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Line/byte counter 3 linked to a virtual channel."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lb3vc(&self) -> u8 {
-            let val = (self.0 >> 12usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Line/byte counter 3 linked to a virtual channel."]
-        #[inline(always)]
-        pub const fn set_lb3vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 12usize)) | (((val as u32) & 0x03) << 12usize);
-        }
-        #[doc = "Line/byte 3 counter enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lb3en(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Line/byte 3 counter enable."]
-        #[inline(always)]
-        pub const fn set_lb3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "TIM0 base time linked to a virtual channel."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim0vc(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x03;
-            val as u8
-        }
-        #[doc = "TIM0 base time linked to a virtual channel."]
-        #[inline(always)]
-        pub const fn set_tim0vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val as u32) & 0x03) << 16usize);
-        }
-        #[doc = "TIM0 base time starting from the EOF."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim0eof(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM0 base time starting from the EOF."]
-        #[inline(always)]
-        pub const fn set_tim0eof(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "TIM0 base time enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim0en(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM0 base time enable."]
-        #[inline(always)]
-        pub const fn set_tim0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "TIM1 base time linked to a virtual channel."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim1vc(&self) -> u8 {
-            let val = (self.0 >> 20usize) & 0x03;
-            val as u8
-        }
-        #[doc = "TIM1 base time linked to a virtual channel."]
-        #[inline(always)]
-        pub const fn set_tim1vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val as u32) & 0x03) << 20usize);
-        }
-        #[doc = "TIM1 base time starting from the EOF."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim1eof(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM1 base time starting from the EOF."]
-        #[inline(always)]
-        pub const fn set_tim1eof(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "TIM1 base time enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim1en(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM1 base time enable."]
-        #[inline(always)]
-        pub const fn set_tim1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "TIM2 base time linked to a virtual channel."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim2vc(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x03;
-            val as u8
-        }
-        #[doc = "TIM2 base time linked to a virtual channel."]
-        #[inline(always)]
-        pub const fn set_tim2vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
-        }
-        #[doc = "TIM2 base time starting from the EOF."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim2eof(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM2 base time starting from the EOF."]
-        #[inline(always)]
-        pub const fn set_tim2eof(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "TIM2 base time enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim2en(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM2 base time enable."]
-        #[inline(always)]
-        pub const fn set_tim2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
-        #[doc = "TIM3 base time linked to a virtual channel."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim3vc(&self) -> u8 {
-            let val = (self.0 >> 28usize) & 0x03;
-            val as u8
-        }
-        #[doc = "TIM3 base time linked to a virtual channel."]
-        #[inline(always)]
-        pub const fn set_tim3vc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 28usize)) | (((val as u32) & 0x03) << 28usize);
-        }
-        #[doc = "TIM3 base time starting from the EOF."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim3eof(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM3 base time starting from the EOF."]
-        #[inline(always)]
-        pub const fn set_tim3eof(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "TIM3 base time enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim3en(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "TIM3 base time enable."]
-        #[inline(always)]
-        pub const fn set_tim3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_timen(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 19usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Prgitr {
@@ -2549,26 +1740,26 @@ pub mod regs {
     impl core::fmt::Debug for Prgitr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Prgitr")
-                .field("lb0vc", &self.lb0vc())
-                .field("lb0en", &self.lb0en())
-                .field("lb1vc", &self.lb1vc())
-                .field("lb1en", &self.lb1en())
-                .field("lb2vc", &self.lb2vc())
-                .field("lb2en", &self.lb2en())
-                .field("lb3vc", &self.lb3vc())
-                .field("lb3en", &self.lb3en())
-                .field("tim0vc", &self.tim0vc())
-                .field("tim0eof", &self.tim0eof())
-                .field("tim0en", &self.tim0en())
-                .field("tim1vc", &self.tim1vc())
-                .field("tim1eof", &self.tim1eof())
-                .field("tim1en", &self.tim1en())
-                .field("tim2vc", &self.tim2vc())
-                .field("tim2eof", &self.tim2eof())
-                .field("tim2en", &self.tim2en())
-                .field("tim3vc", &self.tim3vc())
-                .field("tim3eof", &self.tim3eof())
-                .field("tim3en", &self.tim3en())
+                .field("lbvc[0]", &self.lbvc(0usize))
+                .field("lbvc[1]", &self.lbvc(1usize))
+                .field("lbvc[2]", &self.lbvc(2usize))
+                .field("lbvc[3]", &self.lbvc(3usize))
+                .field("lben[0]", &self.lben(0usize))
+                .field("lben[1]", &self.lben(1usize))
+                .field("lben[2]", &self.lben(2usize))
+                .field("lben[3]", &self.lben(3usize))
+                .field("timvc[0]", &self.timvc(0usize))
+                .field("timvc[1]", &self.timvc(1usize))
+                .field("timvc[2]", &self.timvc(2usize))
+                .field("timvc[3]", &self.timvc(3usize))
+                .field("timeof[0]", &self.timeof(0usize))
+                .field("timeof[1]", &self.timeof(1usize))
+                .field("timeof[2]", &self.timeof(2usize))
+                .field("timeof[3]", &self.timeof(3usize))
+                .field("timen[0]", &self.timen(0usize))
+                .field("timen[1]", &self.timen(1usize))
+                .field("timen[2]", &self.timen(2usize))
+                .field("timen[3]", &self.timen(3usize))
                 .finish()
         }
     }
@@ -2577,27 +1768,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Prgitr {{ lb0vc: {=u8:?}, lb0en: {=bool:?}, lb1vc: {=u8:?}, lb1en: {=bool:?}, lb2vc: {=u8:?}, lb2en: {=bool:?}, lb3vc: {=u8:?}, lb3en: {=bool:?}, tim0vc: {=u8:?}, tim0eof: {=bool:?}, tim0en: {=bool:?}, tim1vc: {=u8:?}, tim1eof: {=bool:?}, tim1en: {=bool:?}, tim2vc: {=u8:?}, tim2eof: {=bool:?}, tim2en: {=bool:?}, tim3vc: {=u8:?}, tim3eof: {=bool:?}, tim3en: {=bool:?} }}",
-                self.lb0vc(),
-                self.lb0en(),
-                self.lb1vc(),
-                self.lb1en(),
-                self.lb2vc(),
-                self.lb2en(),
-                self.lb3vc(),
-                self.lb3en(),
-                self.tim0vc(),
-                self.tim0eof(),
-                self.tim0en(),
-                self.tim1vc(),
-                self.tim1eof(),
-                self.tim1en(),
-                self.tim2vc(),
-                self.tim2eof(),
-                self.tim2en(),
-                self.tim3vc(),
-                self.tim3eof(),
-                self.tim3en()
+                "Prgitr {{ lbvc[0]: {=u8:?}, lbvc[1]: {=u8:?}, lbvc[2]: {=u8:?}, lbvc[3]: {=u8:?}, lben[0]: {=bool:?}, lben[1]: {=bool:?}, lben[2]: {=bool:?}, lben[3]: {=bool:?}, timvc[0]: {=u8:?}, timvc[1]: {=u8:?}, timvc[2]: {=u8:?}, timvc[3]: {=u8:?}, timeof[0]: {=bool:?}, timeof[1]: {=bool:?}, timeof[2]: {=bool:?}, timeof[3]: {=bool:?}, timen[0]: {=bool:?}, timen[1]: {=bool:?}, timen[2]: {=bool:?}, timen[3]: {=bool:?} }}",
+                self.lbvc(0usize),
+                self.lbvc(1usize),
+                self.lbvc(2usize),
+                self.lbvc(3usize),
+                self.lben(0usize),
+                self.lben(1usize),
+                self.lben(2usize),
+                self.lben(3usize),
+                self.timvc(0usize),
+                self.timvc(1usize),
+                self.timvc(2usize),
+                self.timvc(3usize),
+                self.timeof(0usize),
+                self.timeof(1usize),
+                self.timeof(2usize),
+                self.timeof(3usize),
+                self.timen(0usize),
+                self.timen(1usize),
+                self.timen(2usize),
+                self.timen(3usize)
             )
         }
     }
@@ -2819,197 +2010,69 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr0(pub u32);
     impl Sr0 {
-        #[doc = "Line/byte counter 0 flag."]
+        #[doc = "Line/byte counter n flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb0f(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn lbf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 0 flag."]
+        #[doc = "Line/byte counter n flag."]
         #[inline(always)]
-        pub const fn set_lb0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_lbf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 1 flag."]
+        #[doc = "Timer n flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb1f(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn timf(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 1 flag."]
+        #[doc = "Timer n flag."]
         #[inline(always)]
-        pub const fn set_lb1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_timf(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 4usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 2 flag."]
+        #[doc = "SOF flag for virtual channel n."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb2f(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn soff(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 2 flag."]
+        #[doc = "SOF flag for virtual channel n."]
         #[inline(always)]
-        pub const fn set_lb2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_soff(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Line/byte counter 3 flag."]
+        #[doc = "EOF flag for virtual channel n."]
         #[must_use]
         #[inline(always)]
-        pub const fn lb3f(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn eoff(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 12usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Line/byte counter 3 flag."]
+        #[doc = "EOF flag for virtual channel n."]
         #[inline(always)]
-        pub const fn set_lb3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Timer 0 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim0f(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 0 flag."]
-        #[inline(always)]
-        pub const fn set_tim0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Timer 1 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim1f(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 1 flag."]
-        #[inline(always)]
-        pub const fn set_tim1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Timer 2 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim2f(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 2 flag."]
-        #[inline(always)]
-        pub const fn set_tim2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Timer 3 flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn tim3f(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Timer 3 flag."]
-        #[inline(always)]
-        pub const fn set_tim3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "SOF flag for virtual channel 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof0f(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF flag for virtual channel 0."]
-        #[inline(always)]
-        pub const fn set_sof0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "SOF flag for virtual channel 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof1f(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF flag for virtual channel 1."]
-        #[inline(always)]
-        pub const fn set_sof1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "SOF flag for virtual channel 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof2f(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF flag for virtual channel 2."]
-        #[inline(always)]
-        pub const fn set_sof2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "SOF flag for virtual channel 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sof3f(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SOF flag for virtual channel 3."]
-        #[inline(always)]
-        pub const fn set_sof3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "EOF flag for virtual channel 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof0f(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF flag for virtual channel 0."]
-        #[inline(always)]
-        pub const fn set_eof0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "EOF flag for virtual channel 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof1f(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF flag for virtual channel 1."]
-        #[inline(always)]
-        pub const fn set_eof1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "EOF flag for virtual channel 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof2f(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF flag for virtual channel 2."]
-        #[inline(always)]
-        pub const fn set_eof2f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "EOF flag for virtual channel 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eof3f(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "EOF flag for virtual channel 3."]
-        #[inline(always)]
-        pub const fn set_eof3f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_eoff(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 12usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Short packet flag."]
         #[must_use]
@@ -3023,53 +2086,21 @@ pub mod regs {
         pub const fn set_spktf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Virtual channel 0 state flag."]
+        #[doc = "Virtual channel n state flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn vc0statef(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
+        pub const fn vcstatef(&self, n: usize) -> bool {
+            assert!(n < 4usize);
+            let offs = 17usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Virtual channel 0 state flag."]
+        #[doc = "Virtual channel n state flag."]
         #[inline(always)]
-        pub const fn set_vc0statef(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Virtual channel 1 state flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc1statef(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 1 state flag."]
-        #[inline(always)]
-        pub const fn set_vc1statef(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Virtual channel 2 state flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc2statef(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 2 state flag."]
-        #[inline(always)]
-        pub const fn set_vc2statef(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Virtual channel 3 state flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vc3statef(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Virtual channel 3 state flag."]
-        #[inline(always)]
-        pub const fn set_vc3statef(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        pub const fn set_vcstatef(&mut self, n: usize, val: bool) {
+            assert!(n < 4usize);
+            let offs = 17usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Clock changer FIFO full flag."]
         #[must_use]
@@ -3178,27 +2209,27 @@ pub mod regs {
     impl core::fmt::Debug for Sr0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sr0")
-                .field("lb0f", &self.lb0f())
-                .field("lb1f", &self.lb1f())
-                .field("lb2f", &self.lb2f())
-                .field("lb3f", &self.lb3f())
-                .field("tim0f", &self.tim0f())
-                .field("tim1f", &self.tim1f())
-                .field("tim2f", &self.tim2f())
-                .field("tim3f", &self.tim3f())
-                .field("sof0f", &self.sof0f())
-                .field("sof1f", &self.sof1f())
-                .field("sof2f", &self.sof2f())
-                .field("sof3f", &self.sof3f())
-                .field("eof0f", &self.eof0f())
-                .field("eof1f", &self.eof1f())
-                .field("eof2f", &self.eof2f())
-                .field("eof3f", &self.eof3f())
+                .field("lbf[0]", &self.lbf(0usize))
+                .field("lbf[1]", &self.lbf(1usize))
+                .field("lbf[2]", &self.lbf(2usize))
+                .field("lbf[3]", &self.lbf(3usize))
+                .field("timf[0]", &self.timf(0usize))
+                .field("timf[1]", &self.timf(1usize))
+                .field("timf[2]", &self.timf(2usize))
+                .field("timf[3]", &self.timf(3usize))
+                .field("soff[0]", &self.soff(0usize))
+                .field("soff[1]", &self.soff(1usize))
+                .field("soff[2]", &self.soff(2usize))
+                .field("soff[3]", &self.soff(3usize))
+                .field("eoff[0]", &self.eoff(0usize))
+                .field("eoff[1]", &self.eoff(1usize))
+                .field("eoff[2]", &self.eoff(2usize))
+                .field("eoff[3]", &self.eoff(3usize))
                 .field("spktf", &self.spktf())
-                .field("vc0statef", &self.vc0statef())
-                .field("vc1statef", &self.vc1statef())
-                .field("vc2statef", &self.vc2statef())
-                .field("vc3statef", &self.vc3statef())
+                .field("vcstatef[0]", &self.vcstatef(0usize))
+                .field("vcstatef[1]", &self.vcstatef(1usize))
+                .field("vcstatef[2]", &self.vcstatef(2usize))
+                .field("vcstatef[3]", &self.vcstatef(3usize))
                 .field("ccfifoff", &self.ccfifoff())
                 .field("crcerrf", &self.crcerrf())
                 .field("eccerrf", &self.eccerrf())
@@ -3215,28 +2246,28 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr0 {{ lb0f: {=bool:?}, lb1f: {=bool:?}, lb2f: {=bool:?}, lb3f: {=bool:?}, tim0f: {=bool:?}, tim1f: {=bool:?}, tim2f: {=bool:?}, tim3f: {=bool:?}, sof0f: {=bool:?}, sof1f: {=bool:?}, sof2f: {=bool:?}, sof3f: {=bool:?}, eof0f: {=bool:?}, eof1f: {=bool:?}, eof2f: {=bool:?}, eof3f: {=bool:?}, spktf: {=bool:?}, vc0statef: {=bool:?}, vc1statef: {=bool:?}, vc2statef: {=bool:?}, vc3statef: {=bool:?}, ccfifoff: {=bool:?}, crcerrf: {=bool:?}, eccerrf: {=bool:?}, ceccerrf: {=bool:?}, iderrf: {=bool:?}, spkterrf: {=bool:?}, wderrf: {=bool:?}, syncerrf: {=bool:?} }}",
-                self.lb0f(),
-                self.lb1f(),
-                self.lb2f(),
-                self.lb3f(),
-                self.tim0f(),
-                self.tim1f(),
-                self.tim2f(),
-                self.tim3f(),
-                self.sof0f(),
-                self.sof1f(),
-                self.sof2f(),
-                self.sof3f(),
-                self.eof0f(),
-                self.eof1f(),
-                self.eof2f(),
-                self.eof3f(),
+                "Sr0 {{ lbf[0]: {=bool:?}, lbf[1]: {=bool:?}, lbf[2]: {=bool:?}, lbf[3]: {=bool:?}, timf[0]: {=bool:?}, timf[1]: {=bool:?}, timf[2]: {=bool:?}, timf[3]: {=bool:?}, soff[0]: {=bool:?}, soff[1]: {=bool:?}, soff[2]: {=bool:?}, soff[3]: {=bool:?}, eoff[0]: {=bool:?}, eoff[1]: {=bool:?}, eoff[2]: {=bool:?}, eoff[3]: {=bool:?}, spktf: {=bool:?}, vcstatef[0]: {=bool:?}, vcstatef[1]: {=bool:?}, vcstatef[2]: {=bool:?}, vcstatef[3]: {=bool:?}, ccfifoff: {=bool:?}, crcerrf: {=bool:?}, eccerrf: {=bool:?}, ceccerrf: {=bool:?}, iderrf: {=bool:?}, spkterrf: {=bool:?}, wderrf: {=bool:?}, syncerrf: {=bool:?} }}",
+                self.lbf(0usize),
+                self.lbf(1usize),
+                self.lbf(2usize),
+                self.lbf(3usize),
+                self.timf(0usize),
+                self.timf(1usize),
+                self.timf(2usize),
+                self.timf(3usize),
+                self.soff(0usize),
+                self.soff(1usize),
+                self.soff(2usize),
+                self.soff(3usize),
+                self.eoff(0usize),
+                self.eoff(1usize),
+                self.eoff(2usize),
+                self.eoff(3usize),
                 self.spktf(),
-                self.vc0statef(),
-                self.vc1statef(),
-                self.vc2statef(),
-                self.vc3statef(),
+                self.vcstatef(0usize),
+                self.vcstatef(1usize),
+                self.vcstatef(2usize),
+                self.vcstatef(3usize),
                 self.ccfifoff(),
                 self.crcerrf(),
                 self.eccerrf(),
@@ -3253,245 +2284,165 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr1(pub u32);
     impl Sr1 {
-        #[doc = "SOT error flag on lane 0."]
+        #[doc = "SOT error flag on lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn esotdl0f(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn esotdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SOT error flag on lane 0."]
+        #[doc = "SOT error flag on lane n."]
         #[inline(always)]
-        pub const fn set_esotdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_esotdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "SOT synchronization error flag on lane 0."]
+        #[doc = "SOT synchronization error flag on lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn esotsyncdl0f(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn esotsyncdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SOT synchronization error flag on lane 0."]
+        #[doc = "SOT synchronization error flag on lane n."]
         #[inline(always)]
-        pub const fn set_esotsyncdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_esotsyncdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 0 escape entry error flag."]
+        #[doc = "D-PHY_RX lane n escape entry error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn eescdl0f(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+        pub const fn eescdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 0 escape entry error flag."]
+        #[doc = "D-PHY_RX lane n escape entry error flag."]
         #[inline(always)]
-        pub const fn set_eescdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_eescdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 2usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 0 low-power data transmission synchronization error flag."]
+        #[doc = "D-PHY_RX lane n low-power data transmission synchronization error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn esyncescdl0f(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+        pub const fn esyncescdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 3usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 0 low-power data transmission synchronization error flag."]
+        #[doc = "D-PHY_RX lane n low-power data transmission synchronization error flag."]
         #[inline(always)]
-        pub const fn set_esyncescdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_esyncescdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 3usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 0 control error flag."]
+        #[doc = "D-PHY_RX lane n control error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn ectrldl0f(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
+        pub const fn ectrldlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 0 control error flag."]
+        #[doc = "D-PHY_RX lane n control error flag."]
         #[inline(always)]
-        pub const fn set_ectrldl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_ectrldlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 4usize + n * 8usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "SOT error flag on lane 1."]
+        #[doc = "D-PHY_RX lane n high-speed reception active."]
         #[must_use]
         #[inline(always)]
-        pub const fn esotdl1f(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn actdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SOT error flag on lane 1."]
+        #[doc = "D-PHY_RX lane n high-speed reception active."]
         #[inline(always)]
-        pub const fn set_esotdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_actdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 16usize + n * 6usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "SOT synchronization error flag on lane 1."]
+        #[doc = "D-PHY_RX lane n receiver synchronization observed."]
         #[must_use]
         #[inline(always)]
-        pub const fn esotsyncdl1f(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+        pub const fn syncdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 17usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SOT synchronization error flag on lane 1."]
+        #[doc = "D-PHY_RX lane n receiver synchronization observed."]
         #[inline(always)]
-        pub const fn set_esotsyncdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_syncdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 17usize + n * 6usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 1 escape entry error flag."]
+        #[doc = "D-PHY_RX lane n high-speed skew calibration."]
         #[must_use]
         #[inline(always)]
-        pub const fn eescdl1f(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
+        pub const fn skcaldlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 1 escape entry error flag."]
+        #[doc = "D-PHY_RX lane n high-speed skew calibration."]
         #[inline(always)]
-        pub const fn set_eescdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+        pub const fn set_skcaldlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 18usize + n * 6usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 1 low-power data transmission synchronization error flag."]
+        #[doc = "D-PHY_RX receiver data lane n in stop state."]
         #[must_use]
         #[inline(always)]
-        pub const fn esyncescdl1f(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
+        pub const fn stopdlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 19usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 1 low-power data transmission synchronization error flag."]
+        #[doc = "D-PHY_RX receiver data lane n in stop state."]
         #[inline(always)]
-        pub const fn set_esyncescdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        pub const fn set_stopdlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 19usize + n * 6usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "D-PHY_RX lane 1 control error flag."]
+        #[doc = "D-PHY_RX receiver ultra-low-power state (not) active on data lane n."]
         #[must_use]
         #[inline(always)]
-        pub const fn ectrldl1f(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
+        pub const fn ulpndlf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 20usize + n * 6usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "D-PHY_RX lane 1 control error flag."]
+        #[doc = "D-PHY_RX receiver ultra-low-power state (not) active on data lane n."]
         #[inline(always)]
-        pub const fn set_ectrldl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "D-PHY_RX lane 0 high-speed reception active."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn actdl0f(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 0 high-speed reception active."]
-        #[inline(always)]
-        pub const fn set_actdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "D-PHY_RX lane 0 receiver synchronization observed."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn syncdl0f(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 0 receiver synchronization observed."]
-        #[inline(always)]
-        pub const fn set_syncdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "D-PHY_RX lane 0 high-speed skew calibration."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn skcaldl0f(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 0 high-speed skew calibration."]
-        #[inline(always)]
-        pub const fn set_skcaldl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "D-PHY_RX receiver data lane 0 in stop state."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn stopdl0f(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX receiver data lane 0 in stop state."]
-        #[inline(always)]
-        pub const fn set_stopdl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "D-PHY_RX receiver ultra-low-power state (not) active on data lane 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ulpndl0f(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX receiver ultra-low-power state (not) active on data lane 0."]
-        #[inline(always)]
-        pub const fn set_ulpndl0f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "D-PHY_RX lane 1 high-speed reception active."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn actdl1f(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 1 high-speed reception active."]
-        #[inline(always)]
-        pub const fn set_actdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "D-PHY_RX lane 1 receiver synchronization observed."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn syncdl1f(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 1 receiver synchronization observed."]
-        #[inline(always)]
-        pub const fn set_syncdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "D-PHY_RX lane 1 high-speed skew calibration."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn skcaldl1f(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX lane 1 high-speed skew calibration."]
-        #[inline(always)]
-        pub const fn set_skcaldl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "D-PHY_RX receiver data lane 1 in stop state."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn stopdl1f(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX receiver data lane 1 in stop state."]
-        #[inline(always)]
-        pub const fn set_stopdl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "D-PHY_RX receiver ultra-low-power state (not) active on data lane 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ulpndl1f(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "D-PHY_RX receiver ultra-low-power state (not) active on data lane 1."]
-        #[inline(always)]
-        pub const fn set_ulpndl1f(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        pub const fn set_ulpndlf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 20usize + n * 6usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "D-PHY_RX receiver in stop state for the clock lane."]
         #[must_use]
@@ -3552,26 +2503,26 @@ pub mod regs {
     impl core::fmt::Debug for Sr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sr1")
-                .field("esotdl0f", &self.esotdl0f())
-                .field("esotsyncdl0f", &self.esotsyncdl0f())
-                .field("eescdl0f", &self.eescdl0f())
-                .field("esyncescdl0f", &self.esyncescdl0f())
-                .field("ectrldl0f", &self.ectrldl0f())
-                .field("esotdl1f", &self.esotdl1f())
-                .field("esotsyncdl1f", &self.esotsyncdl1f())
-                .field("eescdl1f", &self.eescdl1f())
-                .field("esyncescdl1f", &self.esyncescdl1f())
-                .field("ectrldl1f", &self.ectrldl1f())
-                .field("actdl0f", &self.actdl0f())
-                .field("syncdl0f", &self.syncdl0f())
-                .field("skcaldl0f", &self.skcaldl0f())
-                .field("stopdl0f", &self.stopdl0f())
-                .field("ulpndl0f", &self.ulpndl0f())
-                .field("actdl1f", &self.actdl1f())
-                .field("syncdl1f", &self.syncdl1f())
-                .field("skcaldl1f", &self.skcaldl1f())
-                .field("stopdl1f", &self.stopdl1f())
-                .field("ulpndl1f", &self.ulpndl1f())
+                .field("esotdlf[0]", &self.esotdlf(0usize))
+                .field("esotdlf[1]", &self.esotdlf(1usize))
+                .field("esotsyncdlf[0]", &self.esotsyncdlf(0usize))
+                .field("esotsyncdlf[1]", &self.esotsyncdlf(1usize))
+                .field("eescdlf[0]", &self.eescdlf(0usize))
+                .field("eescdlf[1]", &self.eescdlf(1usize))
+                .field("esyncescdlf[0]", &self.esyncescdlf(0usize))
+                .field("esyncescdlf[1]", &self.esyncescdlf(1usize))
+                .field("ectrldlf[0]", &self.ectrldlf(0usize))
+                .field("ectrldlf[1]", &self.ectrldlf(1usize))
+                .field("actdlf[0]", &self.actdlf(0usize))
+                .field("actdlf[1]", &self.actdlf(1usize))
+                .field("syncdlf[0]", &self.syncdlf(0usize))
+                .field("syncdlf[1]", &self.syncdlf(1usize))
+                .field("skcaldlf[0]", &self.skcaldlf(0usize))
+                .field("skcaldlf[1]", &self.skcaldlf(1usize))
+                .field("stopdlf[0]", &self.stopdlf(0usize))
+                .field("stopdlf[1]", &self.stopdlf(1usize))
+                .field("ulpndlf[0]", &self.ulpndlf(0usize))
+                .field("ulpndlf[1]", &self.ulpndlf(1usize))
                 .field("stopclf", &self.stopclf())
                 .field("ulpnactf", &self.ulpnactf())
                 .field("ulpnclf", &self.ulpnclf())
@@ -3584,27 +2535,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr1 {{ esotdl0f: {=bool:?}, esotsyncdl0f: {=bool:?}, eescdl0f: {=bool:?}, esyncescdl0f: {=bool:?}, ectrldl0f: {=bool:?}, esotdl1f: {=bool:?}, esotsyncdl1f: {=bool:?}, eescdl1f: {=bool:?}, esyncescdl1f: {=bool:?}, ectrldl1f: {=bool:?}, actdl0f: {=bool:?}, syncdl0f: {=bool:?}, skcaldl0f: {=bool:?}, stopdl0f: {=bool:?}, ulpndl0f: {=bool:?}, actdl1f: {=bool:?}, syncdl1f: {=bool:?}, skcaldl1f: {=bool:?}, stopdl1f: {=bool:?}, ulpndl1f: {=bool:?}, stopclf: {=bool:?}, ulpnactf: {=bool:?}, ulpnclf: {=bool:?}, actclf: {=bool:?} }}",
-                self.esotdl0f(),
-                self.esotsyncdl0f(),
-                self.eescdl0f(),
-                self.esyncescdl0f(),
-                self.ectrldl0f(),
-                self.esotdl1f(),
-                self.esotsyncdl1f(),
-                self.eescdl1f(),
-                self.esyncescdl1f(),
-                self.ectrldl1f(),
-                self.actdl0f(),
-                self.syncdl0f(),
-                self.skcaldl0f(),
-                self.stopdl0f(),
-                self.ulpndl0f(),
-                self.actdl1f(),
-                self.syncdl1f(),
-                self.skcaldl1f(),
-                self.stopdl1f(),
-                self.ulpndl1f(),
+                "Sr1 {{ esotdlf[0]: {=bool:?}, esotdlf[1]: {=bool:?}, esotsyncdlf[0]: {=bool:?}, esotsyncdlf[1]: {=bool:?}, eescdlf[0]: {=bool:?}, eescdlf[1]: {=bool:?}, esyncescdlf[0]: {=bool:?}, esyncescdlf[1]: {=bool:?}, ectrldlf[0]: {=bool:?}, ectrldlf[1]: {=bool:?}, actdlf[0]: {=bool:?}, actdlf[1]: {=bool:?}, syncdlf[0]: {=bool:?}, syncdlf[1]: {=bool:?}, skcaldlf[0]: {=bool:?}, skcaldlf[1]: {=bool:?}, stopdlf[0]: {=bool:?}, stopdlf[1]: {=bool:?}, ulpndlf[0]: {=bool:?}, ulpndlf[1]: {=bool:?}, stopclf: {=bool:?}, ulpnactf: {=bool:?}, ulpnclf: {=bool:?}, actclf: {=bool:?} }}",
+                self.esotdlf(0usize),
+                self.esotdlf(1usize),
+                self.esotsyncdlf(0usize),
+                self.esotsyncdlf(1usize),
+                self.eescdlf(0usize),
+                self.eescdlf(1usize),
+                self.esyncescdlf(0usize),
+                self.esyncescdlf(1usize),
+                self.ectrldlf(0usize),
+                self.ectrldlf(1usize),
+                self.actdlf(0usize),
+                self.actdlf(1usize),
+                self.syncdlf(0usize),
+                self.syncdlf(1usize),
+                self.skcaldlf(0usize),
+                self.skcaldlf(1usize),
+                self.stopdlf(0usize),
+                self.stopdlf(1usize),
+                self.ulpndlf(0usize),
+                self.ulpndlf(1usize),
                 self.stopclf(),
                 self.ulpnactf(),
                 self.ulpnclf(),
@@ -3612,11 +2563,11 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CSI-2 Host timer 0 configuration register."]
+    #[doc = "CSI-2 Host timer x configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Tim0cfgr(pub u32);
-    impl Tim0cfgr {
+    pub struct Timcfgr(pub u32);
+    impl Timcfgr {
         #[doc = "Clock cycle counter."]
         #[must_use]
         #[inline(always)]
@@ -3630,137 +2581,29 @@ pub mod regs {
             self.0 = (self.0 & !(0x01ff_ffff << 0usize)) | (((val as u32) & 0x01ff_ffff) << 0usize);
         }
     }
-    impl Default for Tim0cfgr {
+    impl Default for Timcfgr {
         #[inline(always)]
-        fn default() -> Tim0cfgr {
-            Tim0cfgr(0)
+        fn default() -> Timcfgr {
+            Timcfgr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Tim0cfgr {
+    impl core::fmt::Debug for Timcfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Tim0cfgr").field("count", &self.count()).finish()
+            f.debug_struct("Timcfgr").field("count", &self.count()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Tim0cfgr {
+    impl defmt::Format for Timcfgr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Tim0cfgr {{ count: {=u32:?} }}", self.count())
+            defmt::write!(f, "Timcfgr {{ count: {=u32:?} }}", self.count())
         }
     }
-    #[doc = "CSI-2 Host timer 1 configuration register."]
+    #[doc = "CSI-2 Host virtual channel x configuration register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Tim1cfgr(pub u32);
-    impl Tim1cfgr {
-        #[doc = "Clock cycle counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn count(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0x01ff_ffff;
-            val as u32
-        }
-        #[doc = "Clock cycle counter."]
-        #[inline(always)]
-        pub const fn set_count(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x01ff_ffff << 0usize)) | (((val as u32) & 0x01ff_ffff) << 0usize);
-        }
-    }
-    impl Default for Tim1cfgr {
-        #[inline(always)]
-        fn default() -> Tim1cfgr {
-            Tim1cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Tim1cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Tim1cfgr").field("count", &self.count()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Tim1cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Tim1cfgr {{ count: {=u32:?} }}", self.count())
-        }
-    }
-    #[doc = "CSI-2 Host timer 2 configuration register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Tim2cfgr(pub u32);
-    impl Tim2cfgr {
-        #[doc = "Clock cycle counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn count(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0x01ff_ffff;
-            val as u32
-        }
-        #[doc = "Clock cycle counter."]
-        #[inline(always)]
-        pub const fn set_count(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x01ff_ffff << 0usize)) | (((val as u32) & 0x01ff_ffff) << 0usize);
-        }
-    }
-    impl Default for Tim2cfgr {
-        #[inline(always)]
-        fn default() -> Tim2cfgr {
-            Tim2cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Tim2cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Tim2cfgr").field("count", &self.count()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Tim2cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Tim2cfgr {{ count: {=u32:?} }}", self.count())
-        }
-    }
-    #[doc = "CSI-2 Host timer 3 configuration register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Tim3cfgr(pub u32);
-    impl Tim3cfgr {
-        #[doc = "Clock cycle counter."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn count(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0x01ff_ffff;
-            val as u32
-        }
-        #[doc = "Clock cycle counter."]
-        #[inline(always)]
-        pub const fn set_count(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x01ff_ffff << 0usize)) | (((val as u32) & 0x01ff_ffff) << 0usize);
-        }
-    }
-    impl Default for Tim3cfgr {
-        #[inline(always)]
-        fn default() -> Tim3cfgr {
-            Tim3cfgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Tim3cfgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Tim3cfgr").field("count", &self.count()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Tim3cfgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Tim3cfgr {{ count: {=u32:?} }}", self.count())
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc0cfgr1(pub u32);
-    impl Vc0cfgr1 {
+    pub struct Vccfgr1(pub u32);
+    impl Vccfgr1 {
         #[doc = "All data types enable for the virtual channel x."]
         #[must_use]
         #[inline(always)]
@@ -3773,101 +2616,33 @@ pub mod regs {
         pub const fn set_alldt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Data type 0 enable."]
+        #[doc = "Data type n enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt0en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn dten(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 1usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Data type 0 enable."]
+        #[doc = "Data type n enable."]
         #[inline(always)]
-        pub const fn set_dt0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Data type 1 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 1 enable."]
-        #[inline(always)]
-        pub const fn set_dt1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Data type 2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 2 enable."]
-        #[inline(always)]
-        pub const fn set_dt2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Data type 3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3en(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 3 enable."]
-        #[inline(always)]
-        pub const fn set_dt3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Data type 4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4en(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 4 enable."]
-        #[inline(always)]
-        pub const fn set_dt4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Data type 5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5en(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 5 enable."]
-        #[inline(always)]
-        pub const fn set_dt5en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Data type 6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 6 enable."]
-        #[inline(always)]
-        pub const fn set_dt6en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_dten(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 1usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Common format for all data types."]
         #[must_use]
         #[inline(always)]
-        pub const fn cdtft(&self) -> u8 {
+        pub const fn cdtft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Common format for all data types."]
         #[inline(always)]
-        pub const fn set_cdtft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
+        pub const fn set_cdtft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
         }
         #[doc = "Data type 0 class selection for virtual channel x."]
         #[must_use]
@@ -3884,34 +2659,34 @@ pub mod regs {
         #[doc = "Data type 0 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt0ft(&self) -> u8 {
+        pub const fn dt0ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 0 format."]
         #[inline(always)]
-        pub const fn set_dt0ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
+        pub const fn set_dt0ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 24usize)) | (((val.to_bits() as u32) & 0x1f) << 24usize);
         }
     }
-    impl Default for Vc0cfgr1 {
+    impl Default for Vccfgr1 {
         #[inline(always)]
-        fn default() -> Vc0cfgr1 {
-            Vc0cfgr1(0)
+        fn default() -> Vccfgr1 {
+            Vccfgr1(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc0cfgr1 {
+    impl core::fmt::Debug for Vccfgr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc0cfgr1")
+            f.debug_struct("Vccfgr1")
                 .field("alldt", &self.alldt())
-                .field("dt0en", &self.dt0en())
-                .field("dt1en", &self.dt1en())
-                .field("dt2en", &self.dt2en())
-                .field("dt3en", &self.dt3en())
-                .field("dt4en", &self.dt4en())
-                .field("dt5en", &self.dt5en())
-                .field("dt6en", &self.dt6en())
+                .field("dten[0]", &self.dten(0usize))
+                .field("dten[1]", &self.dten(1usize))
+                .field("dten[2]", &self.dten(2usize))
+                .field("dten[3]", &self.dten(3usize))
+                .field("dten[4]", &self.dten(4usize))
+                .field("dten[5]", &self.dten(5usize))
+                .field("dten[6]", &self.dten(6usize))
                 .field("cdtft", &self.cdtft())
                 .field("dt0", &self.dt0())
                 .field("dt0ft", &self.dt0ft())
@@ -3919,30 +2694,30 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc0cfgr1 {
+    impl defmt::Format for Vccfgr1 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vc0cfgr1 {{ alldt: {=bool:?}, dt0en: {=bool:?}, dt1en: {=bool:?}, dt2en: {=bool:?}, dt3en: {=bool:?}, dt4en: {=bool:?}, dt5en: {=bool:?}, dt6en: {=bool:?}, cdtft: {=u8:?}, dt0: {=u8:?}, dt0ft: {=u8:?} }}",
+                "Vccfgr1 {{ alldt: {=bool:?}, dten[0]: {=bool:?}, dten[1]: {=bool:?}, dten[2]: {=bool:?}, dten[3]: {=bool:?}, dten[4]: {=bool:?}, dten[5]: {=bool:?}, dten[6]: {=bool:?}, cdtft: {:?}, dt0: {=u8:?}, dt0ft: {:?} }}",
                 self.alldt(),
-                self.dt0en(),
-                self.dt1en(),
-                self.dt2en(),
-                self.dt3en(),
-                self.dt4en(),
-                self.dt5en(),
-                self.dt6en(),
+                self.dten(0usize),
+                self.dten(1usize),
+                self.dten(2usize),
+                self.dten(3usize),
+                self.dten(4usize),
+                self.dten(5usize),
+                self.dten(6usize),
                 self.cdtft(),
                 self.dt0(),
                 self.dt0ft()
             )
         }
     }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 2."]
+    #[doc = "CSI-2 Host virtual channel x configuration register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc0cfgr2(pub u32);
-    impl Vc0cfgr2 {
+    pub struct Vccfgr2(pub u32);
+    impl Vccfgr2 {
         #[doc = "Data type 1 class selection for virtual channel x."]
         #[must_use]
         #[inline(always)]
@@ -3958,14 +2733,14 @@ pub mod regs {
         #[doc = "Data type 1 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt1ft(&self) -> u8 {
+        pub const fn dt1ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 1 format."]
         #[inline(always)]
-        pub const fn set_dt1ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
+        pub const fn set_dt1ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
         }
         #[doc = "Data type 2 class selection for virtual channel x."]
         #[must_use]
@@ -3982,26 +2757,26 @@ pub mod regs {
         #[doc = "Data type 2 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt2ft(&self) -> u8 {
+        pub const fn dt2ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 2 format."]
         #[inline(always)]
-        pub const fn set_dt2ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
+        pub const fn set_dt2ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 24usize)) | (((val.to_bits() as u32) & 0x1f) << 24usize);
         }
     }
-    impl Default for Vc0cfgr2 {
+    impl Default for Vccfgr2 {
         #[inline(always)]
-        fn default() -> Vc0cfgr2 {
-            Vc0cfgr2(0)
+        fn default() -> Vccfgr2 {
+            Vccfgr2(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc0cfgr2 {
+    impl core::fmt::Debug for Vccfgr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc0cfgr2")
+            f.debug_struct("Vccfgr2")
                 .field("dt1", &self.dt1())
                 .field("dt1ft", &self.dt1ft())
                 .field("dt2", &self.dt2())
@@ -4010,11 +2785,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc0cfgr2 {
+    impl defmt::Format for Vccfgr2 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vc0cfgr2 {{ dt1: {=u8:?}, dt1ft: {=u8:?}, dt2: {=u8:?}, dt2ft: {=u8:?} }}",
+                "Vccfgr2 {{ dt1: {=u8:?}, dt1ft: {:?}, dt2: {=u8:?}, dt2ft: {:?} }}",
                 self.dt1(),
                 self.dt1ft(),
                 self.dt2(),
@@ -4022,11 +2797,11 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 3."]
+    #[doc = "CSI-2 Host virtual channel x configuration register 3"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc0cfgr3(pub u32);
-    impl Vc0cfgr3 {
+    pub struct Vccfgr3(pub u32);
+    impl Vccfgr3 {
         #[doc = "Data type 3 class selection for virtual channel x."]
         #[must_use]
         #[inline(always)]
@@ -4042,14 +2817,14 @@ pub mod regs {
         #[doc = "Data type 3 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt3ft(&self) -> u8 {
+        pub const fn dt3ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 3 format."]
         #[inline(always)]
-        pub const fn set_dt3ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
+        pub const fn set_dt3ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
         }
         #[doc = "Data type 4 class selection for virtual channel x."]
         #[must_use]
@@ -4066,26 +2841,26 @@ pub mod regs {
         #[doc = "Data type 4 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt4ft(&self) -> u8 {
+        pub const fn dt4ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 4 format."]
         #[inline(always)]
-        pub const fn set_dt4ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
+        pub const fn set_dt4ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 24usize)) | (((val.to_bits() as u32) & 0x1f) << 24usize);
         }
     }
-    impl Default for Vc0cfgr3 {
+    impl Default for Vccfgr3 {
         #[inline(always)]
-        fn default() -> Vc0cfgr3 {
-            Vc0cfgr3(0)
+        fn default() -> Vccfgr3 {
+            Vccfgr3(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc0cfgr3 {
+    impl core::fmt::Debug for Vccfgr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc0cfgr3")
+            f.debug_struct("Vccfgr3")
                 .field("dt3", &self.dt3())
                 .field("dt3ft", &self.dt3ft())
                 .field("dt4", &self.dt4())
@@ -4094,11 +2869,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc0cfgr3 {
+    impl defmt::Format for Vccfgr3 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vc0cfgr3 {{ dt3: {=u8:?}, dt3ft: {=u8:?}, dt4: {=u8:?}, dt4ft: {=u8:?} }}",
+                "Vccfgr3 {{ dt3: {=u8:?}, dt3ft: {:?}, dt4: {=u8:?}, dt4ft: {:?} }}",
                 self.dt3(),
                 self.dt3ft(),
                 self.dt4(),
@@ -4106,11 +2881,11 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CSI-2 Host virtual channel 0 configuration register 4."]
+    #[doc = "CSI-2 Host virtual channel x configuration register 4"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc0cfgr4(pub u32);
-    impl Vc0cfgr4 {
+    pub struct Vccfgr4(pub u32);
+    impl Vccfgr4 {
         #[doc = "Data type 5 class selection for virtual channel x."]
         #[must_use]
         #[inline(always)]
@@ -4126,14 +2901,14 @@ pub mod regs {
         #[doc = "Data type 5 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt5ft(&self) -> u8 {
+        pub const fn dt5ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 5 format."]
         #[inline(always)]
-        pub const fn set_dt5ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
+        pub const fn set_dt5ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
         }
         #[doc = "Data type 6 class selection for virtual channel x."]
         #[must_use]
@@ -4150,26 +2925,26 @@ pub mod regs {
         #[doc = "Data type 6 format."]
         #[must_use]
         #[inline(always)]
-        pub const fn dt6ft(&self) -> u8 {
+        pub const fn dt6ft(&self) -> super::vals::Dtft {
             let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
+            super::vals::Dtft::from_bits(val as u8)
         }
         #[doc = "Data type 6 format."]
         #[inline(always)]
-        pub const fn set_dt6ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
+        pub const fn set_dt6ft(&mut self, val: super::vals::Dtft) {
+            self.0 = (self.0 & !(0x1f << 24usize)) | (((val.to_bits() as u32) & 0x1f) << 24usize);
         }
     }
-    impl Default for Vc0cfgr4 {
+    impl Default for Vccfgr4 {
         #[inline(always)]
-        fn default() -> Vc0cfgr4 {
-            Vc0cfgr4(0)
+        fn default() -> Vccfgr4 {
+            Vccfgr4(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc0cfgr4 {
+    impl core::fmt::Debug for Vccfgr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc0cfgr4")
+            f.debug_struct("Vccfgr4")
                 .field("dt5", &self.dt5())
                 .field("dt5ft", &self.dt5ft())
                 .field("dt6", &self.dt6())
@@ -4178,1313 +2953,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc0cfgr4 {
+    impl defmt::Format for Vccfgr4 {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vc0cfgr4 {{ dt5: {=u8:?}, dt5ft: {=u8:?}, dt6: {=u8:?}, dt6ft: {=u8:?} }}",
-                self.dt5(),
-                self.dt5ft(),
-                self.dt6(),
-                self.dt6ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc1cfgr1(pub u32);
-    impl Vc1cfgr1 {
-        #[doc = "All data types enable for the virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn alldt(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "All data types enable for the virtual channel x."]
-        #[inline(always)]
-        pub const fn set_alldt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Data type 0 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 0 enable."]
-        #[inline(always)]
-        pub const fn set_dt0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Data type 1 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 1 enable."]
-        #[inline(always)]
-        pub const fn set_dt1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Data type 2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 2 enable."]
-        #[inline(always)]
-        pub const fn set_dt2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Data type 3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3en(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 3 enable."]
-        #[inline(always)]
-        pub const fn set_dt3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Data type 4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4en(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 4 enable."]
-        #[inline(always)]
-        pub const fn set_dt4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Data type 5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5en(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 5 enable."]
-        #[inline(always)]
-        pub const fn set_dt5en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Data type 6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 6 enable."]
-        #[inline(always)]
-        pub const fn set_dt6en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Common format for all data types."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cdtft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Common format for all data types."]
-        #[inline(always)]
-        pub const fn set_cdtft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 0 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 0 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 0 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 0 format."]
-        #[inline(always)]
-        pub const fn set_dt0ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc1cfgr1 {
-        #[inline(always)]
-        fn default() -> Vc1cfgr1 {
-            Vc1cfgr1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc1cfgr1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc1cfgr1")
-                .field("alldt", &self.alldt())
-                .field("dt0en", &self.dt0en())
-                .field("dt1en", &self.dt1en())
-                .field("dt2en", &self.dt2en())
-                .field("dt3en", &self.dt3en())
-                .field("dt4en", &self.dt4en())
-                .field("dt5en", &self.dt5en())
-                .field("dt6en", &self.dt6en())
-                .field("cdtft", &self.cdtft())
-                .field("dt0", &self.dt0())
-                .field("dt0ft", &self.dt0ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc1cfgr1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc1cfgr1 {{ alldt: {=bool:?}, dt0en: {=bool:?}, dt1en: {=bool:?}, dt2en: {=bool:?}, dt3en: {=bool:?}, dt4en: {=bool:?}, dt5en: {=bool:?}, dt6en: {=bool:?}, cdtft: {=u8:?}, dt0: {=u8:?}, dt0ft: {=u8:?} }}",
-                self.alldt(),
-                self.dt0en(),
-                self.dt1en(),
-                self.dt2en(),
-                self.dt3en(),
-                self.dt4en(),
-                self.dt5en(),
-                self.dt6en(),
-                self.cdtft(),
-                self.dt0(),
-                self.dt0ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 2."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc1cfgr2(pub u32);
-    impl Vc1cfgr2 {
-        #[doc = "Data type 1 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 1 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 1 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 1 format."]
-        #[inline(always)]
-        pub const fn set_dt1ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 2 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 2 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 2 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 2 format."]
-        #[inline(always)]
-        pub const fn set_dt2ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc1cfgr2 {
-        #[inline(always)]
-        fn default() -> Vc1cfgr2 {
-            Vc1cfgr2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc1cfgr2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc1cfgr2")
-                .field("dt1", &self.dt1())
-                .field("dt1ft", &self.dt1ft())
-                .field("dt2", &self.dt2())
-                .field("dt2ft", &self.dt2ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc1cfgr2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc1cfgr2 {{ dt1: {=u8:?}, dt1ft: {=u8:?}, dt2: {=u8:?}, dt2ft: {=u8:?} }}",
-                self.dt1(),
-                self.dt1ft(),
-                self.dt2(),
-                self.dt2ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 3."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc1cfgr3(pub u32);
-    impl Vc1cfgr3 {
-        #[doc = "Data type 3 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 3 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 3 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 3 format."]
-        #[inline(always)]
-        pub const fn set_dt3ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 4 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 4 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt4(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 4 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 4 format."]
-        #[inline(always)]
-        pub const fn set_dt4ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc1cfgr3 {
-        #[inline(always)]
-        fn default() -> Vc1cfgr3 {
-            Vc1cfgr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc1cfgr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc1cfgr3")
-                .field("dt3", &self.dt3())
-                .field("dt3ft", &self.dt3ft())
-                .field("dt4", &self.dt4())
-                .field("dt4ft", &self.dt4ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc1cfgr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc1cfgr3 {{ dt3: {=u8:?}, dt3ft: {=u8:?}, dt4: {=u8:?}, dt4ft: {=u8:?} }}",
-                self.dt3(),
-                self.dt3ft(),
-                self.dt4(),
-                self.dt4ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 1 configuration register 4."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc1cfgr4(pub u32);
-    impl Vc1cfgr4 {
-        #[doc = "Data type 5 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 5 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt5(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 5 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 5 format."]
-        #[inline(always)]
-        pub const fn set_dt5ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 6 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 6 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt6(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 6 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 6 format."]
-        #[inline(always)]
-        pub const fn set_dt6ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc1cfgr4 {
-        #[inline(always)]
-        fn default() -> Vc1cfgr4 {
-            Vc1cfgr4(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc1cfgr4 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc1cfgr4")
-                .field("dt5", &self.dt5())
-                .field("dt5ft", &self.dt5ft())
-                .field("dt6", &self.dt6())
-                .field("dt6ft", &self.dt6ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc1cfgr4 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc1cfgr4 {{ dt5: {=u8:?}, dt5ft: {=u8:?}, dt6: {=u8:?}, dt6ft: {=u8:?} }}",
-                self.dt5(),
-                self.dt5ft(),
-                self.dt6(),
-                self.dt6ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc2cfgr1(pub u32);
-    impl Vc2cfgr1 {
-        #[doc = "All data types enable for the virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn alldt(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "All data types enable for the virtual channel x."]
-        #[inline(always)]
-        pub const fn set_alldt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Data type 0 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 0 enable."]
-        #[inline(always)]
-        pub const fn set_dt0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Data type 1 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 1 enable."]
-        #[inline(always)]
-        pub const fn set_dt1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Data type 2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 2 enable."]
-        #[inline(always)]
-        pub const fn set_dt2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Data type 3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3en(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 3 enable."]
-        #[inline(always)]
-        pub const fn set_dt3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Data type 4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4en(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 4 enable."]
-        #[inline(always)]
-        pub const fn set_dt4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Data type 5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5en(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 5 enable."]
-        #[inline(always)]
-        pub const fn set_dt5en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Data type 6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 6 enable."]
-        #[inline(always)]
-        pub const fn set_dt6en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Common format for all data types."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cdtft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Common format for all data types."]
-        #[inline(always)]
-        pub const fn set_cdtft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 0 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 0 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 0 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 0 format."]
-        #[inline(always)]
-        pub const fn set_dt0ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc2cfgr1 {
-        #[inline(always)]
-        fn default() -> Vc2cfgr1 {
-            Vc2cfgr1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc2cfgr1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc2cfgr1")
-                .field("alldt", &self.alldt())
-                .field("dt0en", &self.dt0en())
-                .field("dt1en", &self.dt1en())
-                .field("dt2en", &self.dt2en())
-                .field("dt3en", &self.dt3en())
-                .field("dt4en", &self.dt4en())
-                .field("dt5en", &self.dt5en())
-                .field("dt6en", &self.dt6en())
-                .field("cdtft", &self.cdtft())
-                .field("dt0", &self.dt0())
-                .field("dt0ft", &self.dt0ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc2cfgr1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc2cfgr1 {{ alldt: {=bool:?}, dt0en: {=bool:?}, dt1en: {=bool:?}, dt2en: {=bool:?}, dt3en: {=bool:?}, dt4en: {=bool:?}, dt5en: {=bool:?}, dt6en: {=bool:?}, cdtft: {=u8:?}, dt0: {=u8:?}, dt0ft: {=u8:?} }}",
-                self.alldt(),
-                self.dt0en(),
-                self.dt1en(),
-                self.dt2en(),
-                self.dt3en(),
-                self.dt4en(),
-                self.dt5en(),
-                self.dt6en(),
-                self.cdtft(),
-                self.dt0(),
-                self.dt0ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 2."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc2cfgr2(pub u32);
-    impl Vc2cfgr2 {
-        #[doc = "Data type 1 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 1 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 1 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 1 format."]
-        #[inline(always)]
-        pub const fn set_dt1ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 2 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 2 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 2 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 2 format."]
-        #[inline(always)]
-        pub const fn set_dt2ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc2cfgr2 {
-        #[inline(always)]
-        fn default() -> Vc2cfgr2 {
-            Vc2cfgr2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc2cfgr2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc2cfgr2")
-                .field("dt1", &self.dt1())
-                .field("dt1ft", &self.dt1ft())
-                .field("dt2", &self.dt2())
-                .field("dt2ft", &self.dt2ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc2cfgr2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc2cfgr2 {{ dt1: {=u8:?}, dt1ft: {=u8:?}, dt2: {=u8:?}, dt2ft: {=u8:?} }}",
-                self.dt1(),
-                self.dt1ft(),
-                self.dt2(),
-                self.dt2ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 3."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc2cfgr3(pub u32);
-    impl Vc2cfgr3 {
-        #[doc = "Data type 3 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 3 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 3 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 3 format."]
-        #[inline(always)]
-        pub const fn set_dt3ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 4 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 4 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt4(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 4 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 4 format."]
-        #[inline(always)]
-        pub const fn set_dt4ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc2cfgr3 {
-        #[inline(always)]
-        fn default() -> Vc2cfgr3 {
-            Vc2cfgr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc2cfgr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc2cfgr3")
-                .field("dt3", &self.dt3())
-                .field("dt3ft", &self.dt3ft())
-                .field("dt4", &self.dt4())
-                .field("dt4ft", &self.dt4ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc2cfgr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc2cfgr3 {{ dt3: {=u8:?}, dt3ft: {=u8:?}, dt4: {=u8:?}, dt4ft: {=u8:?} }}",
-                self.dt3(),
-                self.dt3ft(),
-                self.dt4(),
-                self.dt4ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 2 configuration register 4."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc2cfgr4(pub u32);
-    impl Vc2cfgr4 {
-        #[doc = "Data type 5 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 5 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt5(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 5 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 5 format."]
-        #[inline(always)]
-        pub const fn set_dt5ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 6 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 6 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt6(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 6 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 6 format."]
-        #[inline(always)]
-        pub const fn set_dt6ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc2cfgr4 {
-        #[inline(always)]
-        fn default() -> Vc2cfgr4 {
-            Vc2cfgr4(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc2cfgr4 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc2cfgr4")
-                .field("dt5", &self.dt5())
-                .field("dt5ft", &self.dt5ft())
-                .field("dt6", &self.dt6())
-                .field("dt6ft", &self.dt6ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc2cfgr4 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc2cfgr4 {{ dt5: {=u8:?}, dt5ft: {=u8:?}, dt6: {=u8:?}, dt6ft: {=u8:?} }}",
-                self.dt5(),
-                self.dt5ft(),
-                self.dt6(),
-                self.dt6ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc3cfgr1(pub u32);
-    impl Vc3cfgr1 {
-        #[doc = "All data types enable for the virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn alldt(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "All data types enable for the virtual channel x."]
-        #[inline(always)]
-        pub const fn set_alldt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Data type 0 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 0 enable."]
-        #[inline(always)]
-        pub const fn set_dt0en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Data type 1 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 1 enable."]
-        #[inline(always)]
-        pub const fn set_dt1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Data type 2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 2 enable."]
-        #[inline(always)]
-        pub const fn set_dt2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Data type 3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3en(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 3 enable."]
-        #[inline(always)]
-        pub const fn set_dt3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Data type 4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4en(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 4 enable."]
-        #[inline(always)]
-        pub const fn set_dt4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Data type 5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5en(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 5 enable."]
-        #[inline(always)]
-        pub const fn set_dt5en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Data type 6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data type 6 enable."]
-        #[inline(always)]
-        pub const fn set_dt6en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Common format for all data types."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cdtft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Common format for all data types."]
-        #[inline(always)]
-        pub const fn set_cdtft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 0 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 0 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt0(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 0 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt0ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 0 format."]
-        #[inline(always)]
-        pub const fn set_dt0ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc3cfgr1 {
-        #[inline(always)]
-        fn default() -> Vc3cfgr1 {
-            Vc3cfgr1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc3cfgr1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc3cfgr1")
-                .field("alldt", &self.alldt())
-                .field("dt0en", &self.dt0en())
-                .field("dt1en", &self.dt1en())
-                .field("dt2en", &self.dt2en())
-                .field("dt3en", &self.dt3en())
-                .field("dt4en", &self.dt4en())
-                .field("dt5en", &self.dt5en())
-                .field("dt6en", &self.dt6en())
-                .field("cdtft", &self.cdtft())
-                .field("dt0", &self.dt0())
-                .field("dt0ft", &self.dt0ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc3cfgr1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc3cfgr1 {{ alldt: {=bool:?}, dt0en: {=bool:?}, dt1en: {=bool:?}, dt2en: {=bool:?}, dt3en: {=bool:?}, dt4en: {=bool:?}, dt5en: {=bool:?}, dt6en: {=bool:?}, cdtft: {=u8:?}, dt0: {=u8:?}, dt0ft: {=u8:?} }}",
-                self.alldt(),
-                self.dt0en(),
-                self.dt1en(),
-                self.dt2en(),
-                self.dt3en(),
-                self.dt4en(),
-                self.dt5en(),
-                self.dt6en(),
-                self.cdtft(),
-                self.dt0(),
-                self.dt0ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 2."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc3cfgr2(pub u32);
-    impl Vc3cfgr2 {
-        #[doc = "Data type 1 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 1 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 1 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt1ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 1 format."]
-        #[inline(always)]
-        pub const fn set_dt1ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 2 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 2 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 2 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt2ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 2 format."]
-        #[inline(always)]
-        pub const fn set_dt2ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc3cfgr2 {
-        #[inline(always)]
-        fn default() -> Vc3cfgr2 {
-            Vc3cfgr2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc3cfgr2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc3cfgr2")
-                .field("dt1", &self.dt1())
-                .field("dt1ft", &self.dt1ft())
-                .field("dt2", &self.dt2())
-                .field("dt2ft", &self.dt2ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc3cfgr2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc3cfgr2 {{ dt1: {=u8:?}, dt1ft: {=u8:?}, dt2: {=u8:?}, dt2ft: {=u8:?} }}",
-                self.dt1(),
-                self.dt1ft(),
-                self.dt2(),
-                self.dt2ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 3."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc3cfgr3(pub u32);
-    impl Vc3cfgr3 {
-        #[doc = "Data type 3 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 3 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 3 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt3ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 3 format."]
-        #[inline(always)]
-        pub const fn set_dt3ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 4 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 4 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt4(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 4 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt4ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 4 format."]
-        #[inline(always)]
-        pub const fn set_dt4ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc3cfgr3 {
-        #[inline(always)]
-        fn default() -> Vc3cfgr3 {
-            Vc3cfgr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc3cfgr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc3cfgr3")
-                .field("dt3", &self.dt3())
-                .field("dt3ft", &self.dt3ft())
-                .field("dt4", &self.dt4())
-                .field("dt4ft", &self.dt4ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc3cfgr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc3cfgr3 {{ dt3: {=u8:?}, dt3ft: {=u8:?}, dt4: {=u8:?}, dt4ft: {=u8:?} }}",
-                self.dt3(),
-                self.dt3ft(),
-                self.dt4(),
-                self.dt4ft()
-            )
-        }
-    }
-    #[doc = "CSI-2 Host virtual channel 3 configuration register 4."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Vc3cfgr4(pub u32);
-    impl Vc3cfgr4 {
-        #[doc = "Data type 5 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 5 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt5(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "Data type 5 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt5ft(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 5 format."]
-        #[inline(always)]
-        pub const fn set_dt5ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
-        }
-        #[doc = "Data type 6 class selection for virtual channel x."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Data type 6 class selection for virtual channel x."]
-        #[inline(always)]
-        pub const fn set_dt6(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
-        #[doc = "Data type 6 format."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dt6ft(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x1f;
-            val as u8
-        }
-        #[doc = "Data type 6 format."]
-        #[inline(always)]
-        pub const fn set_dt6ft(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
-        }
-    }
-    impl Default for Vc3cfgr4 {
-        #[inline(always)]
-        fn default() -> Vc3cfgr4 {
-            Vc3cfgr4(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Vc3cfgr4 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Vc3cfgr4")
-                .field("dt5", &self.dt5())
-                .field("dt5ft", &self.dt5ft())
-                .field("dt6", &self.dt6())
-                .field("dt6ft", &self.dt6ft())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Vc3cfgr4 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Vc3cfgr4 {{ dt5: {=u8:?}, dt5ft: {=u8:?}, dt6: {=u8:?}, dt6ft: {=u8:?} }}",
+                "Vccfgr4 {{ dt5: {=u8:?}, dt5ft: {:?}, dt6: {=u8:?}, dt6ft: {:?} }}",
                 self.dt5(),
                 self.dt5ft(),
                 self.dt6(),
@@ -5526,6 +2999,151 @@ pub mod regs {
     impl defmt::Format for Wdr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Wdr {{ cnt: {=u32:?} }}", self.cnt())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dlmap {
+        _RESERVED_0 = 0x0,
+        #[doc = "Physical data lane connected to logical data lane 0"]
+        LogicalLane0 = 0x01,
+        #[doc = "Physical data lane connected to logical data lane 1"]
+        LogicalLane1 = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Dlmap {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dlmap {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dlmap {
+        #[inline(always)]
+        fn from(val: u8) -> Dlmap {
+            Dlmap::from_bits(val)
+        }
+    }
+    impl From<Dlmap> for u8 {
+        #[inline(always)]
+        fn from(val: Dlmap) -> u8 {
+            Dlmap::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dtft {
+        #[doc = "6-bit words (for example RAW6, RGB666)"]
+        Bpp6 = 0x0,
+        #[doc = "7-bit words (for example RAW7)"]
+        Bpp7 = 0x01,
+        #[doc = "8-bit words (for example RAW8, YUV 8 bits, RGB888, RGB444, RGB555, RGB565, JPEG)"]
+        Bpp8 = 0x02,
+        #[doc = "10-bit words (for example RAW10, YUV 10 bits)"]
+        Bpp10 = 0x03,
+        #[doc = "12-bit words (for example RAW12)"]
+        Bpp12 = 0x04,
+        #[doc = "14-bit words (for example RAW14)"]
+        Bpp14 = 0x05,
+        #[doc = "16-bit words (for example RAW16)"]
+        Bpp16 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+        _RESERVED_10 = 0x10,
+        _RESERVED_11 = 0x11,
+        _RESERVED_12 = 0x12,
+        _RESERVED_13 = 0x13,
+        _RESERVED_14 = 0x14,
+        _RESERVED_15 = 0x15,
+        _RESERVED_16 = 0x16,
+        _RESERVED_17 = 0x17,
+        _RESERVED_18 = 0x18,
+        _RESERVED_19 = 0x19,
+        _RESERVED_1a = 0x1a,
+        _RESERVED_1b = 0x1b,
+        _RESERVED_1c = 0x1c,
+        _RESERVED_1d = 0x1d,
+        _RESERVED_1e = 0x1e,
+        _RESERVED_1f = 0x1f,
+    }
+    impl Dtft {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dtft {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dtft {
+        #[inline(always)]
+        fn from(val: u8) -> Dtft {
+            Dtft::from_bits(val)
+        }
+    }
+    impl From<Dtft> for u8 {
+        #[inline(always)]
+        fn from(val: Dtft) -> u8 {
+            Dtft::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lanenb {
+        _RESERVED_0 = 0x0,
+        #[doc = "1 lane for the reception"]
+        Lanes1 = 0x01,
+        #[doc = "2 lanes for the reception"]
+        Lanes2 = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Lanenb {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lanenb {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lanenb {
+        #[inline(always)]
+        fn from(val: u8) -> Lanenb {
+            Lanenb::from_bits(val)
+        }
+    }
+    impl From<Lanenb> for u8 {
+        #[inline(always)]
+        fn from(val: Lanenb) -> u8 {
+            Lanenb::to_bits(val)
         }
     }
 }

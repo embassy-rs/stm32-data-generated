@@ -66,50 +66,50 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Acr(pub u32);
     impl Acr {
-        #[doc = "LATENCY"]
+        #[doc = "Latency"]
         #[must_use]
         #[inline(always)]
         pub const fn latency(&self) -> super::vals::Latency {
             let val = (self.0 >> 0usize) & 0x07;
             super::vals::Latency::from_bits(val as u8)
         }
-        #[doc = "LATENCY"]
+        #[doc = "Latency"]
         #[inline(always)]
         pub const fn set_latency(&mut self, val: super::vals::Latency) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "Flash half cycle access enable"]
+        #[doc = "Flash half cycle access enable (not available on STM32F37x)"]
         #[must_use]
         #[inline(always)]
         pub const fn hlfcya(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash half cycle access enable"]
+        #[doc = "Flash half cycle access enable (not available on STM32F37x)"]
         #[inline(always)]
         pub const fn set_hlfcya(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "PRFTBE"]
+        #[doc = "Prefetch buffer enable"]
         #[must_use]
         #[inline(always)]
         pub const fn prftbe(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "PRFTBE"]
+        #[doc = "Prefetch buffer enable"]
         #[inline(always)]
         pub const fn set_prftbe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PRFTBS"]
+        #[doc = "Prefetch buffer status"]
         #[must_use]
         #[inline(always)]
         pub const fn prftbs(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "PRFTBS"]
+        #[doc = "Prefetch buffer status"]
         #[inline(always)]
         pub const fn set_prftbs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -380,122 +380,122 @@ pub mod regs {
         pub const fn set_opterr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Read protection Level status"]
+        #[doc = "Read protection level status"]
         #[must_use]
         #[inline(always)]
         pub const fn rdprt(&self) -> super::vals::Rdprt {
             let val = (self.0 >> 1usize) & 0x03;
             super::vals::Rdprt::from_bits(val as u8)
         }
-        #[doc = "Read protection Level status"]
+        #[doc = "Read protection level status"]
         #[inline(always)]
         pub const fn set_rdprt(&mut self, val: super::vals::Rdprt) {
             self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
-        #[doc = "WDG_SW"]
+        #[doc = "Watchdog hardware/software selection"]
         #[must_use]
         #[inline(always)]
         pub const fn wdg_sw(&self) -> super::vals::WdgSw {
             let val = (self.0 >> 8usize) & 0x01;
             super::vals::WdgSw::from_bits(val as u8)
         }
-        #[doc = "WDG_SW"]
+        #[doc = "Watchdog hardware/software selection"]
         #[inline(always)]
         pub const fn set_wdg_sw(&mut self, val: super::vals::WdgSw) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
-        pub const fn n_rst_stop(&self) -> super::vals::NRstStop {
+        pub const fn n_rst_stop(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::NRstStop::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
-        pub const fn set_n_rst_stop(&mut self, val: super::vals::NRstStop) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_n_rst_stop(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
-        pub const fn n_rst_stdby(&self) -> super::vals::NRstStdby {
+        pub const fn n_rst_stdby(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::NRstStdby::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
-        pub const fn set_n_rst_stdby(&mut self, val: super::vals::NRstStdby) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_n_rst_stdby(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "BOOT1"]
+        #[doc = "nBOOT1 option bit (boot mode selection together with BOOT0)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_boot1(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "BOOT1"]
+        #[doc = "nBOOT1 option bit (boot mode selection together with BOOT0)"]
         #[inline(always)]
         pub const fn set_n_boot1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "VDDA_MONITOR"]
+        #[doc = "VDDA power supply supervisor enabled"]
         #[must_use]
         #[inline(always)]
         pub const fn vdda_monitor(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "VDDA_MONITOR"]
+        #[doc = "VDDA power supply supervisor enabled"]
         #[inline(always)]
         pub const fn set_vdda_monitor(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "SRAM_PARITY_CHECK"]
+        #[doc = "SRAM parity check disable (0: parity check enabled, 1: disabled). Not available on STM32F301/F318/F302x6/F302x8"]
         #[must_use]
         #[inline(always)]
-        pub const fn sram_parity_check(&self) -> bool {
+        pub const fn ram_parity_check(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM_PARITY_CHECK"]
+        #[doc = "SRAM parity check disable (0: parity check enabled, 1: disabled). Not available on STM32F301/F318/F302x6/F302x8"]
         #[inline(always)]
-        pub const fn set_sram_parity_check(&mut self, val: bool) {
+        pub const fn set_ram_parity_check(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "SDADC12_VDD_MONITOR"]
+        #[doc = "SDADC12_VDD power supply supervisor enabled (STM32F37x only)"]
         #[must_use]
         #[inline(always)]
         pub const fn sdadc12_vdd_monitor(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "SDADC12_VDD_MONITOR"]
+        #[doc = "SDADC12_VDD power supply supervisor enabled (STM32F37x only)"]
         #[inline(always)]
         pub const fn set_sdadc12_vdd_monitor(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Data0"]
+        #[doc = "User data byte 0"]
         #[must_use]
         #[inline(always)]
         pub const fn data0(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0xff;
             val as u8
         }
-        #[doc = "Data0"]
+        #[doc = "User data byte 0"]
         #[inline(always)]
         pub const fn set_data0(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
         }
-        #[doc = "Data1"]
+        #[doc = "User data byte 1"]
         #[must_use]
         #[inline(always)]
         pub const fn data1(&self) -> u8 {
             let val = (self.0 >> 24usize) & 0xff;
             val as u8
         }
-        #[doc = "Data1"]
+        #[doc = "User data byte 1"]
         #[inline(always)]
         pub const fn set_data1(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 24usize)) | (((val as u32) & 0xff) << 24usize);
@@ -518,7 +518,7 @@ pub mod regs {
                 .field("n_rst_stdby", &self.n_rst_stdby())
                 .field("n_boot1", &self.n_boot1())
                 .field("vdda_monitor", &self.vdda_monitor())
-                .field("sram_parity_check", &self.sram_parity_check())
+                .field("ram_parity_check", &self.ram_parity_check())
                 .field("sdadc12_vdd_monitor", &self.sdadc12_vdd_monitor())
                 .field("data0", &self.data0())
                 .field("data1", &self.data1())
@@ -530,7 +530,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Obr {{ opterr: {=bool:?}, rdprt: {:?}, wdg_sw: {:?}, n_rst_stop: {:?}, n_rst_stdby: {:?}, n_boot1: {=bool:?}, vdda_monitor: {=bool:?}, sram_parity_check: {=bool:?}, sdadc12_vdd_monitor: {=bool:?}, data0: {=u8:?}, data1: {=u8:?} }}",
+                "Obr {{ opterr: {=bool:?}, rdprt: {:?}, wdg_sw: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, n_boot1: {=bool:?}, vdda_monitor: {=bool:?}, ram_parity_check: {=bool:?}, sdadc12_vdd_monitor: {=bool:?}, data0: {=u8:?}, data1: {=u8:?} }}",
                 self.opterr(),
                 self.rdprt(),
                 self.wdg_sw(),
@@ -538,7 +538,7 @@ pub mod regs {
                 self.n_rst_stdby(),
                 self.n_boot1(),
                 self.vdda_monitor(),
-                self.sram_parity_check(),
+                self.ram_parity_check(),
                 self.sdadc12_vdd_monitor(),
                 self.data0(),
                 self.data1()
@@ -704,70 +704,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Latency) -> u8 {
             Latency::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum NRstStdby {
-        #[doc = "Reset generated when entering Standby mode"]
-        Reset = 0x0,
-        #[doc = "No reset generated"]
-        NoReset = 0x01,
-    }
-    impl NRstStdby {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> NRstStdby {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for NRstStdby {
-        #[inline(always)]
-        fn from(val: u8) -> NRstStdby {
-            NRstStdby::from_bits(val)
-        }
-    }
-    impl From<NRstStdby> for u8 {
-        #[inline(always)]
-        fn from(val: NRstStdby) -> u8 {
-            NRstStdby::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum NRstStop {
-        #[doc = "Reset generated when entering Stop mode"]
-        Reset = 0x0,
-        #[doc = "No reset generated"]
-        NoReset = 0x01,
-    }
-    impl NRstStop {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> NRstStop {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for NRstStop {
-        #[inline(always)]
-        fn from(val: u8) -> NRstStop {
-            NRstStop::from_bits(val)
-        }
-    }
-    impl From<NRstStop> for u8 {
-        #[inline(always)]
-        fn from(val: NRstStop) -> u8 {
-            NRstStop::to_bits(val)
         }
     }
     #[repr(u8)]

@@ -1529,6 +1529,25 @@
         {
           "name": "COMP1",
           "address": 1476423680,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            },
+            "low_power": {
+              "wake_exti": 60
+            }
+          },
           "pins": [
             {
               "pin": "PA0",
@@ -1581,6 +1600,25 @@
         {
           "name": "COMP2",
           "address": 1476424192,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            },
+            "low_power": {
+              "wake_exti": 61
+            }
+          },
           "pins": [
             {
               "pin": "PA12",
@@ -1628,6 +1666,25 @@
         {
           "name": "COMP3",
           "address": 1476424704,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP34EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP34RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP34LPEN"
+            },
+            "low_power": {
+              "wake_exti": 62
+            }
+          },
           "pins": [
             {
               "pin": "PA0",
@@ -1675,6 +1732,25 @@
         {
           "name": "COMP4",
           "address": 1476425216,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP34EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP34RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP34LPEN"
+            },
+            "low_power": {
+              "wake_exti": 63
+            }
+          },
           "pins": [
             {
               "pin": "PB0",
@@ -1722,6 +1798,25 @@
         {
           "name": "COMP5",
           "address": 1476425728,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP56EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP56RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP56LPEN"
+            },
+            "low_power": {
+              "wake_exti": 68
+            }
+          },
           "pins": [
             {
               "pin": "PB0",
@@ -1769,6 +1864,25 @@
         {
           "name": "COMP6",
           "address": 1476426240,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP56EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP56RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP56LPEN"
+            },
+            "low_power": {
+              "wake_exti": 69
+            }
+          },
           "pins": [
             {
               "pin": "PA10",
@@ -1811,6 +1925,25 @@
         {
           "name": "COMP7",
           "address": 1476426752,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP78EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP78RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP78LPEN"
+            },
+            "low_power": {
+              "wake_exti": 70
+            }
+          },
           "pins": [
             {
               "pin": "PB12",
@@ -1858,6 +1991,25 @@
         {
           "name": "COMP8",
           "address": 1476427264,
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP78EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP78RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP78LPEN"
+            },
+            "low_power": {
+              "wake_exti": 71
+            }
+          },
           "pins": [
             {
               "pin": "PB12",
@@ -1952,7 +2104,7 @@
           "address": 1476545536,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -2433,7 +2585,7 @@
           "address": 1543507968,
           "registers": {
             "kind": "dbgmcu",
-            "version": "h7",
+            "version": "h7rs",
             "block": "DBGMCU"
           }
         },
@@ -2786,7 +2938,7 @@
           "address": 1073785856,
           "registers": {
             "kind": "fdcanram",
-            "version": "v2",
+            "version": "v1",
             "block": "FDCANRAM"
           }
         },
@@ -2795,7 +2947,7 @@
           "address": 1073785856,
           "registers": {
             "kind": "fdcanram",
-            "version": "v2",
+            "version": "v1",
             "block": "FDCANRAM"
           }
         },
@@ -2804,7 +2956,7 @@
           "address": 1073786704,
           "registers": {
             "kind": "fdcanram",
-            "version": "v2",
+            "version": "v1",
             "block": "FDCANRAM"
           }
         },
@@ -2813,7 +2965,7 @@
           "address": 1073787552,
           "registers": {
             "kind": "fdcanram",
-            "version": "v2",
+            "version": "v1",
             "block": "FDCANRAM"
           }
         },
@@ -2822,7 +2974,7 @@
           "address": 1375739904,
           "registers": {
             "kind": "flash",
-            "version": "v5_h7",
+            "version": "v5_h7p",
             "block": "FLASH"
           },
           "interrupts": [
@@ -3665,6 +3817,11 @@
         {
           "name": "HASH",
           "address": 1208091648,
+          "registers": {
+            "kind": "hash",
+            "version": "v3",
+            "block": "HASH"
+          },
           "rcc": {
             "bus_clock": "HCLK3",
             "kernel_clock": "HCLK3",
@@ -3794,7 +3951,7 @@
           "address": 1107320832,
           "registers": {
             "kind": "hrtim",
-            "version": "v1",
+            "version": "g5",
             "block": "HRTIM"
           },
           "rcc": {
@@ -4348,7 +4505,7 @@
           "address": 1107324928,
           "registers": {
             "kind": "hrtim",
-            "version": "v1",
+            "version": "g5",
             "block": "HRTIM"
           },
           "rcc": {
@@ -4984,7 +5141,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "I2C123SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "I2C1EN"
@@ -5095,7 +5255,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "I2C123SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "I2C2EN"
@@ -5226,7 +5389,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "I2C123SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "I2C3EN"
@@ -5492,6 +5658,11 @@
         {
           "name": "IWDG",
           "address": 1476413440,
+          "registers": {
+            "kind": "iwdg",
+            "version": "v3",
+            "block": "IWDG"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -5504,7 +5675,7 @@
           "address": 1073751040,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -5666,7 +5837,7 @@
           "address": 1476404224,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -5805,7 +5976,7 @@
           "address": 1476405248,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -5924,7 +6095,7 @@
           "address": 1476406272,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -5996,7 +6167,7 @@
           "address": 1476407296,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -6402,6 +6573,11 @@
         {
           "name": "RNG",
           "address": 1208090624,
+          "registers": {
+            "kind": "rng",
+            "version": "v4",
+            "block": "RNG"
+          },
           "rcc": {
             "bus_clock": "HCLK3",
             "kernel_clock": "HCLK3",
@@ -6654,7 +6830,7 @@
           "address": 1107308544,
           "registers": {
             "kind": "spi",
-            "version": "v4_i2s",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -6925,7 +7101,7 @@
           "address": 1073756160,
           "registers": {
             "kind": "spi",
-            "version": "v4_i2s",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -7183,7 +7359,7 @@
           "address": 1073757184,
           "registers": {
             "kind": "spi",
-            "version": "v4_i2s",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -7415,7 +7591,7 @@
           "address": 1107309568,
           "registers": {
             "kind": "spi",
-            "version": "v4_i2s",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -7547,7 +7723,7 @@
           "address": 1107316736,
           "registers": {
             "kind": "spi",
-            "version": "v4_i2s",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -7659,7 +7835,7 @@
           "address": 1476400128,
           "registers": {
             "kind": "spi",
-            "version": "v4_i2s",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -7775,7 +7951,7 @@
           "address": 1476396032,
           "registers": {
             "kind": "syscfg",
-            "version": "h7",
+            "version": "h7p",
             "block": "SYSCFG"
           },
           "rcc": {
@@ -7783,15 +7959,15 @@
             "kernel_clock": "PCLK4",
             "enable": {
               "register": "APB4ENR",
-              "field": "SBSEN"
+              "field": "SYSCFGEN"
             },
             "reset": {
               "register": "APB4RSTR",
-              "field": "SBSRST"
+              "field": "SYSCFGRST"
             },
             "stop_enable": {
               "register": "APB4LPENR",
-              "field": "SBSLPEN"
+              "field": "SYSCFGLPEN"
             },
             "low_power": {
               "modes": {
@@ -7850,7 +8026,7 @@
           "address": 1107296256,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_ADV"
           },
           "rcc": {
@@ -8235,6 +8411,11 @@
         {
           "name": "TIM10",
           "address": 1073754112,
+          "registers": {
+            "kind": "timer",
+            "version": "v2",
+            "block": "TIM_1CH"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1_TIM",
@@ -8310,6 +8491,11 @@
         {
           "name": "TIM11",
           "address": 1073755136,
+          "registers": {
+            "kind": "timer",
+            "version": "v2",
+            "block": "TIM_1CH"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1_TIM",
@@ -8378,7 +8564,7 @@
           "address": 1073747968,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH"
           },
           "rcc": {
@@ -8464,7 +8650,7 @@
           "address": 1073748992,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH"
           },
           "rcc": {
@@ -8539,7 +8725,7 @@
           "address": 1073750016,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH"
           },
           "rcc": {
@@ -8615,7 +8801,7 @@
           "address": 1107312640,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH_CMP"
           },
           "rcc": {
@@ -8794,7 +8980,7 @@
           "address": 1107313664,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -8928,7 +9114,7 @@
           "address": 1107314688,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -9053,7 +9239,7 @@
           "address": 1073741824,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -9271,7 +9457,7 @@
           "address": 1107298304,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_ADV"
           },
           "rcc": {
@@ -9573,6 +9759,11 @@
         {
           "name": "TIM3",
           "address": 1073742848,
+          "registers": {
+            "kind": "timer",
+            "version": "v2",
+            "block": "TIM_GP16"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1_TIM",
@@ -9769,6 +9960,11 @@
         {
           "name": "TIM4",
           "address": 1073743872,
+          "registers": {
+            "kind": "timer",
+            "version": "v2",
+            "block": "TIM_GP16"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1_TIM",
@@ -9969,7 +10165,7 @@
           "address": 1073744896,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -10174,7 +10370,7 @@
           "address": 1073745920,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -10243,7 +10439,7 @@
           "address": 1073746944,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -10312,7 +10508,7 @@
           "address": 1107297280,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_ADV"
           },
           "rcc": {
@@ -10668,7 +10864,7 @@
           "address": 1107315712,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH"
           },
           "rcc": {
@@ -10759,7 +10955,10 @@
           "address": 1073761280,
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "USART234578SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "UART4EN"
@@ -10906,7 +11105,10 @@
           "address": 1073762304,
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "USART234578SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "UART5EN"
@@ -11016,7 +11218,10 @@
           "address": 1073772544,
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "USART234578SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "UART7EN"
@@ -11133,7 +11338,10 @@
           "address": 1073773568,
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "USART234578SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "UART8EN"
@@ -11214,6 +11422,28 @@
         {
           "name": "UART9",
           "address": 1107302400,
+          "rcc": {
+            "bus_clock": "PCLK2",
+            "kernel_clock": {
+              "register": "CCIPR3",
+              "field": "USART16910SEL"
+            },
+            "enable": {
+              "register": "APB2ENR",
+              "field": "UART9EN"
+            },
+            "reset": {
+              "register": "APB2RSTR",
+              "field": "UART9RST"
+            },
+            "stop_enable": {
+              "register": "APB2LPENR",
+              "field": "UART9LPEN"
+            },
+            "low_power": {
+              "wake_exti": 42
+            }
+          },
           "pins": [
             {
               "pin": "PA8",
@@ -11299,6 +11529,11 @@
         {
           "name": "UCPD1",
           "address": 1073802240,
+          "registers": {
+            "kind": "ucpd",
+            "version": "h5",
+            "block": "UCPD"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1",
@@ -11672,7 +11907,10 @@
           "address": 1073759232,
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "USART234578SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "USART2EN"
@@ -11819,7 +12057,10 @@
           "address": 1073760256,
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CCIPR2",
+              "field": "USART234578SEL"
+            },
             "enable": {
               "register": "APB1ENR1",
               "field": "USART3EN"
@@ -12101,11 +12342,32 @@
             "kind": "vrefbuf",
             "version": "v2a1",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {
           "name": "WWDG",
           "address": 1073753088,
+          "registers": {
+            "kind": "wwdg",
+            "version": "v2",
+            "block": "WWDG"
+          },
           "rcc": {
             "bus_clock": "PCLK1",
             "kernel_clock": "PCLK1",

@@ -90,10 +90,11 @@ impl Sdmmc {
     pub const fn fifocnt(self) -> crate::common::Reg<regs::Fifocnt, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "data FIFO register"]
+    #[doc = "data FIFO register (32 entries on sequential addresses)"]
     #[inline(always)]
-    pub const fn fifor(self) -> crate::common::Reg<regs::Fifor, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
+    pub const fn fifor(self, n: usize) -> crate::common::Reg<regs::Fifor, crate::common::RW> {
+        assert!(n < 32usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 4usize) as _) }
     }
 }
 pub mod regs {
@@ -189,14 +190,14 @@ pub mod regs {
         #[doc = "Wide bus mode enable bit"]
         #[must_use]
         #[inline(always)]
-        pub const fn widbus(&self) -> u8 {
+        pub const fn widbus(&self) -> super::vals::Widbus {
             let val = (self.0 >> 11usize) & 0x03;
-            val as u8
+            super::vals::Widbus::from_bits(val as u8)
         }
         #[doc = "Wide bus mode enable bit"]
         #[inline(always)]
-        pub const fn set_widbus(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 11usize)) | (((val as u32) & 0x03) << 11usize);
+        pub const fn set_widbus(&mut self, val: super::vals::Widbus) {
+            self.0 = (self.0 & !(0x03 << 11usize)) | (((val.to_bits() as u32) & 0x03) << 11usize);
         }
         #[doc = "SDIO_CK dephasing selection bit"]
         #[must_use]
@@ -248,7 +249,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Clkcr {{ clkdiv: {=u8:?}, clken: {=bool:?}, pwrsav: {=bool:?}, bypass: {=bool:?}, widbus: {=u8:?}, negedge: {=bool:?}, hwfc_en: {=bool:?} }}",
+                "Clkcr {{ clkdiv: {=u8:?}, clken: {=bool:?}, pwrsav: {=bool:?}, bypass: {=bool:?}, widbus: {:?}, negedge: {=bool:?}, hwfc_en: {=bool:?} }}",
                 self.clkdiv(),
                 self.clken(),
                 self.pwrsav(),
@@ -279,14 +280,14 @@ pub mod regs {
         #[doc = "Wait for response bits"]
         #[must_use]
         #[inline(always)]
-        pub const fn waitresp(&self) -> u8 {
+        pub const fn waitresp(&self) -> super::vals::Waitresp {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::Waitresp::from_bits(val as u8)
         }
         #[doc = "Wait for response bits"]
         #[inline(always)]
-        pub const fn set_waitresp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_waitresp(&mut self, val: super::vals::Waitresp) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
         #[doc = "CPSM waits for interrupt request"]
         #[must_use]
@@ -327,14 +328,50 @@ pub mod regs {
         #[doc = "SD I/O suspend command"]
         #[must_use]
         #[inline(always)]
-        pub const fn sdio_suspend(&self) -> bool {
+        pub const fn sdiosuspend(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "SD I/O suspend command"]
         #[inline(always)]
-        pub const fn set_sdio_suspend(&mut self, val: bool) {
+        pub const fn set_sdiosuspend(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        }
+        #[doc = "Enable CMD completion (CE-ATA) (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn encmdcompl(&self) -> bool {
+            let val = (self.0 >> 12usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Enable CMD completion (CE-ATA) (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[inline(always)]
+        pub const fn set_encmdcompl(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        }
+        #[doc = "not interrupt enable (CE-ATA) (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn nien(&self) -> bool {
+            let val = (self.0 >> 13usize) & 0x01;
+            val != 0
+        }
+        #[doc = "not interrupt enable (CE-ATA) (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[inline(always)]
+        pub const fn set_nien(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+        }
+        #[doc = "CE-ATA command, CPSM transfers CMD61 (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn atacmd(&self) -> bool {
+            let val = (self.0 >> 14usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CE-ATA command, CPSM transfers CMD61 (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[inline(always)]
+        pub const fn set_atacmd(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
     }
     impl Default for Cmdr {
@@ -352,7 +389,10 @@ pub mod regs {
                 .field("waitint", &self.waitint())
                 .field("waitpend", &self.waitpend())
                 .field("cpsmen", &self.cpsmen())
-                .field("sdio_suspend", &self.sdio_suspend())
+                .field("sdiosuspend", &self.sdiosuspend())
+                .field("encmdcompl", &self.encmdcompl())
+                .field("nien", &self.nien())
+                .field("atacmd", &self.atacmd())
                 .finish()
         }
     }
@@ -361,13 +401,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cmdr {{ cmdindex: {=u8:?}, waitresp: {=u8:?}, waitint: {=bool:?}, waitpend: {=bool:?}, cpsmen: {=bool:?}, sdio_suspend: {=bool:?} }}",
+                "Cmdr {{ cmdindex: {=u8:?}, waitresp: {:?}, waitint: {=bool:?}, waitpend: {=bool:?}, cpsmen: {=bool:?}, sdiosuspend: {=bool:?}, encmdcompl: {=bool:?}, nien: {=bool:?}, atacmd: {=bool:?} }}",
                 self.cmdindex(),
                 self.waitresp(),
                 self.waitint(),
                 self.waitpend(),
                 self.cpsmen(),
-                self.sdio_suspend()
+                self.sdiosuspend(),
+                self.encmdcompl(),
+                self.nien(),
+                self.atacmd()
             )
         }
     }
@@ -412,14 +455,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dctrl(pub u32);
     impl Dctrl {
-        #[doc = "DTEN"]
+        #[doc = "Data transfer enabled bit"]
         #[must_use]
         #[inline(always)]
         pub const fn dten(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "DTEN"]
+        #[doc = "Data transfer enabled bit"]
         #[inline(always)]
         pub const fn set_dten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -436,14 +479,14 @@ pub mod regs {
         pub const fn set_dtdir(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Data transfer mode selection 1: Stream or SDIO multibyte data transfer"]
+        #[doc = "Data transfer mode selection (0: block data transfer, 1: stream or SDIO multibyte data transfer)"]
         #[must_use]
         #[inline(always)]
         pub const fn dtmode(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Data transfer mode selection 1: Stream or SDIO multibyte data transfer"]
+        #[doc = "Data transfer mode selection (0: block data transfer, 1: stream or SDIO multibyte data transfer)"]
         #[inline(always)]
         pub const fn set_dtmode(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -460,14 +503,14 @@ pub mod regs {
         pub const fn set_dmaen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Data block size"]
+        #[doc = "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved)"]
         #[must_use]
         #[inline(always)]
         pub const fn dblocksize(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "Data block size"]
+        #[doc = "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved)"]
         #[inline(always)]
         pub const fn set_dblocksize(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
@@ -677,13 +720,13 @@ pub mod regs {
         #[doc = "Receive and transmit FIFO data"]
         #[must_use]
         #[inline(always)]
-        pub const fn fifo_data(&self) -> u32 {
+        pub const fn fifodata(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
         #[doc = "Receive and transmit FIFO data"]
         #[inline(always)]
-        pub const fn set_fifo_data(&mut self, val: u32) {
+        pub const fn set_fifodata(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
@@ -696,13 +739,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Fifor {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Fifor").field("fifo_data", &self.fifo_data()).finish()
+            f.debug_struct("Fifor").field("fifodata", &self.fifodata()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Fifor {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Fifor {{ fifo_data: {=u32:?} }}", self.fifo_data())
+            defmt::write!(f, "Fifor {{ fifodata: {=u32:?} }}", self.fifodata())
         }
     }
     #[doc = "interrupt clear register"]
@@ -818,14 +861,14 @@ pub mod regs {
         pub const fn set_dataendc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "STBITERR flag clear bit"]
+        #[doc = "STBITERR flag clear bit (not present on STM32F412/F413/F446/F469/F479/F7/L4)"]
         #[must_use]
         #[inline(always)]
         pub const fn stbiterrc(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "STBITERR flag clear bit"]
+        #[doc = "STBITERR flag clear bit (not present on STM32F412/F413/F446/F469/F479/F7/L4)"]
         #[inline(always)]
         pub const fn set_stbiterrc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
@@ -854,6 +897,18 @@ pub mod regs {
         pub const fn set_sdioitc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
+        #[doc = "CEATAEND flag clear bit (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ceataendc(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CEATAEND flag clear bit (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[inline(always)]
+        pub const fn set_ceataendc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
     }
     impl Default for Icr {
         #[inline(always)]
@@ -877,6 +932,7 @@ pub mod regs {
                 .field("stbiterrc", &self.stbiterrc())
                 .field("dbckendc", &self.dbckendc())
                 .field("sdioitc", &self.sdioitc())
+                .field("ceataendc", &self.ceataendc())
                 .finish()
         }
     }
@@ -885,7 +941,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icr {{ ccrcfailc: {=bool:?}, dcrcfailc: {=bool:?}, ctimeoutc: {=bool:?}, dtimeoutc: {=bool:?}, txunderrc: {=bool:?}, rxoverrc: {=bool:?}, cmdrendc: {=bool:?}, cmdsentc: {=bool:?}, dataendc: {=bool:?}, stbiterrc: {=bool:?}, dbckendc: {=bool:?}, sdioitc: {=bool:?} }}",
+                "Icr {{ ccrcfailc: {=bool:?}, dcrcfailc: {=bool:?}, ctimeoutc: {=bool:?}, dtimeoutc: {=bool:?}, txunderrc: {=bool:?}, rxoverrc: {=bool:?}, cmdrendc: {=bool:?}, cmdsentc: {=bool:?}, dataendc: {=bool:?}, stbiterrc: {=bool:?}, dbckendc: {=bool:?}, sdioitc: {=bool:?}, ceataendc: {=bool:?} }}",
                 self.ccrcfailc(),
                 self.dcrcfailc(),
                 self.ctimeoutc(),
@@ -897,7 +953,8 @@ pub mod regs {
                 self.dataendc(),
                 self.stbiterrc(),
                 self.dbckendc(),
-                self.sdioitc()
+                self.sdioitc(),
+                self.ceataendc()
             )
         }
     }
@@ -1014,14 +1071,14 @@ pub mod regs {
         pub const fn set_dataendie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "STBITERR interrupt enable"]
+        #[doc = "STBITERR interrupt enable (not present on STM32F412/F413/F446/F469/F479/F7/L4)"]
         #[must_use]
         #[inline(always)]
         pub const fn stbiterre(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "STBITERR interrupt enable"]
+        #[doc = "STBITERR interrupt enable (not present on STM32F412/F413/F446/F469/F479/F7/L4)"]
         #[inline(always)]
         pub const fn set_stbiterre(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
@@ -1182,6 +1239,18 @@ pub mod regs {
         pub const fn set_sdioitie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
+        #[doc = "CE-ATA command completion signal received interrupt enable (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ceataendie(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CE-ATA command completion signal received interrupt enable (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[inline(always)]
+        pub const fn set_ceataendie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
     }
     impl Default for Maskr {
         #[inline(always)]
@@ -1216,6 +1285,7 @@ pub mod regs {
                 .field("txdavlie", &self.txdavlie())
                 .field("rxdavlie", &self.rxdavlie())
                 .field("sdioitie", &self.sdioitie())
+                .field("ceataendie", &self.ceataendie())
                 .finish()
         }
     }
@@ -1224,7 +1294,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Maskr {{ ccrcfailie: {=bool:?}, dcrcfailie: {=bool:?}, ctimeoutie: {=bool:?}, dtimeoutie: {=bool:?}, txunderrie: {=bool:?}, rxoverrie: {=bool:?}, cmdrendie: {=bool:?}, cmdsentie: {=bool:?}, dataendie: {=bool:?}, stbiterre: {=bool:?}, dbckendie: {=bool:?}, cmdactie: {=bool:?}, txactie: {=bool:?}, rxactie: {=bool:?}, txfifoheie: {=bool:?}, rxfifohfie: {=bool:?}, txfifofie: {=bool:?}, rxfifofie: {=bool:?}, txfifoeie: {=bool:?}, rxfifoeie: {=bool:?}, txdavlie: {=bool:?}, rxdavlie: {=bool:?}, sdioitie: {=bool:?} }}",
+                "Maskr {{ ccrcfailie: {=bool:?}, dcrcfailie: {=bool:?}, ctimeoutie: {=bool:?}, dtimeoutie: {=bool:?}, txunderrie: {=bool:?}, rxoverrie: {=bool:?}, cmdrendie: {=bool:?}, cmdsentie: {=bool:?}, dataendie: {=bool:?}, stbiterre: {=bool:?}, dbckendie: {=bool:?}, cmdactie: {=bool:?}, txactie: {=bool:?}, rxactie: {=bool:?}, txfifoheie: {=bool:?}, rxfifohfie: {=bool:?}, txfifofie: {=bool:?}, rxfifofie: {=bool:?}, txfifoeie: {=bool:?}, rxfifoeie: {=bool:?}, txdavlie: {=bool:?}, rxdavlie: {=bool:?}, sdioitie: {=bool:?}, ceataendie: {=bool:?} }}",
                 self.ccrcfailie(),
                 self.dcrcfailie(),
                 self.ctimeoutie(),
@@ -1247,7 +1317,8 @@ pub mod regs {
                 self.rxfifoeie(),
                 self.txdavlie(),
                 self.rxdavlie(),
-                self.sdioitie()
+                self.sdioitie(),
+                self.ceataendie()
             )
         }
     }
@@ -1256,17 +1327,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Power(pub u32);
     impl Power {
-        #[doc = "PWRCTRL"]
+        #[doc = "Power supply control bits"]
         #[must_use]
         #[inline(always)]
-        pub const fn pwrctrl(&self) -> u8 {
+        pub const fn pwrctrl(&self) -> super::vals::Pwrctrl {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Pwrctrl::from_bits(val as u8)
         }
-        #[doc = "PWRCTRL"]
+        #[doc = "Power supply control bits"]
         #[inline(always)]
-        pub const fn set_pwrctrl(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_pwrctrl(&mut self, val: super::vals::Pwrctrl) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
     }
     impl Default for Power {
@@ -1284,7 +1355,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Power {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Power {{ pwrctrl: {=u8:?} }}", self.pwrctrl())
+            defmt::write!(f, "Power {{ pwrctrl: {:?} }}", self.pwrctrl())
         }
     }
     #[doc = "response 1..4 register"]
@@ -1292,14 +1363,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct ResPxR(pub u32);
     impl ResPxR {
-        #[doc = "see Table 132"]
+        #[doc = "Card status (part of the received response)"]
         #[must_use]
         #[inline(always)]
         pub const fn cardstatus(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "see Table 132"]
+        #[doc = "Card status (part of the received response)"]
         #[inline(always)]
         pub const fn set_cardstatus(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -1474,14 +1545,14 @@ pub mod regs {
         pub const fn set_dataend(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Start bit not detected on all data signals in wide bus mode"]
+        #[doc = "Start bit not detected on all data signals in wide bus mode (not present on STM32F412/F413/F446/F469/F479/F7/L4)"]
         #[must_use]
         #[inline(always)]
         pub const fn stbiterr(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Start bit not detected on all data signals in wide bus mode"]
+        #[doc = "Start bit not detected on all data signals in wide bus mode (not present on STM32F412/F413/F446/F469/F479/F7/L4)"]
         #[inline(always)]
         pub const fn set_stbiterr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
@@ -1642,6 +1713,18 @@ pub mod regs {
         pub const fn set_sdioit(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
+        #[doc = "CE-ATA command completion signal received for CMD61 (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ceataend(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CE-ATA command completion signal received for CMD61 (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)"]
+        #[inline(always)]
+        pub const fn set_ceataend(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
     }
     impl Default for Star {
         #[inline(always)]
@@ -1676,6 +1759,7 @@ pub mod regs {
                 .field("txdavl", &self.txdavl())
                 .field("rxdavl", &self.rxdavl())
                 .field("sdioit", &self.sdioit())
+                .field("ceataend", &self.ceataend())
                 .finish()
         }
     }
@@ -1684,7 +1768,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Star {{ ccrcfail: {=bool:?}, dcrcfail: {=bool:?}, ctimeout: {=bool:?}, dtimeout: {=bool:?}, txunderr: {=bool:?}, rxoverr: {=bool:?}, cmdrend: {=bool:?}, cmdsent: {=bool:?}, dataend: {=bool:?}, stbiterr: {=bool:?}, dbckend: {=bool:?}, cmdact: {=bool:?}, txact: {=bool:?}, rxact: {=bool:?}, txfifohe: {=bool:?}, rxfifohf: {=bool:?}, txfifof: {=bool:?}, rxfifof: {=bool:?}, txfifoe: {=bool:?}, rxfifoe: {=bool:?}, txdavl: {=bool:?}, rxdavl: {=bool:?}, sdioit: {=bool:?} }}",
+                "Star {{ ccrcfail: {=bool:?}, dcrcfail: {=bool:?}, ctimeout: {=bool:?}, dtimeout: {=bool:?}, txunderr: {=bool:?}, rxoverr: {=bool:?}, cmdrend: {=bool:?}, cmdsent: {=bool:?}, dataend: {=bool:?}, stbiterr: {=bool:?}, dbckend: {=bool:?}, cmdact: {=bool:?}, txact: {=bool:?}, rxact: {=bool:?}, txfifohe: {=bool:?}, rxfifohf: {=bool:?}, txfifof: {=bool:?}, rxfifof: {=bool:?}, txfifoe: {=bool:?}, rxfifoe: {=bool:?}, txdavl: {=bool:?}, rxdavl: {=bool:?}, sdioit: {=bool:?}, ceataend: {=bool:?} }}",
                 self.ccrcfail(),
                 self.dcrcfail(),
                 self.ctimeout(),
@@ -1707,8 +1791,117 @@ pub mod regs {
                 self.rxfifoe(),
                 self.txdavl(),
                 self.rxdavl(),
-                self.sdioit()
+                self.sdioit(),
+                self.ceataend()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pwrctrl {
+        #[doc = "Power-off, the clock to card is stopped"]
+        PowerOff = 0x0,
+        _RESERVED_1 = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Power-on, the card is clocked"]
+        PowerOn = 0x03,
+    }
+    impl Pwrctrl {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pwrctrl {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pwrctrl {
+        #[inline(always)]
+        fn from(val: u8) -> Pwrctrl {
+            Pwrctrl::from_bits(val)
+        }
+    }
+    impl From<Pwrctrl> for u8 {
+        #[inline(always)]
+        fn from(val: Pwrctrl) -> u8 {
+            Pwrctrl::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Waitresp {
+        #[doc = "No response, expect CMDSENT flag"]
+        NoResponse = 0x0,
+        #[doc = "Short response, expect CMDREND or CCRCFAIL flag"]
+        ShortResponse = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Long response, expect CMDREND or CCRCFAIL flag"]
+        LongResponse = 0x03,
+    }
+    impl Waitresp {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Waitresp {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Waitresp {
+        #[inline(always)]
+        fn from(val: u8) -> Waitresp {
+            Waitresp::from_bits(val)
+        }
+    }
+    impl From<Waitresp> for u8 {
+        #[inline(always)]
+        fn from(val: Waitresp) -> u8 {
+            Waitresp::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Widbus {
+        #[doc = "Default bus mode, D0 used"]
+        BusWidth1 = 0x0,
+        #[doc = "4-wide bus mode, D\\[3:0\\]
+used"]
+        BusWidth4 = 0x01,
+        #[doc = "8-wide bus mode, D\\[7:0\\]
+used"]
+        BusWidth8 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Widbus {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Widbus {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Widbus {
+        #[inline(always)]
+        fn from(val: u8) -> Widbus {
+            Widbus::from_bits(val)
+        }
+    }
+    impl From<Widbus> for u8 {
+        #[inline(always)]
+        fn from(val: Widbus) -> u8 {
+            Widbus::to_bits(val)
         }
     }
 }

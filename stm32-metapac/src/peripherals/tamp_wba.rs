@@ -46,12 +46,12 @@ impl Tamp {
     }
     #[doc = "TAMP active tamper seed register."]
     #[inline(always)]
-    pub const fn atseedr(self) -> crate::common::Reg<regs::Atseedr, crate::common::RW> {
+    pub const fn atseedr(self) -> crate::common::Reg<regs::Atseedr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "TAMP active tamper output register."]
     #[inline(always)]
-    pub const fn ator(self) -> crate::common::Reg<regs::Ator, crate::common::RW> {
+    pub const fn ator(self) -> crate::common::Reg<regs::Ator, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "TAMP active tamper control register 2."]
@@ -76,27 +76,27 @@ impl Tamp {
     }
     #[doc = "TAMP status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[doc = "TAMP nonsecure masked interrupt status register."]
     #[inline(always)]
-    pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::RW> {
+    pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
     #[doc = "TAMP secure masked interrupt status register."]
     #[inline(always)]
-    pub const fn smisr(self) -> crate::common::Reg<regs::Smisr, crate::common::RW> {
+    pub const fn smisr(self) -> crate::common::Reg<regs::Smisr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
     }
     #[doc = "TAMP status clear register."]
     #[inline(always)]
-    pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::RW> {
+    pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
     #[doc = "TAMP monotonic counter 1 register."]
     #[inline(always)]
-    pub const fn countr(self) -> crate::common::Reg<regs::Count1r, crate::common::RW> {
+    pub const fn countr(self) -> crate::common::Reg<regs::Countr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
     #[doc = "TAMP resources protection configuration register."]
@@ -104,7 +104,7 @@ impl Tamp {
     pub const fn rpcfgr(self) -> crate::common::Reg<regs::Rpcfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
-    #[doc = "TAMP backup X register"]
+    #[doc = "TAMP backup X register."]
     #[inline(always)]
     pub const fn bkpr(self, n: usize) -> crate::common::Reg<regs::Bkpr, crate::common::RW> {
         assert!(n < 32usize);
@@ -117,7 +117,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Atcr1(pub u32);
     impl Atcr1 {
-        #[doc = "Tamper X active mode"]
+        #[doc = "Tamper X active mode. 0: passive, 1: active."]
         #[must_use]
         #[inline(always)]
         pub const fn tampam(&self, n: usize) -> bool {
@@ -126,14 +126,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Tamper X active mode"]
+        #[doc = "Tamper X active mode. 0: passive, 1: active."]
         #[inline(always)]
         pub const fn set_tampam(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Active tamper shared output X selection. The selected output must be available in the package pinout"]
+        #[doc = "Active tamper shared output X selection (0: TAMP_OUT1 ... 3: TAMP_OUT4). The selected output must be available in the package pinout."]
         #[must_use]
         #[inline(always)]
         pub const fn atosel(&self, n: usize) -> u8 {
@@ -142,57 +142,59 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "Active tamper shared output X selection. The selected output must be available in the package pinout"]
+        #[doc = "Active tamper shared output X selection (0: TAMP_OUT1 ... 3: TAMP_OUT4). The selected output must be available in the package pinout."]
         #[inline(always)]
         pub const fn set_atosel(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
             let offs = 8usize + n * 2usize;
             self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "Active tamper RTC asynchronous prescaler clock selection."]
+        #[doc = "Active tamper RTC asynchronous prescaler clock selection. These bits select the RTC asynchronous prescaler stage output. The selected clock is CK_ATPRE. ATCKSEL\\[3\\]
+is reserved, read only and tied to 0 when the active tamper prescaler extension is not implemented. These bits can be written only when all active tampers are disabled."]
         #[must_use]
         #[inline(always)]
         pub const fn atcksel(&self) -> super::vals::Atcksel {
-            let val = (self.0 >> 16usize) & 0x07;
+            let val = (self.0 >> 16usize) & 0x0f;
             super::vals::Atcksel::from_bits(val as u8)
         }
-        #[doc = "Active tamper RTC asynchronous prescaler clock selection."]
+        #[doc = "Active tamper RTC asynchronous prescaler clock selection. These bits select the RTC asynchronous prescaler stage output. The selected clock is CK_ATPRE. ATCKSEL\\[3\\]
+is reserved, read only and tied to 0 when the active tamper prescaler extension is not implemented. These bits can be written only when all active tampers are disabled."]
         #[inline(always)]
         pub const fn set_atcksel(&mut self, val: super::vals::Atcksel) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
+            self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
         }
-        #[doc = "Active tamper output change period."]
+        #[doc = "Active tamper output change period. The tamper output is changed every CK_ATPER = (2^ATPER x CK_ATPRE) cycles."]
         #[must_use]
         #[inline(always)]
         pub const fn atper(&self) -> u8 {
             let val = (self.0 >> 24usize) & 0x07;
             val as u8
         }
-        #[doc = "Active tamper output change period."]
+        #[doc = "Active tamper output change period. The tamper output is changed every CK_ATPER = (2^ATPER x CK_ATPRE) cycles."]
         #[inline(always)]
         pub const fn set_atper(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val as u32) & 0x07) << 24usize);
         }
-        #[doc = "Active tamper output sharing."]
+        #[doc = "Active tamper output sharing. 0: each active tamper input TAMP_INx is compared with its dedicated output TAMP_OUTx. 1: each active tamper input TAMP_INx is compared with TAMPOUTSELx defined by the ATOSELx bits."]
         #[must_use]
         #[inline(always)]
         pub const fn atoshare(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Active tamper output sharing."]
+        #[doc = "Active tamper output sharing. 0: each active tamper input TAMP_INx is compared with its dedicated output TAMP_OUTx. 1: each active tamper input TAMP_INx is compared with TAMPOUTSELx defined by the ATOSELx bits."]
         #[inline(always)]
         pub const fn set_atoshare(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Active tamper filter enable."]
+        #[doc = "Active tamper filter enable. When set, a tamper event is detected when 2 comparison mismatches occur out of 4 consecutive samples."]
         #[must_use]
         #[inline(always)]
         pub const fn flten(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Active tamper filter enable."]
+        #[doc = "Active tamper filter enable. When set, a tamper event is detected when 2 comparison mismatches occur out of 4 consecutive samples."]
         #[inline(always)]
         pub const fn set_flten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -248,13 +250,13 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP active tamper control register 2"]
+    #[doc = "TAMP active tamper control register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Atcr2(pub u32);
     impl Atcr2 {
-        #[doc = "Active tamper shared output X selection. The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1\\[1:0\\]
-in the ATCR1, and so can also be read or. written through ATCR1."]
+        #[doc = "Active tamper shared output X selection (0: TAMP_OUT1 ... 7: TAMP_OUT8). The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1\\[1:0\\]
+in ATCR1, and so can also be read or written through ATCR1."]
         #[must_use]
         #[inline(always)]
         pub const fn atosel(&self, n: usize) -> u8 {
@@ -263,8 +265,8 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "Active tamper shared output X selection. The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1\\[1:0\\]
-in the ATCR1, and so can also be read or. written through ATCR1."]
+        #[doc = "Active tamper shared output X selection (0: TAMP_OUT1 ... 7: TAMP_OUT8). The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1\\[1:0\\]
+in ATCR1, and so can also be read or written through ATCR1."]
         #[inline(always)]
         pub const fn set_atosel(&mut self, n: usize, val: u8) {
             assert!(n < 6usize);
@@ -381,14 +383,14 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Atseedr(pub u32);
     impl Atseedr {
-        #[doc = "Pseudo-random generator seed value."]
+        #[doc = "Pseudo-random generator seed value. This register must be written four times with 32-bit values to provide the 128-bit seed to the PRNG. Writing to this register automatically sends the seed value to the PRNG."]
         #[must_use]
         #[inline(always)]
         pub const fn seed(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Pseudo-random generator seed value."]
+        #[doc = "Pseudo-random generator seed value. This register must be written four times with 32-bit values to provide the 128-bit seed to the PRNG. Writing to this register automatically sends the seed value to the PRNG."]
         #[inline(always)]
         pub const fn set_seed(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -412,19 +414,19 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
             defmt::write!(f, "Atseedr {{ seed: {=u32:?} }}", self.seed())
         }
     }
-    #[doc = "TAMP backup register"]
+    #[doc = "TAMP backup X register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bkpr(pub u32);
     impl Bkpr {
-        #[doc = "The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set. This register is also reset when the readout protection (RDP) is disabled."]
+        #[doc = "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set."]
         #[must_use]
         #[inline(always)]
         pub const fn bkp(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set. This register is also reset when the readout protection (RDP) is disabled."]
+        #[doc = "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set."]
         #[inline(always)]
         pub const fn set_bkp(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -451,37 +453,37 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[doc = "TAMP monotonic counter 1 register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Count1r(pub u32);
-    impl Count1r {
-        #[doc = "This register is read-only only and is incremented by one when a write access is done to this register."]
+    pub struct Countr(pub u32);
+    impl Countr {
+        #[doc = "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value."]
         #[must_use]
         #[inline(always)]
         pub const fn count(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "This register is read-only only and is incremented by one when a write access is done to this register."]
+        #[doc = "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value."]
         #[inline(always)]
         pub const fn set_count(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for Count1r {
+    impl Default for Countr {
         #[inline(always)]
-        fn default() -> Count1r {
-            Count1r(0)
+        fn default() -> Countr {
+            Countr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Count1r {
+    impl core::fmt::Debug for Countr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Count1r").field("count", &self.count()).finish()
+            f.debug_struct("Countr").field("count", &self.count()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Count1r {
+    impl defmt::Format for Countr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Count1r {{ count: {=u32:?} }}", self.count())
+            defmt::write!(f, "Countr {{ count: {=u32:?} }}", self.count())
         }
     }
     #[doc = "TAMP control register 1."]
@@ -489,7 +491,7 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr1(pub u32);
     impl Cr1 {
-        #[doc = "Tamper detection on INx enable"]
+        #[doc = "Tamper detection on TAMP_INx enable. TAMP5/TAMP6 are not available on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn tampe(&self, n: usize) -> bool {
@@ -498,7 +500,7 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Tamper detection on INx enable"]
+        #[doc = "Tamper detection on TAMP_INx enable. TAMP5/TAMP6 are not available on STM32WBA2."]
         #[inline(always)]
         pub const fn set_tampe(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -587,7 +589,7 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr2(pub u32);
     impl Cr2 {
-        #[doc = "Tamper 1 potential mode."]
+        #[doc = "Tamper X potential mode."]
         #[must_use]
         #[inline(always)]
         pub const fn tamppom(&self, n: usize) -> bool {
@@ -596,14 +598,14 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Tamper 1 potential mode."]
+        #[doc = "Tamper X potential mode."]
         #[inline(always)]
         pub const fn set_tamppom(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPXMSK is set."]
+        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set."]
         #[must_use]
         #[inline(always)]
         pub const fn tampmsk(&self, n: usize) -> bool {
@@ -612,33 +614,33 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPXMSK is set."]
+        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set."]
         #[inline(always)]
         pub const fn set_tampmsk(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 16usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Backup registers and device secretsless thansup (1)less than/sup access blocked."]
+        #[doc = "Backup registers and device secrets access blocked."]
         #[must_use]
         #[inline(always)]
         pub const fn bkblock(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Backup registers and device secretsless thansup (1)less than/sup access blocked."]
+        #[doc = "Backup registers and device secrets access blocked."]
         #[inline(always)]
         pub const fn set_bkblock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Backup registers and device secretsless thansup (1)less than/sup erase."]
+        #[doc = "Backup registers and device secrets erase. Writing 1 to this bit resets the backup registers and device secrets. Writing 0 has no effect. This bit is always read as 0."]
         #[must_use]
         #[inline(always)]
         pub const fn bkerase(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Backup registers and device secretsless thansup (1)less than/sup erase."]
+        #[doc = "Backup registers and device secrets erase. Writing 1 to this bit resets the backup registers and device secrets. Writing 0 has no effect. This bit is always read as 0."]
         #[inline(always)]
         pub const fn set_bkerase(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
@@ -791,50 +793,50 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fltcr(pub u32);
     impl Fltcr {
-        #[doc = "Tamper sampling frequency."]
+        #[doc = "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled."]
         #[must_use]
         #[inline(always)]
         pub const fn tampfreq(&self) -> super::vals::Tampfreq {
             let val = (self.0 >> 0usize) & 0x07;
             super::vals::Tampfreq::from_bits(val as u8)
         }
-        #[doc = "Tamper sampling frequency."]
+        #[doc = "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled."]
         #[inline(always)]
         pub const fn set_tampfreq(&mut self, val: super::vals::Tampfreq) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "INx filter count."]
+        #[doc = "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs."]
         #[must_use]
         #[inline(always)]
         pub const fn tampflt(&self) -> super::vals::Tampflt {
             let val = (self.0 >> 3usize) & 0x03;
             super::vals::Tampflt::from_bits(val as u8)
         }
-        #[doc = "INx filter count."]
+        #[doc = "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs."]
         #[inline(always)]
         pub const fn set_tampflt(&mut self, val: super::vals::Tampflt) {
             self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
-        #[doc = "INx precharge duration."]
+        #[doc = "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs."]
         #[must_use]
         #[inline(always)]
         pub const fn tampprch(&self) -> super::vals::Tampprch {
             let val = (self.0 >> 5usize) & 0x03;
             super::vals::Tampprch::from_bits(val as u8)
         }
-        #[doc = "INx precharge duration."]
+        #[doc = "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs."]
         #[inline(always)]
         pub const fn set_tampprch(&mut self, val: super::vals::Tampprch) {
             self.0 = (self.0 & !(0x03 << 5usize)) | (((val.to_bits() as u32) & 0x03) << 5usize);
         }
-        #[doc = "INx pull-up disable."]
+        #[doc = "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins."]
         #[must_use]
         #[inline(always)]
         pub const fn tamppudis(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "INx pull-up disable."]
+        #[doc = "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins."]
         #[inline(always)]
         pub const fn set_tamppudis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
@@ -875,7 +877,7 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier(pub u32);
     impl Ier {
-        #[doc = "Tamper X interrupt enable"]
+        #[doc = "Tamper X interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn tampie(&self, n: usize) -> bool {
@@ -884,7 +886,7 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Tamper X interrupt enable"]
+        #[doc = "Tamper X interrupt enable."]
         #[inline(always)]
         pub const fn set_tampie(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -1107,14 +1109,14 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
         pub const fn set_bkpwpriv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Tamper privilege protection (excluding backup registers)."]
+        #[doc = "Tamper privilege protection (excluding monotonic counters and backup registers)."]
         #[must_use]
         #[inline(always)]
         pub const fn tamppriv(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Tamper privilege protection (excluding backup registers)."]
+        #[doc = "Tamper privilege protection (excluding monotonic counters and backup registers)."]
         #[inline(always)]
         pub const fn set_tamppriv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1155,21 +1157,65 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rpcfgr(pub u32);
     impl Rpcfgr {
-        #[doc = "Configurable resource X protection."]
+        #[doc = "Configurable resource 1 protection."]
         #[must_use]
         #[inline(always)]
-        pub const fn rpcfg(&self, n: usize) -> bool {
-            assert!(n < 5usize);
-            let offs = 1usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn rpcfg1(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Configurable resource X protection."]
+        #[doc = "Configurable resource 1 protection."]
         #[inline(always)]
-        pub const fn set_rpcfg(&mut self, n: usize, val: bool) {
-            assert!(n < 5usize);
-            let offs = 1usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_rpcfg1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Configurable resource 2 protection. Not available on STM32WBA2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rpcfg2(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Configurable resource 2 protection. Not available on STM32WBA2."]
+        #[inline(always)]
+        pub const fn set_rpcfg2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "Configurable resource 3 protection."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rpcfg3(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Configurable resource 3 protection."]
+        #[inline(always)]
+        pub const fn set_rpcfg3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Configurable resource 4 protection."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rpcfg4(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Configurable resource 4 protection."]
+        #[inline(always)]
+        pub const fn set_rpcfg4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Configurable resource 5 protection."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rpcfg5(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Configurable resource 5 protection."]
+        #[inline(always)]
+        pub const fn set_rpcfg5(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
     }
     impl Default for Rpcfgr {
@@ -1182,11 +1228,11 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     impl core::fmt::Debug for Rpcfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Rpcfgr")
-                .field("rpcfg[0]", &self.rpcfg(0usize))
-                .field("rpcfg[1]", &self.rpcfg(1usize))
-                .field("rpcfg[2]", &self.rpcfg(2usize))
-                .field("rpcfg[3]", &self.rpcfg(3usize))
-                .field("rpcfg[4]", &self.rpcfg(4usize))
+                .field("rpcfg1", &self.rpcfg1())
+                .field("rpcfg2", &self.rpcfg2())
+                .field("rpcfg3", &self.rpcfg3())
+                .field("rpcfg4", &self.rpcfg4())
+                .field("rpcfg5", &self.rpcfg5())
                 .finish()
         }
     }
@@ -1195,12 +1241,12 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Rpcfgr {{ rpcfg[0]: {=bool:?}, rpcfg[1]: {=bool:?}, rpcfg[2]: {=bool:?}, rpcfg[3]: {=bool:?}, rpcfg[4]: {=bool:?} }}",
-                self.rpcfg(0usize),
-                self.rpcfg(1usize),
-                self.rpcfg(2usize),
-                self.rpcfg(3usize),
-                self.rpcfg(4usize)
+                "Rpcfgr {{ rpcfg1: {=bool:?}, rpcfg2: {=bool:?}, rpcfg3: {=bool:?}, rpcfg4: {=bool:?}, rpcfg5: {=bool:?} }}",
+                self.rpcfg1(),
+                self.rpcfg2(),
+                self.rpcfg3(),
+                self.rpcfg4(),
+                self.rpcfg5()
             )
         }
     }
@@ -1307,14 +1353,14 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "Backup registers read/write protection offset."]
+        #[doc = "Backup registers read/write protection offset. Protection zone 1 is defined for backup registers from BKP0R to BKPxR (x = BKPRWSEC-1). BKPRWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be read and written only with secure access. If TZEN=0, protection zone 1 can be read and written with non-secure access. If BKPRWSEC = 0, there is no protection zone 1. If BKPRWPRIV is set, BKPRWSEC can be written only in privileged mode."]
         #[must_use]
         #[inline(always)]
         pub const fn bkprwsec(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Backup registers read/write protection offset."]
+        #[doc = "Backup registers read/write protection offset. Protection zone 1 is defined for backup registers from BKP0R to BKPxR (x = BKPRWSEC-1). BKPRWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be read and written only with secure access. If TZEN=0, protection zone 1 can be read and written with non-secure access. If BKPRWSEC = 0, there is no protection zone 1. If BKPRWPRIV is set, BKPRWSEC can be written only in privileged mode."]
         #[inline(always)]
         pub const fn set_bkprwsec(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -1331,26 +1377,26 @@ in the ATCR1, and so can also be read or. written through ATCR1."]
         pub const fn set_cnt1sec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Backup registers write protection offset."]
+        #[doc = "Backup registers write protection offset. Protection zone 2 is defined for backup registers from BKPyR (y = BKPRWSEC) to BKPzR (z = BKPWSEC-1, BKPWSEC >= BKPRWSEC). BKPWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be written only with secure access; they can be read with secure or non-secure access. Protection zone 3 is defined for backup registers from BKPtR (t = BKPWSEC); they can be read or written with secure or non-secure access. If TZEN=0, protection zone 2 can be read and written with non-secure access. If BKPWSEC = 0 or BKPWSEC <= BKPRWSEC, there is no protection zone 2. If BKPWPRIV is set, BKPWSEC can be written only in privileged mode."]
         #[must_use]
         #[inline(always)]
         pub const fn bkpwsec(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0xff;
             val as u8
         }
-        #[doc = "Backup registers write protection offset."]
+        #[doc = "Backup registers write protection offset. Protection zone 2 is defined for backup registers from BKPyR (y = BKPRWSEC) to BKPzR (z = BKPWSEC-1, BKPWSEC >= BKPRWSEC). BKPWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be written only with secure access; they can be read with secure or non-secure access. Protection zone 3 is defined for backup registers from BKPtR (t = BKPWSEC); they can be read or written with secure or non-secure access. If TZEN=0, protection zone 2 can be read and written with non-secure access. If BKPWSEC = 0 or BKPWSEC <= BKPRWSEC, there is no protection zone 2. If BKPWPRIV is set, BKPWSEC can be written only in privileged mode."]
         #[inline(always)]
         pub const fn set_bkpwsec(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
         }
-        #[doc = "Boot hardware key lock."]
+        #[doc = "Boot hardware key lock. This bit can be read and can only be written to 1 by software. It is cleared by hardware together with the backup registers following a tamper detection event or when the product state is opened (or the readout protection is disabled). Not available on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn bhklock(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Boot hardware key lock."]
+        #[doc = "Boot hardware key lock. This bit can be read and can only be written to 1 by software. It is cleared by hardware together with the backup registers following a tamper detection event or when the product state is opened (or the readout protection is disabled). Not available on STM32WBA2."]
         #[inline(always)]
         pub const fn set_bhklock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -1605,21 +1651,34 @@ pub mod vals {
     pub enum Atcksel {
         #[doc = "RTCCLK is selected"]
         Div1 = 0x0,
-        #[doc = "RTCCLK/2 is selected when (PREDIV_A+1) = 128 (actually selects 1st flip flop output)"]
+        #[doc = "RTCCLK/2 is selected"]
         Div2 = 0x01,
-        #[doc = "RTCCLK/4 is selected when (PREDIV_A+1) = 128 (actually selects 2nd flip flop output)"]
+        #[doc = "RTCCLK/4 is selected"]
         Div4 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        #[doc = "RTCCLK/128 is selected when (PREDIV_A+1) = 128 (actually selects 7th flip flop output)"]
+        #[doc = "RTCCLK/8 is selected"]
+        Div8 = 0x03,
+        #[doc = "RTCCLK/16 is selected"]
+        Div16 = 0x04,
+        #[doc = "RTCCLK/32 is selected"]
+        Div32 = 0x05,
+        #[doc = "RTCCLK/64 is selected"]
+        Div64 = 0x06,
+        #[doc = "RTCCLK/128 is selected"]
         Div128 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        #[doc = "RTCCLK/2048 is selected when (PREDIV_A+1) = 128 and (PREDIV_S+1) is a multiple of 16. Only supported when the active tamper prescaler extension is implemented."]
+        Div2048 = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
     }
     impl Atcksel {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> Atcksel {
-            unsafe { core::mem::transmute(val & 0x07) }
+            unsafe { core::mem::transmute(val & 0x0f) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
@@ -1643,7 +1702,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Tampflt {
-        #[doc = "Tamper event is activated on edge of INx input transitions to the active level (no internal pull-up on INx input)."]
+        #[doc = "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input)."]
         NoFilter = 0x0,
         #[doc = "Tamper event is activated after 2 consecutive samples at the active level."]
         Filter2 = 0x01,
@@ -1759,9 +1818,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Tamptrg {
-        #[doc = "If TAMPFLT 00 Tamper 2 input staying low triggers a tamper detection event."]
+        #[doc = "If TAMPFLT != 00, tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00, tamper x input rising edge triggers a tamper detection event."]
         FilteredLowOrUnfilteredHigh = 0x0,
-        #[doc = "If TAMPFLT 00 Tamper 2 input staying high triggers a tamper detection event."]
+        #[doc = "If TAMPFLT != 00, tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00, tamper x input falling edge triggers a tamper detection event."]
         FilteredHighOrUnfilteredLow = 0x01,
     }
     impl Tamptrg {

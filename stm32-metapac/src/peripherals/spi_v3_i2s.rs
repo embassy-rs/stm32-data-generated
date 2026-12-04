@@ -604,14 +604,14 @@ pub mod regs {
         pub const fn set_i2scfg(&mut self, val: super::vals::I2scfg) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
-        #[doc = "I2S Enabled"]
+        #[doc = "I2S Enable"]
         #[must_use]
         #[inline(always)]
         pub const fn i2se(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "I2S Enabled"]
+        #[doc = "I2S Enable"]
         #[inline(always)]
         pub const fn set_i2se(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -628,14 +628,14 @@ pub mod regs {
         pub const fn set_i2smod(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Asynchronous start enable"]
+        #[doc = "Asynchronous start enable (not available on STM32F0/F3)"]
         #[must_use]
         #[inline(always)]
         pub const fn astrten(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Asynchronous start enable"]
+        #[doc = "Asynchronous start enable (not available on STM32F0/F3)"]
         #[inline(always)]
         pub const fn set_astrten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
@@ -888,14 +888,14 @@ pub mod regs {
         pub const fn set_bsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "frame format error"]
+        #[doc = "Frame format error"]
         #[must_use]
         #[inline(always)]
         pub const fn fre(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "frame format error"]
+        #[doc = "Frame format error"]
         #[inline(always)]
         pub const fn set_fre(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);

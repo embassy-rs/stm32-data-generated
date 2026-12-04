@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Cec",
         extends: None,
-        description: Some("CEC."),
+        description: Some("HDMI-CEC controller."),
         items: &[
             BlockItem {
                 name: "cr",
@@ -65,7 +65,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ier",
-                description: Some("CEC interrupt enable register."),
+                description: Some("CEC interrupt enable register. It is mandatory to write CEC_IER only when CECEN=0."),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -88,17 +88,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sft",
                     description: Some(
-                        "Signal Free Time SFT bits are set by software. In the SFT=0x0 configuration the number of nominal data bit periods waited before transmission is ruled by hardware according to the transmission history. In all the other configurations the SFT number is determined by software. * 0x0 ** 2.5 Data-Bit periods if CEC is the last bus initiator with unsuccessful transmission (ARBLST=1, TXERR=1, TXUDR=1 or TXACKE= 1) ** 4 Data-Bit periods if CEC is the new bus initiator ** 6 Data-Bit periods if CEC is the last bus initiator with successful transmission (TXEOM=1) * 0x1: 0.5 nominal data bit periods * 0x2: 1.5 nominal data bit periods * 0x3: 2.5 nominal data bit periods * 0x4: 3.5 nominal data bit periods * 0x5: 4.5 nominal data bit periods * 0x6: 5.5 nominal data bit periods * 0x7: 6.5 nominal data bit periods.",
+                        "Signal Free Time. In the SFT=0x0 configuration the number of nominal data bit periods waited before transmission is ruled by hardware according to the transmission history. In all the other configurations the SFT number is determined by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sft"),
                 },
                 Field {
                     name: "rxtol",
                     description: Some(
-                        "Rx-Tolerance The RXTOL bit is set and cleared by software. ** Start-Bit, +/- 200 s rise, +/- 200 s fall. ** Data-Bit: +/- 200 s rise. +/- 350 s fall. ** Start-Bit: +/- 400 s rise, +/- 400 s fall ** Data-Bit: +/-300 s rise, +/- 500 s fall.",
+                        "Rx-Tolerance The RXTOL bit is set and cleared by software. 0: Standard tolerance margin: Start-Bit +/- 200 us rise, +/- 200 us fall; Data-Bit +/- 200 us rise, +/- 350 us fall. 1: Extended tolerance: Start-Bit +/- 400 us rise, +/- 400 us fall; Data-Bit +/- 300 us rise, +/- 500 us fall.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -212,7 +212,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ier",
             extends: None,
-            description: Some("CEC interrupt enable register."),
+            description: Some("CEC interrupt enable register. It is mandatory to write CEC_IER only when CECEN=0."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -505,7 +505,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "txd",
                 description: Some(
-                    "Tx Data register. TXD is a write-only register containing the data byte to be transmitted. Note: TXD must be written when TXSTART=1.",
+                    "Tx Data register. TXD is a write-only register containing the data byte to be transmitted. TXEOM must be set before writing the last byte of a message to TXDR.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
@@ -514,5 +514,53 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "Sft",
+        description: None,
+        bit_size: 3,
+        variants: &[
+            EnumVariant {
+                name: "Auto",
+                description: Some(
+                    "Ruled by hardware: 2.5 data-bit periods if CEC is the last bus initiator with unsuccessful transmission (ARBLST=1, TXERR=1, TXUDR=1 or TXACKE=1), 4 data-bit periods if CEC is the new bus initiator, 6 data-bit periods if CEC is the last bus initiator with successful transmission (TXEOM=1).",
+                ),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Periods0_5",
+                description: Some("0.5 nominal data bit periods."),
+                value: 1,
+            },
+            EnumVariant {
+                name: "Periods1_5",
+                description: Some("1.5 nominal data bit periods."),
+                value: 2,
+            },
+            EnumVariant {
+                name: "Periods2_5",
+                description: Some("2.5 nominal data bit periods."),
+                value: 3,
+            },
+            EnumVariant {
+                name: "Periods3_5",
+                description: Some("3.5 nominal data bit periods."),
+                value: 4,
+            },
+            EnumVariant {
+                name: "Periods4_5",
+                description: Some("4.5 nominal data bit periods."),
+                value: 5,
+            },
+            EnumVariant {
+                name: "Periods5_5",
+                description: Some("5.5 nominal data bit periods."),
+                value: 6,
+            },
+            EnumVariant {
+                name: "Periods6_5",
+                description: Some("6.5 nominal data bit periods."),
+                value: 7,
+            },
+        ],
+    }],
 };

@@ -1,165 +1,90 @@
 
 use crate::metadata::ir::*;
 pub(crate) static REGISTERS: IR = IR {
-    blocks: &[
-        Block {
-            name: "Uart",
-            extends: None,
-            description: Some("Universal asynchronous receiver transmitter"),
-            items: &[
-                BlockItem {
-                    name: "sr",
-                    description: Some("Status register"),
-                    array: None,
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sr"),
-                    }),
-                },
-                BlockItem {
-                    name: "dr",
-                    description: Some("Data register"),
-                    array: None,
-                    byte_offset: 0x4,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Dr"),
-                    }),
-                },
-                BlockItem {
-                    name: "brr",
-                    description: Some("Baud rate register"),
-                    array: None,
-                    byte_offset: 0x8,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Brr"),
-                    }),
-                },
-                BlockItem {
-                    name: "cr1",
-                    description: Some("Control register 1"),
-                    array: None,
-                    byte_offset: 0xc,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Cr1"),
-                    }),
-                },
-                BlockItem {
-                    name: "cr2",
-                    description: Some("Control register 2"),
-                    array: None,
-                    byte_offset: 0x10,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Cr2"),
-                    }),
-                },
-                BlockItem {
-                    name: "cr3",
-                    description: Some("Control register 3"),
-                    array: None,
-                    byte_offset: 0x14,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Cr3"),
-                    }),
-                },
-            ],
-        },
-        Block {
-            name: "Usart",
-            extends: Some("UART"),
-            description: Some("Universal synchronous asynchronous receiver transmitter"),
-            items: &[
-                BlockItem {
-                    name: "sr",
-                    description: Some("Status register"),
-                    array: None,
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sr"),
-                    }),
-                },
-                BlockItem {
-                    name: "dr",
-                    description: Some("Data register"),
-                    array: None,
-                    byte_offset: 0x4,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Dr"),
-                    }),
-                },
-                BlockItem {
-                    name: "brr",
-                    description: Some("Baud rate register"),
-                    array: None,
-                    byte_offset: 0x8,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Brr"),
-                    }),
-                },
-                BlockItem {
-                    name: "cr1",
-                    description: Some("Control register 1"),
-                    array: None,
-                    byte_offset: 0xc,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Cr1"),
-                    }),
-                },
-                BlockItem {
-                    name: "cr2",
-                    description: Some("Control register 2"),
-                    array: None,
-                    byte_offset: 0x10,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Cr2Usart"),
-                    }),
-                },
-                BlockItem {
-                    name: "cr3",
-                    description: Some("Control register 3"),
-                    array: None,
-                    byte_offset: 0x14,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Cr3Usart"),
-                    }),
-                },
-                BlockItem {
-                    name: "gtpr",
-                    description: Some("Guard time and prescaler register"),
-                    array: None,
-                    byte_offset: 0x18,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Gtpr"),
-                    }),
-                },
-            ],
-        },
-    ],
+    blocks: &[Block {
+        name: "Usart",
+        extends: None,
+        description: Some("Universal synchronous asynchronous receiver transmitter"),
+        items: &[
+            BlockItem {
+                name: "sr",
+                description: Some("Status register"),
+                array: None,
+                byte_offset: 0x0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Sr"),
+                }),
+            },
+            BlockItem {
+                name: "dr",
+                description: Some("Data register"),
+                array: None,
+                byte_offset: 0x4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Dr"),
+                }),
+            },
+            BlockItem {
+                name: "brr",
+                description: Some("Baud rate register"),
+                array: None,
+                byte_offset: 0x8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Brr"),
+                }),
+            },
+            BlockItem {
+                name: "cr1",
+                description: Some("Control register 1"),
+                array: None,
+                byte_offset: 0xc,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cr1"),
+                }),
+            },
+            BlockItem {
+                name: "cr2",
+                description: Some("Control register 2"),
+                array: None,
+                byte_offset: 0x10,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cr2"),
+                }),
+            },
+            BlockItem {
+                name: "cr3",
+                description: Some("Control register 3"),
+                array: None,
+                byte_offset: 0x14,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cr3"),
+                }),
+            },
+            BlockItem {
+                name: "gtpr",
+                description: Some("Guard time and prescaler register (not available on UART4/UART5)"),
+                array: None,
+                byte_offset: 0x18,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Gtpr"),
+                }),
+            },
+        ],
+    }],
     fieldsets: &[
         FieldSet {
             name: "Brr",
@@ -168,7 +93,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "brr",
-                description: Some("USARTDIV"),
+                description: Some("USARTDIV. Bits 15:4 are DIV_Mantissa[11:0], bits 3:0 are DIV_Fraction[3:0]"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -279,7 +204,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "m0",
-                    description: Some("Word length"),
+                    description: Some("Word length (M in the reference manual)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -326,56 +251,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "stop",
-                    description: Some("STOP bits"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Stop"),
-                },
-                Field {
-                    name: "linen",
-                    description: Some("LIN mode enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Cr2Usart",
-            extends: Some("CR2"),
-            description: Some("Control register 2"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "add",
-                    description: Some("Address of the USART node"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "lbdl",
-                    description: Some("Line break detection length"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Lbdl"),
-                },
-                Field {
-                    name: "lbdie",
-                    description: Some("LIN break detection interrupt enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "lbcl",
-                    description: Some("Last bit clock pulse"),
+                    description: Some("Last bit clock pulse (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -383,7 +260,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cpha",
-                    description: Some("Clock phase"),
+                    description: Some("Clock phase (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -391,7 +268,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cpol",
-                    description: Some("Clock polarity"),
+                    description: Some("Clock polarity (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -399,7 +276,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "clken",
-                    description: Some("Clock enable"),
+                    description: Some("Clock enable (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -407,7 +284,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stop",
-                    description: Some("STOP bits"),
+                    description: Some("STOP bits. 0.5 and 1.5 stop bits are not available on UART4/UART5"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
@@ -462,64 +339,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dmar",
-                    description: Some("DMA enable receiver"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dmat",
-                    description: Some("DMA enable transmitter"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Cr3Usart",
-            extends: Some("CR3"),
-            description: Some("Control register 3"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "eie",
-                    description: Some("Error interrupt enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "iren",
-                    description: Some("IrDA mode enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "irlp",
-                    description: Some("IrDA low-power"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Irlp"),
-                },
-                Field {
-                    name: "hdsel",
-                    description: Some("Half-duplex selection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "nack",
-                    description: Some("Smartcard NACK enable"),
+                    description: Some("Smartcard NACK enable (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -527,7 +348,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "scen",
-                    description: Some("Smartcard mode enable"),
+                    description: Some("Smartcard mode enable (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -551,7 +372,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtse",
-                    description: Some("RTS enable"),
+                    description: Some("RTS enable (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -559,7 +380,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ctse",
-                    description: Some("CTS enable"),
+                    description: Some("CTS enable (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -567,7 +388,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ctsie",
-                    description: Some("CTS interrupt enable"),
+                    description: Some("CTS interrupt enable (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -592,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Gtpr",
             extends: None,
-            description: Some("Guard time and prescaler register"),
+            description: Some("Guard time and prescaler register (not available on UART4/UART5)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -693,7 +514,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cts",
-                    description: Some("CTS flag"),
+                    description: Some("CTS flag (not available on UART4/UART5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,

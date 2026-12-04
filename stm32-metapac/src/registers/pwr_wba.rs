@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Svmsr"),
                 }),
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Wusr"),
                 }),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Wuscr"),
                 }),
@@ -226,9 +226,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "lpms",
-                    description: Some(
-                        "Low-power mode selection\r These bits select the low-power mode entered when the CPU enters the SleepDeep mode.\r 10x: Standby mode\r others reserved",
-                    ),
+                    description: Some("Low-power mode selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -237,7 +235,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "r2rsb1",
                     description: Some(
-                        "SRAM2 retention in Standby mode\r This bit is used to keep the SRAM2 content in Standby retention mode.",
+                        "SRAM2 retention in Standby mode This bit is used to keep the SRAM2 content in Standby retention mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -245,9 +243,17 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "r2rsb2",
+                    description: Some("SRAM2 page 2 (24 Kbyte) retention in Standby mode. Only on STM32WBA2."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "ulpmen",
                     description: Some(
-                        "BOR0 ultra-low-power mode. \r This bit is used to reduce the consumption by configuring the BOR0 in discontinuous mode for Stop 1 and Standby modes. Discontinuous mode is only available when BOR levels 1 to 4 and PVD are disabled.\r Note: This bit must be set to reach the lowest power consumption in the low-power modes.\r Note: This bit must not be set together with autonomous peripherals using HSI as kernel clock.\r Note: When BOR level 1 to 4 or PVD is enabled continuous mode applies independent from ULPMEN.",
+                        "BOR0 ultra-low-power mode. This bit is used to reduce the consumption by configuring the BOR0 in discontinuous mode for Stop 1 and Standby modes. Discontinuous mode is only available when BOR levels 1 to 4 and PVD are disabled. Note: This bit must be set to reach the lowest power consumption in the low-power modes. Note: This bit must not be set together with autonomous peripherals using HSI as kernel clock. Note: When BOR level 1 to 4 or PVD is enabled continuous mode applies independent from ULPMEN.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -257,7 +263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "radiorsb",
                     description: Some(
-                        "2.4 GHz RADIO SRAMs (RXTXRAM and Sequence RAM) and Sleep clock retention in Standby mode.\r This bit is used to keep the 2.4 GHz RADIO SRAMs content in Standby retention mode and the 2.4 GHz RADIO sleep timer counter operational.",
+                        "2.4 GHz RADIO SRAMs (RXTXRAM and Sequence RAM) and Sleep clock retention in Standby mode. This bit is used to keep the 2.4 GHz RADIO SRAMs content in Standby retention mode and the 2.4 GHz RADIO sleep timer counter operational.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -265,9 +271,17 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "rtcrsb",
+                    description: Some("RTC and TAMP retention in Standby mode. Only on STM32WBA2."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "r1rsb567",
                     description: Some(
-                        "SRAM1 192 KB page 5 to 7 retention in Standby mode\r Used to keep SRAM1 page 5 to 7 content in Standby retention mode.",
+                        "SRAM1 192 KB page 5 to 7 retention in Standby mode Used to keep SRAM1 page 5 to 7 content in Standby retention mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -277,7 +291,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "r1rsb",
                     description: Some(
-                        "SRAM1 page X retention in Standby mode\r This bit is used to keep the SRAM1 content in Standby retention mode.",
+                        "SRAM1 page X retention in Standby mode This bit is used to keep the SRAM1 content in Standby retention mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -295,22 +309,30 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram1pds",
                     description: Some(
-                        "SRAM1 page X power-down in Stop modes (Stop 0, 1)\r Note: The SRAM1 retention in Standby mode is controlled by R1RSBX bit in CR1.",
+                        "SRAM1 page X power-down in Stop modes (Stop 0, 1) Note: The SRAM1 retention in Standby mode is controlled by R1RSBX bit in CR1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                    enumm: Some("Srampds"),
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "sram2pds1",
                     description: Some(
-                        "SRAM2 power-down in Stop modes (Stop 0, 1)\r Note: The SRAM2 retention in Standby mode is controlled by R2RSB1 bit in CR1.",
+                        "SRAM2 power-down in Stop modes (Stop 0, 1) Note: The SRAM2 retention in Standby mode is controlled by R2RSB1 bit in CR1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Srampds"),
+                    enumm: Some("Pds"),
+                },
+                Field {
+                    name: "sram2pds2",
+                    description: Some("SRAM2 page 2 (24 Kbyte) power-down in Stop modes. Only on STM32WBA2."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "sram1pds567",
@@ -318,15 +340,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sram1pds567"),
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "icrampds",
-                    description: Some("ICACHE SRAM power-down in Stop modes (Stop 0, 1)"),
+                    description: Some("ICACHE SRAM power-down in Stop modes (Stop 0, 1). Only on STM32WBA5."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Icrampds"),
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "prampds",
@@ -334,7 +356,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Srampds"),
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "pkarampds",
@@ -342,12 +364,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Srampds"),
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "flashfwu",
                     description: Some(
-                        "Flash memory fast wakeup from Stop modes (Stop 0, 1)\r This bit is used to obtain the best trade-off between low-power consumption and wakeup time when exiting the Stop 0 or Stop 1 modes.\r When this bit is set, the Flash memory remains in normal mode in Stop 0 and Stop 1 modes, which offers a faster startup time with higher consumption.",
+                        "Flash memory fast wakeup from Stop modes (Stop 0, 1) This bit is used to obtain the best trade-off between low-power consumption and wakeup time when exiting the Stop 0 or Stop 1 modes. When this bit is set, the Flash memory remains in normal mode in Stop 0 and Stop 1 modes, which offers a faster startup time with higher consumption.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -381,7 +403,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "divclp",
                     description: Some(
-                        "Low power mode regulator clock division.\r 000: Low power regulator clock not divided\r Others: Low power regulator clock divided by 2^DIVCLP",
+                        "Low power mode regulator clock division. 000: Low power regulator clock not divided Others: Low power regulator clock divided by 2^DIVCLP. Only on STM32WBA6.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
@@ -390,15 +412,19 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "selrep",
-                    description: Some("Low power mode regulator replica selection."),
+                    description: Some(
+                        "Low power mode regulator replica selection (index 0: Standby retention mode, 1: Stop 2 mode, 2: Stop 1 mode). Only on STM32WBA6.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 6,
-                    array: None,
-                    enumm: None,
+                    bit_size: 2,
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 2 })),
+                    enumm: Some("Selrep"),
                 },
                 Field {
                     name: "v11fbsw",
-                    description: Some("V11 feedback switch enable (non user bit)."),
+                    description: Some(
+                        "V11 feedback switch enable (non user bit; undocumented in the reference manuals, from the SVD).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -430,7 +456,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "en",
                 description: Some(
-                    "Port A Standby GPIO retention enable\r Access can be protected by GPIOA SECy, privilege protection is controlled by SPRIV or NSPRIV.\r When set, each bit enables the Standby GPIO retention feature for PAy",
+                    "Port A Standby GPIO retention enable Access can be protected by GPIOA SECy, privilege protection is controlled by SPRIV or NSPRIV. When set, each bit enables the Standby GPIO retention feature for PAy",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -446,7 +472,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "ret",
                 description: Some(
-                    "Port A Standby GPIO retention active\r Access can be protected by GPIOA SECy, privilege protection is controlled by SPRIV or NSPRIV.",
+                    "Port A Standby GPIO retention active Access can be protected by GPIOA SECy, privilege protection is controlled by SPRIV or NSPRIV.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -463,7 +489,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spriv",
                     description: Some(
-                        "secure functions privilege configuration\r This bit is set and reset by software.\r It can be written only by a secure privileged access.",
+                        "secure functions privilege configuration This bit is set and reset by software. It can be written only by a secure privileged access.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -473,7 +499,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "nspriv",
                     description: Some(
-                        "non-secure functions privilege configuration\r This bit is set and reset by software.\r It can be written only by privileged access, secure or non-secure.",
+                        "non-secure functions privilege configuration This bit is set and reset by software. It can be written only by privileged access, secure or non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -485,12 +511,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Radioscr",
             extends: None,
-            description: Some("2."),
+            description: Some("2.4 GHz RADIO status and control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "mode",
-                    description: Some("2.4 GHz RADIO operating mode.\r 1x: 2.4 GHz RADIO active mode"),
+                    description: Some("2.4 GHz RADIO operating mode. 1x: 2.4 GHz RADIO active mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -515,7 +541,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rfvddhpa",
                     description: Some(
-                        "2.4 GHz RADIO VDDHPA control word.\r Bits [3:0] see Table 81: PA output power table format for definition.\r Bit [4] rf_event.",
+                        "2.4 GHz RADIO VDDHPA control word. Bits [3:0] see Table 81: PA output power table format for definition. Bit [4] rf_event.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
@@ -525,7 +551,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "regpardyv11",
                     description: Some(
-                        "Ready bit for Vless thansub DDHPAless than/sub voltage level when selecting VDD11 input.",
+                        "Ready bit for VDDHPA voltage level when selecting VDD11 input (not on STM32WBA2).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -535,7 +561,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "regpardyvddrfpa",
                     description: Some(
-                        "Ready bit for V<sub>DDHPA</sub> voltage level when selecting VDDRFPA input.\r Note: REGPARDYVDDRFPA does not allow to detect correct V<sub>DDHPA</sub> voltage level when request to lower the level.",
+                        "Ready bit for V<sub>DDHPA</sub> voltage level when selecting VDDRFPA input. Note: REGPARDYVDDRFPA does not allow to detect correct V<sub>DDHPA</sub> voltage level when request to lower the level.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -569,7 +595,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ptasren",
                     description: Some(
-                        "PTA output signals Stop 2 mode retention enable\r Access can be secured by GTZC_TZSC PTACONVSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "PTA output signals Stop 2 mode retention enable Access can be secured by GTZC_TZSC PTACONVSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -579,7 +605,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ptasr",
                     description: Some(
-                        "PTA interface output signals state retention in Stop 2 mode active\r Access can be secured by GTZC_TZSC PTACONVSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "PTA interface output signals state retention in Stop 2 mode active Access can be secured by GTZC_TZSC PTACONVSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -595,8 +621,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "wup1sec",
-                    description: Some("WUP1 secure protection"),
+                    name: "wupsec",
+                    description: Some("WUPx secure protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -637,7 +663,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cssf",
                     description: Some(
-                        "Clear Stop and Standby flags\r Access can be secured by LPMSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.\r Writing 1 to this bit clears the STOPF and SBF flags.",
+                        "Clear Stop and Standby flags Access can be secured by LPMSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV. Writing 1 to this bit clears the STOPF and SBF flags.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -647,7 +673,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "stopf",
                     description: Some(
-                        "Stop flag\r This bit is set by hardware when the device enters a Stop or Standby mode at the same time as the sysclk has been set by hardware to select HSI. It’s cleared by software by writing 1 to the CSSF bit and by hardware when SBF is set.",
+                        "Stop flag This bit is set by hardware when the device enters a Stop or Standby mode at the same time as the sysclk has been set by hardware to select HSI. It’s cleared by software by writing 1 to the CSSF bit and by hardware when SBF is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -657,7 +683,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sbf",
                     description: Some(
-                        "Standby flag\r This bit is set by hardware when the device enters the Standby mode and the CPU restart from its reset vector. It’s cleared by writing 1 to the CSSF bit, or by a power-on reset. It is not cleared by the system reset.",
+                        "Standby flag This bit is set by hardware when the device enters the Standby mode and the CPU restart from its reset vector. It’s cleared by writing 1 to the CSSF bit, or by a power-on reset. It is not cleared by the system reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -691,7 +717,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pvdls",
                     description: Some(
-                        "Programmable voltage detector level selection\r These bits select the voltage threshold detected by the programmable voltage detector:",
+                        "Programmable voltage detector level selection These bits select the voltage threshold detected by the programmable voltage detector:",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
@@ -736,7 +762,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Pvdo"),
+                    enumm: None,
                 },
                 Field {
                     name: "actvosrdy",
@@ -749,12 +775,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "actvos",
                     description: Some(
-                        "VOS currently applied to V<sub>CORE</sub>\r This field provides the last VOS value.",
+                        "VOS currently applied to V<sub>CORE</sub> This field provides the last VOS value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Actvos"),
+                    enumm: Some("Vos"),
                 },
             ],
         },
@@ -783,7 +809,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vosrdy",
                     description: Some(
-                        "Ready bit for V<sub>CORE</sub> voltage scaling output selection\r Set and cleared by hardware. When decreasing the voltage scaling range, VOSRDY must be one before increasing the SYSCLK frequency.",
+                        "Ready bit for V<sub>CORE</sub> voltage scaling output selection Set and cleared by hardware. When decreasing the voltage scaling range, VOSRDY must be one before increasing the SYSCLK frequency.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -793,7 +819,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vos",
                     description: Some(
-                        "Voltage scaling range selection\r Set a and cleared by software.\r Cleared by hardware when entering Stop 1 mode.\r Access can be secured by RCC SYSCLKSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Voltage scaling range selection Set a and cleared by software. Cleared by hardware when entering Stop 1 mode. Access can be secured by RCC SYSCLKSEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV. On STM32WBA2, VOS is bits 17:16 and value 2 selects range 1.5 (not modeled).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -842,7 +868,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "wupen",
                 description: Some(
-                    "Wakeup and interrupt pin WKUP1 enable\r Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                    "Wakeup and interrupt pin WKUP1 enable Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -858,7 +884,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "wupp",
                 description: Some(
-                    "Wakeup pin WKUP1 polarity.\r This bit must be configured when WUPEN1 = 0.\r Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                    "Wakeup pin WKUP1 polarity. This bit must be configured when WUPEN1 = 0. Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -875,7 +901,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel1",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP1 selection\r This field must be configured when WUPEN1 = 0.\r Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP1 selection This field must be configured when WUPEN1 = 0. Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -885,7 +911,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel2",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP2 selection\r This field must be configured when WUPEN2 = 0.\r Access can be secured by WUP2SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP2 selection This field must be configured when WUPEN2 = 0. Access can be secured by WUP2SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
@@ -895,7 +921,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel3",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP3 selection\r This field must be configured when WUPEN3 = 0.\r Access can be secured by WUP3SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP3 selection This field must be configured when WUPEN3 = 0. Access can be secured by WUP3SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
@@ -905,7 +931,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel4",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP4 selection\r This field must be configured when WUPEN4 = 0.\r Access can be secured by WUP4SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP4 selection This field must be configured when WUPEN4 = 0. Access can be secured by WUP4SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
@@ -915,7 +941,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel5",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP5 selection\r This field must be configured when WUPEN5 = 0.\r Access can be secured by WUP5SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP5 selection This field must be configured when WUPEN5 = 0. Access can be secured by WUP5SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
@@ -925,7 +951,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel6",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP6 selection\r This field must be configured when WUPEN6 = 0.\r Access can be secured by WUP6SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP6 selection This field must be configured when WUPEN6 = 0. Access can be secured by WUP6SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
@@ -935,7 +961,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel7",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP7 selection\r This field must be configured when WUPEN7 = 0.\r Access can be secured by WUP7SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP7 selection This field must be configured when WUPEN7 = 0. Access can be secured by WUP7SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
@@ -945,7 +971,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wusel8",
                     description: Some(
-                        "Wakeup and interrupt pin WKUP8 selection\r This field must be configured when WUPEN8 = 0.\r Access can be secured by WUP8SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
+                        "Wakeup and interrupt pin WKUP8 selection This field must be configured when WUPEN8 = 0. Access can be secured by WUP8SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
@@ -962,7 +988,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "cwuf",
                 description: Some(
-                    "Clear wakeup flag 1\r Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV.\r Writing 1 to this bit clears the WUF1 flag in WUSR.",
+                    "Clear wakeup flag 1 Access can be secured by WUP1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with SPRIV or when non-secure with NSPRIV. Writing 1 to this bit clears the WUF1 flag in WUSR.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -978,7 +1004,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "wuf",
                 description: Some(
-                    "Wakeup and interrupt pending flag 1\r This bit is set when a wakeup event is detected on WKUP1 pin. This bit is cleared by writing 1 in the CWUF1 bit of WUSCR or by hardware when WUPEN1 = 0.",
+                    "Wakeup and interrupt pending flag 1 This bit is set when a wakeup event is detected on WKUP1 pin. This bit is cleared by writing 1 in the CWUF1 bit of WUSCR or by hardware when WUPEN1 = 0.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -988,23 +1014,6 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
-        Enum {
-            name: "Actvos",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Range1",
-                    description: Some("Range 1 (highest frequency)"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Range2",
-                    description: Some("Range 2 (lowest power)"),
-                    value: 0,
-                },
-            ],
-        },
         Enum {
             name: "Flashfwu",
             description: None,
@@ -1027,36 +1036,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Icrampds",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotRetained",
-                    description: Some("ICACHE SRAM content lost in Stop modes"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Retained",
-                    description: Some("ICACHE SRAM content retained in Stop modes"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Lpms",
             description: None,
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "Standby0",
+                    name: "Standby",
                     description: Some("Standby mode"),
                     value: 4,
-                },
-                EnumVariant {
-                    name: "Standby1",
-                    description: Some("Standby mode"),
-                    value: 5,
                 },
                 EnumVariant {
                     name: "Stop0",
@@ -1070,8 +1057,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Stop2",
-                    description: Some("Stop 2 mode"),
+                    description: Some("Stop 2 mode (not on STM32WBA5)"),
                     value: 2,
+                },
+                EnumVariant {
+                    name: "Stop3",
+                    description: Some("Stop 3 mode (STM32WBA2 only)"),
+                    value: 3,
                 },
             ],
         },
@@ -1103,6 +1095,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Pds",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Lost",
+                    description: Some("Content lost in Stop modes"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Retained",
+                    description: Some("Content retained in Stop modes"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Phymode",
             description: None,
             bit_size: 1,
@@ -1125,8 +1134,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "PvdIn",
-                    description: Some("External input analog voltage PVD_IN (compared internally to VREFINT)"),
+                    name: "External",
+                    description: Some(
+                        "External input analog voltage PVD_IN (compared internally to VREFINT) (reserved on STM32WBA2)",
+                    ),
                     value: 7,
                 },
                 EnumVariant {
@@ -1167,23 +1178,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Pvdo",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "AboveOrEqual",
-                    description: Some("VDD is equal or above the PVD threshold selected by PVDLS[2:0]."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Below",
-                    description: Some("VDD is below the PVD threshold selected by PVDLS[2:0]."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Regpasel",
             description: None,
             bit_size: 1,
@@ -1220,35 +1214,28 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Sram1pds567",
+            name: "Selrep",
             description: None,
-            bit_size: 1,
+            bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "PoweredOff",
-                    description: Some("SRAM1 192KB, page 5 to 7 content lost in Stop modes"),
+                    name: "Pct100",
+                    description: Some("100% of replica"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "PoweredOn",
-                    description: Some("SRAM1 192KB, page 5 to 7 content retained in Stop modes"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Srampds",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "PoweredOff",
-                    description: Some("SRAM1 content lost in Stop modes"),
-                    value: 1,
+                    name: "Pct150",
+                    description: Some("150% of replica"),
+                    value: 2,
                 },
                 EnumVariant {
-                    name: "PoweredOn",
-                    description: Some("SRAM1 content retained in Stop modes"),
+                    name: "Pct200",
+                    description: Some("200% of replica"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Pct50",
+                    description: Some("50% of replica"),
                     value: 0,
                 },
             ],

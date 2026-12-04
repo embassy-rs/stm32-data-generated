@@ -2480,6 +2480,22 @@
             "version": "h7_b",
             "block": "COMP"
           },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PB0",
@@ -2522,6 +2538,22 @@
             "kind": "comp",
             "version": "h7_b",
             "block": "COMP"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            }
           },
           "pins": [
             {
@@ -2779,7 +2811,7 @@
           "address": 1208090624,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -4108,6 +4140,18 @@
             "kind": "flash",
             "version": "v5_h7",
             "block": "FLASH"
+          },
+          "rcc": {
+            "bus_clock": "HCLK3",
+            "kernel_clock": "HCLK3",
+            "enable": {
+              "register": "AHB3ENR",
+              "field": "FLASHEN"
+            },
+            "stop_enable": {
+              "register": "AHB3LPENR",
+              "field": "FLASHLPEN"
+            }
           },
           "interrupts": [
             {
@@ -5609,6 +5653,22 @@
             "version": "v1",
             "block": "JPEG"
           },
+          "rcc": {
+            "bus_clock": "HCLK3",
+            "kernel_clock": "HCLK3",
+            "enable": {
+              "register": "AHB3ENR",
+              "field": "JPGDECEN"
+            },
+            "reset": {
+              "register": "AHB3RSTR",
+              "field": "JPGDECRST"
+            },
+            "stop_enable": {
+              "register": "AHB3LPENR",
+              "field": "JPGDECLPEN"
+            }
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -6897,7 +6957,7 @@
           "address": 1073829888,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -7059,7 +7119,7 @@
           "address": 1073830912,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -7196,7 +7256,7 @@
           "address": 1073831936,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -7288,7 +7348,7 @@
           "address": 1476416512,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -11501,8 +11561,24 @@
           "address": 1476410368,
           "registers": {
             "kind": "vrefbuf",
-            "version": "v2a1",
+            "version": "v2a3",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {
@@ -13793,6 +13869,22 @@
             "version": "h7_b",
             "block": "COMP"
           },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PB0",
@@ -13835,6 +13927,22 @@
             "kind": "comp",
             "version": "h7_b",
             "block": "COMP"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            }
           },
           "pins": [
             {
@@ -14092,7 +14200,7 @@
           "address": 1208090624,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -15421,6 +15529,18 @@
             "kind": "flash",
             "version": "v5_h7",
             "block": "FLASH"
+          },
+          "rcc": {
+            "bus_clock": "HCLK3",
+            "kernel_clock": "HCLK3",
+            "enable": {
+              "register": "AHB3ENR",
+              "field": "FLASHEN"
+            },
+            "stop_enable": {
+              "register": "AHB3LPENR",
+              "field": "FLASHLPEN"
+            }
           },
           "interrupts": [
             {
@@ -16922,6 +17042,22 @@
             "version": "v1",
             "block": "JPEG"
           },
+          "rcc": {
+            "bus_clock": "HCLK3",
+            "kernel_clock": "HCLK3",
+            "enable": {
+              "register": "AHB3ENR",
+              "field": "JPGDECEN"
+            },
+            "reset": {
+              "register": "AHB3RSTR",
+              "field": "JPGDECRST"
+            },
+            "stop_enable": {
+              "register": "AHB3LPENR",
+              "field": "JPGDECLPEN"
+            }
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -18210,7 +18346,7 @@
           "address": 1073829888,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -18372,7 +18508,7 @@
           "address": 1073830912,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -18509,7 +18645,7 @@
           "address": 1073831936,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -18601,7 +18737,7 @@
           "address": 1476416512,
           "registers": {
             "kind": "sai",
-            "version": "v3_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -22814,8 +22950,24 @@
           "address": 1476410368,
           "registers": {
             "kind": "vrefbuf",
-            "version": "v2a1",
+            "version": "v2a3",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {

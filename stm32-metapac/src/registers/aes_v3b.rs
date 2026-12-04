@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -58,7 +58,7 @@ pub(crate) static REGISTERS: IR = IR {
                 })),
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -87,7 +87,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ier",
-                description: Some("interrupt enable register"),
+                description: Some("Interrupt enable register"),
                 array: None,
                 byte_offset: 0x300,
                 inner: BlockItemInner::Register(Register {
@@ -98,22 +98,22 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "isr",
-                description: Some("interrupt status register"),
+                description: Some("Interrupt status register"),
                 array: None,
                 byte_offset: 0x304,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Isr"),
                 }),
             },
             BlockItem {
                 name: "icr",
-                description: Some("interrupt clear register"),
+                description: Some("Interrupt clear register"),
                 array: None,
                 byte_offset: 0x308,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Icr"),
                 }),
@@ -191,7 +191,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Keysize"),
                 },
                 Field {
                     name: "npblb",
@@ -203,11 +203,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "kmod",
-                    description: Some("Key mode selection"),
+                    description: Some("Key mode selection (reserved on STM32WBA2, which has no SAES)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Kmod"),
                 },
                 Field {
                     name: "iprst",
@@ -321,14 +321,6 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("Status register"),
             bit_size: 32,
             fields: &[
-                Field {
-                    name: "ccf",
-                    description: Some("Computation complete flag"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
                 Field {
                     name: "rderr",
                     description: Some("Read error flag"),
@@ -452,24 +444,58 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Keysize",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Bits128",
+                    description: Some("128-bit"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Bits256",
+                    description: Some("256-bit"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Kmod",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Normal",
+                    description: Some("Normal key mode, key loaded in the key registers by software"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "SharedKey",
+                    description: Some("Shared key mode, key shared by the SAES peripheral"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
             name: "Mode",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Mode1",
+                    name: "Decryption",
+                    description: Some("Decryption"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Encryption",
                     description: Some("Encryption"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Mode2",
+                    name: "KeyDerivation",
                     description: Some("Key derivation (or key preparation for ECB/CBC decryption)"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "Mode3",
-                    description: Some("Decryption"),
-                    value: 2,
                 },
             ],
         },

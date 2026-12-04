@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Dlyb",
         extends: None,
-        description: Some("Delay Block for specified pheripheral"),
+        description: Some("Delay block"),
         items: &[
             BlockItem {
                 name: "cr",
@@ -47,7 +47,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "unit",
-                    description: Some("Delay Defines the delay of a Unit delay cell."),
+                    description: Some("Delay of a unit delay cell."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 7,
                     array: None,

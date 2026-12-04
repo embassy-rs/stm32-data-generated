@@ -102,7 +102,7 @@
       },
       {
         "name": "APB1ENR1",
-        "description": "APB1ENR1",
+        "description": "APB1 peripheral clock enable register 1",
         "byte_offset": 88,
         "fieldset": "APB1ENR1"
       },
@@ -114,7 +114,7 @@
       },
       {
         "name": "APB2ENR",
-        "description": "APB2ENR",
+        "description": "APB2 peripheral clock enable register",
         "byte_offset": 96,
         "fieldset": "APB2ENR"
       },
@@ -138,7 +138,7 @@
       },
       {
         "name": "APB1SMENR1",
-        "description": "APB1SMENR1",
+        "description": "APB1 peripheral clocks enable in Sleep and Stop modes register 1",
         "byte_offset": 120,
         "fieldset": "APB1SMENR1"
       },
@@ -150,25 +150,25 @@
       },
       {
         "name": "APB2SMENR",
-        "description": "APB2SMENR",
+        "description": "APB2 peripheral clocks enable in Sleep and Stop modes register",
         "byte_offset": 128,
         "fieldset": "APB2SMENR"
       },
       {
         "name": "CCIPR",
-        "description": "CCIPR",
+        "description": "Peripherals independent clock configuration register",
         "byte_offset": 136,
         "fieldset": "CCIPR"
       },
       {
         "name": "BDCR",
-        "description": "BDCR",
+        "description": "RTC domain control register",
         "byte_offset": 144,
         "fieldset": "BDCR"
       },
       {
         "name": "CSR",
-        "description": "CSR",
+        "description": "Control/status register",
         "byte_offset": 148,
         "fieldset": "CSR"
       },
@@ -180,7 +180,7 @@
       },
       {
         "name": "CCIPR2",
-        "description": "Peripherals independent clock configuration register",
+        "description": "Peripherals independent clock configuration register 2",
         "byte_offset": 156,
         "fieldset": "CCIPR2"
       }
@@ -250,7 +250,7 @@
       },
       {
         "name": "DMAMUX1RST",
-        "description": "DMAMUX1RST",
+        "description": "DMAMUX1 reset",
         "bit_offset": 2,
         "bit_size": 1
       },
@@ -327,7 +327,7 @@
       },
       {
         "name": "CRCSMEN",
-        "description": "CRCSMEN",
+        "description": "CRC clock enable during Sleep and Stop modes",
         "bit_offset": 12,
         "bit_size": 1
       }
@@ -380,31 +380,31 @@
       },
       {
         "name": "ADC12EN",
-        "description": "ADC clock enable",
+        "description": "ADC12 clock enable",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "ADC345EN",
-        "description": "DCMI clock enable",
+        "description": "ADC345 clock enable",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "DAC1EN",
-        "description": "AES accelerator clock enable",
+        "description": "DAC1 clock enable",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "DAC2EN",
-        "description": "HASH clock enable",
+        "description": "DAC2 clock enable",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "DAC3EN",
-        "description": "Random Number Generator clock enable",
+        "description": "DAC3 clock enable",
         "bit_offset": 18,
         "bit_size": 1
       },
@@ -475,13 +475,13 @@
       },
       {
         "name": "ADC12RST",
-        "description": "ADC reset",
+        "description": "ADC12 reset",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "ADC345RST",
-        "description": "SAR ADC345 interface reset",
+        "description": "ADC345 reset",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -582,49 +582,49 @@
       },
       {
         "name": "ADC12SMEN",
-        "description": "ADC clocks enable during Sleep and Stop modes",
+        "description": "ADC12 clock enable during Sleep and Stop modes",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "ADC345SMEN",
-        "description": "DCMI clock enable during Sleep and Stop modes",
+        "description": "ADC345 clock enable during Sleep and Stop modes",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "DAC1SMEN",
-        "description": "AES accelerator clocks enable during Sleep and Stop modes",
+        "description": "DAC1 clock enable during Sleep and Stop modes",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "DAC2SMEN",
-        "description": "HASH clock enable during Sleep and Stop modes",
+        "description": "DAC2 clock enable during Sleep and Stop modes",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "DAC3SMEN",
-        "description": "DAC3 clock enable during sleep mode",
+        "description": "DAC3 clock enable during Sleep and Stop modes",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
         "name": "DAC4SMEN",
-        "description": "DAC4 clock enable during sleep mode",
+        "description": "DAC4 clock enable during Sleep and Stop modes",
         "bit_offset": 19,
         "bit_size": 1
       },
       {
-        "name": "AESMEN",
-        "description": "Cryptography clock enable during sleep mode",
+        "name": "AESSMEN",
+        "description": "AES clock enable during Sleep and Stop modes",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
-        "name": "RNGEN",
-        "description": "Random Number Generator clock enable during sleep mode",
+        "name": "RNGSMEN",
+        "description": "RNG clock enable during Sleep and Stop modes",
         "bit_offset": 26,
         "bit_size": 1
       }
@@ -658,7 +658,7 @@
       },
       {
         "name": "QUADSPIRST",
-        "description": "Quad SPI 1 module reset",
+        "description": "QUADSPI reset",
         "bit_offset": 8,
         "bit_size": 1
       }
@@ -682,7 +682,7 @@
     ]
   },
   "fieldset/APB1ENR1": {
-    "description": "APB1ENR1",
+    "description": "APB1 peripheral clock enable register 1",
     "fields": [
       {
         "name": "TIM2EN",
@@ -722,7 +722,7 @@
       },
       {
         "name": "CRSEN",
-        "description": "CRSclock enable",
+        "description": "CRS clock enable",
         "bit_offset": 8,
         "bit_size": 1
       },
@@ -858,7 +858,7 @@
       },
       {
         "name": "TIM4RST",
-        "description": "TIM3 timer reset",
+        "description": "TIM4 timer reset",
         "bit_offset": 2,
         "bit_size": 1
       },
@@ -990,7 +990,7 @@
     ]
   },
   "fieldset/APB1SMENR1": {
-    "description": "APB1SMENR1",
+    "description": "APB1 peripheral clocks enable in Sleep and Stop modes register 1",
     "fields": [
       {
         "name": "TIM2SMEN",
@@ -1053,7 +1053,7 @@
         "bit_size": 1
       },
       {
-        "name": "SP3SMEN",
+        "name": "SPI3SMEN",
         "description": "SPI3 clocks enable during Sleep and Stop modes",
         "bit_offset": 15,
         "bit_size": 1
@@ -1150,7 +1150,7 @@
     ]
   },
   "fieldset/APB2ENR": {
-    "description": "APB2ENR",
+    "description": "APB2 peripheral clock enable register",
     "fields": [
       {
         "name": "SYSCFGEN",
@@ -1178,7 +1178,7 @@
       },
       {
         "name": "USART1EN",
-        "description": "USART1clock enable",
+        "description": "USART1 clock enable",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -1304,7 +1304,7 @@
     ]
   },
   "fieldset/APB2SMENR": {
-    "description": "APB2SMENR",
+    "description": "APB2 peripheral clocks enable in Sleep and Stop modes register",
     "fields": [
       {
         "name": "SYSCFGSMEN",
@@ -1332,7 +1332,7 @@
       },
       {
         "name": "USART1SMEN",
-        "description": "USART1clocks enable during Sleep and Stop modes",
+        "description": "USART1 clocks enable during Sleep and Stop modes",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -1381,7 +1381,7 @@
     ]
   },
   "fieldset/BDCR": {
-    "description": "BDCR",
+    "description": "RTC domain control register",
     "fields": [
       {
         "name": "LSEON",
@@ -1403,20 +1403,20 @@
       },
       {
         "name": "LSEDRV",
-        "description": "SE oscillator drive capability",
+        "description": "LSE oscillator drive capability",
         "bit_offset": 3,
         "bit_size": 2,
         "enum": "LSEDRV"
       },
       {
         "name": "LSECSSON",
-        "description": "LSECSSON",
+        "description": "CSS on LSE enable",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
         "name": "LSECSSD",
-        "description": "LSECSSD",
+        "description": "CSS on LSE failure detection",
         "bit_offset": 6,
         "bit_size": 1
       },
@@ -1455,7 +1455,7 @@
     ]
   },
   "fieldset/CCIPR": {
-    "description": "CCIPR",
+    "description": "Peripherals independent clock configuration register",
     "fields": [
       {
         "name": "USART1SEL",
@@ -1469,35 +1469,35 @@
         "description": "USART2 clock source selection.",
         "bit_offset": 2,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "USART3SEL",
         "description": "USART3 clock source selection.",
         "bit_offset": 4,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "UART4SEL",
         "description": "UART4 clock source selection.",
         "bit_offset": 6,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "UART5SEL",
         "description": "UART5 clock source selection.",
         "bit_offset": 8,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "LPUART1SEL",
         "description": "LPUART1 clock source selection.",
         "bit_offset": 10,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "LPUARTSEL"
       },
       {
         "name": "I2C1SEL",
@@ -1572,7 +1572,7 @@
     ]
   },
   "fieldset/CCIPR2": {
-    "description": "Peripherals independent clock configuration register",
+    "description": "Peripherals independent clock configuration register 2",
     "fields": [
       {
         "name": "I2C4SEL",
@@ -1582,11 +1582,11 @@
         "enum": "I2CSEL"
       },
       {
-        "name": "QSPISEL",
-        "description": "Octospi clock source selection.",
+        "name": "QUADSPISEL",
+        "description": "QUADSPI clock source selection",
         "bit_offset": 20,
         "bit_size": 2,
-        "enum": "QSPISEL"
+        "enum": "QUADSPISEL"
       }
     ]
   },
@@ -1880,7 +1880,7 @@
     ]
   },
   "fieldset/CSR": {
-    "description": "CSR",
+    "description": "Control/status register",
     "fields": [
       {
         "name": "LSION",
@@ -1908,7 +1908,7 @@
       },
       {
         "name": "PINRSTF",
-        "description": "Pad reset flag",
+        "description": "Pin reset flag",
         "bit_offset": 26,
         "bit_size": 1
       },
@@ -1948,14 +1948,14 @@
     "description": "Internal clock sources calibration register",
     "fields": [
       {
-        "name": "HSICAL0",
-        "description": "Internal High Speed clock Calibration",
+        "name": "HSICAL",
+        "description": "HSI16 clock calibration",
         "bit_offset": 16,
         "bit_size": 8
       },
       {
         "name": "HSITRIM",
-        "description": "Internal High Speed clock trimming",
+        "description": "HSI16 clock trimming",
         "bit_offset": 24,
         "bit_size": 7
       }
@@ -1966,14 +1966,14 @@
     "fields": [
       {
         "name": "PLLSRC",
-        "description": "Main PLL, PLLSAI1 and PLLSAI2 entry clock source",
+        "description": "Main PLL entry clock source",
         "bit_offset": 0,
         "bit_size": 2,
         "enum": "PLLSRC"
       },
       {
         "name": "PLLM",
-        "description": "Division factor for the main PLL and audio PLL (PLLSAI1 and PLLSAI2) input clock",
+        "description": "Division factor for the main PLL input clock",
         "bit_offset": 4,
         "bit_size": 4,
         "enum": "PLLM"
@@ -1987,46 +1987,46 @@
       },
       {
         "name": "PLLPEN",
-        "description": "Main PLL PLLSAI3CLK output enable",
+        "description": "Main PLL \"P\" clock output enable",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "PLLPBIT",
-        "description": "Main PLL division factor for PLLSAI3CLK (SAI1 and SAI2 clock)",
+        "description": "Main PLL division factor for PLL \"P\" clock (7 or 17), used when PLLP (PLLPDIV in the RM) is 0. RM name: PLLP",
         "bit_offset": 17,
         "bit_size": 1,
         "enum": "PLLPBIT"
       },
       {
         "name": "PLLQEN",
-        "description": "Main PLL PLLUSB1CLK output enable",
+        "description": "Main PLL \"Q\" clock output enable",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "PLLQ",
-        "description": "Main PLL division factor for PLLUSB1CLK(48 MHz clock)",
+        "description": "Main PLL division factor for PLL \"Q\" clock",
         "bit_offset": 21,
         "bit_size": 2,
         "enum": "PLLQ"
       },
       {
         "name": "PLLREN",
-        "description": "Main PLL PLLCLK output enable",
+        "description": "Main PLL \"R\" clock output enable",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "PLLR",
-        "description": "Main PLL division factor for PLLCLK (system clock)",
+        "description": "Main PLL division factor for PLL \"R\" clock (system clock)",
         "bit_offset": 25,
         "bit_size": 2,
         "enum": "PLLR"
       },
       {
         "name": "PLLP",
-        "description": "Main PLL division factor for PLLSAI2CLK",
+        "description": "Main PLL division factor for PLL \"P\" clock. RM name: PLLPDIV. 0: PLL \"P\" divider is selected by PLLPBIT (RM: PLLP)",
         "bit_offset": 27,
         "bit_size": 5,
         "enum": "PLLP"
@@ -2208,6 +2208,31 @@
       }
     ]
   },
+  "enum/LPUARTSEL": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "PCLK1",
+        "description": "PCLK1 clock selected as LPUART1 clock.",
+        "value": 0
+      },
+      {
+        "name": "SYS",
+        "description": "System clock (SYSCLK) selected as LPUART1 clock.",
+        "value": 1
+      },
+      {
+        "name": "HSI",
+        "description": "HSI16 clock selected as LPUART1 clock.",
+        "value": 2
+      },
+      {
+        "name": "LSE",
+        "description": "LSE clock selected as LPUART1 clock.",
+        "value": 3
+      }
+    ]
+  },
   "enum/LSCOSEL": {
     "bit_size": 1,
     "variants": [
@@ -2302,7 +2327,7 @@
         "value": 4
       },
       {
-        "name": "PLLCLK",
+        "name": "PLL1_R",
         "description": "Main PLLCLK selected as MCO source",
         "value": 5
       },
@@ -3107,7 +3132,7 @@
       }
     ]
   },
-  "enum/QSPISEL": {
+  "enum/QUADSPISEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -3197,12 +3222,12 @@
       }
     ]
   },
-  "enum/UARTSEL": {
+  "enum/USART1SEL": {
     "bit_size": 2,
     "variants": [
       {
-        "name": "PCLK1",
-        "description": "PCLK1 clock selected as UART clock.",
+        "name": "PCLK2",
+        "description": "PCLK2 clock selected as UART clock.",
         "value": 0
       },
       {
@@ -3222,12 +3247,12 @@
       }
     ]
   },
-  "enum/USART1SEL": {
+  "enum/USARTSEL": {
     "bit_size": 2,
     "variants": [
       {
-        "name": "PCLK2",
-        "description": "PCLK2 clock selected as UART clock.",
+        "name": "PCLK1",
+        "description": "PCLK1 clock selected as UART clock.",
         "value": 0
       },
       {

@@ -81,11 +81,6 @@
         "description": "input selection register",
         "byte_offset": 92,
         "fieldset": "TISEL_1CH"
-      },
-      {
-        "name": "OR",
-        "description": "Option register 1\nNote: Check Reference Manual to parse this register content",
-        "byte_offset": 104
       }
     ]
   },
@@ -166,6 +161,11 @@
         "name": "DMAR",
         "description": "DMA address for full transfer",
         "byte_offset": 992
+      },
+      {
+        "name": "OR",
+        "description": "Option register 1 (only on TIM16/TIM17)\nNote: Check Reference Manual to parse this register content",
+        "byte_offset": 104
       }
     ]
   },
@@ -299,21 +299,21 @@
         "name": "CCMR_Input",
         "description": "capture/compare mode register 1 (input mode)",
         "array": {
-          "len": 2,
+          "len": 1,
           "stride": 4
         },
         "byte_offset": 24,
-        "fieldset": "CCMR_Input_1CH"
+        "fieldset": "CCMR_Input_2CH"
       },
       {
         "name": "CCMR_Output",
         "description": "capture/compare mode register 1 (output mode)",
         "array": {
-          "len": 2,
+          "len": 1,
           "stride": 4
         },
         "byte_offset": 24,
-        "fieldset": "CCMR_Output_1CH"
+        "fieldset": "CCMR_Output_2CH"
       },
       {
         "name": "CCER",
@@ -323,7 +323,7 @@
       },
       {
         "name": "CCR",
-        "description": "capture/compare register x (x=1-2)",
+        "description": "capture/compare register x (x=1-2) (Dither mode disabled)",
         "array": {
           "len": 2,
           "stride": 4
@@ -376,7 +376,7 @@
         "name": "SMCR",
         "description": "slave mode control register",
         "byte_offset": 8,
-        "fieldset": "SMCR_ADV"
+        "fieldset": "SMCR_GP16"
       },
       {
         "name": "DIER",
@@ -433,13 +433,23 @@
       },
       {
         "name": "CCR",
-        "description": "capture/compare register x (x=1-4)",
+        "description": "capture/compare register x (x=1-4) (Dither mode disabled)",
         "array": {
           "len": 4,
           "stride": 4
         },
         "byte_offset": 52,
         "fieldset": "CCR_1CH"
+      },
+      {
+        "name": "CCR_DITHER",
+        "description": "capture/compare register x (x=1-4) (Dither mode enabled)",
+        "array": {
+          "len": 4,
+          "stride": 4
+        },
+        "byte_offset": 52,
+        "fieldset": "CCR_DITHER_1CH"
       },
       {
         "name": "ECR",
@@ -720,7 +730,7 @@
       },
       {
         "name": "CNT_DITHER",
-        "description": "counter (Dither mode enbled)",
+        "description": "counter (UIF copy view, UIFREMAP = 1)",
         "byte_offset": 36,
         "fieldset": "CNT_DITHER_GP32"
       },
@@ -1097,7 +1107,7 @@
       },
       {
         "name": "CCNP",
-        "description": "Capture/Compare x (x=1) output Polarity",
+        "description": "Capture/Compare x (x=1) complementary output polarity",
         "bit_offset": 3,
         "bit_size": 1,
         "array": {
@@ -1149,7 +1159,7 @@
       },
       {
         "name": "CCNP",
-        "description": "Capture/Compare x (x=1-2) output Polarity",
+        "description": "Capture/Compare x (x=1-2) complementary output polarity",
         "bit_offset": 3,
         "bit_size": 1,
         "array": {
@@ -1211,7 +1221,7 @@
       },
       {
         "name": "CCNP",
-        "description": "Capture/Compare x (x=1-4) output Polarity",
+        "description": "Capture/Compare x (x=1-4) complementary output polarity",
         "bit_offset": 3,
         "bit_size": 1,
         "array": {
@@ -1246,7 +1256,7 @@
       },
       {
         "name": "CCNP",
-        "description": "Capture/Compare x (x=1-4) output Polarity",
+        "description": "Capture/Compare x (x=1-4) complementary output polarity",
         "bit_offset": 3,
         "bit_size": 1,
         "array": {
@@ -1333,7 +1343,8 @@
         "array": {
           "len": 1,
           "stride": 8
-        }
+        },
+        "enum": "ICPSC"
       },
       {
         "name": "ICF",
@@ -1350,7 +1361,7 @@
   },
   "fieldset/CCMR_Input_2CH": {
     "extends": "CCMR_Input_1CH",
-    "description": "capture/compare mode register x (x=1) (input mode)",
+    "description": "capture/compare mode register x (x=1-2) (input mode)",
     "fields": [
       {
         "name": "CCS",
@@ -1371,7 +1382,8 @@
         "array": {
           "len": 2,
           "stride": 8
-        }
+        },
+        "enum": "ICPSC"
       },
       {
         "name": "ICF",
@@ -1438,7 +1450,17 @@
           "len": 1,
           "stride": 8
         },
-        "enum": "OCM"
+        "enum": "OCM_1CH"
+      },
+      {
+        "name": "OCCE",
+        "description": "Output compare y clear enable (only on TIM16/TIM17)",
+        "bit_offset": 7,
+        "bit_size": 1,
+        "array": {
+          "len": 1,
+          "stride": 8
+        }
       }
     ]
   },
@@ -1495,7 +1517,17 @@
           "len": 2,
           "stride": 8
         },
-        "enum": "OCM"
+        "enum": "OCM_2CH"
+      },
+      {
+        "name": "OCCE",
+        "description": "Output compare y clear enable (only on TIM15)",
+        "bit_offset": 7,
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 8
+        }
       }
     ]
   },
@@ -1512,6 +1544,26 @@
           "len": 2,
           "stride": 8
         }
+      },
+      {
+        "name": "OCM",
+        "description": "Output compare y mode",
+        "bit_offset": [
+          {
+            "start": 4,
+            "end": 6
+          },
+          {
+            "start": 16,
+            "end": 16
+          }
+        ],
+        "bit_size": 4,
+        "array": {
+          "len": 2,
+          "stride": 8
+        },
+        "enum": "OCM"
       }
     ]
   },
@@ -1612,7 +1664,7 @@
     ]
   },
   "fieldset/CNT_DITHER_GP32": {
-    "description": "counter (Dither mode enabled)",
+    "description": "counter (UIF copy view, UIFREMAP = 1)",
     "fields": [
       {
         "name": "CNT",
@@ -1665,7 +1717,7 @@
       },
       {
         "name": "OPM",
-        "description": "One-pulse mode enbaled",
+        "description": "One-pulse mode",
         "bit_offset": 3,
         "bit_size": 1
       },
@@ -1750,7 +1802,7 @@
       },
       {
         "name": "OISN",
-        "description": "Output Idle state x (x=1)",
+        "description": "Output Idle state x (x=1) complementary output",
         "bit_offset": 9,
         "bit_size": 1,
         "array": {
@@ -1766,17 +1818,8 @@
       {
         "name": "MMS",
         "description": "Master mode selection",
-        "bit_offset": [
-          {
-            "start": 4,
-            "end": 6
-          },
-          {
-            "start": 25,
-            "end": 25
-          }
-        ],
-        "bit_size": 4,
+        "bit_offset": 4,
+        "bit_size": 3,
         "enum": "MMS"
       },
       {
@@ -1785,6 +1828,12 @@
         "bit_offset": 7,
         "bit_size": 1,
         "enum": "TI1S"
+      },
+      {
+        "name": "ADSYNC",
+        "description": "ADC synchronization (only on STM32N6/U3/WBA2/WBA6)",
+        "bit_offset": 28,
+        "bit_size": 1
       }
     ]
   },
@@ -1795,17 +1844,8 @@
       {
         "name": "MMS",
         "description": "Master mode selection",
-        "bit_offset": [
-          {
-            "start": 4,
-            "end": 6
-          },
-          {
-            "start": 25,
-            "end": 25
-          }
-        ],
-        "bit_size": 4,
+        "bit_offset": 4,
+        "bit_size": 3,
         "enum": "MMS"
       },
       {
@@ -1824,6 +1864,12 @@
           "len": 2,
           "stride": 2
         }
+      },
+      {
+        "name": "ADSYNC",
+        "description": "ADC synchronization (only on STM32N6/U3/WBA2/WBA6)",
+        "bit_offset": 28,
+        "bit_size": 1
       }
     ]
   },
@@ -1843,7 +1889,7 @@
       },
       {
         "name": "OISN",
-        "description": "Output Idle state x N x (x=1-4)",
+        "description": "Output Idle state x (x=1-4) complementary output",
         "bit_offset": 9,
         "bit_size": 1,
         "array": {
@@ -1857,12 +1903,7 @@
         "bit_offset": 20,
         "bit_size": 4,
         "enum": "MMS2"
-      }
-    ]
-  },
-  "fieldset/CR2_BASIC": {
-    "description": "control register 2",
-    "fields": [
+      },
       {
         "name": "MMS",
         "description": "Master mode selection",
@@ -1877,7 +1918,25 @@
           }
         ],
         "bit_size": 4,
+        "enum": "MMS_GP"
+      }
+    ]
+  },
+  "fieldset/CR2_BASIC": {
+    "description": "control register 2",
+    "fields": [
+      {
+        "name": "MMS",
+        "description": "Master mode selection",
+        "bit_offset": 4,
+        "bit_size": 3,
         "enum": "MMS"
+      },
+      {
+        "name": "ADSYNC",
+        "description": "ADC synchronization (only on STM32N6/U3/WBA2/WBA6)",
+        "bit_offset": 28,
+        "bit_size": 1
       }
     ]
   },
@@ -1898,6 +1957,22 @@
         "bit_offset": 7,
         "bit_size": 1,
         "enum": "TI1S"
+      },
+      {
+        "name": "MMS",
+        "description": "Master mode selection",
+        "bit_offset": [
+          {
+            "start": 4,
+            "end": 6
+          },
+          {
+            "start": 25,
+            "end": 25
+          }
+        ],
+        "bit_size": 4,
+        "enum": "MMS_GP"
       }
     ]
   },
@@ -2018,6 +2093,16 @@
         "bit_size": 1
       },
       {
+        "name": "CCDE",
+        "description": "Capture/Compare x (x=1-2) DMA request enable",
+        "bit_offset": 9,
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
+      },
+      {
         "name": "COMDE",
         "description": "COM DMA request enable",
         "bit_offset": 13,
@@ -2053,7 +2138,7 @@
       },
       {
         "name": "CCDE",
-        "description": "Capture/Compare x (x=1) DMA request enable",
+        "description": "Capture/Compare x (x=1-4) DMA request enable",
         "bit_offset": 9,
         "bit_size": 1,
         "array": {
@@ -2242,7 +2327,7 @@
         "name": "PWPRSC",
         "description": "Pulse width prescaler",
         "bit_offset": 24,
-        "bit_size": 2
+        "bit_size": 3
       }
     ]
   },
@@ -2465,53 +2550,6 @@
       }
     ]
   },
-  "fieldset/SMCR_ADV": {
-    "extends": "SMCR_2CH_CMP",
-    "description": "slave mode control register",
-    "fields": [
-      {
-        "name": "OCCS",
-        "description": "OCREF clear selection",
-        "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "OCCS"
-      },
-      {
-        "name": "ETF",
-        "description": "External trigger filter",
-        "bit_offset": 8,
-        "bit_size": 4,
-        "enum": "FilterValue"
-      },
-      {
-        "name": "ETPS",
-        "description": "External trigger prescaler",
-        "bit_offset": 12,
-        "bit_size": 2,
-        "enum": "ETPS"
-      },
-      {
-        "name": "ECE",
-        "description": "External clock mode 2 enable",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "ETP",
-        "description": "External trigger polarity",
-        "bit_offset": 15,
-        "bit_size": 1,
-        "enum": "ETP"
-      },
-      {
-        "name": "SMSPS",
-        "description": "SMS preload source",
-        "bit_offset": 25,
-        "bit_size": 1,
-        "enum": "SMSPS"
-      }
-    ]
-  },
   "fieldset/SMCR_GP16": {
     "extends": "SMCR_2CH",
     "description": "slave mode control register",
@@ -2555,6 +2593,13 @@
         "bit_offset": 25,
         "bit_size": 1,
         "enum": "SMSPS"
+      },
+      {
+        "name": "OCCS",
+        "description": "OCREF clear selection",
+        "bit_offset": 3,
+        "bit_size": 1,
+        "enum": "OCCS"
       }
     ]
   },
@@ -3256,6 +3301,31 @@
       }
     ]
   },
+  "enum/ICPSC": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "Div1",
+        "description": "No prescaler, capture is done each time an edge is detected on the capture input",
+        "value": 0
+      },
+      {
+        "name": "Div2",
+        "description": "Capture is done once every 2 events",
+        "value": 1
+      },
+      {
+        "name": "Div4",
+        "description": "Capture is done once every 4 events",
+        "value": 2
+      },
+      {
+        "name": "Div8",
+        "description": "Capture is done once every 8 events",
+        "value": 3
+      }
+    ]
+  },
   "enum/IDIR": {
     "bit_size": 2,
     "variants": [
@@ -3302,7 +3372,7 @@
     ]
   },
   "enum/MMS": {
-    "bit_size": 4,
+    "bit_size": 3,
     "variants": [
       {
         "name": "Reset",
@@ -3343,11 +3413,6 @@
         "name": "CompareOC4",
         "description": "OC4REF signal is used as trigger output",
         "value": 7
-      },
-      {
-        "name": "EncoderClockOutput",
-        "description": "The encoder clock signal is used as trigger output",
-        "value": 8
       }
     ]
   },
@@ -3436,6 +3501,56 @@
       }
     ]
   },
+  "enum/MMS_GP": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Reset",
+        "description": "The UG bit from the TIMx_EGR register is used as trigger output",
+        "value": 0
+      },
+      {
+        "name": "Enable",
+        "description": "The counter enable signal, CNT_EN, is used as trigger output",
+        "value": 1
+      },
+      {
+        "name": "Update",
+        "description": "The update event is selected as trigger output",
+        "value": 2
+      },
+      {
+        "name": "ComparePulse",
+        "description": "The trigger output send a positive pulse when the CC1IF flag it to be set, as soon as a capture or a compare match occurred",
+        "value": 3
+      },
+      {
+        "name": "CompareOC1",
+        "description": "OC1REF signal is used as trigger output",
+        "value": 4
+      },
+      {
+        "name": "CompareOC2",
+        "description": "OC2REF signal is used as trigger output",
+        "value": 5
+      },
+      {
+        "name": "CompareOC3",
+        "description": "OC3REF signal is used as trigger output",
+        "value": 6
+      },
+      {
+        "name": "CompareOC4",
+        "description": "OC4REF signal is used as trigger output",
+        "value": 7
+      },
+      {
+        "name": "EncoderClockOutput",
+        "description": "The encoder clock signal is used as trigger output",
+        "value": 8
+      }
+    ]
+  },
   "enum/MSM": {
     "bit_size": 1,
     "variants": [
@@ -3511,22 +3626,22 @@
       },
       {
         "name": "Retrigerrable_OPM_Mode_1",
-        "description": "In up-counting mode, the channel is active until a trigger\nevent is detected (on tim_trgi signal). Then, a comparison is performed as in PWM\nmode 1 and the channels becomes active again at the next update. In down-counting\nmode, the channel is inactive until a trigger event is detected (on tim_trgi signal).\nThen, a comparison is performed as in PWM mode 1 and the channels becomes\ninactive again at the next update.",
+        "description": "Retriggerable OPM mode 1. In up-counting mode, the channel is active until a trigger\nevent is detected (on tim_trgi signal). Then, a comparison is performed as in PWM\nmode 1 and the channels becomes active again at the next update. In down-counting\nmode, the channel is inactive until a trigger event is detected (on tim_trgi signal).\nThen, a comparison is performed as in PWM mode 1 and the channels becomes\ninactive again at the next update.",
         "value": 8
       },
       {
         "name": "Retrigerrable_OPM_Mode_2",
-        "description": "In up-counting mode, the channel is inactive until a\ntrigger event is detected (on tim_trgi signal). Then, a comparison is performed as in\nPWM mode 2 and the channels becomes inactive again at the next update. In down-\ncounting mode, the channel is active until a trigger event is detected (on tim_trgi\nsignal). Then, a comparison is performed as in PWM mode 1 and the channels\nbecomes active again at the next update.",
+        "description": "Retriggerable OPM mode 2. In up-counting mode, the channel is inactive until a\ntrigger event is detected (on tim_trgi signal). Then, a comparison is performed as in\nPWM mode 2 and the channels becomes inactive again at the next update. In down-\ncounting mode, the channel is active until a trigger event is detected (on tim_trgi\nsignal). Then, a comparison is performed as in PWM mode 1 and the channels\nbecomes active again at the next update.",
         "value": 9
       },
       {
-        "name": "_reserved1",
-        "description": "_reserved1",
+        "name": "PulseOnCompare",
+        "description": "Pulse on compare (only on channels 3 and 4) - a pulse is generated on OCxREF upon CCRx match event, as per PWPRSC and PW in TIMx_ECR",
         "value": 10
       },
       {
-        "name": "_reserved2",
-        "description": "_reserved2",
+        "name": "DirectionOutput",
+        "description": "Direction output (only on channels 3 and 4) - OCxREF is overridden by a copy of the DIR bit",
         "value": 11
       },
       {
@@ -3548,6 +3663,116 @@
         "name": "Asymmetric_PWM_Mode_2",
         "description": "tim_oc1ref has the same behavior as in PWM mode 2.\ntim_oc1refc outputs tim_oc1ref when the counter is counting up, tim_oc2ref when it is\ncounting down.",
         "value": 15
+      }
+    ]
+  },
+  "enum/OCM_1CH": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Frozen",
+        "description": "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs",
+        "value": 0
+      },
+      {
+        "name": "ActiveOnMatch",
+        "description": "Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register",
+        "value": 1
+      },
+      {
+        "name": "InactiveOnMatch",
+        "description": "Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register",
+        "value": 2
+      },
+      {
+        "name": "Toggle",
+        "description": "OCyREF toggles when TIMx_CNT=TIMx_CCRy",
+        "value": 3
+      },
+      {
+        "name": "ForceInactive",
+        "description": "OCyREF is forced low",
+        "value": 4
+      },
+      {
+        "name": "ForceActive",
+        "description": "OCyREF is forced high",
+        "value": 5
+      },
+      {
+        "name": "PwmMode1",
+        "description": "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active",
+        "value": 6
+      },
+      {
+        "name": "PwmMode2",
+        "description": "Inversely to PwmMode1",
+        "value": 7
+      }
+    ]
+  },
+  "enum/OCM_2CH": {
+    "bit_size": 4,
+    "variants": [
+      {
+        "name": "Frozen",
+        "description": "The comparison between the output compare register TIMx_CCRy and the counter TIMx_CNT has no effect on the outputs",
+        "value": 0
+      },
+      {
+        "name": "ActiveOnMatch",
+        "description": "Set channel to active level on match. OCyREF signal is forced high when the counter matches the capture/compare register",
+        "value": 1
+      },
+      {
+        "name": "InactiveOnMatch",
+        "description": "Set channel to inactive level on match. OCyREF signal is forced low when the counter matches the capture/compare register",
+        "value": 2
+      },
+      {
+        "name": "Toggle",
+        "description": "OCyREF toggles when TIMx_CNT=TIMx_CCRy",
+        "value": 3
+      },
+      {
+        "name": "ForceInactive",
+        "description": "OCyREF is forced low",
+        "value": 4
+      },
+      {
+        "name": "ForceActive",
+        "description": "OCyREF is forced high",
+        "value": 5
+      },
+      {
+        "name": "PwmMode1",
+        "description": "In upcounting, channel is active as long as TIMx_CNT<TIMx_CCRy else inactive. In downcounting, channel is inactive as long as TIMx_CNT>TIMx_CCRy else active",
+        "value": 6
+      },
+      {
+        "name": "PwmMode2",
+        "description": "Inversely to PwmMode1",
+        "value": 7
+      },
+      {
+        "name": "Retrigerrable_OPM_Mode_1",
+        "description": "Retriggerable OPM mode 1. In up-counting mode, the channel is active until a trigger\nevent is detected (on tim_trgi signal). Then, a comparison is performed as in PWM\nmode 1 and the channels becomes active again at the next update. In down-counting\nmode, the channel is inactive until a trigger event is detected (on tim_trgi signal).\nThen, a comparison is performed as in PWM mode 1 and the channels becomes\ninactive again at the next update.",
+        "value": 8
+      },
+      {
+        "name": "Retrigerrable_OPM_Mode_2",
+        "description": "Retriggerable OPM mode 2. In up-counting mode, the channel is inactive until a\ntrigger event is detected (on tim_trgi signal). Then, a comparison is performed as in\nPWM mode 2 and the channels becomes inactive again at the next update. In down-\ncounting mode, the channel is active until a trigger event is detected (on tim_trgi\nsignal). Then, a comparison is performed as in PWM mode 1 and the channels\nbecomes active again at the next update.",
+        "value": 9
+      },
+      {
+        "name": "Combined_PWM_Mode_1",
+        "description": "tim_oc1ref has the same behavior as in PWM mode 1.\ntim_oc1refc is the logical OR between tim_oc1ref and tim_oc2ref.",
+        "value": 12
+      },
+      {
+        "name": "Combined_PWM_Mode_2",
+        "description": "tim_oc1ref has the same behavior as in PWM mode 2.\ntim_oc1refc is the logical AND between tim_oc1ref and tim_oc2ref.",
+        "value": 13
       }
     ]
   },
@@ -3591,12 +3816,12 @@
       },
       {
         "name": "Encoder_Mode_1",
-        "description": "Encoder mode 1 - Counter counts up/down on TI2FP1 edge depending on TI1FP2 level.",
+        "description": "Encoder mode 1 - Counter counts up/down on TI1FP1 edge depending on TI2FP2 level.",
         "value": 1
       },
       {
         "name": "Encoder_Mode_2",
-        "description": "Encoder mode 2 - Counter counts up/down on TI1FP2 edge depending on TI2FP1 level.",
+        "description": "Encoder mode 2 - Counter counts up/down on TI2FP2 edge depending on TI1FP1 level.",
         "value": 2
       },
       {
@@ -3631,7 +3856,7 @@
       },
       {
         "name": "Combined_Gated_Trigger",
-        "description": "The counter clock is enabled when the trigger input (tim_trgi) is high. The counter stops and is reset) as soon as the trigger becomes low. Both start and stop of the counter are controlled.",
+        "description": "Combined gated + reset mode - The counter clock is enabled when the trigger input (tim_trgi) is high. The counter stops and is reset as soon as the trigger becomes low. Both start and stop of the counter are controlled.",
         "value": 9
       },
       {

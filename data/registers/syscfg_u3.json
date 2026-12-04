@@ -70,25 +70,25 @@
     "fields": [
       {
         "name": "NCC1",
-        "description": "NMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>.",
+        "description": "NMOS compensation code of the I/Os supplied by VDD.",
         "bit_offset": 0,
         "bit_size": 4
       },
       {
         "name": "PCC1",
-        "description": "PMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>.",
+        "description": "PMOS compensation code of the I/Os supplied by VDD.",
         "bit_offset": 4,
         "bit_size": 4
       },
       {
         "name": "NCC2",
-        "description": "NMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
+        "description": "NMOS compensation code of the I/Os supplied by VDDIO2.",
         "bit_offset": 8,
         "bit_size": 4
       },
       {
         "name": "PCC2",
-        "description": "PMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
+        "description": "PMOS compensation code of the I/Os supplied by VDDIO2.",
         "bit_offset": 12,
         "bit_size": 4
       }
@@ -107,7 +107,8 @@
         "name": "CS1",
         "description": "VDD I/O code selection.",
         "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "CS"
       },
       {
         "name": "EN2",
@@ -119,7 +120,8 @@
         "name": "CS2",
         "description": "VDDIO2 I/O code selection.",
         "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "CS"
       },
       {
         "name": "RDY1",
@@ -140,25 +142,25 @@
     "fields": [
       {
         "name": "NCV1",
-        "description": "NMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>.",
+        "description": "NMOS compensation value of the I/Os supplied by VDD.",
         "bit_offset": 0,
         "bit_size": 4
       },
       {
         "name": "PCV1",
-        "description": "PMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>.",
+        "description": "PMOS compensation value of the I/Os supplied by VDD.",
         "bit_offset": 4,
         "bit_size": 4
       },
       {
         "name": "NCV2",
-        "description": "NMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
+        "description": "NMOS compensation value of the I/Os supplied by VDDIO2.",
         "bit_offset": 8,
         "bit_size": 4
       },
       {
         "name": "PCV2",
-        "description": "PMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
+        "description": "PMOS compensation value of the I/Os supplied by VDDIO2.",
         "bit_offset": 12,
         "bit_size": 4
       }
@@ -194,26 +196,38 @@
       },
       {
         "name": "PB6_FMP",
-        "description": "Fast-mode Plus driving capability activation on PBi.",
+        "description": "Fast-mode Plus driving capability activation on PB6.",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "PB7_FMP",
-        "description": "Fast-mode Plus driving capability activation on PBi.",
+        "description": "Fast-mode Plus driving capability activation on PB7.",
         "bit_offset": 17,
         "bit_size": 1
       },
       {
         "name": "PB8_FMP",
-        "description": "Fast-mode Plus driving capability activation on PBi.",
+        "description": "Fast-mode Plus driving capability activation on PB8.",
         "bit_offset": 18,
         "bit_size": 1
       },
       {
         "name": "PB9_FMP",
-        "description": "Fast-mode Plus driving capability activation on PBi.",
+        "description": "Fast-mode Plus driving capability activation on PB9.",
         "bit_offset": 19,
+        "bit_size": 1
+      },
+      {
+        "name": "TSC_G2_IO1_COMP",
+        "description": "Comparator mode for TSC G2_IO1 on PB4 (only on STM32U3B5/3C5).",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "TSC_G2_IO3_COMP",
+        "description": "Comparator mode for TSC G2_IO3 on PB6 (only on STM32U3B5/3C5).",
+        "bit_offset": 25,
         "bit_size": 1
       }
     ]
@@ -291,40 +305,10 @@
     "description": "SYSCFG FPU interrupt mask register.",
     "fields": [
       {
-        "name": "FPU_IOIE",
-        "description": "Floating point unit interrupt enable bit-invalid operation.",
+        "name": "FPU_IE",
+        "description": "Floating point unit interrupts enable bits (bit 0: invalid operation, 1: divide-by-zero, 2: underflow, 3: overflow, 4: input denormal, 5: inexact).",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "FPU_DZIE",
-        "description": "Floating point unit interrupt enable bit-divide-by-zero.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "FPU_UFIE",
-        "description": "Floating point unit interrupt enable bit-underflow.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "FPU_OFIE",
-        "description": "Floating point unit interrupt enable bit-overflow.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "FPU_IDIE",
-        "description": "Floating point unit interrupt enable bit-input denormal.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "FPU_IxIE",
-        "description": "Floating point unit interrupt enable bit-inexact.",
-        "bit_offset": 5,
-        "bit_size": 1
+        "bit_size": 6
       }
     ]
   },
@@ -359,6 +343,21 @@
         "description": "FPU security.",
         "bit_offset": 3,
         "bit_size": 1
+      }
+    ]
+  },
+  "enum/CS": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Cell",
+        "description": "I/O code from the cell (available in SYSCFG_CCVR)",
+        "value": 0
+      },
+      {
+        "name": "Software",
+        "description": "I/O code from SYSCFG_CCCR",
+        "value": 1
       }
     ]
   },

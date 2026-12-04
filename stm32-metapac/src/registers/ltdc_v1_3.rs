@@ -5,33 +5,33 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Layer",
             extends: None,
-            description: Some("Cluster Layer%S"),
+            description: Some("Cluster LAYER%s."),
             items: &[
                 BlockItem {
                     name: "c0r",
-                    description: Some("Layerx Configuration 0 Register."),
+                    description: Some("Layer x configuration 0 register."),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("C0r"),
                     }),
                 },
                 BlockItem {
                     name: "c1r",
-                    description: Some("Layerx Configuration 1 Register."),
+                    description: Some("Layer x configuration 1 register."),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("C1r"),
                     }),
                 },
                 BlockItem {
                     name: "rcr",
-                    description: Some("Layerx Reload Control Register."),
+                    description: Some("Layer x reload control register."),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cr",
-                    description: Some("Layerx Control Register."),
+                    description: Some("Layer x control register."),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -53,7 +53,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "whpcr",
-                    description: Some("Layerx Window Horizontal Position Configuration Register."),
+                    description: Some("Layer x window horizontal position configuration register."),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
@@ -64,7 +64,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "wvpcr",
-                    description: Some("Layerx Window Vertical Position Configuration Register."),
+                    description: Some("Layer x window vertical position configuration register."),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
@@ -75,7 +75,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ckcr",
-                    description: Some("Layerx Color Keying Configuration Register."),
+                    description: Some("Layer x color keying configuration register."),
                     array: None,
                     byte_offset: 0x18,
                     inner: BlockItemInner::Register(Register {
@@ -86,7 +86,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "pfcr",
-                    description: Some("Layerx Pixel Format Configuration Register."),
+                    description: Some("Layer x pixel format configuration register."),
                     array: None,
                     byte_offset: 0x1c,
                     inner: BlockItemInner::Register(Register {
@@ -97,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cacr",
-                    description: Some("Layerx Constant Alpha Configuration Register."),
+                    description: Some("Layer x constant alpha configuration register."),
                     array: None,
                     byte_offset: 0x20,
                     inner: BlockItemInner::Register(Register {
@@ -108,7 +108,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "dccr",
-                    description: Some("Layerx Default Color Configuration Register."),
+                    description: Some("Layer x default color configuration register."),
                     array: None,
                     byte_offset: 0x24,
                     inner: BlockItemInner::Register(Register {
@@ -119,7 +119,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "bfcr",
-                    description: Some("Layerx Blending Factors Configuration Register."),
+                    description: Some("Layer x blending factors configuration register."),
                     array: None,
                     byte_offset: 0x28,
                     inner: BlockItemInner::Register(Register {
@@ -130,7 +130,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "blcr",
-                    description: Some("Layerx Burst Length Configuration Register."),
+                    description: Some("Layer x burst length configuration register."),
                     array: None,
                     byte_offset: 0x2c,
                     inner: BlockItemInner::Register(Register {
@@ -141,7 +141,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "pcr",
-                    description: Some("Layerx Planar Configuration Register."),
+                    description: Some("Layer x planar configuration register."),
                     array: None,
                     byte_offset: 0x30,
                     inner: BlockItemInner::Register(Register {
@@ -152,7 +152,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cfbar",
-                    description: Some("Layerx Color Frame Buffer Address Register."),
+                    description: Some("Layer x color frame buffer address register."),
                     array: None,
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
@@ -163,7 +163,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cfblr",
-                    description: Some("Layerx Color Frame Buffer Length Register."),
+                    description: Some("Layer x color frame buffer length register."),
                     array: None,
                     byte_offset: 0x38,
                     inner: BlockItemInner::Register(Register {
@@ -174,7 +174,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cfblnr",
-                    description: Some("Layerx Color Frame Buffer Line Number Register."),
+                    description: Some("Layer x color frame buffer line number register."),
                     array: None,
                     byte_offset: 0x3c,
                     inner: BlockItemInner::Register(Register {
@@ -184,63 +184,19 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "afba0r",
-                    description: Some("Layer1 Auxiliary Frame Buffer Address 0 Register."),
-                    array: None,
-                    byte_offset: 0x40,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Afba0r"),
-                    }),
-                },
-                BlockItem {
-                    name: "afba1r",
-                    description: Some("Layer1 Auxiliary Frame Buffer Address 1 Register."),
-                    array: None,
-                    byte_offset: 0x44,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Afba1r"),
-                    }),
-                },
-                BlockItem {
-                    name: "afblr",
-                    description: Some("Layer1 Auxiliary Frame Buffer Length Register."),
-                    array: None,
-                    byte_offset: 0x48,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Afblr"),
-                    }),
-                },
-                BlockItem {
-                    name: "afblnr",
-                    description: Some("Layer1 Auxiliary Frame Buffer Line Number Register."),
-                    array: None,
-                    byte_offset: 0x4c,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Afblnr"),
-                    }),
-                },
-                BlockItem {
                     name: "clutwr",
-                    description: Some("Layerx Clut Write Register."),
+                    description: Some("Layer x CLUT write register."),
                     array: None,
                     byte_offset: 0x50,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("Clutwr"),
                     }),
                 },
                 BlockItem {
                     name: "cyr0r",
-                    description: Some("Layerx Conversion Ycbcr Rgb 0 Register."),
+                    description: Some("Layer x conversion YCbCr RGB 0 register."),
                     array: None,
                     byte_offset: 0x6c,
                     inner: BlockItemInner::Register(Register {
@@ -251,7 +207,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cyr1r",
-                    description: Some("Layerx Conversion Ycbcr Rgb 1 Register."),
+                    description: Some("Layer x conversion YCbCr RGB 1 register."),
                     array: None,
                     byte_offset: 0x70,
                     inner: BlockItemInner::Register(Register {
@@ -262,7 +218,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "fpf0r",
-                    description: Some("Layerx Flexible Pixel Format 0 Register."),
+                    description: Some("Layer x flexible pixel format 0 register."),
                     array: None,
                     byte_offset: 0x74,
                     inner: BlockItemInner::Register(Register {
@@ -273,7 +229,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "fpf1r",
-                    description: Some("Layerx Flexible Pixel Format 1 Register."),
+                    description: Some("Layer x flexible pixel format 1 register."),
                     array: None,
                     byte_offset: 0x78,
                     inner: BlockItemInner::Register(Register {
@@ -287,11 +243,11 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Ltdc",
             extends: None,
-            description: Some("LCD-TFT Controller"),
+            description: Some("LCD-TFT controller."),
             items: &[
                 BlockItem {
                     name: "sscr",
-                    description: Some("Ltdc Synchronization Size Configuration Register."),
+                    description: Some("LTDC synchronization size configuration register."),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -302,7 +258,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "bpcr",
-                    description: Some("Ltdc Back Porch Configuration Register."),
+                    description: Some("LTDC back porch configuration register."),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -313,7 +269,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "awcr",
-                    description: Some("Ltdc Active Width Configuration Register."),
+                    description: Some("LTDC active width configuration register."),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
@@ -324,7 +280,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "twcr",
-                    description: Some("Ltdc Total Width Configuration Register."),
+                    description: Some("LTDC total width configuration register."),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
@@ -335,7 +291,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "gcr",
-                    description: Some("Ltdc Global Control Register."),
+                    description: Some("LTDC global control register."),
                     array: None,
                     byte_offset: 0x18,
                     inner: BlockItemInner::Register(Register {
@@ -346,29 +302,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "gc1r",
-                    description: Some("Ltdc Global Configuration 1 Register."),
+                    description: Some("LTDC global configuration 1 register."),
                     array: None,
                     byte_offset: 0x1c,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Gc1r"),
                     }),
                 },
                 BlockItem {
                     name: "gc2r",
-                    description: Some("Ltdc Global Configuration 2 Register."),
+                    description: Some("LTDC global configuration 2 register."),
                     array: None,
                     byte_offset: 0x20,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Gc2r"),
                     }),
                 },
                 BlockItem {
                     name: "srcr",
-                    description: Some("Ltdc Shadow Reload Configuration Register."),
+                    description: Some("LTDC shadow reload configuration register."),
                     array: None,
                     byte_offset: 0x24,
                     inner: BlockItemInner::Register(Register {
@@ -379,18 +335,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "gccr",
-                    description: Some("Ltdc Gamma Correction Configuration Register."),
+                    description: Some("LTDC gamma correction configuration register."),
                     array: None,
                     byte_offset: 0x28,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("Gccr"),
                     }),
                 },
                 BlockItem {
                     name: "bccr",
-                    description: Some("Ltdc Background Color Configuration Register."),
+                    description: Some("LTDC background color configuration register."),
                     array: None,
                     byte_offset: 0x2c,
                     inner: BlockItemInner::Register(Register {
@@ -401,7 +357,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ier",
-                    description: Some("Ltdc Interrupt Enable Register."),
+                    description: Some("LTDC interrupt enable register."),
                     array: None,
                     byte_offset: 0x34,
                     inner: BlockItemInner::Register(Register {
@@ -412,29 +368,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "isr",
-                    description: Some("Ltdc Interrupt Status Register."),
+                    description: Some("LTDC interrupt status register."),
                     array: None,
                     byte_offset: 0x38,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Isr"),
                     }),
                 },
                 BlockItem {
                     name: "icr",
-                    description: Some("Ltdc Interrupt Clear Register."),
+                    description: Some("LTDC interrupt clear register."),
                     array: None,
                     byte_offset: 0x3c,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("Icr"),
                     }),
                 },
                 BlockItem {
                     name: "lipcr",
-                    description: Some("Line Interrupt Position Configuration Register."),
+                    description: Some("Line interrupt position configuration register."),
                     array: None,
                     byte_offset: 0x40,
                     inner: BlockItemInner::Register(Register {
@@ -445,29 +401,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "cpsr",
-                    description: Some("Ltdc Current Position Status Register."),
+                    description: Some("LTDC current position status register."),
                     array: None,
                     byte_offset: 0x44,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Cpsr"),
                     }),
                 },
                 BlockItem {
                     name: "cdsr",
-                    description: Some("Ltdc Current Display Status Register."),
+                    description: Some("LTDC current display status register."),
                     array: None,
                     byte_offset: 0x48,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Cdsr"),
                     }),
                 },
                 BlockItem {
                     name: "edcr",
-                    description: Some("Ltdc External Display Control Register."),
+                    description: Some("LTDC external display control register."),
                     array: None,
                     byte_offset: 0x60,
                     inner: BlockItemInner::Register(Register {
@@ -478,51 +434,51 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ier2",
-                    description: Some("Ltdc Interrupt Enable Register 2."),
+                    description: Some("LTDC interrupt enable register 2."),
                     array: None,
                     byte_offset: 0x64,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Ier2"),
+                        fieldset: Some("Ier"),
                     }),
                 },
                 BlockItem {
                     name: "isr2",
-                    description: Some("Ltdc Interrupt Status Register 2."),
+                    description: Some("LTDC interrupt status register 2."),
                     array: None,
                     byte_offset: 0x68,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
-                        fieldset: Some("Isr2"),
+                        fieldset: Some("Isr"),
                     }),
                 },
                 BlockItem {
                     name: "icr2",
-                    description: Some("Ltdc Interrupt Clear Register 2."),
+                    description: Some("LTDC interrupt clear register 2."),
                     array: None,
                     byte_offset: 0x6c,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
-                        fieldset: Some("Icr2"),
+                        fieldset: Some("Icr"),
                     }),
                 },
                 BlockItem {
                     name: "lipcr2",
-                    description: Some("Line Interrupt Position Configuration Register 2."),
+                    description: Some("Line interrupt position configuration register 2."),
                     array: None,
                     byte_offset: 0x70,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Lipcr2"),
+                        fieldset: Some("Lipcr"),
                     }),
                 },
                 BlockItem {
                     name: "ecrcr",
-                    description: Some("Ltdc Expected Crc Register."),
+                    description: Some("LTDC expected CRC register."),
                     array: None,
                     byte_offset: 0x78,
                     inner: BlockItemInner::Register(Register {
@@ -533,18 +489,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ccrcr",
-                    description: Some("Ltdc Computed Crc Register."),
+                    description: Some("LTDC computed CRC register."),
                     array: None,
                     byte_offset: 0x7c,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Ccrcr"),
                     }),
                 },
                 BlockItem {
                     name: "futr",
-                    description: Some("Ltdc Fifo Underrun Threshold Register."),
+                    description: Some("LTDC FIFO underrun threshold register."),
                     array: None,
                     byte_offset: 0x90,
                     inner: BlockItemInner::Register(Register {
@@ -555,10 +511,54 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "layer",
-                    description: Some("Cluster Layer%S"),
+                    description: Some("Cluster LAYER%s."),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 256 })),
                     byte_offset: 0x100,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Layer" }),
+                },
+                BlockItem {
+                    name: "l1afba0r",
+                    description: Some("Layer 1 auxiliary frame buffer address 0 register."),
+                    array: None,
+                    byte_offset: 0x140,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Afba0r"),
+                    }),
+                },
+                BlockItem {
+                    name: "l1afba1r",
+                    description: Some("Layer 1 auxiliary frame buffer address 1 register."),
+                    array: None,
+                    byte_offset: 0x144,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Afba1r"),
+                    }),
+                },
+                BlockItem {
+                    name: "l1afblr",
+                    description: Some("Layer 1 auxiliary frame buffer length register."),
+                    array: None,
+                    byte_offset: 0x148,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Afblr"),
+                    }),
+                },
+                BlockItem {
+                    name: "l1afblnr",
+                    description: Some("Layer 1 auxiliary frame buffer line number register."),
+                    array: None,
+                    byte_offset: 0x14c,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Afblnr"),
+                    }),
                 },
             ],
         },
@@ -567,11 +567,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Afba0r",
             extends: None,
-            description: Some("Layer1 Auxiliary Frame Buffer Address 0 Register."),
+            description: Some("Layer 1 auxiliary frame buffer address 0 register."),
             bit_size: 32,
             fields: &[Field {
                 name: "afbadd0",
-                description: Some("Frame Buffer Start Address."),
+                description: Some("Frame buffer start address."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -581,11 +581,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Afba1r",
             extends: None,
-            description: Some("Layer1 Auxiliary Frame Buffer Address 1 Register."),
+            description: Some("Layer 1 auxiliary frame buffer address 1 register."),
             bit_size: 32,
             fields: &[Field {
                 name: "afbadd1",
-                description: Some("Auxiliary Frame Buffer Start Address."),
+                description: Some("Auxiliary frame buffer start address."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -595,13 +595,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Afblnr",
             extends: None,
-            description: Some("Layer1 Auxiliary Frame Buffer Line Number Register."),
+            description: Some("Layer 1 auxiliary frame buffer line number register."),
             bit_size: 32,
             fields: &[Field {
                 name: "afblnbr",
-                description: Some("Auxiliary Frame Buffer Line Number."),
+                description: Some("Auxiliary frame buffer line number."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 12,
                 array: None,
                 enumm: None,
             }],
@@ -609,22 +609,24 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Afblr",
             extends: None,
-            description: Some("Layer1 Auxiliary Frame Buffer Length Register."),
+            description: Some("Layer 1 auxiliary frame buffer length register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "afbll",
-                    description: Some("Auxiliary Frame Buffer Line Length."),
+                    description: Some("Auxiliary frame buffer line length."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 14,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "afbp",
-                    description: Some("Auxiliary Frame Buffer Pitch In Bytes."),
+                    description: Some(
+                        "Auxiliary frame buffer pitch in bytes. Signed (two's complement): negative values read the buffer from bottom to top.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 15,
                     array: None,
                     enumm: None,
                 },
@@ -633,22 +635,22 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Awcr",
             extends: None,
-            description: Some("Ltdc Active Width Configuration Register."),
+            description: Some("LTDC active width configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "aah",
-                    description: Some("Accumulated Active Height (In Units Of Horizontal Scan Line)."),
+                    description: Some("Accumulated active height (in units of horizontal scan line)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "aaw",
-                    description: Some("Accumulated Active Width (In Units Of Pixel Clock Period)."),
+                    description: Some("Accumulated active width (in units of pixel clock period)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -657,12 +659,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bccr",
             extends: None,
-            description: Some("Ltdc Background Color Configuration Register."),
+            description: Some("LTDC background color configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "bcblue",
-                    description: Some("Background Color Blue Value."),
+                    description: Some("Background color blue value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -670,7 +672,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bcgreen",
-                    description: Some("Background Color Green Value."),
+                    description: Some("Background color green value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
@@ -678,7 +680,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bcred",
-                    description: Some("Background Color Red Value."),
+                    description: Some("Background color red value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -689,12 +691,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bfcr",
             extends: None,
-            description: Some("Layerx Blending Factors Configuration Register."),
+            description: Some("Layer x blending factors configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "bf2",
-                    description: Some("Blending Factor 2."),
+                    description: Some("Blending factor 2."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -702,7 +704,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bf1",
-                    description: Some("Blending Factor 1."),
+                    description: Some("Blending factor 1."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
@@ -710,7 +712,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bor",
-                    description: Some("Blending Order."),
+                    description: Some("Blending order."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -721,36 +723,38 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Blcr",
             extends: None,
-            description: Some("Layerx Burst Length Configuration Register."),
+            description: Some("Layer x burst length configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "bl",
-                description: Some("Burst Length."),
+                description: Some(
+                    "Burst length in 64-bit words. 0x00: 16-word burst (maximum), 0x01..0x10: 1- to 16-word burst.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
+                bit_size: 5,
                 array: None,
-                enumm: Some("Bl"),
+                enumm: None,
             }],
         },
         FieldSet {
             name: "Bpcr",
             extends: None,
-            description: Some("Ltdc Back Porch Configuration Register."),
+            description: Some("LTDC back porch configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "avbp",
-                    description: Some("Accumulated Vertical Back Porch (In Units Of Horizontal Scan Line)."),
+                    description: Some("Accumulated vertical back porch (in units of horizontal scan line)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "ahbp",
-                    description: Some("Accumulated Horizontal Back Porch (In Units Of Pixel Clock Period)."),
+                    description: Some("Accumulated horizontal back porch (in units of pixel clock period)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -759,12 +763,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "C0r",
             extends: None,
-            description: Some("Layerx Configuration 0 Register."),
+            description: Some("Layer x configuration 0 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ckta",
-                    description: Some("Color Key Transparency Ability."),
+                    description: Some("Color key transparency ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -772,7 +776,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cfbda",
-                    description: Some("Color Frame Buffer Duplication Ability."),
+                    description: Some("Color frame buffer duplication ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -780,7 +784,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cfbpa",
-                    description: Some("Color Frame Buffer Pitch Ability."),
+                    description: Some("Color frame buffer pitch ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -788,7 +792,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "apa",
-                    description: Some("Alpha Plane Ability."),
+                    description: Some("Alpha plane ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -796,7 +800,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcp",
-                    description: Some("Default Color Programmability."),
+                    description: Some("Default color programmability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -804,7 +808,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wina",
-                    description: Some("Windowing Ability."),
+                    description: Some("Windowing ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -812,7 +816,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cluta",
-                    description: Some("Clut Ability."),
+                    description: Some("CLUT ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -820,7 +824,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ckra",
-                    description: Some("Color Key Replace Ability."),
+                    description: Some("Color key replace ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -828,7 +832,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f21",
-                    description: Some("Blending Factor 2, Ability For: 1.0."),
+                    description: Some("Blending factor 2, ability for: 1.0."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -836,7 +840,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f20",
-                    description: Some("Blending Factor 2, Ability For: 0.0."),
+                    description: Some("Blending factor 2, ability for: 0.0."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -844,7 +848,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f2p",
-                    description: Some("Blending Factor 2, Ability For: Pixel_Alpha."),
+                    description: Some("Blending factor 2, ability for: pixel_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -852,7 +856,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f21p",
-                    description: Some("Blending Factor 2, Ability For: 1.0 - Pixel_Alpha."),
+                    description: Some("Blending factor 2, ability for: 1.0 - pixel_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -860,7 +864,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f2c",
-                    description: Some("Blending Factor 2, Ability For: Constant_Alpha."),
+                    description: Some("Blending factor 2, ability for: constant_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -868,7 +872,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f21c",
-                    description: Some("Blending Factor 2, Ability For: 1.0 - Constant_Alpha."),
+                    description: Some("Blending factor 2, ability for: 1.0 - constant_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -876,7 +880,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f2pc",
-                    description: Some("Blending Factor 2, Ability For: Pixel_Alpha * Constant_Alpha."),
+                    description: Some("Blending factor 2, ability for: pixel_alpha * constant_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -884,7 +888,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f21pc",
-                    description: Some("Blending Factor 2, Ability For: 1.0 - (Pixel_Alpha * Constant_Alpha)."),
+                    description: Some("Blending factor 2, ability for: 1.0 - (pixel_alpha * constant_alpha)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -892,7 +896,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f11",
-                    description: Some("Blending Factor 1, Ability For: 1.0."),
+                    description: Some("Blending factor 1, ability for: 1.0."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -900,7 +904,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f10",
-                    description: Some("Blending Factor 1,Ability For: 0.0."),
+                    description: Some("Blending factor 1,ability for: 0.0."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -908,7 +912,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f1p",
-                    description: Some("Blending Factor 1, Ability For: Pixel_Alpha."),
+                    description: Some("Blending factor 1, ability for: pixel_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -916,7 +920,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f11p",
-                    description: Some("Blending Factor 1, Ability For: 1.0 - Pixel_Alpha."),
+                    description: Some("Blending factor 1, ability for: 1.0 - pixel_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -924,7 +928,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f1c",
-                    description: Some("Blending Factor 1, Ability For: Constant_Alpha."),
+                    description: Some("Blending factor 1, ability for: constant_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -932,7 +936,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f11c",
-                    description: Some("Blending Factor 1, Ability For: 1.0 - Constant_Alpha."),
+                    description: Some("Blending factor 1, ability for: 1.0 - constant_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -940,7 +944,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f1pc",
-                    description: Some("Blending Factor 1, Ability For: Pixel_Alpha * Constant_Alpha."),
+                    description: Some("Blending factor 1, ability for: pixel_alpha * constant_alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -948,7 +952,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "f11pc",
-                    description: Some("Blending Factor 1, Ability For: 1.0 - (Pixel_Alpha * Constant_Alpha)."),
+                    description: Some("Blending factor 1, ability for: 1.0 - (pixel_alpha * constant_alpha)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -956,7 +960,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ff",
-                    description: Some("Flexible Pixel Format, Ability."),
+                    description: Some("Flexible pixel format, ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -964,7 +968,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rgb888",
-                    description: Some("Pixel Format, Ability For Rgb888."),
+                    description: Some("Pixel format, ability for RGB888."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -972,7 +976,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bgr565",
-                    description: Some("Pixel Format, Ability For Bgr565."),
+                    description: Some("Pixel format, ability for BGR565."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -980,7 +984,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rgb565",
-                    description: Some("Pixel Format, Ability For Rgb565."),
+                    description: Some("Pixel format, ability for RGB565."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -988,7 +992,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bgra8888",
-                    description: Some("Pixel Format, Ability For Bgra8888."),
+                    description: Some("Pixel format, ability for BGRA8888."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -996,7 +1000,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rgba8888",
-                    description: Some("Pixel Format, Ability For Rgba8888."),
+                    description: Some("Pixel format, ability for RGBA8888."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -1004,7 +1008,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "abgr8888",
-                    description: Some("Pixel Format, Ability For Abgr8888."),
+                    description: Some("Pixel format, ability for ABGR8888."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1012,7 +1016,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "argb8888",
-                    description: Some("Pixel Format, Ability For Argb8888."),
+                    description: Some("Pixel format, ability for ARGB8888."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1023,12 +1027,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "C1r",
             extends: None,
-            description: Some("Layerx Configuration 1 Register."),
+            description: Some("Layer x configuration 1 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "yia",
-                    description: Some("Ycbcr 422 Interleaved Ability For That Layer."),
+                    description: Some("YCbCr 422 interleaved ability for that layer."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1036,7 +1040,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "yspa",
-                    description: Some("Ycbcr 420 Semi-Planar Ability For That Layer."),
+                    description: Some("YCbCr 420 semi-planar ability for that layer."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1044,7 +1048,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "yfpa",
-                    description: Some("Ycbcr 420 Full-Planar Ability For That Layer."),
+                    description: Some("YCbCr 420 full-planar ability for that layer."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1052,7 +1056,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sca",
-                    description: Some("Scaling Ability For That Layer."),
+                    description: Some("Scaling ability for that layer."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1063,11 +1067,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cacr",
             extends: None,
-            description: Some("Layerx Constant Alpha Configuration Register."),
+            description: Some("Layer x constant alpha configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "consta",
-                description: Some("Constant Alpha."),
+                description: Some("Constant alpha."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -1077,11 +1081,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccrcr",
             extends: None,
-            description: Some("Ltdc Computed Crc Register."),
+            description: Some("LTDC computed CRC register."),
             bit_size: 32,
             fields: &[Field {
                 name: "ccrc",
-                description: Some("Computed Crc Of Frame."),
+                description: Some("Computed CRC of frame."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -1091,12 +1095,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cdsr",
             extends: None,
-            description: Some("Ltdc Current Display Status Register."),
+            description: Some("LTDC current display status register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "vdes",
-                    description: Some("Vertical Data Enable Display Status."),
+                    description: Some("Vertical data enable display status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1104,7 +1108,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hdes",
-                    description: Some("Horizontal Data Enable Display Status."),
+                    description: Some("Horizontal data enable display status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1112,7 +1116,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vsyncs",
-                    description: Some("Vertical Synchronization Display Status."),
+                    description: Some("Vertical synchronization display status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1120,7 +1124,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hsyncs",
-                    description: Some("Horizontal Synchronization Display Status."),
+                    description: Some("Horizontal synchronization display status."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1131,11 +1135,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfbar",
             extends: None,
-            description: Some("Layerx Color Frame Buffer Address Register."),
+            description: Some("Layer x color frame buffer address register."),
             bit_size: 32,
             fields: &[Field {
                 name: "cfbadd",
-                description: Some("Color Frame Buffer Start Address."),
+                description: Some("Color frame buffer start address."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -1145,13 +1149,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfblnr",
             extends: None,
-            description: Some("Layerx Color Frame Buffer Line Number Register."),
+            description: Some("Layer x color frame buffer line number register."),
             bit_size: 32,
             fields: &[Field {
                 name: "cfblnbr",
-                description: Some("Frame Buffer Line Number."),
+                description: Some("Frame buffer line number."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 12,
                 array: None,
                 enumm: None,
             }],
@@ -1159,22 +1163,24 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfblr",
             extends: None,
-            description: Some("Layerx Color Frame Buffer Length Register."),
+            description: Some("Layer x color frame buffer length register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cfbll",
-                    description: Some("Color Frame Buffer Line Length."),
+                    description: Some("Color frame buffer line length."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 14,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "cfbp",
-                    description: Some("Color Frame Buffer Pitch In Bytes."),
+                    description: Some(
+                        "Color frame buffer pitch in bytes. Signed (two's complement): negative values read the buffer from bottom to top.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 15,
                     array: None,
                     enumm: None,
                 },
@@ -1183,12 +1189,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ckcr",
             extends: None,
-            description: Some("Layerx Color Keying Configuration Register."),
+            description: Some("Layer x color keying configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ckblue",
-                    description: Some("Color Key Blue Value."),
+                    description: Some("Color key blue value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -1196,7 +1202,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ckgreen",
-                    description: Some("Color Key Green Value."),
+                    description: Some("Color key green value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
@@ -1204,7 +1210,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ckred",
-                    description: Some("Color Key Red Value."),
+                    description: Some("Color key red value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -1215,12 +1221,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Clutwr",
             extends: None,
-            description: Some("Layerx Clut Write Register."),
+            description: Some("Layer x CLUT write register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "blue",
-                    description: Some("Blue Value."),
+                    description: Some("Blue value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -1228,7 +1234,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "green",
-                    description: Some("Green Value."),
+                    description: Some("Green value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
@@ -1236,7 +1242,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "red",
-                    description: Some("Red Value."),
+                    description: Some("Red value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -1244,7 +1250,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "clutadd",
-                    description: Some("Clut Address."),
+                    description: Some("CLUT address."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -1255,22 +1261,22 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cpsr",
             extends: None,
-            description: Some("Ltdc Current Position Status Register."),
+            description: Some("LTDC current position status register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cypos",
-                    description: Some("Current Y Position."),
+                    description: Some("Current Y position."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "cxpos",
-                    description: Some("Current X Position."),
+                    description: Some("Current X position."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -1279,20 +1285,20 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("Layerx Control Register."),
+            description: Some("Layer x control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "len",
-                    description: Some("Layer Enable."),
+                    description: Some("Layer enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "cken",
-                    description: Some("Color Keying Enable."),
+                    name: "colken",
+                    description: Some("Color keying enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1300,7 +1306,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cluten",
-                    description: Some("Color Look-Up Table Enable."),
+                    description: Some("Color look-up table enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1308,7 +1314,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hmen",
-                    description: Some("Horizontal Mirroring Enable."),
+                    description: Some("Horizontal mirroring enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1316,7 +1322,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcben",
-                    description: Some("Default Color Blending Enable."),
+                    description: Some("Default color blending enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -1327,12 +1333,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cyr0r",
             extends: None,
-            description: Some("Layerx Conversion Ycbcr Rgb 0 Register."),
+            description: Some("Layer x conversion YCbCr RGB 0 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cr2r",
-                    description: Some("Cr-To-Red Coefficient, With Bits 9:8 As Positive Integer And 7:0 As Decimals."),
+                    description: Some("Cr-to-red coefficient, with bits 9:8 as positive integer and 7:0 as decimals."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 10,
                     array: None,
@@ -1340,7 +1346,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cb2b",
-                    description: Some("Cb-To-Blue Coefficient, With Bits 9:8 As Positive Integer And 7:0 As Decimals."),
+                    description: Some("Cb-to-blue coefficient, with bits 9:8 as positive integer and 7:0 as decimals."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 10,
                     array: None,
@@ -1351,13 +1357,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cyr1r",
             extends: None,
-            description: Some("Layerx Conversion Ycbcr Rgb 1 Register."),
+            description: Some("Layer x conversion YCbCr RGB 1 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "cr2g",
                     description: Some(
-                        "Cr-To-Green Coefficient, With Bits 9:8 As Positive Integer And 7:0 As Decimals.",
+                        "Cr-to-green coefficient, with bits 9:8 as positive integer and 7:0 as decimals.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 10,
@@ -1367,7 +1373,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cb2g",
                     description: Some(
-                        "Cb-To-Green Coefficient, With Bits 9:8 As Positive Integer And 7:0 As Decimals.",
+                        "Cb-to-green coefficient, with bits 9:8 as positive integer and 7:0 as decimals.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 10,
@@ -1379,12 +1385,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Dccr",
             extends: None,
-            description: Some("Layerx Default Color Configuration Register."),
+            description: Some("Layer x default color configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "dcblue",
-                    description: Some("Default Color Blue."),
+                    description: Some("Default color blue."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -1392,7 +1398,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcgreen",
-                    description: Some("Default Color Green."),
+                    description: Some("Default color green."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
@@ -1400,7 +1406,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcred",
-                    description: Some("Default Color Red."),
+                    description: Some("Default color red."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -1408,7 +1414,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcalpha",
-                    description: Some("Default Color Alpha."),
+                    description: Some("Default color alpha."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -1419,11 +1425,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ecrcr",
             extends: None,
-            description: Some("Ltdc Expected Crc Register."),
+            description: Some("LTDC expected CRC register."),
             bit_size: 32,
             fields: &[Field {
                 name: "ecrc",
-                description: Some("Expected Crc Of Frame."),
+                description: Some("Expected CRC of frame."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -1433,12 +1439,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Edcr",
             extends: None,
-            description: Some("Ltdc External Display Control Register."),
+            description: Some("LTDC external display control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ocyen",
-                    description: Some("Output Conversion To Ycbcr 422 Enable."),
+                    description: Some("Output conversion to YCbCr 422 enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -1446,7 +1452,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ocysel",
-                    description: Some("Output Conversion To Ycbcr 422."),
+                    description: Some("Output conversion to YCbCr 422."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -1454,7 +1460,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ocyco",
-                    description: Some("Output Conversion To Ycbcr 422."),
+                    description: Some("Output conversion to YCbCr 422."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -1465,12 +1471,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Fpf0r",
             extends: None,
-            description: Some("Layerx Flexible Pixel Format 0 Register."),
+            description: Some("Layer x flexible pixel format 0 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "apos",
-                    description: Some("Location Of The Alpha Component Inside The Pixel Memory Word (In Bits)."),
+                    description: Some("Location of the alpha component inside the pixel memory word (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 5,
                     array: None,
@@ -1478,7 +1484,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "alen",
-                    description: Some("Width Of The Alpha Component (In Bits)."),
+                    description: Some("Width of the alpha component (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 4,
                     array: None,
@@ -1486,7 +1492,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rpos",
-                    description: Some("Location Of The Red Component Inside The Pixel Memory Word (In Bits)."),
+                    description: Some("Location of the red component inside the pixel memory word (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 5,
                     array: None,
@@ -1494,7 +1500,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rlen",
-                    description: Some("Width Of The Red Component (In Bits)."),
+                    description: Some("Width of the red component (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 4,
                     array: None,
@@ -1505,12 +1511,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Fpf1r",
             extends: None,
-            description: Some("Layerx Flexible Pixel Format 1 Register."),
+            description: Some("Layer x flexible pixel format 1 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "gpos",
-                    description: Some("Location Of The Green Component Inside The Pixel Memory Word (In Bits)."),
+                    description: Some("Location of the green component inside the pixel memory word (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 5,
                     array: None,
@@ -1518,7 +1524,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "glen",
-                    description: Some("Width Of The Green Component (In Bits)."),
+                    description: Some("Width of the green component (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 4,
                     array: None,
@@ -1526,7 +1532,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bpos",
-                    description: Some("Location Of The Blue Component Inside The Pixel Memory Word (In Bits)."),
+                    description: Some("Location of the blue component inside the pixel memory word (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 5,
                     array: None,
@@ -1534,7 +1540,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "blen",
-                    description: Some("Width Of The Blue Component (In Bits)."),
+                    description: Some("Width of the blue component (in bits)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 4,
                     array: None,
@@ -1542,7 +1548,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "psize",
-                    description: Some("Pixel Size (In Bytes)."),
+                    description: Some("Pixel size (in bytes)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 3,
                     array: None,
@@ -1553,11 +1559,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Futr",
             extends: None,
-            description: Some("Ltdc Fifo Underrun Threshold Register."),
+            description: Some("LTDC FIFO underrun threshold register."),
             bit_size: 32,
             fields: &[Field {
                 name: "thre",
-                description: Some("Threshold To Trigger A Fifo Underrun Interrupt (Per Fifo Word, 64 Bits)."),
+                description: Some("Threshold to trigger a FIFO underrun interrupt (per FIFO word, 64 bits)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -1567,12 +1573,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Gc1r",
             extends: None,
-            description: Some("Ltdc Global Configuration 1 Register."),
+            description: Some("LTDC global configuration 1 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wbch",
-                    description: Some("Width Of Blue Channel Output."),
+                    description: Some("Width of blue channel output."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -1580,7 +1586,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wgch",
-                    description: Some("Width Of Green Channel Output."),
+                    description: Some("Width of green channel output."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -1588,7 +1594,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrch",
-                    description: Some("Width Of Red Channel Output."),
+                    description: Some("Width of red channel output."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -1596,7 +1602,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prba",
-                    description: Some("Precise Blending Ability."),
+                    description: Some("Precise blending ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -1604,7 +1610,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dt",
-                    description: Some("Dithering Technique Implemented."),
+                    description: Some("Dithering technique implemented."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
@@ -1612,7 +1618,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gct",
-                    description: Some("Gamma Correction Technique Implemented."),
+                    description: Some("Gamma correction technique implemented."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 3,
                     array: None,
@@ -1620,7 +1626,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "shra",
-                    description: Some("Shadow Registers Ability."),
+                    description: Some("Shadow registers ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -1628,7 +1634,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bcp",
-                    description: Some("Background Color Programmability (Unique Color Blended As Background)."),
+                    description: Some("Background color programmability (unique color blended as background)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -1636,7 +1642,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bba",
-                    description: Some("Background Blending Ability."),
+                    description: Some("Background blending ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1644,7 +1650,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lnip",
-                    description: Some("Line-Irq: Line Position Programmability."),
+                    description: Some("Line-IRQ: line position programmability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1652,7 +1658,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tp",
-                    description: Some("Timing Programmability."),
+                    description: Some("Timing programmability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -1660,7 +1666,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spp",
-                    description: Some("Sync Polarity Programmability."),
+                    description: Some("Sync polarity programmability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -1668,7 +1674,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dwp",
-                    description: Some("Dither Width Programmability."),
+                    description: Some("Dither width programmability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -1676,7 +1682,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stra",
-                    description: Some("Status Register Ability."),
+                    description: Some("Status register ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -1684,7 +1690,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crma",
-                    description: Some("Configuration Reading Mode Ability."),
+                    description: Some("Configuration reading mode ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1692,7 +1698,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bma",
-                    description: Some("Blind Mode Ability."),
+                    description: Some("Blind mode ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1703,12 +1709,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Gc2r",
             extends: None,
-            description: Some("Ltdc Global Configuration 2 Register."),
+            description: Some("LTDC global configuration 2 register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "bla",
-                    description: Some("Background Layer Ability (Pixels Of Background Layer Are Read From Memory)."),
+                    description: Some("Background layer ability (pixels of background layer are read from memory)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1716,7 +1722,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stsa",
-                    description: Some("Slave Timings Synchronization Ability."),
+                    description: Some("Slave timings synchronization ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1724,7 +1730,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dva",
-                    description: Some("Dual-View Ability."),
+                    description: Some("Dual-view ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1732,7 +1738,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dpa",
-                    description: Some("Secondary Rgb Output Port Ability."),
+                    description: Some("Secondary RGB output port ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1740,7 +1746,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bw",
-                    description: Some("Bus Width (Log2 Of Number Of Bytes)."),
+                    description: Some("Bus width (Log2 of number of bytes)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -1748,7 +1754,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "edca",
-                    description: Some("External Display Control Ability."),
+                    description: Some("External display control ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -1756,7 +1762,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "oca",
-                    description: Some("Output Conversion Ability (Rgb To Ycbcr)."),
+                    description: Some("Output conversion ability (RGB to YCbCr)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1764,7 +1770,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "axiida",
-                    description: Some("Axiid Ability."),
+                    description: Some("AXIID ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -1772,7 +1778,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rota",
-                    description: Some("Rotation Support Ability."),
+                    description: Some("Rotation support ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -1780,7 +1786,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sisa",
-                    description: Some("Second Interrupt Set Ability."),
+                    description: Some("Second interrupt set ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -1788,7 +1794,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sfa",
-                    description: Some("Single Frame Mode Ability."),
+                    description: Some("Single frame mode ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -1796,31 +1802,31 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crca",
-                    description: Some("Crc Ability."),
+                    description: Some("CRC ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Crca"),
+                    enumm: None,
                 },
                 Field {
                     name: "boa",
-                    description: Some("Blending Order Ability."),
+                    description: Some("Blending order ability."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Boa"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Gccr",
             extends: None,
-            description: Some("Ltdc Gamma Correction Configuration Register."),
+            description: Some("LTDC gamma correction configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "addr",
-                    description: Some("Address Of The R,G,B Table Where The Comp Component Is Written."),
+                    description: Some("Address of the R,G,B table where the COMP component is written."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -1828,31 +1834,31 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "comp",
-                    description: Some("Color Component To Be Written, In Either (Or All) The R,G,B Tables."),
+                    description: Some("Color component to be written, in either (or all) the R,G,B tables."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "blueen",
-                    description: Some("Write Trigger To The Blue Table."),
+                    name: "ben",
+                    description: Some("Write trigger to the blue table."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "greenen",
-                    description: Some("Write Trigger To The Green Table."),
+                    name: "gen_",
+                    description: Some("Write trigger to the green table."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "reden",
-                    description: Some("Write Trigger To The Red Table."),
+                    name: "ren",
+                    description: Some("Write trigger to the red table."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -1863,12 +1869,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Gcr",
             extends: None,
-            description: Some("Ltdc Global Control Register."),
+            description: Some("LTDC global control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ltdcen",
-                    description: Some("Ltdc Global Enable."),
+                    description: Some("LTDC global enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1876,7 +1882,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gamen",
-                    description: Some("Gamma Correction Enable."),
+                    description: Some("Gamma correction enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1884,7 +1890,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbw",
-                    description: Some("Dither Blue Width."),
+                    description: Some("Dither blue width."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -1892,7 +1898,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dgw",
-                    description: Some("Dither Green Width."),
+                    description: Some("Dither green width."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
@@ -1900,7 +1906,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "drw",
-                    description: Some("Dither Red Width."),
+                    description: Some("Dither red width."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
@@ -1908,7 +1914,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "den",
-                    description: Some("Dither Enable."),
+                    description: Some("Dither enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1916,7 +1922,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcen",
-                    description: Some("Crc Enable."),
+                    description: Some("CRC enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -1924,7 +1930,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sfen",
-                    description: Some("Single-Frame Mode: Mode Enable."),
+                    description: Some("Single-frame mode: mode enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1932,15 +1938,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sfswtr",
-                    description: Some("Single-Frame Mode: Software Trigger."),
+                    description: Some("Single-frame mode: software trigger."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sfswtr"),
+                    enumm: None,
                 },
                 Field {
                     name: "pcpol",
-                    description: Some("Pixel Clock Polarity."),
+                    description: Some("Pixel clock polarity."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -1948,7 +1954,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "depol",
-                    description: Some("Blanking (No Data/Pixel) Polarity."),
+                    description: Some("Blanking (no data/pixel) polarity."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -1956,7 +1962,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vspol",
-                    description: Some("Vertical Synchronization Polarity."),
+                    description: Some("Vertical synchronization polarity."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1964,7 +1970,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hspol",
-                    description: Some("Horizontal Synchronization Polarity."),
+                    description: Some("Horizontal synchronization polarity."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1975,124 +1981,68 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Icr",
             extends: None,
-            description: Some("Ltdc Interrupt Clear Register."),
+            description: Some("LTDC interrupt clear register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "clif",
-                    description: Some("Clears The Line Interrupt Flag."),
+                    description: Some("Clears the line interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Clif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cfuwif",
-                    description: Some("Clears The Fifo Underrun Warning Interrupt Flag."),
+                    description: Some("Clears the FIFO underrun warning interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cfuwif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cterrif",
-                    description: Some("Clears The Transfer Error Interrupt Flag."),
+                    description: Some("Clears the transfer error interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cterrif"),
+                    enumm: None,
                 },
                 Field {
                     name: "crrif",
-                    description: Some("Clears Register Reload Interrupt Flag."),
+                    description: Some("Clears register reload interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Crrif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cfuif",
-                    description: Some("Clears The Fifo Underrun Interrupt Flag."),
+                    description: Some("Clears the FIFO underrun interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cfuif"),
+                    enumm: None,
                 },
                 Field {
                     name: "ccrcif",
-                    description: Some("Clears The Crc Error Interrupt Flag."),
+                    description: Some("Clears the CRC error interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ccrcif"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Icr2",
-            extends: None,
-            description: Some("Ltdc Interrupt Clear Register 2."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "clif",
-                    description: Some("Clears The Line Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Clif"),
-                },
-                Field {
-                    name: "cfuwif",
-                    description: Some("Clears The Fifo Underrun Warning Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Cfuwif"),
-                },
-                Field {
-                    name: "cterrif",
-                    description: Some("Clears The Transfer Error Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Cterrif"),
-                },
-                Field {
-                    name: "crrif",
-                    description: Some("Clears Register Reload Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Crrif"),
-                },
-                Field {
-                    name: "cfuif",
-                    description: Some("Clears The Fifo Underrun Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Cfuif"),
-                },
-                Field {
-                    name: "ccrcif",
-                    description: Some("Clears The Crc Error Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Ccrcif"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Ier",
             extends: None,
-            description: Some("Ltdc Interrupt Enable Register."),
+            description: Some("LTDC interrupt enable register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "lie",
-                    description: Some("Line Interrupt Enable."),
+                    description: Some("Line interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2100,7 +2050,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fuwie",
-                    description: Some("Fifo Underrun Warning Interrupt Enable."),
+                    description: Some("FIFO underrun warning interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2108,7 +2058,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "terrie",
-                    description: Some("Transfer Error Interrupt Enable."),
+                    description: Some("Transfer error interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2116,7 +2066,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rrie",
-                    description: Some("Register Reload Interrupt Enable."),
+                    description: Some("Register reload interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2124,7 +2074,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fuie",
-                    description: Some("Fifo Underrun Interrupt Enable."),
+                    description: Some("FIFO underrun interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -2132,63 +2082,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcie",
-                    description: Some("Crc Error Interrupt Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Ier2",
-            extends: None,
-            description: Some("Ltdc Interrupt Enable Register 2."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "lie",
-                    description: Some("Line Interrupt Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fuwie",
-                    description: Some("Fifo Underrun Warning Interrupt Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "terrie",
-                    description: Some("Transfer Error Interrupt Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rrie",
-                    description: Some("Register Reload Interrupt Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fuie",
-                    description: Some("Fifo Underrun Interrupt Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "crcie",
-                    description: Some("Crc Error Interrupt Enable."),
+                    description: Some("CRC error interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -2199,12 +2093,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Isr",
             extends: None,
-            description: Some("Ltdc Interrupt Status Register."),
+            description: Some("LTDC interrupt status register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "lif",
-                    description: Some("Line Interrupt Flag."),
+                    description: Some("Line interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2212,7 +2106,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fuwif",
-                    description: Some("Fifo Underrun Warning Interrupt Flag."),
+                    description: Some("FIFO underrun warning interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2220,7 +2114,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "terrif",
-                    description: Some("Transfer Error Interrupt Flag."),
+                    description: Some("Transfer error interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2228,7 +2122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rrif",
-                    description: Some("Register Reload Interrupt Flag."),
+                    description: Some("Register reload interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2236,7 +2130,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fuif",
-                    description: Some("Fifo Underrun Interrupt Flag."),
+                    description: Some("FIFO underrun interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -2244,63 +2138,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcif",
-                    description: Some("Crc Error Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Isr2",
-            extends: None,
-            description: Some("Ltdc Interrupt Status Register 2."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "lif",
-                    description: Some("Line Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fuwif",
-                    description: Some("Fifo Underrun Warning Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "terrif",
-                    description: Some("Transfer Error Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rrif",
-                    description: Some("Register Reload Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fuif",
-                    description: Some("Fifo Underrun Interrupt Flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "crcif",
-                    description: Some("Crc Error Interrupt Flag."),
+                    description: Some("CRC error interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -2311,27 +2149,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Lipcr",
             extends: None,
-            description: Some("Line Interrupt Position Configuration Register."),
+            description: Some("Line interrupt position configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "lipos",
-                description: Some("Line Interrupt Position."),
+                description: Some("Line interrupt position."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Lipcr2",
-            extends: None,
-            description: Some("Line Interrupt Position Configuration Register 2."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "lipos",
-                description: Some("Line Interrupt Position."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 12,
                 array: None,
                 enumm: None,
             }],
@@ -2339,12 +2163,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pcr",
             extends: None,
-            description: Some("Layerx Planar Configuration Register."),
+            description: Some("Layer x planar configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "ycen",
-                    description: Some("Ycbcr-To-Rgb Conversion Enable."),
+                    description: Some("YCbCr-to-RGB conversion enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2352,7 +2176,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ycm",
-                    description: Some("Ycbcr Conversion Mode."),
+                    description: Some("YCbCr conversion mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
@@ -2360,7 +2184,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "yf",
-                    description: Some("Y Component First."),
+                    description: Some("Y component first."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -2368,7 +2192,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cbf",
-                    description: Some("Cb Component First."),
+                    description: Some("Cb component first."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -2376,7 +2200,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "of",
-                    description: Some("Odd Pixel First."),
+                    description: Some("Odd pixel first."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -2384,7 +2208,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "yren",
-                    description: Some("Y Rescale Enable For The Color Dynamic Range."),
+                    description: Some("Y rescale enable for the color dynamic range."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -2395,11 +2219,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pfcr",
             extends: None,
-            description: Some("Layerx Pixel Format Configuration Register."),
+            description: Some("Layer x pixel format configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "pf",
-                description: Some("Pixel Format."),
+                description: Some("Pixel format."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: None,
@@ -2409,28 +2233,28 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rcr",
             extends: None,
-            description: Some("Layerx Reload Control Register."),
+            description: Some("Layer x reload control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "imr",
-                    description: Some("Immediate Reload Trigger."),
+                    description: Some("Immediate reload trigger."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Imr"),
+                    enumm: None,
                 },
                 Field {
                     name: "vbr",
-                    description: Some("Vertical Blanking Reload Request."),
+                    description: Some("Vertical blanking reload request."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Vbr"),
+                    enumm: None,
                 },
                 Field {
                     name: "grmsk",
-                    description: Some("Shadow Reload Control, Global (Centralized) Reload Masked."),
+                    description: Some("Shadow reload control, global (centralized) reload masked."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2441,46 +2265,46 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Srcr",
             extends: None,
-            description: Some("Ltdc Shadow Reload Configuration Register."),
+            description: Some("LTDC shadow reload configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "imr",
-                    description: Some("Immediate Reload Trigger."),
+                    description: Some("Immediate reload trigger."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Imr"),
+                    enumm: None,
                 },
                 Field {
                     name: "vbr",
-                    description: Some("Vertical Blanking Reload Request."),
+                    description: Some("Vertical blanking reload request."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Vbr"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Sscr",
             extends: None,
-            description: Some("Ltdc Synchronization Size Configuration Register."),
+            description: Some("LTDC synchronization size configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "vsh",
-                    description: Some("Vertical Synchronization Height (In Units Of Horizontal Scan Line)."),
+                    description: Some("Vertical synchronization height (in units of horizontal scan line)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "hsw",
-                    description: Some("Horizontal Synchronization Width (In Units Of Pixel Clock Period)."),
+                    description: Some("Horizontal synchronization width (in units of pixel clock period)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -2489,22 +2313,22 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Twcr",
             extends: None,
-            description: Some("Ltdc Total Width Configuration Register."),
+            description: Some("LTDC total width configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "totalh",
-                    description: Some("Total Height (In Units Of Horizontal Scan Line)."),
+                    description: Some("Total height (in units of horizontal scan line)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "totalw",
-                    description: Some("Total Width (In Units Of Pixel Clock Period)."),
+                    description: Some("Total width (in units of pixel clock period)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -2513,22 +2337,22 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Whpcr",
             extends: None,
-            description: Some("Layerx Window Horizontal Position Configuration Register."),
+            description: Some("Layer x window horizontal position configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "whstpos",
-                    description: Some("Window Horizontal Start Position."),
+                    description: Some("Window horizontal start position."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "whsppos",
-                    description: Some("Window Horizontal Stop Position."),
+                    description: Some("Window horizontal stop position."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -2537,22 +2361,22 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Wvpcr",
             extends: None,
-            description: Some("Layerx Window Vertical Position Configuration Register."),
+            description: Some("Layer x window vertical position configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "wvstpos",
-                    description: Some("Window Vertical Start Position."),
+                    description: Some("Window vertical start position."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "wvsppos",
-                    description: Some("Window Vertical Stop Position."),
+                    description: Some("Window vertical stop position."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },
@@ -2567,12 +2391,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Constant",
-                    description: Some("constant alpha."),
+                    description: Some("Constant alpha."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Pixel",
-                    description: Some("pixel alpha x constant alpha."),
+                    description: Some("Pixel alpha x constant alpha."),
                     value: 6,
                 },
             ],
@@ -2595,57 +2419,18 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Bl",
-            description: None,
-            bit_size: 8,
-            variants: &[
-                EnumVariant {
-                    name: "Maximum",
-                    description: Some("maximum burst length (16 words 64 bits, thus 128 Bytes)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Word1",
-                    description: Some("1 word (of 64 bits) per burst."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Word16",
-                    description: Some("16 words (of 64 bits) per burst."),
-                    value: 16,
-                },
-            ],
-        },
-        Enum {
-            name: "Boa",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Configurable",
-                    description: Some("Blending Order Configurable."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Fixed",
-                    description: Some("Blending Order Fixed."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Bor",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "Background",
-                    description: Some("layer set in background."),
+                    description: Some("Layer set in background."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Foreground",
-                    description: Some("layer set in foreground."),
+                    description: Some("Layer set in foreground."),
                     value: 1,
                 },
             ],
@@ -2657,97 +2442,20 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Bus128",
-                    description: Some("128-Bit Bus."),
+                    description: Some("128-bit bus."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Bus32",
-                    description: Some("32-Bit Bus."),
+                    description: Some("32-bit bus."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Bus64",
-                    description: Some("64-Bit Bus."),
+                    description: Some("64-bit bus."),
                     value: 3,
                 },
             ],
-        },
-        Enum {
-            name: "Ccrcif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears The Crcif Flag In Isrx."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cfuif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears The Fuif Flag In Isrx"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cfuwif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears The Fuwif Flag In Isrx."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Clif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears The Lif Flag In Isrx."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Crca",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Available",
-                    description: Some("Crc Computation Available."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotAvailable",
-                    description: Some("Crc No Computation Available."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Crrif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears The Rrif Flag In Isrx."),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cterrif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clears The Terrif Flag In Isrx."),
-                value: 1,
-            }],
         },
         Enum {
             name: "Depol",
@@ -2756,12 +2464,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "ActiveHigh",
-                    description: Some("Blanking (No Data/Pixel) Polarity Is Active High."),
+                    description: Some("Blanking (no data/pixel) polarity is active high."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ActiveLow",
-                    description: Some("Blanking (No Data/Pixel) Polarity Is Active Low."),
+                    description: Some("Blanking (no data/pixel) polarity is active low."),
                     value: 0,
                 },
             ],
@@ -2773,17 +2481,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "NoDithering",
-                    description: Some("No Dithering."),
+                    description: Some("No dithering."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Ordered",
-                    description: Some("Ordered 4X4 Bayer."),
+                    description: Some("Ordered 4x4 Bayer."),
                     value: 1,
                 },
                 EnumVariant {
+                    name: "OrderedCustom",
+                    description: Some("Ordered 4x4 custom dithering."),
+                    value: 2,
+                },
+                EnumVariant {
                     name: "PseudoRandom",
-                    description: Some("Pseudo-Random Lfsr."),
+                    description: Some("Pseudo-random LFSR."),
                     value: 3,
                 },
             ],
@@ -2795,17 +2508,17 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "GammaInterpolated",
-                    description: Some("Gamma With 8 Interpolated Segments."),
+                    description: Some("Gamma with 8 interpolated segments."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "GammaSamples",
-                    description: Some("Gamma With 256 Samples."),
+                    description: Some("Gamma with 256 samples."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "NoGamma",
-                    description: Some("No Gamma."),
+                    description: Some("No gamma."),
                     value: 0,
                 },
             ],
@@ -2817,13 +2530,13 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Active",
-                    description: Some("global reload active for this layer (control from LTDC_SRCR enabled)."),
-                    value: 0,
+                    description: Some("Global reload active for this layer (control from LTDC_SRCR enabled)."),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "Masked",
-                    description: Some("global reload masked for this layer (control from LTDC_SRCR disabled)."),
-                    value: 1,
+                    description: Some("Global reload masked for this layer (control from LTDC_SRCR disabled)."),
+                    value: 0,
                 },
             ],
         },
@@ -2834,30 +2547,13 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "ActiveHigh",
-                    description: Some("Horizontal Synchronization Polarity Is Active High."),
+                    description: Some("Horizontal synchronization polarity is active high."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ActiveLow",
-                    description: Some("Horizontal Synchronization Polarity Is Active Low."),
+                    description: Some("Horizontal synchronization polarity is active low."),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Imr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoEffect",
-                    description: Some("No Effect"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reload",
-                    description: Some("The Shadow Registers Are Reloaded Immediately."),
-                    value: 1,
                 },
             ],
         },
@@ -2868,12 +2564,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "CbFirst",
-                    description: Some("Cb Is Output First (Y0Cb, Then Y1Cr, Y2Cb And So On)."),
+                    description: Some("Cb is output first (Y0Cb, then Y1Cr, Y2Cb and so on)."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "CrFirst",
-                    description: Some("Cr Is Output First (Y0Cr, Then Y1Cb, Y2Cr And So On)."),
+                    description: Some("Cr is output first (Y0Cr, then Y1Cb, Y2Cr and so on)."),
                     value: 1,
                 },
             ],
@@ -2885,12 +2581,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Bt601",
-                    description: Some("Use Itu-R Bt.601 Set (For Typically Sdtv Analog-Like Displays)."),
+                    description: Some("Use ITU-R BT.601 set (for typically SDTV analog-like displays)."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Bt709",
-                    description: Some("Use Itu-R Bt.709 Set (For Typically Hdtv Digital-Like Displays)."),
+                    description: Some("Use ITU-R BT.709 set (for typically HDTV digital-like displays)."),
                     value: 1,
                 },
             ],
@@ -2903,14 +2599,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "FallingEdge",
                     description: Some(
-                        "The Pixel And Sync Data Are Generated At The Falling-Edge Of The Output Lcd_Clk Clock.",
+                        "The pixel and sync data are generated at the falling-edge of the output LCD_CLK clock.",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "RisingEdge",
                     description: Some(
-                        "The Pixel And Sync Data Are Generated At The Rising-Edge Of The Output Lcd_Clk Clock.",
+                        "The pixel and sync data are generated at the rising-edge of the output LCD_CLK clock.",
                     ),
                     value: 0,
                 },
@@ -2964,54 +2660,18 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Sfswtr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoAction",
-                    description: Some("No Action."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "OneFrame",
-                    description: Some("Triggers One Frame."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Vbr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoEffect",
-                    description: Some("No Effect"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reload",
-                    description: Some(
-                        "The Shadow Registers Are Reloaded During The Vertical Blanking Period (At The Beginning Of The First Line After The Active Display Area).",
-                    ),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Vspol",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "ActiveHigh",
-                    description: Some("Vertical Synchronization Is Active High."),
+                    description: Some("Vertical synchronization is active high."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ActiveLow",
-                    description: Some("Vertical Synchronization Is Active Low."),
+                    description: Some("Vertical synchronization is active low."),
                     value: 0,
                 },
             ],
@@ -3024,21 +2684,21 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "FullPlanar",
                     description: Some(
-                        "full-Planar 420: (Cb and Cr component are replicated horizontally and vertically. The layer main configuration defines the access to the Y buffer, and auxiliary registers define the access to the Cb and Cr buffers).",
+                        "Full-planar 420: (Cb and Cr component are replicated horizontally and vertically. the layer main configuration defines the access to the Y buffer, and auxiliary registers define the access to the Cb and Cr buffers).",
                     ),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Interleaved",
                     description: Some(
-                        "interleaved 422 (Cb and Cr component are replicated horizontally for pixels P and P+1).",
+                        "Interleaved 422 (Cb and Cr component are replicated horizontally for pixels P and P+1).",
                     ),
                     value: 0,
                 },
                 EnumVariant {
                     name: "SemiPlanar",
                     description: Some(
-                        "semi-Planar 420: (Cb and Cr component are replicated horizontally and vertically.The layer main configuration defines the access to the Y buffer, and auxiliary registers define the access to the Cb and Cr buffers).",
+                        "Semi-planar 420: (Cb and Cr component are replicated horizontally and vertically.the layer main configuration defines the access to the Y buffer, and auxiliary registers define the access to the Cb and Cr buffers).",
                     ),
                     value: 1,
                 },

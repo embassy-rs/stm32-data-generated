@@ -1648,7 +1648,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -3769,7 +3769,7 @@
           "address": 1073876992,
           "registers": {
             "kind": "rcc",
-            "version": "l4",
+            "version": "l4rm0394",
             "block": "RCC"
           },
           "pins": [
@@ -4169,15 +4169,15 @@
             },
             "enable": {
               "register": "APB2ENR",
-              "field": "SDMMCEN"
+              "field": "SDMMC1EN"
             },
             "reset": {
               "register": "APB2RSTR",
-              "field": "SDMMCRST"
+              "field": "SDMMC1RST"
             },
             "stop_enable": {
               "register": "APB2SMENR",
-              "field": "SDMMCSMEN"
+              "field": "SDMMC1SMEN"
             }
           },
           "pins": [
@@ -4532,7 +4532,7 @@
             },
             "stop_enable": {
               "register": "APB1SMENR1",
-              "field": "SP3SMEN"
+              "field": "SPI3SMEN"
             }
           },
           "pins": [
@@ -5457,7 +5457,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v3",
+            "version": "v2",
             "block": "TSC"
           },
           "rcc": {

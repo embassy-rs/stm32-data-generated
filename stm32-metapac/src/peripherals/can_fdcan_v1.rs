@@ -191,7 +191,7 @@ impl Fdcan {
     pub const fn txefa(self) -> crate::common::Reg<regs::Txefa, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xe8usize) as _) }
     }
-    #[doc = "FDCAN CFG clock divider register"]
+    #[doc = "FDCAN CFG clock divider register. Common to all FDCAN instances, only present in FDCAN1."]
     #[inline(always)]
     pub const fn ckdiv(self) -> crate::common::Reg<regs::Ckdiv, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
@@ -1900,14 +1900,14 @@ of CCCR register are set to 1"]
         #[doc = "Data last error code. Type of last error that occurred in the data phase of a FDCAN format frame with its BRS flag set. Coding is the same as for LEC. This field is cleared to 0 when a FDCAN format frame with its BRS flag set has been transferred (reception or transmission) without error. Access type is RS: set on read."]
         #[must_use]
         #[inline(always)]
-        pub const fn dlec(&self) -> u8 {
+        pub const fn dlec(&self) -> super::vals::Lec {
             let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+            super::vals::Lec::from_bits(val as u8)
         }
         #[doc = "Data last error code. Type of last error that occurred in the data phase of a FDCAN format frame with its BRS flag set. Coding is the same as for LEC. This field is cleared to 0 when a FDCAN format frame with its BRS flag set has been transferred (reception or transmission) without error. Access type is RS: set on read."]
         #[inline(always)]
-        pub const fn set_dlec(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_dlec(&mut self, val: super::vals::Lec) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "ESI flag of last received FDCAN message. This bit is set together with REDL, independent of acceptance filtering. Access type is RX: reset on read."]
         #[must_use]
@@ -1999,7 +1999,7 @@ of CCCR register are set to 1"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Psr {{ lec: {:?}, act: {:?}, ep: {=bool:?}, ew: {=bool:?}, bo: {=bool:?}, dlec: {=u8:?}, resi: {=bool:?}, rbrs: {=bool:?}, redl: {=bool:?}, pxe: {=bool:?}, tdcv: {=u8:?} }}",
+                "Psr {{ lec: {:?}, act: {:?}, ep: {=bool:?}, ew: {=bool:?}, bo: {=bool:?}, dlec: {:?}, resi: {=bool:?}, rbrs: {=bool:?}, redl: {=bool:?}, pxe: {=bool:?}, tdcv: {=u8:?} }}",
                 self.lec(),
                 self.act(),
                 self.ep(),
@@ -2281,32 +2281,32 @@ and bit 0 \\[INIT\\]
 of CCCR register are set to 1"]
         #[must_use]
         #[inline(always)]
-        pub const fn f1om(&self) -> bool {
+        pub const fn f1om(&self) -> super::vals::Fom {
             let val = (self.0 >> 8usize) & 0x01;
-            val != 0
+            super::vals::Fom::from_bits(val as u8)
         }
         #[doc = "FIFO 1 operation mode (overwrite or blocking). This is a protected write (P) bits, which means that write access by the bits is possible only when the bit 1 \\[CCE\\]
 and bit 0 \\[INIT\\]
 of CCCR register are set to 1"]
         #[inline(always)]
-        pub const fn set_f1om(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        pub const fn set_f1om(&mut self, val: super::vals::Fom) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
         }
         #[doc = "FIFO 0 operation mode (overwrite or blocking). This is protected write (P) bits, which means that write access by the bits is possible only when the bit 1 \\[CCE\\]
 and bit 0 \\[INIT\\]
 of CCCR register are set to 1"]
         #[must_use]
         #[inline(always)]
-        pub const fn f0om(&self) -> bool {
+        pub const fn f0om(&self) -> super::vals::Fom {
             let val = (self.0 >> 9usize) & 0x01;
-            val != 0
+            super::vals::Fom::from_bits(val as u8)
         }
         #[doc = "FIFO 0 operation mode (overwrite or blocking). This is protected write (P) bits, which means that write access by the bits is possible only when the bit 1 \\[CCE\\]
 and bit 0 \\[INIT\\]
 of CCCR register are set to 1"]
         #[inline(always)]
-        pub const fn set_f0om(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_f0om(&mut self, val: super::vals::Fom) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
         #[doc = "List size standard. >28: Values greater than 28 are interpreted as 28. These are protected write (P) bits, which means that write access by the bits is possible only when the bit 1 \\[CCE\\]
 and bit 0 \\[INIT\\]
@@ -2367,7 +2367,7 @@ of CCCR register are set to 1."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Rxgfc {{ rrfe: {=bool:?}, rrfs: {=bool:?}, anfe: {:?}, anfs: {:?}, f1om: {=bool:?}, f0om: {=bool:?}, lss: {=u8:?}, lse: {=u8:?} }}",
+                "Rxgfc {{ rrfe: {=bool:?}, rrfs: {=bool:?}, anfe: {:?}, anfs: {:?}, f1om: {:?}, f0om: {:?}, lss: {=u8:?}, lse: {=u8:?} }}",
                 self.rrfe(),
                 self.rrfs(),
                 self.anfe(),
@@ -3426,7 +3426,7 @@ pub mod vals {
         AcceptFifo0 = 0x0,
         #[doc = "Accept in Rx FIFO 1"]
         AcceptFifo1 = 0x01,
-        #[doc = "Reject"]
+        #[doc = "Reject (value 3 also rejects)"]
         Reject = 0x02,
         _RESERVED_3 = 0x03,
     }
@@ -3461,7 +3461,7 @@ pub mod vals {
         AcceptFifo0 = 0x0,
         #[doc = "Accept in Rx FIFO 1"]
         AcceptFifo1 = 0x01,
-        #[doc = "Reject"]
+        #[doc = "Reject (value 3 also rejects)"]
         Reject = 0x02,
         _RESERVED_3 = 0x03,
     }
@@ -3491,6 +3491,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Fom {
+        #[doc = "FIFO blocking mode"]
+        Blocking = 0x0,
+        #[doc = "FIFO overwrite mode"]
+        Overwrite = 0x01,
+    }
+    impl Fom {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Fom {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Fom {
+        #[inline(always)]
+        fn from(val: u8) -> Fom {
+            Fom::from_bits(val)
+        }
+    }
+    impl From<Fom> for u8 {
+        #[inline(always)]
+        fn from(val: Fom) -> u8 {
+            Fom::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lec {
         #[doc = "No Error: No error occurred since LEC has been reset by successful reception or transmission."]
         NoError = 0x0,
@@ -3501,9 +3533,9 @@ pub mod vals {
         #[doc = "AckError: The message transmitted by the FDCAN was not acknowledged by another node."]
         Ack = 0x03,
         #[doc = "Bit1Error: During the transmission of a message (with the exception of the arbitration field), the device wanted to send a recessive level (bit of logical value 1), but the monitored bus value was dominant."]
-        Bit1 = 0x04,
+        BitRecessive = 0x04,
         #[doc = "Bit0Error: During the transmission of a message (or acknowledge bit, or active error flag, or overload flag), the device wanted to send a dominant level (data or identifier bit logical value 0), but the monitored bus value was recessive. During Bus_Off recovery this status is set each time a sequence of 11 recessive bits has been monitored. This enables the CPU to monitor the proceeding of the Bus_Off recovery sequence (indicating the bus is not stuck at dominant or continuously disturbed)."]
-        Bit0 = 0x05,
+        BitDominant = 0x05,
         #[doc = "CRCError: The CRC check sum of a received message was incorrect. The CRC of an incoming message does not match with the CRC calculated from the received data."]
         Crc = 0x06,
         #[doc = "NoChange: Any read access to the Protocol status register re-initializes the LEC to ‘7’. When the LEC shows the value ‘7’, no CAN bus event was detected since the last CPU read access to the Protocol status register."]
@@ -3704,7 +3736,7 @@ pub mod vals {
         Zero = 0x0,
         #[doc = "Timestamp counter value incremented according to TCP"]
         Increment = 0x01,
-        #[doc = "External timestamp counter from TIM3 value (tim3_cnt\\[0:15\\])"]
+        #[doc = "External timestamp counter from TIM3 value (tim3_cnt\\[0:15\\]). Value 3 is the same as ZERO."]
         External = 0x02,
         _RESERVED_3 = 0x03,
     }

@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "OPAMP register block."]
+#[doc = "Operational amplifier"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Opamp {
     ptr: *mut u8,
@@ -180,14 +180,14 @@ pub mod regs {
         pub const fn set_trimoffsetn(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
         }
-        #[doc = "OPAMP calibration reference voltage output control."]
+        #[doc = "OPAMP calibration reference voltage output control (reserved for test) (not present in the STM32G5 SVDs)"]
         #[must_use]
         #[inline(always)]
         pub const fn tstref(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "OPAMP calibration reference voltage output control."]
+        #[doc = "OPAMP calibration reference voltage output control (reserved for test) (not present in the STM32G5 SVDs)"]
         #[inline(always)]
         pub const fn set_tstref(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
@@ -204,14 +204,14 @@ pub mod regs {
         pub const fn set_calout(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "OPAMP_CSR register lock."]
+        #[doc = "CSR lock (write-once, makes CSR read-only until system reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "OPAMP_CSR register lock."]
+        #[doc = "CSR lock (write-once, makes CSR read-only until system reset)"]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -274,28 +274,28 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Tcmr(pub u32);
     impl Tcmr {
-        #[doc = "OPAMP inverting input secondary selection."]
+        #[doc = "Inverting input secondary selection. If VM_SEL = 00 or 01: 0 = VINM0, 1 = VINM1. If VM_SEL = 10 or 11: 0 = internal resistor divider middle point (PGA mode), 1 = opamp output (follower mode)"]
         #[must_use]
         #[inline(always)]
-        pub const fn vms_sel(&self) -> super::vals::VmsSel {
+        pub const fn vms_sel(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::VmsSel::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "OPAMP inverting input secondary selection."]
+        #[doc = "Inverting input secondary selection. If VM_SEL = 00 or 01: 0 = VINM0, 1 = VINM1. If VM_SEL = 10 or 11: 0 = internal resistor divider middle point (PGA mode), 1 = opamp output (follower mode)"]
         #[inline(always)]
-        pub const fn set_vms_sel(&mut self, val: super::vals::VmsSel) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_vms_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "OPAMP noninverting input secondary selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn vps_sel(&self) -> super::vals::VpsSel {
+        pub const fn vps_sel(&self) -> super::vals::VpSel {
             let val = (self.0 >> 1usize) & 0x03;
-            super::vals::VpsSel::from_bits(val as u8)
+            super::vals::VpSel::from_bits(val as u8)
         }
         #[doc = "OPAMP noninverting input secondary selection."]
         #[inline(always)]
-        pub const fn set_vps_sel(&mut self, val: super::vals::VpsSel) {
+        pub const fn set_vps_sel(&mut self, val: super::vals::VpSel) {
             self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
         #[doc = "Timer toggle signal selection for operational amplifier input control."]
@@ -313,13 +313,13 @@ pub mod regs {
         #[doc = "Operational amplifier programmable gain and PGA flavor secondary control."]
         #[must_use]
         #[inline(always)]
-        pub const fn pgas_gain(&self) -> super::vals::PgasGain {
+        pub const fn pgas_gain(&self) -> super::vals::PgaGain {
             let val = (self.0 >> 8usize) & 0x1f;
-            super::vals::PgasGain::from_bits(val as u8)
+            super::vals::PgaGain::from_bits(val as u8)
         }
         #[doc = "Operational amplifier programmable gain and PGA flavor secondary control."]
         #[inline(always)]
-        pub const fn set_pgas_gain(&mut self, val: super::vals::PgasGain) {
+        pub const fn set_pgas_gain(&mut self, val: super::vals::PgaGain) {
             self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
         }
         #[doc = "Timer toggle signal selection for programmable gain control."]
@@ -334,17 +334,17 @@ pub mod regs {
         pub const fn set_timpga_sel(&mut self, val: super::vals::TimpgaSel) {
             self.0 = (self.0 & !(0x07 << 13usize)) | (((val.to_bits() as u32) & 0x07) << 13usize);
         }
-        #[doc = "OPAMP_TCMR register lock."]
+        #[doc = "TCMR lock (write-once, makes TCMR read-only until system reset)"]
         #[must_use]
         #[inline(always)]
-        pub const fn lock(&self) -> super::vals::OpampTcmrLock {
+        pub const fn lock(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
-            super::vals::OpampTcmrLock::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "OPAMP_TCMR register lock."]
+        #[doc = "TCMR lock (write-once, makes TCMR read-only until system reset)"]
         #[inline(always)]
-        pub const fn set_lock(&mut self, val: super::vals::OpampTcmrLock) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
+        pub const fn set_lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Tcmr {
@@ -371,7 +371,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Tcmr {{ vms_sel: {:?}, vps_sel: {:?}, timcm_sel: {:?}, pgas_gain: {:?}, timpga_sel: {:?}, lock: {:?} }}",
+                "Tcmr {{ vms_sel: {=bool:?}, vps_sel: {:?}, timcm_sel: {:?}, pgas_gain: {:?}, timpga_sel: {:?}, lock: {=bool:?} }}",
                 self.vms_sel(),
                 self.vps_sel(),
                 self.timcm_sel(),
@@ -388,13 +388,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Calsel {
-        #[doc = "0."]
+        #[doc = "0.033 x VDDA"]
         Percent3_3 = 0x0,
-        #[doc = "0."]
+        #[doc = "0.1 x VDDA (for PMOS calibration)"]
         Percent10 = 0x01,
-        #[doc = "0."]
+        #[doc = "0.5 x VDDA"]
         Percent50 = 0x02,
-        #[doc = "0."]
+        #[doc = "0.9 x VDDA (for NMOS calibration)"]
         Percent90 = 0x03,
     }
     impl Calsel {
@@ -417,38 +417,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Calsel) -> u8 {
             Calsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OpampTcmrLock {
-        #[doc = "Read-write."]
-        ReadWrite = 0x0,
-        #[doc = "Read-only (OPAMP_TCMR locked)."]
-        ReadOnly = 0x01,
-    }
-    impl OpampTcmrLock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OpampTcmrLock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OpampTcmrLock {
-        #[inline(always)]
-        fn from(val: u8) -> OpampTcmrLock {
-            OpampTcmrLock::from_bits(val)
-        }
-    }
-    impl From<OpampTcmrLock> for u8 {
-        #[inline(always)]
-        fn from(val: OpampTcmrLock) -> u8 {
-            OpampTcmrLock::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -525,82 +493,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: PgaGain) -> u8 {
             PgaGain::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum PgasGain {
-        #[doc = "gain 2."]
-        Gain2 = 0x0,
-        #[doc = "gain 4."]
-        Gain4 = 0x01,
-        #[doc = "gain 8."]
-        Gain8 = 0x02,
-        #[doc = "gain 16."]
-        Gain16 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        #[doc = "gain -1 / gain 2 with bias on OPAMP_VINM0."]
-        Gain2InputVinm0 = 0x08,
-        #[doc = "gain -3 / gain 4 with bias on OPAMP_VINM0."]
-        Gain4InputVinm0 = 0x09,
-        #[doc = "gain -7 / gain 8 with bias on OPAMP_VINM0."]
-        Gain8InputVinm0 = 0x0a,
-        #[doc = "gain -15 / gain 16 with bias on OPAMP_VINM0."]
-        Gain16InputVinm0 = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        #[doc = "gain 2 with filtering on OPAMP_VINM0."]
-        Gain2FilteringVinm0 = 0x10,
-        #[doc = "gain 4 with filtering on OPAMP_VINM0."]
-        Gain4FilteringVinm0 = 0x11,
-        #[doc = "gain 8 with filtering on OPAMP_VINM0."]
-        Gain8FilteringVinm0 = 0x12,
-        #[doc = "gain 16 with filtering on OPAMP_VINM0."]
-        Gain16FilteringVinm0 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        #[doc = "gain -1 / gain 2 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."]
-        Gain2InputVinm0filteringVinm1 = 0x18,
-        #[doc = "gain -3 / gain 4 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."]
-        Gain4InputVinm0filteringVinm1 = 0x19,
-        #[doc = "gain -7 / gain 8 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."]
-        Gain8InputVinm0filteringVinm1 = 0x1a,
-        #[doc = "gain -15 / gain of 16 with bias on OPAMP_VINM0 and filtering on OPAMP_VINM1."]
-        Gain16InputVinm0filteringVinm1 = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-    }
-    impl PgasGain {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> PgasGain {
-            unsafe { core::mem::transmute(val & 0x1f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for PgasGain {
-        #[inline(always)]
-        fn from(val: u8) -> PgasGain {
-            PgasGain::from_bits(val)
-        }
-    }
-    impl From<PgasGain> for u8 {
-        #[inline(always)]
-        fn from(val: PgasGain) -> u8 {
-            PgasGain::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -698,14 +590,14 @@ and VM_SEL\\[1:0\\])."]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum VmSel {
-        #[doc = "OPAMP_VINM0 pin."]
+        #[doc = "OPAMP_VINM0 pin"]
         Vinm0 = 0x0,
-        #[doc = "OPAMP_VINM1 pin."]
+        #[doc = "OPAMP_VINM1 pin"]
         Vinm1 = 0x01,
-        #[doc = "Internal resistor divider middle point."]
+        #[doc = "Feedback resistor connected to VINM (PGA mode)"]
         Pga = 0x02,
-        #[doc = "Operational amplifier output."]
-        Output = 0x03,
+        #[doc = "Opamp output connected to VINM (follower mode)"]
+        Follower = 0x03,
     }
     impl VmSel {
         #[inline(always)]
@@ -727,38 +619,6 @@ and VM_SEL\\[1:0\\])."]
         #[inline(always)]
         fn from(val: VmSel) -> u8 {
             VmSel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum VmsSel {
-        #[doc = "Internal resistor divider middle point (operation as PGA)."]
-        Pga = 0x0,
-        #[doc = "Operational amplifier output (operation as follower)."]
-        Follower = 0x01,
-    }
-    impl VmsSel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> VmsSel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for VmsSel {
-        #[inline(always)]
-        fn from(val: u8) -> VmsSel {
-            VmsSel::from_bits(val)
-        }
-    }
-    impl From<VmsSel> for u8 {
-        #[inline(always)]
-        fn from(val: VmsSel) -> u8 {
-            VmsSel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -795,42 +655,6 @@ and VM_SEL\\[1:0\\])."]
         #[inline(always)]
         fn from(val: VpSel) -> u8 {
             VpSel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum VpsSel {
-        #[doc = "OPAMP_VINP0."]
-        Vinp0 = 0x0,
-        #[doc = "OPAMP_VINP1."]
-        Vinp1 = 0x01,
-        #[doc = "OPAMP_VINP2."]
-        Vinp2 = 0x02,
-        #[doc = "OPAMP_VINP3 pin or DAC output channel."]
-        Vinp3OrDac = 0x03,
-    }
-    impl VpsSel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> VpsSel {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for VpsSel {
-        #[inline(always)]
-        fn from(val: u8) -> VpsSel {
-            VpsSel::from_bits(val)
-        }
-    }
-    impl From<VpsSel> for u8 {
-        #[inline(always)]
-        fn from(val: VpsSel) -> u8 {
-            VpsSel::to_bits(val)
         }
     }
 }

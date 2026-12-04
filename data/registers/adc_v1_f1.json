@@ -163,7 +163,7 @@
       },
       {
         "name": "DUALMOD",
-        "description": "Dual mode selection (ADC1 only)",
+        "description": "Dual mode selection (ADC1 of dual-ADC devices only; reserved on STM32F100/F101/F102/F37x)",
         "bit_offset": 16,
         "bit_size": 4,
         "enum": "DUALMOD"
@@ -277,7 +277,7 @@
       },
       {
         "name": "ADC2DATA",
-        "description": "ADC2 data (ADC1 in dual mode only)",
+        "description": "ADC2 data (ADC1 in dual mode only; reserved on single-ADC devices STM32F100/F101/F102/F37x)",
         "bit_offset": 16,
         "bit_size": 16
       }
@@ -426,7 +426,7 @@
       },
       {
         "name": "EOC",
-        "description": "Regular channel end of conversion",
+        "description": "End of conversion (regular or injected group)",
         "bit_offset": 1,
         "bit_size": 1
       },

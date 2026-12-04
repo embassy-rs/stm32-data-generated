@@ -49,7 +49,7 @@ impl Icache {
     pub const fn mmonr(self) -> crate::common::Reg<regs::Mmonr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "Cluster CRR%s, container region configuration registers."]
+    #[doc = "ICACHE region configuration register."]
     #[inline(always)]
     pub const fn crr(self, n: usize) -> crate::common::Reg<regs::Crr, crate::common::RW> {
         assert!(n < 4usize);
@@ -62,38 +62,38 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "EN."]
+        #[doc = "Enable."]
         #[must_use]
         #[inline(always)]
         pub const fn en(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "EN."]
+        #[doc = "Enable."]
         #[inline(always)]
         pub const fn set_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect."]
+        #[doc = "Cache invalidation. Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect."]
         #[must_use]
         #[inline(always)]
         pub const fn cacheinv(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect."]
+        #[doc = "Cache invalidation. Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect."]
         #[inline(always)]
         pub const fn set_cacheinv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "This bit allows user to choose ICACHE set-associativity. It can be written by software only when cache is disabled (EN = 0)."]
+        #[doc = "Cache associativity mode selection. Can be written by software only when cache is disabled (EN = 0)."]
         #[must_use]
         #[inline(always)]
         pub const fn waysel(&self) -> super::vals::Waysel {
             let val = (self.0 >> 2usize) & 0x01;
             super::vals::Waysel::from_bits(val as u8)
         }
-        #[doc = "This bit allows user to choose ICACHE set-associativity. It can be written by software only when cache is disabled (EN = 0)."]
+        #[doc = "Cache associativity mode selection. Can be written by software only when cache is disabled (EN = 0)."]
         #[inline(always)]
         pub const fn set_waysel(&mut self, val: super::vals::Waysel) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);

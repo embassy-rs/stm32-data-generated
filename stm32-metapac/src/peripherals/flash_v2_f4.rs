@@ -233,16 +233,16 @@ pub mod regs {
         pub const fn set_psize(&mut self, val: super::vals::Psize) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
-        #[doc = "Mass erase of bank 2 sectors (dual-bank devices)"]
+        #[doc = "Mass erase of bank 2 sectors (dual-bank devices). Named MER1 in the reference manual"]
         #[must_use]
         #[inline(always)]
-        pub const fn mer1(&self) -> bool {
+        pub const fn mer2(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Mass erase of bank 2 sectors (dual-bank devices)"]
+        #[doc = "Mass erase of bank 2 sectors (dual-bank devices). Named MER1 in the reference manual"]
         #[inline(always)]
-        pub const fn set_mer1(&mut self, val: bool) {
+        pub const fn set_mer2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
         #[doc = "Start"]
@@ -309,7 +309,7 @@ pub mod regs {
                 .field("mer", &self.mer())
                 .field("snb", &self.snb())
                 .field("psize", &self.psize())
-                .field("mer1", &self.mer1())
+                .field("mer2", &self.mer2())
                 .field("strt", &self.strt())
                 .field("eopie", &self.eopie())
                 .field("errie", &self.errie())
@@ -322,13 +322,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ pg: {=bool:?}, ser: {=bool:?}, mer: {=bool:?}, snb: {=u8:?}, psize: {:?}, mer1: {=bool:?}, strt: {=bool:?}, eopie: {=bool:?}, errie: {=bool:?}, lock: {=bool:?} }}",
+                "Cr {{ pg: {=bool:?}, ser: {=bool:?}, mer: {=bool:?}, snb: {=u8:?}, psize: {:?}, mer2: {=bool:?}, strt: {=bool:?}, eopie: {=bool:?}, errie: {=bool:?}, lock: {=bool:?} }}",
                 self.pg(),
                 self.ser(),
                 self.mer(),
                 self.snb(),
                 self.psize(),
-                self.mer1(),
+                self.mer2(),
                 self.strt(),
                 self.eopie(),
                 self.errie(),
@@ -365,17 +365,17 @@ pub mod regs {
         pub const fn set_optstrt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "BOR reset Level"]
+        #[doc = "BOR reset level"]
         #[must_use]
         #[inline(always)]
-        pub const fn bor_lev(&self) -> u8 {
+        pub const fn bor_lev(&self) -> super::vals::BorLev {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::BorLev::from_bits(val as u8)
         }
-        #[doc = "BOR reset Level"]
+        #[doc = "BOR reset level"]
         #[inline(always)]
-        pub const fn set_bor_lev(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
         #[doc = "Dual-bank boot option byte (dual-bank devices)"]
         #[must_use]
@@ -389,74 +389,74 @@ pub mod regs {
         pub const fn set_bfb2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "WDG_SW User option bytes"]
+        #[doc = "Watchdog selection (0: hardware watchdog, 1: software watchdog)"]
         #[must_use]
         #[inline(always)]
         pub const fn wdg_sw(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "WDG_SW User option bytes"]
+        #[doc = "Watchdog selection (0: hardware watchdog, 1: software watchdog)"]
         #[inline(always)]
         pub const fn set_wdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "nRST_STOP User option bytes"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stop(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STOP User option bytes"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "nRST_STDBY User option bytes"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stdby(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STDBY User option bytes"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "Read protect"]
+        #[doc = "Read protection level"]
         #[must_use]
         #[inline(always)]
-        pub const fn rdp(&self) -> u8 {
+        pub const fn rdp(&self) -> super::vals::Rdp {
             let val = (self.0 >> 8usize) & 0xff;
-            val as u8
+            super::vals::Rdp::from_bits(val as u8)
         }
-        #[doc = "Read protect"]
+        #[doc = "Read protection level"]
         #[inline(always)]
-        pub const fn set_rdp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+        pub const fn set_rdp(&mut self, val: super::vals::Rdp) {
+            self.0 = (self.0 & !(0xff << 8usize)) | (((val.to_bits() as u32) & 0xff) << 8usize);
         }
-        #[doc = "Not write protect"]
+        #[doc = "Not write protect, one bit per sector (bits 13:12 for sectors 12 and 13 on STM32F413/423 only)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_wrp(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x0fff;
+            let val = (self.0 >> 16usize) & 0x3fff;
             val as u16
         }
-        #[doc = "Not write protect"]
+        #[doc = "Not write protect, one bit per sector (bits 13:12 for sectors 12 and 13 on STM32F413/423 only)"]
         #[inline(always)]
         pub const fn set_n_wrp(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
+            self.0 = (self.0 & !(0x3fff << 16usize)) | (((val as u32) & 0x3fff) << 16usize);
         }
-        #[doc = "Dual-bank enable on 1 Mbyte Flash memory devices"]
+        #[doc = "Dual-bank enable on 1 Mbyte Flash memory devices. On STM32F413/423 this bit is nWRP14_15 (not write protect of sectors 14 and 15)"]
         #[must_use]
         #[inline(always)]
         pub const fn db1m(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Dual-bank enable on 1 Mbyte Flash memory devices"]
+        #[doc = "Dual-bank enable on 1 Mbyte Flash memory devices. On STM32F413/423 this bit is nWRP14_15 (not write protect of sectors 14 and 15)"]
         #[inline(always)]
         pub const fn set_db1m(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -503,7 +503,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optcr {{ optlock: {=bool:?}, optstrt: {=bool:?}, bor_lev: {=u8:?}, bfb2: {=bool:?}, wdg_sw: {=bool:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, rdp: {=u8:?}, n_wrp: {=u16:?}, db1m: {=bool:?}, sprmod: {=bool:?} }}",
+                "Optcr {{ optlock: {=bool:?}, optstrt: {=bool:?}, bor_lev: {:?}, bfb2: {=bool:?}, wdg_sw: {=bool:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, rdp: {:?}, n_wrp: {=u16:?}, db1m: {=bool:?}, sprmod: {=bool:?} }}",
                 self.optlock(),
                 self.optstrt(),
                 self.bor_lev(),
@@ -700,6 +700,42 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum BorLev {
+        #[doc = "BOR level 3 (VBOR3)"]
+        Level3 = 0x0,
+        #[doc = "BOR level 2 (VBOR2)"]
+        Level2 = 0x01,
+        #[doc = "BOR level 1 (VBOR1)"]
+        Level1 = 0x02,
+        #[doc = "BOR off, POR/PDR reset threshold level is applied"]
+        Disable = 0x03,
+    }
+    impl BorLev {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> BorLev {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for BorLev {
+        #[inline(always)]
+        fn from(val: u8) -> BorLev {
+            BorLev::from_bits(val)
+        }
+    }
+    impl From<BorLev> for u8 {
+        #[inline(always)]
+        fn from(val: BorLev) -> u8 {
+            BorLev::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Latency {
         #[doc = "0 wait states"]
         Ws0 = 0x0,
@@ -790,6 +826,59 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Psize) -> u8 {
             Psize::to_bits(val)
+        }
+    }
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Rdp(u8);
+    impl Rdp {
+        #[doc = "Level 0, no protection"]
+        pub const Level0: Self = Self(0xaa);
+        #[doc = "Level 1, read protection (any value other than 0xAA and 0xCC)"]
+        pub const Level1: Self = Self(0xbb);
+        #[doc = "Level 2, chip protection"]
+        pub const Level2: Self = Self(0xcc);
+    }
+    impl Rdp {
+        pub const fn from_bits(val: u8) -> Rdp {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rdp {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0xaa => f.write_str("Level0"),
+                0xbb => f.write_str("Level1"),
+                0xcc => f.write_str("Level2"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rdp {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0xaa => defmt::write!(f, "Level0"),
+                0xbb => defmt::write!(f, "Level1"),
+                0xcc => defmt::write!(f, "Level2"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Rdp {
+        #[inline(always)]
+        fn from(val: u8) -> Rdp {
+            Rdp::from_bits(val)
+        }
+    }
+    impl From<Rdp> for u8 {
+        #[inline(always)]
+        fn from(val: Rdp) -> u8 {
+            Rdp::to_bits(val)
         }
     }
 }

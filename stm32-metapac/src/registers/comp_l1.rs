@@ -4,7 +4,9 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Comp",
         extends: None,
-        description: Some("Comparators."),
+        description: Some(
+            "Comparators. COMP1 and COMP2 share this single register; both instances alias the same address.",
+        ),
         items: &[BlockItem {
             name: "csr",
             description: Some("COMP control and status register."),
@@ -65,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "sw1",
-                description: Some("COMP1_SW1 analog switch enable."),
+                description: Some("COMP1_SW1 analog switch enable (Cat.4 devices only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                 bit_size: 1,
                 array: None,
@@ -113,7 +115,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "insel",
-                description: Some("Comparator 2 inverting input selection."),
+                description: Some(
+                    "Comparator 2 inverting input selection. COMP2 is enabled when INSEL is not 000 (there is no separate COMP2 enable bit).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                 bit_size: 3,
                 array: None,
@@ -129,7 +133,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "fch3",
-                description: Some("Select GPIO port PA3 as fast ADC input channel CH3."),
+                description: Some(
+                    "Select GPIO port PA3 as fast ADC input channel CH3 (Cat.3, 4, 5 and 6 devices only).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                 bit_size: 1,
                 array: None,
@@ -137,7 +143,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "fch8",
-                description: Some("Select GPIO port PB0 as fast ADC input channel CH8."),
+                description: Some(
+                    "Select GPIO port PB0 as fast ADC input channel CH8 (Cat.3, 4, 5 and 6 devices only).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                 bit_size: 1,
                 array: None,
@@ -145,7 +153,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "rch13",
-                description: Some("Select GPIO port PC3 as re-routed ADC input channel CH13."),
+                description: Some("Select GPIO port PC3 as re-routed ADC input channel CH13 (Cat.4 devices only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                 bit_size: 1,
                 array: None,
@@ -153,7 +161,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "caie",
-                description: Some("Channel acquisition interrupt enable / clear."),
+                description: Some("Channel acquisition interrupt enable / clear (Cat.3, 4, 5 and 6 devices only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                 bit_size: 1,
                 array: None,
@@ -161,7 +169,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "caif",
-                description: Some("Channel acquisition interrupt flag."),
+                description: Some("Channel acquisition interrupt flag (Cat.3, 4, 5 and 6 devices only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                 bit_size: 1,
                 array: None,
@@ -169,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "tsusp",
-                description: Some("Suspend Timer Mode."),
+                description: Some("Suspend Timer Mode (Cat.3, 4, 5 and 6 devices only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                 bit_size: 1,
                 array: None,
@@ -194,13 +202,13 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 7,
                 },
                 EnumVariant {
-                    name: "HalfVrefint",
-                    description: None,
+                    name: "HalfVRef",
+                    description: Some("1/2 VREFINT."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "None",
-                    description: None,
+                    description: Some("No selection, COMP2 disabled."),
                     value: 0,
                 },
                 EnumVariant {
@@ -209,18 +217,18 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
-                    name: "QuarterVrefint",
-                    description: None,
+                    name: "QuarterVRef",
+                    description: Some("1/4 VREFINT."),
                     value: 5,
                 },
                 EnumVariant {
-                    name: "ThreeQuarterVrefint",
-                    description: None,
+                    name: "ThreeQuarterVRef",
+                    description: Some("3/4 VREFINT."),
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Vrefint",
-                    description: None,
+                    name: "VRef",
+                    description: Some("VREFINT."),
                     value: 2,
                 },
             ],

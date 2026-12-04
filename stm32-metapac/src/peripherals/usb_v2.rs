@@ -158,14 +158,14 @@ pub mod regs {
         pub const fn set_resume(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "LPM L1 request request"]
+        #[doc = "LPM L1 Resume request"]
         #[must_use]
         #[inline(always)]
         pub const fn l1resume(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "LPM L1 request request"]
+        #[doc = "LPM L1 Resume request"]
         #[inline(always)]
         pub const fn set_l1resume(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);

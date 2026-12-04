@@ -50,7 +50,7 @@
       },
       {
         "name": "CHSELR",
-        "description": "Channel selection register (CHSELRMOD = 0: one bit per channel)",
+        "description": "Channel selection register: one bit per channel",
         "byte_offset": 40,
         "fieldset": "CHSELR"
       },
@@ -86,7 +86,7 @@
       },
       {
         "name": "VBATEN",
-        "description": "VBAT enable",
+        "description": "VBAT enable (not available on STM32F0x0)",
         "bit_offset": 24,
         "bit_size": 1
       }
@@ -205,11 +205,11 @@
     ]
   },
   "fieldset/CHSELR": {
-    "description": "Channel selection register (CHSELRMOD = 0)",
+    "description": "Channel selection register",
     "fields": [
       {
         "name": "CHSEL",
-        "description": "Channel-x selection",
+        "description": "Channel-x selection (channel 18 not available on STM32F0x0)",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -408,7 +408,7 @@
     "variants": [
       {
         "name": "Asynchronous",
-        "description": "Asynchronous clock (adc_ker_ck)",
+        "description": "Asynchronous clock (ADCCLK, HSI14)",
         "value": 0
       },
       {

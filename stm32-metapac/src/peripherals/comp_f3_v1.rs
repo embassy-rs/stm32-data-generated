@@ -55,40 +55,40 @@ pub mod regs {
         pub const fn set_inp_dac(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u16) & 0x01) << 1usize);
         }
-        #[doc = "Comparator mode."]
+        #[doc = "Comparator power mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn mode(&self) -> super::vals::Mode {
+        pub const fn pwrmode(&self) -> super::vals::PowerMode {
             let val = (self.0 >> 2usize) & 0x03;
-            super::vals::Mode::from_bits(val as u8)
+            super::vals::PowerMode::from_bits(val as u8)
         }
-        #[doc = "Comparator mode."]
+        #[doc = "Comparator power mode."]
         #[inline(always)]
-        pub const fn set_mode(&mut self, val: super::vals::Mode) {
+        pub const fn set_pwrmode(&mut self, val: super::vals::PowerMode) {
             self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u16) & 0x03) << 2usize);
         }
         #[doc = "Comparator inverting input selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn insel(&self) -> u8 {
+        pub const fn inmsel(&self) -> super::vals::Inm {
             let val = (self.0 >> 4usize) & 0x07;
-            val as u8
+            super::vals::Inm::from_bits(val as u8)
         }
         #[doc = "Comparator inverting input selection."]
         #[inline(always)]
-        pub const fn set_insel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u16) & 0x07) << 4usize);
+        pub const fn set_inmsel(&mut self, val: super::vals::Inm) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u16) & 0x07) << 4usize);
         }
         #[doc = "Window mode enable. Only available on COMP2"]
         #[must_use]
         #[inline(always)]
-        pub const fn wndwen(&self) -> bool {
+        pub const fn winmode(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "Window mode enable. Only available on COMP2"]
         #[inline(always)]
-        pub const fn set_wndwen(&mut self, val: bool) {
+        pub const fn set_winmode(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u16) & 0x01) << 7usize);
         }
         #[doc = "Comparator output selection."]
@@ -106,37 +106,37 @@ pub mod regs {
         #[doc = "Comparator output polarity."]
         #[must_use]
         #[inline(always)]
-        pub const fn pol(&self) -> bool {
+        pub const fn polarity(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "Comparator output polarity."]
         #[inline(always)]
-        pub const fn set_pol(&mut self, val: bool) {
+        pub const fn set_polarity(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u16) & 0x01) << 11usize);
         }
         #[doc = "Comparator hysteresis."]
         #[must_use]
         #[inline(always)]
-        pub const fn hyst(&self) -> super::vals::Hyst {
+        pub const fn hyst(&self) -> super::vals::Hysteresis {
             let val = (self.0 >> 12usize) & 0x03;
-            super::vals::Hyst::from_bits(val as u8)
+            super::vals::Hysteresis::from_bits(val as u8)
         }
         #[doc = "Comparator hysteresis."]
         #[inline(always)]
-        pub const fn set_hyst(&mut self, val: super::vals::Hyst) {
+        pub const fn set_hyst(&mut self, val: super::vals::Hysteresis) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u16) & 0x03) << 12usize);
         }
         #[doc = "Comparator output."]
         #[must_use]
         #[inline(always)]
-        pub const fn out(&self) -> bool {
+        pub const fn value(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
         #[doc = "Comparator output."]
         #[inline(always)]
-        pub const fn set_out(&mut self, val: bool) {
+        pub const fn set_value(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u16) & 0x01) << 14usize);
         }
         #[doc = "Comparator lock."]
@@ -164,13 +164,13 @@ pub mod regs {
             f.debug_struct("Csr")
                 .field("en", &self.en())
                 .field("inp_dac", &self.inp_dac())
-                .field("mode", &self.mode())
-                .field("insel", &self.insel())
-                .field("wndwen", &self.wndwen())
+                .field("pwrmode", &self.pwrmode())
+                .field("inmsel", &self.inmsel())
+                .field("winmode", &self.winmode())
                 .field("outsel", &self.outsel())
-                .field("pol", &self.pol())
+                .field("polarity", &self.polarity())
                 .field("hyst", &self.hyst())
-                .field("out", &self.out())
+                .field("value", &self.value())
                 .field("lock", &self.lock())
                 .finish()
         }
@@ -180,16 +180,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr {{ en: {=bool:?}, inp_dac: {=bool:?}, mode: {:?}, insel: {=u8:?}, wndwen: {=bool:?}, outsel: {=u8:?}, pol: {=bool:?}, hyst: {:?}, out: {=bool:?}, lock: {=bool:?} }}",
+                "Csr {{ en: {=bool:?}, inp_dac: {=bool:?}, pwrmode: {:?}, inmsel: {:?}, winmode: {=bool:?}, outsel: {=u8:?}, polarity: {=bool:?}, hyst: {:?}, value: {=bool:?}, lock: {=bool:?} }}",
                 self.en(),
                 self.inp_dac(),
-                self.mode(),
-                self.insel(),
-                self.wndwen(),
+                self.pwrmode(),
+                self.inmsel(),
+                self.winmode(),
                 self.outsel(),
-                self.pol(),
+                self.polarity(),
                 self.hyst(),
-                self.out(),
+                self.value(),
                 self.lock()
             )
         }
@@ -200,7 +200,8 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hyst {
+    pub enum Hysteresis {
+        #[doc = "No hysteresis"]
         None = 0x0,
         #[doc = "Low hysteresis"]
         Low = 0x01,
@@ -209,9 +210,9 @@ pub mod vals {
         #[doc = "High hysteresis"]
         High = 0x03,
     }
-    impl Hyst {
+    impl Hysteresis {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hyst {
+        pub const fn from_bits(val: u8) -> Hysteresis {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -219,35 +220,79 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Hyst {
+    impl From<u8> for Hysteresis {
         #[inline(always)]
-        fn from(val: u8) -> Hyst {
-            Hyst::from_bits(val)
+        fn from(val: u8) -> Hysteresis {
+            Hysteresis::from_bits(val)
         }
     }
-    impl From<Hyst> for u8 {
+    impl From<Hysteresis> for u8 {
         #[inline(always)]
-        fn from(val: Hyst) -> u8 {
-            Hyst::to_bits(val)
+        fn from(val: Hysteresis) -> u8 {
+            Hysteresis::to_bits(val)
         }
     }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Mode {
-        #[doc = "High Speed mode"]
-        HighSpeed = 0x0,
-        #[doc = "Medium Speed mode"]
-        MediumSpeed = 0x01,
-        #[doc = "Low Speed mode"]
-        LowSpeed = 0x02,
-        #[doc = "Very Low Speed mode"]
-        VeryLowSpeed = 0x03,
+    pub enum Inm {
+        #[doc = "1/4 VREFINT."]
+        QuarterVRef = 0x0,
+        #[doc = "1/2 VREFINT."]
+        HalfVRef = 0x01,
+        #[doc = "3/4 VREFINT."]
+        ThreeQuarterVRef = 0x02,
+        #[doc = "VREFINT."]
+        VRef = 0x03,
+        #[doc = "PA4, with DAC1_OUT1 if enabled."]
+        Dac1 = 0x04,
+        #[doc = "PA5, with DAC1_OUT2 if present and enabled."]
+        Dac2 = 0x05,
+        #[doc = "GPIO. COMP1: PA0, COMP2: PA2."]
+        Inm1 = 0x06,
+        #[doc = "PA6, with DAC2_OUT1 if enabled (STM32F37x only, reserved on STM32F0)."]
+        Inm2 = 0x07,
     }
-    impl Mode {
+    impl Inm {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Mode {
+        pub const fn from_bits(val: u8) -> Inm {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Inm {
+        #[inline(always)]
+        fn from(val: u8) -> Inm {
+            Inm::from_bits(val)
+        }
+    }
+    impl From<Inm> for u8 {
+        #[inline(always)]
+        fn from(val: Inm) -> u8 {
+            Inm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PowerMode {
+        #[doc = "High speed / full power."]
+        HighSpeed = 0x0,
+        #[doc = "Medium speed / medium power."]
+        MediumSpeed = 0x01,
+        #[doc = "Low speed / low power."]
+        LowSpeed = 0x02,
+        #[doc = "Very-low speed / ultra-low power."]
+        UltraLow = 0x03,
+    }
+    impl PowerMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PowerMode {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -255,16 +300,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Mode {
+    impl From<u8> for PowerMode {
         #[inline(always)]
-        fn from(val: u8) -> Mode {
-            Mode::from_bits(val)
+        fn from(val: u8) -> PowerMode {
+            PowerMode::from_bits(val)
         }
     }
-    impl From<Mode> for u8 {
+    impl From<PowerMode> for u8 {
         #[inline(always)]
-        fn from(val: Mode) -> u8 {
-            Mode::to_bits(val)
+        fn from(val: PowerMode) -> u8 {
+            PowerMode::to_bits(val)
         }
     }
 }

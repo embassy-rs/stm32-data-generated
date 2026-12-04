@@ -21,10 +21,10 @@ impl Crc {
     }
     #[doc = "Data register"]
     #[inline(always)]
-    pub const fn dr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn dr32(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Independent Data register"]
+    #[doc = "Independent Data register (8-bit, bits 31:8 reserved)"]
     #[inline(always)]
     pub const fn idr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }

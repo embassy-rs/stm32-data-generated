@@ -4,13 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Flash",
         extends: None,
-        description: Some("FLASH register block."),
+        description: Some("Flash"),
         items: &[
             BlockItem {
                 name: "acr",
-                description: Some(
-                    "Each register is assigned a offset address and a reset value. In case of registers representing option byte value, the reset value is determined by the OBL process. In case of success the reset value is loaded from OB. In case of OBL failure, a highly restrictive default value is set.FLASH access control register.",
-                ),
+                description: Some("FLASH access control register."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -179,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Bootr"),
                 }),
@@ -223,53 +221,20 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x9c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("BlComCfg"),
                 }),
             },
             BlockItem {
-                name: "oemkeyr1_prg",
-                description: Some("FLASH OEM Key register 1."),
-                array: None,
+                name: "oemkeyr_prg",
+                description: Some("FLASH OEM key register (OEMKEY[127:0], least significant word first)."),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
                 byte_offset: 0xa4,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Write,
                     bit_size: 32,
-                    fieldset: Some("Oemkeyr1Prg"),
-                }),
-            },
-            BlockItem {
-                name: "oemkeyr2_prg",
-                description: Some("FLASH OEM Key register 2."),
-                array: None,
-                byte_offset: 0xac,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
-                    bit_size: 32,
-                    fieldset: Some("Oemkeyr2Prg"),
-                }),
-            },
-            BlockItem {
-                name: "oemkeyr3_prg",
-                description: Some("FLASH OEM Key register 3."),
-                array: None,
-                byte_offset: 0xb4,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
-                    bit_size: 32,
-                    fieldset: Some("Oemkeyr3Prg"),
-                }),
-            },
-            BlockItem {
-                name: "oemkeyr4_prg",
-                description: Some("FLASH OEM Key register 4."),
-                array: None,
-                byte_offset: 0xbc,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
-                    bit_size: 32,
-                    fieldset: Some("Oemkeyr4Prg"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -280,7 +245,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Write,
                     bit_size: 32,
-                    fieldset: Some("BskeyrPrg"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -291,7 +256,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Wrp1r"),
+                    fieldset: Some("Wrp"),
                 }),
             },
             BlockItem {
@@ -302,7 +267,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Wrp1r"),
+                    fieldset: Some("Wrp"),
                 }),
             },
             BlockItem {
@@ -313,7 +278,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Hdp1r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
             BlockItem {
@@ -324,7 +289,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Hdp1r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
             BlockItem {
@@ -368,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Wrp2r"),
+                    fieldset: Some("Wrp"),
                 }),
             },
             BlockItem {
@@ -379,7 +344,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Wrp2r"),
+                    fieldset: Some("Wrp"),
                 }),
             },
             BlockItem {
@@ -390,7 +355,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Hdp2r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
             BlockItem {
@@ -401,7 +366,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Hdp2r"),
+                    fieldset: Some("Hdp"),
                 }),
             },
         ],
@@ -410,7 +375,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Acr",
             extends: None,
-            description: Some("Each register is assigned a offset address and a reset value."),
+            description: Some("FLASH access control register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -486,20 +451,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "BskeyrPrg",
-            extends: None,
-            description: Some("FLASH Boundary Scan key register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "bskey",
-                description: Some("Boundary Scan KEY."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Ccr",
@@ -615,7 +566,7 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "pnb",
                     description: Some("page erase selection number."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 6,
+                    bit_size: 7,
                     array: None,
                     enumm: None,
                 },
@@ -708,14 +659,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "data_ecc",
-                    description: Some("ECC fail for corrected ECC error in flash data area."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "edata_ecc",
                     description: Some("ECC fail for corrected ECC error in flash data area."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
@@ -748,9 +691,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ecccie",
+                    name: "eccie",
                     description: Some(
-                        "ECC single correction error interrupt enable bit When ECCCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation.",
+                        "ECC single correction error interrupt enable bit. When ECCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -778,14 +721,6 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("ECC error address."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "data_ecc",
-                    description: Some("ECC fail for double ECC error in flash data area."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
                     array: None,
                     enumm: None,
                 },
@@ -856,48 +791,24 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Hdp1r",
+            name: "Hdp",
             extends: None,
-            description: Some("FLASH HDP bank1 register."),
+            description: Some("FLASH HDP bank register."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "hdp1_strt",
-                    description: Some("Bank 1 HDPL barrier start set in number of 8Kbytes pages."),
+                    name: "strt",
+                    description: Some("HDPL barrier start set in number of 8-Kbyte pages."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
+                    bit_size: 6,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "hdp1_end",
-                    description: Some("Bank 1 HDPL barrier end set in number of 8Kbytes pages."),
+                    name: "end",
+                    description: Some("HDPL barrier end set in number of 8-Kbyte pages."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Hdp2r",
-            extends: None,
-            description: Some("FLASH HDP bank2 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "hdp2_strt",
-                    description: Some("Bank 2 HDPL barrier start set in number of 8Kbytes pages."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hdp2_end",
-                    description: Some("Bank 2 HDPL barrier end set in number of 8Kbytes pages."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 4,
+                    bit_size: 6,
                     array: None,
                     enumm: None,
                 },
@@ -915,7 +826,7 @@ pub(crate) static REGISTERS: IR = IR {
                         "HDP area extension in 8Kbytes pages in bank1. Extension is added after the HDP1_END page (included).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
+                    bit_size: 6,
                     array: None,
                     enumm: None,
                 },
@@ -925,67 +836,11 @@ pub(crate) static REGISTERS: IR = IR {
                         "HDP area extension in 8Kbytes pages in bank2. Extension is added after the HDP2_END page (included).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 4,
+                    bit_size: 6,
                     array: None,
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "Oemkeyr1Prg",
-            extends: None,
-            description: Some("FLASH OEM Key register 1."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "oemkey",
-                description: Some("Least significants bytes of OEMKEY."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Oemkeyr2Prg",
-            extends: None,
-            description: Some("FLASH OEM Key register 2."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "oemkey",
-                description: Some("Mid-least significants bytes of OEMKEY."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Oemkeyr3Prg",
-            extends: None,
-            description: Some("FLASH OEM Key register 3."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "oemkey",
-                description: Some("Mid-most significants bytes of OEMKEY."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Oemkeyr4Prg",
-            extends: None,
-            description: Some("FLASH OEM Key register 4."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "oemkey",
-                description: Some("Most significants bytes of OEMKEY."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Opsr",
@@ -1013,14 +868,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "bk_op",
                     description: Some("Interrupted operation bank."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sysf_op",
-                    description: Some("Operation in system flash memory interrupted."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1087,7 +934,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrIwdgSw"),
+                    enumm: Some("IwdgSw"),
                 },
                 Field {
                     name: "wwdg_sw",
@@ -1095,47 +942,57 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrWwdgSw"),
+                    enumm: Some("WwdgSw"),
                 },
                 Field {
                     name: "nrst_stop",
-                    description: Some("Core domain Stop entry reset option status bit."),
+                    description: Some(
+                        "Core domain Stop entry reset option status bit (0: reset generated when entering Stop mode, 1: no reset).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: Some("OptsrNrstStop"),
-                },
-                Field {
-                    name: "nrst_stdby",
-                    description: Some("Core domain Standby entry reset option status bit."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("OptsrNrstStdby"),
-                },
-                Field {
-                    name: "rdp_level",
-                    description: Some("RDP level code (based on Hamming 8,4). See Section7.5.8."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "nrst_stdby",
+                    description: Some(
+                        "Core domain Standby entry reset option status bit (0: reset generated when entering Standby mode, 1: no reset).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rdp_level",
+                    description: Some(
+                        "RDP level code (based on Hamming 8,4). See RM0522 section 6.5.8. Any value other than Level0 or Level2BoundaryScan is interpreted as Level2.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: Some("RdpLevel"),
+                },
+                Field {
                     name: "iwdg_stop",
-                    description: Some("IWDG Stop mode freeze option status bit."),
+                    description: Some(
+                        "IWDG Stop mode freeze option status bit (0: IWDG frozen in Stop mode, 1: IWDG running).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrIwdgStop"),
+                    enumm: None,
                 },
                 Field {
                     name: "iwdg_stdby",
-                    description: Some("IWDG Standby mode freeze option status bit."),
+                    description: Some(
+                        "IWDG Standby mode freeze option status bit (0: IWDG frozen in Standby mode, 1: IWDG running).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrIwdgStdby"),
+                    enumm: None,
                 },
                 Field {
                     name: "boot_sel",
@@ -1143,15 +1000,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrBootSel"),
+                    enumm: Some("BootSel"),
                 },
                 Field {
                     name: "boot0",
-                    description: Some("Boot 0 option bit."),
+                    description: Some("Boot 0 option bit (used when BOOT_SEL is 0)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("OptsrBoot0"),
+                    enumm: None,
                 },
                 Field {
                     name: "edata_en",
@@ -1220,10 +1077,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "lockbl",
-                description: Some("OTP block lock."),
+                description: Some("OTP block lock (1: the OTP block is locked against programming)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 24,
-                array: None,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 24, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1338,31 +1195,19 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Wrp1r",
+            name: "Wrp",
             extends: None,
-            description: Some("FLASH write page protection for bank1."),
+            description: Some("FLASH write page protection register."),
             bit_size: 32,
             fields: &[Field {
-                name: "wrpsg1",
-                description: Some("Bank1 page protection option status byte."),
+                name: "wrpsg",
+                description: Some(
+                    "Page group write protection (0: write protected, 1: not write protected). Each bit is a group of pages, see the reference manual for the group definition.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: Some("Wrp1rWrpsg1"),
-            }],
-        },
-        FieldSet {
-            name: "Wrp2r",
-            extends: None,
-            description: Some("FLASH write page protection for bank2."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "wrpsg2",
-                description: Some("Bank2 page protection option status byte."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: Some("Wrp2rWrpsg2"),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
+                enumm: None,
             }],
         },
     ],
@@ -1404,6 +1249,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "BootSel",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "OptionBit",
+                    description: Some("BOOT0 signal is defined by the BOOT0 option bit."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Pin",
+                    description: Some("BOOT0 signal is defined by BOOT0 pin value (legacy mode)."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "CodeOp",
             description: None,
             bit_size: 3,
@@ -1429,7 +1291,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 6,
                 },
                 EnumVariant {
-                    name: "PgEraseInt",
+                    name: "PageEraseInt",
                     description: Some("Page erase operation interrupted."),
                     value: 3,
                 },
@@ -1501,75 +1363,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "OptsrBoot0",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "High",
-                    description: Some("BOOT0 = 1."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Low",
-                    description: Some("BOOT0 = 0."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrBootSel",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "OptionBit",
-                    description: Some("BOOT0 signal is defined by the BOOT0 option bit."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pin",
-                    description: Some("BOOT0 signal is defined by BOOT0 pin value (legacy mode)."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrIwdgStdby",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Frozen",
-                    description: Some("Independent watchdog frozen in Standby mode."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Running",
-                    description: Some("Independent watchdog keep running in Standby mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrIwdgStop",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Frozen",
-                    description: Some("Independent watchdog frozen in system Stop mode."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Running",
-                    description: Some("Independent watchdog keep running in system Stop mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrIwdgSw",
+            name: "IwdgSw",
             description: None,
             bit_size: 1,
             variants: &[
@@ -1581,57 +1375,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Software",
                     description: Some("IWDG watchdog is controlled by software."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrNrstStdby",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset generated when entering Standby mode on core domain."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("a reset is generated when entering Standby mode on core domain."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrNrstStop",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset generated when entering Stop mode on core domain."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("a reset is generated when entering Stop mode on core domain."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "OptsrWwdgSw",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Hardware",
-                    description: Some("WWDG watchdog is controlled by hardware."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Software",
-                    description: Some("WWDG watchdog is controlled by software."),
                     value: 1,
                 },
             ],
@@ -1654,35 +1397,42 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Wrp1rWrpsg1",
+            name: "RdpLevel",
             description: None,
-            bit_size: 32,
+            bit_size: 8,
             variants: &[
                 EnumVariant {
-                    name: "Protected",
-                    description: Some("write protected;."),
-                    value: 0,
+                    name: "Level0",
+                    description: Some("L0 (Open): full debug capabilities."),
+                    value: 237,
                 },
                 EnumVariant {
-                    name: "Unprotected",
-                    description: Some("not write protected."),
-                    value: 1,
+                    name: "Level2",
+                    description: Some("L2 (Closed): no debug."),
+                    value: 114,
+                },
+                EnumVariant {
+                    name: "Level2boundaryScan",
+                    description: Some(
+                        "L2_wBS (Closed + boundary scan): no debug, boundary scan available under reset.",
+                    ),
+                    value: 209,
                 },
             ],
         },
         Enum {
-            name: "Wrp2rWrpsg2",
+            name: "WwdgSw",
             description: None,
-            bit_size: 32,
+            bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Protected",
-                    description: Some("write protected."),
+                    name: "Hardware",
+                    description: Some("WWDG watchdog is controlled by hardware."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Unprotected",
-                    description: Some("not write protected."),
+                    name: "Software",
+                    description: Some("WWDG watchdog is controlled by software."),
                     value: 1,
                 },
             ],

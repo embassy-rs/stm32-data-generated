@@ -29,7 +29,7 @@ impl Opamp {
     pub const fn otr(self) -> crate::common::Reg<regs::Otr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "Offset trimming register in low-power mode"]
+    #[doc = "Offset trimming register in high-speed mode"]
     #[inline(always)]
     pub const fn hsotr(self) -> crate::common::Reg<regs::Hsotr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
@@ -149,14 +149,14 @@ pub mod regs {
         pub const fn set_usertrim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Output the internal reference voltage"]
+        #[doc = "OPAMP calibration reference voltage output control (reserved for test)"]
         #[must_use]
         #[inline(always)]
         pub const fn tstref(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "Output the internal reference voltage"]
+        #[doc = "OPAMP calibration reference voltage output control (reserved for test)"]
         #[inline(always)]
         pub const fn set_tstref(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
@@ -218,33 +218,33 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Offset trimming register in low-power mode"]
+    #[doc = "Offset trimming register in high-speed mode"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Hsotr(pub u32);
     impl Hsotr {
-        #[doc = "Offset trimming value (NMOS)"]
+        #[doc = "High-speed mode offset trimming value (NMOS)"]
         #[must_use]
         #[inline(always)]
-        pub const fn trimlpoffsetn(&self) -> u8 {
+        pub const fn trimhsoffsetn(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x1f;
             val as u8
         }
-        #[doc = "Offset trimming value (NMOS)"]
+        #[doc = "High-speed mode offset trimming value (NMOS)"]
         #[inline(always)]
-        pub const fn set_trimlpoffsetn(&mut self, val: u8) {
+        pub const fn set_trimhsoffsetn(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
         }
-        #[doc = "Offset trimming value (PMOS)"]
+        #[doc = "High-speed mode offset trimming value (PMOS)"]
         #[must_use]
         #[inline(always)]
-        pub const fn trimlpoffsetp(&self) -> u8 {
+        pub const fn trimhsoffsetp(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x1f;
             val as u8
         }
-        #[doc = "Offset trimming value (PMOS)"]
+        #[doc = "High-speed mode offset trimming value (PMOS)"]
         #[inline(always)]
-        pub const fn set_trimlpoffsetp(&mut self, val: u8) {
+        pub const fn set_trimhsoffsetp(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
     }
@@ -258,8 +258,8 @@ pub mod regs {
     impl core::fmt::Debug for Hsotr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Hsotr")
-                .field("trimlpoffsetn", &self.trimlpoffsetn())
-                .field("trimlpoffsetp", &self.trimlpoffsetp())
+                .field("trimhsoffsetn", &self.trimhsoffsetn())
+                .field("trimhsoffsetp", &self.trimhsoffsetp())
                 .finish()
         }
     }
@@ -268,9 +268,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Hsotr {{ trimlpoffsetn: {=u8:?}, trimlpoffsetp: {=u8:?} }}",
-                self.trimlpoffsetn(),
-                self.trimlpoffsetp()
+                "Hsotr {{ trimhsoffsetn: {=u8:?}, trimhsoffsetp: {=u8:?} }}",
+                self.trimhsoffsetn(),
+                self.trimhsoffsetp()
             )
         }
     }
@@ -387,24 +387,24 @@ pub mod vals {
         Gain4FilteringVinm0 = 0x05,
         #[doc = "Non-inverting internal gain 8 with filtering on INM0, VREF- referenced"]
         Gain8FilteringVinm0 = 0x06,
-        #[doc = "Non-inverting internal gain 8 with filtering on INM0, VREF- referenced"]
+        #[doc = "Non-inverting internal gain 16 with filtering on INM0, VREF- referenced"]
         Gain16FilteringVinm0 = 0x07,
-        #[doc = "Inverting gain=-1/ Non-inverting gain =2 with INM0 node for input or bias"]
-        Gain2invGainNeg1InputVinm0 = 0x08,
-        #[doc = "Inverting gain=-3/ Non-inverting gain =4 with INM0 node for input or bias"]
-        Gain4invGainNeg3InputVinm0 = 0x09,
-        #[doc = "Inverting gain=-7/ Non-inverting gain =8 with INM0 node for input or bias"]
-        Gain8invGainNeg7InputVinm0 = 0x0a,
-        #[doc = "Inverting gain=-15/ Non-inverting gain =16 with INM0 node for input or bias"]
-        Gain16invGainNeg15InputVinm0 = 0x0b,
-        #[doc = "Inverting gain=-1/ Non-inverting gain =2 with INM0 node for input or bias, INM1 node for filtering"]
-        Gain2invGainNeg1InputVinm0filteringVinm1 = 0x0c,
-        #[doc = "Inverting gain=-3/ Non-inverting gain =4 with INM0 node for input or bias, INM1 node for filtering"]
-        Gain4invGainNeg3InputVinm0filteringVinm1 = 0x0d,
-        #[doc = "Inverting gain=-7/ Non-inverting gain =8 with INM0 node for input or bias, INM1 node for filtering"]
-        Gain8invGainNeg7InputVinm0filteringVinm1 = 0x0e,
-        #[doc = "Inverting gain=-15/ Non-inverting gain =16 with INM0 node for input or bias, INM1 node for filtering"]
-        Gain16invGainNeg15InputVinm0filteringVinm1 = 0x0f,
+        #[doc = "Inverting gain -1 / non-inverting gain 2 with INM0 node for input or bias"]
+        Gain2InputVinm0 = 0x08,
+        #[doc = "Inverting gain -3 / non-inverting gain 4 with INM0 node for input or bias"]
+        Gain4InputVinm0 = 0x09,
+        #[doc = "Inverting gain -7 / non-inverting gain 8 with INM0 node for input or bias"]
+        Gain8InputVinm0 = 0x0a,
+        #[doc = "Inverting gain -15 / non-inverting gain 16 with INM0 node for input or bias"]
+        Gain16InputVinm0 = 0x0b,
+        #[doc = "Inverting gain -1 / non-inverting gain 2 with INM0 node for input or bias, INM1 node for filtering"]
+        Gain2InputVinm0filteringVinm1 = 0x0c,
+        #[doc = "Inverting gain -3 / non-inverting gain 4 with INM0 node for input or bias, INM1 node for filtering"]
+        Gain4InputVinm0filteringVinm1 = 0x0d,
+        #[doc = "Inverting gain -7 / non-inverting gain 8 with INM0 node for input or bias, INM1 node for filtering"]
+        Gain8InputVinm0filteringVinm1 = 0x0e,
+        #[doc = "Inverting gain -15 / non-inverting gain 16 with INM0 node for input or bias, INM1 node for filtering"]
+        Gain16InputVinm0filteringVinm1 = 0x0f,
     }
     impl PgaGain {
         #[inline(always)]
@@ -434,12 +434,12 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum VmSel {
         #[doc = "INM0 connected to OPAMP_VINM input"]
-        Inm0 = 0x0,
+        Vinm0 = 0x0,
         #[doc = "INM1 connected to OPAMP_VINM input"]
-        Inm1 = 0x01,
-        #[doc = "Feedback resistor connected to the OPAMP_VINM input (PGA mode), Inverting input selection depends on the PGA_GAIN setting"]
+        Vinm1 = 0x01,
+        #[doc = "Feedback resistor connected to OPAMP_VINM input (PGA mode), inverting input selection depends on the PGA_GAIN setting"]
         Pga = 0x02,
-        #[doc = "opamp_out connected to OPAMP_VINM input (Follower mode)"]
+        #[doc = "opamp_out connected to OPAMP_VINM input (follower mode)"]
         Follower = 0x03,
     }
     impl VmSel {
@@ -469,12 +469,12 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum VpSel {
-        #[doc = "GPIO INP0 connected to VINP"]
-        GpioInp0 = 0x0,
-        #[doc = "DAC connected to VINP"]
-        DacOut = 0x01,
-        #[doc = "GPIO INP2 connected to OPAMP_VINP (not available on all chips)"]
-        GpioInp2 = 0x02,
+        #[doc = "GPIO INP0 connected to OPAMP_VINP"]
+        Vinp0 = 0x0,
+        #[doc = "dac_out connected to OPAMP_VINP"]
+        Dac = 0x01,
+        #[doc = "GPIO INP2 connected to OPAMP_VINP (only on STM32H5, reserved on STM32H7)"]
+        Vinp2 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl VpSel {

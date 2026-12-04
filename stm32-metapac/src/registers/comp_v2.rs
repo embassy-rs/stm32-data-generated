@@ -33,7 +33,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "inmsel",
-                description: Some("Comparator signal selector for inverting input INM. (RM0440 24.3.2 Table 197)"),
+                description: Some("Comparator signal selector for inverting input INM. (RM0440 Table 200)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                 bit_size: 3,
                 array: None,
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "inpsel",
-                description: Some("Comparator signal selector for non-inverting input INP. (RM0440 24.3.2 Table 196)"),
+                description: Some("Comparator signal selector for non-inverting input INP. (RM0440 Table 199)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                 bit_size: 1,
                 array: None,
@@ -65,7 +65,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "blanksel",
-                description: Some("Comparator blanking source selector. (RM0440 24.3.6 Table 198)"),
+                description: Some("Comparator blanking source selector. (RM0440 Table 201, differs per instance)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                 bit_size: 3,
                 array: None,
@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "value",
-                description: Some("Comparator output status. (READ ONLY)"),
+                description: Some("Comparator output status (read-only)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                 bit_size: 1,
                 array: None,
@@ -113,37 +113,37 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Blank1",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1/2/3/7: TIM1_OC5, COMP4: TIM3_OC4, COMP5: TIM2_OC3, COMP6: TIM8_OC5."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Blank2",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1/2: TIM2_OC3, COMP3: TIM3_OC3, COMP4/5/7: TIM8_OC5, COMP6: TIM2_OC4."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Blank3",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1/2/5/7: TIM3_OC3, COMP3: TIM2_OC4, COMP4: TIM15_OC1, COMP6: TIM15_OC2."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Blank4",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1/2/3: TIM8_OC5, COMP4/5/6: TIM1_OC5, COMP7: TIM15_OC2."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Blank5",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM20_OC5 (all comparators)."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Blank6",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM15_OC1 (all comparators)."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Blank7",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("TIM4_OC3 (all comparators)."),
                     value: 7,
                 },
                 EnumVariant {
@@ -207,42 +207,42 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Daca",
-                    description: Some("Inverting input set to DAC output (RM0440 24.3.2 Table)"),
+                    description: Some("COMP1/3: DAC3_CH1, COMP2/4: DAC3_CH2, COMP5/7: DAC4_CH1, COMP6: DAC4_CH2."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Dacb",
-                    description: Some("Inverting input set to DAC output (RM0440 24.3.2 Table)"),
+                    description: Some("COMP1/3/4: DAC1_CH1, COMP2/5: DAC1_CH2, COMP6/7: DAC2_CH1."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "HalfVRef",
-                    description: Some("Inverting input set to 1/2 VRef"),
+                    description: Some("1/2 VREFINT."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Inm1",
-                    description: Some("Inverting input set to IO (RM0440 24.3.2 Table)"),
+                    description: Some("COMPx_INM1 GPIO."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Inm2",
-                    description: Some("Inverting input set to IO (RM0440 24.3.2 Table)"),
+                    description: Some("COMPx_INM2 GPIO."),
                     value: 7,
                 },
                 EnumVariant {
                     name: "QuarterVRef",
-                    description: Some("Inverting input set to 1/4 VRef"),
+                    description: Some("1/4 VREFINT."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "ThreeQuarterVRef",
-                    description: Some("Inverting input set to 3/4 VRef"),
+                    description: Some("3/4 VREFINT."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "VRef",
-                    description: Some("Inverting input set to VRef"),
+                    description: Some("VREFINT."),
                     value: 3,
                 },
             ],

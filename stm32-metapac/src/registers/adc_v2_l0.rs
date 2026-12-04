@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "chselr",
-                description: Some("Channel selection register (CHSELRMOD = 0: one bit per channel)"),
+                description: Some("Channel selection register: one bit per channel"),
                 array: None,
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
@@ -168,7 +168,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsen",
-                    description: Some("Temperature sensor enable"),
+                    description: Some("Temperature sensor enable (not available on STM32L0x0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -176,7 +176,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vlcden",
-                    description: Some("VLCD enable"),
+                    description: Some("VLCD enable (STM32L0x3 only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -354,13 +354,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tovs",
-                    description: Some(
-                        "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)",
-                    ),
+                    description: Some("Triggered oversampling"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Trovs"),
                 },
                 Field {
                     name: "ckmode",
@@ -375,11 +373,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Chselr",
             extends: None,
-            description: Some("Channel selection register (CHSELRMOD = 0)"),
+            description: Some("Channel selection register"),
             bit_size: 32,
             fields: &[Field {
                 name: "chsel",
-                description: Some("Channel-x selection"),
+                description: Some("Channel-x selection (channel 18 not available on STM32L0x0)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 19, stride: 1 })),
@@ -914,6 +912,25 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Upward",
                     description: Some("Upward scan (from channel 0 to the highest channel)"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Trovs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Automatic",
+                    description: Some(
+                        "All oversampled conversions for a channel are done consecutively after a trigger",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Triggered",
+                    description: Some("Each oversampled conversion for a channel needs a trigger"),
+                    value: 1,
                 },
             ],
         },

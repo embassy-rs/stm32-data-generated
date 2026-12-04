@@ -2656,7 +2656,7 @@
           "address": 1342504960,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -4316,6 +4316,10 @@
               "register": "AHB2ENR",
               "field": "HASHEN"
             },
+            "reset": {
+              "register": "AHB2RSTR",
+              "field": "HASHRST"
+            },
             "stop_enable": {
               "register": "AHB2LPENR",
               "field": "HASHLPEN"
@@ -5643,11 +5647,11 @@
             },
             "enable": {
               "register": "APB1ENR",
-              "field": "RTCEN"
+              "field": "RTCAPBEN"
             },
             "stop_enable": {
               "register": "APB1LPENR",
-              "field": "RTCLPEN"
+              "field": "RTCAPBLPEN"
             },
             "low_power": {
               "modes": {

@@ -2211,7 +2211,7 @@
           "address": 1342504960,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -4399,11 +4399,11 @@
             },
             "enable": {
               "register": "APB1ENR",
-              "field": "RTCEN"
+              "field": "RTCAPBEN"
             },
             "stop_enable": {
               "register": "APB1LPENR",
-              "field": "RTCLPEN"
+              "field": "RTCAPBLPEN"
             },
             "low_power": {
               "modes": {

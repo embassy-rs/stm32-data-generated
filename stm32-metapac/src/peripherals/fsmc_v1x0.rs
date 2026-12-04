@@ -19,17 +19,22 @@ impl Fsmc {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "SRAM/NOR-Flash chip-select control register 1-4"]
+    #[doc = "SRAM/NOR-Flash chip-select control register 1"]
     #[inline(always)]
-    pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
-        assert!(n < 4usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 8usize) as _) }
+    pub const fn bcr1(self) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "SRAM/NOR-Flash chip-select timing register 1-4"]
     #[inline(always)]
     pub const fn btr(self, n: usize) -> crate::common::Reg<regs::Btr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 8usize) as _) }
+    }
+    #[doc = "SRAM/NOR-Flash chip-select control register 2-4"]
+    #[inline(always)]
+    pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
     }
     #[doc = "SRAM/NOR-Flash write timing registers 1-4"]
     #[inline(always)]
@@ -128,14 +133,14 @@ pub mod regs {
         pub const fn set_waitpol(&mut self, val: super::vals::Waitpol) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "WRAPMOD"]
+        #[doc = "Wrapped burst mode support"]
         #[must_use]
         #[inline(always)]
         pub const fn wrapmod(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "WRAPMOD"]
+        #[doc = "Wrapped burst mode support"]
         #[inline(always)]
         pub const fn set_wrapmod(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -624,8 +629,7 @@ pub mod vals {
         Bits8 = 0x0,
         #[doc = "Memory data bus width 16 bits"]
         Bits16 = 0x01,
-        #[doc = "Memory data bus width 32 bits"]
-        Bits32 = 0x02,
+        _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Mwid {

@@ -34,7 +34,7 @@ impl Rng {
     pub const fn dr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "health test control register"]
+    #[doc = "health test control register. The magic number 0x17590ABC must be written immediately before every read or write of this register"]
     #[inline(always)]
     pub const fn htcr(self) -> crate::common::Reg<regs::Htcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
@@ -94,14 +94,14 @@ pub mod regs {
         pub const fn set_rng_config3(&mut self, val: super::vals::RngConfig3) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
         }
-        #[doc = "Non NIST compliant"]
+        #[doc = "NIST custom"]
         #[must_use]
         #[inline(always)]
         pub const fn nistc(&self) -> super::vals::Nistc {
             let val = (self.0 >> 12usize) & 0x01;
             super::vals::Nistc::from_bits(val as u8)
         }
-        #[doc = "Non NIST compliant"]
+        #[doc = "NIST custom"]
         #[inline(always)]
         pub const fn set_nistc(&mut self, val: super::vals::Nistc) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
@@ -409,9 +409,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Htcfg(u32);
     impl Htcfg {
-        #[doc = "Recommended value for RNG certification (0x0000_AA74)"]
-        pub const Recommended: Self = Self(0xaa74);
-        #[doc = "Magic number to be written before any write (0x1759_0ABC)"]
+        #[doc = "Magic number to be written immediately before any read or write of HTCR (0x1759_0ABC). The recommended HTCR value is product-specific (0x0000_AA74 on STM32L4P5/Q5, STM32H72x/73x and STM32WL, 0x0000_A2B3 on STM32L5, 0x0000_72AC on STM32H7A3/B3/B0)"]
         pub const Magic: Self = Self(0x1759_0abc);
     }
     impl Htcfg {
@@ -426,7 +424,6 @@ pub mod vals {
     impl core::fmt::Debug for Htcfg {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0xaa74 => f.write_str("Recommended"),
                 0x1759_0abc => f.write_str("Magic"),
                 other => core::write!(f, "0x{:02X}", other),
             }
@@ -436,7 +433,6 @@ pub mod vals {
     impl defmt::Format for Htcfg {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0xaa74 => defmt::write!(f, "Recommended"),
                 0x1759_0abc => defmt::write!(f, "Magic"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
@@ -506,8 +502,8 @@ pub mod vals {
         _RESERVED_c = 0x0c,
         _RESERVED_d = 0x0d,
         _RESERVED_e = 0x0e,
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        ConfigA = 0x0f,
+        #[doc = "Recommended value for configuration C (NISTC = 0, not NIST certifiable). Labeled configuration A in RM0432 (STM32L4P5/Q5) and RM0468 (STM32H72x/73x)"]
+        ConfigC = 0x0f,
         _RESERVED_10 = 0x10,
         _RESERVED_11 = 0x11,
         _RESERVED_12 = 0x12,
@@ -516,7 +512,7 @@ pub mod vals {
         _RESERVED_15 = 0x15,
         _RESERVED_16 = 0x16,
         _RESERVED_17 = 0x17,
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
+        #[doc = "Recommended value for configuration B (NISTC = 1, not NIST certifiable)"]
         ConfigB = 0x18,
         _RESERVED_19 = 0x19,
         _RESERVED_1a = 0x1a,
@@ -585,9 +581,10 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig2 {
-        #[doc = "Recommended value for config A and B"]
-        ConfigAB = 0x0,
-        _RESERVED_1 = 0x01,
+        #[doc = "Recommended value for configurations B and C"]
+        ConfigBC = 0x0,
+        #[doc = "Recommended instead of 0 when RNG power consumption is critical (not documented in RM0432 for STM32L4P5/Q5 nor in RM0468 for STM32H72x/73x)"]
+        LowPower = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
         _RESERVED_4 = 0x04,
@@ -622,7 +619,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig3 {
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
+        #[doc = "Recommended value for configuration B (not NIST certifiable)"]
         ConfigB = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
@@ -636,8 +633,8 @@ pub mod vals {
         _RESERVED_a = 0x0a,
         _RESERVED_b = 0x0b,
         _RESERVED_c = 0x0c,
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        ConfigA = 0x0d,
+        #[doc = "Recommended value for configuration C (not NIST certifiable). Ignored by the RNG since configuration C uses NISTC = 0"]
+        ConfigC = 0x0d,
         _RESERVED_e = 0x0e,
         _RESERVED_f = 0x0f,
     }

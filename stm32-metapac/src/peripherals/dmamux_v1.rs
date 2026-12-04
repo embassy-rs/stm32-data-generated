@@ -19,36 +19,37 @@ impl Dmamux {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "DMAMux - DMA request line multiplexer channel x control register"]
+    #[doc = "DMAMux - DMA request line multiplexer channel x control register (STM32WB0 has only CCR\\[0..7\\]
+with DMAREQ_ID\\[4:0\\])"]
     #[inline(always)]
     pub const fn ccr(self, n: usize) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         assert!(n < 16usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 4usize) as _) }
     }
-    #[doc = "DMAMUX request line multiplexer interrupt channel status register"]
+    #[doc = "DMAMUX request line multiplexer interrupt channel status register (not on STM32WB0)"]
     #[inline(always)]
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
     }
-    #[doc = "DMAMUX request line multiplexer interrupt clear flag register"]
+    #[doc = "DMAMUX request line multiplexer interrupt clear flag register (not on STM32WB0)"]
     #[inline(always)]
-    pub const fn cfr(self) -> crate::common::Reg<regs::Csr, crate::common::W> {
+    pub const fn cfr(self) -> crate::common::Reg<regs::Cfr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
-    #[doc = "DMAMux - DMA request generator channel x control register"]
+    #[doc = "DMAMux - DMA request generator channel x control register (not on STM32WB0)"]
     #[inline(always)]
     pub const fn rgcr(self, n: usize) -> crate::common::Reg<regs::Rgcr, crate::common::RW> {
         assert!(n < 8usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize + n * 4usize) as _) }
     }
-    #[doc = "DMAMux - DMA request generator status register"]
+    #[doc = "DMAMux - DMA request generator status register (not on STM32WB0)"]
     #[inline(always)]
     pub const fn rgsr(self) -> crate::common::Reg<regs::Rgsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
     }
-    #[doc = "DMAMux - DMA request generator clear flag register"]
+    #[doc = "DMAMux - DMA request generator clear flag register (not on STM32WB0)"]
     #[inline(always)]
-    pub const fn rgcfr(self) -> crate::common::Reg<regs::Rgsr, crate::common::W> {
+    pub const fn rgcfr(self) -> crate::common::Reg<regs::Rgcfr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0144usize) as _) }
     }
 }
@@ -70,74 +71,74 @@ pub mod regs {
         pub const fn set_dmareq_id(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "Interrupt enable at synchronization event overrun"]
+        #[doc = "Interrupt enable at synchronization event overrun (not on STM32WB0)"]
         #[must_use]
         #[inline(always)]
         pub const fn soie(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt enable at synchronization event overrun"]
+        #[doc = "Interrupt enable at synchronization event overrun (not on STM32WB0)"]
         #[inline(always)]
         pub const fn set_soie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Event generation enable/disable"]
+        #[doc = "Event generation enable/disable (not on STM32WB0)"]
         #[must_use]
         #[inline(always)]
         pub const fn ege(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Event generation enable/disable"]
+        #[doc = "Event generation enable/disable (not on STM32WB0)"]
         #[inline(always)]
         pub const fn set_ege(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Synchronous operating mode enable/disable"]
+        #[doc = "Synchronous operating mode enable/disable (not on STM32WB0)"]
         #[must_use]
         #[inline(always)]
         pub const fn se(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Synchronous operating mode enable/disable"]
+        #[doc = "Synchronous operating mode enable/disable (not on STM32WB0)"]
         #[inline(always)]
         pub const fn set_se(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Synchronization event type selector Defines the synchronization event on the selected synchronization input:"]
+        #[doc = "Synchronization event type selector. Defines the synchronization event on the selected synchronization input (not on STM32WB0)."]
         #[must_use]
         #[inline(always)]
         pub const fn spol(&self) -> super::vals::Pol {
             let val = (self.0 >> 17usize) & 0x03;
             super::vals::Pol::from_bits(val as u8)
         }
-        #[doc = "Synchronization event type selector Defines the synchronization event on the selected synchronization input:"]
+        #[doc = "Synchronization event type selector. Defines the synchronization event on the selected synchronization input (not on STM32WB0)."]
         #[inline(always)]
         pub const fn set_spol(&mut self, val: super::vals::Pol) {
             self.0 = (self.0 & !(0x03 << 17usize)) | (((val.to_bits() as u32) & 0x03) << 17usize);
         }
-        #[doc = "Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset."]
+        #[doc = "Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset. Not on STM32WB0."]
         #[must_use]
         #[inline(always)]
         pub const fn nbreq(&self) -> u8 {
             let val = (self.0 >> 19usize) & 0x1f;
             val as u8
         }
-        #[doc = "Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset."]
+        #[doc = "Number of DMA requests to forward Defines the number of DMA requests forwarded before output event is generated. In synchronous mode, it also defines the number of DMA requests to forward after a synchronization event, then stop forwarding. The actual number of DMA requests forwarded is NBREQ+1. Note: This field can only be written when both SE and EGE bits are reset. Not on STM32WB0."]
         #[inline(always)]
         pub const fn set_nbreq(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 19usize)) | (((val as u32) & 0x1f) << 19usize);
         }
-        #[doc = "Synchronization input selected"]
+        #[doc = "Synchronization input selected (not on STM32WB0)"]
         #[must_use]
         #[inline(always)]
         pub const fn sync_id(&self) -> u8 {
             let val = (self.0 >> 24usize) & 0x1f;
             val as u8
         }
-        #[doc = "Synchronization input selected"]
+        #[doc = "Synchronization input selected (not on STM32WB0)"]
         #[inline(always)]
         pub const fn set_sync_id(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
@@ -176,6 +177,82 @@ pub mod regs {
                 self.spol(),
                 self.nbreq(),
                 self.sync_id()
+            )
+        }
+    }
+    #[doc = "DMAMUX request line multiplexer interrupt clear flag register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Cfr(pub u32);
+    impl Cfr {
+        #[doc = "Clear synchronization overrun event flag. Writing 1 clears the corresponding overrun flag SOFx in the DMAMUX_CSR register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn csof(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear synchronization overrun event flag. Writing 1 clears the corresponding overrun flag SOFx in the DMAMUX_CSR register."]
+        #[inline(always)]
+        pub const fn set_csof(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Cfr {
+        #[inline(always)]
+        fn default() -> Cfr {
+            Cfr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Cfr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Cfr")
+                .field("csof[0]", &self.csof(0usize))
+                .field("csof[1]", &self.csof(1usize))
+                .field("csof[2]", &self.csof(2usize))
+                .field("csof[3]", &self.csof(3usize))
+                .field("csof[4]", &self.csof(4usize))
+                .field("csof[5]", &self.csof(5usize))
+                .field("csof[6]", &self.csof(6usize))
+                .field("csof[7]", &self.csof(7usize))
+                .field("csof[8]", &self.csof(8usize))
+                .field("csof[9]", &self.csof(9usize))
+                .field("csof[10]", &self.csof(10usize))
+                .field("csof[11]", &self.csof(11usize))
+                .field("csof[12]", &self.csof(12usize))
+                .field("csof[13]", &self.csof(13usize))
+                .field("csof[14]", &self.csof(14usize))
+                .field("csof[15]", &self.csof(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Cfr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Cfr {{ csof[0]: {=bool:?}, csof[1]: {=bool:?}, csof[2]: {=bool:?}, csof[3]: {=bool:?}, csof[4]: {=bool:?}, csof[5]: {=bool:?}, csof[6]: {=bool:?}, csof[7]: {=bool:?}, csof[8]: {=bool:?}, csof[9]: {=bool:?}, csof[10]: {=bool:?}, csof[11]: {=bool:?}, csof[12]: {=bool:?}, csof[13]: {=bool:?}, csof[14]: {=bool:?}, csof[15]: {=bool:?} }}",
+                self.csof(0usize),
+                self.csof(1usize),
+                self.csof(2usize),
+                self.csof(3usize),
+                self.csof(4usize),
+                self.csof(5usize),
+                self.csof(6usize),
+                self.csof(7usize),
+                self.csof(8usize),
+                self.csof(9usize),
+                self.csof(10usize),
+                self.csof(11usize),
+                self.csof(12usize),
+                self.csof(13usize),
+                self.csof(14usize),
+                self.csof(15usize)
             )
         }
     }
@@ -252,6 +329,66 @@ pub mod regs {
                 self.sof(13usize),
                 self.sof(14usize),
                 self.sof(15usize)
+            )
+        }
+    }
+    #[doc = "DMAMux - DMA request generator clear flag register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Rgcfr(pub u32);
+    impl Rgcfr {
+        #[doc = "Clear trigger event overrun flag. Writing 1 clears the corresponding overrun flag OFx in the DMAMUX_RGSR register."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cof(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear trigger event overrun flag. Writing 1 clears the corresponding overrun flag OFx in the DMAMUX_RGSR register."]
+        #[inline(always)]
+        pub const fn set_cof(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Rgcfr {
+        #[inline(always)]
+        fn default() -> Rgcfr {
+            Rgcfr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rgcfr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Rgcfr")
+                .field("cof[0]", &self.cof(0usize))
+                .field("cof[1]", &self.cof(1usize))
+                .field("cof[2]", &self.cof(2usize))
+                .field("cof[3]", &self.cof(3usize))
+                .field("cof[4]", &self.cof(4usize))
+                .field("cof[5]", &self.cof(5usize))
+                .field("cof[6]", &self.cof(6usize))
+                .field("cof[7]", &self.cof(7usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rgcfr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Rgcfr {{ cof[0]: {=bool:?}, cof[1]: {=bool:?}, cof[2]: {=bool:?}, cof[3]: {=bool:?}, cof[4]: {=bool:?}, cof[5]: {=bool:?}, cof[6]: {=bool:?}, cof[7]: {=bool:?} }}",
+                self.cof(0usize),
+                self.cof(1usize),
+                self.cof(2usize),
+                self.cof(3usize),
+                self.cof(4usize),
+                self.cof(5usize),
+                self.cof(6usize),
+                self.cof(7usize)
             )
         }
     }

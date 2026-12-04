@@ -44,29 +44,77 @@ impl Risaf {
     pub const fn iaddr(self) -> crate::common::Reg<regs::Iaddr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "RISAF region configuration register."]
+    #[doc = "RISAF region configuration register. Index n = RM base region n+1."]
     #[inline(always)]
     pub const fn reg_cfgr(self, n: usize) -> crate::common::Reg<regs::RegCfgr, crate::common::RW> {
-        assert!(n < 4usize);
+        assert!(n < 15usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 64usize) as _) }
     }
-    #[doc = "RISAF region start address register."]
+    #[doc = "RISAF region start address register. Index n = RM base region n+1."]
     #[inline(always)]
     pub const fn reg_startr(self, n: usize) -> crate::common::Reg<regs::RegStartr, crate::common::RW> {
-        assert!(n < 4usize);
+        assert!(n < 15usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize + n * 64usize) as _) }
     }
-    #[doc = "RISAF region end address register."]
+    #[doc = "RISAF region end address register. Index n = RM base region n+1."]
     #[inline(always)]
     pub const fn reg_endr(self, n: usize) -> crate::common::Reg<regs::RegEndr, crate::common::RW> {
-        assert!(n < 4usize);
+        assert!(n < 15usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize + n * 64usize) as _) }
     }
-    #[doc = "RISAF region CID configuration register."]
+    #[doc = "RISAF region CID configuration register. Index n = RM base region n+1."]
     #[inline(always)]
     pub const fn reg_cidcfgr(self, n: usize) -> crate::common::Reg<regs::RegCidcfgr, crate::common::RW> {
-        assert!(n < 4usize);
+        assert!(n < 15usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion A configuration register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_acfgr(self, n: usize) -> crate::common::Reg<regs::SubregCfgr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion A start address register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_astartr(self, n: usize) -> crate::common::Reg<regs::SubregStartr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion A end address register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_aendr(self, n: usize) -> crate::common::Reg<regs::SubregEndr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion A nested mode register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_anestr(self, n: usize) -> crate::common::Reg<regs::SubregNestr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion B configuration register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_bcfgr(self, n: usize) -> crate::common::Reg<regs::SubregCfgr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion B start address register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_bstartr(self, n: usize) -> crate::common::Reg<regs::SubregStartr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion B end address register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_bendr(self, n: usize) -> crate::common::Reg<regs::SubregEndr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize + n * 64usize) as _) }
+    }
+    #[doc = "RISAF region subregion B nested mode register. Index n = RM base region n+1."]
+    #[inline(always)]
+    pub const fn reg_bnestr(self, n: usize) -> crate::common::Reg<regs::SubregNestr, crate::common::RW> {
+        assert!(n < 15usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize + n * 64usize) as _) }
     }
 }
 pub mod regs {
@@ -75,14 +123,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Global lock. When set, writes to RISAF registers are ignored except for IACR and region configuration registers."]
+        #[doc = "Global lock. When set, writes to RISAF registers are ignored except for IACR and the subregion REG_zCFGR/REG_zSTARTR/REG_zENDR registers."]
         #[must_use]
         #[inline(always)]
         pub const fn glock(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Global lock. When set, writes to RISAF registers are ignored except for IACR and region configuration registers."]
+        #[doc = "Global lock. When set, writes to RISAF registers are ignored except for IACR and the subregion REG_zCFGR/REG_zSTARTR/REG_zENDR registers."]
         #[inline(always)]
         pub const fn set_glock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -167,14 +215,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Iaddr(pub u32);
     impl Iaddr {
-        #[doc = "Illegal access address."]
+        #[doc = "Illegal access address (byte offset relative to the base address of the protected address space)."]
         #[must_use]
         #[inline(always)]
         pub const fn iadd(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Illegal access address."]
+        #[doc = "Illegal access address (byte offset relative to the base address of the protected address space)."]
         #[inline(always)]
         pub const fn set_iadd(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -523,14 +571,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct RegEndr(pub u32);
     impl RegEndr {
-        #[doc = "Base region end address."]
+        #[doc = "Base region end address (byte offset relative to the base address of the protected address space)."]
         #[must_use]
         #[inline(always)]
         pub const fn baddend(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Base region end address."]
+        #[doc = "Base region end address (byte offset relative to the base address of the protected address space)."]
         #[inline(always)]
         pub const fn set_baddend(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -559,14 +607,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct RegStartr(pub u32);
     impl RegStartr {
-        #[doc = "Base region start address."]
+        #[doc = "Base region start address (byte offset relative to the base address of the protected address space)."]
         #[must_use]
         #[inline(always)]
         pub const fn baddstart(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Base region start address."]
+        #[doc = "Base region start address (byte offset relative to the base address of the protected address space)."]
         #[inline(always)]
         pub const fn set_baddstart(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -590,6 +638,262 @@ pub mod regs {
     impl defmt::Format for RegStartr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "RegStartr {{ baddstart: {=u32:?} }}", self.baddstart())
+        }
+    }
+    #[doc = "RISAF region subregion configuration register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct SubregCfgr(pub u32);
+    impl SubregCfgr {
+        #[doc = "Subregion enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sren(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Subregion enable."]
+        #[inline(always)]
+        pub const fn set_sren(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Resource lock."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rlock(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Resource lock."]
+        #[inline(always)]
+        pub const fn set_rlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Subregion CID."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn srcid(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Subregion CID."]
+        #[inline(always)]
+        pub const fn set_srcid(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        }
+        #[doc = "Secure subregion."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sec(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Secure subregion."]
+        #[inline(always)]
+        pub const fn set_sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "Privileged subregion."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn priv_(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Privileged subregion."]
+        #[inline(always)]
+        pub const fn set_priv_(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
+        #[doc = "Read enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rden(&self) -> bool {
+            let val = (self.0 >> 12usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Read enable."]
+        #[inline(always)]
+        pub const fn set_rden(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        }
+        #[doc = "Write enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn wren(&self) -> bool {
+            let val = (self.0 >> 13usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Write enable."]
+        #[inline(always)]
+        pub const fn set_wren(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+        }
+    }
+    impl Default for SubregCfgr {
+        #[inline(always)]
+        fn default() -> SubregCfgr {
+            SubregCfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for SubregCfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("SubregCfgr")
+                .field("sren", &self.sren())
+                .field("rlock", &self.rlock())
+                .field("srcid", &self.srcid())
+                .field("sec", &self.sec())
+                .field("priv_", &self.priv_())
+                .field("rden", &self.rden())
+                .field("wren", &self.wren())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for SubregCfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "SubregCfgr {{ sren: {=bool:?}, rlock: {=bool:?}, srcid: {=u8:?}, sec: {=bool:?}, priv_: {=bool:?}, rden: {=bool:?}, wren: {=bool:?} }}",
+                self.sren(),
+                self.rlock(),
+                self.srcid(),
+                self.sec(),
+                self.priv_(),
+                self.rden(),
+                self.wren()
+            )
+        }
+    }
+    #[doc = "RISAF region subregion end address register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct SubregEndr(pub u32);
+    impl SubregEndr {
+        #[doc = "Subregion end address (byte offset relative to the base address of the protected address space)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn saddend(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Subregion end address (byte offset relative to the base address of the protected address space)."]
+        #[inline(always)]
+        pub const fn set_saddend(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for SubregEndr {
+        #[inline(always)]
+        fn default() -> SubregEndr {
+            SubregEndr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for SubregEndr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("SubregEndr").field("saddend", &self.saddend()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for SubregEndr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "SubregEndr {{ saddend: {=u32:?} }}", self.saddend())
+        }
+    }
+    #[doc = "RISAF region subregion nested mode register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct SubregNestr(pub u32);
+    impl SubregNestr {
+        #[doc = "Delegated configuration enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dcen(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Delegated configuration enable."]
+        #[inline(always)]
+        pub const fn set_dcen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "Delegated configuration CID."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dccid(&self) -> u8 {
+            let val = (self.0 >> 4usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Delegated configuration CID."]
+        #[inline(always)]
+        pub const fn set_dccid(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
+        }
+    }
+    impl Default for SubregNestr {
+        #[inline(always)]
+        fn default() -> SubregNestr {
+            SubregNestr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for SubregNestr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("SubregNestr")
+                .field("dcen", &self.dcen())
+                .field("dccid", &self.dccid())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for SubregNestr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "SubregNestr {{ dcen: {=bool:?}, dccid: {=u8:?} }}",
+                self.dcen(),
+                self.dccid()
+            )
+        }
+    }
+    #[doc = "RISAF region subregion start address register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct SubregStartr(pub u32);
+    impl SubregStartr {
+        #[doc = "Subregion start address (byte offset relative to the base address of the protected address space)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn saddstart(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Subregion start address (byte offset relative to the base address of the protected address space)."]
+        #[inline(always)]
+        pub const fn set_saddstart(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for SubregStartr {
+        #[inline(always)]
+        fn default() -> SubregStartr {
+            SubregStartr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for SubregStartr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("SubregStartr")
+                .field("saddstart", &self.saddstart())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for SubregStartr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "SubregStartr {{ saddstart: {=u32:?} }}", self.saddstart())
         }
     }
 }

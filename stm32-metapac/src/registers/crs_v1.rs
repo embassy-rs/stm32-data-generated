@@ -81,7 +81,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Syncdiv"),
                 },
                 Field {
                     name: "syncsrc",
@@ -97,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Syncpol"),
                 },
             ],
         },
@@ -165,9 +165,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trim",
-                    description: Some("HSI48 oscillator smooth trimming"),
+                    description: Some(
+                        "Oscillator (HSI48, HSIUSB48 on C0, HSI144 on C5) smooth trimming. 7 bits (14:8) on C0, C5, G0, G4, L4P5/L4Q5, L5, U0, U3 and U5; 6 bits (13:8, bit 14 reserved) on the other lines.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 6,
+                    bit_size: 7,
                     array: None,
                     enumm: None,
                 },
@@ -281,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fedir"),
                 },
                 Field {
                     name: "fecap",
@@ -294,26 +296,118 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Syncsrc",
-        description: None,
-        bit_size: 2,
-        variants: &[
-            EnumVariant {
-                name: "Gpio",
-                description: Some("GPIO selected as SYNC signal source"),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Lse",
-                description: Some("LSE selected as SYNC signal source"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "Usb",
-                description: Some("USB SOF selected as SYNC signal source"),
-                value: 2,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Fedir",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Down",
+                    description: Some("Down-counting direction, the actual frequency is below the target"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Up",
+                    description: Some("Up-counting direction, the actual frequency is above the target"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Syncdiv",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Div1",
+                    description: Some("SYNC not divided"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Div128",
+                    description: Some("SYNC divided by 128"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("SYNC divided by 16"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div2",
+                    description: Some("SYNC divided by 2"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div32",
+                    description: Some("SYNC divided by 32"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div4",
+                    description: Some("SYNC divided by 4"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div64",
+                    description: Some("SYNC divided by 64"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("SYNC divided by 8"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Syncpol",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "FallingEdge",
+                    description: Some("SYNC active on falling edge"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "RisingEdge",
+                    description: Some("SYNC active on rising edge"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Syncsrc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Gpio",
+                    description: Some("GPIO selected as SYNC signal source"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("LSE selected as SYNC signal source"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "SyncIn3",
+                    description: Some(
+                        "crs_sync_in_3 selected as SYNC signal source (OTG HS2 SOF on H74x/75x (and measured to work on H743/753), OTG_HS SOF on H7Rx/7Sx and H5E/H5F, HSE_1MHz (RTCPRE output) on C5; reserved on other lines)",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Usb",
+                    description: Some(
+                        "USB SOF selected as SYNC signal source (OTG HS1 SOF on H72x..H75x, OTG_FS SOF on H7Rx/7Sx and H5E/H5F; reserved on STM32U59x/5Ax/5Fx/5Gx)",
+                    ),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

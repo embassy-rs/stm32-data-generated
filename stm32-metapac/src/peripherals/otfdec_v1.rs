@@ -24,7 +24,7 @@ impl Otfdec {
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "OTFDEC_PRIVCFGR."]
+    #[doc = "OTFDEC privileged access control configuration register."]
     #[inline(always)]
     pub const fn privcfgr(self) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
@@ -36,12 +36,12 @@ impl Otfdec {
     }
     #[doc = "OTFDEC interrupt status register."]
     #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0300usize) as _) }
     }
     #[doc = "OTFDEC interrupt clear register."]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0304usize) as _) }
     }
     #[doc = "OTFDEC interrupt enable register."]
@@ -65,30 +65,30 @@ impl Region {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "OTFDEC region 3 configuration register."]
+    #[doc = "OTFDEC region x configuration register."]
     #[inline(always)]
     pub const fn cfgr(self) -> crate::common::Reg<regs::RegionCfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "OTFDEC region 3 start address register."]
+    #[doc = "OTFDEC region x start address register."]
     #[inline(always)]
     pub const fn startaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "OTFDEC region 3 end address register."]
+    #[doc = "OTFDEC region x end address register."]
     #[inline(always)]
     pub const fn endaddr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "OTFDEC region 3 nonce register 0."]
+    #[doc = "OTFDEC region x nonce registers (NONCER0 = nonce bits 31:0, NONCER1 = bits 63:32)."]
     #[inline(always)]
     pub const fn noncer(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 4usize) as _) }
     }
-    #[doc = "OTFDEC region 3 key register 0."]
+    #[doc = "OTFDEC region x key registers (KEYR0 = key bits 31:0 ... KEYR3 = bits 127:96). Write-only, reads return zero."]
     #[inline(always)]
-    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::W> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 4usize) as _) }
     }
@@ -340,7 +340,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "OTFDEC_PRIVCFGR."]
+    #[doc = "OTFDEC privileged access control configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr(pub u32);
@@ -376,7 +376,7 @@ pub mod regs {
             defmt::write!(f, "Privcfgr {{ priv_: {=bool:?} }}", self.priv_())
         }
     }
-    #[doc = "OTFDEC region 3 configuration register."]
+    #[doc = "OTFDEC region x configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct RegionCfgr(pub u32);
@@ -417,26 +417,26 @@ pub mod regs {
         pub const fn set_keylock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "operating mode This bitfield selects the OTFDEC operating mode for this region: Others: Reserved When MODE ≠ 11, the standard AES encryption mode is activated. When either of the MODE bits are changed, the region key and associated CRC are zeroed."]
+        #[doc = "operating mode. Selects the OTFDEC operating mode for this region. When MODE != 11, the standard AES encryption mode is activated. When either of the MODE bits are changed, the region key and associated CRC are zeroed."]
         #[must_use]
         #[inline(always)]
         pub const fn mode(&self) -> super::vals::Mode {
             let val = (self.0 >> 4usize) & 0x03;
             super::vals::Mode::from_bits(val as u8)
         }
-        #[doc = "operating mode This bitfield selects the OTFDEC operating mode for this region: Others: Reserved When MODE ≠ 11, the standard AES encryption mode is activated. When either of the MODE bits are changed, the region key and associated CRC are zeroed."]
+        #[doc = "operating mode. Selects the OTFDEC operating mode for this region. When MODE != 11, the standard AES encryption mode is activated. When either of the MODE bits are changed, the region key and associated CRC are zeroed."]
         #[inline(always)]
         pub const fn set_mode(&mut self, val: super::vals::Mode) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "region key 8-bit CRC When KEYLOCK = 0, KEYCRC bitfield is automatically computed by hardware while loading the key of this region in this exact sequence: KEYR0 then KEYR1 then KEYR2 then finally KEYR3 (all written once). A new computation starts as soon as a new valid sequence is initiated, and KEYCRC is read as zero until a valid sequence is completed. When KEYLOCK = 1, KEYCRC remains unchanged until the next reset. CRC computation is an 8-bit checksum using the standard CRC-8-CCITT algorithm X8 + X2 + X + 1 (according the convention). Source code is available in . This field is read only. Note: CRC information is updated only after the last bit of the key has been written."]
+        #[doc = "region key 8-bit CRC When KEYLOCK = 0, KEYCRC bitfield is automatically computed by hardware while loading the key of this region in this exact sequence: KEYR0 then KEYR1 then KEYR2 then finally KEYR3 (all written once). A new computation starts as soon as a new valid sequence is initiated, and KEYCRC is read as zero until a valid sequence is completed. When KEYLOCK = 1, KEYCRC remains unchanged until the next reset. CRC computation is an 8-bit checksum using the standard CRC-8-CCITT algorithm X8 + X2 + X + 1 (according the convention). This field is read only. Note: CRC information is updated only after the last bit of the key has been written."]
         #[must_use]
         #[inline(always)]
         pub const fn keycrc(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0xff;
             val as u8
         }
-        #[doc = "region key 8-bit CRC When KEYLOCK = 0, KEYCRC bitfield is automatically computed by hardware while loading the key of this region in this exact sequence: KEYR0 then KEYR1 then KEYR2 then finally KEYR3 (all written once). A new computation starts as soon as a new valid sequence is initiated, and KEYCRC is read as zero until a valid sequence is completed. When KEYLOCK = 1, KEYCRC remains unchanged until the next reset. CRC computation is an 8-bit checksum using the standard CRC-8-CCITT algorithm X8 + X2 + X + 1 (according the convention). Source code is available in . This field is read only. Note: CRC information is updated only after the last bit of the key has been written."]
+        #[doc = "region key 8-bit CRC When KEYLOCK = 0, KEYCRC bitfield is automatically computed by hardware while loading the key of this region in this exact sequence: KEYR0 then KEYR1 then KEYR2 then finally KEYR3 (all written once). A new computation starts as soon as a new valid sequence is initiated, and KEYCRC is read as zero until a valid sequence is completed. When KEYLOCK = 1, KEYCRC remains unchanged until the next reset. CRC computation is an 8-bit checksum using the standard CRC-8-CCITT algorithm X8 + X2 + X + 1 (according the convention). This field is read only. Note: CRC information is updated only after the last bit of the key has been written."]
         #[inline(always)]
         pub const fn set_keycrc(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);

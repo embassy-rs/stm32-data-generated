@@ -149,7 +149,7 @@ impl Octospi {
     pub const fn wabr(self) -> crate::common::Reg<regs::Wabr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01a0usize) as _) }
     }
-    #[doc = "OCTOSPI HyperBus latency configuration register"]
+    #[doc = "HyperBus latency configuration register"]
     #[inline(always)]
     pub const fn hlcr(self) -> crate::common::Reg<regs::Hlcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
@@ -198,7 +198,7 @@ pub mod regs {
     pub struct Ar(pub u32);
     impl Ar {
         #[doc = "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR\\[0\\]
-is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
+is forced to 0. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
         #[must_use]
         #[inline(always)]
         pub const fn address(&self) -> u32 {
@@ -206,7 +206,7 @@ is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 
             val as u32
         }
         #[doc = "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR\\[0\\]
-is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
+is forced to 0. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
         #[inline(always)]
         pub const fn set_address(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -507,31 +507,31 @@ is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 
         pub const fn set_dmm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Flash select. This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected."]
+        #[doc = "Flash select (called MSEL, external memory select, in RM0456). This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected."]
         #[must_use]
         #[inline(always)]
         pub const fn fsel(&self) -> super::vals::FlashSelect {
             let val = (self.0 >> 7usize) & 0x01;
             super::vals::FlashSelect::from_bits(val as u8)
         }
-        #[doc = "Flash select. This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected."]
+        #[doc = "Flash select (called MSEL, external memory select, in RM0456). This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected."]
         #[inline(always)]
         pub const fn set_fsel(&mut self, val: super::vals::FlashSelect) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
         }
-        #[doc = "FIFO threshold level. This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
+        #[doc = "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
 value."]
         #[must_use]
         #[inline(always)]
-        pub const fn fthres(&self) -> super::vals::Threshold {
+        pub const fn fthres(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x1f;
-            super::vals::Threshold::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "FIFO threshold level. This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
+        #[doc = "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
 value."]
         #[inline(always)]
-        pub const fn set_fthres(&mut self, val: super::vals::Threshold) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
+        pub const fn set_fthres(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
         #[doc = "Transfer error interrupt enable. This bit enables the transfer error interrupt."]
         #[must_use]
@@ -669,7 +669,7 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, dmm: {=bool:?}, fsel: {:?}, fthres: {:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {=bool:?}, pmm: {:?}, fmode: {:?} }}",
+                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, dmm: {=bool:?}, fsel: {:?}, fthres: {=u8:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {=bool:?}, pmm: {:?}, fmode: {:?} }}",
                 self.en(),
                 self.abort(),
                 self.dmaen(),
@@ -729,14 +729,14 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         pub const fn set_dlybyp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ..."]
+        #[doc = "Chip-select high time. CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ... Only bits 10:8 (CSHT\\[2:0\\], up to 8 cycles) are implemented on STM32L4R/L4S and STM32H7A3/7B3/7B0."]
         #[must_use]
         #[inline(always)]
         pub const fn csht(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x3f;
             val as u8
         }
-        #[doc = "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ..."]
+        #[doc = "Chip-select high time. CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ... Only bits 10:8 (CSHT\\[2:0\\], up to 8 cycles) are implemented on STM32L4R/L4S and STM32H7A3/7B3/7B0."]
         #[inline(always)]
         pub const fn set_csht(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
@@ -756,7 +756,7 @@ indicates the total capacity of the two devices together."]
             self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
         }
         #[doc = "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP\\[2:0\\]
-for memories different from Micron. Others: Reserved"]
+for memories different from Micron."]
         #[must_use]
         #[inline(always)]
         pub const fn mtyp(&self) -> super::vals::MemType {
@@ -764,7 +764,7 @@ for memories different from Micron. Others: Reserved"]
             super::vals::MemType::from_bits(val as u8)
         }
         #[doc = "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP\\[2:0\\]
-for memories different from Micron. Others: Reserved"]
+for memories different from Micron."]
         #[inline(always)]
         pub const fn set_mtyp(&mut self, val: super::vals::MemType) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
@@ -821,17 +821,17 @@ for memories different from Micron. Others: Reserved"]
         pub const fn set_prescaler(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the OCTOSPI1_WPIR register. 110-111: Reserved"]
+        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the WPIR register."]
         #[must_use]
         #[inline(always)]
-        pub const fn wrapsize(&self) -> u8 {
+        pub const fn wrapsize(&self) -> super::vals::WrapSize {
             let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+            super::vals::WrapSize::from_bits(val as u8)
         }
-        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the OCTOSPI1_WPIR register. 110-111: Reserved"]
+        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the WPIR register."]
         #[inline(always)]
-        pub const fn set_wrapsize(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_wrapsize(&mut self, val: super::vals::WrapSize) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
     }
     impl Default for Dcr2 {
@@ -854,7 +854,7 @@ for memories different from Micron. Others: Reserved"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dcr2 {{ prescaler: {=u8:?}, wrapsize: {=u8:?} }}",
+                "Dcr2 {{ prescaler: {=u8:?}, wrapsize: {:?} }}",
                 self.prescaler(),
                 self.wrapsize()
             )
@@ -1112,7 +1112,7 @@ and a half-word read must read DATA\\[15:0\\]."]
             )
         }
     }
-    #[doc = "OCTOSPI HyperBus latency configuration register"]
+    #[doc = "HyperBus latency configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Hlcr(pub u32);
@@ -1345,14 +1345,14 @@ and a half-word read must read DATA\\[15:0\\]."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Psmkr(pub u32);
     impl Psmkr {
-        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n:"]
+        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR."]
         #[must_use]
         #[inline(always)]
         pub const fn mask(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n:"]
+        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR."]
         #[inline(always)]
         pub const fn set_mask(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -1608,7 +1608,7 @@ and a half-word read must read DATA\\[15:0\\]."]
             defmt::write!(f, "Wabr {{ alternate: {=u32:?} }}", self.alternate())
         }
     }
-    #[doc = "OCTOSPI write communication configuration register"]
+    #[doc = "write communication configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wccr(pub u32);
@@ -1876,7 +1876,7 @@ and a half-word read must read DATA\\[15:0\\]."]
             defmt::write!(f, "Wpabr {{ alternate: {=u32:?} }}", self.alternate())
         }
     }
-    #[doc = "OCTOSPI wrap communication configuration register"]
+    #[doc = "wrap communication configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wpccr(pub u32);
@@ -2359,8 +2359,8 @@ pub mod vals {
         Micron = 0x0,
         #[doc = "Macronix mode, D1/D0 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes."]
         Macronix = 0x01,
-        #[doc = "Standard mode"]
-        BStandard = 0x02,
+        #[doc = "Standard mode, D0/D1 ordering with DQS and CLK having the same polarity during read operation."]
+        Standard = 0x02,
         #[doc = "Macronix RAM mode, D1/D0 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes with dedicated address mapping."]
         MacronixRam = 0x03,
         #[doc = "HyperBus memory mode, the protocol follows the HyperBus specification. 8-data-bit DTR mode must be selected."]
@@ -2397,15 +2397,15 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum PhaseMode {
-        #[doc = "No alternate bytes"]
+        #[doc = "No phase (instruction/address/alternate bytes/data phase skipped)"]
         None = 0x0,
-        #[doc = "Alternate bytes on a single line"]
+        #[doc = "Single line"]
         OneLine = 0x01,
-        #[doc = "Alternate bytes on two lines"]
+        #[doc = "Two lines"]
         TwoLines = 0x02,
-        #[doc = "Alternate bytes on four lines"]
+        #[doc = "Four lines"]
         FourLines = 0x03,
-        #[doc = "Alternate bytes on eight lines"]
+        #[doc = "Eight lines"]
         EightLines = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
@@ -2470,13 +2470,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum SizeInBits {
-        #[doc = "8-bit alternate bytes"]
+        #[doc = "8-bit"]
         _8bit = 0x0,
-        #[doc = "16-bit alternate bytes"]
+        #[doc = "16-bit"]
         _16bit = 0x01,
-        #[doc = "24-bit alternate bytes"]
+        #[doc = "24-bit"]
         _24bit = 0x02,
-        #[doc = "32-bit alternate bytes"]
+        #[doc = "32-bit"]
         _32bit = 0x03,
     }
     impl SizeInBits {
@@ -2501,67 +2501,46 @@ pub mod vals {
             SizeInBits::to_bits(val)
         }
     }
+    #[doc = "Wrap size"]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Threshold {
-        #[doc = "FTF is set if there are one or more free bytes available to be written to in the FIFO in Indirect-write mode, or if there are one or more valid bytes can be read from the FIFO in Indirect-read mode."]
-        NeedOneByte = 0x0,
-        #[doc = "FTF is set if there are two or more free bytes available to be written to in the FIFO in Indirect‑write mode, or if there are two or more valid bytes can be read from the FIFO in Indirect-read mode."]
-        NeedTwoBytes = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
+    pub enum WrapSize {
+        #[doc = "Wrapped reads are not supported by the memory"]
+        NotSupported = 0x0,
+        _RESERVED_1 = 0x01,
+        #[doc = "External memory supports wrap size of 16 bytes"]
+        Bytes16 = 0x02,
+        #[doc = "External memory supports wrap size of 32 bytes"]
+        Bytes32 = 0x03,
+        #[doc = "External memory supports wrap size of 64 bytes"]
+        Bytes64 = 0x04,
+        #[doc = "External memory supports wrap size of 128 bytes"]
+        Bytes128 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        #[doc = "FTF is set if there are 32 free bytes available to be written to in the FIFO in Indirect-write mode, or if there are 32 valid bytes can be read from the FIFO in Indirect-read mode."]
-        NeedThirtyTwoBytes = 0x1f,
     }
-    impl Threshold {
+    impl WrapSize {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Threshold {
-            unsafe { core::mem::transmute(val & 0x1f) }
+        pub const fn from_bits(val: u8) -> WrapSize {
+            unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Threshold {
+    impl From<u8> for WrapSize {
         #[inline(always)]
-        fn from(val: u8) -> Threshold {
-            Threshold::from_bits(val)
+        fn from(val: u8) -> WrapSize {
+            WrapSize::from_bits(val)
         }
     }
-    impl From<Threshold> for u8 {
+    impl From<WrapSize> for u8 {
         #[inline(always)]
-        fn from(val: Threshold) -> u8 {
-            Threshold::to_bits(val)
+        fn from(val: WrapSize) -> u8 {
+            WrapSize::to_bits(val)
         }
     }
 }

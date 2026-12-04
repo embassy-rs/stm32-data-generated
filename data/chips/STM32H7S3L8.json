@@ -3409,23 +3409,28 @@
         {
           "name": "ADF1",
           "address": 1073934336,
+          "registers": {
+            "kind": "adf",
+            "version": "v1",
+            "block": "ADF"
+          },
           "rcc": {
             "bus_clock": "HCLK1",
             "kernel_clock": {
               "register": "CCIPR1",
-              "field": "ADFSEL"
+              "field": "ADF1SEL"
             },
             "enable": {
               "register": "AHB1ENR",
-              "field": "ADFEN"
+              "field": "ADF1EN"
             },
             "reset": {
               "register": "AHB1RSTR",
-              "field": "ADFRST"
+              "field": "ADF1RST"
             },
             "stop_enable": {
               "register": "AHB1LPENR",
-              "field": "ADFLPEN"
+              "field": "ADF1LPEN"
             }
           },
           "pins": [
@@ -3678,7 +3683,7 @@
           "address": 1543507968,
           "registers": {
             "kind": "dbgmcu",
-            "version": "h7",
+            "version": "h7rs",
             "block": "DBGMCU"
           }
         },
@@ -4057,15 +4062,15 @@
             "kernel_clock": "PCLK4",
             "enable": {
               "register": "APB4ENR",
-              "field": "TMPSENSEN"
+              "field": "DTSEN"
             },
             "reset": {
               "register": "APB4RSTR",
-              "field": "TMPSENSRST"
+              "field": "DTSRST"
             },
             "stop_enable": {
               "register": "APB4LPENR",
-              "field": "TMPSENSLPEN"
+              "field": "DTSLPEN"
             }
           },
           "interrupts": [
@@ -5353,6 +5358,11 @@
         {
           "name": "GFXMMU",
           "address": 1375797248,
+          "registers": {
+            "kind": "gfxmmu",
+            "version": "n6",
+            "block": "GFXMMU"
+          },
           "rcc": {
             "bus_clock": "HCLK5",
             "kernel_clock": "HCLK5",
@@ -6420,7 +6430,7 @@
           "address": 1073751040,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -6529,7 +6539,7 @@
           "address": 1476404224,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -6653,7 +6663,7 @@
           "address": 1476405248,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -6737,7 +6747,7 @@
           "address": 1476406272,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -6794,7 +6804,7 @@
           "address": 1476407296,
           "registers": {
             "kind": "lptim",
-            "version": "v1b_h7",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -7058,7 +7068,7 @@
           "address": 1207960576,
           "registers": {
             "kind": "pssi",
-            "version": "v1_h7rs",
+            "version": "v2",
             "block": "PSSI"
           },
           "rcc": {
@@ -7580,6 +7590,11 @@
         {
           "name": "SAES",
           "address": 1208094720,
+          "registers": {
+            "kind": "saes",
+            "version": "n6",
+            "block": "SAES"
+          },
           "rcc": {
             "bus_clock": "HCLK3",
             "kernel_clock": "HCLK3",
@@ -7620,7 +7635,7 @@
           "address": 1107318784,
           "registers": {
             "kind": "sai",
-            "version": "v4_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -7782,7 +7797,7 @@
           "address": 1107319808,
           "registers": {
             "kind": "sai",
-            "version": "v4_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -7924,7 +7939,7 @@
           "address": 1375760384,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -8035,7 +8050,7 @@
           "address": 1207968768,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -9329,7 +9344,7 @@
           "address": 1107296256,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_ADV"
           },
           "rcc": {
@@ -9600,7 +9615,7 @@
           "address": 1073747968,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH"
           },
           "rcc": {
@@ -9671,7 +9686,7 @@
           "address": 1073748992,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH"
           },
           "rcc": {
@@ -9742,7 +9757,7 @@
           "address": 1073750016,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH"
           },
           "rcc": {
@@ -9813,7 +9828,7 @@
           "address": 1107312640,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH_CMP"
           },
           "rcc": {
@@ -9951,7 +9966,7 @@
           "address": 1107313664,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -10059,7 +10074,7 @@
           "address": 1107314688,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_1CH_CMP"
           },
           "rcc": {
@@ -10167,7 +10182,7 @@
           "address": 1073741824,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -10315,7 +10330,7 @@
           "address": 1073742848,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -10463,7 +10478,7 @@
           "address": 1073743872,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -10601,7 +10616,7 @@
           "address": 1073744896,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_GP32"
           },
           "rcc": {
@@ -10719,7 +10734,7 @@
           "address": 1073745920,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -10785,7 +10800,7 @@
           "address": 1073746944,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_BASIC"
           },
           "rcc": {
@@ -10851,7 +10866,7 @@
           "address": 1107315712,
           "registers": {
             "kind": "timer",
-            "version": "v3",
+            "version": "v2",
             "block": "TIM_2CH"
           },
           "rcc": {
@@ -11417,7 +11432,7 @@
           "address": 1073802240,
           "registers": {
             "kind": "ucpd",
-            "version": "v1",
+            "version": "h5",
             "block": "UCPD"
           },
           "rcc": {
@@ -11425,15 +11440,15 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR2",
-              "field": "UCPDEN"
+              "field": "UCPD1EN"
             },
             "reset": {
               "register": "APB1RSTR2",
-              "field": "UCPDRST"
+              "field": "UCPD1RST"
             },
             "stop_enable": {
               "register": "APB1LPENR2",
-              "field": "UCPDLPEN"
+              "field": "UCPD1LPEN"
             }
           },
           "pins": [
@@ -12045,8 +12060,24 @@
           "address": 1476410368,
           "registers": {
             "kind": "vrefbuf",
-            "version": "v2a1",
+            "version": "v2a2",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {
@@ -12178,6 +12209,22 @@
             "kind": "xspim",
             "version": "v1",
             "block": "XSPIM"
+          },
+          "rcc": {
+            "bus_clock": "HCLK5",
+            "kernel_clock": "HCLK5",
+            "enable": {
+              "register": "AHB5ENR",
+              "field": "XSPIMEN"
+            },
+            "reset": {
+              "register": "AHB5RSTR",
+              "field": "XSPIMRST"
+            },
+            "stop_enable": {
+              "register": "AHB5LPENR",
+              "field": "XSPIMLPEN"
+            }
           },
           "pins": [
             {

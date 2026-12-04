@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "filtcfg",
-                description: Some("PLAY filter 0 configuration register."),
+                description: Some("PLAY filter x configuration register."),
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lecfg1",
-                description: Some("PLAY logic element 0 configuration register 1."),
+                description: Some("PLAY logic element x configuration register 1."),
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "outcfg",
-                description: Some("PLAY output 0 configuration register."),
+                description: Some("PLAY output x configuration register."),
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
@@ -497,11 +497,13 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "in_sel",
-                    description: Some("Logic element input y selection."),
+                    description: Some(
+                        "Logic element input y selection. LEOUTDk reads as 0 when LEk cannot be cascaded into this logic element.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 6,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 6 })),
-                    enumm: None,
+                    enumm: Some("InSel"),
                 },
                 Field {
                     name: "ck_sel",
@@ -509,7 +511,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 6,
                     array: None,
-                    enumm: None,
+                    enumm: Some("CkSel"),
                 },
             ],
         },
@@ -572,7 +574,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 5,
                 array: None,
-                enumm: None,
+                enumm: Some("OutSel"),
             }],
         },
         FieldSet {
@@ -586,7 +588,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: None,
-                enumm: None,
+                enumm: Some("Priv"),
             }],
         },
         FieldSet {
@@ -600,7 +602,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: None,
-                enumm: None,
+                enumm: Some("Sec"),
             }],
         },
         FieldSet {
@@ -648,6 +650,268 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
+            name: "CkSel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "Always",
+                    description: Some("Always enabled."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Clock disabled."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "In0",
+                    description: Some("Input signal in0."),
+                    value: 32,
+                },
+                EnumVariant {
+                    name: "In1",
+                    description: Some("Input signal in1."),
+                    value: 33,
+                },
+                EnumVariant {
+                    name: "In10",
+                    description: Some("Input signal in10."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "In11",
+                    description: Some("Input signal in11."),
+                    value: 43,
+                },
+                EnumVariant {
+                    name: "In12",
+                    description: Some("Input signal in12."),
+                    value: 44,
+                },
+                EnumVariant {
+                    name: "In13",
+                    description: Some("Input signal in13."),
+                    value: 45,
+                },
+                EnumVariant {
+                    name: "In14",
+                    description: Some("Input signal in14."),
+                    value: 46,
+                },
+                EnumVariant {
+                    name: "In15",
+                    description: Some("Input signal in15."),
+                    value: 47,
+                },
+                EnumVariant {
+                    name: "In2",
+                    description: Some("Input signal in2."),
+                    value: 34,
+                },
+                EnumVariant {
+                    name: "In3",
+                    description: Some("Input signal in3."),
+                    value: 35,
+                },
+                EnumVariant {
+                    name: "In4",
+                    description: Some("Input signal in4."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "In5",
+                    description: Some("Input signal in5."),
+                    value: 37,
+                },
+                EnumVariant {
+                    name: "In6",
+                    description: Some("Input signal in6."),
+                    value: 38,
+                },
+                EnumVariant {
+                    name: "In7",
+                    description: Some("Input signal in7."),
+                    value: 39,
+                },
+                EnumVariant {
+                    name: "In8",
+                    description: Some("Input signal in8."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "In9",
+                    description: Some("Input signal in9."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Leoutr0",
+                    description: Some("LE0 registered output (excluding own LE)."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Leoutr1",
+                    description: Some("LE1 registered output (excluding own LE)."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Leoutr10",
+                    description: Some("LE10 registered output (excluding own LE)."),
+                    value: 26,
+                },
+                EnumVariant {
+                    name: "Leoutr11",
+                    description: Some("LE11 registered output (excluding own LE)."),
+                    value: 27,
+                },
+                EnumVariant {
+                    name: "Leoutr12",
+                    description: Some("LE12 registered output (excluding own LE)."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Leoutr13",
+                    description: Some("LE13 registered output (excluding own LE)."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Leoutr14",
+                    description: Some("LE14 registered output (excluding own LE)."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Leoutr15",
+                    description: Some("LE15 registered output (excluding own LE)."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Leoutr2",
+                    description: Some("LE2 registered output (excluding own LE)."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Leoutr3",
+                    description: Some("LE3 registered output (excluding own LE)."),
+                    value: 19,
+                },
+                EnumVariant {
+                    name: "Leoutr4",
+                    description: Some("LE4 registered output (excluding own LE)."),
+                    value: 20,
+                },
+                EnumVariant {
+                    name: "Leoutr5",
+                    description: Some("LE5 registered output (excluding own LE)."),
+                    value: 21,
+                },
+                EnumVariant {
+                    name: "Leoutr6",
+                    description: Some("LE6 registered output (excluding own LE)."),
+                    value: 22,
+                },
+                EnumVariant {
+                    name: "Leoutr7",
+                    description: Some("LE7 registered output (excluding own LE)."),
+                    value: 23,
+                },
+                EnumVariant {
+                    name: "Leoutr8",
+                    description: Some("LE8 registered output (excluding own LE)."),
+                    value: 24,
+                },
+                EnumVariant {
+                    name: "Leoutr9",
+                    description: Some("LE9 registered output (excluding own LE)."),
+                    value: 25,
+                },
+                EnumVariant {
+                    name: "Swin0",
+                    description: Some("Software input swin0."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Swin1",
+                    description: Some("Software input swin1."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Swin10",
+                    description: Some("Software input swin10."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Swin11",
+                    description: Some("Software input swin11."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Swin12",
+                    description: Some("Software input swin12."),
+                    value: 60,
+                },
+                EnumVariant {
+                    name: "Swin13",
+                    description: Some("Software input swin13."),
+                    value: 61,
+                },
+                EnumVariant {
+                    name: "Swin14",
+                    description: Some("Software input swin14."),
+                    value: 62,
+                },
+                EnumVariant {
+                    name: "Swin15",
+                    description: Some("Software input swin15."),
+                    value: 63,
+                },
+                EnumVariant {
+                    name: "Swin2",
+                    description: Some("Software input swin2."),
+                    value: 50,
+                },
+                EnumVariant {
+                    name: "Swin3",
+                    description: Some("Software input swin3."),
+                    value: 51,
+                },
+                EnumVariant {
+                    name: "Swin4",
+                    description: Some("Software input swin4."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "Swin5",
+                    description: Some("Software input swin5."),
+                    value: 53,
+                },
+                EnumVariant {
+                    name: "Swin6",
+                    description: Some("Software input swin6."),
+                    value: 54,
+                },
+                EnumVariant {
+                    name: "Swin7",
+                    description: Some("Software input swin7."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Swin8",
+                    description: Some("Software input swin8."),
+                    value: 56,
+                },
+                EnumVariant {
+                    name: "Swin9",
+                    description: Some("Software input swin9."),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "SwinWe",
+                    description: Some("Pulse on write to PLAY_SWIN."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
             name: "FiltcfgEdgedet",
             description: None,
             bit_size: 2,
@@ -694,6 +958,544 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Rising",
                     description: Some("Is set by a rising edge on leouty."),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "InSel",
+            description: None,
+            bit_size: 6,
+            variants: &[
+                EnumVariant {
+                    name: "In0",
+                    description: Some("Input signal in0."),
+                    value: 32,
+                },
+                EnumVariant {
+                    name: "In1",
+                    description: Some("Input signal in1."),
+                    value: 33,
+                },
+                EnumVariant {
+                    name: "In10",
+                    description: Some("Input signal in10."),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "In11",
+                    description: Some("Input signal in11."),
+                    value: 43,
+                },
+                EnumVariant {
+                    name: "In12",
+                    description: Some("Input signal in12."),
+                    value: 44,
+                },
+                EnumVariant {
+                    name: "In13",
+                    description: Some("Input signal in13."),
+                    value: 45,
+                },
+                EnumVariant {
+                    name: "In14",
+                    description: Some("Input signal in14."),
+                    value: 46,
+                },
+                EnumVariant {
+                    name: "In15",
+                    description: Some("Input signal in15."),
+                    value: 47,
+                },
+                EnumVariant {
+                    name: "In2",
+                    description: Some("Input signal in2."),
+                    value: 34,
+                },
+                EnumVariant {
+                    name: "In3",
+                    description: Some("Input signal in3."),
+                    value: 35,
+                },
+                EnumVariant {
+                    name: "In4",
+                    description: Some("Input signal in4."),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "In5",
+                    description: Some("Input signal in5."),
+                    value: 37,
+                },
+                EnumVariant {
+                    name: "In6",
+                    description: Some("Input signal in6."),
+                    value: 38,
+                },
+                EnumVariant {
+                    name: "In7",
+                    description: Some("Input signal in7."),
+                    value: 39,
+                },
+                EnumVariant {
+                    name: "In8",
+                    description: Some("Input signal in8."),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "In9",
+                    description: Some("Input signal in9."),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Leoutd0",
+                    description: Some("LE0 direct output."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Leoutd1",
+                    description: Some("LE1 direct output."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Leoutd10",
+                    description: Some("LE10 direct output."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Leoutd11",
+                    description: Some("LE11 direct output."),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Leoutd12",
+                    description: Some("LE12 direct output."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Leoutd13",
+                    description: Some("LE13 direct output."),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Leoutd14",
+                    description: Some("LE14 direct output."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Leoutd15",
+                    description: Some("LE15 direct output."),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Leoutd2",
+                    description: Some("LE2 direct output."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Leoutd3",
+                    description: Some("LE3 direct output."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Leoutd4",
+                    description: Some("LE4 direct output."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Leoutd5",
+                    description: Some("LE5 direct output."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Leoutd6",
+                    description: Some("LE6 direct output."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Leoutd7",
+                    description: Some("LE7 direct output."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Leoutd8",
+                    description: Some("LE8 direct output."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Leoutd9",
+                    description: Some("LE9 direct output."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Leoutr0",
+                    description: Some("LE0 registered output."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Leoutr1",
+                    description: Some("LE1 registered output."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Leoutr10",
+                    description: Some("LE10 registered output."),
+                    value: 26,
+                },
+                EnumVariant {
+                    name: "Leoutr11",
+                    description: Some("LE11 registered output."),
+                    value: 27,
+                },
+                EnumVariant {
+                    name: "Leoutr12",
+                    description: Some("LE12 registered output."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Leoutr13",
+                    description: Some("LE13 registered output."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Leoutr14",
+                    description: Some("LE14 registered output."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Leoutr15",
+                    description: Some("LE15 registered output."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Leoutr2",
+                    description: Some("LE2 registered output."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Leoutr3",
+                    description: Some("LE3 registered output."),
+                    value: 19,
+                },
+                EnumVariant {
+                    name: "Leoutr4",
+                    description: Some("LE4 registered output."),
+                    value: 20,
+                },
+                EnumVariant {
+                    name: "Leoutr5",
+                    description: Some("LE5 registered output."),
+                    value: 21,
+                },
+                EnumVariant {
+                    name: "Leoutr6",
+                    description: Some("LE6 registered output."),
+                    value: 22,
+                },
+                EnumVariant {
+                    name: "Leoutr7",
+                    description: Some("LE7 registered output."),
+                    value: 23,
+                },
+                EnumVariant {
+                    name: "Leoutr8",
+                    description: Some("LE8 registered output."),
+                    value: 24,
+                },
+                EnumVariant {
+                    name: "Leoutr9",
+                    description: Some("LE9 registered output."),
+                    value: 25,
+                },
+                EnumVariant {
+                    name: "Swin0",
+                    description: Some("Software input swin0."),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Swin1",
+                    description: Some("Software input swin1."),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Swin10",
+                    description: Some("Software input swin10."),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Swin11",
+                    description: Some("Software input swin11."),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Swin12",
+                    description: Some("Software input swin12."),
+                    value: 60,
+                },
+                EnumVariant {
+                    name: "Swin13",
+                    description: Some("Software input swin13."),
+                    value: 61,
+                },
+                EnumVariant {
+                    name: "Swin14",
+                    description: Some("Software input swin14."),
+                    value: 62,
+                },
+                EnumVariant {
+                    name: "Swin15",
+                    description: Some("Software input swin15."),
+                    value: 63,
+                },
+                EnumVariant {
+                    name: "Swin2",
+                    description: Some("Software input swin2."),
+                    value: 50,
+                },
+                EnumVariant {
+                    name: "Swin3",
+                    description: Some("Software input swin3."),
+                    value: 51,
+                },
+                EnumVariant {
+                    name: "Swin4",
+                    description: Some("Software input swin4."),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "Swin5",
+                    description: Some("Software input swin5."),
+                    value: 53,
+                },
+                EnumVariant {
+                    name: "Swin6",
+                    description: Some("Software input swin6."),
+                    value: 54,
+                },
+                EnumVariant {
+                    name: "Swin7",
+                    description: Some("Software input swin7."),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Swin8",
+                    description: Some("Software input swin8."),
+                    value: 56,
+                },
+                EnumVariant {
+                    name: "Swin9",
+                    description: Some("Software input swin9."),
+                    value: 57,
+                },
+            ],
+        },
+        Enum {
+            name: "OutSel",
+            description: None,
+            bit_size: 5,
+            variants: &[
+                EnumVariant {
+                    name: "Leoutd0",
+                    description: Some("LE0 direct output."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Leoutd1",
+                    description: Some("LE1 direct output."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Leoutd10",
+                    description: Some("LE10 direct output."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Leoutd11",
+                    description: Some("LE11 direct output."),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Leoutd12",
+                    description: Some("LE12 direct output."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Leoutd13",
+                    description: Some("LE13 direct output."),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Leoutd14",
+                    description: Some("LE14 direct output."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Leoutd15",
+                    description: Some("LE15 direct output."),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Leoutd2",
+                    description: Some("LE2 direct output."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Leoutd3",
+                    description: Some("LE3 direct output."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Leoutd4",
+                    description: Some("LE4 direct output."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Leoutd5",
+                    description: Some("LE5 direct output."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Leoutd6",
+                    description: Some("LE6 direct output."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Leoutd7",
+                    description: Some("LE7 direct output."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Leoutd8",
+                    description: Some("LE8 direct output."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Leoutd9",
+                    description: Some("LE9 direct output."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Leoutr0",
+                    description: Some("LE0 registered output."),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Leoutr1",
+                    description: Some("LE1 registered output."),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Leoutr10",
+                    description: Some("LE10 registered output."),
+                    value: 26,
+                },
+                EnumVariant {
+                    name: "Leoutr11",
+                    description: Some("LE11 registered output."),
+                    value: 27,
+                },
+                EnumVariant {
+                    name: "Leoutr12",
+                    description: Some("LE12 registered output."),
+                    value: 28,
+                },
+                EnumVariant {
+                    name: "Leoutr13",
+                    description: Some("LE13 registered output."),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Leoutr14",
+                    description: Some("LE14 registered output."),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Leoutr15",
+                    description: Some("LE15 registered output."),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Leoutr2",
+                    description: Some("LE2 registered output."),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Leoutr3",
+                    description: Some("LE3 registered output."),
+                    value: 19,
+                },
+                EnumVariant {
+                    name: "Leoutr4",
+                    description: Some("LE4 registered output."),
+                    value: 20,
+                },
+                EnumVariant {
+                    name: "Leoutr5",
+                    description: Some("LE5 registered output."),
+                    value: 21,
+                },
+                EnumVariant {
+                    name: "Leoutr6",
+                    description: Some("LE6 registered output."),
+                    value: 22,
+                },
+                EnumVariant {
+                    name: "Leoutr7",
+                    description: Some("LE7 registered output."),
+                    value: 23,
+                },
+                EnumVariant {
+                    name: "Leoutr8",
+                    description: Some("LE8 registered output."),
+                    value: 24,
+                },
+                EnumVariant {
+                    name: "Leoutr9",
+                    description: Some("LE9 registered output."),
+                    value: 25,
+                },
+            ],
+        },
+        Enum {
+            name: "Priv",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "All",
+                    description: Some("All registers are accessible in privileged state only."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Config",
+                    description: Some("Configuration registers can only be accessed in privileged state."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("All registers are accessible in unprivileged or privileged state."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Sec",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "All",
+                    description: Some("All registers are accessible in secure state only."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Config",
+                    description: Some("Configuration registers can only be accessed in secure state."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("All registers are accessible in nonsecure or secure state."),
+                    value: 0,
                 },
             ],
         },

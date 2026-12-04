@@ -56,7 +56,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Crrcr"),
                 }),
@@ -95,42 +95,20 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "pll1cfgr",
-                description: Some("RCC PLL1 configuration register"),
-                array: None,
+                name: "pllcfgr",
+                description: Some("RCC PLLx configuration register"),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Pll1cfgr"),
+                    fieldset: Some("Pllcfgr"),
                 }),
             },
             BlockItem {
-                name: "pll2cfgr",
-                description: Some("RCC PLL2 configuration register"),
-                array: None,
-                byte_offset: 0x2c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pll23cfgr"),
-                }),
-            },
-            BlockItem {
-                name: "pll3cfgr",
-                description: Some("RCC PLL3 configuration register"),
-                array: None,
-                byte_offset: 0x30,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pll23cfgr"),
-                }),
-            },
-            BlockItem {
-                name: "pll1divr",
-                description: Some("RCC PLL1 dividers register"),
-                array: None,
+                name: "plldivr",
+                description: Some("RCC PLLx dividers register"),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -139,54 +117,10 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "pll1fracr",
-                description: Some("RCC PLL1 fractional divider register"),
-                array: None,
+                name: "pllfracr",
+                description: Some("RCC PLLx fractional divider register"),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
                 byte_offset: 0x38,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pllfracr"),
-                }),
-            },
-            BlockItem {
-                name: "pll2divr",
-                description: Some("RCC PLL2 dividers configuration register"),
-                array: None,
-                byte_offset: 0x3c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Plldivr"),
-                }),
-            },
-            BlockItem {
-                name: "pll2fracr",
-                description: Some("RCC PLL2 fractional divider register"),
-                array: None,
-                byte_offset: 0x40,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pllfracr"),
-                }),
-            },
-            BlockItem {
-                name: "pll3divr",
-                description: Some("RCC PLL3 dividers configuration register"),
-                array: None,
-                byte_offset: 0x44,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Plldivr"),
-                }),
-            },
-            BlockItem {
-                name: "pll3fracr",
-                description: Some("RCC PLL3 fractional divider register"),
-                array: None,
-                byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
@@ -210,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cifr"),
                 }),
@@ -221,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Cicr"),
                 }),
@@ -589,7 +523,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "gpdma1en",
-                    description: Some("GPDMA1 clock enable\r Set and cleared by software."),
+                    description: Some("GPDMA1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -597,7 +531,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cordicen",
-                    description: Some("CORDIC clock enable\r Set and cleared by software."),
+                    description: Some("CORDIC clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -605,7 +539,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmacen",
-                    description: Some("FMAC clock enable\r Set and reset by software."),
+                    description: Some("FMAC clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -613,7 +547,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mdf1en",
-                    description: Some("MDF1 clock enable\r Set and reset by software."),
+                    description: Some("MDF1 clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -622,7 +556,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "flashen",
                     description: Some(
-                        "FLASH clock enable\r Set and cleared by software. This bit can be disabled only when the Flash memory is in power down mode.",
+                        "FLASH clock enable Set and cleared by software. This bit can be disabled only when the Flash memory is in power down mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -631,7 +565,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcen",
-                    description: Some("CRC clock enable\r Set and cleared by software."),
+                    description: Some("CRC clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -640,7 +574,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "jpegen",
                     description: Some(
-                        "JPEG clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "JPEG clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -649,7 +583,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tscen",
-                    description: Some("Touch sensing controller clock enable\r Set and cleared by software."),
+                    description: Some("Touch sensing controller clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -657,7 +591,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ramcfgen",
-                    description: Some("RAMCFG clock enable\r Set and cleared by software."),
+                    description: Some("RAMCFG clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -665,7 +599,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2den",
-                    description: Some("DMA2D clock enable\r Set and cleared by software."),
+                    description: Some("DMA2D clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -674,7 +608,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gfxmmuen",
                     description: Some(
-                        "GFXMMU clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GFXMMU clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -684,7 +618,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpu2den",
                     description: Some(
-                        "GPU2D clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GPU2D clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -694,7 +628,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dcache2en",
                     description: Some(
-                        "DCACHE2 clock enable \r This bit is set and reset by software.\r Note: DCACHE2 clock must be enabled to access memories, even if the DCACHE2 is bypassed.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "DCACHE2 clock enable This bit is set and reset by software. Note: DCACHE2 clock must be enabled to access memories, even if the DCACHE2 is bypassed. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -703,7 +637,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gtzc1en",
-                    description: Some("GTZC1 clock enable\r Set and reset by software."),
+                    description: Some("GTZC1 clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -711,7 +645,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkpsramen",
-                    description: Some("BKPSRAM clock enable\r Set and reset by software."),
+                    description: Some("BKPSRAM clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -720,7 +654,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dcache1en",
                     description: Some(
-                        "DCACHE1 clock enable\r Set and reset by software.\r Note: DCACHE1 clock must be enabled when external memories are accessed through OCTOSPI1, OCTOSPI2 or FSMC, even if the DCACHE1 is bypassed.",
+                        "DCACHE1 clock enable Set and reset by software. Note: DCACHE1 clock must be enabled when external memories are accessed through OCTOSPI1, OCTOSPI2 or FSMC, even if the DCACHE1 is bypassed.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -729,7 +663,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram1en",
-                    description: Some("SRAM1 clock enable\r Set and reset by software."),
+                    description: Some("SRAM1 clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -745,7 +679,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "gpdma1rst",
-                    description: Some("GPDMA1 reset\r Set and cleared by software."),
+                    description: Some("GPDMA1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -753,7 +687,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cordicrst",
-                    description: Some("CORDIC reset\r Set and cleared by software."),
+                    description: Some("CORDIC reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -761,7 +695,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmacrst",
-                    description: Some("FMAC reset\r Set and cleared by software."),
+                    description: Some("FMAC reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -769,7 +703,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mdf1rst",
-                    description: Some("MDF1 reset\r Set and cleared by software."),
+                    description: Some("MDF1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -777,7 +711,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcrst",
-                    description: Some("CRC reset\r Set and cleared by software."),
+                    description: Some("CRC reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -786,7 +720,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "jpegrst",
                     description: Some(
-                        "JPEG reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "JPEG reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -795,7 +729,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tscrst",
-                    description: Some("TSC reset\r Set and cleared by software."),
+                    description: Some("TSC reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -803,7 +737,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ramcfgrst",
-                    description: Some("RAMCFG reset\r Set and cleared by software."),
+                    description: Some("RAMCFG reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -811,7 +745,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2drst",
-                    description: Some("DMA2D reset\r Set and cleared by software."),
+                    description: Some("DMA2D reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -820,7 +754,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gfxmmurst",
                     description: Some(
-                        "GFXMMU reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GFXMMU reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -830,7 +764,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpu2drst",
                     description: Some(
-                        "GPU2D reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GPU2D reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -848,7 +782,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpdma1smen",
                     description: Some(
-                        "GPDMA1 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "GPDMA1 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -858,7 +792,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cordicsmen",
                     description: Some(
-                        "CORDIC clocks enable during Sleep and Stop modes\r Set and cleared by software during Sleep mode.",
+                        "CORDIC clocks enable during Sleep and Stop modes Set and cleared by software during Sleep mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -867,7 +801,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmacsmen",
-                    description: Some("FMAC clocks enable during Sleep and Stop modes.\r Set and cleared by software."),
+                    description: Some("FMAC clocks enable during Sleep and Stop modes. Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -876,7 +810,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mdf1smen",
                     description: Some(
-                        "MDF1 clocks enable during Sleep and Stop modes.\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "MDF1 clocks enable during Sleep and Stop modes. Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -885,7 +819,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "flashsmen",
-                    description: Some("FLASH clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("FLASH clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -893,7 +827,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crcsmen",
-                    description: Some("CRC clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("CRC clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -902,7 +836,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "jpegsmen",
                     description: Some(
-                        "JPEG clocks enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "JPEG clocks enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -911,7 +845,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tscsmen",
-                    description: Some("TSC clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TSC clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -919,9 +853,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ramcfgsmen",
-                    description: Some(
-                        "RAMCFG clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("RAMCFG clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -929,7 +861,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dma2dsmen",
-                    description: Some("DMA2D clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("DMA2D clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -938,7 +870,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gfxmmusmen",
                     description: Some(
-                        "GFXMMU clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GFXMMU clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -948,7 +880,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpu2dsmen",
                     description: Some(
-                        "GPU2D clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GPU2D clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -958,7 +890,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dcache2smen",
                     description: Some(
-                        "DCACHE2 clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "DCACHE2 clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -967,7 +899,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gtzc1smen",
-                    description: Some("GTZC1 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("GTZC1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -975,9 +907,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkpsramsmen",
-                    description: Some(
-                        "BKPSRAM clocks enable during Sleep and Stop modes\r Set and cleared by software",
-                    ),
+                    description: Some("BKPSRAM clocks enable during Sleep and Stop modes Set and cleared by software"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -985,9 +915,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "icachesmen",
-                    description: Some(
-                        "ICACHE clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("ICACHE clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -995,9 +923,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcache1smen",
-                    description: Some(
-                        "DCACHE1 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("DCACHE1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1005,7 +931,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram1smen",
-                    description: Some("SRAM1 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("SRAM1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1021,7 +947,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "gpioaen",
-                    description: Some("IO port A clock enable\r Set and cleared by software."),
+                    description: Some("IO port A clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1029,7 +955,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpioben",
-                    description: Some("IO port B clock enable\r Set and cleared by software."),
+                    description: Some("IO port B clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1037,7 +963,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiocen",
-                    description: Some("IO port C clock enable\r Set and cleared by software."),
+                    description: Some("IO port C clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1045,7 +971,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpioden",
-                    description: Some("IO port D clock enable\r Set and cleared by software."),
+                    description: Some("IO port D clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1053,7 +979,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpioeen",
-                    description: Some("IO port E clock enable\r Set and cleared by software."),
+                    description: Some("IO port E clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1061,7 +987,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiofen",
-                    description: Some("IO port F clock enable\r Set and cleared by software."),
+                    description: Some("IO port F clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1069,7 +995,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiogen",
-                    description: Some("IO port G clock enable\r Set and cleared by software."),
+                    description: Some("IO port G clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1077,7 +1003,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiohen",
-                    description: Some("IO port H clock enable\r Set and cleared by software."),
+                    description: Some("IO port H clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -1085,7 +1011,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpioien",
-                    description: Some("IO port I clock enable\r Set and cleared by software."),
+                    description: Some("IO port I clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1094,7 +1020,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiojen",
                     description: Some(
-                        "I/O port J clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I/O port J clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -1104,7 +1030,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc12en",
                     description: Some(
-                        "ADC1 and ADC2 clock enable\r This bit is set and cleared by software.\r Note: This bit impacts ADC1 in STM32U535/545/575/585, and ADC1/ADC2 in�STM32U59x/5Ax/5Fx/5Gx.",
+                        "ADC1 and ADC2 clock enable This bit is set and cleared by software. Note: This bit impacts ADC1 in STM32U535/545/575/585, and ADC1/ADC2 in�STM32U59x/5Ax/5Fx/5Gx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -1113,7 +1039,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcmien",
-                    description: Some("DCMI and PSSI clock enable\r Set and cleared by software."),
+                    description: Some("DCMI and PSSI clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -1121,7 +1047,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb_otg_fsen",
-                    description: Some("OTG_FS clock enable\r Set and cleared by software."),
+                    description: Some("OTG_FS clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1129,7 +1055,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb_otg_hsen",
-                    description: Some("OTG_HS clock enable\r Set and cleared by software."),
+                    description: Some("OTG_HS clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1138,7 +1064,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usb_otg_hs_phyen",
                     description: Some(
-                        "OTG_HS PHY clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "OTG_HS PHY clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -1147,7 +1073,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "aesen",
-                    description: Some("AES clock enable\r Set and cleared by software."),
+                    description: Some("AES clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1155,7 +1081,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hashen",
-                    description: Some("HASH clock enable\r Set and cleared by software"),
+                    description: Some("HASH clock enable Set and cleared by software"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -1163,7 +1089,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rngen",
-                    description: Some("RNG clock enable\r Set and cleared by software."),
+                    description: Some("RNG clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -1171,7 +1097,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pkaen",
-                    description: Some("PKA clock enable\r Set and cleared by software."),
+                    description: Some("PKA clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -1179,7 +1105,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "saesen",
-                    description: Some("SAES clock enable\r Set and cleared by software."),
+                    description: Some("SAES clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -1187,7 +1113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "octospimen",
-                    description: Some("OCTOSPIM clock enable\r Set and cleared by software."),
+                    description: Some("OCTOSPIM clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -1195,7 +1121,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otfdec1en",
-                    description: Some("OTFDEC1 clock enable\r Set and cleared by software."),
+                    description: Some("OTFDEC1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1203,7 +1129,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otfdec2en",
-                    description: Some("OTFDEC2 clock enable\r Set and cleared by software."),
+                    description: Some("OTFDEC2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1211,7 +1137,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc1en",
-                    description: Some("SDMMC1 clock enable\r Set and cleared by software."),
+                    description: Some("SDMMC1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -1219,7 +1145,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc2en",
-                    description: Some("SDMMC2 clock enable\r Set and cleared by software."),
+                    description: Some("SDMMC2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -1227,7 +1153,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2en",
-                    description: Some("SRAM2 clock enable\r Set and reset by software."),
+                    description: Some("SRAM2 clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1235,7 +1161,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram3en",
-                    description: Some("SRAM3 clock enable\r Set and reset by software."),
+                    description: Some("SRAM3 clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1251,7 +1177,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "fsmcen",
-                    description: Some("FSMC clock enable\r Set and cleared by software."),
+                    description: Some("FSMC clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1259,7 +1185,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "octospi1en",
-                    description: Some("OCTOSPI1 clock enable\r Set and cleared by software."),
+                    description: Some("OCTOSPI1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1267,7 +1193,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "octospi2en",
-                    description: Some("OCTOSPI2 clock enable\r Set and cleared by software."),
+                    description: Some("OCTOSPI2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1276,7 +1202,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hspi1en",
                     description: Some(
-                        "HSPI1 clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "HSPI1 clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -1286,7 +1212,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram6en",
                     description: Some(
-                        "SRAM6 clock enable \r This bit is set and reset by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "SRAM6 clock enable This bit is set and reset by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -1296,7 +1222,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram5en",
                     description: Some(
-                        "SRAM5 clock enable \r This bit is set and reset by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "SRAM5 clock enable This bit is set and reset by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1313,7 +1239,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "gpioarst",
-                    description: Some("IO port A reset\r Set and cleared by software."),
+                    description: Some("IO port A reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1321,7 +1247,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiobrst",
-                    description: Some("IO port B reset\r Set and cleared by software."),
+                    description: Some("IO port B reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1329,7 +1255,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiocrst",
-                    description: Some("IO port C reset\r Set and cleared by software."),
+                    description: Some("IO port C reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1337,7 +1263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiodrst",
-                    description: Some("IO port D reset\r Set and cleared by software."),
+                    description: Some("IO port D reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -1345,7 +1271,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpioerst",
-                    description: Some("IO port E reset\r Set and cleared by software."),
+                    description: Some("IO port E reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1353,7 +1279,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiofrst",
-                    description: Some("IO port F reset\r Set and cleared by software."),
+                    description: Some("IO port F reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1361,7 +1287,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiogrst",
-                    description: Some("IO port G reset\r Set and cleared by software."),
+                    description: Some("IO port G reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1369,7 +1295,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpiohrst",
-                    description: Some("IO port H reset\r Set and cleared by software."),
+                    description: Some("IO port H reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -1377,7 +1303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gpioirst",
-                    description: Some("IO port I reset\r Set and cleared by software."),
+                    description: Some("IO port I reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1386,7 +1312,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiojrst",
                     description: Some(
-                        "I/O port J reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I/O port J reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -1396,7 +1322,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc12rst",
                     description: Some(
-                        "ADC1 and ADC2 reset\r This bit is set and cleared by software.\r Note: This bit impacts ADC1 in STM32U535/545/575/585, and ADC1/ADC2 in�STM32U59x/5Ax/5Fx/5Gx.",
+                        "ADC1 and ADC2 reset This bit is set and cleared by software. Note: This bit impacts ADC1 in STM32U535/545/575/585, and ADC1/ADC2 in�STM32U59x/5Ax/5Fx/5Gx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -1405,7 +1331,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcmirst",
-                    description: Some("DCMI and PSSI reset\r Set and cleared by software."),
+                    description: Some("DCMI and PSSI reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -1413,7 +1339,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb_otg_fsrst",
-                    description: Some("OTG_FS reset\r Set and cleared by software."),
+                    description: Some("OTG_FS reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1421,7 +1347,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb_otg_hsrst",
-                    description: Some("OTG_HS reset\r Set and cleared by software."),
+                    description: Some("OTG_HS reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1429,7 +1355,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "aesrst",
-                    description: Some("AES hardware accelerator reset\r Set and cleared by software."),
+                    description: Some("AES hardware accelerator reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1437,7 +1363,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hashrst",
-                    description: Some("Hash reset\r Set and cleared by software."),
+                    description: Some("Hash reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -1445,7 +1371,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rngrst",
-                    description: Some("Random number generator reset\r Set and cleared by software."),
+                    description: Some("Random number generator reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -1453,7 +1379,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pkarst",
-                    description: Some("PKA reset\r Set and cleared by software."),
+                    description: Some("PKA reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -1461,7 +1387,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "saesrst",
-                    description: Some("SAES hardware accelerator reset\r Set and cleared by software."),
+                    description: Some("SAES hardware accelerator reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -1469,7 +1395,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "octospimrst",
-                    description: Some("OCTOSPIM reset\r Set and cleared by software."),
+                    description: Some("OCTOSPIM reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -1477,7 +1403,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otfdec1rst",
-                    description: Some("OTFDEC1 reset\r Set and cleared by software."),
+                    description: Some("OTFDEC1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1485,7 +1411,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otfdec2rst",
-                    description: Some("OTFDEC2 reset\r Set and cleared by software."),
+                    description: Some("OTFDEC2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1493,7 +1419,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc1rst",
-                    description: Some("SDMMC1 reset\r Set and cleared by software."),
+                    description: Some("SDMMC1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -1501,7 +1427,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc2rst",
-                    description: Some("SDMMC2 reset\r Set and cleared by software."),
+                    description: Some("SDMMC2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -1517,7 +1443,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "fsmcrst",
-                    description: Some("Flexible memory controller reset\r Set and cleared by software."),
+                    description: Some("Flexible memory controller reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1525,7 +1451,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "octospi1rst",
-                    description: Some("OCTOSPI1 reset\r Set and cleared by software."),
+                    description: Some("OCTOSPI1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -1533,7 +1459,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "octospi2rst",
-                    description: Some("OCTOSPI2 reset\r Set and cleared by software."),
+                    description: Some("OCTOSPI2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1542,7 +1468,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hspi1rst",
                     description: Some(
-                        "HSPI1 reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "HSPI1 reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -1560,7 +1486,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpioasmen",
                     description: Some(
-                        "IO port A clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port A clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1570,7 +1496,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiobsmen",
                     description: Some(
-                        "IO port B clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port B clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -1580,7 +1506,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiocsmen",
                     description: Some(
-                        "IO port C clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port C clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -1590,7 +1516,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiodsmen",
                     description: Some(
-                        "IO port D clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port D clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -1600,7 +1526,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpioesmen",
                     description: Some(
-                        "IO port E clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port E clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -1610,7 +1536,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiofsmen",
                     description: Some(
-                        "IO port F clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port F clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -1620,7 +1546,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiogsmen",
                     description: Some(
-                        "IO port G clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port G clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -1630,7 +1556,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiohsmen",
                     description: Some(
-                        "IO port H clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port H clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -1640,7 +1566,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpioismen",
                     description: Some(
-                        "IO port I clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "IO port I clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -1650,7 +1576,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gpiojsmen",
                     description: Some(
-                        "I/O port J clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I/O port J clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -1660,7 +1586,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc12smen",
                     description: Some(
-                        "ADC1 and ADC2 clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit impacts ADC1 in STM32U535/545/575/585 and ADC1/ADC2 in�STM32U59x/5Ax/5Fx/5Gx.",
+                        "ADC1 and ADC2 clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit impacts ADC1 in STM32U535/545/575/585 and ADC1/ADC2 in�STM32U59x/5Ax/5Fx/5Gx.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -1670,7 +1596,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dcmismen",
                     description: Some(
-                        "DCMI and PSSI clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "DCMI and PSSI clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -1679,9 +1605,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb_otg_fssmen",
-                    description: Some(
-                        "OTG_FS clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("OTG_FS clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1689,9 +1613,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb_otg_hssmen",
-                    description: Some(
-                        "OTG_HS clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("OTG_HS clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1700,7 +1622,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usb_otg_hs_physmen",
                     description: Some(
-                        "OTG_HS PHY clock enable during Sleep and Stop modes\r This bit is set and cleared by software\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "OTG_HS PHY clock enable during Sleep and Stop modes This bit is set and cleared by software Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -1709,7 +1631,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "aessmen",
-                    description: Some("AES clock enable during Sleep and Stop modes\r Set and cleared by software"),
+                    description: Some("AES clock enable during Sleep and Stop modes Set and cleared by software"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -1717,7 +1639,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hashsmen",
-                    description: Some("HASH clock enable during Sleep and Stop modes\r Set and cleared by software"),
+                    description: Some("HASH clock enable during Sleep and Stop modes Set and cleared by software"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -1726,7 +1648,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rngsmen",
                     description: Some(
-                        "Random number generator (RNG) clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "Random number generator (RNG) clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -1735,7 +1657,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pkasmen",
-                    description: Some("PKA clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("PKA clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -1744,7 +1666,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "saessmen",
                     description: Some(
-                        "SAES accelerator clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "SAES accelerator clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -1754,7 +1676,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "octospimsmen",
                     description: Some(
-                        "OCTOSPIM clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "OCTOSPIM clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -1763,9 +1685,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otfdec1smen",
-                    description: Some(
-                        "OTFDEC1 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("OTFDEC1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1773,9 +1693,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otfdec2smen",
-                    description: Some(
-                        "OTFDEC2 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("OTFDEC2 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1783,9 +1701,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc1smen",
-                    description: Some(
-                        "SDMMC1 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("SDMMC1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -1793,9 +1709,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc2smen",
-                    description: Some(
-                        "SDMMC2 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("SDMMC2 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -1803,7 +1717,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram2smen",
-                    description: Some("SRAM2 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("SRAM2 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -1811,7 +1725,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram3smen",
-                    description: Some("SRAM3 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("SRAM3 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1827,7 +1741,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "fsmcsmen",
-                    description: Some("FSMC clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("FSMC clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1836,7 +1750,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "octospi1smen",
                     description: Some(
-                        "OCTOSPI1 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "OCTOSPI1 clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -1846,7 +1760,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "octospi2smen",
                     description: Some(
-                        "OCTOSPI2 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
+                        "OCTOSPI2 clocks enable during Sleep and Stop modes Set and cleared by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -1856,7 +1770,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hspi1smen",
                     description: Some(
-                        "HSPI1 clock enable during Sleep and Stop modes \r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "HSPI1 clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -1866,7 +1780,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram6smen",
                     description: Some(
-                        "SRAM6 clock enable during Sleep and Stop modes \r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "SRAM6 clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -1876,7 +1790,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sram5smen",
                     description: Some(
-                        "SRAM5 clock enable during Sleep and Stop modes \r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "SRAM5 clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1893,7 +1807,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "lpgpio1en",
-                    description: Some("LPGPIO1 enable\r Set and cleared by software."),
+                    description: Some("LPGPIO1 enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1901,7 +1815,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pwren",
-                    description: Some("PWR clock enable\r Set and cleared by software."),
+                    description: Some("PWR clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -1909,7 +1823,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc4en",
-                    description: Some("ADC4 clock enable\r Set and cleared by software."),
+                    description: Some("ADC4 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1917,7 +1831,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac1en",
-                    description: Some("DAC1 clock enable\r Set and cleared by software."),
+                    description: Some("DAC1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1925,7 +1839,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lpdma1en",
-                    description: Some("LPDMA1 clock enable\r Set and cleared by software."),
+                    description: Some("LPDMA1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -1933,7 +1847,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adf1en",
-                    description: Some("ADF1 clock enable\r Set and cleared by software."),
+                    description: Some("ADF1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -1941,7 +1855,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gtzc2en",
-                    description: Some("GTZC2 clock enable\r Set and cleared by software."),
+                    description: Some("GTZC2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -1949,7 +1863,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram4en",
-                    description: Some("SRAM4 clock enable\r Set and reset by software."),
+                    description: Some("SRAM4 clock enable Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -1965,7 +1879,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "lpgpio1rst",
-                    description: Some("LPGPIO1 reset\r Set and cleared by software."),
+                    description: Some("LPGPIO1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1973,7 +1887,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adc4rst",
-                    description: Some("ADC4 reset\r Set and cleared by software."),
+                    description: Some("ADC4 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1981,7 +1895,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dac1rst",
-                    description: Some("DAC1 reset\r Set and cleared by software."),
+                    description: Some("DAC1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -1989,7 +1903,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lpdma1rst",
-                    description: Some("LPDMA1 reset\r Set and cleared by software."),
+                    description: Some("LPDMA1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -1997,7 +1911,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adf1rst",
-                    description: Some("ADF1 reset\r Set and cleared by software."),
+                    description: Some("ADF1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -2013,7 +1927,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "lpgpio1smen",
-                    description: Some("LPGPIO1 enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("LPGPIO1 enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2021,7 +1935,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pwrsmen",
-                    description: Some("PWR clock enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("PWR clock enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2030,7 +1944,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc4smen",
                     description: Some(
-                        "ADC4 clock enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "ADC4 clock enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -2040,7 +1954,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dac1smen",
                     description: Some(
-                        "DAC1 clock enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "DAC1 clock enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -2050,7 +1964,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpdma1smen",
                     description: Some(
-                        "LPDMA1 clock enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPDMA1 clock enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -2060,7 +1974,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adf1smen",
                     description: Some(
-                        "ADF1 clock enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "ADF1 clock enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -2069,7 +1983,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gtzc2smen",
-                    description: Some("GTZC2 clock enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("GTZC2 clock enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -2077,7 +1991,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram4smen",
-                    description: Some("SRAM4 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("SRAM4 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -2093,7 +2007,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim2en",
-                    description: Some("TIM2 clock enable\r Set and cleared by software."),
+                    description: Some("TIM2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2101,7 +2015,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim3en",
-                    description: Some("TIM3 clock enable\r Set and cleared by software."),
+                    description: Some("TIM3 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2109,7 +2023,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4en",
-                    description: Some("TIM4 clock enable\r Set and cleared by software."),
+                    description: Some("TIM4 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2117,7 +2031,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim5en",
-                    description: Some("TIM5 clock enable\r Set and cleared by software."),
+                    description: Some("TIM5 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2125,7 +2039,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim6en",
-                    description: Some("TIM6 clock enable\r Set and cleared by software."),
+                    description: Some("TIM6 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -2133,7 +2047,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim7en",
-                    description: Some("TIM7 clock enable\r Set and cleared by software."),
+                    description: Some("TIM7 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -2142,7 +2056,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wwdgen",
                     description: Some(
-                        "WWDG clock enable\r Set by software to enable the window watchdog clock. Reset by hardware system reset.\r This bit can also be set by hardware if the WWDG_SW option bit is reset.",
+                        "WWDG clock enable Set by software to enable the window watchdog clock. Reset by hardware system reset. This bit can also be set by hardware if the WWDG_SW option bit is reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -2151,7 +2065,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi2en",
-                    description: Some("SPI2 clock enable\r Set and cleared by software."),
+                    description: Some("SPI2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -2159,7 +2073,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart2en",
-                    description: Some("USART2 clock enable\r Set and cleared by software."),
+                    description: Some("USART2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -2167,7 +2081,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart3en",
-                    description: Some("USART3 clock enable\r Set and cleared by software."),
+                    description: Some("USART3 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -2175,7 +2089,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "uart4en",
-                    description: Some("UART4 clock enable\r Set and cleared by software."),
+                    description: Some("UART4 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -2183,7 +2097,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "uart5en",
-                    description: Some("UART5 clock enable\r Set and cleared by software."),
+                    description: Some("UART5 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -2191,7 +2105,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c1en",
-                    description: Some("I2C1 clock enable\r Set and cleared by software."),
+                    description: Some("I2C1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -2199,7 +2113,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c2en",
-                    description: Some("I2C2 clock enable\r Set and cleared by software."),
+                    description: Some("I2C2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -2207,7 +2121,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crsen",
-                    description: Some("CRS clock enable\r Set and cleared by software."),
+                    description: Some("CRS clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -2216,7 +2130,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart6en",
                     description: Some(
-                        "USART6 clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "USART6 clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -2233,7 +2147,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "i2c4en",
-                    description: Some("I2C4 clock enable\r Set and cleared by software"),
+                    description: Some("I2C4 clock enable Set and cleared by software"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2241,7 +2155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim2en",
-                    description: Some("LPTIM2 clock enable\r Set and cleared by software."),
+                    description: Some("LPTIM2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -2250,7 +2164,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c5en",
                     description: Some(
-                        "I2C5 clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I2C5 clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -2260,7 +2174,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c6en",
                     description: Some(
-                        "I2C6 clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I2C6 clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -2268,8 +2182,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "fdcan1en",
-                    description: Some("FDCAN1 clock enable\r Set and cleared by software."),
+                    name: "fdcanen",
+                    description: Some("FDCAN1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -2277,7 +2191,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ucpd1en",
-                    description: Some("UCPD1 clock enable\r Set and cleared by software."),
+                    description: Some("UCPD1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -2293,7 +2207,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim2rst",
-                    description: Some("TIM2 reset\r Set and cleared by software."),
+                    description: Some("TIM2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2301,7 +2215,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim3rst",
-                    description: Some("TIM3 reset\r Set and cleared by software."),
+                    description: Some("TIM3 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2309,7 +2223,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4rst",
-                    description: Some("TIM4 reset\r Set and cleared by software."),
+                    description: Some("TIM4 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2317,7 +2231,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim5rst",
-                    description: Some("TIM5 reset\r Set and cleared by software."),
+                    description: Some("TIM5 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2325,7 +2239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim6rst",
-                    description: Some("TIM6 reset\r Set and cleared by software."),
+                    description: Some("TIM6 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -2333,7 +2247,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim7rst",
-                    description: Some("TIM7 reset\r Set and cleared by software."),
+                    description: Some("TIM7 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -2341,7 +2255,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi2rst",
-                    description: Some("SPI2 reset\r Set and cleared by software."),
+                    description: Some("SPI2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -2349,7 +2263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart2rst",
-                    description: Some("USART2 reset\r Set and cleared by software."),
+                    description: Some("USART2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -2357,7 +2271,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart3rst",
-                    description: Some("USART3 reset\r Set and cleared by software."),
+                    description: Some("USART3 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -2365,7 +2279,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "uart4rst",
-                    description: Some("UART4 reset\r Set and cleared by software."),
+                    description: Some("UART4 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -2373,7 +2287,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "uart5rst",
-                    description: Some("UART5 reset\r Set and cleared by software."),
+                    description: Some("UART5 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -2381,7 +2295,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c1rst",
-                    description: Some("I2C1 reset\r Set and cleared by software."),
+                    description: Some("I2C1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -2389,7 +2303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c2rst",
-                    description: Some("I2C2 reset\r Set and cleared by software."),
+                    description: Some("I2C2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -2397,7 +2311,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crsrst",
-                    description: Some("CRS reset\r Set and cleared by software."),
+                    description: Some("CRS reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -2406,7 +2320,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart6rst",
                     description: Some(
-                        "USART6 reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "USART6 reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -2423,7 +2337,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "i2c4rst",
-                    description: Some("I2C4 reset\r Set and cleared by software"),
+                    description: Some("I2C4 reset Set and cleared by software"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2431,7 +2345,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim2rst",
-                    description: Some("LPTIM2 reset\r Set and cleared by software."),
+                    description: Some("LPTIM2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -2440,7 +2354,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c5rst",
                     description: Some(
-                        "I2C5 reset\r This bit is set and cleared by software\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I2C5 reset This bit is set and cleared by software Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -2450,7 +2364,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c6rst",
                     description: Some(
-                        "I2C6 reset\r This bit is set and cleared by software\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I2C6 reset This bit is set and cleared by software Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -2458,8 +2372,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "fdcan1rst",
-                    description: Some("FDCAN1 reset\r Set and cleared by software."),
+                    name: "fdcanrst",
+                    description: Some("FDCAN1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -2467,7 +2381,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ucpd1rst",
-                    description: Some("UCPD1 reset\r Set and cleared by software."),
+                    description: Some("UCPD1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -2483,7 +2397,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim2smen",
-                    description: Some("TIM2 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM2 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -2491,7 +2405,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim3smen",
-                    description: Some("TIM3 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM3 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -2499,7 +2413,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4smen",
-                    description: Some("TIM4 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM4 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -2507,7 +2421,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim5smen",
-                    description: Some("TIM5 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM5 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -2515,7 +2429,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim6smen",
-                    description: Some("TIM6 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM6 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -2523,7 +2437,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim7smen",
-                    description: Some("TIM7 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM7 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -2532,7 +2446,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wwdgsmen",
                     description: Some(
-                        "Window watchdog clocks enable during Sleep and Stop modes\r Set and cleared by software. This bit is forced to 1 by hardware when the hardware WWDG option is activated.",
+                        "Window watchdog clocks enable during Sleep and Stop modes Set and cleared by software. This bit is forced to 1 by hardware when the hardware WWDG option is activated.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -2542,7 +2456,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spi2smen",
                     description: Some(
-                        "SPI2 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "SPI2 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -2552,7 +2466,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart2smen",
                     description: Some(
-                        "USART2 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "USART2 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -2562,7 +2476,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart3smen",
                     description: Some(
-                        "USART3 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "USART3 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -2572,7 +2486,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "uart4smen",
                     description: Some(
-                        "UART4 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "UART4 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -2582,7 +2496,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "uart5smen",
                     description: Some(
-                        "UART5 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "UART5 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -2592,7 +2506,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c1smen",
                     description: Some(
-                        "I2C1 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "I2C1 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -2602,7 +2516,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c2smen",
                     description: Some(
-                        "I2C2 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "I2C2 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -2611,7 +2525,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "crssmen",
-                    description: Some("CRS clock enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("CRS clock enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -2620,7 +2534,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart6smen",
                     description: Some(
-                        "USART6 clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "USART6 clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -2638,7 +2552,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c4smen",
                     description: Some(
-                        "I2C4 clocks enable during Sleep and Stop modes\r Set and cleared by software\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "I2C4 clocks enable during Sleep and Stop modes Set and cleared by software Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -2648,7 +2562,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim2smen",
                     description: Some(
-                        "LPTIM2 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM2 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -2658,7 +2572,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c5smen",
                     description: Some(
-                        "I2C5 clock enable during Sleep and Stop modes\r This bit is set and cleared by software\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I2C5 clock enable during Sleep and Stop modes This bit is set and cleared by software Note: This bit must be set to allow the peripheral to wake up from Stop modes. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -2668,7 +2582,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c6smen",
                     description: Some(
-                        "I2C6 clock enable during Sleep and Stop modes\r This bit is set and cleared by software\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "I2C6 clock enable during Sleep and Stop modes This bit is set and cleared by software Note: This bit must be set to allow the peripheral to wake up from Stop modes. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -2676,10 +2590,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "fdcan1smen",
-                    description: Some(
-                        "FDCAN1 clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    name: "fdcansmen",
+                    description: Some("FDCAN1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -2687,7 +2599,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ucpd1smen",
-                    description: Some("UCPD1 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("UCPD1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -2703,7 +2615,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim1en",
-                    description: Some("TIM1 clock enable\r Set and cleared by software."),
+                    description: Some("TIM1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -2711,7 +2623,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi1en",
-                    description: Some("SPI1 clock enable\r Set and cleared by software."),
+                    description: Some("SPI1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -2719,7 +2631,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim8en",
-                    description: Some("TIM8 clock enable\r Set and cleared by software."),
+                    description: Some("TIM8 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -2727,7 +2639,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart1en",
-                    description: Some("USART1clock enable\r Set and cleared by software."),
+                    description: Some("USART1clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -2735,7 +2647,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim15en",
-                    description: Some("TIM15 clock enable\r Set and cleared by software."),
+                    description: Some("TIM15 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -2743,7 +2655,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim16en",
-                    description: Some("TIM16 clock enable\r Set and cleared by software."),
+                    description: Some("TIM16 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -2751,7 +2663,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim17en",
-                    description: Some("TIM17 clock enable\r Set and cleared by software."),
+                    description: Some("TIM17 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -2759,7 +2671,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sai1en",
-                    description: Some("SAI1 clock enable\r Set and cleared by software."),
+                    description: Some("SAI1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -2767,7 +2679,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sai2en",
-                    description: Some("SAI2 clock enable\r Set and cleared by software."),
+                    description: Some("SAI2 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -2776,7 +2688,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usben",
                     description: Some(
-                        "USB clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "USB clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -2786,7 +2698,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gfxtimen",
                     description: Some(
-                        "GFXTIM clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GFXTIM clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -2796,7 +2708,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ltdcen",
                     description: Some(
-                        "LTDC clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "LTDC clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -2806,7 +2718,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsien",
                     description: Some(
-                        "DSI clock enable\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "DSI clock enable This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -2823,7 +2735,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim1rst",
-                    description: Some("TIM1 reset\r Set and cleared by software."),
+                    description: Some("TIM1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -2831,7 +2743,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi1rst",
-                    description: Some("SPI1 reset\r Set and cleared by software."),
+                    description: Some("SPI1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -2839,7 +2751,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim8rst",
-                    description: Some("TIM8 reset\r Set and cleared by software."),
+                    description: Some("TIM8 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -2847,7 +2759,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart1rst",
-                    description: Some("USART1 reset\r Set and cleared by software."),
+                    description: Some("USART1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -2855,7 +2767,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim15rst",
-                    description: Some("TIM15 reset\r Set and cleared by software."),
+                    description: Some("TIM15 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -2863,7 +2775,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim16rst",
-                    description: Some("TIM16 reset\r Set and cleared by software."),
+                    description: Some("TIM16 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -2871,7 +2783,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim17rst",
-                    description: Some("TIM17 reset\r Set and cleared by software."),
+                    description: Some("TIM17 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -2879,7 +2791,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sai1rst",
-                    description: Some("SAI1 reset\r Set and cleared by software."),
+                    description: Some("SAI1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -2887,7 +2799,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sai2rst",
-                    description: Some("SAI2 reset\r Set and cleared by software."),
+                    description: Some("SAI2 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -2896,7 +2808,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usbrst",
                     description: Some(
-                        "USB reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "USB reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -2906,7 +2818,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gfxtimrst",
                     description: Some(
-                        "GFXTIM reset\r This bit is set and cleared by software.\r Note: .This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GFXTIM reset This bit is set and cleared by software. Note: .This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -2916,7 +2828,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ltdcrst",
                     description: Some(
-                        "LTDC reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "LTDC reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -2926,7 +2838,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsirst",
                     description: Some(
-                        "DSI reset\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "DSI reset This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -2943,7 +2855,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim1smen",
-                    description: Some("TIM1 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -2952,7 +2864,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spi1smen",
                     description: Some(
-                        "SPI1 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "SPI1 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -2961,7 +2873,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim8smen",
-                    description: Some("TIM8 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM8 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -2970,7 +2882,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart1smen",
                     description: Some(
-                        "USART1clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "USART1clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -2979,7 +2891,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim15smen",
-                    description: Some("TIM15 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM15 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -2987,7 +2899,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim16smen",
-                    description: Some("TIM16 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM16 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -2995,7 +2907,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim17smen",
-                    description: Some("TIM17 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("TIM17 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -3003,7 +2915,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sai1smen",
-                    description: Some("SAI1 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("SAI1 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -3011,7 +2923,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sai2smen",
-                    description: Some("SAI2 clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("SAI2 clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -3020,7 +2932,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usbsmen",
                     description: Some(
-                        "USB clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "USB clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -3030,7 +2942,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "gfxtimsmen",
                     description: Some(
-                        "GFXTIM clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "GFXTIM clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -3040,7 +2952,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ltdcsmen",
                     description: Some(
-                        "LTDC clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "LTDC clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -3050,7 +2962,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsismen",
                     description: Some(
-                        "DSI clock enable during Sleep and Stop modes\r This bit is set and cleared by software.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "DSI clock enable during Sleep and Stop modes This bit is set and cleared by software. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -3067,7 +2979,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "syscfgen",
-                    description: Some("SYSCFG clock enable\r Set and cleared by software."),
+                    description: Some("SYSCFG clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -3075,7 +2987,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi3en",
-                    description: Some("SPI3 clock enable\r Set and cleared by software."),
+                    description: Some("SPI3 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -3083,7 +2995,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lpuart1en",
-                    description: Some("LPUART1 clock enable\r Set and cleared by software."),
+                    description: Some("LPUART1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -3091,7 +3003,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c3en",
-                    description: Some("I2C3 clock enable\r Set and cleared by software."),
+                    description: Some("I2C3 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -3099,7 +3011,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim1en",
-                    description: Some("LPTIM1 clock enable\r Set and cleared by software."),
+                    description: Some("LPTIM1 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -3107,7 +3019,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim3en",
-                    description: Some("LPTIM3 clock enable\r Set and cleared by software."),
+                    description: Some("LPTIM3 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -3115,7 +3027,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim4en",
-                    description: Some("LPTIM4 clock enable\r Set and cleared by software."),
+                    description: Some("LPTIM4 clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -3123,7 +3035,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opampen",
-                    description: Some("OPAMP clock enable\r Set and cleared by software."),
+                    description: Some("OPAMP clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -3131,7 +3043,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "compen",
-                    description: Some("COMP clock enable\r Set and cleared by software."),
+                    description: Some("COMP clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -3139,7 +3051,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefen",
-                    description: Some("VREFBUF clock enable\r Set and cleared by software."),
+                    description: Some("VREFBUF clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -3147,7 +3059,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcapben",
-                    description: Some("RTC and TAMP APB clock enable\r Set and cleared by software."),
+                    description: Some("RTC and TAMP APB clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -3163,7 +3075,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "syscfgrst",
-                    description: Some("SYSCFG reset\r Set and cleared by software."),
+                    description: Some("SYSCFG reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -3171,7 +3083,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi3rst",
-                    description: Some("SPI3 reset\r Set and cleared by software."),
+                    description: Some("SPI3 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -3179,7 +3091,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lpuart1rst",
-                    description: Some("LPUART1 reset\r Set and cleared by software."),
+                    description: Some("LPUART1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -3187,7 +3099,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c3rst",
-                    description: Some("I2C3 reset\r Set and cleared by software."),
+                    description: Some("I2C3 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -3195,7 +3107,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim1rst",
-                    description: Some("LPTIM1 reset\r Set and cleared by software."),
+                    description: Some("LPTIM1 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -3203,7 +3115,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim3rst",
-                    description: Some("LPTIM3 reset\r Set and cleared by software."),
+                    description: Some("LPTIM3 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -3211,7 +3123,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim4rst",
-                    description: Some("LPTIM4 reset\r Set and cleared by software."),
+                    description: Some("LPTIM4 reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -3219,7 +3131,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opamprst",
-                    description: Some("OPAMP reset\r Set and cleared by software."),
+                    description: Some("OPAMP reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -3227,7 +3139,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "comprst",
-                    description: Some("COMP reset\r Set and cleared by software."),
+                    description: Some("COMP reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -3235,7 +3147,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefrst",
-                    description: Some("VREFBUF reset\r Set and cleared by software."),
+                    description: Some("VREFBUF reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -3251,9 +3163,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "syscfgsmen",
-                    description: Some(
-                        "SYSCFG clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("SYSCFG clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -3262,7 +3172,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spi3smen",
                     description: Some(
-                        "SPI3 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "SPI3 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -3272,7 +3182,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpuart1smen",
                     description: Some(
-                        "LPUART1 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPUART1 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -3282,7 +3192,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c3smen",
                     description: Some(
-                        "I2C3 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "I2C3 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -3292,7 +3202,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim1smen",
                     description: Some(
-                        "LPTIM1 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM1 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -3302,7 +3212,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim3smen",
                     description: Some(
-                        "LPTIM3 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM3 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -3312,7 +3222,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim4smen",
                     description: Some(
-                        "LPTIM4 clocks enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM4 clocks enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -3321,7 +3231,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opampsmen",
-                    description: Some("OPAMP clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("OPAMP clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -3329,7 +3239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "compsmen",
-                    description: Some("COMP clocks enable during Sleep and Stop modes\r Set and cleared by software."),
+                    description: Some("COMP clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -3337,9 +3247,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefsmen",
-                    description: Some(
-                        "VREFBUF clocks enable during Sleep and Stop modes\r Set and cleared by software.",
-                    ),
+                    description: Some("VREFBUF clocks enable during Sleep and Stop modes Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -3348,7 +3256,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rtcapbsmen",
                     description: Some(
-                        "RTC and TAMP APB clock enable during Sleep and Stop modes\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "RTC and TAMP APB clock enable during Sleep and Stop modes Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -3365,7 +3273,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "lseon",
-                    description: Some("LSE oscillator enable\r Set and cleared by software."),
+                    description: Some("LSE oscillator enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -3374,7 +3282,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lserdy",
                     description: Some(
-                        "LSE oscillator ready\r Set and cleared by hardware to indicate when the external 32\u{a0}kHz oscillator is stable. After the LSEON bit is cleared, LSERDY goes low after six external low-speed oscillator clock cycles.",
+                        "LSE oscillator ready Set and cleared by hardware to indicate when the external 32\u{a0}kHz oscillator is stable. After the LSEON bit is cleared, LSERDY goes low after six external low-speed oscillator clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -3384,7 +3292,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsebyp",
                     description: Some(
-                        "LSE oscillator bypass\r Set and cleared by software to bypass oscillator in debug mode. This bit can be written only when the external 32\u{a0}kHz oscillator is disabled (LSEON = 0 and LSERDY = 0).",
+                        "LSE oscillator bypass Set and cleared by software to bypass oscillator in debug mode. This bit can be written only when the external 32\u{a0}kHz oscillator is disabled (LSEON = 0 and LSERDY = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -3394,7 +3302,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsedrv",
                     description: Some(
-                        "LSE oscillator drive capability\r Set by software to modulate the drive capability of the LSE oscillator. This field can be written only when the external 32 kHz oscillator is disabled (LSEON = 0 and LSERDY = 0).\r Note: The oscillator is in 'Xtal mode when it is not in bypass mode.",
+                        "LSE oscillator drive capability Set by software to modulate the drive capability of the LSE oscillator. This field can be written only when the external 32 kHz oscillator is disabled (LSEON = 0 and LSERDY = 0). Note: The oscillator is in 'Xtal mode when it is not in bypass mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
@@ -3404,7 +3312,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsecsson",
                     description: Some(
-                        "CSS on LSE enable\r Set by software to enable the CSS on LSE. LSECSSON must be enabled after the LSE oscillator is enabled (LSEON bit enabled) and ready (LSERDY flag set by hardware), and after the RTCSEL bit is selected.\r Once enabled, this bit cannot be disabled, except after a LSE failure detection (LSECSSD\u{a0}=\u{a0}1). In that case, the software must disable the LSECSSON bit.",
+                        "CSS on LSE enable Set by software to enable the CSS on LSE. LSECSSON must be enabled after the LSE oscillator is enabled (LSEON bit enabled) and ready (LSERDY flag set by hardware), and after the RTCSEL bit is selected. Once enabled, this bit cannot be disabled, except after a LSE failure detection (LSECSSD\u{a0}=\u{a0}1). In that case, the software must disable the LSECSSON bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -3414,7 +3322,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsecssd",
                     description: Some(
-                        "CSS on LSE failure Detection\r Set by hardware to indicate when a failure is detected by the CCS on the external 32\u{a0}kHz oscillator (LSE).",
+                        "CSS on LSE failure Detection Set by hardware to indicate when a failure is detected by the CCS on the external 32\u{a0}kHz oscillator (LSE).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -3424,7 +3332,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsesysen",
                     description: Some(
-                        "LSE system clock (LSESYS) enable\r Set by software to enable always the LSE system clock generated by RCC. This clock can be used by any peripheral when its source clock is the LSE or at system level in case of one of the LSCOSEL, MCO, MSI PLL mode or CSS on LSE is needed.\r The LSESYS clock can be generated even if LSESYSEN= 0 if the LSE clock is requested by the CSS on LSE, by a peripheral or any other source clock using LSE.",
+                        "LSE system clock (LSESYS) enable Set by software to enable always the LSE system clock generated by RCC. This clock can be used by any peripheral when its source clock is the LSE or at system level in case of one of the LSCOSEL, MCO, MSI PLL mode or CSS on LSE is needed. The LSESYS clock can be generated even if LSESYSEN= 0 if the LSE clock is requested by the CSS on LSE, by a peripheral or any other source clock using LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -3434,7 +3342,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rtcsel",
                     description: Some(
-                        "RTC and TAMP clock source selection\r Set by software to select the clock source for the RTC and TAMP . Once the RTC and TAMP clock source has been selected, it cannot be changed anymore unless the Backup domain is reset, or unless a failure is detected on LSE (LSECSSD is set). The BDRST bit can be used to reset them.",
+                        "RTC and TAMP clock source selection Set by software to select the clock source for the RTC and TAMP . Once the RTC and TAMP clock source has been selected, it cannot be changed anymore unless the Backup domain is reset, or unless a failure is detected on LSE (LSECSSD is set). The BDRST bit can be used to reset them.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
@@ -3444,7 +3352,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsesysrdy",
                     description: Some(
-                        "LSE system clock (LSESYS) ready\r Set and cleared by hardware to indicate when the LSE system clock is stable.When the LSESYSEN bit is set, the LSESYSRDY flag is set after two LSE clock cycles.\r The LSE clock must be already enabled and stable (LSEON and LSERDY are set).\r When the LSEON bit is cleared, LSERDY goes low after six external low-speed oscillator clock cycles.",
+                        "LSE system clock (LSESYS) ready Set and cleared by hardware to indicate when the LSE system clock is stable.When the LSESYSEN bit is set, the LSESYSRDY flag is set after two LSE clock cycles. The LSE clock must be already enabled and stable (LSEON and LSERDY are set). When the LSEON bit is cleared, LSERDY goes low after six external low-speed oscillator clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -3454,7 +3362,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsegfon",
                     description: Some(
-                        "LSE clock glitch filter enable\r Set and cleared by hardware to enable the LSE glitch filter. This bit can be written only when the LSE is disabled (LSEON = 0 and LSERDY = 0)",
+                        "LSE clock glitch filter enable Set and cleared by hardware to enable the LSE glitch filter. This bit can be written only when the LSE is disabled (LSEON = 0 and LSERDY = 0)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -3463,7 +3371,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcen",
-                    description: Some("RTC and TAMP clock enable\r Set and cleared by software."),
+                    description: Some("RTC and TAMP clock enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -3471,7 +3379,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bdrst",
-                    description: Some("Backup domain software reset\r Set and cleared by software."),
+                    description: Some("Backup domain software reset Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -3479,7 +3387,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lscoen",
-                    description: Some("Low-speed clock output (LSCO) enable\r Set and cleared by software."),
+                    description: Some("Low-speed clock output (LSCO) enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -3487,7 +3395,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lscosel",
-                    description: Some("Low-speed clock output selection\r Set and cleared by software."),
+                    description: Some("Low-speed clock output selection Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -3495,7 +3403,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lsion",
-                    description: Some("LSI oscillator enable\r Set and cleared by software."),
+                    description: Some("LSI oscillator enable Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -3504,7 +3412,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsirdy",
                     description: Some(
-                        "LSI oscillator ready\r Set and cleared by hardware to indicate when the LSI oscillator is stable. After the LSION bit is cleared, LSIRDY goes low after three internal low-speed oscillator clock cycles. This bit is set when the LSI is used by IWDG or RTC, even if LSION = 0.",
+                        "LSI oscillator ready Set and cleared by hardware to indicate when the LSI oscillator is stable. After the LSION bit is cleared, LSIRDY goes low after three internal low-speed oscillator clock cycles. This bit is set when the LSI is used by IWDG or RTC, even if LSION = 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -3514,7 +3422,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsiprediv",
                     description: Some(
-                        "Low-speed clock divider configuration\r Set and cleared by software to enable the LSI division. This bit can be written only when the LSI is disabled (LSION = 0 and LSIRDY = 0). If the LSI was previously enabled, it is necessary to wait for at least 60 Î¼s after clearing LSION bit (synchronization time for LSI to be really disabled), before writing LSIPREDIV. The LSIPREDIV cannot be changed if the LSI is used by the IWDG or by the RTC.",
+                        "Low-speed clock divider configuration Set and cleared by software to enable the LSI division. This bit can be written only when the LSI is disabled (LSION = 0 and LSIRDY = 0). If the LSI was previously enabled, it is necessary to wait for at least 60 Î¼s after clearing LSION bit (synchronization time for LSI to be really disabled), before writing LSIPREDIV. The LSIPREDIV cannot be changed if the LSI is used by the IWDG or by the RTC.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -3532,7 +3440,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart1sel",
                     description: Some(
-                        "USART1 kernel clock source selection\r This bits are used to select the USART1 kernel clock source.\r Note: The USART1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
+                        "USART1 kernel clock source selection This bits are used to select the USART1 kernel clock source. Note: The USART1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -3542,7 +3450,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart2sel",
                     description: Some(
-                        "USART2 kernel clock source selection\r This bits are used to select the USART2 kernel clock source.\r Note: The USART2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
+                        "USART2 kernel clock source selection This bits are used to select the USART2 kernel clock source. Note: The USART2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
@@ -3552,7 +3460,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart3sel",
                     description: Some(
-                        "USART3 kernel clock source selection\r This bits are used to select the USART3 kernel clock source.\r Note: The USART3 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
+                        "USART3 kernel clock source selection This bits are used to select the USART3 kernel clock source. Note: The USART3 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
@@ -3562,7 +3470,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "uart4sel",
                     description: Some(
-                        "UART4 kernel clock source selection\r This bits are used to select the UART4 kernel clock source.\r Note: The UART4 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
+                        "UART4 kernel clock source selection This bits are used to select the UART4 kernel clock source. Note: The UART4 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
@@ -3572,7 +3480,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "uart5sel",
                     description: Some(
-                        "UART5 kernel clock source selection\r These bits are used to select the UART5 kernel clock source.\r Note: The UART5 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
+                        "UART5 kernel clock source selection These bits are used to select the UART5 kernel clock source. Note: The UART5 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or LSE.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
@@ -3582,7 +3490,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c1sel",
                     description: Some(
-                        "I2C1 kernel clock source selection\r These bits are used to select the I2C1 kernel clock source.\r Note: The I2C1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
+                        "I2C1 kernel clock source selection These bits are used to select the I2C1 kernel clock source. Note: The I2C1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
@@ -3592,7 +3500,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c2sel",
                     description: Some(
-                        "I2C2 kernel clock source selection\r These bits are used to select the I2C2 kernel clock source.\r Note: The I2C2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
+                        "I2C2 kernel clock source selection These bits are used to select the I2C2 kernel clock source. Note: The I2C2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
@@ -3602,7 +3510,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c4sel",
                     description: Some(
-                        "I2C4 kernel clock source selection\r These bits are used to select the I2C4 kernel clock source.\r Note: The I2C4 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
+                        "I2C4 kernel clock source selection These bits are used to select the I2C4 kernel clock source. Note: The I2C4 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
@@ -3612,7 +3520,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spi2sel",
                     description: Some(
-                        "SPI2 kernel clock source selection\r These bits are used to select the SPI2 kernel clock source.\r Note: The SPI2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
+                        "SPI2 kernel clock source selection These bits are used to select the SPI2 kernel clock source. Note: The SPI2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
@@ -3622,7 +3530,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim2sel",
                     description: Some(
-                        "Low-power timer 2 kernel clock source selection\r These bits are used to select the LPTIM2 kernel clock source.\r Note: The LPTIM2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is LSI, LSE or HSI if HSIKERON = 1.",
+                        "Low-power timer 2 kernel clock source selection These bits are used to select the LPTIM2 kernel clock source. Note: The LPTIM2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is LSI, LSE or HSI if HSIKERON = 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
@@ -3632,7 +3540,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spi1sel",
                     description: Some(
-                        "SPI1 kernel clock source selection\r These bits are used to select the SPI1 kernel clock source.\r Note: The SPI1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
+                        "SPI1 kernel clock source selection These bits are used to select the SPI1 kernel clock source. Note: The SPI1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
@@ -3642,7 +3550,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "systicksel",
                     description: Some(
-                        "SysTick clock source selection\r These bits are used to select the SysTick clock source.\r Note: When LSE or LSI is selected, the AHB frequency must be at least four times higher than the LSI or LSE frequency. In addition, a jitter up to one HCLK cycle is introduced, due to the LSE or LSI sampling with HCLK in the SysTick circuitry.",
+                        "SysTick clock source selection These bits are used to select the SysTick clock source. Note: When LSE or LSI is selected, the AHB frequency must be at least four times higher than the LSI or LSE frequency. In addition, a jitter up to one HCLK cycle is introduced, due to the LSE or LSI sampling with HCLK in the SysTick circuitry.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 2,
@@ -3650,9 +3558,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Systicksel"),
                 },
                 Field {
-                    name: "fdcan1sel",
+                    name: "fdcansel",
                     description: Some(
-                        "FDCAN1 kernel clock source selection\r These bits are used to select the FDCAN1 kernel clock source.",
+                        "FDCAN1 kernel clock source selection These bits are used to select the FDCAN1 kernel clock source.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
@@ -3662,7 +3570,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "iclksel",
                     description: Some(
-                        "intermediate clock source selection\r These bits are used to select the clock source used by OTG_FS and SDMMC.",
+                        "intermediate clock source selection These bits are used to select the clock source used by OTG_FS, USB and SDMMC.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 2,
@@ -3672,7 +3580,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "timicsel",
                     description: Some(
-                        "Clocks sources for TIM16,TIM17 and LPTIM2 internal input capture\r When the TIMICSEL2 bit is set, the TIM16, TIM17 and LPTIM2 internal input capture can be connected either to HSI/256, MSI/4 or MSI/1024. Depending on TIMICSEL[1:0] value, MSI is either MSIK or MSIS.\r When TIMICSEL2 is cleared, the HSI, MSIK and MSIS clock sources cannot be selected as TIM16, TIM17 or LPTIM2 internal input capture.\r 0xx: HSI, MSIK and MSIS dividers disabled\r Note: The clock division must be disabled (TIMICSEL configured to 0xx) before selecting or changing a clock sources division.",
+                        "Clocks sources for TIM16,TIM17 and LPTIM2 internal input capture When the TIMICSEL2 bit is set, the TIM16, TIM17 and LPTIM2 internal input capture can be connected either to HSI/256, MSI/4 or MSI/1024. Depending on TIMICSEL[1:0] value, MSI is either MSIK or MSIS. When TIMICSEL2 is cleared, the HSI, MSIK and MSIS clock sources cannot be selected as TIM16, TIM17 or LPTIM2 internal input capture. 0xx: HSI, MSIK and MSIS dividers disabled Note: The clock division must be disabled (TIMICSEL configured to 0xx) before selecting or changing a clock sources division.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 3,
@@ -3690,7 +3598,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mdf1sel",
                     description: Some(
-                        "MDF1 kernel clock source selection\r These bits are used to select the MDF1 kernel clock source.\r others: reserved",
+                        "MDF1 kernel clock source selection These bits are used to select the MDF1 kernel clock source. others: reserved",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
@@ -3700,7 +3608,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sai1sel",
                     description: Some(
-                        "SAI1 kernel clock source selection\r These bits are used to select the SAI1 kernel clock source.\r others: reserved\r Note: If the selected clock is the external clock and this clock is stopped, a switch to another clock is impossible.",
+                        "SAI1 kernel clock source selection These bits are used to select the SAI1 kernel clock source. others: reserved Note: If the selected clock is the external clock and this clock is stopped, a switch to another clock is impossible.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
@@ -3710,7 +3618,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sai2sel",
                     description: Some(
-                        "SAI2 kernel clock source selection\r These bits are used to select the SAI2 kernel clock source.\r others: reserved\r Note: If the selected clock is the external clock and this clock is stopped, a switch to another clock is impossible.",
+                        "SAI2 kernel clock source selection These bits are used to select the SAI2 kernel clock source. others: reserved Note: If the selected clock is the external clock and this clock is stopped, a switch to another clock is impossible.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
@@ -3720,7 +3628,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "saessel",
                     description: Some(
-                        "SAES kernel clock source selection\r This bit is used to select the SAES kernel clock source.",
+                        "SAES kernel clock source selection This bit is used to select the SAES kernel clock source.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -3730,7 +3638,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rngsel",
                     description: Some(
-                        "RNGSEL kernel clock source selection\r These bits are used to select the RNG kernel clock source.",
+                        "RNGSEL kernel clock source selection These bits are used to select the RNG kernel clock source.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
@@ -3740,7 +3648,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sdmmcsel",
                     description: Some(
-                        "SDMMC1 and SDMMC2 kernel clock source selection\r This bit is used to select the SDMMC kernel clock source. It is recommended to change this bit only after reset and before enabling the SDMMC.",
+                        "SDMMC1 and SDMMC2 kernel clock source selection This bit is used to select the SDMMC kernel clock source. It is recommended to change this bit only after reset and before enabling the SDMMC.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -3750,7 +3658,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsisel",
                     description: Some(
-                        "DSI kernel clock source selection\r This bit is used to select the DSI kernel clock source.\r This bit is only available on some devices in the STM32U5 Series. \r Refer to the device datasheet for availability of its associated peripheral. \r Note: If not present, consider this bit as reserved and keep it at reset value.",
+                        "DSI kernel clock source selection This bit is used to select the DSI kernel clock source. This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral.  Note: If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -3760,7 +3668,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "usart6sel",
                     description: Some(
-                        "USART6 kernel clock source selection\r These bits are used to select the USART6 kernel clock source.\r The USART6 is functional in Stop 0 and Stop 1 modes only when the kernel clock is HSI or LSE.\r Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
+                        "USART6 kernel clock source selection These bits are used to select the USART6 kernel clock source. The USART6 is functional in Stop 0 and Stop 1 modes only when the kernel clock is HSI or LSE. Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
@@ -3770,7 +3678,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ltdcsel",
                     description: Some(
-                        "LTDC kernel clock source selection\r This bit is used to select the LTDC kernel clock source.\r Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
+                        "LTDC kernel clock source selection This bit is used to select the LTDC kernel clock source. Note: This bit is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bit as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -3780,7 +3688,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "octospisel",
                     description: Some(
-                        "OCTOSPI1 and OCTOSPI2 kernel clock source selection\r These bits are used to select the OCTOSPI1 and OCTOSPI2 kernel clock source.",
+                        "OCTOSPI1 and OCTOSPI2 kernel clock source selection These bits are used to select the OCTOSPI1 and OCTOSPI2 kernel clock source.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
@@ -3790,7 +3698,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hspi1sel",
                     description: Some(
-                        "HSPI1 kernel clock source selection\r These bits are used to select the HSPI1 kernel clock source.\r Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
+                        "HSPI1 kernel clock source selection These bits are used to select the HSPI1 kernel clock source. Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 2,
@@ -3800,7 +3708,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c5sel",
                     description: Some(
-                        "I2C5 kernel clock source selection\r These bits are used to select the I2C5 kernel clock source.\r The I2C5 is functional in Stop 0 and Stop 1 modes only when the kernel clock is HSI�or MSIK.\r Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
+                        "I2C5 kernel clock source selection These bits are used to select the I2C5 kernel clock source. The I2C5 is functional in Stop 0 and Stop 1 modes only when the kernel clock is HSI�or MSIK. Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
@@ -3810,7 +3718,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c6sel",
                     description: Some(
-                        "I2C6 kernel clock source selection\r These bits are used to select the I2C6 kernel clock source.\r The I2C6 is functional in Stop 0 and Stop 1 modes only when the kernel clock is HSI�or MSIK.\r Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
+                        "I2C6 kernel clock source selection These bits are used to select the I2C6 kernel clock source. The I2C6 is functional in Stop 0 and Stop 1 modes only when the kernel clock is HSI�or MSIK. Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 2,
@@ -3820,7 +3728,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "otghssel",
                     description: Some(
-                        "OTG_HS PHY kernel clock source selection\r These bits are used to select the OTG_HS PHY kernel clock source.\r Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
+                        "OTG_HS PHY kernel clock source selection These bits are used to select the OTG_HS PHY kernel clock source. Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 2,
@@ -3838,17 +3746,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpuart1sel",
                     description: Some(
-                        "LPUART1 kernel clock source selection\r These bits are used to select the LPUART1 kernel clock source.\r others: reserved\r Note: The LPUART1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI, LSE or MSIK.",
+                        "LPUART1 kernel clock source selection These bits are used to select the LPUART1 kernel clock source. others: reserved Note: The LPUART1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI, LSE or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Lpusartsel"),
+                    enumm: Some("Lpuartsel"),
                 },
                 Field {
                     name: "spi3sel",
                     description: Some(
-                        "SPI3 kernel clock source selection\r These bits are used to select the SPI3 kernel clock source.\r Note: The SPI3 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK.",
+                        "SPI3 kernel clock source selection These bits are used to select the SPI3 kernel clock source. Note: The SPI3 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
@@ -3858,7 +3766,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c3sel",
                     description: Some(
-                        "I2C3 kernel clock source selection\r These bits are used to select the I2C3 kernel clock source.\r Note: The I2C3 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK.",
+                        "I2C3 kernel clock source selection These bits are used to select the I2C3 kernel clock source. Note: The I2C3 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
@@ -3868,7 +3776,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim34sel",
                     description: Some(
-                        "LPTIM3 and LPTIM4 kernel clock source selection\r These bits are used to select the LPTIM3 and LPTIM4 kernel clock source.\r Note: The LPTIM3 and LPTIM4 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is LSI, LSE, HSI with HSIKERON = 1 or MSIK with MSIKERON\u{a0}=\u{a0}1.",
+                        "LPTIM3 and LPTIM4 kernel clock source selection These bits are used to select the LPTIM3 and LPTIM4 kernel clock source. Note: The LPTIM3 and LPTIM4 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is LSI, LSE, HSI with HSIKERON = 1 or MSIK with MSIKERON\u{a0}=\u{a0}1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
@@ -3878,7 +3786,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim1sel",
                     description: Some(
-                        "LPTIM1 kernel clock source selection\r These bits are used to select the LPTIM1 kernel clock source.\r Note: The LPTIM1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is LSI, LSE, HSI with HSIKERON = 1 or MSIK with MSIKERON = 1.",
+                        "LPTIM1 kernel clock source selection These bits are used to select the LPTIM1 kernel clock source. Note: The LPTIM1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is LSI, LSE, HSI with HSIKERON = 1 or MSIK with MSIKERON = 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 2,
@@ -3888,7 +3796,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adcdacsel",
                     description: Some(
-                        "ADC1, ADC4 and DAC1 kernel clock source selection\r These bits are used to select the ADC1, ADC4 and DAC1 kernel clock source.\r others: reserved\r Note: The ADC1, ADC4 and DAC1 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK (only ADC4 and DAC1 are functional in Stop 2 mode).",
+                        "ADC1, ADC2, ADC4 and DAC1 kernel clock source selection These bits are used to select the ADC1, ADC2, ADC4 and DAC1 kernel clock source. others: reserved Note: The ADC1, ADC4 and DAC1 are functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is HSI or MSIK (only ADC4 and DAC1 are functional in Stop 2 mode).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
@@ -3898,7 +3806,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dac1sel",
                     description: Some(
-                        "DAC1 sample and hold clock source selection\r This bit is used to select the DAC1 sample and hold clock source.",
+                        "DAC1 sample and hold clock source selection This bit is used to select the DAC1 sample and hold clock source.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -3908,7 +3816,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adf1sel",
                     description: Some(
-                        "ADF1 kernel clock source selection\r These bits are used to select the ADF1 kernel clock source.\r others: reserved\r Note: The ADF1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is AUDIOCLK or MSIK.",
+                        "ADF1 kernel clock source selection These bits are used to select the ADF1 kernel clock source. others: reserved Note: The ADF1 is functional in Stop 0, Stop 1 and Stop 2 modes only when the kernel clock is AUDIOCLK or MSIK.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
@@ -3926,7 +3834,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sw",
                     description: Some(
-                        "system clock switch\r Set and cleared by software to select system clock source (SYSCLK).\r Configured by hardware to force MSIS oscillator selection when exiting Standby or Shutdown mode. Configured by hardware to force MSIS or HSI oscillator selection when exiting Stop mode or in case of HSE oscillator failure, depending on STOPWUCK value.",
+                        "system clock switch Set and cleared by software to select system clock source (SYSCLK). Configured by hardware to force MSIS oscillator selection when exiting Standby or Shutdown mode. Configured by hardware to force MSIS or HSI oscillator selection when exiting Stop mode or in case of HSE oscillator failure, depending on STOPWUCK value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -3936,7 +3844,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sws",
                     description: Some(
-                        "system clock switch status\r Set and cleared by hardware to indicate which clock source is used as system clock.",
+                        "system clock switch status Set and cleared by hardware to indicate which clock source is used as system clock.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
@@ -3946,7 +3854,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "stopwuck",
                     description: Some(
-                        "wakeup from Stop and CSS backup clock selection\r Set and cleared by software to select the system clock used when exiting Stop mode.\r The selected clock is also used as emergency clock for the clock security system on HSE. Warning: STOPWUCK must not be modified when the CSS is enabled by HSECSSON bit in RCC_CR and the system clock is HSE (SWS = 10) or a switch on HSE is requested (SW\u{a0}=\u{a0}10).",
+                        "wakeup from Stop and CSS backup clock selection Set and cleared by software to select the system clock used when exiting Stop mode. The selected clock is also used as emergency clock for the clock security system on HSE. Warning: STOPWUCK must not be modified when the CSS is enabled by HSECSSON bit in RCC_CR and the system clock is HSE (SWS = 10) or a switch on HSE is requested (SW\u{a0}=\u{a0}10).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -3956,7 +3864,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "stopkerwuck",
                     description: Some(
-                        "wakeup from Stop kernel clock automatic enable selection\r Set and cleared by software to enable automatically another oscillator when exiting Stop mode. This oscillator can be used as independent kernel clock by peripherals.",
+                        "wakeup from Stop kernel clock automatic enable selection Set and cleared by software to enable automatically another oscillator when exiting Stop mode. This oscillator can be used as independent kernel clock by peripherals.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -3966,7 +3874,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mcosel",
                     description: Some(
-                        "microcontroller clock output\r Set and cleared by software.\r Others: reserved\r Note: This clock output may have some truncated cycles at startup or during MCO clock source switching.",
+                        "microcontroller clock output Set and cleared by software. Others: reserved Note: This clock output may have some truncated cycles at startup or during MCO clock source switching.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 4,
@@ -3976,7 +3884,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mcopre",
                     description: Some(
-                        "microcontroller clock output prescaler\r Set and cleared by software.\r It is highly recommended to change this prescaler before MCO output is enabled.\r Others: not allowed",
+                        "microcontroller clock output prescaler Set and cleared by software. It is highly recommended to change this prescaler before MCO output is enabled. Others: not allowed",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 3,
@@ -3994,7 +3902,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hpre",
                     description: Some(
-                        "AHB prescaler\r Set and cleared by software to control the division factor of the AHB clock (HCLK).\r Depending on the device voltage range, the software must set these bits correctly to ensure that the system frequency does not exceed the maximum allowed frequency (for more details, refer to ). After a write operation to these bits and before decreasing the voltage range, this register must be read to be sure that the new value is taken into account.\r 0xxx: SYSCLK not divided",
+                        "AHB prescaler Set and cleared by software to control the division factor of the AHB clock (HCLK). Depending on the device voltage range, the software must set these bits correctly to ensure that the system frequency does not exceed the maximum allowed frequency (for more details, refer to ). After a write operation to these bits and before decreasing the voltage range, this register must be read to be sure that the new value is taken into account. 0xxx: SYSCLK not divided",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
@@ -4004,7 +3912,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ppre1",
                     description: Some(
-                        "APB1 prescaler\r Set and cleared by software to control the division factor of the APB1 clock (PCLK1).\r 0xx: HCLK not divided",
+                        "APB1 prescaler Set and cleared by software to control the division factor of the APB1 clock (PCLK1). 0xx: HCLK not divided",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
@@ -4014,7 +3922,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ppre2",
                     description: Some(
-                        "APB2 prescaler\r Set and cleared by software to control the division factor of the APB2 clock (PCLK2).\r 0xx: HCLK not divided",
+                        "APB2 prescaler Set and cleared by software to control the division factor of the APB2 clock (PCLK2). 0xx: HCLK not divided",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
@@ -4024,7 +3932,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dpre",
                     description: Some(
-                        "DSI PHY prescaler\r This bitfiled is set and cleared by software to control the division factor of DSI PHY bus clock (DCLK).\r 0xx: DCLK not divided\r Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
+                        "DSI PHY prescaler This bitfiled is set and cleared by software to control the division factor of DSI PHY bus clock (DCLK). 0xx: DCLK not divided Note: This bitfield is only available on some devices in the STM32U5 Series. Refer to the device datasheet for availability of its associated peripheral. If not present, consider this bitfield as reserved and keep it at reset value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
@@ -4034,7 +3942,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ahb1dis",
                     description: Some(
-                        "AHB1 clock disable\r This bit can be set in order to further reduce power consumption, when none of the AHB1 peripherals (except those listed hereafter) are used and when their clocks are disabled in RCC_AHB1ENR. When this bit is set, all the AHB1 peripherals clocks are off, except for FLASH, BKPSRAM, ICACHE, DCACHE1 and SRAM1.",
+                        "AHB1 clock disable This bit can be set in order to further reduce power consumption, when none of the AHB1 peripherals (except those listed hereafter) are used and when their clocks are disabled in RCC_AHB1ENR. When this bit is set, all the AHB1 peripherals clocks are off, except for FLASH, BKPSRAM, ICACHE, DCACHE1 and SRAM1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -4044,7 +3952,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ahb2dis1",
                     description: Some(
-                        "AHB2_1 clock disable\r This bit can be set in order to further reduce power consumption, when none of the AHB2 peripherals from RCC_AHB2ENR1 (except SRAM2 and SRAM3) are used and when their clocks are disabled in RCC_AHB2ENR1. When this bit is set, all the AHB2 peripherals clocks from RCC_AHB2ENR1 are off, except for SRAM2 and SRAM3.",
+                        "AHB2_1 clock disable This bit can be set in order to further reduce power consumption, when none of the AHB2 peripherals from RCC_AHB2ENR1 (except SRAM2 and SRAM3) are used and when their clocks are disabled in RCC_AHB2ENR1. When this bit is set, all the AHB2 peripherals clocks from RCC_AHB2ENR1 are off, except for SRAM2 and SRAM3.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -4054,7 +3962,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ahb2dis2",
                     description: Some(
-                        "AHB2_2 clock disable\r This bit can be set in order to further reduce power consumption, when none of the AHB2 peripherals from RCC_AHB2ENR2 are used and when their clocks are disabled in RCC_AHB2ENR2. When this bit is set, all the AHB2 peripherals clocks from RCC_AHB2EBNR2 are off.",
+                        "AHB2_2 clock disable This bit can be set in order to further reduce power consumption, when none of the AHB2 peripherals from RCC_AHB2ENR2 are used and when their clocks are disabled in RCC_AHB2ENR2. When this bit is set, all the AHB2 peripherals clocks from RCC_AHB2EBNR2 are off.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -4064,7 +3972,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apb1dis",
                     description: Some(
-                        "APB1 clock disable\r This bit can be set in order to further reduce power consumption, when none of the APB1 peripherals (except IWDG) are used and when their clocks are disabled in RCC_APB1ENR. When this bit is set, all the APB1 peripherals clocks are off, except for IWDG.",
+                        "APB1 clock disable This bit can be set in order to further reduce power consumption, when none of the APB1 peripherals (except IWDG) are used and when their clocks are disabled in RCC_APB1ENR. When this bit is set, all the APB1 peripherals clocks are off, except for IWDG.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -4074,7 +3982,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apb2dis",
                     description: Some(
-                        "APB2 clock disable\r This bit can be set in order to further reduce power consumption, when none of the APB2 peripherals are used and when their clocks are disabled in RCC_APB2ENR. When this bit is set, all the APB2 peripherals clocks are off.",
+                        "APB2 clock disable This bit can be set in order to further reduce power consumption, when none of the APB2 peripherals are used and when their clocks are disabled in RCC_APB2ENR. When this bit is set, all the APB2 peripherals clocks are off.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -4092,7 +4000,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ppre3",
                     description: Some(
-                        "APB3 prescaler\r Set and cleared by software to control the division factor of the APB3 clock (PCLK3).\r 0xx: HCLK not divided",
+                        "APB3 prescaler Set and cleared by software to control the division factor of the APB3 clock (PCLK3). 0xx: HCLK not divided",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
@@ -4102,7 +4010,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ahb3dis",
                     description: Some(
-                        "AHB3 clock disable\r This bit can be set in order to further reduce power consumption, when none of the AHB3 peripherals (except SRAM4) are used and when their clocks are disabled in RCC_AHB3ENR. When this bit is set, all the AHB3 peripherals clocks are off, except for SRAM4.",
+                        "AHB3 clock disable This bit can be set in order to further reduce power consumption, when none of the AHB3 peripherals (except SRAM4) are used and when their clocks are disabled in RCC_AHB3ENR. When this bit is set, all the AHB3 peripherals clocks are off, except for SRAM4.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -4112,7 +4020,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apb3dis",
                     description: Some(
-                        "APB3 clock disable\r This bit can be set in order to further reduce power consumption, when none of the APB3 peripherals from RCC_APB3ENR are used and when their clocks are disabled in RCC_APB3ENR. When this bit is set, all the APB3 peripherals clocks are off.",
+                        "APB3 clock disable This bit can be set in order to further reduce power consumption, when none of the APB3 peripherals from RCC_APB3ENR are used and when their clocks are disabled in RCC_APB3ENR. When this bit is set, all the APB3 peripherals clocks are off.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -4130,7 +4038,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsirdyc",
                     description: Some(
-                        "LSI ready interrupt clear\r Writing this bit to 1 clears the LSIRDYF flag. Writing 0 has no effect.",
+                        "LSI ready interrupt clear Writing this bit to 1 clears the LSIRDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -4140,7 +4048,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lserdyc",
                     description: Some(
-                        "LSE ready interrupt clear\r Writing this bit to 1 clears the LSERDYF flag. Writing 0 has no effect.",
+                        "LSE ready interrupt clear Writing this bit to 1 clears the LSERDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -4150,7 +4058,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msisrdyc",
                     description: Some(
-                        "MSIS ready interrupt clear\r Writing this bit to 1 clears the MSISRDYF flag. Writing 0 has no effect.",
+                        "MSIS ready interrupt clear Writing this bit to 1 clears the MSISRDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -4160,7 +4068,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsirdyc",
                     description: Some(
-                        "HSI ready interrupt clear\r Writing this bit to 1 clears the HSIRDYF flag. Writing 0 has no effect.",
+                        "HSI ready interrupt clear Writing this bit to 1 clears the HSIRDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -4170,7 +4078,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hserdyc",
                     description: Some(
-                        "HSE ready interrupt clear\r Writing this bit to 1 clears the HSERDYF flag. Writing 0 has no effect.",
+                        "HSE ready interrupt clear Writing this bit to 1 clears the HSERDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -4180,7 +4088,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsi48rdyc",
                     description: Some(
-                        "HSI48 ready interrupt clear\r Writing this bit to 1 clears the HSI48RDYF flag. Writing 0 has no effect.",
+                        "HSI48 ready interrupt clear Writing this bit to 1 clears the HSI48RDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -4190,7 +4098,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllrdyc",
                     description: Some(
-                        "PLL1 ready interrupt clear\r Writing this bit to 1 clears the PLL1RDYF flag. Writing 0 has no effect.",
+                        "PLLx ready interrupt clear Writing this bit to 1 clears the PLLxRDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -4200,7 +4108,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cssc",
                     description: Some(
-                        "Clock security system interrupt clear\r Writing this bit to 1 clears the CSSF flag. Writing 0 has no effect.",
+                        "Clock security system interrupt clear Writing this bit to 1 clears the CSSF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -4210,7 +4118,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikrdyc",
                     description: Some(
-                        "MSIK oscillator ready interrupt clear\r Writing this bit to 1 clears the MSIKRDYF flag. Writing 0 has no effect.",
+                        "MSIK oscillator ready interrupt clear Writing this bit to 1 clears the MSIKRDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -4220,7 +4128,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "shsirdyc",
                     description: Some(
-                        "SHSI oscillator ready interrupt clear\r Writing this bit to 1 clears the SHSIRDYF flag. Writing 0 has no effect.",
+                        "SHSI oscillator ready interrupt clear Writing this bit to 1 clears the SHSIRDYF flag. Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -4238,7 +4146,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsirdyie",
                     description: Some(
-                        "LSI ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the LSI oscillator stabilization.",
+                        "LSI ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the LSI oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -4248,7 +4156,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lserdyie",
                     description: Some(
-                        "LSE ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the LSE oscillator stabilization.",
+                        "LSE ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the LSE oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -4258,7 +4166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msisrdyie",
                     description: Some(
-                        "MSIS ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the MSIS oscillator stabilization.",
+                        "MSIS ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the MSIS oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -4268,7 +4176,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsirdyie",
                     description: Some(
-                        "HSI ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the HSI oscillator stabilization.",
+                        "HSI ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the HSI oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -4278,7 +4186,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hserdyie",
                     description: Some(
-                        "HSE ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the HSE oscillator stabilization.",
+                        "HSE ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the HSE oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -4288,7 +4196,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsi48rdyie",
                     description: Some(
-                        "HSI48 ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the HSI48 oscillator stabilization.",
+                        "HSI48 ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the HSI48 oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -4298,7 +4206,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllrdyie",
                     description: Some(
-                        "PLL ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by PLL1 lock.",
+                        "PLL ready interrupt enable Set and cleared by software to enable/disable interrupt caused by PLLx lock.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -4308,7 +4216,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikrdyie",
                     description: Some(
-                        "MSIK ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the MSIK oscillator stabilization.",
+                        "MSIK ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the MSIK oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -4318,7 +4226,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "shsirdyie",
                     description: Some(
-                        "SHSI ready interrupt enable\r Set and cleared by software to enable/disable interrupt caused by the SHSI oscillator stabilization.",
+                        "SHSI ready interrupt enable Set and cleared by software to enable/disable interrupt caused by the SHSI oscillator stabilization.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -4336,7 +4244,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsirdyf",
                     description: Some(
-                        "LSI ready interrupt flag\r Set by hardware when the LSI clock becomes stable and LSIRDYIE is set.\r Cleared by software setting the LSIRDYC bit.",
+                        "LSI ready interrupt flag Set by hardware when the LSI clock becomes stable and LSIRDYIE is set. Cleared by software setting the LSIRDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -4346,7 +4254,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lserdyf",
                     description: Some(
-                        "LSE ready interrupt flag\r Set by hardware when the LSE clock becomes stable and LSERDYIE is set.\r Cleared by software setting the LSERDYC bit.",
+                        "LSE ready interrupt flag Set by hardware when the LSE clock becomes stable and LSERDYIE is set. Cleared by software setting the LSERDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -4356,7 +4264,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msisrdyf",
                     description: Some(
-                        "MSIS ready interrupt flag\r Set by hardware when the MSIS clock becomes stable and MSISRDYIE is set.\r Cleared by software setting the MSISRDYC bit.",
+                        "MSIS ready interrupt flag Set by hardware when the MSIS clock becomes stable and MSISRDYIE is set. Cleared by software setting the MSISRDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -4366,7 +4274,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsirdyf",
                     description: Some(
-                        "HSI ready interrupt flag\r Set by hardware when the HSI clock becomes stable and HSIRDYIE is set in a response to setting the HSION (see RCC_CR). When HSION is not set but the HSI oscillator is enabled by the peripheral through a clock request, this bit is not set and no interrupt is generated.\r Cleared by software setting the HSIRDYC bit.",
+                        "HSI ready interrupt flag Set by hardware when the HSI clock becomes stable and HSIRDYIE is set in a response to setting the HSION (see RCC_CR). When HSION is not set but the HSI oscillator is enabled by the peripheral through a clock request, this bit is not set and no interrupt is generated. Cleared by software setting the HSIRDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -4376,7 +4284,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hserdyf",
                     description: Some(
-                        "HSE ready interrupt flag\r Set by hardware when the HSE clock becomes stable and HSERDYIE is set.\r Cleared by software setting the HSERDYC bit.",
+                        "HSE ready interrupt flag Set by hardware when the HSE clock becomes stable and HSERDYIE is set. Cleared by software setting the HSERDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -4386,7 +4294,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsi48rdyf",
                     description: Some(
-                        "HSI48 ready interrupt flag\r Set by hardware when the HSI48 clock becomes stable and HSI48RDYIE is set.\r Cleared by software setting the HSI48RDYC bit.",
+                        "HSI48 ready interrupt flag Set by hardware when the HSI48 clock becomes stable and HSI48RDYIE is set. Cleared by software setting the HSI48RDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -4396,7 +4304,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllrdyf",
                     description: Some(
-                        "PLL1 ready interrupt flag\r Set by hardware when the PLL1 locks and PLL1RDYIE is set.\r Cleared by software setting the PLL1RDYC bit.",
+                        "PLLx ready interrupt flag Set by hardware when the PLLx locks and PLLxRDYIE is set. Cleared by software setting the PLLxRDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -4406,7 +4314,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cssf",
                     description: Some(
-                        "Clock security system interrupt flag\r Set by hardware when a failure is detected in the HSE oscillator.\r Cleared by software setting the CSSC bit.",
+                        "Clock security system interrupt flag Set by hardware when a failure is detected in the HSE oscillator. Cleared by software setting the CSSC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -4416,7 +4324,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikrdyf",
                     description: Some(
-                        "MSIK ready interrupt flag\r Set by hardware when the MSIK clock becomes stable and MSIKRDYIE is set.\r Cleared by software setting the MSIKRDYC bit.",
+                        "MSIK ready interrupt flag Set by hardware when the MSIK clock becomes stable and MSIKRDYIE is set. Cleared by software setting the MSIKRDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -4426,7 +4334,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "shsirdyf",
                     description: Some(
-                        "SHSI ready interrupt flag\r Set by hardware when the SHSI clock becomes stable and SHSIRDYIE is set.\r Cleared by software setting the SHSIRDYC bit.",
+                        "SHSI ready interrupt flag Set by hardware when the SHSI clock becomes stable and SHSIRDYIE is set. Cleared by software setting the SHSIRDYC bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -4444,7 +4352,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msison",
                     description: Some(
-                        "MSIS clock enable\r Set and cleared by software.\r Cleared by hardware to stop the MSIS oscillator when entering Stop, Standby or Shutdown mode.\r Set by hardware to force the MSIS oscillator ON when exiting Standby or Shutdown mode.\r Set by hardware to force the MSIS oscillator ON when STOPWUCK = 0 when exiting Stop modes or in case of a failure of the HSE oscillator.\r Set by hardware when used directly or indirectly as system clock.",
+                        "MSIS clock enable Set and cleared by software. Cleared by hardware to stop the MSIS oscillator when entering Stop, Standby or Shutdown mode. Set by hardware to force the MSIS oscillator ON when exiting Standby or Shutdown mode. Set by hardware to force the MSIS oscillator ON when STOPWUCK = 0 when exiting Stop modes or in case of a failure of the HSE oscillator. Set by hardware when used directly or indirectly as system clock.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -4454,7 +4362,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikeron",
                     description: Some(
-                        "MSI enable for some peripheral kernels\r Set and cleared by software to force MSI ON even in Stop modes. Keeping the MSI ON in Stop mode allows the communication speed not to be reduced by the MSI startup time. This bit has no effect on MSISON and MSIKON values (see autonomous mode for more details).\r The MSIKERON must be configured at 0 before entering Stop 3 mode.",
+                        "MSI enable for some peripheral kernels Set and cleared by software to force MSI ON even in Stop modes. Keeping the MSI ON in Stop mode allows the communication speed not to be reduced by the MSI startup time. This bit has no effect on MSISON and MSIKON values (see autonomous mode for more details). The MSIKERON must be configured at 0 before entering Stop 3 mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -4464,7 +4372,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msisrdy",
                     description: Some(
-                        "MSIS clock ready flag\r Set by hardware to indicate that the MSIS oscillator is stable. This bit is set only when MSIS is enabled by software by setting MSISON.\r Note: Once the MSISON bit is cleared, MSISRDY goes low after six MSIS clock cycles.",
+                        "MSIS clock ready flag Set by hardware to indicate that the MSIS oscillator is stable. This bit is set only when MSIS is enabled by software by setting MSISON. Note: Once the MSISON bit is cleared, MSISRDY goes low after six MSIS clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -4474,7 +4382,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msipllen",
                     description: Some(
-                        "MSI clock PLL-mode enable\r Set and cleared by software to enable/disable the PLL part of the MSI clock source.\r MSIPLLEN must be enabled after LSE is enabled (LSEON enabled) and ready (LSERDY set by hardware). A hardware protection prevents from enabling MSIPLLEN if LSE is not ready.\r This bit is cleared by hardware when LSE is disabled (LSEON = 0) or when the CSS on LSE detects a LSE failure (see RCC_CSR).",
+                        "MSI clock PLL-mode enable Set and cleared by software to enable/disable the PLL part of the MSI clock source. MSIPLLEN must be enabled after LSE is enabled (LSEON enabled) and ready (LSERDY set by hardware). A hardware protection prevents from enabling MSIPLLEN if LSE is not ready. This bit is cleared by hardware when LSE is disabled (LSEON = 0) or when the CSS on LSE detects a LSE failure (see RCC_CSR).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -4484,7 +4392,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikon",
                     description: Some(
-                        "MSIK clock enable\r Set and cleared by software.\r Cleared by hardware to stop the MSIK when entering Stop, Standby or Shutdown mode.\r Set by hardware to force the MSIK oscillator ON when exiting Standby or Shutdown mode.\r Set by hardware to force the MSIK oscillator ON when STOPWUCK = 0 or STOPKERWUCK\u{a0}=\u{a0}0 when exiting Stop modes or in case of a failure of the HSE oscillator.",
+                        "MSIK clock enable Set and cleared by software. Cleared by hardware to stop the MSIK when entering Stop, Standby or Shutdown mode. Set by hardware to force the MSIK oscillator ON when exiting Standby or Shutdown mode. Set by hardware to force the MSIK oscillator ON when STOPWUCK = 0 or STOPKERWUCK\u{a0}=\u{a0}0 when exiting Stop modes or in case of a failure of the HSE oscillator.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -4494,7 +4402,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikrdy",
                     description: Some(
-                        "MSIK clock ready flag\r Set by hardware to indicate that the MSIK is stable. This bit is set only when MSI kernel oscillator is enabled by software by setting MSIKON.\r Note: Once the MSIKON bit is cleared, MSIKRDY goes low after six MSIK oscillator clock cycles.",
+                        "MSIK clock ready flag Set by hardware to indicate that the MSIK is stable. This bit is set only when MSI kernel oscillator is enabled by software by setting MSIKON. Note: Once the MSIKON bit is cleared, MSIKRDY goes low after six MSIK oscillator clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -4504,7 +4412,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msipllsel",
                     description: Some(
-                        "MSI clock with PLL mode selection\r Set and cleared by software to select which MSI output clock uses the PLL mode. This bit can be written only when the MSI PLL mode is disabled (MSIPLLEN = 0).\r Note: If the MSI kernel clock output uses the same oscillator source than the MSI system clock output, then the PLL mode is applied to the both clocks outputs.",
+                        "MSI clock with PLL mode selection Set and cleared by software to select which MSI output clock uses the PLL mode. This bit can be written only when the MSI PLL mode is disabled (MSIPLLEN = 0). Note: If the MSI kernel clock output uses the same oscillator source than the MSI system clock output, then the PLL mode is applied to the both clocks outputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -4514,7 +4422,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msipllfast",
                     description: Some(
-                        "MSI PLL mode fast startup\r Set and reset by software to enable/disable the fast PLL mode start-up of the MSI clock\r source. This bit is used only if PLL mode is selected (MSIPLLEN = 1).\r The fast start-up feature is not active the first time the PLL mode is selected. The fast start-up is active when the MSI in PLL mode returns from switch off.",
+                        "MSI PLL mode fast startup Set and reset by software to enable/disable the fast PLL mode start-up of the MSI clock source. This bit is used only if PLL mode is selected (MSIPLLEN = 1). The fast start-up feature is not active the first time the PLL mode is selected. The fast start-up is active when the MSI in PLL mode returns from switch off.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -4524,7 +4432,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsion",
                     description: Some(
-                        "HSI clock enable\r Set and cleared by software.\r Cleared by hardware to stop the HSI oscillator when entering Stop, Standby or Shutdown mode.\r Set by hardware to force the HSI oscillator ON when STOPWUCK = 1 when leaving Stop modes, or in case of failure of the HSE crystal oscillator.\r This bit is set by hardware if the HSI is used directly or indirectly as system clock.",
+                        "HSI clock enable Set and cleared by software. Cleared by hardware to stop the HSI oscillator when entering Stop, Standby or Shutdown mode. Set by hardware to force the HSI oscillator ON when STOPWUCK = 1 when leaving Stop modes, or in case of failure of the HSE crystal oscillator. This bit is set by hardware if the HSI is used directly or indirectly as system clock.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -4534,7 +4442,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsikeron",
                     description: Some(
-                        "HSI enable for some peripheral kernels\r Set and cleared by software to force HSI ON even in Stop modes. Keeping the HSI ON in Stop mode allows the communication speed not to be reduced by the HSI startup time. This bit has no effect on HSION value.\r Refer to for more details.\r The HSIKERON must be configured at 0 before entering Stop 3 mode.",
+                        "HSI enable for some peripheral kernels Set and cleared by software to force HSI ON even in Stop modes. Keeping the HSI ON in Stop mode allows the communication speed not to be reduced by the HSI startup time. This bit has no effect on HSION value. Refer to for more details. The HSIKERON must be configured at 0 before entering Stop 3 mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -4544,7 +4452,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsirdy",
                     description: Some(
-                        "HSI clock ready flag\r Set by hardware to indicate that HSI oscillator is stable. This bit is set only when HSI is enabled by software by setting HSION.\r Note: Once the HSION bit is cleared, HSIRDY goes low after six HSI clock cycles.",
+                        "HSI clock ready flag Set by hardware to indicate that HSI oscillator is stable. This bit is set only when HSI is enabled by software by setting HSION. Note: Once the HSION bit is cleared, HSIRDY goes low after six HSI clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -4554,7 +4462,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsi48on",
                     description: Some(
-                        "HSI48 clock enable\r Set and cleared by software.\r Cleared by hardware to stop the HSI48 when entering in Stop, Standby or Shutdown modes.",
+                        "HSI48 clock enable Set and cleared by software. Cleared by hardware to stop the HSI48 when entering in Stop, Standby or Shutdown modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -4564,7 +4472,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsi48rdy",
                     description: Some(
-                        "HSI48 clock ready flag\r Set by hardware to indicate that HSI48 oscillator is stable. This bit is set only when HSI48 is enabled by software by setting HSI48ON.",
+                        "HSI48 clock ready flag Set by hardware to indicate that HSI48 oscillator is stable. This bit is set only when HSI48 is enabled by software by setting HSI48ON.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -4574,7 +4482,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "shsion",
                     description: Some(
-                        "SHSI clock enable\r Set and cleared by software.\r Cleared by hardware to stop the SHSI when entering in Stop, Standby or Shutdown modes.",
+                        "SHSI clock enable Set and cleared by software. Cleared by hardware to stop the SHSI when entering in Stop, Standby or Shutdown modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -4584,7 +4492,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "shsirdy",
                     description: Some(
-                        "SHSI clock ready flag\r Set by hardware to indicate that the SHSI oscillator is stable. This bit is set only when SHSI is enabled by software by setting SHSION.\r Note: Once the SHSION bit is cleared, SHSIRDY goes low after six SHSI clock cycles.",
+                        "SHSI clock ready flag Set by hardware to indicate that the SHSI oscillator is stable. This bit is set only when SHSI is enabled by software by setting SHSION. Note: Once the SHSION bit is cleared, SHSIRDY goes low after six SHSI clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -4594,7 +4502,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hseon",
                     description: Some(
-                        "HSE clock enable\r Set and cleared by software.\r Cleared by hardware to stop the HSE oscillator when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the HSE oscillator is used directly or indirectly as the system clock.",
+                        "HSE clock enable Set and cleared by software. Cleared by hardware to stop the HSE oscillator when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the HSE oscillator is used directly or indirectly as the system clock.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -4604,7 +4512,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hserdy",
                     description: Some(
-                        "HSE clock ready flag\r Set by hardware to indicate that the HSE oscillator is stable.\r Note: Once the HSEON bit is cleared, HSERDY goes low after six HSE clock cycles.",
+                        "HSE clock ready flag Set by hardware to indicate that the HSE oscillator is stable. Note: Once the HSEON bit is cleared, HSERDY goes low after six HSE clock cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -4614,7 +4522,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsebyp",
                     description: Some(
-                        "HSE crystal oscillator bypass\r Set and cleared by software to bypass the oscillator with an external clock. The external clock must be enabled with the HSEON bit set, to be used by the device. The HSEBYP bit can be written only if the HSE oscillator is disabled.",
+                        "HSE crystal oscillator bypass Set and cleared by software to bypass the oscillator with an external clock. The external clock must be enabled with the HSEON bit set, to be used by the device. The HSEBYP bit can be written only if the HSE oscillator is disabled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -4624,7 +4532,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "csson",
                     description: Some(
-                        "Clock security system enable\r Set by software to enable the clock security system. When CSSON is set, the clock detector is enabled by hardware when the HSE oscillator is ready, and disabled by hardware if a HSE clock failure is detected. This bit is set only and is cleared by reset.",
+                        "Clock security system enable Set by software to enable the clock security system. When CSSON is set, the clock detector is enabled by hardware when the HSE oscillator is ready, and disabled by hardware if a HSE clock failure is detected. This bit is set only and is cleared by reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -4634,7 +4542,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hseext",
                     description: Some(
-                        "HSE external clock bypass mode\r Set and reset by software to select the external clock mode in bypass mode. External clock mode must be configured with HSEON bit to be used by the device. This bit can be written only if the HSE oscillator is disabled. This bit is active only if the HSE bypass mode is enabled.",
+                        "HSE external clock bypass mode Set and reset by software to select the external clock mode in bypass mode. External clock mode must be configured with HSEON bit to be used by the device. This bit can be written only if the HSE oscillator is disabled. This bit is active only if the HSE bypass mode is enabled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -4644,7 +4552,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllon",
                     description: Some(
-                        "PLL1 enable\r Set and cleared by software to enable the main PLL.\r Cleared by hardware when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the PLL1 clock is used as the system clock.",
+                        "PLLx enable Set and cleared by software to enable the main PLL. Cleared by hardware when entering Stop, Standby or Shutdown mode. This bit cannot be reset if the PLLx clock is used as the system clock.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -4653,7 +4561,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllrdy",
-                    description: Some("PLL1 clock ready flag\r Set by hardware to indicate that the PLL1 is locked."),
+                    description: Some("PLLx clock ready flag Set by hardware to indicate that the PLLx is locked."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 2 })),
@@ -4669,7 +4577,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "hsi48cal",
                 description: Some(
-                    "HSI48 clock calibration\r These bits are initialized at startup with the factory-programmed HSI48 calibration trim value.",
+                    "HSI48 clock calibration These bits are initialized at startup with the factory-programmed HSI48 calibration trim value.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 9,
@@ -4686,7 +4594,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msiksrange",
                     description: Some(
-                        "MSIK range after Standby mode\r Set by software to chose the MSIK frequency at startup. This range is used after exiting Standby mode until MSIRGSEL is set. After a NRST pin or a power-on reset or when exiting Shutdown mode, the range is always 4\u{a0}MHz. MSIKSRANGE can be written only when MSIRGSEL = 1.\r others: reserved\r Note: Changing the MSIKSRANGE does not change the current MSIK frequency.",
+                        "MSIK range after Standby mode Set by software to chose the MSIK frequency at startup. This range is used after exiting Standby mode until MSIRGSEL is set. After a NRST pin or a power-on reset or when exiting Shutdown mode, the range is always 4\u{a0}MHz. MSIKSRANGE can be written only when MSIRGSEL = 1. others: reserved Note: Changing the MSIKSRANGE does not change the current MSIK frequency.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -4696,7 +4604,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msissrange",
                     description: Some(
-                        "MSIS range after Standby mode\r Set by software to chose the MSIS frequency at startup. This range is used after exiting Standby mode until MSIRGSEL is set. After a NRST pin or a power-on reset or when exiting Shutdown mode, the range is always 4\u{a0}MHz. MSISSRANGE can be written only when MSIRGSEL = 1.\r others: reserved\r Note: Changing the MSISSRANGE does not change the current MSIS frequency.",
+                        "MSIS range after Standby mode Set by software to chose the MSIS frequency at startup. This range is used after exiting Standby mode until MSIRGSEL is set. After a NRST pin or a power-on reset or when exiting Shutdown mode, the range is always 4\u{a0}MHz. MSISSRANGE can be written only when MSIRGSEL = 1. others: reserved Note: Changing the MSISSRANGE does not change the current MSIS frequency.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
@@ -4705,7 +4613,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rmvf",
-                    description: Some("Remove reset flag\r Set by software to clear the reset flags."),
+                    description: Some("Remove reset flag Set by software to clear the reset flags."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -4714,7 +4622,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "oblrstf",
                     description: Some(
-                        "Option byte loader reset flag\r Set by hardware when a reset from the option byte loading occurs.\r Cleared by writing to the RMVF bit.",
+                        "Option byte loader reset flag Set by hardware when a reset from the option byte loading occurs. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -4724,7 +4632,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pinrstf",
                     description: Some(
-                        "NRST pin reset flag\r Set by hardware when a reset from the NRST pin occurs.\r Cleared by writing to the RMVF bit.",
+                        "NRST pin reset flag Set by hardware when a reset from the NRST pin occurs. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
@@ -4734,7 +4642,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "borrstf",
                     description: Some(
-                        "BOR flag\r Set by hardware when a BOR occurs.\r Cleared by writing to the RMVF bit.",
+                        "BOR flag Set by hardware when a BOR occurs. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -4744,7 +4652,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sftrstf",
                     description: Some(
-                        "Software reset flag\r Set by hardware when a software reset occurs.\r Cleared by writing to the RMVF bit.",
+                        "Software reset flag Set by hardware when a software reset occurs. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -4754,7 +4662,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "iwdgrstf",
                     description: Some(
-                        "Independent watchdog reset flag\r Set by hardware when an independent watchdog reset domain occurs.\r Cleared by writing to the RMVF bit.",
+                        "Independent watchdog reset flag Set by hardware when an independent watchdog reset domain occurs. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
@@ -4764,7 +4672,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wwdgrstf",
                     description: Some(
-                        "Window watchdog reset flag\r Set by hardware when a window watchdog reset occurs.\r Cleared by writing to the RMVF bit.",
+                        "Window watchdog reset flag Set by hardware when a window watchdog reset occurs. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -4774,7 +4682,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpwrrstf",
                     description: Some(
-                        "Low-power reset flag\r Set by hardware when a reset occurs due to Stop, Standby or Shutdown mode entry, whereas the corresponding nRST_STOP, nRST_STBY or nRST_SHDW option bit is cleared.\r Cleared by writing to the RMVF bit.",
+                        "Low-power reset flag Set by hardware when a reset occurs due to Stop, Standby or Shutdown mode entry, whereas the corresponding nRST_STOP, nRST_STBY or nRST_SHDW option bit is cleared. Cleared by writing to the RMVF bit.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -4790,49 +4698,21 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "msical3",
+                    name: "msical",
                     description: Some(
-                        "MSIRC3 clock calibration for MSI ranges 12 to 15\r These bits are initialized at startup with the factory-programmed MSIRC3 calibration trim value for ranges 12 to 15. When MSITRIM3 is written, MSICAL3 is updated with the sum of MSITRIM3[4:0] and the factory calibration trim value MSIRC2[4:0].\r There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level.",
+                        "MSIRCx clock calibration for MSI ranges 4x to 4x+3 (x = 0..3) These bits are initialized at startup with the factory-programmed MSIRCx calibration trim value for ranges 4x to 4x+3 (x = 0..3). When MSITRIMx is written, MSICALx is updated with the sum of MSITRIMx[4:0] and the factory-programmed calibration trim value MSIRCx[4:0].",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msical2",
-                    description: Some(
-                        "MSIRC2 clock calibration for MSI ranges 8 to 11\r These bits are initialized at startup with the factory-programmed MSIRC2 calibration trim value for ranges 8 to 11. When MSITRIM2 is written, MSICAL2 is updated with the sum of MSITRIM2[4:0] and the factory calibration trim value MSIRC2[4:0].\r There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msical1",
-                    description: Some(
-                        "MSIRC1 clock calibration for MSI ranges 4 to 7\r These bits are initialized at startup with the factory-programmed MSIRC1 calibration trim value for ranges 4 to 7. When MSITRIM1 is written, MSICAL1 is updated with the sum of MSITRIM1[4:0] and the factory calibration trim value MSIRC1[4:0].\r There is no hardware protection to limit a potential overflow due to the addition of MSITRIM bitfield and factory program bitfield for this calibration value. Control must be managed by software at user level.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msical0",
-                    description: Some(
-                        "MSIRC0 clock calibration for MSI ranges 0 to 3\r These bits are initialized at startup with the factory-programmed MSIRC0 calibration trim value for ranges 0 to 3. When MSITRIM0 is written, MSICAL0 is updated with the sum of MSITRIM0[4:0] and the factory-programmed calibration trim value MSIRC0[4:0].",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 5,
-                    array: None,
+                    array: Some(Array::Cursed(CursedArray {
+                        offsets: &[15, 10, 5, 0],
+                    })),
                     enumm: None,
                 },
                 Field {
                     name: "msibias",
                     description: Some(
-                        "MSI bias mode selection\r Set by software to select the MSI bias mode. By default, the MSI bias is in continuous mode in order to maintain the output clocks accuracy. Setting this bit reduces the MSI consumption under range 4 but decrease its accuracy.",
+                        "MSI bias mode selection Set by software to select the MSI bias mode. By default, the MSI bias is in continuous mode in order to maintain the output clocks accuracy. Setting this bit reduces the MSI consumption under range 4 but decrease its accuracy.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -4842,7 +4722,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msirgsel",
                     description: Some(
-                        "MSI clock range selection\r Set by software to select the MSIS and MSIK clocks range with MSISRANGE[3:0] and MSIKRANGE[3:0]. Write 0 has no effect.\r After exiting Standby or Shutdown mode, or after a reset, this bit is at 0 and the MSIS and MSIK ranges are provided by MSISSRANGE[3:0] and MSIKSRANGE[3:0] in RCC_CSR.",
+                        "MSI clock range selection Set by software to select the MSIS and MSIK clocks range with MSISRANGE[3:0] and MSIKRANGE[3:0]. Write 0 has no effect. After exiting Standby or Shutdown mode, or after a reset, this bit is at 0 and the MSIS and MSIK ranges are provided by MSISSRANGE[3:0] and MSIKSRANGE[3:0] in RCC_CSR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -4852,7 +4732,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msikrange",
                     description: Some(
-                        "MSIK clock ranges\r These bits are configured by software to choose the frequency range of MSIK oscillator when MSIRGSEL is set. 16 frequency ranges are available:\r Note: MSIKRANGE can be modified when MSIK is OFF (MSISON = 0) or when MSIK is ready (MSIKRDY\u{a0}=\u{a0}1). MSIKRANGE must NOT be modified when MSIK is ON and NOT ready (MSIKON = 1 and MSIKRDY = 0)\r MSIKRANGE is kept when the device wakes up from Stop mode, except when the MSIK range is above 24 MHz. In this case MSIKRANGE is changed by hardware into Range 2 (24 MHz).",
+                        "MSIK clock ranges These bits are configured by software to choose the frequency range of MSIK oscillator when MSIRGSEL is set. 16 frequency ranges are available: Note: MSIKRANGE can be modified when MSIK is OFF (MSISON = 0) or when MSIK is ready (MSIKRDY\u{a0}=\u{a0}1). MSIKRANGE must NOT be modified when MSIK is ON and NOT ready (MSIKON = 1 and MSIKRDY = 0) MSIKRANGE is kept when the device wakes up from Stop mode, except when the MSIK range is above 24 MHz. In this case MSIKRANGE is changed by hardware into Range 2 (24 MHz).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 4,
@@ -4862,7 +4742,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "msisrange",
                     description: Some(
-                        "MSIS clock ranges\r These bits are configured by software to choose the frequency range of MSIS oscillator when MSIRGSEL is set. 16 frequency ranges are available:\r Note: MSISRANGE can be modified when MSIS is OFF (MSISON = 0) or when MSIS is ready (MSISRDY\u{a0}=\u{a0}1). MSISRANGE must NOT be modified when MSIS is ON and NOT ready (MSISON\u{a0}=\u{a0}1 and MSISRDY\u{a0}=\u{a0}0)\r MSISRANGE is kept when the device wakes up from Stop mode, except when the MSIS range is above 24 MHz. In this case MSISRANGE is changed by hardware into Range 2 (24 MHz).",
+                        "MSIS clock ranges These bits are configured by software to choose the frequency range of MSIS oscillator when MSIRGSEL is set. 16 frequency ranges are available: Note: MSISRANGE can be modified when MSIS is OFF (MSISON = 0) or when MSIS is ready (MSISRDY\u{a0}=\u{a0}1). MSISRANGE must NOT be modified when MSIS is ON and NOT ready (MSISON\u{a0}=\u{a0}1 and MSISRDY\u{a0}=\u{a0}0) MSISRANGE is kept when the device wakes up from Stop mode, except when the MSIS range is above 24 MHz. In this case MSISRANGE is changed by hardware into Range 2 (24 MHz).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 4,
@@ -4876,48 +4756,18 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("RCC internal clock sources calibration register 2"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "msitrim3",
-                    description: Some(
-                        "MSI clock trimming for ranges 12 to 15\r These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC3[4:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msitrim2",
-                    description: Some(
-                        "MSI clock trimming for ranges 8 to 11\r These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC2[4:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msitrim1",
-                    description: Some(
-                        "MSI clock trimming for ranges 4 to 7\r These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC1[4:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msitrim0",
-                    description: Some(
-                        "MSI clock trimming for ranges 0 to 3\r These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRC0[4:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "msitrim",
+                description: Some(
+                    "MSI clock trimming for ranges 4x to 4x+3 (x = 0..3) These bits provide an additional user-programmable trimming value that is added to the factory-programmed calibration trim value MSIRCx[4:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the MSI.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 5,
+                array: Some(Array::Cursed(CursedArray {
+                    offsets: &[15, 10, 5, 0],
+                })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Icscr3",
@@ -4928,7 +4778,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsical",
                     description: Some(
-                        "HSI clock calibration\r These bits are initialized at startup with the factory-programmed HSI calibration trim value. When HSITRIM is written, HSICAL is updated with the sum of HSITRIM and the factory trim value.",
+                        "HSI clock calibration These bits are initialized at startup with the factory-programmed HSI calibration trim value. When HSITRIM is written, HSICAL is updated with the sum of HSITRIM and the factory trim value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
@@ -4938,7 +4788,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsitrim",
                     description: Some(
-                        "HSI clock trimming\r These bits provide an additional user-programmable trimming value that is added to the HSICAL[11:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the HSI.",
+                        "HSI clock trimming These bits provide an additional user-programmable trimming value that is added to the HSICAL[11:0] bits. It can be programmed to adjust to voltage and temperature variations that influence the frequency of the HSI.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 5,
@@ -4948,15 +4798,15 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Pll1cfgr",
+            name: "Pllcfgr",
             extends: None,
-            description: Some("RCC PLL configuration register"),
+            description: Some("RCC PLLx configuration register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "pllsrc",
                     description: Some(
-                        "PLL entry clock source\r Set and cleared by software to select PLL clock source. These bits can be written only when the PLL is disabled.\r In order to save power, when no PLL is used, the value of PLLSRC must be 0.",
+                        "PLL entry clock source Set and cleared by software to select PLL clock source. These bits can be written only when the PLL is disabled. In order to save power, when no PLL is used, the value of PLLSRC must be 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -4966,7 +4816,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllrge",
                     description: Some(
-                        "PLL input frequency range\r Set and reset by software to select the proper reference frequency range used for PLL.\r This bit must be written before enabling the PLL.\r 00-01-10: PLL input (ref1_ck) clock range frequency between 4 and 8 MHz",
+                        "PLL input frequency range Set and reset by software to select the proper reference frequency range used for PLL. This bit must be written before enabling the PLL. 00-01-10: PLL input (refx_ck) clock range frequency between 4 and 8 MHz",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
@@ -4976,7 +4826,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllfracen",
                     description: Some(
-                        "PLL fractional latch enable\r Set and reset by software to latch the content of PLLFRACN into the Î£Î modulator.\r In order to latch the PLLFRACN value into the Î£Î modulator, PLLFRACEN must be set\u{a0}to\u{a0}0, then set to 1: the transition 0 to 1 transfers the content of PLLFRACN into the modulator (see for details).",
+                        "PLL fractional latch enable Set and reset by software to latch the content of PLLFRACN into the Î£Î modulator. In order to latch the PLLFRACN value into the Î£Î modulator, PLLFRACEN must be set\u{a0}to\u{a0}0, then set to 1: the transition 0 to 1 transfers the content of PLLFRACN into the modulator (see for details).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -4986,7 +4836,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllm",
                     description: Some(
-                        "Prescaler for PLL\r Set and cleared by software to configure the prescaler of the PLL. The VCO1 input frequency is PLL input clock frequency/PLLM.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).\r ...",
+                        "Prescaler for PLL Set and cleared by software to configure the prescaler of the PLL. The VCOx input frequency is PLL input clock frequency/PLLM. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0). ...",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -4996,7 +4846,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllmboost",
                     description: Some(
-                        "Prescaler for EPOD booster input clock\r Set and cleared by software to configure the prescaler of the PLL, used for the EPOD booster. The EPOD booster input frequency is PLL input clock frequency/PLLMBOOST.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0) and EPOD Boost mode is disabled (see ).\r others: reserved",
+                        "Prescaler for EPOD booster input clock (PLL1 only, reserved in PLL2CFGR/PLL3CFGR) Set and cleared by software to configure the prescaler of the PLL, used for the EPOD booster. The EPOD booster input frequency is PLL input clock frequency/PLLMBOOST. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0) and EPOD Boost mode is disabled (see ). others: reserved",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
@@ -5006,7 +4856,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllpen",
                     description: Some(
-                        "PLL DIVP divider output enable\r Set and reset by software to enable the PLL_p_ck output of the PLL.\r To save power, PLLPEN and PLLP bits must be set to 0 when the PLL_p_ck is not used.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
+                        "PLL DIVP divider output enable Set and reset by software to enable the PLL_p_ck output of the PLL. To save power, PLLPEN and PLLP bits must be set to 0 when the PLL_p_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -5016,7 +4866,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllqen",
                     description: Some(
-                        "PLL DIVQ divider output enable\r Set and reset by software to enable the PLL_q_ck output of the PLL.\r To save power, PLLQEN and PLLQ bits must be set to 0 when the PLL_q_ck is not used.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
+                        "PLL DIVQ divider output enable Set and reset by software to enable the PLL_q_ck output of the PLL. To save power, PLLQEN and PLLQ bits must be set to 0 when the PLL_q_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -5026,85 +4876,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllren",
                     description: Some(
-                        "PLL DIVR divider output enable\r Set and reset by software to enable the PLL_r_ck output of the PLL.\r To save power, PLLRENPLL2REN and PLLR bits must be set to 0 when the PLL_r_ck is not used.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pll23cfgr",
-            extends: None,
-            description: Some("RCC PLL configuration register"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pllsrc",
-                    description: Some(
-                        "PLL entry clock source\r Set and cleared by software to select PLL clock source. These bits can be written only when the PLL is disabled.\r In order to save power, when no PLL is used, the value of PLLSRC must be 0.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Pllsrc"),
-                },
-                Field {
-                    name: "pllrge",
-                    description: Some(
-                        "PLL input frequency range\r Set and reset by software to select the proper reference frequency range used for PLL.\r This bit must be written before enabling the PLL.\r 00-01-10: PLL input (ref1_ck) clock range frequency between 4 and 8 MHz",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Pllrge"),
-                },
-                Field {
-                    name: "pllfracen",
-                    description: Some(
-                        "PLL fractional latch enable\r Set and reset by software to latch the content of PLLFRACN into the Î£Î modulator.\r In order to latch the PLLFRACN value into the Î£Î modulator, PLLFRACEN must be set\u{a0}to\u{a0}0, then set to 1: the transition 0 to 1 transfers the content of PLLFRACN into the modulator (see for details).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pllm",
-                    description: Some(
-                        "Prescaler for PLL\r Set and cleared by software to configure the prescaler of the PLL. The VCO1 input frequency is PLL input clock frequency/PLLM.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).\r ...",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: Some("Pllm"),
-                },
-                Field {
-                    name: "pllpen",
-                    description: Some(
-                        "PLL DIVP divider output enable\r Set and reset by software to enable the PLL_p_ck output of the PLL.\r To save power, PLLPEN and PLLP bits must be set to 0 when the PLL_p_ck is not used.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pllqen",
-                    description: Some(
-                        "PLL DIVQ divider output enable\r Set and reset by software to enable the PLL_q_ck output of the PLL.\r To save power, PLLQEN and PLLQ bits must be set to 0 when the PLL_q_ck is not used.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pllren",
-                    description: Some(
-                        "PLL DIVR divider output enable\r Set and reset by software to enable the PLL_r_ck output of the PLL.\r To save power, PLLRENPLL2REN and PLLR bits must be set to 0 when the PLL_r_ck is not used.\r This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
+                        "PLL DIVR divider output enable Set and reset by software to enable the PLL_r_ck output of the PLL. To save power, PLLRENPLL2REN and PLLR bits must be set to 0 when the PLL_r_ck is not used. This bit can be written only when the PLL is disabled (PLLON = 0 and PLLRDY = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -5116,13 +4888,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Plldivr",
             extends: None,
-            description: Some("RCC PLL1 dividers register"),
+            description: Some("RCC PLLx dividers register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "plln",
                     description: Some(
-                        "Multiplication factor for PLL1 VCO\r Set and reset by software to control the multiplication factor of the VCO.\r These bits can be written only when the PLL is disabled (PLL1ON = 0 and PLL1RDY = 0).\r ...\r ...\r Others: reserved\r VCO output frequency = Fref1_ck x PLL1N, when fractional value 0 has been loaded into PLL1FRACN, with:\r PLL1N between 4 and 512\r input frequency Fref1_ck between 4 and 16\u{a0}MHz",
+                        "Multiplication factor for PLLx VCO Set and reset by software to control the multiplication factor of the VCO. These bits can be written only when the PLL is disabled (PLLxON = 0 and PLLxRDY = 0). ... ... Others: reserved VCO output frequency = Frefx_ck x PLLxN, when fractional value 0 has been loaded into PLLxFRACN, with: PLLxN between 4 and 512 input frequency Frefx_ck between 4 and 16\u{a0}MHz",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 9,
@@ -5132,7 +4904,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllp",
                     description: Some(
-                        "PLL1 DIVP division factor\r Set and reset by software to control the frequency of the pll1_p_ck clock.\r These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0).\r Note that odd division factors are not allowed.\r ...",
+                        "PLLx DIVP division factor Set and reset by software to control the frequency of the pllx_p_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ...",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 7,
@@ -5142,7 +4914,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllq",
                     description: Some(
-                        "PLL1 DIVQ division factor\r Set and reset by software to control the frequency of the pll1_q_ck clock.\r These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0).\r ...",
+                        "PLLx DIVQ division factor Set and reset by software to control the frequency of the pllx_q_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). ...",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
@@ -5152,7 +4924,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pllr",
                     description: Some(
-                        "PLL1 DIVR division factor\r Set and reset by software to control the frequency of the pll1_r_ck clock.\r These bits can be written only when the PLL1 is disabled (PLL1ON = 0 and PLL1RDY = 0).\r ...",
+                        "PLLx DIVR division factor Set and reset by software to control the frequency of the pllx_r_ck clock. These bits can be written only when the PLLx is disabled (PLLxON = 0 and PLLxRDY = 0). For PLL1 only division by one and even division factors are allowed (PLL2/PLL3: any value).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 7,
@@ -5164,12 +4936,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pllfracr",
             extends: None,
-            description: Some("RCC PLL1 fractional divider register"),
+            description: Some("RCC PLLx fractional divider register"),
             bit_size: 32,
             fields: &[Field {
                 name: "pllfracn",
                 description: Some(
-                    "Fractional part of the multiplication factor for PLL1 VCO\r Set and reset by software to control the fractional part of the multiplication factor of the VCO.\r These bits can be written at any time, allowing dynamic fine-tuning of the PLL1 VCO.\r VCO output frequency = Fref1_ck x (PLL1N + (PLL1FRACN / 213)), with:\r PLL1N must be between 4 and 512.\r PLL1FRACN can be between 0 and 213- 1.\r The input frequency Fref1_ck must be between 4 and 16 MHz.\r To change the FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows:\r Set the bit PLL1FRACEN to 0.\r Write the new fractional value into PLL1FRACN.\r Set the bit PLL1FRACEN to 1.",
+                    "Fractional part of the multiplication factor for PLLx VCO Set and reset by software to control the fractional part of the multiplication factor of the VCO. These bits can be written at any time, allowing dynamic fine-tuning of the PLLx VCO. VCO output frequency = Frefx_ck x (PLLxN + (PLLxFRACN / 213)), with: PLLxN must be between 4 and 512. PLLxFRACN can be between 0 and 213- 1. The input frequency Frefx_ck must be between 4 and 16 MHz. To change the FRACN value on-the-fly even if the PLL is enabled, the application must proceed as follows: Set the bit PLLxFRACEN to 0. Write the new fractional value into PLLxFRACN. Set the bit PLLxFRACEN to 1.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                 bit_size: 13,
@@ -5186,7 +4958,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spriv",
                     description: Some(
-                        "RCC secure functions privilege configuration\r Set and reset by software. This bit can be written only by a secure privileged access.",
+                        "RCC secure functions privilege configuration Set and reset by software. This bit can be written only by a secure privileged access.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -5196,7 +4968,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "nspriv",
                     description: Some(
-                        "RCC non-secure functions privilege configuration\r Set and reset by software. This bit can be written only by privileged access, secure or non-secure.",
+                        "RCC non-secure functions privilege configuration Set and reset by software. This bit can be written only by privileged access, secure or non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -5213,97 +4985,95 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "hsisec",
-                    description: Some("HSI clock configuration and status bits security\r Set and reset by software."),
+                    description: Some("HSI clock configuration and status bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsesec",
                     description: Some(
-                        "HSE clock configuration bits, status bits and HSE_CSS security\r Set and reset by software.",
+                        "HSE clock configuration bits, status bits and HSE_CSS security Set and reset by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "msisec",
-                    description: Some("MSI clock configuration and status bits security\r Set and reset by software."),
+                    description: Some("MSI clock configuration and status bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsisec",
-                    description: Some("LSI clock configuration and status bits security\r Set and reset by software."),
+                    description: Some("LSI clock configuration and status bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsesec",
-                    description: Some("LSE clock configuration and status bits security\r Set and reset by software."),
+                    description: Some("LSE clock configuration and status bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "sysclksec",
                     description: Some(
-                        "SYSCLK clock selection, STOPWUCK bit, clock output on MCO configuration security\r Set and reset by software.",
+                        "SYSCLK clock selection, STOPWUCK bit, clock output on MCO configuration security Set and reset by software.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "prescsec",
-                    description: Some("AHBx/APBx prescaler configuration bits security\r Set and reset by software."),
+                    description: Some("AHBx/APBx prescaler configuration bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "pllsec",
-                    description: Some("PLL1 clock configuration and status bits security\r Set and reset by software."),
+                    description: Some("PLLx clock configuration and status bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "iclksec",
-                    description: Some("intermediate clock source selection security\r Set and reset by software."),
+                    description: Some("intermediate clock source selection security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsi48sec",
-                    description: Some(
-                        "HSI48 clock configuration and status bits security\r Set and reset by software.",
-                    ),
+                    description: Some("HSI48 clock configuration and status bits security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
                 Field {
                     name: "rmvfsec",
-                    description: Some("Remove reset flag security\r Set and reset by software."),
+                    description: Some("Remove reset flag security Set and reset by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Security"),
+                    enumm: None,
                 },
             ],
         },
@@ -5316,7 +5086,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "spi3amen",
                     description: Some(
-                        "SPI3 autonomous mode enable in Stop 0,1, 2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "SPI3 autonomous mode enable in Stop 0,1, 2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -5326,7 +5096,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpuart1amen",
                     description: Some(
-                        "LPUART1 autonomous mode enable in Stop 0,1, 2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPUART1 autonomous mode enable in Stop 0,1, 2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -5336,7 +5106,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "i2c3amen",
                     description: Some(
-                        "I2C3 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "I2C3 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -5346,7 +5116,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim1amen",
                     description: Some(
-                        "LPTIM1 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM1 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -5356,7 +5126,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim3amen",
                     description: Some(
-                        "LPTIM3 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM3 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -5366,7 +5136,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lptim4amen",
                     description: Some(
-                        "LPTIM4 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPTIM4 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -5375,7 +5145,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "opampamen",
-                    description: Some("OPAMP autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software."),
+                    description: Some("OPAMP autonomous mode enable in Stop 0,1,2 mode Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -5383,7 +5153,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "compamen",
-                    description: Some("COMP autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software."),
+                    description: Some("COMP autonomous mode enable in Stop 0,1,2 mode Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -5391,9 +5161,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefamen",
-                    description: Some(
-                        "VREFBUF autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.",
-                    ),
+                    description: Some("VREFBUF autonomous mode enable in Stop 0,1,2 mode Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -5402,7 +5170,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "rtcapbamen",
                     description: Some(
-                        "RTC and TAMP autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "RTC and TAMP autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -5412,7 +5180,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adc4amen",
                     description: Some(
-                        "ADC4 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "ADC4 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -5421,9 +5189,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lpgpio1amen",
-                    description: Some(
-                        "LPGPIO1 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.",
-                    ),
+                    description: Some("LPGPIO1 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -5432,7 +5198,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dac1amen",
                     description: Some(
-                        "DAC1 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "DAC1 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -5442,7 +5208,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpdma1amen",
                     description: Some(
-                        "LPDMA1 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "LPDMA1 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
@@ -5452,7 +5218,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "adf1amen",
                     description: Some(
-                        "ADF1 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software.\r Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
+                        "ADF1 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software. Note: This bit must be set to allow the peripheral to wake up from Stop modes.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
@@ -5461,7 +5227,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram4amen",
-                    description: Some("SRAM4 autonomous mode enable in Stop 0,1,2 mode\r Set and cleared by software."),
+                    description: Some("SRAM4 autonomous mode enable in Stop 0,1,2 mode Set and cleared by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -5862,7 +5628,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Lpusartsel",
+            name: "Lpuartsel",
             description: None,
             bit_size: 3,
             variants: &[
@@ -6253,8 +6019,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "Range1_5mhz",
-                    description: Some("range 6 around 1.5 MHz"),
+                    name: "Range1_33mhz",
+                    description: Some("range 6 around 1.33 MHz"),
                     value: 6,
                 },
                 EnumVariant {
@@ -6274,7 +6040,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Range4mhz",
-                    description: Some("range 4 around 4M Hz (reset value)"),
+                    description: Some("range 4 around 4 MHz (reset value)"),
                     value: 4,
                 },
             ],
@@ -6323,7 +6089,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pll1P",
-                    description: Some("PLL1 “P” (pll1_q_ck) selected,"),
+                    description: Some("PLL1 “P” (pll1_p_ck) selected"),
                     value: 1,
                 },
                 EnumVariant {
@@ -9678,12 +9444,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Freq4to8mhz",
-                    description: Some("PLL2 input (ref2_ck) clock range frequency between 4 and 8 MHz"),
+                    description: Some("PLLx input (refx_ck) clock range frequency between 4 and 8 MHz"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Freq8to16mhz",
-                    description: Some("PLL2 input (ref2_ck) clock range frequency between 8 and 16 MHz"),
+                    description: Some("PLLx input (refx_ck) clock range frequency between 8 and 16 MHz"),
                     value: 3,
                 },
             ],
@@ -9695,22 +9461,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Disable",
-                    description: Some("No clock sent to PLL3"),
+                    description: Some("No clock sent to PLLx"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Hse",
-                    description: Some("HSE clock selected as PLL3 clock entry"),
+                    description: Some("HSE clock selected as PLLx clock entry"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Hsi",
-                    description: Some("HSI clock selected as PLL3 clock entry"),
+                    description: Some("HSI clock selected as PLLx clock entry"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Msis",
-                    description: Some("MSIS clock selected as PLL3 clock entry"),
+                    description: Some("MSIS clock selected as PLLx clock entry"),
                     value: 1,
                 },
             ],
@@ -9780,7 +9546,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
+                    name: "HseDiv32",
                     description: Some("HSE oscillator clock divided by 32 selected"),
                     value: 3,
                 },
@@ -9865,23 +9631,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Security",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some("non secure"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("secure"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Spi1sel",
             description: None,
             bit_size: 2,
@@ -9925,7 +9674,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pclk1",
-                    description: Some("PCLK2 selected"),
+                    description: Some("PCLK1 selected"),
                     value: 0,
                 },
                 EnumVariant {
@@ -9952,7 +9701,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pclk3",
-                    description: Some("PCLK2 selected"),
+                    description: Some("PCLK3 selected"),
                     value: 0,
                 },
                 EnumVariant {

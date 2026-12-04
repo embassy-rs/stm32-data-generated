@@ -2138,21 +2138,101 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Or(pub u32);
     impl Or {
-        #[doc = "Option bits"]
+        #[doc = "Option bit 0. VDDCORE channel enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn op(&self, n: usize) -> bool {
-            assert!(n < 8usize);
-            let offs = 0usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn op0(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Option bits"]
+        #[doc = "Option bit 0. VDDCORE channel enable."]
         #[inline(always)]
-        pub const fn set_op(&mut self, n: usize, val: bool) {
-            assert!(n < 8usize);
-            let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_op0(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Option bit 1. Redundancy disable (0 enabled, 1 disabled)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op1(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 1. Redundancy disable (0 enabled, 1 disabled)."]
+        #[inline(always)]
+        pub const fn set_op1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Option bit 2. Redundancy bit selection (0 on bit 5, 1 on bit 3)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op2(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 2. Redundancy bit selection (0 on bit 5, 1 on bit 3)."]
+        #[inline(always)]
+        pub const fn set_op2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "Option bit 3. Internal reference buffer enable."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op3(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 3. Internal reference buffer enable."]
+        #[inline(always)]
+        pub const fn set_op3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Option bit 4. adc_ext_trg8 selection (0 tim3_oc4, 1 tim4_oc4). Affects both ADC1 and ADC2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op4(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 4. adc_ext_trg8 selection (0 tim3_oc4, 1 tim4_oc4). Affects both ADC1 and ADC2."]
+        #[inline(always)]
+        pub const fn set_op4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Option bit 5. adc_ext_trg9 selection (0 tim3_trgo, 1 tim4_trgo). Affects both ADC1 and ADC2; ADC3 has independent control."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op5(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 5. adc_ext_trg9 selection (0 tim3_trgo, 1 tim4_trgo). Affects both ADC1 and ADC2; ADC3 has independent control."]
+        #[inline(always)]
+        pub const fn set_op5(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "Option bit 6. adc_jext_trg9 selection (0 tim3_trgo, 1 tim4_trgo). Affects both ADC1 and ADC2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op6(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 6. adc_jext_trg9 selection (0 tim3_trgo, 1 tim4_trgo). Affects both ADC1 and ADC2."]
+        #[inline(always)]
+        pub const fn set_op6(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
+        #[doc = "Option bit 7. adc_jext_trg9 selection (0 tim8_oc4, 1 tim4_trgo)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn op7(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Option bit 7. adc_jext_trg9 selection (0 tim8_oc4, 1 tim4_trgo)."]
+        #[inline(always)]
+        pub const fn set_op7(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
     }
     impl Default for Or {
@@ -2165,14 +2245,14 @@ pub mod regs {
     impl core::fmt::Debug for Or {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Or")
-                .field("op[0]", &self.op(0usize))
-                .field("op[1]", &self.op(1usize))
-                .field("op[2]", &self.op(2usize))
-                .field("op[3]", &self.op(3usize))
-                .field("op[4]", &self.op(4usize))
-                .field("op[5]", &self.op(5usize))
-                .field("op[6]", &self.op(6usize))
-                .field("op[7]", &self.op(7usize))
+                .field("op0", &self.op0())
+                .field("op1", &self.op1())
+                .field("op2", &self.op2())
+                .field("op3", &self.op3())
+                .field("op4", &self.op4())
+                .field("op5", &self.op5())
+                .field("op6", &self.op6())
+                .field("op7", &self.op7())
                 .finish()
         }
     }
@@ -2181,15 +2261,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Or {{ op[0]: {=bool:?}, op[1]: {=bool:?}, op[2]: {=bool:?}, op[3]: {=bool:?}, op[4]: {=bool:?}, op[5]: {=bool:?}, op[6]: {=bool:?}, op[7]: {=bool:?} }}",
-                self.op(0usize),
-                self.op(1usize),
-                self.op(2usize),
-                self.op(3usize),
-                self.op(4usize),
-                self.op(5usize),
-                self.op(6usize),
-                self.op(7usize)
+                "Or {{ op0: {=bool:?}, op1: {=bool:?}, op2: {=bool:?}, op3: {=bool:?}, op4: {=bool:?}, op5: {=bool:?}, op6: {=bool:?}, op7: {=bool:?} }}",
+                self.op0(),
+                self.op1(),
+                self.op2(),
+                self.op3(),
+                self.op4(),
+                self.op5(),
+                self.op6(),
+                self.op7()
             )
         }
     }

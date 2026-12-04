@@ -26,27 +26,27 @@ impl Flash {
     }
     #[doc = "key register"]
     #[inline(always)]
-    pub const fn nskeyr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn nskeyr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "secure key register"]
     #[inline(always)]
-    pub const fn seckeyr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn seckeyr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "option key register"]
     #[inline(always)]
-    pub const fn optkeyr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn optkeyr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "Flash Bank 1 power-down key register"]
     #[inline(always)]
-    pub const fn pdkey1r(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn pdkey1r(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "Flash Bank 2 power-down key register"]
     #[inline(always)]
-    pub const fn pdkey2r(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn pdkey2r(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
     #[doc = "status register"]
@@ -149,35 +149,27 @@ impl Flash {
     pub const fn wrp2br(self) -> crate::common::Reg<regs::Wrp2br, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
     }
-    #[doc = "OEM1 key register 1"]
+    #[doc = "OEM1 key register (OEM1KEY\\[63:0\\], 32 bits per register). Not available on STM32WBA2x, which has 128-bit OEM keys at 0x110/0x120 (not modeled)"]
     #[inline(always)]
-    pub const fn oem1keyr1(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
+    pub const fn oem1keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::W> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize + n * 4usize) as _) }
     }
-    #[doc = "OEM1 key register 2"]
+    #[doc = "OEM2 key register (OEM2KEY\\[63:0\\], 32 bits per register). Not available on STM32WBA2x, which has 128-bit OEM keys at 0x110/0x120 (not modeled)"]
     #[inline(always)]
-    pub const fn oem1keyr2(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
+    pub const fn oem2keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::W> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x78usize + n * 4usize) as _) }
     }
-    #[doc = "OEM2 key register 1"]
+    #[doc = "Flash bank 1 secure block based register"]
     #[inline(always)]
-    pub const fn oem2keyr1(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x78usize) as _) }
-    }
-    #[doc = "OEM2 key register 2"]
-    #[inline(always)]
-    pub const fn oem2keyr2(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x7cusize) as _) }
-    }
-    #[doc = "Flash bank 1 secure block based register 1"]
-    #[inline(always)]
-    pub const fn secbb1r(self, n: usize) -> crate::common::Reg<regs::Bbr, crate::common::RW> {
+    pub const fn secbb1r(self, n: usize) -> crate::common::Reg<regs::Secbbr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 4usize) as _) }
     }
-    #[doc = "Flash bank 2 secure block based register 1"]
+    #[doc = "Flash bank 2 secure block based register"]
     #[inline(always)]
-    pub const fn secbb2r(self, n: usize) -> crate::common::Reg<regs::Bbr, crate::common::RW> {
+    pub const fn secbb2r(self, n: usize) -> crate::common::Reg<regs::Secbbr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa0usize + n * 4usize) as _) }
     }
@@ -191,17 +183,27 @@ impl Flash {
     pub const fn privcfgr(self) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc4usize) as _) }
     }
-    #[doc = "Flash bank 1 privilege block based register 1"]
+    #[doc = "Secure HDP extension register (only on STM32WBA2x)"]
     #[inline(always)]
-    pub const fn privbb1r(self, n: usize) -> crate::common::Reg<regs::Bbr, crate::common::RW> {
+    pub const fn sechdpextr(self) -> crate::common::Reg<regs::Sechdpextr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc8usize) as _) }
+    }
+    #[doc = "Flash bank 1 privilege block based register"]
+    #[inline(always)]
+    pub const fn privbb1r(self, n: usize) -> crate::common::Reg<regs::Privbbr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xd0usize + n * 4usize) as _) }
     }
-    #[doc = "Flash bank 2 privilege block based register 1"]
+    #[doc = "Flash bank 2 privilege block based register"]
     #[inline(always)]
-    pub const fn privbb2r(self, n: usize) -> crate::common::Reg<regs::Bbr, crate::common::RW> {
+    pub const fn privbb2r(self, n: usize) -> crate::common::Reg<regs::Privbbr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf0usize + n * 4usize) as _) }
+    }
+    #[doc = "OEM key status register (only on STM32WBA2x)"]
+    #[inline(always)]
+    pub const fn oemkeysr(self) -> crate::common::Reg<regs::Oemkeysr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0130usize) as _) }
     }
 }
 pub mod regs {
@@ -314,112 +316,6 @@ pub mod regs {
                 self.pdreq1(),
                 self.pdreq2(),
                 self.sleep_pd()
-            )
-        }
-    }
-    #[doc = "block based register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Bbr(pub u32);
-    impl Bbr {
-        #[must_use]
-        #[inline(always)]
-        pub const fn block(&self, n: usize) -> bool {
-            assert!(n < 32usize);
-            let offs = 0usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[inline(always)]
-        pub const fn set_block(&mut self, n: usize, val: bool) {
-            assert!(n < 32usize);
-            let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for Bbr {
-        #[inline(always)]
-        fn default() -> Bbr {
-            Bbr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Bbr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Bbr")
-                .field("block[0]", &self.block(0usize))
-                .field("block[1]", &self.block(1usize))
-                .field("block[2]", &self.block(2usize))
-                .field("block[3]", &self.block(3usize))
-                .field("block[4]", &self.block(4usize))
-                .field("block[5]", &self.block(5usize))
-                .field("block[6]", &self.block(6usize))
-                .field("block[7]", &self.block(7usize))
-                .field("block[8]", &self.block(8usize))
-                .field("block[9]", &self.block(9usize))
-                .field("block[10]", &self.block(10usize))
-                .field("block[11]", &self.block(11usize))
-                .field("block[12]", &self.block(12usize))
-                .field("block[13]", &self.block(13usize))
-                .field("block[14]", &self.block(14usize))
-                .field("block[15]", &self.block(15usize))
-                .field("block[16]", &self.block(16usize))
-                .field("block[17]", &self.block(17usize))
-                .field("block[18]", &self.block(18usize))
-                .field("block[19]", &self.block(19usize))
-                .field("block[20]", &self.block(20usize))
-                .field("block[21]", &self.block(21usize))
-                .field("block[22]", &self.block(22usize))
-                .field("block[23]", &self.block(23usize))
-                .field("block[24]", &self.block(24usize))
-                .field("block[25]", &self.block(25usize))
-                .field("block[26]", &self.block(26usize))
-                .field("block[27]", &self.block(27usize))
-                .field("block[28]", &self.block(28usize))
-                .field("block[29]", &self.block(29usize))
-                .field("block[30]", &self.block(30usize))
-                .field("block[31]", &self.block(31usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Bbr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Bbr {{ block[0]: {=bool:?}, block[1]: {=bool:?}, block[2]: {=bool:?}, block[3]: {=bool:?}, block[4]: {=bool:?}, block[5]: {=bool:?}, block[6]: {=bool:?}, block[7]: {=bool:?}, block[8]: {=bool:?}, block[9]: {=bool:?}, block[10]: {=bool:?}, block[11]: {=bool:?}, block[12]: {=bool:?}, block[13]: {=bool:?}, block[14]: {=bool:?}, block[15]: {=bool:?}, block[16]: {=bool:?}, block[17]: {=bool:?}, block[18]: {=bool:?}, block[19]: {=bool:?}, block[20]: {=bool:?}, block[21]: {=bool:?}, block[22]: {=bool:?}, block[23]: {=bool:?}, block[24]: {=bool:?}, block[25]: {=bool:?}, block[26]: {=bool:?}, block[27]: {=bool:?}, block[28]: {=bool:?}, block[29]: {=bool:?}, block[30]: {=bool:?}, block[31]: {=bool:?} }}",
-                self.block(0usize),
-                self.block(1usize),
-                self.block(2usize),
-                self.block(3usize),
-                self.block(4usize),
-                self.block(5usize),
-                self.block(6usize),
-                self.block(7usize),
-                self.block(8usize),
-                self.block(9usize),
-                self.block(10usize),
-                self.block(11usize),
-                self.block(12usize),
-                self.block(13usize),
-                self.block(14usize),
-                self.block(15usize),
-                self.block(16usize),
-                self.block(17usize),
-                self.block(18usize),
-                self.block(19usize),
-                self.block(20usize),
-                self.block(21usize),
-                self.block(22usize),
-                self.block(23usize),
-                self.block(24usize),
-                self.block(25usize),
-                self.block(26usize),
-                self.block(27usize),
-                self.block(28usize),
-                self.block(29usize),
-                self.block(30usize),
-                self.block(31usize)
             )
         }
     }
@@ -668,13 +564,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn pnb(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0xff;
+            let val = (self.0 >> 3usize) & 0x7f;
             val as u8
         }
         #[doc = "Non-secure page number selection These bits select the page to erase. ..."]
         #[inline(always)]
         pub const fn set_pnb(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 3usize)) | (((val as u32) & 0xff) << 3usize);
+            self.0 = (self.0 & !(0x7f << 3usize)) | (((val as u32) & 0x7f) << 3usize);
         }
         #[doc = "Non-secure bank selection for page erase"]
         #[must_use]
@@ -852,29 +748,49 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Nscr2(pub u32);
     impl Nscr2 {
-        #[doc = "Program suspend request"]
+        #[doc = "Program suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ps(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ps(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 16usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Program suspend request"]
+        #[doc = "Program suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[inline(always)]
-        pub const fn set_ps(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_ps(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 16usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Erase suspend request"]
+        #[doc = "Erase suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[must_use]
         #[inline(always)]
-        pub const fn es(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn es(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 16usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Erase suspend request"]
+        #[doc = "Erase suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[inline(always)]
-        pub const fn set_es(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_es(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 16usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Flash operation abort (only on STM32WBA2x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn opa(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Flash operation abort (only on STM32WBA2x)"]
+        #[inline(always)]
+        pub const fn set_opa(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
     }
     impl Default for Nscr2 {
@@ -887,15 +803,26 @@ pub mod regs {
     impl core::fmt::Debug for Nscr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Nscr2")
-                .field("ps", &self.ps())
-                .field("es", &self.es())
+                .field("ps[0]", &self.ps(0usize))
+                .field("ps[1]", &self.ps(1usize))
+                .field("es[0]", &self.es(0usize))
+                .field("es[1]", &self.es(1usize))
+                .field("opa", &self.opa())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Nscr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Nscr2 {{ ps: {=bool:?}, es: {=bool:?} }}", self.ps(), self.es())
+            defmt::write!(
+                f,
+                "Nscr2 {{ ps[0]: {=bool:?}, ps[1]: {=bool:?}, es[0]: {=bool:?}, es[1]: {=bool:?}, opa: {=bool:?} }}",
+                self.ps(0usize),
+                self.ps(1usize),
+                self.es(0usize),
+                self.es(1usize),
+                self.opa()
+            )
         }
     }
     #[doc = "FLASH non-secure status register"]
@@ -1071,6 +998,18 @@ pub mod regs {
         pub const fn set_pd2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
+        #[doc = "Nonsecure flash operation aborted (only on STM32WBA2x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn opbrk(&self) -> bool {
+            let val = (self.0 >> 26usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Nonsecure flash operation aborted (only on STM32WBA2x)"]
+        #[inline(always)]
+        pub const fn set_opbrk(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        }
     }
     impl Default for Nssr {
         #[inline(always)]
@@ -1096,6 +1035,7 @@ pub mod regs {
                 .field("oem2lock", &self.oem2lock())
                 .field("pd1", &self.pd1())
                 .field("pd2", &self.pd2())
+                .field("opbrk", &self.opbrk())
                 .finish()
         }
     }
@@ -1104,7 +1044,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Nssr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, optwerr: {=bool:?}, bsy: {=bool:?}, wdw: {=bool:?}, oem1lock: {=bool:?}, oem2lock: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?} }}",
+                "Nssr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, optwerr: {=bool:?}, bsy: {=bool:?}, wdw: {=bool:?}, oem1lock: {=bool:?}, oem2lock: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, opbrk: {=bool:?} }}",
                 self.eop(),
                 self.operr(),
                 self.progerr(),
@@ -1118,7 +1058,64 @@ pub mod regs {
                 self.oem1lock(),
                 self.oem2lock(),
                 self.pd1(),
-                self.pd2()
+                self.pd2(),
+                self.opbrk()
+            )
+        }
+    }
+    #[doc = "OEM key status register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Oemkeysr(pub u32);
+    impl Oemkeysr {
+        #[doc = "OEM1 key CRC value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn oem1keycrc(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0xff;
+            val as u8
+        }
+        #[doc = "OEM1 key CRC value"]
+        #[inline(always)]
+        pub const fn set_oem1keycrc(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        }
+        #[doc = "OEM2 key CRC value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn oem2keycrc(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0xff;
+            val as u8
+        }
+        #[doc = "OEM2 key CRC value"]
+        #[inline(always)]
+        pub const fn set_oem2keycrc(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
+        }
+    }
+    impl Default for Oemkeysr {
+        #[inline(always)]
+        fn default() -> Oemkeysr {
+            Oemkeysr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Oemkeysr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Oemkeysr")
+                .field("oem1keycrc", &self.oem1keycrc())
+                .field("oem2keycrc", &self.oem2keycrc())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Oemkeysr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Oemkeysr {{ oem1keycrc: {=u8:?}, oem2keycrc: {=u8:?} }}",
+                self.oem1keycrc(),
+                self.oem2keycrc()
             )
         }
     }
@@ -1163,6 +1160,18 @@ pub mod regs {
         pub const fn set_sysf_op(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
+        #[doc = "Elapsed erase time or burst programmed double-words before interruption (only on STM32WBA2x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn et_op(&self) -> u8 {
+            let val = (self.0 >> 23usize) & 0x3f;
+            val as u8
+        }
+        #[doc = "Elapsed erase time or burst programmed double-words before interruption (only on STM32WBA2x)"]
+        #[inline(always)]
+        pub const fn set_et_op(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 23usize)) | (((val as u32) & 0x3f) << 23usize);
+        }
         #[doc = "memory operation code This field indicates which memory operation has been interrupted by a system reset:"]
         #[must_use]
         #[inline(always)]
@@ -1189,6 +1198,7 @@ pub mod regs {
                 .field("addr_op", &self.addr_op())
                 .field("bk_op", &self.bk_op())
                 .field("sysf_op", &self.sysf_op())
+                .field("et_op", &self.et_op())
                 .field("code_op", &self.code_op())
                 .finish()
         }
@@ -1198,10 +1208,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Opsr {{ addr_op: {=u32:?}, bk_op: {=bool:?}, sysf_op: {=bool:?}, code_op: {:?} }}",
+                "Opsr {{ addr_op: {=u32:?}, bk_op: {=bool:?}, sysf_op: {=bool:?}, et_op: {=u8:?}, code_op: {:?} }}",
                 self.addr_op(),
                 self.bk_op(),
                 self.sysf_op(),
+                self.et_op(),
                 self.code_op()
             )
         }
@@ -1259,18 +1270,6 @@ pub mod regs {
         pub const fn set_n_rst_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Reset generation in Shutdown mode"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn n_rst_shdw(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Reset generation in Shutdown mode"]
-        #[inline(always)]
-        pub const fn set_n_rst_shdw(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
         #[doc = "SRAM1 erase upon system reset"]
         #[must_use]
         #[inline(always)]
@@ -1319,14 +1318,14 @@ pub mod regs {
         pub const fn set_iwdg_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Window watchdog selection"]
+        #[doc = "Window watchdog selection (not available on STM32WBA2x)"]
         #[must_use]
         #[inline(always)]
         pub const fn wwdg_sw(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "Window watchdog selection"]
+        #[doc = "Window watchdog selection (not available on STM32WBA2x)"]
         #[inline(always)]
         pub const fn set_wwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
@@ -1343,14 +1342,14 @@ pub mod regs {
         pub const fn set_swap_bank(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Dual-bank on 1-Mbyte and 512-Kbyte Flash memory devices"]
+        #[doc = "Dual-bank on 1-Mbyte flash memory (only on STM32WBA6x)"]
         #[must_use]
         #[inline(always)]
         pub const fn dualbank(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "Dual-bank on 1-Mbyte and 512-Kbyte Flash memory devices"]
+        #[doc = "Dual-bank on 1-Mbyte flash memory (only on STM32WBA6x)"]
         #[inline(always)]
         pub const fn set_dualbank(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
@@ -1454,7 +1453,6 @@ pub mod regs {
                 .field("bor_lev", &self.bor_lev())
                 .field("n_rst_stop", &self.n_rst_stop())
                 .field("n_rst_stdby", &self.n_rst_stdby())
-                .field("n_rst_shdw", &self.n_rst_shdw())
                 .field("sram1_rst", &self.sram1_rst())
                 .field("iwdg_sw", &self.iwdg_sw())
                 .field("iwdg_stop", &self.iwdg_stop())
@@ -1477,12 +1475,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optr {{ rdp: {:?}, bor_lev: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, n_rst_shdw: {=bool:?}, sram1_rst: {=bool:?}, iwdg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, swap_bank: {=bool:?}, dualbank: {=bool:?}, sram2_pe: {=bool:?}, sram2_rst: {=bool:?}, n_swboot0: {=bool:?}, n_boot0: {=bool:?}, io_vdd_hslv: {=bool:?}, io_vddio2_hslv: {=bool:?}, tzen: {=bool:?} }}",
+                "Optr {{ rdp: {:?}, bor_lev: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, sram1_rst: {=bool:?}, iwdg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, swap_bank: {=bool:?}, dualbank: {=bool:?}, sram2_pe: {=bool:?}, sram2_rst: {=bool:?}, n_swboot0: {=bool:?}, n_boot0: {=bool:?}, io_vdd_hslv: {=bool:?}, io_vddio2_hslv: {=bool:?}, tzen: {=bool:?} }}",
                 self.rdp(),
                 self.bor_lev(),
                 self.n_rst_stop(),
                 self.n_rst_stdby(),
-                self.n_rst_shdw(),
                 self.sram1_rst(),
                 self.iwdg_sw(),
                 self.iwdg_stop(),
@@ -1497,6 +1494,114 @@ pub mod regs {
                 self.io_vdd_hslv(),
                 self.io_vddio2_hslv(),
                 self.tzen()
+            )
+        }
+    }
+    #[doc = "Flash privilege block based register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Privbbr(pub u32);
+    impl Privbbr {
+        #[doc = "Page privileged/unprivileged attribution"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn priv_(&self, n: usize) -> bool {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Page privileged/unprivileged attribution"]
+        #[inline(always)]
+        pub const fn set_priv_(&mut self, n: usize, val: bool) {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Privbbr {
+        #[inline(always)]
+        fn default() -> Privbbr {
+            Privbbr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Privbbr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Privbbr")
+                .field("priv_[0]", &self.priv_(0usize))
+                .field("priv_[1]", &self.priv_(1usize))
+                .field("priv_[2]", &self.priv_(2usize))
+                .field("priv_[3]", &self.priv_(3usize))
+                .field("priv_[4]", &self.priv_(4usize))
+                .field("priv_[5]", &self.priv_(5usize))
+                .field("priv_[6]", &self.priv_(6usize))
+                .field("priv_[7]", &self.priv_(7usize))
+                .field("priv_[8]", &self.priv_(8usize))
+                .field("priv_[9]", &self.priv_(9usize))
+                .field("priv_[10]", &self.priv_(10usize))
+                .field("priv_[11]", &self.priv_(11usize))
+                .field("priv_[12]", &self.priv_(12usize))
+                .field("priv_[13]", &self.priv_(13usize))
+                .field("priv_[14]", &self.priv_(14usize))
+                .field("priv_[15]", &self.priv_(15usize))
+                .field("priv_[16]", &self.priv_(16usize))
+                .field("priv_[17]", &self.priv_(17usize))
+                .field("priv_[18]", &self.priv_(18usize))
+                .field("priv_[19]", &self.priv_(19usize))
+                .field("priv_[20]", &self.priv_(20usize))
+                .field("priv_[21]", &self.priv_(21usize))
+                .field("priv_[22]", &self.priv_(22usize))
+                .field("priv_[23]", &self.priv_(23usize))
+                .field("priv_[24]", &self.priv_(24usize))
+                .field("priv_[25]", &self.priv_(25usize))
+                .field("priv_[26]", &self.priv_(26usize))
+                .field("priv_[27]", &self.priv_(27usize))
+                .field("priv_[28]", &self.priv_(28usize))
+                .field("priv_[29]", &self.priv_(29usize))
+                .field("priv_[30]", &self.priv_(30usize))
+                .field("priv_[31]", &self.priv_(31usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Privbbr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Privbbr {{ priv_[0]: {=bool:?}, priv_[1]: {=bool:?}, priv_[2]: {=bool:?}, priv_[3]: {=bool:?}, priv_[4]: {=bool:?}, priv_[5]: {=bool:?}, priv_[6]: {=bool:?}, priv_[7]: {=bool:?}, priv_[8]: {=bool:?}, priv_[9]: {=bool:?}, priv_[10]: {=bool:?}, priv_[11]: {=bool:?}, priv_[12]: {=bool:?}, priv_[13]: {=bool:?}, priv_[14]: {=bool:?}, priv_[15]: {=bool:?}, priv_[16]: {=bool:?}, priv_[17]: {=bool:?}, priv_[18]: {=bool:?}, priv_[19]: {=bool:?}, priv_[20]: {=bool:?}, priv_[21]: {=bool:?}, priv_[22]: {=bool:?}, priv_[23]: {=bool:?}, priv_[24]: {=bool:?}, priv_[25]: {=bool:?}, priv_[26]: {=bool:?}, priv_[27]: {=bool:?}, priv_[28]: {=bool:?}, priv_[29]: {=bool:?}, priv_[30]: {=bool:?}, priv_[31]: {=bool:?} }}",
+                self.priv_(0usize),
+                self.priv_(1usize),
+                self.priv_(2usize),
+                self.priv_(3usize),
+                self.priv_(4usize),
+                self.priv_(5usize),
+                self.priv_(6usize),
+                self.priv_(7usize),
+                self.priv_(8usize),
+                self.priv_(9usize),
+                self.priv_(10usize),
+                self.priv_(11usize),
+                self.priv_(12usize),
+                self.priv_(13usize),
+                self.priv_(14usize),
+                self.priv_(15usize),
+                self.priv_(16usize),
+                self.priv_(17usize),
+                self.priv_(18usize),
+                self.priv_(19usize),
+                self.priv_(20usize),
+                self.priv_(21usize),
+                self.priv_(22usize),
+                self.priv_(23usize),
+                self.priv_(24usize),
+                self.priv_(25usize),
+                self.priv_(26usize),
+                self.priv_(27usize),
+                self.priv_(28usize),
+                self.priv_(29usize),
+                self.priv_(30usize),
+                self.priv_(31usize)
             )
         }
     }
@@ -1553,6 +1658,114 @@ pub mod regs {
                 "Privcfgr {{ spriv: {=bool:?}, nspriv: {=bool:?} }}",
                 self.spriv(),
                 self.nspriv()
+            )
+        }
+    }
+    #[doc = "Flash secure block based register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Secbbr(pub u32);
+    impl Secbbr {
+        #[doc = "Page secure/nonsecure attribution"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sec(&self, n: usize) -> bool {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Page secure/nonsecure attribution"]
+        #[inline(always)]
+        pub const fn set_sec(&mut self, n: usize, val: bool) {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Secbbr {
+        #[inline(always)]
+        fn default() -> Secbbr {
+            Secbbr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Secbbr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Secbbr")
+                .field("sec[0]", &self.sec(0usize))
+                .field("sec[1]", &self.sec(1usize))
+                .field("sec[2]", &self.sec(2usize))
+                .field("sec[3]", &self.sec(3usize))
+                .field("sec[4]", &self.sec(4usize))
+                .field("sec[5]", &self.sec(5usize))
+                .field("sec[6]", &self.sec(6usize))
+                .field("sec[7]", &self.sec(7usize))
+                .field("sec[8]", &self.sec(8usize))
+                .field("sec[9]", &self.sec(9usize))
+                .field("sec[10]", &self.sec(10usize))
+                .field("sec[11]", &self.sec(11usize))
+                .field("sec[12]", &self.sec(12usize))
+                .field("sec[13]", &self.sec(13usize))
+                .field("sec[14]", &self.sec(14usize))
+                .field("sec[15]", &self.sec(15usize))
+                .field("sec[16]", &self.sec(16usize))
+                .field("sec[17]", &self.sec(17usize))
+                .field("sec[18]", &self.sec(18usize))
+                .field("sec[19]", &self.sec(19usize))
+                .field("sec[20]", &self.sec(20usize))
+                .field("sec[21]", &self.sec(21usize))
+                .field("sec[22]", &self.sec(22usize))
+                .field("sec[23]", &self.sec(23usize))
+                .field("sec[24]", &self.sec(24usize))
+                .field("sec[25]", &self.sec(25usize))
+                .field("sec[26]", &self.sec(26usize))
+                .field("sec[27]", &self.sec(27usize))
+                .field("sec[28]", &self.sec(28usize))
+                .field("sec[29]", &self.sec(29usize))
+                .field("sec[30]", &self.sec(30usize))
+                .field("sec[31]", &self.sec(31usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Secbbr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Secbbr {{ sec[0]: {=bool:?}, sec[1]: {=bool:?}, sec[2]: {=bool:?}, sec[3]: {=bool:?}, sec[4]: {=bool:?}, sec[5]: {=bool:?}, sec[6]: {=bool:?}, sec[7]: {=bool:?}, sec[8]: {=bool:?}, sec[9]: {=bool:?}, sec[10]: {=bool:?}, sec[11]: {=bool:?}, sec[12]: {=bool:?}, sec[13]: {=bool:?}, sec[14]: {=bool:?}, sec[15]: {=bool:?}, sec[16]: {=bool:?}, sec[17]: {=bool:?}, sec[18]: {=bool:?}, sec[19]: {=bool:?}, sec[20]: {=bool:?}, sec[21]: {=bool:?}, sec[22]: {=bool:?}, sec[23]: {=bool:?}, sec[24]: {=bool:?}, sec[25]: {=bool:?}, sec[26]: {=bool:?}, sec[27]: {=bool:?}, sec[28]: {=bool:?}, sec[29]: {=bool:?}, sec[30]: {=bool:?}, sec[31]: {=bool:?} }}",
+                self.sec(0usize),
+                self.sec(1usize),
+                self.sec(2usize),
+                self.sec(3usize),
+                self.sec(4usize),
+                self.sec(5usize),
+                self.sec(6usize),
+                self.sec(7usize),
+                self.sec(8usize),
+                self.sec(9usize),
+                self.sec(10usize),
+                self.sec(11usize),
+                self.sec(12usize),
+                self.sec(13usize),
+                self.sec(14usize),
+                self.sec(15usize),
+                self.sec(16usize),
+                self.sec(17usize),
+                self.sec(18usize),
+                self.sec(19usize),
+                self.sec(20usize),
+                self.sec(21usize),
+                self.sec(22usize),
+                self.sec(23usize),
+                self.sec(24usize),
+                self.sec(25usize),
+                self.sec(26usize),
+                self.sec(27usize),
+                self.sec(28usize),
+                self.sec(29usize),
+                self.sec(30usize),
+                self.sec(31usize)
             )
         }
     }
@@ -1667,13 +1880,13 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         #[must_use]
         #[inline(always)]
         pub const fn pnb(&self) -> u8 {
-            let val = (self.0 >> 3usize) & 0xff;
+            let val = (self.0 >> 3usize) & 0x7f;
             val as u8
         }
         #[doc = "Secure page number selection These bits select the page to erase: ..."]
         #[inline(always)]
         pub const fn set_pnb(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 3usize)) | (((val as u32) & 0xff) << 3usize);
+            self.0 = (self.0 & !(0x7f << 3usize)) | (((val as u32) & 0x7f) << 3usize);
         }
         #[doc = "Secure bank selection for page erase"]
         #[must_use]
@@ -1747,18 +1960,6 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         pub const fn set_errie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "Secure PCROP read error interrupt enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rderrie(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Secure PCROP read error interrupt enable"]
-        #[inline(always)]
-        pub const fn set_rderrie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
         #[doc = "Flash memory security state invert This bit inverts the Flash memory security state."]
         #[must_use]
         #[inline(always)]
@@ -1804,7 +2005,6 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
                 .field("strt", &self.strt())
                 .field("eopie", &self.eopie())
                 .field("errie", &self.errie())
-                .field("rderrie", &self.rderrie())
                 .field("inv", &self.inv())
                 .field("lock", &self.lock())
                 .finish()
@@ -1815,7 +2015,7 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccr {{ pg: {=bool:?}, per: {=bool:?}, mer1: {=bool:?}, pnb: {=u8:?}, bker: {=bool:?}, bwr: {=bool:?}, mer2: {=bool:?}, strt: {=bool:?}, eopie: {=bool:?}, errie: {=bool:?}, rderrie: {=bool:?}, inv: {=bool:?}, lock: {=bool:?} }}",
+                "Seccr {{ pg: {=bool:?}, per: {=bool:?}, mer1: {=bool:?}, pnb: {=u8:?}, bker: {=bool:?}, bwr: {=bool:?}, mer2: {=bool:?}, strt: {=bool:?}, eopie: {=bool:?}, errie: {=bool:?}, inv: {=bool:?}, lock: {=bool:?} }}",
                 self.pg(),
                 self.per(),
                 self.mer1(),
@@ -1826,7 +2026,6 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
                 self.strt(),
                 self.eopie(),
                 self.errie(),
-                self.rderrie(),
                 self.inv(),
                 self.lock()
             )
@@ -1837,29 +2036,49 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccr2(pub u32);
     impl Seccr2 {
-        #[doc = "Program suspend request"]
+        #[doc = "Program suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ps(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ps(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 16usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Program suspend request"]
+        #[doc = "Program suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[inline(always)]
-        pub const fn set_ps(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_ps(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 0usize + n * 16usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Erase suspend request"]
+        #[doc = "Erase suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[must_use]
         #[inline(always)]
-        pub const fn es(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn es(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 16usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Erase suspend request"]
+        #[doc = "Erase suspend request (index 1: bank 2, only on STM32WBA6x)"]
         #[inline(always)]
-        pub const fn set_es(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_es(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 1usize + n * 16usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Flash operation abort (only on STM32WBA2x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn opa(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Flash operation abort (only on STM32WBA2x)"]
+        #[inline(always)]
+        pub const fn set_opa(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
     }
     impl Default for Seccr2 {
@@ -1872,15 +2091,26 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
     impl core::fmt::Debug for Seccr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Seccr2")
-                .field("ps", &self.ps())
-                .field("es", &self.es())
+                .field("ps[0]", &self.ps(0usize))
+                .field("ps[1]", &self.ps(1usize))
+                .field("es[0]", &self.es(0usize))
+                .field("es[1]", &self.es(1usize))
+                .field("opa", &self.opa())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Seccr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Seccr2 {{ ps: {=bool:?}, es: {=bool:?} }}", self.ps(), self.es())
+            defmt::write!(
+                f,
+                "Seccr2 {{ ps[0]: {=bool:?}, ps[1]: {=bool:?}, es[0]: {=bool:?}, es[1]: {=bool:?}, opa: {=bool:?} }}",
+                self.ps(0usize),
+                self.ps(1usize),
+                self.es(0usize),
+                self.es(1usize),
+                self.opa()
+            )
         }
     }
     #[doc = "FLASH secure HDP control register"]
@@ -1888,29 +2118,43 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sechdpcr(pub u32);
     impl Sechdpcr {
-        #[doc = "HDP1 area access disable When set, this bit is only cleared by a system reset."]
+        #[doc = "HDP1 area access disable. When set, this bit is only cleared by a system reset. On STM32WBA2x this is HDP_ACCDIS\\[7:0\\]
+in bits 7:0 (0xA3: access granted), not modeled"]
         #[must_use]
         #[inline(always)]
         pub const fn hdp1_accdis(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "HDP1 area access disable When set, this bit is only cleared by a system reset."]
+        #[doc = "HDP1 area access disable. When set, this bit is only cleared by a system reset. On STM32WBA2x this is HDP_ACCDIS\\[7:0\\]
+in bits 7:0 (0xA3: access granted), not modeled"]
         #[inline(always)]
         pub const fn set_hdp1_accdis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "HDP2 area access disable When set, this bit is only cleared by a system reset."]
+        #[doc = "HDP2 area access disable (only on STM32WBA6x)"]
         #[must_use]
         #[inline(always)]
         pub const fn hdp2_accdis(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "HDP2 area access disable When set, this bit is only cleared by a system reset."]
+        #[doc = "HDP2 area access disable (only on STM32WBA6x)"]
         #[inline(always)]
         pub const fn set_hdp2_accdis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "HDP extension area access disable. 0xA3: access granted, 0x5C: access denied but HDP1_EXT can be incremented, others: access denied (only on STM32WBA2x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hdp1ext_accdis(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0xff;
+            val as u8
+        }
+        #[doc = "HDP extension area access disable. 0xA3: access granted, 0x5C: access denied but HDP1_EXT can be incremented, others: access denied (only on STM32WBA2x)"]
+        #[inline(always)]
+        pub const fn set_hdp1ext_accdis(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
         }
     }
     impl Default for Sechdpcr {
@@ -1925,6 +2169,7 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
             f.debug_struct("Sechdpcr")
                 .field("hdp1_accdis", &self.hdp1_accdis())
                 .field("hdp2_accdis", &self.hdp2_accdis())
+                .field("hdp1ext_accdis", &self.hdp1ext_accdis())
                 .finish()
         }
     }
@@ -1933,10 +2178,49 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sechdpcr {{ hdp1_accdis: {=bool:?}, hdp2_accdis: {=bool:?} }}",
+                "Sechdpcr {{ hdp1_accdis: {=bool:?}, hdp2_accdis: {=bool:?}, hdp1ext_accdis: {=u8:?} }}",
                 self.hdp1_accdis(),
-                self.hdp2_accdis()
+                self.hdp2_accdis(),
+                self.hdp1ext_accdis()
             )
+        }
+    }
+    #[doc = "Secure HDP extension register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Sechdpextr(pub u32);
+    impl Sechdpextr {
+        #[doc = "Number of secure HDP extension area pages"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hdp1_ext(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x7f;
+            val as u8
+        }
+        #[doc = "Number of secure HDP extension area pages"]
+        #[inline(always)]
+        pub const fn set_hdp1_ext(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+        }
+    }
+    impl Default for Sechdpextr {
+        #[inline(always)]
+        fn default() -> Sechdpextr {
+            Sechdpextr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Sechdpextr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Sechdpextr")
+                .field("hdp1_ext", &self.hdp1_ext())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Sechdpextr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Sechdpextr {{ hdp1_ext: {=u8:?} }}", self.hdp1_ext())
         }
     }
     #[doc = "FLASH secure status register"]
@@ -2052,6 +2336,18 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         pub const fn set_wdw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
+        #[doc = "Secure flash operation aborted (only on STM32WBA2x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn opbrk(&self) -> bool {
+            let val = (self.0 >> 26usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Secure flash operation aborted (only on STM32WBA2x)"]
+        #[inline(always)]
+        pub const fn set_opbrk(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        }
     }
     impl Default for Secsr {
         #[inline(always)]
@@ -2072,6 +2368,7 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
                 .field("pgserr", &self.pgserr())
                 .field("bsy", &self.bsy())
                 .field("wdw", &self.wdw())
+                .field("opbrk", &self.opbrk())
                 .finish()
         }
     }
@@ -2080,7 +2377,7 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Secsr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, bsy: {=bool:?}, wdw: {=bool:?} }}",
+                "Secsr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, bsy: {=bool:?}, wdw: {=bool:?}, opbrk: {=bool:?} }}",
                 self.eop(),
                 self.operr(),
                 self.progerr(),
@@ -2089,7 +2386,8 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
                 self.sizerr(),
                 self.pgserr(),
                 self.bsy(),
-                self.wdw()
+                self.wdw(),
+                self.opbrk()
             )
         }
     }
@@ -2166,14 +2464,16 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
         pub const fn set_hdp1_pend(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 16usize)) | (((val as u32) & 0x7f) << 16usize);
         }
-        #[doc = "Hide protection first area enable"]
+        #[doc = "Hide protection first area enable. On STM32WBA2x this is HDPEN\\[7:0\\]
+in bits 31:24 (0xB4: no HDP area), not modeled"]
         #[must_use]
         #[inline(always)]
         pub const fn hdp1en(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Hide protection first area enable"]
+        #[doc = "Hide protection first area enable. On STM32WBA2x this is HDPEN\\[7:0\\]
+in bits 31:24 (0xB4: no HDP area), not modeled"]
         #[inline(always)]
         pub const fn set_hdp1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -2210,14 +2510,14 @@ The SECBOOTADD0 option bytes are selected following the BOOT0 pin or NSWBOOT0 st
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Secwm2r1(pub u32);
     impl Secwm2r1 {
-        #[doc = "WRP area B start page This field contains the first page of the secure area in bank 2."]
+        #[doc = "Start page of bank 2 secure area"]
         #[must_use]
         #[inline(always)]
         pub const fn secwm2_pstrt(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x7f;
             val as u8
         }
-        #[doc = "WRP area B start page This field contains the first page of the secure area in bank 2."]
+        #[doc = "Start page of bank 2 secure area"]
         #[inline(always)]
         pub const fn set_secwm2_pstrt(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
@@ -2691,6 +2991,8 @@ pub mod vals {
         pub const Level0_5: Self = Self(0x55);
         #[doc = "Level 0 (readout protection not active)"]
         pub const Level0: Self = Self(0xaa);
+        #[doc = "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1"]
+        pub const Level1: Self = Self(0xbb);
         #[doc = "Level 2 (chip readout protection active)"]
         pub const Level2: Self = Self(0xcc);
     }
@@ -2708,6 +3010,7 @@ pub mod vals {
             match self.0 {
                 0x55 => f.write_str("Level0_5"),
                 0xaa => f.write_str("Level0"),
+                0xbb => f.write_str("Level1"),
                 0xcc => f.write_str("Level2"),
                 other => core::write!(f, "0x{:02X}", other),
             }
@@ -2719,6 +3022,7 @@ pub mod vals {
             match self.0 {
                 0x55 => defmt::write!(f, "Level0_5"),
                 0xaa => defmt::write!(f, "Level0"),
+                0xbb => defmt::write!(f, "Level1"),
                 0xcc => defmt::write!(f, "Level2"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }

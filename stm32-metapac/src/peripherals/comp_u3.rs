@@ -26,139 +26,139 @@ impl Comp {
     }
 }
 pub mod regs {
-    #[doc = "control and status register."]
+    #[doc = "Comparator control and status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Csr(pub u32);
     impl Csr {
-        #[doc = "Enable"]
+        #[doc = "Comparator enable."]
         #[must_use]
         #[inline(always)]
         pub const fn en(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable"]
+        #[doc = "Comparator enable."]
         #[inline(always)]
         pub const fn set_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Input minus selection bits."]
+        #[doc = "Comparator signal selector for inverting input INM."]
         #[must_use]
         #[inline(always)]
         pub const fn inmsel(&self) -> super::vals::Inm {
             let val = (self.0 >> 4usize) & 0x0f;
             super::vals::Inm::from_bits(val as u8)
         }
-        #[doc = "Input minus selection bits."]
+        #[doc = "Comparator signal selector for inverting input INM."]
         #[inline(always)]
         pub const fn set_inmsel(&mut self, val: super::vals::Inm) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val.to_bits() as u32) & 0x0f) << 4usize);
         }
-        #[doc = "Input plus selection bits."]
+        #[doc = "Comparator signal selector for non-inverting input INP."]
         #[must_use]
         #[inline(always)]
         pub const fn inpsel(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x07;
+            let val = (self.0 >> 8usize) & 0x03;
             val as u8
         }
-        #[doc = "Input plus selection bits."]
+        #[doc = "Comparator signal selector for non-inverting input INP."]
         #[inline(always)]
         pub const fn set_inpsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
         }
-        #[doc = "Comparator noninverting input selector for window mode."]
+        #[doc = "Comparator non-inverting input selector for window mode."]
         #[must_use]
         #[inline(always)]
         pub const fn winmode(&self) -> super::vals::WindowMode {
             let val = (self.0 >> 11usize) & 0x01;
             super::vals::WindowMode::from_bits(val as u8)
         }
-        #[doc = "Comparator noninverting input selector for window mode."]
+        #[doc = "Comparator non-inverting input selector for window mode."]
         #[inline(always)]
         pub const fn set_winmode(&mut self, val: super::vals::WindowMode) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
         }
-        #[doc = "Comparator 1 output selector."]
+        #[doc = "Comparator output selector."]
         #[must_use]
         #[inline(always)]
         pub const fn winout(&self) -> super::vals::WindowOut {
             let val = (self.0 >> 14usize) & 0x01;
             super::vals::WindowOut::from_bits(val as u8)
         }
-        #[doc = "Comparator 1 output selector."]
+        #[doc = "Comparator output selector."]
         #[inline(always)]
         pub const fn set_winout(&mut self, val: super::vals::WindowOut) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
         }
-        #[doc = "Polarity selection bit."]
+        #[doc = "Comparator polarity selector."]
         #[must_use]
         #[inline(always)]
         pub const fn polarity(&self) -> super::vals::Polarity {
             let val = (self.0 >> 15usize) & 0x01;
             super::vals::Polarity::from_bits(val as u8)
         }
-        #[doc = "Polarity selection bit."]
+        #[doc = "Comparator polarity selector."]
         #[inline(always)]
         pub const fn set_polarity(&mut self, val: super::vals::Polarity) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
         }
-        #[doc = "Hysteresis selection bits."]
+        #[doc = "Comparator hysteresis selector."]
         #[must_use]
         #[inline(always)]
         pub const fn hyst(&self) -> super::vals::Hysteresis {
             let val = (self.0 >> 16usize) & 0x03;
             super::vals::Hysteresis::from_bits(val as u8)
         }
-        #[doc = "Hysteresis selection bits."]
+        #[doc = "Comparator hysteresis selector."]
         #[inline(always)]
         pub const fn set_hyst(&mut self, val: super::vals::Hysteresis) {
             self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
-        #[doc = "Power Mode."]
+        #[doc = "Comparator power mode selector."]
         #[must_use]
         #[inline(always)]
         pub const fn pwrmode(&self) -> super::vals::PowerMode {
             let val = (self.0 >> 18usize) & 0x03;
             super::vals::PowerMode::from_bits(val as u8)
         }
-        #[doc = "Power Mode."]
+        #[doc = "Comparator power mode selector."]
         #[inline(always)]
         pub const fn set_pwrmode(&mut self, val: super::vals::PowerMode) {
             self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
-        #[doc = "Blanking source selection bits."]
+        #[doc = "Comparator blanking source selector."]
         #[must_use]
         #[inline(always)]
         pub const fn blanksel(&self) -> super::vals::Blanking {
             let val = (self.0 >> 20usize) & 0x1f;
             super::vals::Blanking::from_bits(val as u8)
         }
-        #[doc = "Blanking source selection bits."]
+        #[doc = "Comparator blanking source selector."]
         #[inline(always)]
         pub const fn set_blanksel(&mut self, val: super::vals::Blanking) {
             self.0 = (self.0 & !(0x1f << 20usize)) | (((val.to_bits() as u32) & 0x1f) << 20usize);
         }
-        #[doc = "Output status bit."]
+        #[doc = "Comparator output status."]
         #[must_use]
         #[inline(always)]
         pub const fn value(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Output status bit."]
+        #[doc = "Comparator output status."]
         #[inline(always)]
         pub const fn set_value(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Register lock bit."]
+        #[doc = "CSR register lock (set only, cleared by system reset)."]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Register lock bit."]
+        #[doc = "CSR register lock (set only, cleared by system reset)."]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -217,12 +217,12 @@ pub mod vals {
     pub enum Blanking {
         #[doc = "No blanking."]
         NoBlanking = 0x0,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1: TIM1_OC5. COMP2: TIM3_OC4."]
         Blank1 = 0x01,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1: TIM2_OC3. COMP2: TIM8_OC5 (STM32U3B5/U3C5 only)."]
         Blank2 = 0x02,
         _RESERVED_3 = 0x03,
-        #[doc = "Check data sheet for blanking options"]
+        #[doc = "COMP1: TIM3_OC3. COMP2: TIM15_OC1."]
         Blank3 = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
@@ -279,9 +279,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Hysteresis {
+        #[doc = "No hysteresis."]
         None = 0x0,
+        #[doc = "Low hysteresis."]
         Low = 0x01,
+        #[doc = "Medium hysteresis."]
         Medium = 0x02,
+        #[doc = "High hysteresis."]
         High = 0x03,
     }
     impl Hysteresis {
@@ -311,21 +315,21 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Inm {
-        #[doc = "Inverting input set to 1/4 VRef"]
+        #[doc = "1/4 VREFINT."]
         QuarterVRef = 0x0,
-        #[doc = "Inverting input set to 1/2 VRef"]
+        #[doc = "1/2 VREFINT."]
         HalfVRef = 0x01,
-        #[doc = "Inverting input set to 3/4 VRef"]
+        #[doc = "3/4 VREFINT."]
         ThreeQuarterVRef = 0x02,
-        #[doc = "Inverting input set to VRef"]
+        #[doc = "VREFINT."]
         VRef = 0x03,
-        #[doc = "Inverting input set to DAC1 output"]
+        #[doc = "DAC channel 1."]
         Dac1 = 0x04,
-        #[doc = "Inverting input set to DAC2 output"]
+        #[doc = "DAC channel 2."]
         Dac2 = 0x05,
-        #[doc = "Inverting input set to IO1 (PB7)"]
+        #[doc = "COMPx_INM1 GPIO."]
         Inm1 = 0x06,
-        #[doc = "Inverting input set to IO2 (PB3)"]
+        #[doc = "COMPx_INM2 GPIO."]
         Inm2 = 0x07,
         _RESERVED_8 = 0x08,
         _RESERVED_9 = 0x09,
@@ -395,13 +399,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum PowerMode {
-        #[doc = "High speed / full power."]
+        #[doc = "High speed."]
         HighSpeed = 0x0,
         #[doc = "Intermediate speed and power."]
         IntermediateSpeed = 0x01,
-        #[doc = "Medium speed / medium power."]
+        #[doc = "Medium speed and power."]
         MediumSpeed = 0x02,
-        #[doc = "Very-low speed / ultra-low power."]
+        #[doc = "Ultra-low power."]
         UltraLow = 0x03,
     }
     impl PowerMode {
@@ -431,11 +435,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum WindowMode {
-        #[doc = "Signal selected with INPSEL\\[2:0\\]
-bitfield of this register."]
+        #[doc = "Signal selected with the INPSEL bitfield of this register."]
         ThisInpsel = 0x0,
-        #[doc = "Signal selected with INPSEL\\[2:0\\]
-bitfield of the other register (required for window mode)."]
+        #[doc = "INP signal of the other comparator of the pair (required for window mode)."]
         OtherInpsel = 0x01,
     }
     impl WindowMode {
@@ -465,10 +467,10 @@ bitfield of the other register (required for window mode)."]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum WindowOut {
-        #[doc = "Comparator 1 value."]
-        Comp1Value = 0x0,
-        #[doc = "Comparator 1 value XOR comparator 2 value (required for window mode)."]
-        Comp1ValueXorComp2Value = 0x01,
+        #[doc = "This comparator's VALUE."]
+        OwnValue = 0x0,
+        #[doc = "COMP1_VALUE XOR COMP2_VALUE (required for window mode)."]
+        XorValue = 0x01,
     }
     impl WindowOut {
         #[inline(always)]

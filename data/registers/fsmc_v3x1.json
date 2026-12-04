@@ -30,7 +30,7 @@
       },
       {
         "name": "PCR",
-        "description": "PC Card/NAND Flash control register",
+        "description": "NAND Flash control register",
         "byte_offset": 128,
         "fieldset": "PCR"
       },
@@ -265,7 +265,7 @@
       },
       {
         "name": "WFDIS",
-        "description": "Write FIFO disable",
+        "description": "Write FIFO disable (not available on STM32L47x/L48x)",
         "bit_offset": 21,
         "bit_size": 1
       }
@@ -396,7 +396,7 @@
     ]
   },
   "fieldset/PCR": {
-    "description": "PC Card/NAND Flash control register",
+    "description": "NAND Flash control register",
     "fields": [
       {
         "name": "PWAITEN",
@@ -649,11 +649,6 @@
         "name": "Bits16",
         "description": "Memory data bus width 16 bits",
         "value": 1
-      },
-      {
-        "name": "Bits32",
-        "description": "Memory data bus width 32 bits",
-        "value": 2
       }
     ]
   },

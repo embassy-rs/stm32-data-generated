@@ -84,18 +84,21 @@
         "name": "SVMSR",
         "description": "PWR supply voltage monitoring status register.",
         "byte_offset": 60,
+        "access": "Read",
         "fieldset": "SVMSR"
       },
       {
         "name": "WUSR",
         "description": "PWR wakeup status register.",
         "byte_offset": 68,
+        "access": "Read",
         "fieldset": "WUSR"
       },
       {
         "name": "WUSCR",
         "description": "PWR wakeup status clear register.",
         "byte_offset": 72,
+        "access": "Write",
         "fieldset": "WUSCR"
       },
       {
@@ -105,88 +108,24 @@
         "fieldset": "APCR"
       },
       {
-        "name": "PUCRA",
-        "description": "PWR port A pull-up control register.",
+        "name": "PUCR",
+        "description": "PWR port x pull-up control register (ports A..H). Port F only on STM32U3B5/3C5.",
+        "array": {
+          "len": 8,
+          "stride": 8
+        },
         "byte_offset": 80,
-        "fieldset": "PUCRA"
+        "fieldset": "PCR"
       },
       {
-        "name": "PDCRA",
-        "description": "PWR port A pull-down control register.",
+        "name": "PDCR",
+        "description": "PWR port x pull-down control register (ports A..H). Port F only on STM32U3B5/3C5.",
+        "array": {
+          "len": 8,
+          "stride": 8
+        },
         "byte_offset": 84,
-        "fieldset": "PDCRA"
-      },
-      {
-        "name": "PUCRB",
-        "description": "PWR port B pull-up control register.",
-        "byte_offset": 88,
-        "fieldset": "PUCRB"
-      },
-      {
-        "name": "PDCRB",
-        "description": "PWR port B pull-down control register.",
-        "byte_offset": 92,
-        "fieldset": "PDCRB"
-      },
-      {
-        "name": "PUCRC",
-        "description": "PWR port C pull-up control register.",
-        "byte_offset": 96,
-        "fieldset": "PUCRC"
-      },
-      {
-        "name": "PDCRC",
-        "description": "PWR port C pull-down control register.",
-        "byte_offset": 100,
-        "fieldset": "PDCRC"
-      },
-      {
-        "name": "PUCRD",
-        "description": "PWR port D pull-up control register.",
-        "byte_offset": 104,
-        "fieldset": "PUCRD"
-      },
-      {
-        "name": "PDCRD",
-        "description": "PWR port D pull-down control register.",
-        "byte_offset": 108,
-        "fieldset": "PDCRD"
-      },
-      {
-        "name": "PUCRE",
-        "description": "PWR port E pull-up control register.",
-        "byte_offset": 112,
-        "fieldset": "PUCRE"
-      },
-      {
-        "name": "PDCRE",
-        "description": "PWR port E pull-down control register.",
-        "byte_offset": 116,
-        "fieldset": "PDCRE"
-      },
-      {
-        "name": "PUCRG",
-        "description": "PWR port G pull-up control register.",
-        "byte_offset": 128,
-        "fieldset": "PUCRG"
-      },
-      {
-        "name": "PDCRG",
-        "description": "PWR port G pull-down control register.",
-        "byte_offset": 132,
-        "fieldset": "PDCRG"
-      },
-      {
-        "name": "PUCRH",
-        "description": "PWR port H pull-up control register.",
-        "byte_offset": 136,
-        "fieldset": "PUCRH"
-      },
-      {
-        "name": "PDCRH",
-        "description": "PWR port H pull-down control register.",
-        "byte_offset": 140,
-        "fieldset": "PDCRH"
+        "fieldset": "PCR"
       },
       {
         "name": "I3CPUCR1",
@@ -218,13 +157,13 @@
     "fields": [
       {
         "name": "VBE",
-        "description": "None 0: VBAT battery charging disabled 1: VBAT battery charging enabled.",
+        "description": "VBAT charging enable. 0: VBAT battery charging disabled 1: VBAT battery charging enabled.",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "VBRS",
-        "description": "None 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor.",
+        "description": "VBAT charging resistor selection. 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor.",
         "bit_offset": 1,
         "bit_size": 1,
         "enum": "VBRS"
@@ -278,6 +217,20 @@
         "bit_offset": 9,
         "bit_size": 1,
         "enum": "SRAMPD"
+      },
+      {
+        "name": "SRAM3PD",
+        "description": "SRAM3 power down. 0: SRAM3 powered on 1: SRAM3 powered off. Only available on STM32U3B5/3C5.",
+        "bit_offset": 10,
+        "bit_size": 1,
+        "enum": "SRAMPD"
+      },
+      {
+        "name": "SRAM4PD",
+        "description": "SRAM4 power down. 0: SRAM4 powered on 1: SRAM4 powered off. Only available on STM32U3B5/3C5.",
+        "bit_offset": 11,
+        "bit_size": 1,
+        "enum": "SRAMPD"
       }
     ]
   },
@@ -285,92 +238,72 @@
     "description": "PWR control register 2.",
     "fields": [
       {
-        "name": "SRAM1PDS1",
-        "description": "None 0: SRAM1 page 1 content retained in Stop modes 1: SRAM1 page 1 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
+        "name": "SRAM1PDS",
+        "description": "SRAM1 page x power-down in Stop 1, Stop 2, and Stop 3 modes. Pages 1 to 2 are 16 Kbytes, pages 3 to 7 are 32 Kbytes. Pages 6 and 7 are not available on STM32U356/366.",
         "bit_offset": 0,
         "bit_size": 1,
+        "array": {
+          "len": 7,
+          "stride": 1
+        },
         "enum": "PDS"
       },
       {
-        "name": "SRAM1PDS2",
-        "description": "None 0: SRAM1 page 2 content retained in Stop modes 1: SRAM1 page 2 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-        "bit_offset": 1,
+        "name": "SRAM3PDS",
+        "description": "SRAM3 page x (64 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5.",
+        "bit_offset": 8,
         "bit_size": 1,
-        "enum": "PDS"
-      },
-      {
-        "name": "SRAM1PDS3",
-        "description": "None 0: SRAM1 page 3 content retained in Stop modes 1: SRAM1 page 3 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-        "bit_offset": 2,
-        "bit_size": 1,
-        "enum": "PDS"
-      },
-      {
-        "name": "SRAM1PDS4",
-        "description": "None 0: SRAM1 page 4 content retained in Stop modes 1: SRAM1 page 4 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-        "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "PDS"
-      },
-      {
-        "name": "SRAM1PDS5",
-        "description": "None 0: SRAM1 page 5 content retained in Stop modes 1: SRAM1 page 5 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-        "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "PDS"
-      },
-      {
-        "name": "SRAM1PDS6",
-        "description": "None 0: SRAM1 page 6 content retained in Stop modes 1: SRAM1 page 6 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-        "bit_offset": 5,
-        "bit_size": 1,
-        "enum": "PDS"
-      },
-      {
-        "name": "SRAM1PDS7",
-        "description": "None 0: SRAM1 page 7 content retained in Stop modes 1: SRAM1 page 7 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes.",
-        "bit_offset": 6,
-        "bit_size": 1,
+        "array": {
+          "len": 5,
+          "stride": 1
+        },
         "enum": "PDS"
       },
       {
         "name": "SRAM2PDS1",
-        "description": "None 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes.",
+        "description": "SRAM2 page 1 (32 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes.",
         "bit_offset": 16,
         "bit_size": 1,
         "enum": "PDS"
       },
       {
         "name": "SRAM2PDS2",
-        "description": "None 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes.",
+        "description": "SRAM2 page 2 (24 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes.",
         "bit_offset": 17,
         "bit_size": 1,
         "enum": "PDS"
       },
       {
         "name": "SRAM2PDS3",
-        "description": "None 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes.",
+        "description": "SRAM2 page 3 (8 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes.",
         "bit_offset": 18,
         "bit_size": 1,
         "enum": "PDS"
       },
       {
+        "name": "SRAM4PDS",
+        "description": "SRAM4 power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5.",
+        "bit_offset": 20,
+        "bit_size": 1,
+        "enum": "PDS"
+      },
+      {
         "name": "ICRAMPDS",
-        "description": "None 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes.",
+        "description": "ICACHE SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes.",
         "bit_offset": 25,
         "bit_size": 1,
         "enum": "PDS"
       },
       {
         "name": "PRAMPDS",
-        "description": "None 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes.",
+        "description": "FDCAN and USB SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes.",
         "bit_offset": 26,
         "bit_size": 1,
         "enum": "PDS"
       },
       {
         "name": "PKARAMPDS",
-        "description": "None 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes.",
+        "description": "PKA SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes.",
         "bit_offset": 27,
         "bit_size": 1,
         "enum": "PDS"
@@ -396,14 +329,14 @@
     "fields": [
       {
         "name": "REGSEL",
-        "description": "None 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS.",
+        "description": "Regulator selection. 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS.",
         "bit_offset": 1,
         "bit_size": 1,
         "enum": "REGSEL"
       },
       {
         "name": "FSTEN",
-        "description": "None 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled.",
+        "description": "Fast soft start. 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled.",
         "bit_offset": 2,
         "bit_size": 1
       }
@@ -488,6 +421,12 @@
         "description": "When set, the bit activates the I3C pull-up on PB14.",
         "bit_offset": 11,
         "bit_size": 1
+      },
+      {
+        "name": "PB7_I3CPU",
+        "description": "Port B pin 7 I3C pull-up. Not available on STM32U375/385.",
+        "bit_offset": 12,
+        "bit_size": 1
       }
     ]
   },
@@ -550,602 +489,18 @@
       }
     ]
   },
-  "fieldset/PDCRA": {
-    "description": "PWR port A pull-down control register.",
+  "fieldset/PCR": {
+    "description": "PWR port pull control register",
     "fields": [
       {
-        "name": "PD0",
-        "description": "When set, each bit activates the pull-down on PA0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
+        "name": "P",
+        "description": "Port pull bit y (y=0..15). Activates the pull-up/pull-down on Pxy when APC is set in PWR_APCR. Reserved bits: PA14 pull-up, PA13/PA15 pull-down, PB4 pull-down, PH2 and PH4..15; PG0/PG1 only on STM32U3B5/3C5.",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PD1",
-        "description": "When set, each bit activates the pull-down on PA1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PD2",
-        "description": "When set, each bit activates the pull-down on PA2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PA3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PD4",
-        "description": "When set, each bit activates the pull-down on PA4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PD5",
-        "description": "When set, each bit activates the pull-down on PA5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PD6",
-        "description": "When set, each bit activates the pull-down on PA6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PD7",
-        "description": "When set, each bit activates the pull-down on PA7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PD8",
-        "description": "When set, each bit activates the pull-down on PA8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PD9",
-        "description": "When set, each bit activates the pull-down on PA9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PD10",
-        "description": "When set, each bit activates the pull-down on PA10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PD11",
-        "description": "When set, each bit activates the pull-down on PA11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PD12",
-        "description": "When set, each bit activates the pull-down on PA12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PD14",
-        "description": "When set, each bit activates the pull-down on PA14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PDCRB": {
-    "description": "PWR port B pull-down control register.",
-    "fields": [
-      {
-        "name": "PD0",
-        "description": "When set, each bit activates the pull-down on PB0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PD1",
-        "description": "When set, each bit activates the pull-down on PB1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PD2",
-        "description": "When set, each bit activates the pull-down on PB2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PB3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PD5",
-        "description": "When set, each bit activates the pull-down on PB5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PD6",
-        "description": "When set, each bit activates the pull-down on PB6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PD7",
-        "description": "When set, each bit activates the pull-down on PB7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PD8",
-        "description": "When set, each bit activates the pull-down on PB8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PD9",
-        "description": "When set, each bit activates the pull-down on PB9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PD10",
-        "description": "When set, each bit activates the pull-down on PB10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PD11",
-        "description": "When set, each bit activates the pull-down on PB11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PD12",
-        "description": "When set, each bit activates the pull-down on PB12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PD13",
-        "description": "When set, each bit activates the pull-down on PB13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PD14",
-        "description": "When set, each bit activates the pull-down on PB14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PD15",
-        "description": "When set, each bit activates the pull-down on PB15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PDCRC": {
-    "description": "PWR port C pull-down control register.",
-    "fields": [
-      {
-        "name": "PD0",
-        "description": "When set, each bit activates the pull-down on PC0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PD1",
-        "description": "When set, each bit activates the pull-down on PC1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PD2",
-        "description": "When set, each bit activates the pull-down on PC2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PC3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PD4",
-        "description": "When set, each bit activates the pull-down on PC4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PD5",
-        "description": "When set, each bit activates the pull-down on PC5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PD6",
-        "description": "When set, each bit activates the pull-down on PC6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PD7",
-        "description": "When set, each bit activates the pull-down on PC7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PD8",
-        "description": "When set, each bit activates the pull-down on PC8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PD9",
-        "description": "When set, each bit activates the pull-down on PC9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PD10",
-        "description": "When set, each bit activates the pull-down on PC10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PD11",
-        "description": "When set, each bit activates the pull-down on PC11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PD12",
-        "description": "When set, each bit activates the pull-down on PC12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PD13",
-        "description": "When set, each bit activates the pull-down on PC13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PD14",
-        "description": "When set, each bit activates the pull-down on PC14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PD15",
-        "description": "When set, each bit activates the pull-down on PC15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PDCRD": {
-    "description": "PWR port D pull-down control register.",
-    "fields": [
-      {
-        "name": "PD0",
-        "description": "When set, each bit activates the pull-down on PD0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PD1",
-        "description": "When set, each bit activates the pull-down on PD1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PD2",
-        "description": "When set, each bit activates the pull-down on PD2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PD3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PD4",
-        "description": "When set, each bit activates the pull-down on PD4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PD5",
-        "description": "When set, each bit activates the pull-down on PD5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PD6",
-        "description": "When set, each bit activates the pull-down on PD6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PD7",
-        "description": "When set, each bit activates the pull-down on PD7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PD8",
-        "description": "When set, each bit activates the pull-down on PD8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PD9",
-        "description": "When set, each bit activates the pull-down on PD9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PD10",
-        "description": "When set, each bit activates the pull-down on PD10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PD11",
-        "description": "When set, each bit activates the pull-down on PD11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PD12",
-        "description": "When set, each bit activates the pull-down on PD12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PD13",
-        "description": "When set, each bit activates the pull-down on PD13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PD14",
-        "description": "When set, each bit activates the pull-down on PD14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PD15",
-        "description": "When set, each bit activates the pull-down on PD15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PDCRE": {
-    "description": "PWR port E pull-down control register.",
-    "fields": [
-      {
-        "name": "PD0",
-        "description": "When set, each bit activates the pull-down on PE0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PD1",
-        "description": "When set, each bit activates the pull-down on PE1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PD2",
-        "description": "When set, each bit activates the pull-down on PE2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PE3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PD4",
-        "description": "When set, each bit activates the pull-down on PE4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PD5",
-        "description": "When set, each bit activates the pull-down on PE5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PD6",
-        "description": "When set, each bit activates the pull-down on PE6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PD7",
-        "description": "When set, each bit activates the pull-down on PE7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PD8",
-        "description": "When set, each bit activates the pull-down on PE8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PD9",
-        "description": "When set, each bit activates the pull-down on PE9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PD10",
-        "description": "When set, each bit activates the pull-down on PE10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PD11",
-        "description": "When set, each bit activates the pull-down on PE11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PD12",
-        "description": "When set, each bit activates the pull-down on PE12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PD13",
-        "description": "When set, each bit activates the pull-down on PE13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PD14",
-        "description": "When set, each bit activates the pull-down on PE14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PD15",
-        "description": "When set, each bit activates the pull-down on PE15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PDCRG": {
-    "description": "PWR port G pull-down control register.",
-    "fields": [
-      {
-        "name": "PD2",
-        "description": "When set, each bit activates the pull-down on PG2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PG3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PD4",
-        "description": "When set, each bit activates the pull-down on PG4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PD5",
-        "description": "When set, each bit activates the pull-down on PG5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PD6",
-        "description": "When set, each bit activates the pull-down on PG6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PD7",
-        "description": "When set, each bit activates the pull-down on PG7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PD8",
-        "description": "When set, each bit activates the pull-down on PG8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PD9",
-        "description": "When set, each bit activates the pull-down on PG9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PD10",
-        "description": "When set, each bit activates the pull-down on PG10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PD11",
-        "description": "When set, each bit activates the pull-down on PG11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PD12",
-        "description": "When set, each bit activates the pull-down on PG12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PD13",
-        "description": "When set, each bit activates the pull-down on PG13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PD14",
-        "description": "When set, each bit activates the pull-down on PG14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PD15",
-        "description": "When set, each bit activates the pull-down on PG15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PDCRH": {
-    "description": "PWR port H pull-down control register.",
-    "fields": [
-      {
-        "name": "PD0",
-        "description": "When set, each bit activates the pull-down on PH0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PD1",
-        "description": "When set, each bit activates the pull-down on PH1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PD3",
-        "description": "When set, each bit activates the pull-down on PH3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 16,
+          "stride": 1
+        }
       }
     ]
   },
@@ -1166,701 +521,40 @@
       }
     ]
   },
-  "fieldset/PUCRA": {
-    "description": "PWR port A pull-up control register.",
-    "fields": [
-      {
-        "name": "PU0",
-        "description": "When set, each bit activates the pull-up on PA0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PU1",
-        "description": "When set, each bit activates the pull-up on PA1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PU2",
-        "description": "When set, each bit activates the pull-up on PA2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PA3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PU4",
-        "description": "When set, each bit activates the pull-up on PA4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PU5",
-        "description": "When set, each bit activates the pull-up on PA5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PU6",
-        "description": "When set, each bit activates the pull-up on PA6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PU7",
-        "description": "When set, each bit activates the pull-up on PA7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PU8",
-        "description": "When set, each bit activates the pull-up on PA8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PU9",
-        "description": "When set, each bit activates the pull-up on PA9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PU10",
-        "description": "When set, each bit activates the pull-up on PA10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PU11",
-        "description": "When set, each bit activates the pull-up on PA11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PU12",
-        "description": "When set, each bit activates the pull-up on PA12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PU13",
-        "description": "When set, each bit activates the pull-up on PA13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PU15",
-        "description": "When set, each bit activates the pull-up on PA15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PUCRB": {
-    "description": "PWR port B pull-up control register.",
-    "fields": [
-      {
-        "name": "PU0",
-        "description": "When set, each bit activates the pull-up on PB0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PU1",
-        "description": "When set, each bit activates the pull-up on PB1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PU2",
-        "description": "When set, each bit activates the pull-up on PB2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PB3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PU4",
-        "description": "When set, each bit activates the pull-up on PB4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PU5",
-        "description": "When set, each bit activates the pull-up on PB5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PU6",
-        "description": "When set, each bit activates the pull-up on PB6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PU7",
-        "description": "When set, each bit activates the pull-up on PB7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PU8",
-        "description": "When set, each bit activates the pull-up on PB8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PU9",
-        "description": "When set, each bit activates the pull-up on PB9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PU10",
-        "description": "When set, each bit activates the pull-up on PB10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PU11",
-        "description": "When set, each bit activates the pull-up on PB11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PU12",
-        "description": "When set, each bit activates the pull-up on PB12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PU13",
-        "description": "When set, each bit activates the pull-up on PB13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PU14",
-        "description": "When set, each bit activates the pull-up on PB14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PU15",
-        "description": "When set, each bit activates the pull-up on PB15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PUCRC": {
-    "description": "PWR port C pull-up control register.",
-    "fields": [
-      {
-        "name": "PU0",
-        "description": "When set, each bit activates the pull-up on PC0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PU1",
-        "description": "When set, each bit activates the pull-up on PC1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PU2",
-        "description": "When set, each bit activates the pull-up on PC2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PC3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PU4",
-        "description": "When set, each bit activates the pull-up on PC4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PU5",
-        "description": "When set, each bit activates the pull-up on PC5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PU6",
-        "description": "When set, each bit activates the pull-up on PC6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PU7",
-        "description": "When set, each bit activates the pull-up on PC7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PU8",
-        "description": "When set, each bit activates the pull-up on PC8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PU9",
-        "description": "When set, each bit activates the pull-up on PC9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PU10",
-        "description": "When set, each bit activates the pull-up on PC10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PU11",
-        "description": "When set, each bit activates the pull-up on PC11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PU12",
-        "description": "When set, each bit activates the pull-up on PC12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PU13",
-        "description": "When set, each bit activates the pull-up on PC13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PU14",
-        "description": "When set, each bit activates the pull-up on PC14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PU15",
-        "description": "When set, each bit activates the pull-up on PC15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PUCRD": {
-    "description": "PWR port D pull-up control register.",
-    "fields": [
-      {
-        "name": "PU0",
-        "description": "When set, each bit activates the pull-up on PD0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PU1",
-        "description": "When set, each bit activates the pull-up on PD1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PU2",
-        "description": "When set, each bit activates the pull-up on PD2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PD3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PU4",
-        "description": "When set, each bit activates the pull-up on PD4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PU5",
-        "description": "When set, each bit activates the pull-up on PD5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PU6",
-        "description": "When set, each bit activates the pull-up on PD6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PU7",
-        "description": "When set, each bit activates the pull-up on PD7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PU8",
-        "description": "When set, each bit activates the pull-up on PD8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PU9",
-        "description": "When set, each bit activates the pull-up on PD9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PU10",
-        "description": "When set, each bit activates the pull-up on PD10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PU11",
-        "description": "When set, each bit activates the pull-up on PD11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PU12",
-        "description": "When set, each bit activates the pull-up on PD12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PU13",
-        "description": "When set, each bit activates the pull-up on PD13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PU14",
-        "description": "When set, each bit activates the pull-up on PD14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PU15",
-        "description": "When set, each bit activates the pull-up on PD15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PUCRE": {
-    "description": "PWR port E pull-up control register.",
-    "fields": [
-      {
-        "name": "PU0",
-        "description": "When set, each bit activates the pull-up on PE0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PU1",
-        "description": "When set, each bit activates the pull-up on PE1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PU2",
-        "description": "When set, each bit activates the pull-up on PE2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PE3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PU4",
-        "description": "When set, each bit activates the pull-up on PE4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PU5",
-        "description": "When set, each bit activates the pull-up on PE5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PU6",
-        "description": "When set, each bit activates the pull-up on PE6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PU7",
-        "description": "When set, each bit activates the pull-up on PE7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PU8",
-        "description": "When set, each bit activates the pull-up on PE8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PU9",
-        "description": "When set, each bit activates the pull-up on PE9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PU10",
-        "description": "When set, each bit activates the pull-up on PE10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PU11",
-        "description": "When set, each bit activates the pull-up on PE11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PU12",
-        "description": "When set, each bit activates the pull-up on PE12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PU13",
-        "description": "When set, each bit activates the pull-up on PE13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PU14",
-        "description": "When set, each bit activates the pull-up on PE14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PU15",
-        "description": "When set, each bit activates the pull-up on PE15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PUCRG": {
-    "description": "PWR port G pull-up control register.",
-    "fields": [
-      {
-        "name": "PU2",
-        "description": "When set, each bit activates the pull-up on PG2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PG3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "PU4",
-        "description": "When set, each bit activates the pull-up on PG4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "PU5",
-        "description": "When set, each bit activates the pull-up on PG5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "PU6",
-        "description": "When set, each bit activates the pull-up on PG6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "PU7",
-        "description": "When set, each bit activates the pull-up on PG7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "PU8",
-        "description": "When set, each bit activates the pull-up on PG8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "PU9",
-        "description": "When set, each bit activates the pull-up on PG9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 9,
-        "bit_size": 1
-      },
-      {
-        "name": "PU10",
-        "description": "When set, each bit activates the pull-up on PG10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 10,
-        "bit_size": 1
-      },
-      {
-        "name": "PU11",
-        "description": "When set, each bit activates the pull-up on PG11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 11,
-        "bit_size": 1
-      },
-      {
-        "name": "PU12",
-        "description": "When set, each bit activates the pull-up on PG12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 12,
-        "bit_size": 1
-      },
-      {
-        "name": "PU13",
-        "description": "When set, each bit activates the pull-up on PG13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "PU14",
-        "description": "When set, each bit activates the pull-up on PG14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "PU15",
-        "description": "When set, each bit activates the pull-up on PG15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 15,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/PUCRH": {
-    "description": "PWR port H pull-up control register.",
-    "fields": [
-      {
-        "name": "PU0",
-        "description": "When set, each bit activates the pull-up on PH0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "PU1",
-        "description": "When set, each bit activates the pull-up on PH1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "PU3",
-        "description": "When set, each bit activates the pull-up on PH3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package.",
-        "bit_offset": 3,
-        "bit_size": 1
-      }
-    ]
-  },
   "fieldset/SECCFGR": {
     "description": "PWR security configuration register.",
     "fields": [
       {
-        "name": "WUP1SEC",
-        "description": "None 0: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
+        "name": "WUPSEC",
+        "description": "WKUPx secure protection. 0: bits related to the WKUPx line in WUCR1, WUCR2, WUCR3 and WUSCR can be accessed with secure or nonsecure access. 1: secure access only.",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP2SEC",
-        "description": "None 0: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP3SEC",
-        "description": "None 0: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP4SEC",
-        "description": "None 0: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP5SEC",
-        "description": "None 0: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP6SEC",
-        "description": "None 0: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP7SEC",
-        "description": "None 0: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP8SEC",
-        "description": "None 0: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP9SEC",
-        "description": "None 0: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "WUP10SEC",
-        "description": "None 0: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access.",
-        "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 10,
+          "stride": 1
+        }
       },
       {
         "name": "LPMSEC",
-        "description": "None 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access.",
+        "description": "Low-power mode secure protection. 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access.",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "VDMSEC",
-        "description": "None 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access.",
+        "description": "Voltage detection and monitoring secure protection. 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access.",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "VBSEC",
-        "description": "None 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access.",
+        "description": "Backup domain secure protection. 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access.",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "APCSEC",
-        "description": "None 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access.",
+        "description": "Pull-up/pull-down secure protection. 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access.",
         "bit_offset": 15,
         "bit_size": 1
       }
@@ -1894,7 +588,7 @@
     "fields": [
       {
         "name": "PVDE",
-        "description": "None 0: PVD disabled 1: PVD enabled.",
+        "description": "Programmable voltage detector enable. 0: PVD disabled 1: PVD enabled.",
         "bit_offset": 4,
         "bit_size": 1
       },
@@ -1907,25 +601,25 @@
       },
       {
         "name": "UVMEN",
-        "description": "None 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled.",
+        "description": "VDDUSB independent USB voltage monitor enable. 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled.",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "IO2VMEN",
-        "description": "None 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled.",
+        "description": "VDDIO2 independent I/O voltage monitor enable. 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled.",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
         "name": "AVM1EN",
-        "description": "None 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled.",
+        "description": "VDDA independent analog supply voltage monitor 1 enable (1.6 V threshold). 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled.",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
         "name": "AVM2EN",
-        "description": "None 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled.",
+        "description": "VDDA independent analog supply voltage monitor 2 enable (1.8 V threshold). 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled.",
         "bit_offset": 27,
         "bit_size": 1
       },
@@ -1954,39 +648,38 @@
     "fields": [
       {
         "name": "REGS",
-        "description": "None 0: LDO selected 1: SMPS selected.",
+        "description": "Regulator selection. 0: LDO selected 1: SMPS selected.",
         "bit_offset": 1,
         "bit_size": 1,
         "enum": "REGSEL"
       },
       {
         "name": "PVDO",
-        "description": "None 0: VDD is equal or above the PVD threshold selected by PVDLS[2:0]. 1: VDD is below the PVD threshold selected by PVDLS[2:0].",
+        "description": "Programmable voltage detector output. 0: VDD is equal or above the PVD threshold selected by PVDLS[2:0]. 1: VDD is below the PVD threshold selected by PVDLS[2:0].",
         "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "PVDO"
+        "bit_size": 1
       },
       {
         "name": "VDDUSBRDY",
-        "description": "None 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor.",
+        "description": "VDDUSB ready. 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor.",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "VDDIO2RDY",
-        "description": "None 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor.",
+        "description": "VDDIO2 ready. 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor.",
         "bit_offset": 25,
         "bit_size": 1
       },
       {
         "name": "VDDA1RDY",
-        "description": "None 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V).",
+        "description": "VDDA ready versus 1.6 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V).",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
         "name": "VDDA2RDY",
-        "description": "None 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V).",
+        "description": "VDDA ready versus 1.8 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V).",
         "bit_offset": 27,
         "bit_size": 1
       }
@@ -2015,13 +708,13 @@
       },
       {
         "name": "R1RDY",
-        "description": "None 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time.",
+        "description": "Ready bit for VCORE voltage range 1 selection. 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time.",
         "bit_offset": 16,
         "bit_size": 1
       },
       {
         "name": "R2RDY",
-        "description": "None 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time.",
+        "description": "Ready bit for VCORE voltage range 2 selection. 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time.",
         "bit_offset": 17,
         "bit_size": 1
       },
@@ -2037,64 +730,14 @@
     "description": "PWR wakeup control register 1.",
     "fields": [
       {
-        "name": "WUPEN1",
-        "description": "None 0: Wakeup line WKUP1 disabled 1: Wakeup line WKUP1 enabled.",
+        "name": "WUPEN",
+        "description": "Wake-up line WKUPx enable. 0: disabled 1: enabled. WKUP10 only on STM32U356/366.",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN2",
-        "description": "None 0: Wakeup line WKUP2 disabled 1: Wakeup line WKUP2 enabled.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN3",
-        "description": "None 0: Wakeup line WKUP3 disabled 1: Wakeup line WKUP3 enabled.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN4",
-        "description": "None 0: Wakeup line WKUP4 disabled 1: Wakeup line WKUP4 enabled.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN5",
-        "description": "None 0: Wakeup line WKUP5 disabled 1: Wakeup line WKUP5 enabled.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN6",
-        "description": "None 0: Wakeup line WKUP6 disabled 1: Wakeup line WKUP6 enabled.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN7",
-        "description": "None 0: Wakeup line WKUP7 disabled 1: Wakeup line WKUP7 enabled.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN8",
-        "description": "None 0: Wakeup line WKUP8 disabled 1: Wakeup line WKUP8 enabled.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN9",
-        "description": "None 0: Wakeup line WKUP9 disabled 1: Wakeup line WKUP9 enabled.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "WUPEN10",
-        "description": "None 0: Wakeup line WKUP10 disabled 1: Wakeup line WKUP10 enabled.",
-        "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 10,
+          "stride": 1
+        }
       }
     ]
   },
@@ -2103,11 +746,11 @@
     "fields": [
       {
         "name": "WUPP",
-        "description": "This bit must be configured when WUPEN1 = 0. It has no effect when WUSEL1 = 11. 0: Detection on high level (rising edge) 1: Detection on low level (falling edge).",
+        "description": "Wake-up pin WKUPx polarity. Must be configured when WUPENx = 0. Index 8 (WKUP9) is reserved; WKUP10 only on STM32U356/366.",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
-          "len": 8,
+          "len": 10,
           "stride": 1
         },
         "enum": "WUPP"
@@ -2179,64 +822,14 @@
     "description": "PWR wakeup status clear register.",
     "fields": [
       {
-        "name": "CWUF1",
-        "description": "Writing 1 to this bit clears the WUF1 flag in WUSR.",
+        "name": "CWUF",
+        "description": "Wake-up flag x clear. Writing 1 clears WUFx in PWR_WUSR.",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF2",
-        "description": "Writing 1 to this bit clears the WUF2 flag in WUSR.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF3",
-        "description": "Writing 1 to this bit clears the WUF3 flag in WUSR.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF4",
-        "description": "Writing 1 to this bit clears the WUF4 flag in WUSR.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF5",
-        "description": "Writing 1 to this bit clears the WUF5 flag in WUSR.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF6",
-        "description": "Writing 1 to this bit clears the WUF6 flag in WUSR.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF7",
-        "description": "Writing 1 to this bit clears the WUF7 flag in WUSR.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF8",
-        "description": "Writing 1 to this bit clears the WUF8 flag in WUSR.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF9",
-        "description": "Writing 1 to this bit clears the WUF9 flag in WUSR.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "CWUF10",
-        "description": "Writing 1 to this bit clears the WUF10 flag in WUSR.",
-        "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 10,
+          "stride": 1
+        }
       }
     ]
   },
@@ -2244,64 +837,14 @@
     "description": "PWR wakeup status register.",
     "fields": [
       {
-        "name": "WUF1",
-        "description": "This bit is set when a wakeup event is detected on WKUP1 line. This bit is cleared by writing 1 in the CWUF1 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN1=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
+        "name": "WUF",
+        "description": "Wake-up flag x. Set when a wake-up event is detected on WKUPx; cleared by writing 1 in CWUFx.",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF2",
-        "description": "This bit is set when a wakeup event is detected on WKUP2 line. This bit is cleared by writing 1 in the CWUF2 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN2=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 1,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF3",
-        "description": "This bit is set when a wakeup event is detected on WKUP3 line. This bit is cleared by writing 1 in the CWUF3 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN3=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF4",
-        "description": "This bit is set when a wakeup event is detected on WKUP4 line. This bit is cleared by writing 1 in the CWUF4 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN4=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF5",
-        "description": "This bit is set when a wakeup event is detected on WKUP5 line. This bit is cleared by writing 1 in the CWUF5 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN5=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF6",
-        "description": "This bit is set when a wakeup event is detected on WKUP6 line. This bit is cleared by writing 1 in the CWUF6 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN6=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 5,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF7",
-        "description": "This bit is set when a wakeup event is detected on WKUP7 line. This bit is cleared by writing 1 in the CWUF7 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN7=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 6,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF8",
-        "description": "This bit is set when a wakeup event is detected on WKUP8 line. This bit is cleared by writing 1 in the CWUF8 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN8=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF9",
-        "description": "This bit is set when a wakeup event is detected on WKUP9 line. This bit is cleared by writing 1 in the CWUF9 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN9=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "WUF10",
-        "description": "This bit is set when a wakeup event is detected on WKUP10 line. This bit is cleared by writing 1 in the CWUF10 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN10=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared.",
-        "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "array": {
+          "len": 10,
+          "stride": 1
+        }
       }
     ]
   },
@@ -2344,24 +887,14 @@
         "value": 3
       },
       {
-        "name": "Stop4",
-        "description": "Standby mode.",
+        "name": "Standby",
+        "description": "Standby mode",
         "value": 4
       },
       {
-        "name": "Stop5",
-        "description": "Standby mode.",
-        "value": 5
-      },
-      {
-        "name": "Stop6",
-        "description": "Shutdown mode.",
+        "name": "Shutdown",
+        "description": "Shutdown mode",
         "value": 6
-      },
-      {
-        "name": "Stop7",
-        "description": "Shutdown mode.",
-        "value": 7
       }
     ]
   },
@@ -2419,24 +952,9 @@
         "value": 6
       },
       {
-        "name": "pvd_in",
+        "name": "External",
         "description": "External input analog voltage PVD_IN (compared internally to VREFINT).",
         "value": 7
-      }
-    ]
-  },
-  "enum/PVDO": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "AboveOrEqual",
-        "description": "VDD is equal or above the PVD threshold selected by PVDLS[2:0].",
-        "value": 0
-      },
-      {
-        "name": "Below",
-        "description": "VDD is below the PVD threshold selected by PVDLS[2:0].",
-        "value": 1
       }
     ]
   },
@@ -2489,12 +1007,12 @@
     "bit_size": 1,
     "variants": [
       {
-        "name": "Charge_5k",
+        "name": "R5kOhm",
         "description": "Charge VBAT through a 5 k ohm resistor.",
         "value": 0
       },
       {
-        "name": "Charge_1_5k",
+        "name": "R1_5kOhm",
         "description": "Charge VBAT through a 1.5 k ohm resistor.",
         "value": 1
       }

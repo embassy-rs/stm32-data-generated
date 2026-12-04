@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "FLASH register block."]
+#[doc = "Flash"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Flash {
     ptr: *mut u8,
@@ -19,7 +19,7 @@ impl Flash {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Each register is assigned a offset address and a reset value. In case of registers representing option byte value, the reset value is determined by the OBL process. In case of success the reset value is loaded from OB. In case of OBL failure, a highly restrictive default value is set.FLASH access control register."]
+    #[doc = "FLASH access control register."]
     #[inline(always)]
     pub const fn acr(self) -> crate::common::Reg<regs::Acr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
@@ -96,7 +96,7 @@ impl Flash {
     }
     #[doc = "FLASH unique boot entry address."]
     #[inline(always)]
-    pub const fn bootr_prg(self) -> crate::common::Reg<regs::Bootr, crate::common::R> {
+    pub const fn bootr_prg(self) -> crate::common::Reg<regs::Bootr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
     #[doc = "FLASH OTP block lock."]
@@ -116,52 +116,38 @@ impl Flash {
     }
     #[doc = "FLASH Bootloader interface selection."]
     #[inline(always)]
-    pub const fn bl_com_cfg_prg(self) -> crate::common::Reg<regs::BlComCfg, crate::common::R> {
+    pub const fn bl_com_cfg_prg(self) -> crate::common::Reg<regs::BlComCfg, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x9cusize) as _) }
     }
-    #[doc = "FLASH OEM Key register 1."]
+    #[doc = "FLASH OEM key register (OEMKEY\\[127:0\\], least significant word first)."]
     #[inline(always)]
-    pub const fn oemkeyr1_prg(self) -> crate::common::Reg<regs::Oemkeyr1Prg, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize) as _) }
-    }
-    #[doc = "FLASH OEM Key register 2."]
-    #[inline(always)]
-    pub const fn oemkeyr2_prg(self) -> crate::common::Reg<regs::Oemkeyr2Prg, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xacusize) as _) }
-    }
-    #[doc = "FLASH OEM Key register 3."]
-    #[inline(always)]
-    pub const fn oemkeyr3_prg(self) -> crate::common::Reg<regs::Oemkeyr3Prg, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xb4usize) as _) }
-    }
-    #[doc = "FLASH OEM Key register 4."]
-    #[inline(always)]
-    pub const fn oemkeyr4_prg(self) -> crate::common::Reg<regs::Oemkeyr4Prg, crate::common::W> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xbcusize) as _) }
+    pub const fn oemkeyr_prg(self, n: usize) -> crate::common::Reg<u32, crate::common::W> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize + n * 8usize) as _) }
     }
     #[doc = "FLASH Boundary Scan key register."]
     #[inline(always)]
-    pub const fn bskeyr_prg(self) -> crate::common::Reg<regs::BskeyrPrg, crate::common::W> {
+    pub const fn bskeyr_prg(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc4usize) as _) }
     }
     #[doc = "FLASH write page protection for bank1."]
     #[inline(always)]
-    pub const fn wrp1r_cur(self) -> crate::common::Reg<regs::Wrp1r, crate::common::R> {
+    pub const fn wrp1r_cur(self) -> crate::common::Reg<regs::Wrp, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xe8usize) as _) }
     }
     #[doc = "FLASH write page protection for bank1."]
     #[inline(always)]
-    pub const fn wrp1r_prg(self) -> crate::common::Reg<regs::Wrp1r, crate::common::RW> {
+    pub const fn wrp1r_prg(self) -> crate::common::Reg<regs::Wrp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xecusize) as _) }
     }
     #[doc = "FLASH HDP bank1 register."]
     #[inline(always)]
-    pub const fn hdp1r_cur(self) -> crate::common::Reg<regs::Hdp1r, crate::common::R> {
+    pub const fn hdp1r_cur(self) -> crate::common::Reg<regs::Hdp, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf8usize) as _) }
     }
     #[doc = "FLASH HDP bank1 register."]
     #[inline(always)]
-    pub const fn hdp1r_prg(self) -> crate::common::Reg<regs::Hdp1r, crate::common::RW> {
+    pub const fn hdp1r_prg(self) -> crate::common::Reg<regs::Hdp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xfcusize) as _) }
     }
     #[doc = "FLASH ECC correction register."]
@@ -181,27 +167,27 @@ impl Flash {
     }
     #[doc = "FLASH write page protection for bank2."]
     #[inline(always)]
-    pub const fn wrp2r_cur(self) -> crate::common::Reg<regs::Wrp2r, crate::common::R> {
+    pub const fn wrp2r_cur(self) -> crate::common::Reg<regs::Wrp, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01e8usize) as _) }
     }
     #[doc = "FLASH write page protection for bank2."]
     #[inline(always)]
-    pub const fn wrp2r_prg(self) -> crate::common::Reg<regs::Wrp2r, crate::common::RW> {
+    pub const fn wrp2r_prg(self) -> crate::common::Reg<regs::Wrp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01ecusize) as _) }
     }
     #[doc = "FLASH HDP bank2 register."]
     #[inline(always)]
-    pub const fn hdp2r_cur(self) -> crate::common::Reg<regs::Hdp2r, crate::common::R> {
+    pub const fn hdp2r_cur(self) -> crate::common::Reg<regs::Hdp, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01f8usize) as _) }
     }
     #[doc = "FLASH HDP bank2 register."]
     #[inline(always)]
-    pub const fn hdp2r_prg(self) -> crate::common::Reg<regs::Hdp2r, crate::common::RW> {
+    pub const fn hdp2r_prg(self) -> crate::common::Reg<regs::Hdp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01fcusize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "Each register is assigned a offset address and a reset value."]
+    #[doc = "FLASH access control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Acr(pub u32);
@@ -377,42 +363,6 @@ pub mod regs {
                 self.boot_lock(),
                 self.bootadd()
             )
-        }
-    }
-    #[doc = "FLASH Boundary Scan key register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct BskeyrPrg(pub u32);
-    impl BskeyrPrg {
-        #[doc = "Boundary Scan KEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bskey(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Boundary Scan KEY."]
-        #[inline(always)]
-        pub const fn set_bskey(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for BskeyrPrg {
-        #[inline(always)]
-        fn default() -> BskeyrPrg {
-            BskeyrPrg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for BskeyrPrg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("BskeyrPrg").field("bskey", &self.bskey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for BskeyrPrg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "BskeyrPrg {{ bskey: {=u32:?} }}", self.bskey())
         }
     }
     #[doc = "FLASH clear control register."]
@@ -608,13 +558,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn pnb(&self) -> u8 {
-            let val = (self.0 >> 6usize) & 0x3f;
+            let val = (self.0 >> 6usize) & 0x7f;
             val as u8
         }
         #[doc = "page erase selection number."]
         #[inline(always)]
         pub const fn set_pnb(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 6usize)) | (((val as u32) & 0x3f) << 6usize);
+            self.0 = (self.0 & !(0x7f << 6usize)) | (((val as u32) & 0x7f) << 6usize);
         }
         #[doc = "Mass erase request."]
         #[must_use]
@@ -799,18 +749,6 @@ pub mod regs {
         #[doc = "ECC fail for corrected ECC error in flash data area."]
         #[must_use]
         #[inline(always)]
-        pub const fn data_ecc(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECC fail for corrected ECC error in flash data area."]
-        #[inline(always)]
-        pub const fn set_data_ecc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "ECC fail for corrected ECC error in flash data area."]
-        #[must_use]
-        #[inline(always)]
         pub const fn edata_ecc(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
@@ -856,16 +794,16 @@ pub mod regs {
         pub const fn set_otp_ecc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "ECC single correction error interrupt enable bit When ECCCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation."]
+        #[doc = "ECC single correction error interrupt enable bit. When ECCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation."]
         #[must_use]
         #[inline(always)]
-        pub const fn ecccie(&self) -> bool {
+        pub const fn eccie(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "ECC single correction error interrupt enable bit When ECCCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation."]
+        #[doc = "ECC single correction error interrupt enable bit. When ECCIE bit is set to 1, an interrupt is generated when an ECC single correction error occurs during a read operation."]
         #[inline(always)]
-        pub const fn set_ecccie(&mut self, val: bool) {
+        pub const fn set_eccie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
         #[doc = "ECC correction."]
@@ -892,12 +830,11 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ecccorr")
                 .field("addr_ecc", &self.addr_ecc())
-                .field("data_ecc", &self.data_ecc())
                 .field("edata_ecc", &self.edata_ecc())
                 .field("bk_ecc", &self.bk_ecc())
                 .field("sysf_ecc", &self.sysf_ecc())
                 .field("otp_ecc", &self.otp_ecc())
-                .field("ecccie", &self.ecccie())
+                .field("eccie", &self.eccie())
                 .field("eccc", &self.eccc())
                 .finish()
         }
@@ -907,14 +844,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ecccorr {{ addr_ecc: {=u16:?}, data_ecc: {=bool:?}, edata_ecc: {=bool:?}, bk_ecc: {=bool:?}, sysf_ecc: {=bool:?}, otp_ecc: {=bool:?}, ecccie: {=bool:?}, eccc: {=bool:?} }}",
+                "Ecccorr {{ addr_ecc: {=u16:?}, edata_ecc: {=bool:?}, bk_ecc: {=bool:?}, sysf_ecc: {=bool:?}, otp_ecc: {=bool:?}, eccie: {=bool:?}, eccc: {=bool:?} }}",
                 self.addr_ecc(),
-                self.data_ecc(),
                 self.edata_ecc(),
                 self.bk_ecc(),
                 self.sysf_ecc(),
                 self.otp_ecc(),
-                self.ecccie(),
+                self.eccie(),
                 self.eccc()
             )
         }
@@ -935,18 +871,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_addr_ecc(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "ECC fail for double ECC error in flash data area."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn data_ecc(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECC fail for double ECC error in flash data area."]
-        #[inline(always)]
-        pub const fn set_data_ecc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "ECC fail for double ECC error in flash data area."]
         #[must_use]
@@ -1020,7 +944,6 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Eccdetr")
                 .field("addr_ecc", &self.addr_ecc())
-                .field("data_ecc", &self.data_ecc())
                 .field("edata_ecc", &self.edata_ecc())
                 .field("bk_ecc", &self.bk_ecc())
                 .field("sysf_ecc", &self.sysf_ecc())
@@ -1034,9 +957,8 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Eccdetr {{ addr_ecc: {=u16:?}, data_ecc: {=bool:?}, edata_ecc: {=bool:?}, bk_ecc: {=bool:?}, sysf_ecc: {=bool:?}, otp_ecc: {=bool:?}, eccd: {=bool:?} }}",
+                "Eccdetr {{ addr_ecc: {=u16:?}, edata_ecc: {=bool:?}, bk_ecc: {=bool:?}, sysf_ecc: {=bool:?}, otp_ecc: {=bool:?}, eccd: {=bool:?} }}",
                 self.addr_ecc(),
-                self.data_ecc(),
                 self.edata_ecc(),
                 self.bk_ecc(),
                 self.sysf_ecc(),
@@ -1101,116 +1023,55 @@ pub mod regs {
             )
         }
     }
-    #[doc = "FLASH HDP bank1 register."]
+    #[doc = "FLASH HDP bank register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Hdp1r(pub u32);
-    impl Hdp1r {
-        #[doc = "Bank 1 HDPL barrier start set in number of 8Kbytes pages."]
+    pub struct Hdp(pub u32);
+    impl Hdp {
+        #[doc = "HDPL barrier start set in number of 8-Kbyte pages."]
         #[must_use]
         #[inline(always)]
-        pub const fn hdp1_strt(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
+        pub const fn strt(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0x3f;
             val as u8
         }
-        #[doc = "Bank 1 HDPL barrier start set in number of 8Kbytes pages."]
+        #[doc = "HDPL barrier start set in number of 8-Kbyte pages."]
         #[inline(always)]
-        pub const fn set_hdp1_strt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        pub const fn set_strt(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
         }
-        #[doc = "Bank 1 HDPL barrier end set in number of 8Kbytes pages."]
+        #[doc = "HDPL barrier end set in number of 8-Kbyte pages."]
         #[must_use]
         #[inline(always)]
-        pub const fn hdp1_end(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x0f;
+        pub const fn end(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0x3f;
             val as u8
         }
-        #[doc = "Bank 1 HDPL barrier end set in number of 8Kbytes pages."]
+        #[doc = "HDPL barrier end set in number of 8-Kbyte pages."]
         #[inline(always)]
-        pub const fn set_hdp1_end(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+        pub const fn set_end(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
         }
     }
-    impl Default for Hdp1r {
+    impl Default for Hdp {
         #[inline(always)]
-        fn default() -> Hdp1r {
-            Hdp1r(0)
+        fn default() -> Hdp {
+            Hdp(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Hdp1r {
+    impl core::fmt::Debug for Hdp {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Hdp1r")
-                .field("hdp1_strt", &self.hdp1_strt())
-                .field("hdp1_end", &self.hdp1_end())
+            f.debug_struct("Hdp")
+                .field("strt", &self.strt())
+                .field("end", &self.end())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Hdp1r {
+    impl defmt::Format for Hdp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Hdp1r {{ hdp1_strt: {=u8:?}, hdp1_end: {=u8:?} }}",
-                self.hdp1_strt(),
-                self.hdp1_end()
-            )
-        }
-    }
-    #[doc = "FLASH HDP bank2 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Hdp2r(pub u32);
-    impl Hdp2r {
-        #[doc = "Bank 2 HDPL barrier start set in number of 8Kbytes pages."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hdp2_strt(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Bank 2 HDPL barrier start set in number of 8Kbytes pages."]
-        #[inline(always)]
-        pub const fn set_hdp2_strt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
-        }
-        #[doc = "Bank 2 HDPL barrier end set in number of 8Kbytes pages."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hdp2_end(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "Bank 2 HDPL barrier end set in number of 8Kbytes pages."]
-        #[inline(always)]
-        pub const fn set_hdp2_end(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-        }
-    }
-    impl Default for Hdp2r {
-        #[inline(always)]
-        fn default() -> Hdp2r {
-            Hdp2r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Hdp2r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Hdp2r")
-                .field("hdp2_strt", &self.hdp2_strt())
-                .field("hdp2_end", &self.hdp2_end())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Hdp2r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Hdp2r {{ hdp2_strt: {=u8:?}, hdp2_end: {=u8:?} }}",
-                self.hdp2_strt(),
-                self.hdp2_end()
-            )
+            defmt::write!(f, "Hdp {{ strt: {=u8:?}, end: {=u8:?} }}", self.strt(), self.end())
         }
     }
     #[doc = "FLASH HDP extension register."]
@@ -1222,25 +1083,25 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn hdp1_ext(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
+            let val = (self.0 >> 0usize) & 0x3f;
             val as u8
         }
         #[doc = "HDP area extension in 8Kbytes pages in bank1. Extension is added after the HDP1_END page (included)."]
         #[inline(always)]
         pub const fn set_hdp1_ext(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
         }
         #[doc = "HDP area extension in 8Kbytes pages in bank2. Extension is added after the HDP2_END page (included)."]
         #[must_use]
         #[inline(always)]
         pub const fn hdp2_ext(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x0f;
+            let val = (self.0 >> 16usize) & 0x3f;
             val as u8
         }
         #[doc = "HDP area extension in 8Kbytes pages in bank2. Extension is added after the HDP2_END page (included)."]
         #[inline(always)]
         pub const fn set_hdp2_ext(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
         }
     }
     impl Default for Hdpextr {
@@ -1267,150 +1128,6 @@ pub mod regs {
                 self.hdp1_ext(),
                 self.hdp2_ext()
             )
-        }
-    }
-    #[doc = "FLASH OEM Key register 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Oemkeyr1Prg(pub u32);
-    impl Oemkeyr1Prg {
-        #[doc = "Least significants bytes of OEMKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn oemkey(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Least significants bytes of OEMKEY."]
-        #[inline(always)]
-        pub const fn set_oemkey(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Oemkeyr1Prg {
-        #[inline(always)]
-        fn default() -> Oemkeyr1Prg {
-            Oemkeyr1Prg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Oemkeyr1Prg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Oemkeyr1Prg").field("oemkey", &self.oemkey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Oemkeyr1Prg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Oemkeyr1Prg {{ oemkey: {=u32:?} }}", self.oemkey())
-        }
-    }
-    #[doc = "FLASH OEM Key register 2."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Oemkeyr2Prg(pub u32);
-    impl Oemkeyr2Prg {
-        #[doc = "Mid-least significants bytes of OEMKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn oemkey(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Mid-least significants bytes of OEMKEY."]
-        #[inline(always)]
-        pub const fn set_oemkey(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Oemkeyr2Prg {
-        #[inline(always)]
-        fn default() -> Oemkeyr2Prg {
-            Oemkeyr2Prg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Oemkeyr2Prg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Oemkeyr2Prg").field("oemkey", &self.oemkey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Oemkeyr2Prg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Oemkeyr2Prg {{ oemkey: {=u32:?} }}", self.oemkey())
-        }
-    }
-    #[doc = "FLASH OEM Key register 3."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Oemkeyr3Prg(pub u32);
-    impl Oemkeyr3Prg {
-        #[doc = "Mid-most significants bytes of OEMKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn oemkey(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Mid-most significants bytes of OEMKEY."]
-        #[inline(always)]
-        pub const fn set_oemkey(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Oemkeyr3Prg {
-        #[inline(always)]
-        fn default() -> Oemkeyr3Prg {
-            Oemkeyr3Prg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Oemkeyr3Prg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Oemkeyr3Prg").field("oemkey", &self.oemkey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Oemkeyr3Prg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Oemkeyr3Prg {{ oemkey: {=u32:?} }}", self.oemkey())
-        }
-    }
-    #[doc = "FLASH OEM Key register 4."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Oemkeyr4Prg(pub u32);
-    impl Oemkeyr4Prg {
-        #[doc = "Most significants bytes of OEMKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn oemkey(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Most significants bytes of OEMKEY."]
-        #[inline(always)]
-        pub const fn set_oemkey(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Oemkeyr4Prg {
-        #[inline(always)]
-        fn default() -> Oemkeyr4Prg {
-            Oemkeyr4Prg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Oemkeyr4Prg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Oemkeyr4Prg").field("oemkey", &self.oemkey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Oemkeyr4Prg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Oemkeyr4Prg {{ oemkey: {=u32:?} }}", self.oemkey())
         }
     }
     #[doc = "FLASH operation status register."]
@@ -1454,18 +1171,6 @@ pub mod regs {
         pub const fn set_bk_op(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Operation in system flash memory interrupted."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sysf_op(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Operation in system flash memory interrupted."]
-        #[inline(always)]
-        pub const fn set_sysf_op(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
         #[doc = "OTP operation interrupted."]
         #[must_use]
         #[inline(always)]
@@ -1504,7 +1209,6 @@ pub mod regs {
                 .field("addr_op", &self.addr_op())
                 .field("data_op", &self.data_op())
                 .field("bk_op", &self.bk_op())
-                .field("sysf_op", &self.sysf_op())
                 .field("otp_op", &self.otp_op())
                 .field("code_op", &self.code_op())
                 .finish()
@@ -1515,11 +1219,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Opsr {{ addr_op: {=u16:?}, data_op: {=bool:?}, bk_op: {=bool:?}, sysf_op: {=bool:?}, otp_op: {=bool:?}, code_op: {:?} }}",
+                "Opsr {{ addr_op: {=u16:?}, data_op: {=bool:?}, bk_op: {=bool:?}, otp_op: {=bool:?}, code_op: {:?} }}",
                 self.addr_op(),
                 self.data_op(),
                 self.bk_op(),
-                self.sysf_op(),
                 self.otp_op(),
                 self.code_op()
             )
@@ -1603,110 +1306,110 @@ pub mod regs {
         #[doc = "IWDG control mode option status bit."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg_sw(&self) -> super::vals::OptsrIwdgSw {
+        pub const fn iwdg_sw(&self) -> super::vals::IwdgSw {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::OptsrIwdgSw::from_bits(val as u8)
+            super::vals::IwdgSw::from_bits(val as u8)
         }
         #[doc = "IWDG control mode option status bit."]
         #[inline(always)]
-        pub const fn set_iwdg_sw(&mut self, val: super::vals::OptsrIwdgSw) {
+        pub const fn set_iwdg_sw(&mut self, val: super::vals::IwdgSw) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
         }
         #[doc = "WWDG control mode option status bit."]
         #[must_use]
         #[inline(always)]
-        pub const fn wwdg_sw(&self) -> super::vals::OptsrWwdgSw {
+        pub const fn wwdg_sw(&self) -> super::vals::WwdgSw {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::OptsrWwdgSw::from_bits(val as u8)
+            super::vals::WwdgSw::from_bits(val as u8)
         }
         #[doc = "WWDG control mode option status bit."]
         #[inline(always)]
-        pub const fn set_wwdg_sw(&mut self, val: super::vals::OptsrWwdgSw) {
+        pub const fn set_wwdg_sw(&mut self, val: super::vals::WwdgSw) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
-        #[doc = "Core domain Stop entry reset option status bit."]
+        #[doc = "Core domain Stop entry reset option status bit (0: reset generated when entering Stop mode, 1: no reset)."]
         #[must_use]
         #[inline(always)]
-        pub const fn nrst_stop(&self) -> super::vals::OptsrNrstStop {
+        pub const fn nrst_stop(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::OptsrNrstStop::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Core domain Stop entry reset option status bit."]
+        #[doc = "Core domain Stop entry reset option status bit (0: reset generated when entering Stop mode, 1: no reset)."]
         #[inline(always)]
-        pub const fn set_nrst_stop(&mut self, val: super::vals::OptsrNrstStop) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_nrst_stop(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Core domain Standby entry reset option status bit."]
+        #[doc = "Core domain Standby entry reset option status bit (0: reset generated when entering Standby mode, 1: no reset)."]
         #[must_use]
         #[inline(always)]
-        pub const fn nrst_stdby(&self) -> super::vals::OptsrNrstStdby {
+        pub const fn nrst_stdby(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::OptsrNrstStdby::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Core domain Standby entry reset option status bit."]
+        #[doc = "Core domain Standby entry reset option status bit (0: reset generated when entering Standby mode, 1: no reset)."]
         #[inline(always)]
-        pub const fn set_nrst_stdby(&mut self, val: super::vals::OptsrNrstStdby) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_nrst_stdby(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "RDP level code (based on Hamming 8,4). See Section7.5.8."]
+        #[doc = "RDP level code (based on Hamming 8,4). See RM0522 section 6.5.8. Any value other than Level0 or Level2BoundaryScan is interpreted as Level2."]
         #[must_use]
         #[inline(always)]
-        pub const fn rdp_level(&self) -> u8 {
+        pub const fn rdp_level(&self) -> super::vals::RdpLevel {
             let val = (self.0 >> 8usize) & 0xff;
-            val as u8
+            super::vals::RdpLevel::from_bits(val as u8)
         }
-        #[doc = "RDP level code (based on Hamming 8,4). See Section7.5.8."]
+        #[doc = "RDP level code (based on Hamming 8,4). See RM0522 section 6.5.8. Any value other than Level0 or Level2BoundaryScan is interpreted as Level2."]
         #[inline(always)]
-        pub const fn set_rdp_level(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+        pub const fn set_rdp_level(&mut self, val: super::vals::RdpLevel) {
+            self.0 = (self.0 & !(0xff << 8usize)) | (((val.to_bits() as u32) & 0xff) << 8usize);
         }
-        #[doc = "IWDG Stop mode freeze option status bit."]
+        #[doc = "IWDG Stop mode freeze option status bit (0: IWDG frozen in Stop mode, 1: IWDG running)."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg_stop(&self) -> super::vals::OptsrIwdgStop {
+        pub const fn iwdg_stop(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
-            super::vals::OptsrIwdgStop::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "IWDG Stop mode freeze option status bit."]
+        #[doc = "IWDG Stop mode freeze option status bit (0: IWDG frozen in Stop mode, 1: IWDG running)."]
         #[inline(always)]
-        pub const fn set_iwdg_stop(&mut self, val: super::vals::OptsrIwdgStop) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
+        pub const fn set_iwdg_stop(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "IWDG Standby mode freeze option status bit."]
+        #[doc = "IWDG Standby mode freeze option status bit (0: IWDG frozen in Standby mode, 1: IWDG running)."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg_stdby(&self) -> super::vals::OptsrIwdgStdby {
+        pub const fn iwdg_stdby(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
-            super::vals::OptsrIwdgStdby::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "IWDG Standby mode freeze option status bit."]
+        #[doc = "IWDG Standby mode freeze option status bit (0: IWDG frozen in Standby mode, 1: IWDG running)."]
         #[inline(always)]
-        pub const fn set_iwdg_stdby(&mut self, val: super::vals::OptsrIwdgStdby) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val.to_bits() as u32) & 0x01) << 21usize);
+        pub const fn set_iwdg_stdby(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "Boot 0 source selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn boot_sel(&self) -> super::vals::OptsrBootSel {
+        pub const fn boot_sel(&self) -> super::vals::BootSel {
             let val = (self.0 >> 22usize) & 0x01;
-            super::vals::OptsrBootSel::from_bits(val as u8)
+            super::vals::BootSel::from_bits(val as u8)
         }
         #[doc = "Boot 0 source selection."]
         #[inline(always)]
-        pub const fn set_boot_sel(&mut self, val: super::vals::OptsrBootSel) {
+        pub const fn set_boot_sel(&mut self, val: super::vals::BootSel) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val.to_bits() as u32) & 0x01) << 22usize);
         }
-        #[doc = "Boot 0 option bit."]
+        #[doc = "Boot 0 option bit (used when BOOT_SEL is 0)."]
         #[must_use]
         #[inline(always)]
-        pub const fn boot0(&self) -> super::vals::OptsrBoot0 {
+        pub const fn boot0(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
-            super::vals::OptsrBoot0::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Boot 0 option bit."]
+        #[doc = "Boot 0 option bit (used when BOOT_SEL is 0)."]
         #[inline(always)]
-        pub const fn set_boot0(&mut self, val: super::vals::OptsrBoot0) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
+        pub const fn set_boot0(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
         #[doc = "Flash data area enable."]
         #[must_use]
@@ -1775,7 +1478,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optsr {{ iwdg_sw: {:?}, wwdg_sw: {:?}, nrst_stop: {:?}, nrst_stdby: {:?}, rdp_level: {=u8:?}, iwdg_stop: {:?}, iwdg_stdby: {:?}, boot_sel: {:?}, boot0: {:?}, edata_en: {=bool:?}, single_bank: {=bool:?}, swap_bank: {=bool:?} }}",
+                "Optsr {{ iwdg_sw: {:?}, wwdg_sw: {:?}, nrst_stop: {=bool:?}, nrst_stdby: {=bool:?}, rdp_level: {:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, boot_sel: {:?}, boot0: {=bool:?}, edata_en: {=bool:?}, single_bank: {=bool:?}, swap_bank: {=bool:?} }}",
                 self.iwdg_sw(),
                 self.wwdg_sw(),
                 self.nrst_stop(),
@@ -1866,17 +1569,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Otpblr(pub u32);
     impl Otpblr {
-        #[doc = "OTP block lock."]
+        #[doc = "OTP block lock (1: the OTP block is locked against programming)."]
         #[must_use]
         #[inline(always)]
-        pub const fn lockbl(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0x00ff_ffff;
-            val as u32
+        pub const fn lockbl(&self, n: usize) -> bool {
+            assert!(n < 24usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "OTP block lock."]
+        #[doc = "OTP block lock (1: the OTP block is locked against programming)."]
         #[inline(always)]
-        pub const fn set_lockbl(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
+        pub const fn set_lockbl(&mut self, n: usize, val: bool) {
+            assert!(n < 24usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Otpblr {
@@ -1888,13 +1595,65 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Otpblr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Otpblr").field("lockbl", &self.lockbl()).finish()
+            f.debug_struct("Otpblr")
+                .field("lockbl[0]", &self.lockbl(0usize))
+                .field("lockbl[1]", &self.lockbl(1usize))
+                .field("lockbl[2]", &self.lockbl(2usize))
+                .field("lockbl[3]", &self.lockbl(3usize))
+                .field("lockbl[4]", &self.lockbl(4usize))
+                .field("lockbl[5]", &self.lockbl(5usize))
+                .field("lockbl[6]", &self.lockbl(6usize))
+                .field("lockbl[7]", &self.lockbl(7usize))
+                .field("lockbl[8]", &self.lockbl(8usize))
+                .field("lockbl[9]", &self.lockbl(9usize))
+                .field("lockbl[10]", &self.lockbl(10usize))
+                .field("lockbl[11]", &self.lockbl(11usize))
+                .field("lockbl[12]", &self.lockbl(12usize))
+                .field("lockbl[13]", &self.lockbl(13usize))
+                .field("lockbl[14]", &self.lockbl(14usize))
+                .field("lockbl[15]", &self.lockbl(15usize))
+                .field("lockbl[16]", &self.lockbl(16usize))
+                .field("lockbl[17]", &self.lockbl(17usize))
+                .field("lockbl[18]", &self.lockbl(18usize))
+                .field("lockbl[19]", &self.lockbl(19usize))
+                .field("lockbl[20]", &self.lockbl(20usize))
+                .field("lockbl[21]", &self.lockbl(21usize))
+                .field("lockbl[22]", &self.lockbl(22usize))
+                .field("lockbl[23]", &self.lockbl(23usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Otpblr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Otpblr {{ lockbl: {=u32:?} }}", self.lockbl())
+            defmt::write!(
+                f,
+                "Otpblr {{ lockbl[0]: {=bool:?}, lockbl[1]: {=bool:?}, lockbl[2]: {=bool:?}, lockbl[3]: {=bool:?}, lockbl[4]: {=bool:?}, lockbl[5]: {=bool:?}, lockbl[6]: {=bool:?}, lockbl[7]: {=bool:?}, lockbl[8]: {=bool:?}, lockbl[9]: {=bool:?}, lockbl[10]: {=bool:?}, lockbl[11]: {=bool:?}, lockbl[12]: {=bool:?}, lockbl[13]: {=bool:?}, lockbl[14]: {=bool:?}, lockbl[15]: {=bool:?}, lockbl[16]: {=bool:?}, lockbl[17]: {=bool:?}, lockbl[18]: {=bool:?}, lockbl[19]: {=bool:?}, lockbl[20]: {=bool:?}, lockbl[21]: {=bool:?}, lockbl[22]: {=bool:?}, lockbl[23]: {=bool:?} }}",
+                self.lockbl(0usize),
+                self.lockbl(1usize),
+                self.lockbl(2usize),
+                self.lockbl(3usize),
+                self.lockbl(4usize),
+                self.lockbl(5usize),
+                self.lockbl(6usize),
+                self.lockbl(7usize),
+                self.lockbl(8usize),
+                self.lockbl(9usize),
+                self.lockbl(10usize),
+                self.lockbl(11usize),
+                self.lockbl(12usize),
+                self.lockbl(13usize),
+                self.lockbl(14usize),
+                self.lockbl(15usize),
+                self.lockbl(16usize),
+                self.lockbl(17usize),
+                self.lockbl(18usize),
+                self.lockbl(19usize),
+                self.lockbl(20usize),
+                self.lockbl(21usize),
+                self.lockbl(22usize),
+                self.lockbl(23usize)
+            )
         }
     }
     #[doc = "FLASH privilege configuration register."]
@@ -2115,76 +1874,112 @@ pub mod regs {
             )
         }
     }
-    #[doc = "FLASH write page protection for bank1."]
+    #[doc = "FLASH write page protection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Wrp1r(pub u32);
-    impl Wrp1r {
-        #[doc = "Bank1 page protection option status byte."]
+    pub struct Wrp(pub u32);
+    impl Wrp {
+        #[doc = "Page group write protection (0: write protected, 1: not write protected). Each bit is a group of pages, see the reference manual for the group definition."]
         #[must_use]
         #[inline(always)]
-        pub const fn wrpsg1(&self) -> super::vals::Wrp1rWrpsg1 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            super::vals::Wrp1rWrpsg1::from_bits(val as u32)
+        pub const fn wrpsg(&self, n: usize) -> bool {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Bank1 page protection option status byte."]
+        #[doc = "Page group write protection (0: write protected, 1: not write protected). Each bit is a group of pages, see the reference manual for the group definition."]
         #[inline(always)]
-        pub const fn set_wrpsg1(&mut self, val: super::vals::Wrp1rWrpsg1) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val.to_bits() as u32) & 0xffff_ffff) << 0usize);
+        pub const fn set_wrpsg(&mut self, n: usize, val: bool) {
+            assert!(n < 32usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for Wrp1r {
+    impl Default for Wrp {
         #[inline(always)]
-        fn default() -> Wrp1r {
-            Wrp1r(0)
+        fn default() -> Wrp {
+            Wrp(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Wrp1r {
+    impl core::fmt::Debug for Wrp {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Wrp1r").field("wrpsg1", &self.wrpsg1()).finish()
+            f.debug_struct("Wrp")
+                .field("wrpsg[0]", &self.wrpsg(0usize))
+                .field("wrpsg[1]", &self.wrpsg(1usize))
+                .field("wrpsg[2]", &self.wrpsg(2usize))
+                .field("wrpsg[3]", &self.wrpsg(3usize))
+                .field("wrpsg[4]", &self.wrpsg(4usize))
+                .field("wrpsg[5]", &self.wrpsg(5usize))
+                .field("wrpsg[6]", &self.wrpsg(6usize))
+                .field("wrpsg[7]", &self.wrpsg(7usize))
+                .field("wrpsg[8]", &self.wrpsg(8usize))
+                .field("wrpsg[9]", &self.wrpsg(9usize))
+                .field("wrpsg[10]", &self.wrpsg(10usize))
+                .field("wrpsg[11]", &self.wrpsg(11usize))
+                .field("wrpsg[12]", &self.wrpsg(12usize))
+                .field("wrpsg[13]", &self.wrpsg(13usize))
+                .field("wrpsg[14]", &self.wrpsg(14usize))
+                .field("wrpsg[15]", &self.wrpsg(15usize))
+                .field("wrpsg[16]", &self.wrpsg(16usize))
+                .field("wrpsg[17]", &self.wrpsg(17usize))
+                .field("wrpsg[18]", &self.wrpsg(18usize))
+                .field("wrpsg[19]", &self.wrpsg(19usize))
+                .field("wrpsg[20]", &self.wrpsg(20usize))
+                .field("wrpsg[21]", &self.wrpsg(21usize))
+                .field("wrpsg[22]", &self.wrpsg(22usize))
+                .field("wrpsg[23]", &self.wrpsg(23usize))
+                .field("wrpsg[24]", &self.wrpsg(24usize))
+                .field("wrpsg[25]", &self.wrpsg(25usize))
+                .field("wrpsg[26]", &self.wrpsg(26usize))
+                .field("wrpsg[27]", &self.wrpsg(27usize))
+                .field("wrpsg[28]", &self.wrpsg(28usize))
+                .field("wrpsg[29]", &self.wrpsg(29usize))
+                .field("wrpsg[30]", &self.wrpsg(30usize))
+                .field("wrpsg[31]", &self.wrpsg(31usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Wrp1r {
+    impl defmt::Format for Wrp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Wrp1r {{ wrpsg1: {:?} }}", self.wrpsg1())
-        }
-    }
-    #[doc = "FLASH write page protection for bank2."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Wrp2r(pub u32);
-    impl Wrp2r {
-        #[doc = "Bank2 page protection option status byte."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wrpsg2(&self) -> super::vals::Wrp2rWrpsg2 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            super::vals::Wrp2rWrpsg2::from_bits(val as u32)
-        }
-        #[doc = "Bank2 page protection option status byte."]
-        #[inline(always)]
-        pub const fn set_wrpsg2(&mut self, val: super::vals::Wrp2rWrpsg2) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val.to_bits() as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Wrp2r {
-        #[inline(always)]
-        fn default() -> Wrp2r {
-            Wrp2r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Wrp2r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Wrp2r").field("wrpsg2", &self.wrpsg2()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Wrp2r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Wrp2r {{ wrpsg2: {:?} }}", self.wrpsg2())
+            defmt::write!(
+                f,
+                "Wrp {{ wrpsg[0]: {=bool:?}, wrpsg[1]: {=bool:?}, wrpsg[2]: {=bool:?}, wrpsg[3]: {=bool:?}, wrpsg[4]: {=bool:?}, wrpsg[5]: {=bool:?}, wrpsg[6]: {=bool:?}, wrpsg[7]: {=bool:?}, wrpsg[8]: {=bool:?}, wrpsg[9]: {=bool:?}, wrpsg[10]: {=bool:?}, wrpsg[11]: {=bool:?}, wrpsg[12]: {=bool:?}, wrpsg[13]: {=bool:?}, wrpsg[14]: {=bool:?}, wrpsg[15]: {=bool:?}, wrpsg[16]: {=bool:?}, wrpsg[17]: {=bool:?}, wrpsg[18]: {=bool:?}, wrpsg[19]: {=bool:?}, wrpsg[20]: {=bool:?}, wrpsg[21]: {=bool:?}, wrpsg[22]: {=bool:?}, wrpsg[23]: {=bool:?}, wrpsg[24]: {=bool:?}, wrpsg[25]: {=bool:?}, wrpsg[26]: {=bool:?}, wrpsg[27]: {=bool:?}, wrpsg[28]: {=bool:?}, wrpsg[29]: {=bool:?}, wrpsg[30]: {=bool:?}, wrpsg[31]: {=bool:?} }}",
+                self.wrpsg(0usize),
+                self.wrpsg(1usize),
+                self.wrpsg(2usize),
+                self.wrpsg(3usize),
+                self.wrpsg(4usize),
+                self.wrpsg(5usize),
+                self.wrpsg(6usize),
+                self.wrpsg(7usize),
+                self.wrpsg(8usize),
+                self.wrpsg(9usize),
+                self.wrpsg(10usize),
+                self.wrpsg(11usize),
+                self.wrpsg(12usize),
+                self.wrpsg(13usize),
+                self.wrpsg(14usize),
+                self.wrpsg(15usize),
+                self.wrpsg(16usize),
+                self.wrpsg(17usize),
+                self.wrpsg(18usize),
+                self.wrpsg(19usize),
+                self.wrpsg(20usize),
+                self.wrpsg(21usize),
+                self.wrpsg(22usize),
+                self.wrpsg(23usize),
+                self.wrpsg(24usize),
+                self.wrpsg(25usize),
+                self.wrpsg(26usize),
+                self.wrpsg(27usize),
+                self.wrpsg(28usize),
+                self.wrpsg(29usize),
+                self.wrpsg(30usize),
+                self.wrpsg(31usize)
+            )
         }
     }
 }
@@ -2274,6 +2069,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum BootSel {
+        #[doc = "BOOT0 signal is defined by the BOOT0 option bit."]
+        OptionBit = 0x0,
+        #[doc = "BOOT0 signal is defined by BOOT0 pin value (legacy mode)."]
+        Pin = 0x01,
+    }
+    impl BootSel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> BootSel {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for BootSel {
+        #[inline(always)]
+        fn from(val: u8) -> BootSel {
+            BootSel::from_bits(val)
+        }
+    }
+    impl From<BootSel> for u8 {
+        #[inline(always)]
+        fn from(val: BootSel) -> u8 {
+            BootSel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum CodeOp {
         #[doc = "No FLASH operation ongoing during previous reset."]
         NoFlashInt = 0x0,
@@ -2281,7 +2108,7 @@ pub mod vals {
         SingleWrInt = 0x01,
         _RESERVED_2 = 0x02,
         #[doc = "Page erase operation interrupted."]
-        PgEraseInt = 0x03,
+        PageEraseInt = 0x03,
         #[doc = "Bank erase operation interrupted."]
         BankEraseInt = 0x04,
         #[doc = "Mass erase operation interrupted."]
@@ -2390,143 +2217,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrBoot0 {
-        #[doc = "BOOT0 = 0."]
-        Low = 0x0,
-        #[doc = "BOOT0 = 1."]
-        High = 0x01,
-    }
-    impl OptsrBoot0 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrBoot0 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrBoot0 {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrBoot0 {
-            OptsrBoot0::from_bits(val)
-        }
-    }
-    impl From<OptsrBoot0> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrBoot0) -> u8 {
-            OptsrBoot0::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrBootSel {
-        #[doc = "BOOT0 signal is defined by the BOOT0 option bit."]
-        OptionBit = 0x0,
-        #[doc = "BOOT0 signal is defined by BOOT0 pin value (legacy mode)."]
-        Pin = 0x01,
-    }
-    impl OptsrBootSel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrBootSel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrBootSel {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrBootSel {
-            OptsrBootSel::from_bits(val)
-        }
-    }
-    impl From<OptsrBootSel> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrBootSel) -> u8 {
-            OptsrBootSel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrIwdgStdby {
-        #[doc = "Independent watchdog frozen in Standby mode."]
-        Frozen = 0x0,
-        #[doc = "Independent watchdog keep running in Standby mode."]
-        Running = 0x01,
-    }
-    impl OptsrIwdgStdby {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrIwdgStdby {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrIwdgStdby {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrIwdgStdby {
-            OptsrIwdgStdby::from_bits(val)
-        }
-    }
-    impl From<OptsrIwdgStdby> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrIwdgStdby) -> u8 {
-            OptsrIwdgStdby::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrIwdgStop {
-        #[doc = "Independent watchdog frozen in system Stop mode."]
-        Frozen = 0x0,
-        #[doc = "Independent watchdog keep running in system Stop mode."]
-        Running = 0x01,
-    }
-    impl OptsrIwdgStop {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrIwdgStop {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrIwdgStop {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrIwdgStop {
-            OptsrIwdgStop::from_bits(val)
-        }
-    }
-    impl From<OptsrIwdgStop> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrIwdgStop) -> u8 {
-            OptsrIwdgStop::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrIwdgSw {
+    pub enum IwdgSw {
         #[doc = "IWDG watchdog is controlled by hardware."]
         Hardware = 0x0,
         #[doc = "IWDG watchdog is controlled by software."]
         Software = 0x01,
     }
-    impl OptsrIwdgSw {
+    impl IwdgSw {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrIwdgSw {
+        pub const fn from_bits(val: u8) -> IwdgSw {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -2534,112 +2233,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for OptsrIwdgSw {
+    impl From<u8> for IwdgSw {
         #[inline(always)]
-        fn from(val: u8) -> OptsrIwdgSw {
-            OptsrIwdgSw::from_bits(val)
+        fn from(val: u8) -> IwdgSw {
+            IwdgSw::from_bits(val)
         }
     }
-    impl From<OptsrIwdgSw> for u8 {
+    impl From<IwdgSw> for u8 {
         #[inline(always)]
-        fn from(val: OptsrIwdgSw) -> u8 {
-            OptsrIwdgSw::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrNrstStdby {
-        #[doc = "a reset is generated when entering Standby mode on core domain."]
-        Reset = 0x0,
-        #[doc = "no reset generated when entering Standby mode on core domain."]
-        NoReset = 0x01,
-    }
-    impl OptsrNrstStdby {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrNrstStdby {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrNrstStdby {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrNrstStdby {
-            OptsrNrstStdby::from_bits(val)
-        }
-    }
-    impl From<OptsrNrstStdby> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrNrstStdby) -> u8 {
-            OptsrNrstStdby::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrNrstStop {
-        #[doc = "a reset is generated when entering Stop mode on core domain."]
-        Reset = 0x0,
-        #[doc = "no reset generated when entering Stop mode on core domain."]
-        NoReset = 0x01,
-    }
-    impl OptsrNrstStop {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrNrstStop {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrNrstStop {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrNrstStop {
-            OptsrNrstStop::from_bits(val)
-        }
-    }
-    impl From<OptsrNrstStop> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrNrstStop) -> u8 {
-            OptsrNrstStop::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum OptsrWwdgSw {
-        #[doc = "WWDG watchdog is controlled by hardware."]
-        Hardware = 0x0,
-        #[doc = "WWDG watchdog is controlled by software."]
-        Software = 0x01,
-    }
-    impl OptsrWwdgSw {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> OptsrWwdgSw {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for OptsrWwdgSw {
-        #[inline(always)]
-        fn from(val: u8) -> OptsrWwdgSw {
-            OptsrWwdgSw::from_bits(val)
-        }
-    }
-    impl From<OptsrWwdgSw> for u8 {
-        #[inline(always)]
-        fn from(val: OptsrWwdgSw) -> u8 {
-            OptsrWwdgSw::to_bits(val)
+        fn from(val: IwdgSw) -> u8 {
+            IwdgSw::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2676,100 +2279,87 @@ pub mod vals {
     }
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Wrp1rWrpsg1(u32);
-    impl Wrp1rWrpsg1 {
-        #[doc = "write protected;."]
-        pub const Protected: Self = Self(0x0);
-        #[doc = "not write protected."]
-        pub const Unprotected: Self = Self(0x01);
+    pub struct RdpLevel(u8);
+    impl RdpLevel {
+        #[doc = "L2 (Closed): no debug."]
+        pub const Level2: Self = Self(0x72);
+        #[doc = "L2_wBS (Closed + boundary scan): no debug, boundary scan available under reset."]
+        pub const Level2boundaryScan: Self = Self(0xd1);
+        #[doc = "L0 (Open): full debug capabilities."]
+        pub const Level0: Self = Self(0xed);
     }
-    impl Wrp1rWrpsg1 {
-        pub const fn from_bits(val: u32) -> Wrp1rWrpsg1 {
-            Self(val & 0xffff_ffff)
+    impl RdpLevel {
+        pub const fn from_bits(val: u8) -> RdpLevel {
+            Self(val & 0xff)
         }
-        pub const fn to_bits(self) -> u32 {
+        pub const fn to_bits(self) -> u8 {
             self.0
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Wrp1rWrpsg1 {
+    impl core::fmt::Debug for RdpLevel {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0x0 => f.write_str("Protected"),
-                0x01 => f.write_str("Unprotected"),
+                0x72 => f.write_str("Level2"),
+                0xd1 => f.write_str("Level2boundaryScan"),
+                0xed => f.write_str("Level0"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Wrp1rWrpsg1 {
+    impl defmt::Format for RdpLevel {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0x0 => defmt::write!(f, "Protected"),
-                0x01 => defmt::write!(f, "Unprotected"),
+                0x72 => defmt::write!(f, "Level2"),
+                0xd1 => defmt::write!(f, "Level2boundaryScan"),
+                0xed => defmt::write!(f, "Level0"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
     }
-    impl From<u32> for Wrp1rWrpsg1 {
+    impl From<u8> for RdpLevel {
         #[inline(always)]
-        fn from(val: u32) -> Wrp1rWrpsg1 {
-            Wrp1rWrpsg1::from_bits(val)
+        fn from(val: u8) -> RdpLevel {
+            RdpLevel::from_bits(val)
         }
     }
-    impl From<Wrp1rWrpsg1> for u32 {
+    impl From<RdpLevel> for u8 {
         #[inline(always)]
-        fn from(val: Wrp1rWrpsg1) -> u32 {
-            Wrp1rWrpsg1::to_bits(val)
+        fn from(val: RdpLevel) -> u8 {
+            RdpLevel::to_bits(val)
         }
     }
-    #[repr(transparent)]
+    #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Wrp2rWrpsg2(u32);
-    impl Wrp2rWrpsg2 {
-        #[doc = "write protected."]
-        pub const Protected: Self = Self(0x0);
-        #[doc = "not write protected."]
-        pub const Unprotected: Self = Self(0x01);
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum WwdgSw {
+        #[doc = "WWDG watchdog is controlled by hardware."]
+        Hardware = 0x0,
+        #[doc = "WWDG watchdog is controlled by software."]
+        Software = 0x01,
     }
-    impl Wrp2rWrpsg2 {
-        pub const fn from_bits(val: u32) -> Wrp2rWrpsg2 {
-            Self(val & 0xffff_ffff)
-        }
-        pub const fn to_bits(self) -> u32 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Wrp2rWrpsg2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Protected"),
-                0x01 => f.write_str("Unprotected"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Wrp2rWrpsg2 {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Protected"),
-                0x01 => defmt::write!(f, "Unprotected"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u32> for Wrp2rWrpsg2 {
+    impl WwdgSw {
         #[inline(always)]
-        fn from(val: u32) -> Wrp2rWrpsg2 {
-            Wrp2rWrpsg2::from_bits(val)
+        pub const fn from_bits(val: u8) -> WwdgSw {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<Wrp2rWrpsg2> for u32 {
+    impl From<u8> for WwdgSw {
         #[inline(always)]
-        fn from(val: Wrp2rWrpsg2) -> u32 {
-            Wrp2rWrpsg2::to_bits(val)
+        fn from(val: u8) -> WwdgSw {
+            WwdgSw::from_bits(val)
+        }
+    }
+    impl From<WwdgSw> for u8 {
+        #[inline(always)]
+        fn from(val: WwdgSw) -> u8 {
+            WwdgSw::to_bits(val)
         }
     }
 }

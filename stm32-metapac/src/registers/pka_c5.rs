@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Pka",
         extends: None,
-        description: Some("PKA register blank and RAM."),
+        description: Some("Public key accelerator."),
         items: &[
             BlockItem {
                 name: "cr",
@@ -93,7 +93,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cmfc",
-                    description: Some("Clear chaining mode flag."),
+                    description: Some(
+                        "Clear chaining mode flag (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -117,7 +119,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "start",
-                    description: Some("start the operation."),
+                    description: Some("Start the operation."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -129,7 +131,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mode"),
                 },
                 Field {
                     name: "procendie",
@@ -165,7 +167,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cmfie",
-                    description: Some("Chaining mode flags interrupt enable."),
+                    description: Some(
+                        "Chaining mode flags interrupt enable (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -197,7 +201,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccen",
-                    description: Some("Coupling and chaining mode enable."),
+                    description: Some(
+                        "Coupling and chaining mode enable (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -205,7 +211,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rngokf",
-                    description: Some("RNG OK flag."),
+                    description: Some("RNG OK flag (coupling and chaining bridge; not present on STM32G534/G544)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -213,7 +219,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dataokf",
-                    description: Some("Data OK flag."),
+                    description: Some("Data OK flag (coupling and chaining bridge; not present on STM32G534/G544)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -221,7 +227,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "increrrf",
-                    description: Some("Increment error flag."),
+                    description: Some(
+                        "Increment error flag (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -229,7 +237,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "datazf",
-                    description: Some("Data 0-ed error flag."),
+                    description: Some(
+                        "Data 0-ed error flag (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -237,7 +247,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "trzerrf",
-                    description: Some("Trailing 0s error flag."),
+                    description: Some(
+                        "Trailing 0s error flag (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -245,7 +257,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mderrf",
-                    description: Some("Mode error flag."),
+                    description: Some("Mode error flag (coupling and chaining bridge; not present on STM32G534/G544)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -253,7 +265,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rngerrf",
-                    description: Some("RNG error flag."),
+                    description: Some("RNG error flag (coupling and chaining bridge; not present on STM32G534/G544)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -301,7 +313,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cmf",
-                    description: Some("Chaining mode flags."),
+                    description: Some(
+                        "Chaining mode flags (coupling and chaining bridge; not present on STM32G534/G544).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -310,5 +324,116 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "Mode",
+        description: None,
+        bit_size: 6,
+        variants: &[
+            EnumVariant {
+                name: "ArithmeticAdd",
+                description: Some("Arithmetic addition."),
+                value: 9,
+            },
+            EnumVariant {
+                name: "ArithmeticMul",
+                description: Some("Arithmetic multiplication."),
+                value: 11,
+            },
+            EnumVariant {
+                name: "ArithmeticSub",
+                description: Some("Arithmetic subtraction."),
+                value: 10,
+            },
+            EnumVariant {
+                name: "Comparison",
+                description: Some("Arithmetic comparison."),
+                value: 12,
+            },
+            EnumVariant {
+                name: "EccCompleteAdd",
+                description: Some("ECC complete addition."),
+                value: 35,
+            },
+            EnumVariant {
+                name: "EccDoubleBaseLadder",
+                description: Some("ECC double base ladder."),
+                value: 39,
+            },
+            EnumVariant {
+                name: "EccMul",
+                description: Some("Montgomery parameter computation then ECC scalar multiplication."),
+                value: 32,
+            },
+            EnumVariant {
+                name: "EccProjectiveToAffine",
+                description: Some("ECC projective to affine."),
+                value: 47,
+            },
+            EnumVariant {
+                name: "EcdsaSign",
+                description: Some("ECDSA sign."),
+                value: 36,
+            },
+            EnumVariant {
+                name: "EcdsaVerification",
+                description: Some("ECDSA verification."),
+                value: 38,
+            },
+            EnumVariant {
+                name: "ModularAdd",
+                description: Some("Modular addition."),
+                value: 14,
+            },
+            EnumVariant {
+                name: "ModularExpFast",
+                description: Some("Modular exponentiation only (Montgomery parameter must be loaded first)."),
+                value: 2,
+            },
+            EnumVariant {
+                name: "ModularExpProtect",
+                description: Some("Modular exponentiation (protected, used when manipulating secrets)."),
+                value: 3,
+            },
+            EnumVariant {
+                name: "ModularInv",
+                description: Some("Modular inversion."),
+                value: 8,
+            },
+            EnumVariant {
+                name: "ModularRed",
+                description: Some("Modular reduction."),
+                value: 13,
+            },
+            EnumVariant {
+                name: "ModularSub",
+                description: Some("Modular subtraction."),
+                value: 15,
+            },
+            EnumVariant {
+                name: "MontgomeryMul",
+                description: Some("Montgomery multiplication."),
+                value: 16,
+            },
+            EnumVariant {
+                name: "MontgomeryParam",
+                description: Some("Montgomery parameter computation only."),
+                value: 1,
+            },
+            EnumVariant {
+                name: "MontgomeryParamModularExp",
+                description: Some("Montgomery parameter computation then modular exponentiation."),
+                value: 0,
+            },
+            EnumVariant {
+                name: "PointCheck",
+                description: Some("Point on elliptic curve Fp check."),
+                value: 40,
+            },
+            EnumVariant {
+                name: "RsaCrtExp",
+                description: Some("RSA CRT exponentiation."),
+                value: 7,
+            },
+        ],
+    }],
 };

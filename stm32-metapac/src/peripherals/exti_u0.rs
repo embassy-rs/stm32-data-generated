@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "External interrupt/event controller"]
+#[doc = "Extended interrupts and event controller"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Exti {
     ptr: *mut u8,
@@ -19,49 +19,49 @@ impl Exti {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Rising Trigger selection register"]
+    #[doc = "Rising trigger selection register."]
     #[inline(always)]
     pub const fn rtsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 40usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
     }
-    #[doc = "Falling Trigger selection register"]
+    #[doc = "Falling trigger selection register."]
     #[inline(always)]
     pub const fn ftsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 40usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 32usize) as _) }
     }
-    #[doc = "Software interrupt event register"]
+    #[doc = "Software interrupt event register."]
     #[inline(always)]
     pub const fn swier(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 40usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 32usize) as _) }
     }
-    #[doc = "Rising pending register"]
+    #[doc = "Rising edge pending register."]
     #[inline(always)]
     pub const fn rpr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 40usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 32usize) as _) }
     }
-    #[doc = "Falling pending register"]
+    #[doc = "Falling edge pending register."]
     #[inline(always)]
     pub const fn fpr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 1usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 40usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 32usize) as _) }
     }
-    #[doc = "Configuration register"]
+    #[doc = "External interrupt selection register."]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize + n * 4usize) as _) }
     }
-    #[doc = "Interrupt mask register"]
+    #[doc = "CPU wake-up with interrupt mask register."]
     #[inline(always)]
     pub const fn imr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 16usize) as _) }
     }
-    #[doc = "Event mask register"]
+    #[doc = "CPU wake-up with event mask register."]
     #[inline(always)]
     pub const fn emr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
@@ -69,12 +69,12 @@ impl Exti {
     }
 }
 pub mod regs {
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "External interrupt selection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI configuration bits"]
+        #[doc = "EXTI GPIO port selection."]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -83,7 +83,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "EXTI configuration bits"]
+        #[doc = "EXTI GPIO port selection."]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);

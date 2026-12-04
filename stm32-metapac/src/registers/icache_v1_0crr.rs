@@ -83,7 +83,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "en",
-                    description: Some("EN."),
+                    description: Some("Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -92,7 +92,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cacheinv",
                     description: Some(
-                        "Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect.",
+                        "Cache invalidation. Set by software and cleared by hardware when the BUSYF flag is set (during cache maintenance operation). Writing 0 has no effect.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -102,7 +102,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "waysel",
                     description: Some(
-                        "This bit allows user to choose ICACHE set-associativity. It can be written by software only when cache is disabled (EN = 0).",
+                        "Cache associativity mode selection. Can be written by software only when cache is disabled (EN = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,

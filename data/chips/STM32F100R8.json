@@ -3151,7 +3151,7 @@
           "address": 1073821696,
           "registers": {
             "kind": "usart",
-            "version": "v1",
+            "version": "v2",
             "block": "USART"
           },
           "rcc": {
@@ -3244,7 +3244,7 @@
           "address": 1073759232,
           "registers": {
             "kind": "usart",
-            "version": "v1",
+            "version": "v2",
             "block": "USART"
           },
           "rcc": {
@@ -3329,7 +3329,7 @@
           "address": 1073760256,
           "registers": {
             "kind": "usart",
-            "version": "v1",
+            "version": "v2",
             "block": "USART"
           },
           "rcc": {

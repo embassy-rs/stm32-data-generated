@@ -220,7 +220,7 @@ pub mod adc;
 pub mod bdma;
 #[path = "../../peripherals/comp_u0.rs"]
 pub mod comp;
-#[path = "../../peripherals/crc_v3.rs"]
+#[path = "../../peripherals/crc_v3_h5_ef.rs"]
 pub mod crc;
 #[path = "../../peripherals/dac_v4.rs"]
 pub mod dac;
@@ -234,7 +234,7 @@ pub mod exti;
 pub mod flash;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/iwdg_v3.rs"]
 pub mod iwdg;
@@ -254,9 +254,9 @@ pub mod rtc;
 pub mod spi;
 #[path = "../../peripherals/syscfg_u0.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/timer_v2.rs"]
+#[path = "../../peripherals/timer_v3.rs"]
 pub mod timer;
-#[path = "../../peripherals/tsc_v2.rs"]
+#[path = "../../peripherals/tsc_v1.rs"]
 pub mod tsc;
 #[path = "../../peripherals/tscal_v1.rs"]
 pub mod tscal;

@@ -312,7 +312,7 @@ pub mod lptim;
 pub mod pka;
 #[path = "../../peripherals/pwr_wb.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_wb.rs"]
+#[path = "../../peripherals/rcc_wb1.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rng_v1.rs"]
 pub mod rng;

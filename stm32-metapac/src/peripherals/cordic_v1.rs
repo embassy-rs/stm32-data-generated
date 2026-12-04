@@ -26,12 +26,12 @@ impl Cordic {
     }
     #[doc = "Argument register."]
     #[inline(always)]
-    pub const fn wdata(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn wdata(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Result register."]
     #[inline(always)]
-    pub const fn rdata(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn rdata(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
 }
@@ -89,14 +89,14 @@ pub mod regs {
         pub const fn set_ien(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Enable DMA wread channel."]
+        #[doc = "Enable DMA read channel."]
         #[must_use]
         #[inline(always)]
         pub const fn dmaren(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable DMA wread channel."]
+        #[doc = "Enable DMA read channel."]
         #[inline(always)]
         pub const fn set_dmaren(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);

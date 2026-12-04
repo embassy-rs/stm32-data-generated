@@ -63,8 +63,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "emr",
-                description: Some("Event mask register"),
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
+                description: Some("Event mask register. Only EMR1 exists on STM32WLE (no EMR2)."),
+                array: Some(Array::Regular(RegularArray { len: 1, stride: 16 })),
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,

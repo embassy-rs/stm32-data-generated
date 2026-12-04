@@ -161,14 +161,8 @@
       },
       {
         "name": "VBATEN",
-        "description": "VBAT enable",
+        "description": "VBAT enable (not available on STM32C0)",
         "bit_offset": 24,
-        "bit_size": 1
-      },
-      {
-        "name": "LFMEN",
-        "description": "Low frequency mode enable",
-        "bit_offset": 25,
         "bit_size": 1
       }
     ]
@@ -303,9 +297,10 @@
       },
       {
         "name": "TOVS",
-        "description": "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)",
+        "description": "Triggered oversampling",
         "bit_offset": 9,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "TROVS"
       },
       {
         "name": "LFTRIG",
@@ -327,7 +322,7 @@
     "fields": [
       {
         "name": "CHSEL",
-        "description": "Channel-x selection",
+        "description": "Channel-x selection (channels above the device channel count are reserved; WL has 18, G0 19, U0 20, C0 23)",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -832,6 +827,21 @@
       {
         "name": "Backward",
         "description": "Backward scan (from the highest channel to channel 0)",
+        "value": 1
+      }
+    ]
+  },
+  "enum/TROVS": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Automatic",
+        "description": "All oversampled conversions for a channel are done consecutively after a trigger",
+        "value": 0
+      },
+      {
+        "name": "Triggered",
+        "description": "Each oversampled conversion for a channel needs a trigger",
         "value": 1
       }
     ]

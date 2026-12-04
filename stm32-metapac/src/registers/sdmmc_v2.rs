@@ -184,9 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "idmactrlr",
-                description: Some(
-                    "The receive and transmit FIFOs can be read or written as 32-bit wide registers. The FIFOs contain 32 entries on 32 sequential addresses. This allows the CPU to use its load and store multiple operands to read from/write to the FIFO.",
-                ),
+                description: Some("SDMMC DMA control register"),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -237,9 +235,9 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "fifor",
                 description: Some(
-                    "The receive and transmit FIFOs can be only read or written as word (32-bit) wide registers. The FIFOs contain 16 entries on sequential addresses. This allows the CPU to use its load and store multiple operands to read from/write to the FIFO.When accessing SDMMC_FIFOR with half word or byte access an AHB bus fault is generated.",
+                    "SDMMC data FIFO registers. The FIFO contains 16 entries on sequential addresses; accessing it with half word or byte access generates an AHB bus fault.",
                 ),
-                array: None,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 4 })),
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -249,7 +247,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ver",
-                description: Some("SDMMC IP version register"),
+                description: Some("SDMMC IP version register (not documented in the reference manuals)"),
                 array: None,
                 byte_offset: 0x3f4,
                 inner: BlockItemInner::Register(Register {
@@ -260,7 +258,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "id",
-                description: Some("SDMMC IP identification register"),
+                description: Some("SDMMC IP identification register (not documented in the reference manuals)"),
                 array: None,
                 byte_offset: 0x3f8,
                 inner: BlockItemInner::Register(Register {
@@ -344,7 +342,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Widbus"),
                 },
                 Field {
                     name: "negedge",
@@ -394,7 +392,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Selclkrx"),
                 },
             ],
         },
@@ -444,7 +442,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Waitresp"),
                 },
                 Field {
                     name: "waitint",
@@ -568,12 +566,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dtmode"),
                 },
                 Field {
                     name: "dblocksize",
                     description: Some(
-                        "Data block size This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0). Define the data block length when the block data transfer mode is selected: When DATALENGTH is not a multiple of DBLOCKSIZE, the transfered data is truncated at a multiple of DBLOCKSIZE. (Any remain data will not be transfered.) When DDR = 1, DBLOCKSIZE = 0000 shall not be used. (No data will be transfered)",
+                        "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved). Can only be written when DPSM is inactive (DPSMACT = 0). When DDR = 1, 0 must not be used.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -926,7 +924,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "idmabndt",
                 description: Some(
-                    "Number of transfers per buffer. This 8-bit value shall be multiplied by 8 to get the size of the buffer in 32-bit words and by 32 to get the size of the buffer in bytes. Example: IDMABNDT = 0x01: buffer size = 8 words = 32 bytes. These bits can only be written by firmware when DPSM is inactive (DPSMACT = 0).",
+                    "Number of bytes per buffer. This 8-bit value must be multiplied by 8 to get the size of the buffer in 32-bit words and by 32 to get the size of the buffer in bytes. Example: IDMABNDT = 0x01: buffer size = 8 words = 32 bytes. These bits can only be written by firmware when DPSM is inactive (DPSMACT = 0).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                 bit_size: 8,
@@ -955,7 +953,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "idmabmode",
                     description: Some(
-                        "Buffer mode selection. This bit can only be written by firmware when DPSM is inactive (DPSMACT = 0).",
+                        "Buffer mode selection (0 = single buffer mode, 1 = double buffer mode). Can only be written when DPSM is inactive (DPSMACT = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -1223,12 +1221,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pwrctrl",
                     description: Some(
-                        "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL?11). These bits are used to define the functional state of the SDMMC signals: Any further write will be ignored, PWRCTRL value will keep 11.",
+                        "SDMMC state control bits. These bits can only be written when the SDMMC is not in the power-on state (PWRCTRL != 11).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pwrctrl"),
                 },
                 Field {
                     name: "vswitch",
@@ -1271,7 +1269,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "cardstatus",
-                description: Some("see Table 432"),
+                description: Some("Card status (part of the received response)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -1613,5 +1611,130 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Dtmode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Block",
+                    description: Some("Block data transfer ending on block count"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "BlockStop",
+                    description: Some(
+                        "Block data transfer ending with STOP_TRANSMISSION command (not to be used with DTEN initiated data transfers)",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "EmmcStream",
+                    description: Some("e-MMC stream data transfer (WIDBUS must select 1-bit wide bus mode)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "SdioMultibyte",
+                    description: Some("SDIO multibyte data transfer"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Pwrctrl",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "PowerCycle",
+                    description: Some("Power-cycle (SDMMC disabled, D[7:0], CMD and CK driven low)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "PowerOff",
+                    description: Some(
+                        "After reset, reset state (SDMMC disabled, D[7:0] and CMD HiZ, CK driven low). When written, power-off (SDMMC disabled, D[7:0], CMD and CK driven high)",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "PowerOn",
+                    description: Some("Power-on, the card is clocked"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Selclkrx",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Ckin",
+                    description: Some("SDMMC_CKIN feedback clock selected as receive clock"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "FbCk",
+                    description: Some("sdmmc_fb_ck tuned feedback clock selected as receive clock"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "IoInCk",
+                    description: Some("sdmmc_io_in_ck selected as receive clock"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Waitresp",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "LongResponse",
+                    description: Some("Long response, expect CMDREND or CCRCFAIL flag"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "NoResponse",
+                    description: Some("No response, expect CMDSENT flag"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ShortResponse",
+                    description: Some("Short response, expect CMDREND or CCRCFAIL flag"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "ShortResponseNoCrc",
+                    description: Some("Short response, expect CMDREND flag (no CRC)"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Widbus",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BusWidth1",
+                    description: Some("Default 1-bit wide bus mode, D0 used (does not support DDR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "BusWidth4",
+                    description: Some("4-bit wide bus mode, D[3:0] used"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "BusWidth8",
+                    description: Some("8-bit wide bus mode, D[7:0] used"),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

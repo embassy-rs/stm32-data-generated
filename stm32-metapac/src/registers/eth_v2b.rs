@@ -261,7 +261,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x164,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Dmacmfcr"),
                     }),
@@ -329,14 +329,14 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "macvtcr",
-                    description: Some("VLAN tag Control register."),
+                    name: "macvtr",
+                    description: Some("VLAN tag register."),
                     array: None,
                     byte_offset: 0x50,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Macvtcr"),
+                        fieldset: Some("Macvtr"),
                     }),
                 },
                 BlockItem {
@@ -369,7 +369,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Macivir"),
+                        fieldset: Some("Macvir"),
                     }),
                 },
                 BlockItem {
@@ -400,7 +400,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0xb0,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Macisr"),
                     }),
@@ -422,7 +422,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0xb8,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MacRxTxSr"),
                     }),
@@ -644,7 +644,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Maca0lr"),
+                        fieldset: Some("Macalr"),
                     }),
                 },
                 BlockItem {
@@ -686,7 +686,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x704,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MmcRxInterrupt"),
                     }),
@@ -697,7 +697,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x708,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MmcTxInterrupt"),
                     }),
@@ -835,136 +835,11 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "macl3l4c0r",
-                    description: Some("L3 and L4 control 0 register."),
-                    array: None,
+                    name: "macl3l4",
+                    description: Some("Layer 3 and layer 4 filter."),
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 48 })),
                     byte_offset: 0x900,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3l4c0r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl4a0r",
-                    description: Some("Layer4 Address filter 0 register."),
-                    array: None,
-                    byte_offset: 0x904,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl4a0r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a00r",
-                    description: Some("Layer3 Address 0 filter 0 register."),
-                    array: None,
-                    byte_offset: 0x910,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a00r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a10r",
-                    description: Some("Layer3 Address 1 filter 0 register."),
-                    array: None,
-                    byte_offset: 0x914,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a10r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a20r",
-                    description: Some("Layer3 Address 2 filter 0 register."),
-                    array: None,
-                    byte_offset: 0x918,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a20r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a30r",
-                    description: Some("Layer3 Address 3 filter 0 register."),
-                    array: None,
-                    byte_offset: 0x91c,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a30r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3l4c1r",
-                    description: Some("L3 and L4 control 1 register."),
-                    array: None,
-                    byte_offset: 0x930,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3l4c1r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl4a1r",
-                    description: Some("Layer 4 address filter 1 register."),
-                    array: None,
-                    byte_offset: 0x934,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl4a1r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a01r",
-                    description: Some("Layer3 address 0 filter 1 Register."),
-                    array: None,
-                    byte_offset: 0x940,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a01r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a11r",
-                    description: Some("Layer3 address 1 filter 1 register."),
-                    array: None,
-                    byte_offset: 0x944,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a11r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a21r",
-                    description: Some("Layer3 address 2 filter 1 Register."),
-                    array: None,
-                    byte_offset: 0x948,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a21r"),
-                    }),
-                },
-                BlockItem {
-                    name: "macl3a31r",
-                    description: Some("Layer3 address 3 filter 1 register."),
-                    array: None,
-                    byte_offset: 0x94c,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Macl3a31r"),
-                    }),
+                    inner: BlockItemInner::Block(BlockItemBlock { block: "Macl3l4" }),
                 },
                 BlockItem {
                     name: "mac_iacr",
@@ -1040,7 +915,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Macstsur"),
+                        fieldset: Some("Macstsr"),
                     }),
                 },
                 BlockItem {
@@ -1071,7 +946,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0xb20,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Mactssr"),
                     }),
@@ -1084,7 +959,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Macrxdti"),
+                        fieldset: Some("MacRxDti"),
                     }),
                 },
                 BlockItem {
@@ -1104,7 +979,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0xb30,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MacTxTssnr"),
                     }),
@@ -1375,7 +1250,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x104,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MtlTxQur"),
                     }),
@@ -1419,7 +1294,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x134,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MtlRxQmpocr"),
                     }),
@@ -1433,6 +1308,46 @@ pub(crate) static REGISTERS: IR = IR {
                         access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("MtlRxQdr"),
+                    }),
+                },
+            ],
+        },
+        Block {
+            name: "Macl3l4",
+            extends: None,
+            description: Some("Layer 3 and layer 4 filter."),
+            items: &[
+                BlockItem {
+                    name: "macl3l4cr",
+                    description: Some("L3 and L4 control register."),
+                    array: None,
+                    byte_offset: 0x0,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Macl3l4cr"),
+                    }),
+                },
+                BlockItem {
+                    name: "macl4ar",
+                    description: Some("Layer 4 address register."),
+                    array: None,
+                    byte_offset: 0x4,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Macl4ar"),
+                    }),
+                },
+                BlockItem {
+                    name: "macl3ar",
+                    description: Some("Layer 3 address register."),
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                    byte_offset: 0x10,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Macl3ar"),
                     }),
                 },
             ],
@@ -1543,7 +1458,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Itcu"),
+                    enumm: Some("Rwtu"),
                 },
                 Field {
                     name: "rbct",
@@ -2137,7 +2052,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Intm"),
                 },
             ],
         },
@@ -2242,6 +2157,20 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "MacRxDti",
+            extends: None,
+            description: Some("Rx domain time increment register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "rxns",
+                description: Some("Receive domain time increment value in nanoseconds."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                bit_size: 16,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "MacRxFcr",
@@ -2432,20 +2361,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Maca0lr",
-            extends: None,
-            description: Some("MAC Address 0 low register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "addrlo",
-                description: Some("MAC Address x [31:0]."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "Macacr",
             extends: None,
             description: Some("Auxiliary control register."),
@@ -2593,7 +2508,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Prelen"),
                 },
                 Field {
                     name: "dc",
@@ -2609,7 +2524,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Bl"),
                 },
                 Field {
                     name: "dr",
@@ -2729,7 +2644,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ipg"),
                 },
                 Field {
                     name: "ipc",
@@ -2745,7 +2660,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sarc"),
                 },
                 Field {
                     name: "arpen",
@@ -2762,24 +2677,14 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("CSR software control register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "rcwe",
-                    description: Some("Register Clear on Write 1 Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seen",
-                    description: Some("Slave Error Response Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "rcwe",
+                description: Some("Register Clear on Write 1 Enable."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Macdr",
@@ -2817,7 +2722,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tfcsts"),
                 },
             ],
         },
@@ -3063,7 +2968,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Actphysel"),
                 },
             ],
         },
@@ -3540,173 +3445,29 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Macivir",
+            name: "Macl3ar",
             extends: None,
-            description: Some("Inner VLAN inclusion register."),
+            description: Some("Layer 3 address register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "l3a",
+                description: Some(
+                    "Layer 3 address field. IPv4: index 0 is the source address, index 1 the destination address. IPv6: indexes 0..3 hold bits 31:0..127:96 of the address.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Macl3l4cr",
+            extends: None,
+            description: Some("L3 and L4 control register."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "vlt",
-                    description: Some("VLAN Tag for Transmit Packets."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "vlc",
-                    description: Some("VLAN Tag Control in Transmit Packets."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "vlp",
-                    description: Some("VLAN Priority Control."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "csvl",
-                    description: Some("C-VLAN or S-VLAN."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "vlti",
-                    description: Some("VLAN Tag Input."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Macl3a00r",
-            extends: None,
-            description: Some("Layer3 Address 0 filter 0 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a00",
-                description: Some("Layer 3 Address 0 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a01r",
-            extends: None,
-            description: Some("Layer3 address 0 filter 1 Register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a01",
-                description: Some("Layer 3 Address 0 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a10r",
-            extends: None,
-            description: Some("Layer3 Address 1 filter 0 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a10",
-                description: Some("Layer 3 Address 1 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a11r",
-            extends: None,
-            description: Some("Layer3 address 1 filter 1 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a11",
-                description: Some("Layer 3 Address 1 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a20r",
-            extends: None,
-            description: Some("Layer3 Address 2 filter 0 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a20",
-                description: Some("Layer 3 Address 2 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a21r",
-            extends: None,
-            description: Some("Layer3 address 2 filter 1 Register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a21",
-                description: Some("Layer 3 Address 2 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a30r",
-            extends: None,
-            description: Some("Layer3 Address 3 filter 0 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a30",
-                description: Some("Layer 3 Address 3 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3a31r",
-            extends: None,
-            description: Some("Layer3 address 3 filter 1 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "l3a31",
-                description: Some("Layer 3 Address 3 Field."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macl3l4c0r",
-            extends: None,
-            description: Some("L3 and L4 control 0 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "l3pen0",
+                    name: "l3pen",
                     description: Some("Layer 3 Protocol Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -3714,7 +3475,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l3sam0",
+                    name: "l3sam",
                     description: Some("Layer 3 IP SA Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -3722,7 +3483,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l3saim0",
+                    name: "l3saim",
                     description: Some("Layer 3 IP SA Inverse Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -3730,7 +3491,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l3dam0",
+                    name: "l3dam",
                     description: Some("Layer 3 IP DA Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -3738,7 +3499,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l3daim0",
+                    name: "l3daim",
                     description: Some("Layer 3 IP DA Inverse Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -3746,7 +3507,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l3hsbm0",
+                    name: "l3hsbm",
                     description: Some("Layer 3 IP SA higher bits match."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 5,
@@ -3754,7 +3515,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l3hdbm0",
+                    name: "l3hdbm",
                     description: Some("Layer 3 IP DA higher bits match."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 5,
@@ -3762,7 +3523,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l4pen0",
+                    name: "l4pen",
                     description: Some("Layer 4 Protocol Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -3770,7 +3531,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l4spm0",
+                    name: "l4spm",
                     description: Some("Layer 4 Source Port Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -3778,7 +3539,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l4spim0",
+                    name: "l4spim",
                     description: Some("Layer 4 Source Port Inverse Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -3786,7 +3547,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l4dpm0",
+                    name: "l4dpm",
                     description: Some("Layer 4 Destination Port Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
@@ -3794,7 +3555,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l4dpim0",
+                    name: "l4dpim",
                     description: Some("Layer 4 Destination Port Inverse Match Enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -3804,117 +3565,13 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Macl3l4c1r",
+            name: "Macl4ar",
             extends: None,
-            description: Some("L3 and L4 control 1 register."),
+            description: Some("Layer 4 address register."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "l3pen1",
-                    description: Some("Layer 3 Protocol Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l3sam1",
-                    description: Some("Layer 3 IP SA Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l3saim1",
-                    description: Some("Layer 3 IP SA Inverse Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l3dam1",
-                    description: Some("Layer 3 IP DA Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l3daim1",
-                    description: Some("Layer 3 IP DA Inverse Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l3hsbm1",
-                    description: Some("Layer 3 IP SA Higher Bits Match."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l3hdbm1",
-                    description: Some("Layer 3 IP DA higher bits match."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l4pen1",
-                    description: Some("Layer 4 Protocol Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l4spm1",
-                    description: Some("Layer 4 Source Port Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l4spim1",
-                    description: Some("Layer 4 Source Port Inverse Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l4dpm1",
-                    description: Some("Layer 4 Destination Port Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l4dpim1",
-                    description: Some("Layer 4 Destination Port Inverse Match Enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Macl4a0r",
-            extends: None,
-            description: Some("Layer4 Address filter 0 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "l4sp0",
+                    name: "l4sp",
                     description: Some("Layer 4 Source Port Number Field."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
@@ -3922,31 +3579,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "l4dp0",
-                    description: Some("Layer 4 Destination Port Number Field."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Macl4a1r",
-            extends: None,
-            description: Some("Layer 4 address filter 1 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "l4sp1",
-                    description: Some("Layer 4 Source Port Number Field."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "l4dp1",
+                    name: "l4dp",
                     description: Some("Layer 4 Destination Port Number Field."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
@@ -4085,7 +3718,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Drsyncr"),
                 },
                 Field {
                     name: "lmpdri",
@@ -4149,7 +3782,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Goc"),
                 },
                 Field {
                     name: "skap",
@@ -4165,7 +3798,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cr"),
                 },
                 Field {
                     name: "ntc",
@@ -4373,7 +4006,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pcf"),
                 },
                 Field {
                     name: "saif",
@@ -4533,7 +4166,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Trgtmodsel"),
                 },
                 Field {
                     name: "mcgren",
@@ -4559,7 +4192,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("PPS interval register."),
             bit_size: 32,
             fields: &[Field {
-                name: "ppsint0",
+                name: "ppsint",
                 description: Some("PPS Output Signal Interval."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -4574,7 +4207,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "ttsl0",
+                    name: "ttsl",
                     description: Some("Target Time Low for PPS Register."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 31,
@@ -4582,7 +4215,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "trgtbusy0",
+                    name: "trgtbusy",
                     description: Some("PPS Target Time Register Busy."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -4597,7 +4230,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("PPS target time seconds register."),
             bit_size: 32,
             fields: &[Field {
-                name: "tstrh0",
+                name: "tstrh",
                 description: Some("PPS Target Time Seconds Register."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -4611,7 +4244,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("PPS width register."),
             bit_size: 32,
             fields: &[Field {
-                name: "ppswidth0",
+                name: "ppswidth",
                 description: Some("PPS Output Signal Width."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -4675,7 +4308,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Plt"),
                 },
                 Field {
                     name: "dzpq",
@@ -4705,20 +4338,6 @@ pub(crate) static REGISTERS: IR = IR {
                 description: Some("Remote wake-up packet filter."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macrxdti",
-            extends: None,
-            description: Some("Rx domain time increment register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "rxns",
-                description: Some("Receive domain time increment value in nanoseconds."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                bit_size: 16,
                 array: None,
                 enumm: None,
             }],
@@ -4825,20 +4444,6 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "tss",
                 description: Some("Timestamp Second."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Macstsur",
-            extends: None,
-            description: Some("System time seconds update register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "tss",
-                description: Some("Timestamp Seconds."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -5000,30 +4605,6 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 1,
                     array: None,
                     enumm: None,
-                },
-                Field {
-                    name: "epcsl",
-                    description: Some("Enable PCS latencies."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ecpd",
-                    description: Some("Enable Timestamp Capturing in PTP Clock Domain."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "lita",
-                    description: Some("Latency Input Based Timestamp Accuracy Disable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Lita"),
                 },
                 Field {
                     name: "av8021asmen",
@@ -5245,7 +4826,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Vlc"),
                 },
                 Field {
                     name: "vlp",
@@ -5298,9 +4879,9 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Macvtcr",
+            name: "Macvtr",
             extends: None,
-            description: Some("VLAN tag Control register."),
+            description: Some("VLAN tag register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -5357,7 +4938,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Evls"),
                 },
                 Field {
                     name: "evlrxs",
@@ -5397,7 +4978,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Evls"),
                 },
                 Field {
                     name: "eivlrxs",
@@ -5421,7 +5002,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Wto"),
                 },
                 Field {
                     name: "pwe",
@@ -5437,7 +5018,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
                     array: None,
-                    enumm: Some("Jto"),
+                    enumm: Some("Wto"),
                 },
                 Field {
                     name: "pje",
@@ -5725,7 +5306,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rrcsts"),
                 },
                 Field {
                     name: "rxqsts",
@@ -5733,7 +5314,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rxqsts"),
                 },
                 Field {
                     name: "prxq",
@@ -5797,7 +5378,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rtc"),
                 },
                 Field {
                     name: "fup",
@@ -5861,7 +5442,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Trcsts"),
                 },
                 Field {
                     name: "twcsts",
@@ -5933,7 +5514,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txqen"),
                 },
                 Field {
                     name: "ttc",
@@ -5941,7 +5522,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ttc"),
                 },
                 Field {
                     name: "tqs",
@@ -6206,6 +5787,162 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
+            name: "Actphysel",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "GmiiMii",
+                    description: Some("GMII or MII."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rgmii",
+                    description: Some("RGMII."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Rmii",
+                    description: Some("RMII."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Rtbi",
+                    description: Some("RTBI."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Sgmii",
+                    description: Some("SGMII."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Smii",
+                    description: Some("SMII."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Tbi",
+                    description: Some("TBI."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Bl",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bl1",
+                    description: Some("k = min(n, 1)."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Bl10",
+                    description: Some("k = min(n, 10)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Bl4",
+                    description: Some("k = min(n, 4)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bl8",
+                    description: Some("k = min(n, 8)."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Cr",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Div102",
+                    description: Some("MDC clock = CSR clock/102."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div124",
+                    description: Some("MDC clock = CSR clock/124."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("MDC clock = CSR clock/16."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div204",
+                    description: Some("MDC clock = CSR clock/204."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div26",
+                    description: Some("MDC clock = CSR clock/26."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Div324",
+                    description: Some("MDC clock = CSR clock/324."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div42",
+                    description: Some("MDC clock = CSR clock/42."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Div62",
+                    description: Some("MDC clock = CSR clock/62."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "FastDiv10",
+                    description: Some("MDC clock = CSR clock/10, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "FastDiv12",
+                    description: Some("MDC clock = CSR clock/12, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "FastDiv14",
+                    description: Some("MDC clock = CSR clock/14, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "FastDiv16",
+                    description: Some("MDC clock = CSR clock/16, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "FastDiv18",
+                    description: Some("MDC clock = CSR clock/18, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "FastDiv4",
+                    description: Some("MDC clock = CSR clock/4, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "FastDiv6",
+                    description: Some("MDC clock = CSR clock/6, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "FastDiv8",
+                    description: Some("MDC clock = CSR clock/8, faster than the IEEE 802.3 2.5 MHz limit."),
+                    value: 10,
+                },
+            ],
+        },
+        Enum {
             name: "Da",
             description: None,
             bit_size: 1,
@@ -6223,78 +5960,233 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Itcu",
+            name: "Drsyncr",
             description: None,
-            bit_size: 2,
+            bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "Units1024",
-                    description: Some("1024."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Units256",
-                    description: Some("256."),
+                    name: "Ratio1",
+                    description: Some("Delay_Req generated for every received SYNC."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Units512",
-                    description: Some("512."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Jto",
-            description: None,
-            bit_size: 4,
-            variants: &[
-                EnumVariant {
-                    name: "Bytes16383",
-                    description: Some("16383 Bytes."),
-                    value: 14,
+                    name: "Ratio16",
+                    description: Some("Delay_Req generated for every 16 SYNC messages."),
+                    value: 4,
                 },
                 EnumVariant {
-                    name: "Kbytes14",
-                    description: Some("14 Kbytes."),
-                    value: 12,
-                },
-                EnumVariant {
-                    name: "Kbytes15",
-                    description: Some("15 Kbytes."),
-                    value: 13,
-                },
-                EnumVariant {
-                    name: "Kbytes2",
-                    description: Some("2 Kbytes."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Kbytes3",
-                    description: Some("3 Kbytes."),
+                    name: "Ratio2",
+                    description: Some("Delay_Req generated every alternate reception of SYNC."),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Kbytes4",
-                    description: Some("4 Kbytes."),
+                    name: "Ratio32",
+                    description: Some("Delay_Req generated for every 32 SYNC messages."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Ratio4",
+                    description: Some("Delay_Req generated for every 4 SYNC messages."),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Kbytes5",
-                    description: Some("5 Kbytes."),
+                    name: "Ratio8",
+                    description: Some("Delay_Req generated for every 8 SYNC messages."),
                     value: 3,
                 },
             ],
         },
         Enum {
-            name: "Lita",
+            name: "Evls",
             description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Disabled",
-                description: Some("Toggle inputs and PCS latencies are computed by MAC."),
-                value: 1,
-            }],
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AlwaysStrip",
+                    description: Some("Always strip."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "NoStrip",
+                    description: Some("Do not strip."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "StripIfFail",
+                    description: Some("Strip if VLAN filter fails."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "StripIfPass",
+                    description: Some("Strip if VLAN filter passes."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Goc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "PostReadIncrementAddress",
+                    description: Some("Post Read Increment Address for Clause 45 PHY."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Read",
+                    description: Some("Read."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Write",
+                    description: Some("Write."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Intm",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Interrupt",
+                    description: Some(
+                        "TI/RI are set on transfer complete and the interrupt is asserted if enabled in DMACIER.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "NoInterrupt",
+                    description: Some(
+                        "TI/RI are set on transfer complete, but no interrupt is asserted for RI/TI events.",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "NoInterruptReassert",
+                    description: Some(
+                        "TI/RI are set on transfer complete and set again if another event occurs before they are cleared, no interrupt is asserted for RI/TI events.",
+                    ),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Ipg",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Ipg40",
+                    description: Some("40 bit times."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Ipg48",
+                    description: Some("48 bit times."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Ipg56",
+                    description: Some("56 bit times."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Ipg64",
+                    description: Some("64 bit times."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Ipg72",
+                    description: Some("72 bit times."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Ipg80",
+                    description: Some("80 bit times."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Ipg88",
+                    description: Some("88 bit times."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Ipg96",
+                    description: Some("96 bit times."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Pcf",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "ForwardAll",
+                    description: Some(
+                        "The MAC forwards all control packets to the application even if they fail the Address filter.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "ForwardAllExceptPause",
+                    description: Some(
+                        "The MAC forwards all control packets except Pause packets to the application even if they fail the Address filter.",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "ForwardAllFiltered",
+                    description: Some("The MAC forwards the control packets that pass the Address filter."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "PreventAll",
+                    description: Some("The MAC filters all control packets from reaching the application."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Plt",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Plt144",
+                    description: Some("Pause time minus 144 slot times."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Plt256",
+                    description: Some("Pause time minus 256 slot times."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Plt28",
+                    description: Some("Pause time minus 28 slot times."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Plt36",
+                    description: Some("Pause time minus 36 slot times."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Plt4",
+                    description: Some("Pause time minus 4 slot times."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Plt512",
+                    description: Some("Pause time minus 512 slot times."),
+                    value: 5,
+                },
+            ],
         },
         Enum {
             name: "Pr",
@@ -6340,6 +6232,28 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Ratio8_1",
                     description: Some("The priority ratio is 8:1."),
                     value: 7,
+                },
+            ],
+        },
+        Enum {
+            name: "Prelen",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Preamble3",
+                    description: Some("3 bytes of preamble."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Preamble5",
+                    description: Some("5 bytes of preamble."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Preamble7",
+                    description: Some("7 bytes of preamble."),
+                    value: 0,
                 },
             ],
         },
@@ -6407,6 +6321,60 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Rrcsts",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Flushing",
+                    description: Some("Flushing the packet data and status."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Idle",
+                    description: Some("Idle state."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ReadingData",
+                    description: Some("Reading packet data."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "ReadingStatus",
+                    description: Some("Reading packet status (or timestamp)."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Rtc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Rtc128",
+                    description: Some("128 bytes."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Rtc32",
+                    description: Some("32 bytes."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Rtc64",
+                    description: Some("64 bytes."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Rtc96",
+                    description: Some("96 bytes."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
             name: "Rwtu",
             description: None,
             bit_size: 2,
@@ -6429,6 +6397,87 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Units512",
                     description: Some("512."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Rxqsts",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AboveThreshold",
+                    description: Some("Rx queue fill-level above flow-control activate threshold."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "BelowThreshold",
+                    description: Some("Rx queue fill-level below flow-control deactivate threshold."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Empty",
+                    description: Some("Rx queue empty."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Full",
+                    description: Some("Rx queue full."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Sarc",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "InsertAddr0",
+                    description: Some("Insert MAC address 0 in the SA field of all transmitted packets."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "InsertAddr1",
+                    description: Some("Insert MAC address 1 in the SA field of all transmitted packets."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "ReplaceAddr0",
+                    description: Some("Replace the SA field of all transmitted packets with MAC address 0."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "ReplaceAddr1",
+                    description: Some("Replace the SA field of all transmitted packets with MAC address 1."),
+                    value: 7,
+                },
+            ],
+        },
+        Enum {
+            name: "Tfcsts",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "GeneratingPause",
+                    description: Some("Generating and transmitting a Pause control packet (in Full-duplex mode)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Idle",
+                    description: Some("Idle state."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Transferring",
+                    description: Some("Transferring input packet for transmission."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Waiting",
+                    description: Some("Waiting for status of the previous packet or IPG/backoff period to be over."),
                     value: 1,
                 },
             ],
@@ -6478,6 +6527,64 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Trcsts",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Flushing",
+                    description: Some("Flushing the Tx queue because of the Packet Abort request from the MAC."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Idle",
+                    description: Some("Idle state."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Read",
+                    description: Some("Read state (transferring data to the MAC transmitter)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Waiting",
+                    description: Some("Waiting for pending Tx Status from the MAC transmitter."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Trgtmodsel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "InterruptAndPps",
+                    description: Some(
+                        "Target Time registers are programmed for generating the interrupt event and starting or stopping the PPS output signal generation.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "InterruptOnly",
+                    description: Some("Target Time registers are programmed only for generating the interrupt event."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "McgrInterrupt",
+                    description: Some("Enables MCGR interrupt, status indicated by TSTARGT."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "PpsOnly",
+                    description: Some(
+                        "Target Time registers are programmed only for starting or stopping the PPS output signal generation, no interrupt is asserted.",
+                    ),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
             name: "Tsstssel",
             description: None,
             bit_size: 2,
@@ -6496,6 +6603,179 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Internal",
                     description: Some("Internal."),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Ttc",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Ttc128",
+                    description: Some("128 bytes."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Ttc192",
+                    description: Some("192 bytes."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Ttc256",
+                    description: Some("256 bytes."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Ttc32",
+                    description: Some("32 bytes."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Ttc384",
+                    description: Some("384 bytes."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Ttc512",
+                    description: Some("512 bytes."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Ttc64",
+                    description: Some("64 bytes."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Ttc96",
+                    description: Some("96 bytes."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Txqen",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Not enabled."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Enable",
+                    description: Some("Enabled."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Vlc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Delete",
+                    description: Some("VLAN tag deletion."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Insert",
+                    description: Some("VLAN tag insertion."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No VLAN tag deletion, insertion, or replacement."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Replace",
+                    description: Some("VLAN tag replacement."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Wto",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Bytes16383",
+                    description: Some("16383 Bytes."),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Kbytes10",
+                    description: Some("10 Kbytes."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Kbytes11",
+                    description: Some("11 Kbytes."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Kbytes12",
+                    description: Some("12 Kbytes."),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Kbytes13",
+                    description: Some("13 Kbytes."),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Kbytes14",
+                    description: Some("14 Kbytes."),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Kbytes15",
+                    description: Some("15 Kbytes."),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Kbytes2",
+                    description: Some("2 Kbytes."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Kbytes3",
+                    description: Some("3 Kbytes."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Kbytes4",
+                    description: Some("4 Kbytes."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Kbytes5",
+                    description: Some("5 Kbytes."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Kbytes6",
+                    description: Some("6 Kbytes."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Kbytes7",
+                    description: Some("7 Kbytes."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Kbytes8",
+                    description: Some("8 Kbytes."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Kbytes9",
+                    description: Some("9 Kbytes."),
+                    value: 7,
                 },
             ],
         },

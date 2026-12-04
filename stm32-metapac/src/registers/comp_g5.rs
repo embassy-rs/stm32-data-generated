@@ -67,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("WindowOut"),
                 },
                 Field {
                     name: "polarity",
@@ -336,6 +336,23 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "NotInverted",
                     description: Some("Output is not inverted."),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "WindowOut",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "OwnValue",
+                    description: Some("This comparator's VALUE."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "XorValue",
+                    description: Some("Window output of the comparator pair (per SVD, no reference manual available)."),
+                    value: 1,
                 },
             ],
         },

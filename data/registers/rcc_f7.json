@@ -58,7 +58,7 @@
       },
       {
         "name": "AHB1ENR",
-        "description": "AHB1 peripheral clock register",
+        "description": "AHB1 peripheral clock enable register",
         "byte_offset": 48,
         "fieldset": "AHB1ENR"
       },
@@ -142,7 +142,7 @@
       },
       {
         "name": "PLLSAICFGR",
-        "description": "PLL configuration register",
+        "description": "PLLSAI configuration register",
         "byte_offset": 136,
         "fieldset": "PLLSAICFGR"
       },
@@ -161,7 +161,7 @@
     ]
   },
   "fieldset/AHB1ENR": {
-    "description": "AHB1 peripheral clock register",
+    "description": "AHB1 peripheral clock enable register",
     "fields": [
       {
         "name": "GPIOAEN",
@@ -243,7 +243,7 @@
       },
       {
         "name": "DTCMRAMEN",
-        "description": "CCM data RAM clock enable",
+        "description": "DTCM data RAM clock enable",
         "bit_offset": 20,
         "bit_size": 1
       },
@@ -296,8 +296,8 @@
         "bit_size": 1
       },
       {
-        "name": "USB_OTG_HSULPIEN",
-        "description": "USB OTG HSULPI clock enable",
+        "name": "USB_OTG_HS_ULPIEN",
+        "description": "USB OTG HS ULPI clock enable",
         "bit_offset": 30,
         "bit_size": 1
       }
@@ -409,12 +409,6 @@
         "bit_size": 1
       },
       {
-        "name": "SRAM3LPEN",
-        "description": "SRAM 3 interface clock enable during Sleep mode",
-        "bit_offset": 19,
-        "bit_size": 1
-      },
-      {
         "name": "DTCMLPEN",
         "description": "DTCM RAM interface clock enable during Sleep mode",
         "bit_offset": 20,
@@ -469,7 +463,7 @@
         "bit_size": 1
       },
       {
-        "name": "USB_OTG_HSULPILPEN",
+        "name": "USB_OTG_HS_ULPILPEN",
         "description": "USB OTG HS ULPI clock enable during Sleep mode",
         "bit_offset": 30,
         "bit_size": 1
@@ -553,7 +547,7 @@
       },
       {
         "name": "DMA1RST",
-        "description": "DMA2 reset",
+        "description": "DMA1 reset",
         "bit_offset": 21,
         "bit_size": 1
       },
@@ -687,6 +681,12 @@
         "bit_size": 1
       },
       {
+        "name": "JPEGRST",
+        "description": "JPEG module reset",
+        "bit_offset": 1,
+        "bit_size": 1
+      },
+      {
         "name": "AESRST",
         "description": "AES module reset",
         "bit_offset": 4,
@@ -699,7 +699,7 @@
         "bit_size": 1
       },
       {
-        "name": "HSAHRST",
+        "name": "HASHRST",
         "description": "Hash module reset",
         "bit_offset": 5,
         "bit_size": 1
@@ -833,8 +833,8 @@
         "bit_size": 1
       },
       {
-        "name": "RTCEN",
-        "description": "RTCAPB clock enable",
+        "name": "RTCAPBEN",
+        "description": "RTC register interface clock enable (only on STM32F72x/73x, STM32F76x/77x)",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -1024,8 +1024,8 @@
         "bit_size": 1
       },
       {
-        "name": "RTCLPEN",
-        "description": "RTCAPB clock enable during Sleep mode",
+        "name": "RTCAPBLPEN",
+        "description": "RTC register interface clock enable during Sleep mode (only on STM32F72x/73x, STM32F76x/77x)",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -1870,7 +1870,7 @@
         "description": "I2S clock selection",
         "bit_offset": 23,
         "bit_size": 1,
-        "enum": "ISSRC"
+        "enum": "I2SSRC"
       },
       {
         "name": "MCO1PRE",
@@ -2211,7 +2211,7 @@
       },
       {
         "name": "PLLSAIDIVR",
-        "description": "division factor for LCD_CLK",
+        "description": "division factor for LCD_CLK (only on STM32F74x/75x, STM32F76x/77x)",
         "bit_offset": 16,
         "bit_size": 2,
         "enum": "PLLSAIDIVR"
@@ -2239,14 +2239,14 @@
       },
       {
         "name": "DFSDM1SEL",
-        "description": "DFSDM1 clock source selection",
+        "description": "DFSDM1 clock source selection (only on STM32F76x/77x)",
         "bit_offset": 25,
         "bit_size": 1,
         "enum": "DFSDMSEL"
       },
       {
         "name": "ADFSDM1SEL",
-        "description": "DFSDM1 AUDIO clock source selection",
+        "description": "DFSDM1 AUDIO clock source selection (only on STM32F76x/77x)",
         "bit_offset": 26,
         "bit_size": 1,
         "enum": "ADFSDMSEL"
@@ -2268,28 +2268,28 @@
         "description": "USART 2 clock source selection",
         "bit_offset": 2,
         "bit_size": 2,
-        "enum": "USART2SEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "USART3SEL",
         "description": "USART 3 clock source selection",
         "bit_offset": 4,
         "bit_size": 2,
-        "enum": "USART2SEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "UART4SEL",
         "description": "UART 4 clock source selection",
         "bit_offset": 6,
         "bit_size": 2,
-        "enum": "USART2SEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "UART5SEL",
         "description": "UART 5 clock source selection",
         "bit_offset": 8,
         "bit_size": 2,
-        "enum": "USART2SEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "USART6SEL",
@@ -2303,14 +2303,14 @@
         "description": "UART 7 clock source selection",
         "bit_offset": 12,
         "bit_size": 2,
-        "enum": "USART2SEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "UART8SEL",
         "description": "UART 8 clock source selection",
         "bit_offset": 14,
         "bit_size": 2,
-        "enum": "USART2SEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "I2C1SEL",
@@ -2335,7 +2335,7 @@
       },
       {
         "name": "I2C4SEL",
-        "description": "I2C4 clock source selection",
+        "description": "I2C4 clock source selection (only on STM32F74x/75x, STM32F76x/77x)",
         "bit_offset": 22,
         "bit_size": 2,
         "enum": "I2CSEL"
@@ -2349,7 +2349,7 @@
       },
       {
         "name": "CECSEL",
-        "description": "HDMI-CEC clock source selection",
+        "description": "HDMI-CEC clock source selection (only on STM32F74x/75x, STM32F76x/77x)",
         "bit_offset": 26,
         "bit_size": 1,
         "enum": "CECSEL"
@@ -2370,14 +2370,14 @@
       },
       {
         "name": "SDMMC2SEL",
-        "description": "SDMMC2 clock source selection",
+        "description": "SDMMC2 clock source selection (only on STM32F72x/73x, STM32F76x/77x)",
         "bit_offset": 29,
         "bit_size": 1,
         "enum": "SDMMCSEL"
       },
       {
         "name": "DSISEL",
-        "description": "DSI clock source selection",
+        "description": "DSI clock source selection (only on STM32F76x/77x)",
         "bit_offset": 30,
         "bit_size": 1,
         "enum": "DSISEL"
@@ -2424,7 +2424,7 @@
       },
       {
         "name": "PLLR",
-        "description": "PLL division factor for DSI clock",
+        "description": "PLL division factor for DSI clock (only on STM32F76x/77x)",
         "bit_offset": 28,
         "bit_size": 3,
         "enum": "PLLR"
@@ -2436,28 +2436,28 @@
     "fields": [
       {
         "name": "PLLN",
-        "description": "PLL multiplication factor for VCO",
+        "description": "PLLI2S multiplication factor for VCO",
         "bit_offset": 6,
         "bit_size": 9,
         "enum": "PLLN"
       },
       {
         "name": "PLLP",
-        "description": "PLL division factor for main system clock",
+        "description": "PLLI2S division factor for SPDIF-Rx clock (only on STM32F74x/75x, STM32F76x/77x)",
         "bit_offset": 16,
         "bit_size": 2,
         "enum": "PLLP"
       },
       {
         "name": "PLLQ",
-        "description": "PLL division factor for USB OTG FS, SDIO and random number generator clocks",
+        "description": "PLLI2S division factor for SAI clock",
         "bit_offset": 24,
         "bit_size": 4,
         "enum": "PLLQ"
       },
       {
         "name": "PLLR",
-        "description": "PLL division factor for DSI clock",
+        "description": "PLLI2S division factor for I2S clocks",
         "bit_offset": 28,
         "bit_size": 3,
         "enum": "PLLR"
@@ -2465,32 +2465,32 @@
     ]
   },
   "fieldset/PLLSAICFGR": {
-    "description": "PLL configuration register",
+    "description": "PLLSAI configuration register",
     "fields": [
       {
         "name": "PLLN",
-        "description": "PLL multiplication factor for VCO",
+        "description": "PLLSAI multiplication factor for VCO",
         "bit_offset": 6,
         "bit_size": 9,
         "enum": "PLLN"
       },
       {
         "name": "PLLP",
-        "description": "PLL division factor for main system clock",
+        "description": "PLLSAI division factor for 48 MHz clock",
         "bit_offset": 16,
         "bit_size": 2,
         "enum": "PLLP"
       },
       {
         "name": "PLLQ",
-        "description": "PLL division factor for USB OTG FS, SDIO and random number generator clocks",
+        "description": "PLLSAI division factor for SAI clock",
         "bit_offset": 24,
         "bit_size": 4,
         "enum": "PLLQ"
       },
       {
         "name": "PLLR",
-        "description": "PLL division factor for DSI clock",
+        "description": "PLLSAI division factor for LCD clock (only on STM32F74x/75x, STM32F76x/77x)",
         "bit_offset": 28,
         "bit_size": 3,
         "enum": "PLLR"
@@ -2672,16 +2672,16 @@
       }
     ]
   },
-  "enum/ISSRC": {
+  "enum/I2SSRC": {
     "bit_size": 1,
     "variants": [
       {
-        "name": "PLLI2S",
+        "name": "PLLI2S1_R",
         "description": "PLLI2S clock used as I2S clock source",
         "value": 0
       },
       {
-        "name": "CKIN",
+        "name": "I2S_CKIN",
         "description": "External clock mapped on the I2S_CKIN pin used as I2S clock source",
         "value": 1
       }
@@ -2692,22 +2692,22 @@
     "variants": [
       {
         "name": "PCLK1",
-        "description": "APB1 clock (PCLK1) selected as LPTILM1 clock",
+        "description": "APB1 clock (PCLK1) selected as LPTIM1 clock",
         "value": 0
       },
       {
         "name": "LSI",
-        "description": "LSI clock is selected as LPTILM1 clock",
+        "description": "LSI clock is selected as LPTIM1 clock",
         "value": 1
       },
       {
         "name": "HSI",
-        "description": "HSI clock is selected as LPTILM1 clock",
+        "description": "HSI clock is selected as LPTIM1 clock",
         "value": 2
       },
       {
         "name": "LSE",
-        "description": "LSE clock is selected as LPTILM1 clock",
+        "description": "LSE clock is selected as LPTIM1 clock",
         "value": 3
       }
     ]
@@ -5141,7 +5141,7 @@
         "value": 2
       },
       {
-        "name": "HSE",
+        "name": "HSE_DIV_RTCPRE",
         "description": "HSE oscillator clock divided by a prescaler used as RTC clock",
         "value": 3
       }
@@ -5152,22 +5152,22 @@
     "variants": [
       {
         "name": "PLLSAI1_Q",
-        "description": "SAI2 clock frequency = f(PLLSAI_Q) / PLLSAIDIVQ",
+        "description": "SAI clock frequency = f(PLLSAI_Q) / PLLSAIDIVQ",
         "value": 0
       },
       {
         "name": "PLLI2S1_Q",
-        "description": "SAI2 clock frequency = f(PLLI2S_Q) / PLLI2SDIVQ",
+        "description": "SAI clock frequency = f(PLLI2S_Q) / PLLI2SDIVQ",
         "value": 1
       },
       {
-        "name": "AFIF",
-        "description": "SAI2 clock frequency = Alternate function input frequency",
+        "name": "I2S_CKIN",
+        "description": "SAI clock frequency = alternate function input frequency (I2S_CKIN)",
         "value": 2
       },
       {
         "name": "HSI_HSE",
-        "description": "SAI2 clock frequency = HSI or HSE",
+        "description": "SAI clock frequency = HSI or HSE",
         "value": 3
       }
     ]
@@ -5262,7 +5262,7 @@
       }
     ]
   },
-  "enum/USART2SEL": {
+  "enum/USARTSEL": {
     "bit_size": 2,
     "variants": [
       {

@@ -73,14 +73,14 @@ pub mod regs {
         #[doc = "SYNC divider"]
         #[must_use]
         #[inline(always)]
-        pub const fn syncdiv(&self) -> u8 {
+        pub const fn syncdiv(&self) -> super::vals::Syncdiv {
             let val = (self.0 >> 24usize) & 0x07;
-            val as u8
+            super::vals::Syncdiv::from_bits(val as u8)
         }
         #[doc = "SYNC divider"]
         #[inline(always)]
-        pub const fn set_syncdiv(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 24usize)) | (((val as u32) & 0x07) << 24usize);
+        pub const fn set_syncdiv(&mut self, val: super::vals::Syncdiv) {
+            self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
         #[doc = "SYNC signal source selection"]
         #[must_use]
@@ -97,14 +97,14 @@ pub mod regs {
         #[doc = "SYNC polarity selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn syncpol(&self) -> bool {
+        pub const fn syncpol(&self) -> super::vals::Syncpol {
             let val = (self.0 >> 31usize) & 0x01;
-            val != 0
+            super::vals::Syncpol::from_bits(val as u8)
         }
         #[doc = "SYNC polarity selection"]
         #[inline(always)]
-        pub const fn set_syncpol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_syncpol(&mut self, val: super::vals::Syncpol) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Cfgr {
@@ -130,7 +130,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr {{ reload: {=u16:?}, felim: {=u8:?}, syncdiv: {=u8:?}, syncsrc: {:?}, syncpol: {=bool:?} }}",
+                "Cfgr {{ reload: {=u16:?}, felim: {=u8:?}, syncdiv: {:?}, syncsrc: {:?}, syncpol: {:?} }}",
                 self.reload(),
                 self.felim(),
                 self.syncdiv(),
@@ -228,17 +228,17 @@ pub mod regs {
         pub const fn set_swsync(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "HSI48 oscillator smooth trimming"]
+        #[doc = "Oscillator (HSI48, HSIUSB48 on C0, HSI144 on C5) smooth trimming. 7 bits (14:8) on C0, C5, G0, G4, L4P5/L4Q5, L5, U0, U3 and U5; 6 bits (13:8, bit 14 reserved) on the other lines."]
         #[must_use]
         #[inline(always)]
         pub const fn trim(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x3f;
+            let val = (self.0 >> 8usize) & 0x7f;
             val as u8
         }
-        #[doc = "HSI48 oscillator smooth trimming"]
+        #[doc = "Oscillator (HSI48, HSIUSB48 on C0, HSI144 on C5) smooth trimming. 7 bits (14:8) on C0, C5, G0, G4, L4P5/L4Q5, L5, U0, U3 and U5; 6 bits (13:8, bit 14 reserved) on the other lines."]
         #[inline(always)]
         pub const fn set_trim(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
+            self.0 = (self.0 & !(0x7f << 8usize)) | (((val as u32) & 0x7f) << 8usize);
         }
     }
     impl Default for Cr {
@@ -455,14 +455,14 @@ pub mod regs {
         #[doc = "Frequency error direction"]
         #[must_use]
         #[inline(always)]
-        pub const fn fedir(&self) -> bool {
+        pub const fn fedir(&self) -> super::vals::Fedir {
             let val = (self.0 >> 15usize) & 0x01;
-            val != 0
+            super::vals::Fedir::from_bits(val as u8)
         }
         #[doc = "Frequency error direction"]
         #[inline(always)]
-        pub const fn set_fedir(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_fedir(&mut self, val: super::vals::Fedir) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
         }
         #[doc = "Frequency error capture"]
         #[must_use]
@@ -504,7 +504,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Isr {{ syncokf: {=bool:?}, syncwarnf: {=bool:?}, errf: {=bool:?}, esyncf: {=bool:?}, syncerr: {=bool:?}, syncmiss: {=bool:?}, trimovf: {=bool:?}, fedir: {=bool:?}, fecap: {=u16:?} }}",
+                "Isr {{ syncokf: {=bool:?}, syncwarnf: {=bool:?}, errf: {=bool:?}, esyncf: {=bool:?}, syncerr: {=bool:?}, syncmiss: {=bool:?}, trimovf: {=bool:?}, fedir: {:?}, fecap: {=u16:?} }}",
                 self.syncokf(),
                 self.syncwarnf(),
                 self.errf(),
@@ -523,14 +523,123 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Fedir {
+        #[doc = "Up-counting direction, the actual frequency is above the target"]
+        Up = 0x0,
+        #[doc = "Down-counting direction, the actual frequency is below the target"]
+        Down = 0x01,
+    }
+    impl Fedir {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Fedir {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Fedir {
+        #[inline(always)]
+        fn from(val: u8) -> Fedir {
+            Fedir::from_bits(val)
+        }
+    }
+    impl From<Fedir> for u8 {
+        #[inline(always)]
+        fn from(val: Fedir) -> u8 {
+            Fedir::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Syncdiv {
+        #[doc = "SYNC not divided"]
+        Div1 = 0x0,
+        #[doc = "SYNC divided by 2"]
+        Div2 = 0x01,
+        #[doc = "SYNC divided by 4"]
+        Div4 = 0x02,
+        #[doc = "SYNC divided by 8"]
+        Div8 = 0x03,
+        #[doc = "SYNC divided by 16"]
+        Div16 = 0x04,
+        #[doc = "SYNC divided by 32"]
+        Div32 = 0x05,
+        #[doc = "SYNC divided by 64"]
+        Div64 = 0x06,
+        #[doc = "SYNC divided by 128"]
+        Div128 = 0x07,
+    }
+    impl Syncdiv {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Syncdiv {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Syncdiv {
+        #[inline(always)]
+        fn from(val: u8) -> Syncdiv {
+            Syncdiv::from_bits(val)
+        }
+    }
+    impl From<Syncdiv> for u8 {
+        #[inline(always)]
+        fn from(val: Syncdiv) -> u8 {
+            Syncdiv::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Syncpol {
+        #[doc = "SYNC active on rising edge"]
+        RisingEdge = 0x0,
+        #[doc = "SYNC active on falling edge"]
+        FallingEdge = 0x01,
+    }
+    impl Syncpol {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Syncpol {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Syncpol {
+        #[inline(always)]
+        fn from(val: u8) -> Syncpol {
+            Syncpol::from_bits(val)
+        }
+    }
+    impl From<Syncpol> for u8 {
+        #[inline(always)]
+        fn from(val: Syncpol) -> u8 {
+            Syncpol::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Syncsrc {
         #[doc = "GPIO selected as SYNC signal source"]
         Gpio = 0x0,
         #[doc = "LSE selected as SYNC signal source"]
         Lse = 0x01,
-        #[doc = "USB SOF selected as SYNC signal source"]
+        #[doc = "USB SOF selected as SYNC signal source (OTG HS1 SOF on H72x..H75x, OTG_FS SOF on H7Rx/7Sx and H5E/H5F; reserved on STM32U59x/5Ax/5Fx/5Gx)"]
         Usb = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "crs_sync_in_3 selected as SYNC signal source (OTG HS2 SOF on H74x/75x (and measured to work on H743/753), OTG_HS SOF on H7Rx/7Sx and H5E/H5F, HSE_1MHz (RTCPRE output) on C5; reserved on other lines)"]
+        SyncIn3 = 0x03,
     }
     impl Syncsrc {
         #[inline(always)]

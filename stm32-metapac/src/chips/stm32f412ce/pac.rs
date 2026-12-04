@@ -456,7 +456,7 @@ pub mod iwdg;
 pub mod otg;
 #[path = "../../peripherals/pwr_f4.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_f4.rs"]
+#[path = "../../peripherals/rcc_f4_f413.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rng_v1.rs"]
 pub mod rng;

@@ -34,12 +34,13 @@ impl Ch {
     pub const fn esr(self) -> crate::common::Reg<regs::Esr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "This register is used to control the concerned channel."]
+    #[doc = "MDMA channel x control register"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "This register is used to configure the concerned channel."]
+    #[doc = "MDMA channel x transfer configuration register. In linked-list mode, at the end of a block (single or last block in repeated block transfer mode), this register is loaded from memory (from address given by current LAR\\[31:0\\]
++ 0x00)."]
     #[inline(always)]
     pub const fn tcr(self) -> crate::common::Reg<regs::Tcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
@@ -119,14 +120,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bndtr(pub u32);
     impl Bndtr {
-        #[doc = "block number of data to transfer."]
+        #[doc = "Block number of data bytes to transfer (0 up to 65536) in the current block."]
         #[must_use]
         #[inline(always)]
         pub const fn bndt(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0x0001_ffff;
             val as u32
         }
-        #[doc = "block number of data to transfer."]
+        #[doc = "Block number of data bytes to transfer (0 up to 65536) in the current block."]
         #[inline(always)]
         pub const fn set_bndt(&mut self, val: u32) {
             self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
@@ -203,14 +204,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Brur(pub u32);
     impl Brur {
-        #[doc = "source adresse update value."]
+        #[doc = "source address update value."]
         #[must_use]
         #[inline(always)]
         pub const fn suv(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "source adresse update value."]
+        #[doc = "source address update value."]
         #[inline(always)]
         pub const fn set_suv(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -249,7 +250,7 @@ pub mod regs {
             defmt::write!(f, "Brur {{ suv: {=u16:?}, duv: {=u16:?} }}", self.suv(), self.duv())
         }
     }
-    #[doc = "This register is used to control the concerned channel."]
+    #[doc = "MDMA channel x control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
@@ -350,14 +351,14 @@ pub mod regs {
         pub const fn set_bex(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Half word Endianes exchange."]
+        #[doc = "Half-word endianness exchange."]
         #[must_use]
         #[inline(always)]
         pub const fn hex(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Half word Endianes exchange."]
+        #[doc = "Half-word endianness exchange."]
         #[inline(always)]
         pub const fn set_hex(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
@@ -1038,14 +1039,14 @@ pub mod regs {
         pub const fn set_sbus(&mut self, val: super::vals::Bus) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
-        #[doc = "Destination BUS slect This bit is protected and can be written only if EN is 0."]
+        #[doc = "Destination bus select. This bit is protected and can be written only if EN is 0."]
         #[must_use]
         #[inline(always)]
         pub const fn dbus(&self) -> super::vals::Bus {
             let val = (self.0 >> 17usize) & 0x01;
             super::vals::Bus::from_bits(val as u8)
         }
-        #[doc = "Destination BUS slect This bit is protected and can be written only if EN is 0."]
+        #[doc = "Destination bus select. This bit is protected and can be written only if EN is 0."]
         #[inline(always)]
         pub const fn set_dbus(&mut self, val: super::vals::Bus) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
@@ -1079,21 +1080,19 @@ pub mod regs {
             )
         }
     }
-    #[doc = "This register is used to configure the concerned channel."]
+    #[doc = "MDMA channel x transfer configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Tcr(pub u32);
     impl Tcr {
-        #[doc = "Source increment mode These bits are set and cleared by software. These bits are protected and can be written only if EN is 0 Note: When source is AHB (SBUS=1), SINC = 00 is forbidden. In Linked List Mode, at the end of a block (single or last block in repeated block transfer mode), this register will be loaded from memory (from address given by current LAR\\[31:0\\]
-+ 0x00)."]
+        #[doc = "Source increment mode These bits are set and cleared by software. These bits are protected and can be written only if EN is 0 Note: When source is AHB (SBUS=1), SINC = 00 is forbidden."]
         #[must_use]
         #[inline(always)]
         pub const fn sinc(&self) -> super::vals::Incmode {
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::Incmode::from_bits(val as u8)
         }
-        #[doc = "Source increment mode These bits are set and cleared by software. These bits are protected and can be written only if EN is 0 Note: When source is AHB (SBUS=1), SINC = 00 is forbidden. In Linked List Mode, at the end of a block (single or last block in repeated block transfer mode), this register will be loaded from memory (from address given by current LAR\\[31:0\\]
-+ 0x00)."]
+        #[doc = "Source increment mode These bits are set and cleared by software. These bits are protected and can be written only if EN is 0 Note: When source is AHB (SBUS=1), SINC = 00 is forbidden."]
         #[inline(always)]
         pub const fn set_sinc(&mut self, val: super::vals::Incmode) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
@@ -1182,28 +1181,28 @@ pub mod regs {
         pub const fn set_dburst(&mut self, val: super::vals::Burst) {
             self.0 = (self.0 & !(0x07 << 15usize)) | (((val.to_bits() as u32) & 0x07) << 15usize);
         }
-        #[doc = "buffer transfer lengh."]
+        #[doc = "Buffer transfer length (number of bytes - 1)."]
         #[must_use]
         #[inline(always)]
         pub const fn tlen(&self) -> u8 {
             let val = (self.0 >> 18usize) & 0x7f;
             val as u8
         }
-        #[doc = "buffer transfer lengh."]
+        #[doc = "Buffer transfer length (number of bytes - 1)."]
         #[inline(always)]
         pub const fn set_tlen(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 18usize)) | (((val as u32) & 0x7f) << 18usize);
         }
-        #[doc = "PacK Enable These bit is set and cleared by software. If the Source Size is smaller than the destination, it will be padded according to the PAM value. If the Source data size is larger than the destination one, it will be truncated. The alignment will be done according to the PAM\\[0\\]
-value. This bit is protected and can be written only if EN is 0."]
+        #[doc = "PacK Enable These bit is set and cleared by software. If the Source Size is smaller than the destination, it will be padded according to the PAM value. If the Source data size is larger than the destination one, it will be truncated. The alignment will be done according to the PAM\\[1:0\\]
+value. When set, the source data is packed/unpacked into the destination data size; all data are right aligned, in little-endian mode. This bit is protected and can be written only if EN is 0."]
         #[must_use]
         #[inline(always)]
         pub const fn pke(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "PacK Enable These bit is set and cleared by software. If the Source Size is smaller than the destination, it will be padded according to the PAM value. If the Source data size is larger than the destination one, it will be truncated. The alignment will be done according to the PAM\\[0\\]
-value. This bit is protected and can be written only if EN is 0."]
+        #[doc = "PacK Enable These bit is set and cleared by software. If the Source Size is smaller than the destination, it will be padded according to the PAM value. If the Source data size is larger than the destination one, it will be truncated. The alignment will be done according to the PAM\\[1:0\\]
+value. When set, the source data is packed/unpacked into the destination data size; all data are right aligned, in little-endian mode. This bit is protected and can be written only if EN is 0."]
         #[inline(always)]
         pub const fn set_pke(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
@@ -1316,20 +1315,20 @@ pub mod vals {
     pub enum Burst {
         #[doc = "Single transfer"]
         Single = 0x0,
+        #[doc = "Incremental burst of 2 beats"]
+        Incr2 = 0x01,
         #[doc = "Incremental burst of 4 beats"]
-        Incr4 = 0x01,
+        Incr4 = 0x02,
         #[doc = "Incremental burst of 8 beats"]
-        Incr8 = 0x02,
+        Incr8 = 0x03,
         #[doc = "Incremental burst of 16 beats"]
-        Incr16 = 0x03,
+        Incr16 = 0x04,
         #[doc = "Incremental burst of 32 beats"]
-        Incr32 = 0x04,
+        Incr32 = 0x05,
         #[doc = "Incremental burst of 64 beats"]
-        Incr64 = 0x05,
+        Incr64 = 0x06,
         #[doc = "Incremental burst of 128 beats"]
-        Incr128 = 0x06,
-        #[doc = "Incremental burst of 256 beats"]
-        Incr256 = 0x07,
+        Incr128 = 0x07,
     }
     impl Burst {
         #[inline(always)]
@@ -1392,8 +1391,7 @@ pub mod vals {
     pub enum Incmode {
         #[doc = "Address pointer is fixed"]
         Fixed = 0x0,
-        #[doc = "Reserved"]
-        Reserved = 0x01,
+        _RESERVED_1 = 0x01,
         #[doc = "Address pointer is incremented after each data transfer"]
         Increment = 0x02,
         #[doc = "Address pointer is decremented after each data transfer"]

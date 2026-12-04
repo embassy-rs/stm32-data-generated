@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Cluster BANK%s, containing KEYR?, CR?, SR?, CCR?, PRAR_CUR?, PRAR_PRG?, SCAR_CUR?, SCAR_PRG?, WPSN_CUR?R, WPSN_PRG?R, CRCCR?, CRCSADD?R, CRCEADD?R, ECC_FA?R"]
+#[doc = "Per-bank registers."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Bank {
     ptr: *mut u8,
@@ -41,32 +41,32 @@ impl Bank {
     }
     #[doc = "FLASH protection address for bank 1"]
     #[inline(always)]
-    pub const fn prar_cur(self) -> crate::common::Reg<regs::PrarCur, crate::common::R> {
+    pub const fn prar_cur(self) -> crate::common::Reg<regs::Prar, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
     #[doc = "FLASH protection address for bank 1"]
     #[inline(always)]
-    pub const fn prar_prg(self) -> crate::common::Reg<regs::PrarPrg, crate::common::RW> {
+    pub const fn prar_prg(self) -> crate::common::Reg<regs::Prar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
     #[doc = "FLASH secure address for bank 1"]
     #[inline(always)]
-    pub const fn scar_cur(self) -> crate::common::Reg<regs::ScarCur, crate::common::RW> {
+    pub const fn scar_cur(self) -> crate::common::Reg<regs::Scar, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
     #[doc = "FLASH secure address for bank 1"]
     #[inline(always)]
-    pub const fn scar_prg(self) -> crate::common::Reg<regs::ScarPrg, crate::common::RW> {
+    pub const fn scar_prg(self) -> crate::common::Reg<regs::Scar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[doc = "FLASH write sector protection for bank 1"]
     #[inline(always)]
-    pub const fn wpsn_curr(self) -> crate::common::Reg<regs::WpsnCurr, crate::common::R> {
+    pub const fn wpsn_cur(self) -> crate::common::Reg<regs::Wpsn, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
     #[doc = "FLASH write sector protection for bank 1"]
     #[inline(always)]
-    pub const fn wpsn_prgr(self) -> crate::common::Reg<regs::WpsnPrgr, crate::common::RW> {
+    pub const fn wpsn_prg(self) -> crate::common::Reg<regs::Wpsn, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
     }
     #[doc = "FLASH CRC control register for bank 1"]
@@ -111,7 +111,7 @@ impl Flash {
     pub const fn acr(self) -> crate::common::Reg<regs::Acr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Cluster BANK%s, containing KEYR?, CR?, SR?, CCR?, PRAR_CUR?, PRAR_PRG?, SCAR_CUR?, SCAR_PRG?, WPSN_CUR?R, WPSN_PRG?R, CRCCR?, CRCSADD?R, CRCEADD?R, ECC_FA?R"]
+    #[doc = "Per-bank registers (bank 1, bank 2). Bank 2 is not present on STM32H72x/H73x (RM0468)."]
     #[inline(always)]
     pub const fn bank(self, n: usize) -> Bank {
         assert!(n < 2usize);
@@ -119,7 +119,7 @@ impl Flash {
     }
     #[doc = "FLASH option key register"]
     #[inline(always)]
-    pub const fn optkeyr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn optkeyr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "FLASH option control register"]
@@ -129,7 +129,7 @@ impl Flash {
     }
     #[doc = "FLASH option status register"]
     #[inline(always)]
-    pub const fn optsr_cur(self) -> crate::common::Reg<regs::OptsrCur, crate::common::RW> {
+    pub const fn optsr_cur(self) -> crate::common::Reg<regs::OptsrCur, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
     #[doc = "FLASH option status register"]
@@ -144,28 +144,38 @@ impl Flash {
     }
     #[doc = "FLASH register with boot address"]
     #[inline(always)]
-    pub const fn boot_curr(self) -> crate::common::Reg<regs::BootCurr, crate::common::R> {
+    pub const fn boot_cur(self) -> crate::common::Reg<regs::Boot, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
     #[doc = "FLASH register with boot address"]
     #[inline(always)]
-    pub const fn boot_prgr(self) -> crate::common::Reg<regs::BootPrgr, crate::common::RW> {
+    pub const fn boot_prg(self) -> crate::common::Reg<regs::Boot, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
-    #[doc = "FLASH register with boot address"]
+    #[doc = "FLASH register with boot address. Cortex-M4 boot addresses, only on dual-core devices (RM0399)."]
     #[inline(always)]
-    pub const fn boot4_cur(self) -> crate::common::Reg<regs::Boot4Cur, crate::common::RW> {
+    pub const fn boot4_cur(self) -> crate::common::Reg<regs::Boot, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "FLASH register with boot address"]
+    #[doc = "FLASH register with boot address. Cortex-M4 boot addresses, only on dual-core devices (RM0399)."]
     #[inline(always)]
-    pub const fn boot4_prg(self) -> crate::common::Reg<regs::Boot4Prg, crate::common::RW> {
+    pub const fn boot4_prg(self) -> crate::common::Reg<regs::Boot, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
     #[doc = "FLASH CRC data register"]
     #[inline(always)]
     pub const fn crcdatar(self) -> crate::common::Reg<regs::Crcdatar, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
+    }
+    #[doc = "FLASH option status register 2. Only on STM32H72x/H73x (RM0468)."]
+    #[inline(always)]
+    pub const fn optsr2_cur(self) -> crate::common::Reg<regs::Optsr2, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
+    }
+    #[doc = "FLASH option status register 2. Only on STM32H72x/H73x (RM0468)."]
+    #[inline(always)]
+    pub const fn optsr2_prg(self) -> crate::common::Reg<regs::Optsr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
     }
 }
 pub mod regs {
@@ -178,13 +188,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn latency(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x07;
+            let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
         #[doc = "Read latency"]
         #[inline(always)]
         pub const fn set_latency(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
         #[doc = "Flash signal delay"]
         #[must_use]
@@ -225,11 +235,11 @@ pub mod regs {
             )
         }
     }
-    #[doc = "FLASH register with boot address"]
+    #[doc = "FLASH boot address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Boot4Cur(pub u32);
-    impl Boot4Cur {
+    pub struct Boot(pub u32);
+    impl Boot {
         #[doc = "Boot address 0"]
         #[must_use]
         #[inline(always)]
@@ -255,195 +265,27 @@ pub mod regs {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
         }
     }
-    impl Default for Boot4Cur {
+    impl Default for Boot {
         #[inline(always)]
-        fn default() -> Boot4Cur {
-            Boot4Cur(0)
+        fn default() -> Boot {
+            Boot(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Boot4Cur {
+    impl core::fmt::Debug for Boot {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Boot4Cur")
+            f.debug_struct("Boot")
                 .field("boot_add0", &self.boot_add0())
                 .field("boot_add1", &self.boot_add1())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Boot4Cur {
+    impl defmt::Format for Boot {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Boot4Cur {{ boot_add0: {=u16:?}, boot_add1: {=u16:?} }}",
-                self.boot_add0(),
-                self.boot_add1()
-            )
-        }
-    }
-    #[doc = "FLASH register with boot address"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Boot4Prg(pub u32);
-    impl Boot4Prg {
-        #[doc = "Boot address 0"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boot_add0(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Boot address 0"]
-        #[inline(always)]
-        pub const fn set_boot_add0(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Boot address 1"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boot_add1(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Boot address 1"]
-        #[inline(always)]
-        pub const fn set_boot_add1(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for Boot4Prg {
-        #[inline(always)]
-        fn default() -> Boot4Prg {
-            Boot4Prg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Boot4Prg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Boot4Prg")
-                .field("boot_add0", &self.boot_add0())
-                .field("boot_add1", &self.boot_add1())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Boot4Prg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Boot4Prg {{ boot_add0: {=u16:?}, boot_add1: {=u16:?} }}",
-                self.boot_add0(),
-                self.boot_add1()
-            )
-        }
-    }
-    #[doc = "FLASH register with boot address"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct BootCurr(pub u32);
-    impl BootCurr {
-        #[doc = "Boot address 0"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boot_add0(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Boot address 0"]
-        #[inline(always)]
-        pub const fn set_boot_add0(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Boot address 1"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boot_add1(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Boot address 1"]
-        #[inline(always)]
-        pub const fn set_boot_add1(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for BootCurr {
-        #[inline(always)]
-        fn default() -> BootCurr {
-            BootCurr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for BootCurr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("BootCurr")
-                .field("boot_add0", &self.boot_add0())
-                .field("boot_add1", &self.boot_add1())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for BootCurr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "BootCurr {{ boot_add0: {=u16:?}, boot_add1: {=u16:?} }}",
-                self.boot_add0(),
-                self.boot_add1()
-            )
-        }
-    }
-    #[doc = "FLASH register with boot address"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct BootPrgr(pub u32);
-    impl BootPrgr {
-        #[doc = "Boot address 0"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boot_add0(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Boot address 0"]
-        #[inline(always)]
-        pub const fn set_boot_add0(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Boot address 1"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boot_add1(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Boot address 1"]
-        #[inline(always)]
-        pub const fn set_boot_add1(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
-        }
-    }
-    impl Default for BootPrgr {
-        #[inline(always)]
-        fn default() -> BootPrgr {
-            BootPrgr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for BootPrgr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("BootPrgr")
-                .field("boot_add0", &self.boot_add0())
-                .field("boot_add1", &self.boot_add1())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for BootPrgr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "BootPrgr {{ boot_add0: {=u16:?}, boot_add1: {=u16:?} }}",
+                "Boot {{ boot_add0: {=u16:?}, boot_add1: {=u16:?} }}",
                 self.boot_add0(),
                 self.boot_add1()
             )
@@ -698,17 +540,17 @@ pub mod regs {
         pub const fn set_ber(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Bank 1 program size"]
+        #[doc = "Program and erase parallelism size."]
         #[must_use]
         #[inline(always)]
-        pub const fn psize(&self) -> u8 {
+        pub const fn psize(&self) -> super::vals::Psize {
             let val = (self.0 >> 4usize) & 0x03;
-            val as u8
+            super::vals::Psize::from_bits(val as u8)
         }
-        #[doc = "Bank 1 program size"]
+        #[doc = "Program and erase parallelism size."]
         #[inline(always)]
-        pub const fn set_psize(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_psize(&mut self, val: super::vals::Psize) {
+            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Bank 1 write forcing control bit"]
         #[must_use]
@@ -745,6 +587,18 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_pnb(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        }
+        #[doc = "Special sector selection (1: non-user, special sectors selected). Only in the bank 2 register (FLASH_CR2), reserved in FLASH_CR1. Not on RM0468 devices."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn spss(&self) -> bool {
+            let val = (self.0 >> 14usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Special sector selection (1: non-user, special sectors selected). Only in the bank 2 register (FLASH_CR2), reserved in FLASH_CR1. Not on RM0468 devices."]
+        #[inline(always)]
+        pub const fn set_spss(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
         #[doc = "Bank 1 CRC control bit"]
         #[must_use]
@@ -921,6 +775,7 @@ pub mod regs {
                 .field("fw", &self.fw())
                 .field("strt", &self.strt())
                 .field("pnb", &self.pnb())
+                .field("spss", &self.spss())
                 .field("crc_en", &self.crc_en())
                 .field("eopie", &self.eopie())
                 .field("wrperrie", &self.wrperrie())
@@ -942,7 +797,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ lock: {=bool:?}, pg: {=bool:?}, per: {=bool:?}, ber: {=bool:?}, psize: {=u8:?}, fw: {=bool:?}, strt: {=bool:?}, pnb: {=u8:?}, crc_en: {=bool:?}, eopie: {=bool:?}, wrperrie: {=bool:?}, pgserrie: {=bool:?}, strberrie: {=bool:?}, incerrie: {=bool:?}, operrie: {=bool:?}, rdperrie: {=bool:?}, rdserrie: {=bool:?}, sneccerrie: {=bool:?}, dbeccerrie: {=bool:?}, crcendie: {=bool:?}, crcrderrie: {=bool:?} }}",
+                "Cr {{ lock: {=bool:?}, pg: {=bool:?}, per: {=bool:?}, ber: {=bool:?}, psize: {:?}, fw: {=bool:?}, strt: {=bool:?}, pnb: {=u8:?}, spss: {=bool:?}, crc_en: {=bool:?}, eopie: {=bool:?}, wrperrie: {=bool:?}, pgserrie: {=bool:?}, strberrie: {=bool:?}, incerrie: {=bool:?}, operrie: {=bool:?}, rdperrie: {=bool:?}, rdserrie: {=bool:?}, sneccerrie: {=bool:?}, dbeccerrie: {=bool:?}, crcendie: {=bool:?}, crcrderrie: {=bool:?} }}",
                 self.lock(),
                 self.pg(),
                 self.per(),
@@ -951,6 +806,7 @@ pub mod regs {
                 self.fw(),
                 self.strt(),
                 self.pnb(),
+                self.spss(),
                 self.crc_en(),
                 self.eopie(),
                 self.wrperrie(),
@@ -983,18 +839,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_crc_sect(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
-        }
-        #[doc = "Bank 1 CRC select bit"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn all_bank(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Bank 1 CRC select bit"]
-        #[inline(always)]
-        pub const fn set_all_bank(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Bank 1 CRC sector mode select bit"]
         #[must_use]
@@ -1059,14 +903,26 @@ pub mod regs {
         #[doc = "Bank 1 CRC burst size"]
         #[must_use]
         #[inline(always)]
-        pub const fn crc_burst(&self) -> u8 {
+        pub const fn crc_burst(&self) -> super::vals::CrcBurst {
             let val = (self.0 >> 20usize) & 0x03;
-            val as u8
+            super::vals::CrcBurst::from_bits(val as u8)
         }
         #[doc = "Bank 1 CRC burst size"]
         #[inline(always)]
-        pub const fn set_crc_burst(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val as u32) & 0x03) << 20usize);
+        pub const fn set_crc_burst(&mut self, val: super::vals::CrcBurst) {
+            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
+        }
+        #[doc = "Bank 1 CRC select bit"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn all_bank(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Bank 1 CRC select bit"]
+        #[inline(always)]
+        pub const fn set_all_bank(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
     }
     impl Default for Crccr {
@@ -1080,13 +936,13 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Crccr")
                 .field("crc_sect", &self.crc_sect())
-                .field("all_bank", &self.all_bank())
                 .field("crc_by_sect", &self.crc_by_sect())
                 .field("add_sect", &self.add_sect())
                 .field("clean_sect", &self.clean_sect())
                 .field("start_crc", &self.start_crc())
                 .field("clean_crc", &self.clean_crc())
                 .field("crc_burst", &self.crc_burst())
+                .field("all_bank", &self.all_bank())
                 .finish()
         }
     }
@@ -1095,15 +951,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Crccr {{ crc_sect: {=u8:?}, all_bank: {=bool:?}, crc_by_sect: {=bool:?}, add_sect: {=bool:?}, clean_sect: {=bool:?}, start_crc: {=bool:?}, clean_crc: {=bool:?}, crc_burst: {=u8:?} }}",
+                "Crccr {{ crc_sect: {=u8:?}, crc_by_sect: {=bool:?}, add_sect: {=bool:?}, clean_sect: {=bool:?}, start_crc: {=bool:?}, clean_crc: {=bool:?}, crc_burst: {:?}, all_bank: {=bool:?} }}",
                 self.crc_sect(),
-                self.all_bank(),
                 self.crc_by_sect(),
                 self.add_sect(),
                 self.clean_sect(),
                 self.start_crc(),
                 self.clean_crc(),
-                self.crc_burst()
+                self.crc_burst(),
+                self.all_bank()
             )
         }
     }
@@ -1148,17 +1004,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Crceaddr(pub u32);
     impl Crceaddr {
-        #[doc = "CRC end address on bank 1"]
+        #[doc = "CRC end address (bits 19:2 of the byte offset in the bank)."]
         #[must_use]
         #[inline(always)]
         pub const fn crc_end_addr(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            let val = (self.0 >> 2usize) & 0x0003_ffff;
             val as u32
         }
-        #[doc = "CRC end address on bank 1"]
+        #[doc = "CRC end address (bits 19:2 of the byte offset in the bank)."]
         #[inline(always)]
         pub const fn set_crc_end_addr(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+            self.0 = (self.0 & !(0x0003_ffff << 2usize)) | (((val as u32) & 0x0003_ffff) << 2usize);
         }
     }
     impl Default for Crceaddr {
@@ -1186,17 +1042,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Crcsaddr(pub u32);
     impl Crcsaddr {
-        #[doc = "CRC start address on bank 1"]
+        #[doc = "CRC start address (bits 19:2 of the byte offset in the bank)."]
         #[must_use]
         #[inline(always)]
         pub const fn crc_start_addr(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            let val = (self.0 >> 2usize) & 0x0003_ffff;
             val as u32
         }
-        #[doc = "CRC start address on bank 1"]
+        #[doc = "CRC start address (bits 19:2 of the byte offset in the bank)."]
         #[inline(always)]
         pub const fn set_crc_start_addr(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+            self.0 = (self.0 & !(0x0003_ffff << 2usize)) | (((val as u32) & 0x0003_ffff) << 2usize);
         }
     }
     impl Default for Crcsaddr {
@@ -1315,23 +1171,23 @@ pub mod regs {
         #[doc = "Option byte start change option configuration bit"]
         #[must_use]
         #[inline(always)]
-        pub const fn optstart(&self) -> bool {
+        pub const fn optstrt(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Option byte start change option configuration bit"]
         #[inline(always)]
-        pub const fn set_optstart(&mut self, val: bool) {
+        pub const fn set_optstrt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Flash mass erase enable bit"]
+        #[doc = "Flash mass erase enable bit (not on STM32H72x/H73x)."]
         #[must_use]
         #[inline(always)]
         pub const fn mer(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash mass erase enable bit"]
+        #[doc = "Flash mass erase enable bit (not on STM32H72x/H73x)."]
         #[inline(always)]
         pub const fn set_mer(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -1348,14 +1204,14 @@ pub mod regs {
         pub const fn set_optchangeerrie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Bank swapping configuration bit"]
+        #[doc = "Bank swapping configuration bit (not on STM32H72x/H73x)."]
         #[must_use]
         #[inline(always)]
         pub const fn swap_bank(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Bank swapping configuration bit"]
+        #[doc = "Bank swapping configuration bit (not on STM32H72x/H73x)."]
         #[inline(always)]
         pub const fn set_swap_bank(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1372,7 +1228,7 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Optcr")
                 .field("optlock", &self.optlock())
-                .field("optstart", &self.optstart())
+                .field("optstrt", &self.optstrt())
                 .field("mer", &self.mer())
                 .field("optchangeerrie", &self.optchangeerrie())
                 .field("swap_bank", &self.swap_bank())
@@ -1384,12 +1240,68 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optcr {{ optlock: {=bool:?}, optstart: {=bool:?}, mer: {=bool:?}, optchangeerrie: {=bool:?}, swap_bank: {=bool:?} }}",
+                "Optcr {{ optlock: {=bool:?}, optstrt: {=bool:?}, mer: {=bool:?}, optchangeerrie: {=bool:?}, swap_bank: {=bool:?} }}",
                 self.optlock(),
-                self.optstart(),
+                self.optstrt(),
                 self.mer(),
                 self.optchangeerrie(),
                 self.swap_bank()
+            )
+        }
+    }
+    #[doc = "FLASH option status register 2."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Optsr2(pub u32);
+    impl Optsr2 {
+        #[doc = "TCM RAM sharing (ITCM / AXI system RAM split)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tcm_axi_shared(&self) -> super::vals::TcmAxiShared {
+            let val = (self.0 >> 0usize) & 0x03;
+            super::vals::TcmAxiShared::from_bits(val as u8)
+        }
+        #[doc = "TCM RAM sharing (ITCM / AXI system RAM split)."]
+        #[inline(always)]
+        pub const fn set_tcm_axi_shared(&mut self, val: super::vals::TcmAxiShared) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        }
+        #[doc = "CPU frequency boost (when set, ECC on ITCM and DTCM is not used)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cpufreq_boost(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CPU frequency boost (when set, ECC on ITCM and DTCM is not used)."]
+        #[inline(always)]
+        pub const fn set_cpufreq_boost(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+    }
+    impl Default for Optsr2 {
+        #[inline(always)]
+        fn default() -> Optsr2 {
+            Optsr2(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Optsr2 {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Optsr2")
+                .field("tcm_axi_shared", &self.tcm_axi_shared())
+                .field("cpufreq_boost", &self.cpufreq_boost())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Optsr2 {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Optsr2 {{ tcm_axi_shared: {:?}, cpufreq_boost: {=bool:?} }}",
+                self.tcm_axi_shared(),
+                self.cpufreq_boost()
             )
         }
     }
@@ -1413,98 +1325,110 @@ pub mod regs {
         #[doc = "Brownout level option status bit"]
         #[must_use]
         #[inline(always)]
-        pub const fn bor_lev(&self) -> u8 {
+        pub const fn bor_lev(&self) -> super::vals::BorLev {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::BorLev::from_bits(val as u8)
         }
         #[doc = "Brownout level option status bit"]
         #[inline(always)]
-        pub const fn set_bor_lev(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
-        #[doc = "IWDG1 control option status bit"]
+        #[doc = "IWDG1 control mode option status bit (0: controlled by hardware, 1: controlled by software)."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg1_hw(&self) -> bool {
+        pub const fn iwdg1_sw(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG1 control option status bit"]
+        #[doc = "IWDG1 control mode option status bit (0: controlled by hardware, 1: controlled by software)."]
         #[inline(always)]
-        pub const fn set_iwdg1_hw(&mut self, val: bool) {
+        pub const fn set_iwdg1_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "D1 DStop entry reset option status bit"]
+        #[doc = "IWDG2 control mode option status bit (0: controlled by hardware, 1: controlled by software). Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
-        pub const fn n_rst_stop_d1(&self) -> bool {
+        pub const fn iwdg2_sw(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "IWDG2 control mode option status bit (0: controlled by hardware, 1: controlled by software). Only on dual-core devices (RM0399)."]
+        #[inline(always)]
+        pub const fn set_iwdg2_sw(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "D1 domain DStop entry reset option status bit (0: reset generated when entering DStop mode on D1 domain, 1: no reset)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn nrst_stop_d1(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "D1 DStop entry reset option status bit"]
+        #[doc = "D1 domain DStop entry reset option status bit (0: reset generated when entering DStop mode on D1 domain, 1: no reset)."]
         #[inline(always)]
-        pub const fn set_n_rst_stop_d1(&mut self, val: bool) {
+        pub const fn set_nrst_stop_d1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "D1 DStandby entry reset option status bit"]
+        #[doc = "D1 domain DStandby entry reset option status bit (0: reset generated when entering DStandby mode on D1 domain, 1: no reset)."]
         #[must_use]
         #[inline(always)]
-        pub const fn n_rst_stby_d1(&self) -> bool {
+        pub const fn nrst_stby_d1(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "D1 DStandby entry reset option status bit"]
+        #[doc = "D1 domain DStandby entry reset option status bit (0: reset generated when entering DStandby mode on D1 domain, 1: no reset)."]
         #[inline(always)]
-        pub const fn set_n_rst_stby_d1(&mut self, val: bool) {
+        pub const fn set_nrst_stby_d1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "Readout protection level option status byte"]
+        #[doc = "Readout protection level option status byte."]
         #[must_use]
         #[inline(always)]
-        pub const fn rdp(&self) -> u8 {
+        pub const fn rdp(&self) -> super::vals::Rdp {
             let val = (self.0 >> 8usize) & 0xff;
-            val as u8
+            super::vals::Rdp::from_bits(val as u8)
         }
-        #[doc = "Readout protection level option status byte"]
+        #[doc = "Readout protection level option status byte."]
         #[inline(always)]
-        pub const fn set_rdp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+        pub const fn set_rdp(&mut self, val: super::vals::Rdp) {
+            self.0 = (self.0 & !(0xff << 8usize)) | (((val.to_bits() as u32) & 0xff) << 8usize);
         }
-        #[doc = "IWDG Stop mode freeze option status bit"]
+        #[doc = "IWDG Stop mode freeze option status bit (0: IWDG frozen in Stop mode, 1: IWDG running)."]
         #[must_use]
         #[inline(always)]
-        pub const fn fz_iwdg_stop(&self) -> bool {
+        pub const fn iwdg_fz_stop(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG Stop mode freeze option status bit"]
+        #[doc = "IWDG Stop mode freeze option status bit (0: IWDG frozen in Stop mode, 1: IWDG running)."]
         #[inline(always)]
-        pub const fn set_fz_iwdg_stop(&mut self, val: bool) {
+        pub const fn set_iwdg_fz_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "IWDG Standby mode freeze option status bit"]
+        #[doc = "IWDG Standby mode freeze option status bit (0: IWDG frozen in Standby mode, 1: IWDG running)."]
         #[must_use]
         #[inline(always)]
-        pub const fn fz_iwdg_sdby(&self) -> bool {
+        pub const fn iwdg_fz_sdby(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG Standby mode freeze option status bit"]
+        #[doc = "IWDG Standby mode freeze option status bit (0: IWDG frozen in Standby mode, 1: IWDG running)."]
         #[inline(always)]
-        pub const fn set_fz_iwdg_sdby(&mut self, val: bool) {
+        pub const fn set_iwdg_fz_sdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "DTCM RAM size option status"]
+        #[doc = "ST RAM size option status bits (RAM reserved to ST secure code)."]
         #[must_use]
         #[inline(always)]
-        pub const fn st_ram_size(&self) -> u8 {
+        pub const fn st_ram_size(&self) -> super::vals::StRamSize {
             let val = (self.0 >> 19usize) & 0x03;
-            val as u8
+            super::vals::StRamSize::from_bits(val as u8)
         }
-        #[doc = "DTCM RAM size option status"]
+        #[doc = "ST RAM size option status bits (RAM reserved to ST secure code)."]
         #[inline(always)]
-        pub const fn set_st_ram_size(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 19usize)) | (((val as u32) & 0x03) << 19usize);
+        pub const fn set_st_ram_size(&mut self, val: super::vals::StRamSize) {
+            self.0 = (self.0 & !(0x03 << 19usize)) | (((val.to_bits() as u32) & 0x03) << 19usize);
         }
         #[doc = "Security enable option status bit"]
         #[must_use]
@@ -1518,53 +1442,53 @@ pub mod regs {
         pub const fn set_security(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Enable CM4 boot"]
+        #[doc = "Arm Cortex-M4 boot enable. Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
         pub const fn boot_cm4(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable CM4 boot"]
+        #[doc = "Arm Cortex-M4 boot enable. Only on dual-core devices (RM0399)."]
         #[inline(always)]
         pub const fn set_boot_cm4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Enable CM7 boot"]
+        #[doc = "Arm Cortex-M7 boot enable. Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
         pub const fn boot_cm7(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable CM7 boot"]
+        #[doc = "Arm Cortex-M7 boot enable. Only on dual-core devices (RM0399)."]
         #[inline(always)]
         pub const fn set_boot_cm7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "User option bit 1"]
+        #[doc = "D2 domain DStop entry reset option status bit (0: reset generated when entering DStop mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rss1(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
+        pub const fn nrst_stop_d2(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "User option bit 1"]
+        #[doc = "D2 domain DStop entry reset option status bit (0: reset generated when entering DStop mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[inline(always)]
-        pub const fn set_rss1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        pub const fn set_nrst_stop_d2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Device personalization status bit"]
+        #[doc = "D2 domain DStandby entry reset option status bit (0: reset generated when entering DStandby mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
-        pub const fn perso_ok(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
+        pub const fn nrst_stby_d2(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "Device personalization status bit"]
+        #[doc = "D2 domain DStandby entry reset option status bit (0: reset generated when entering DStandby mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[inline(always)]
-        pub const fn set_perso_ok(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
+        pub const fn set_nrst_stby_d2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
         #[doc = "I/O high-speed at low-voltage status bit (PRODUCT_BELOW_25V)"]
         #[must_use]
@@ -1590,14 +1514,14 @@ pub mod regs {
         pub const fn set_optchangeerr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Bank swapping option status bit"]
+        #[doc = "Bank swapping option status bit (not on STM32H72x/H73x)."]
         #[must_use]
         #[inline(always)]
         pub const fn swap_bank_opt(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Bank swapping option status bit"]
+        #[doc = "Bank swapping option status bit (not on STM32H72x/H73x)."]
         #[inline(always)]
         pub const fn set_swap_bank_opt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1615,18 +1539,19 @@ pub mod regs {
             f.debug_struct("OptsrCur")
                 .field("opt_busy", &self.opt_busy())
                 .field("bor_lev", &self.bor_lev())
-                .field("iwdg1_hw", &self.iwdg1_hw())
-                .field("n_rst_stop_d1", &self.n_rst_stop_d1())
-                .field("n_rst_stby_d1", &self.n_rst_stby_d1())
+                .field("iwdg1_sw", &self.iwdg1_sw())
+                .field("iwdg2_sw", &self.iwdg2_sw())
+                .field("nrst_stop_d1", &self.nrst_stop_d1())
+                .field("nrst_stby_d1", &self.nrst_stby_d1())
                 .field("rdp", &self.rdp())
-                .field("fz_iwdg_stop", &self.fz_iwdg_stop())
-                .field("fz_iwdg_sdby", &self.fz_iwdg_sdby())
+                .field("iwdg_fz_stop", &self.iwdg_fz_stop())
+                .field("iwdg_fz_sdby", &self.iwdg_fz_sdby())
                 .field("st_ram_size", &self.st_ram_size())
                 .field("security", &self.security())
                 .field("boot_cm4", &self.boot_cm4())
                 .field("boot_cm7", &self.boot_cm7())
-                .field("rss1", &self.rss1())
-                .field("perso_ok", &self.perso_ok())
+                .field("nrst_stop_d2", &self.nrst_stop_d2())
+                .field("nrst_stby_d2", &self.nrst_stby_d2())
                 .field("io_hslv", &self.io_hslv())
                 .field("optchangeerr", &self.optchangeerr())
                 .field("swap_bank_opt", &self.swap_bank_opt())
@@ -1638,21 +1563,22 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "OptsrCur {{ opt_busy: {=bool:?}, bor_lev: {=u8:?}, iwdg1_hw: {=bool:?}, n_rst_stop_d1: {=bool:?}, n_rst_stby_d1: {=bool:?}, rdp: {=u8:?}, fz_iwdg_stop: {=bool:?}, fz_iwdg_sdby: {=bool:?}, st_ram_size: {=u8:?}, security: {=bool:?}, boot_cm4: {=bool:?}, boot_cm7: {=bool:?}, rss1: {=bool:?}, perso_ok: {=bool:?}, io_hslv: {=bool:?}, optchangeerr: {=bool:?}, swap_bank_opt: {=bool:?} }}",
+                "OptsrCur {{ opt_busy: {=bool:?}, bor_lev: {:?}, iwdg1_sw: {=bool:?}, iwdg2_sw: {=bool:?}, nrst_stop_d1: {=bool:?}, nrst_stby_d1: {=bool:?}, rdp: {:?}, iwdg_fz_stop: {=bool:?}, iwdg_fz_sdby: {=bool:?}, st_ram_size: {:?}, security: {=bool:?}, boot_cm4: {=bool:?}, boot_cm7: {=bool:?}, nrst_stop_d2: {=bool:?}, nrst_stby_d2: {=bool:?}, io_hslv: {=bool:?}, optchangeerr: {=bool:?}, swap_bank_opt: {=bool:?} }}",
                 self.opt_busy(),
                 self.bor_lev(),
-                self.iwdg1_hw(),
-                self.n_rst_stop_d1(),
-                self.n_rst_stby_d1(),
+                self.iwdg1_sw(),
+                self.iwdg2_sw(),
+                self.nrst_stop_d1(),
+                self.nrst_stby_d1(),
                 self.rdp(),
-                self.fz_iwdg_stop(),
-                self.fz_iwdg_sdby(),
+                self.iwdg_fz_stop(),
+                self.iwdg_fz_sdby(),
                 self.st_ram_size(),
                 self.security(),
                 self.boot_cm4(),
                 self.boot_cm7(),
-                self.rss1(),
-                self.perso_ok(),
+                self.nrst_stop_d2(),
+                self.nrst_stby_d2(),
                 self.io_hslv(),
                 self.optchangeerr(),
                 self.swap_bank_opt()
@@ -1664,101 +1590,113 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct OptsrPrg(pub u32);
     impl OptsrPrg {
-        #[doc = "BOR reset level option configuration bits"]
+        #[doc = "Brownout level option configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn bor_lev(&self) -> u8 {
+        pub const fn bor_lev(&self) -> super::vals::BorLev {
             let val = (self.0 >> 2usize) & 0x03;
-            val as u8
+            super::vals::BorLev::from_bits(val as u8)
         }
-        #[doc = "BOR reset level option configuration bits"]
+        #[doc = "Brownout level option configuration bits."]
         #[inline(always)]
-        pub const fn set_bor_lev(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val as u32) & 0x03) << 2usize);
+        pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
+            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
         }
-        #[doc = "IWDG1 option configuration bit"]
+        #[doc = "IWDG1 control mode option configuration bit (0: controlled by hardware, 1: controlled by software)."]
         #[must_use]
         #[inline(always)]
-        pub const fn iwdg1_hw(&self) -> bool {
+        pub const fn iwdg1_sw(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG1 option configuration bit"]
+        #[doc = "IWDG1 control mode option configuration bit (0: controlled by hardware, 1: controlled by software)."]
         #[inline(always)]
-        pub const fn set_iwdg1_hw(&mut self, val: bool) {
+        pub const fn set_iwdg1_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Option byte erase after D1 DStop option configuration bit"]
+        #[doc = "IWDG2 control mode option configuration bit (0: controlled by hardware, 1: controlled by software). Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
-        pub const fn n_rst_stop_d1(&self) -> bool {
+        pub const fn iwdg2_sw(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "IWDG2 control mode option configuration bit (0: controlled by hardware, 1: controlled by software). Only on dual-core devices (RM0399)."]
+        #[inline(always)]
+        pub const fn set_iwdg2_sw(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "D1 domain DStop entry reset option configuration bit (0: reset generated when entering DStop mode on D1 domain, 1: no reset)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn nrst_stop_d1(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Option byte erase after D1 DStop option configuration bit"]
+        #[doc = "D1 domain DStop entry reset option configuration bit (0: reset generated when entering DStop mode on D1 domain, 1: no reset)."]
         #[inline(always)]
-        pub const fn set_n_rst_stop_d1(&mut self, val: bool) {
+        pub const fn set_nrst_stop_d1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Option byte erase after D1 DStandby option configuration bit"]
+        #[doc = "D1 domain DStandby entry reset option configuration bit (0: reset generated when entering DStandby mode on D1 domain, 1: no reset)."]
         #[must_use]
         #[inline(always)]
-        pub const fn n_rst_stby_d1(&self) -> bool {
+        pub const fn nrst_stby_d1(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Option byte erase after D1 DStandby option configuration bit"]
+        #[doc = "D1 domain DStandby entry reset option configuration bit (0: reset generated when entering DStandby mode on D1 domain, 1: no reset)."]
         #[inline(always)]
-        pub const fn set_n_rst_stby_d1(&mut self, val: bool) {
+        pub const fn set_nrst_stby_d1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "Readout protection level option configuration byte"]
+        #[doc = "Readout protection level option configuration byte."]
         #[must_use]
         #[inline(always)]
-        pub const fn rdp(&self) -> u8 {
+        pub const fn rdp(&self) -> super::vals::Rdp {
             let val = (self.0 >> 8usize) & 0xff;
-            val as u8
+            super::vals::Rdp::from_bits(val as u8)
         }
-        #[doc = "Readout protection level option configuration byte"]
+        #[doc = "Readout protection level option configuration byte."]
         #[inline(always)]
-        pub const fn set_rdp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 8usize)) | (((val as u32) & 0xff) << 8usize);
+        pub const fn set_rdp(&mut self, val: super::vals::Rdp) {
+            self.0 = (self.0 & !(0xff << 8usize)) | (((val.to_bits() as u32) & 0xff) << 8usize);
         }
-        #[doc = "IWDG Stop mode freeze option configuration bit"]
+        #[doc = "IWDG Stop mode freeze option configuration bit (0: IWDG frozen in Stop mode, 1: IWDG running)."]
         #[must_use]
         #[inline(always)]
-        pub const fn fz_iwdg_stop(&self) -> bool {
+        pub const fn iwdg_fz_stop(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG Stop mode freeze option configuration bit"]
+        #[doc = "IWDG Stop mode freeze option configuration bit (0: IWDG frozen in Stop mode, 1: IWDG running)."]
         #[inline(always)]
-        pub const fn set_fz_iwdg_stop(&mut self, val: bool) {
+        pub const fn set_iwdg_fz_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "IWDG Standby mode freeze option configuration bit"]
+        #[doc = "IWDG Standby mode freeze option configuration bit (0: IWDG frozen in Standby mode, 1: IWDG running)."]
         #[must_use]
         #[inline(always)]
-        pub const fn fz_iwdg_sdby(&self) -> bool {
+        pub const fn iwdg_fz_sdby(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDG Standby mode freeze option configuration bit"]
+        #[doc = "IWDG Standby mode freeze option configuration bit (0: IWDG frozen in Standby mode, 1: IWDG running)."]
         #[inline(always)]
-        pub const fn set_fz_iwdg_sdby(&mut self, val: bool) {
+        pub const fn set_iwdg_fz_sdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "DTCM size select option configuration bits"]
+        #[doc = "ST RAM size option configuration bits (RAM reserved to ST secure code)."]
         #[must_use]
         #[inline(always)]
-        pub const fn st_ram_size(&self) -> u8 {
+        pub const fn st_ram_size(&self) -> super::vals::StRamSize {
             let val = (self.0 >> 19usize) & 0x03;
-            val as u8
+            super::vals::StRamSize::from_bits(val as u8)
         }
-        #[doc = "DTCM size select option configuration bits"]
+        #[doc = "ST RAM size option configuration bits (RAM reserved to ST secure code)."]
         #[inline(always)]
-        pub const fn set_st_ram_size(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 19usize)) | (((val as u32) & 0x03) << 19usize);
+        pub const fn set_st_ram_size(&mut self, val: super::vals::StRamSize) {
+            self.0 = (self.0 & !(0x03 << 19usize)) | (((val.to_bits() as u32) & 0x03) << 19usize);
         }
         #[doc = "Security option configuration bit"]
         #[must_use]
@@ -1772,53 +1710,53 @@ pub mod regs {
         pub const fn set_security(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Enable CM4 boot"]
+        #[doc = "Arm Cortex-M4 boot enable. Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
         pub const fn boot_cm4(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable CM4 boot"]
+        #[doc = "Arm Cortex-M4 boot enable. Only on dual-core devices (RM0399)."]
         #[inline(always)]
         pub const fn set_boot_cm4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Enable CM7 boot"]
+        #[doc = "Arm Cortex-M7 boot enable. Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
         pub const fn boot_cm7(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable CM7 boot"]
+        #[doc = "Arm Cortex-M7 boot enable. Only on dual-core devices (RM0399)."]
         #[inline(always)]
         pub const fn set_boot_cm7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "User option configuration bit 1"]
+        #[doc = "D2 domain DStop entry reset option configuration bit (0: reset generated when entering DStop mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rss1(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
+        pub const fn nrst_stop_d2(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "User option configuration bit 1"]
+        #[doc = "D2 domain DStop entry reset option configuration bit (0: reset generated when entering DStop mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[inline(always)]
-        pub const fn set_rss1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        pub const fn set_nrst_stop_d2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "User option configuration bit 2"]
+        #[doc = "D2 domain DStandby entry reset option configuration bit (0: reset generated when entering DStandby mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rss2(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
+        pub const fn nrst_stby_d2(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "User option configuration bit 2"]
+        #[doc = "D2 domain DStandby entry reset option configuration bit (0: reset generated when entering DStandby mode on D2 domain, 1: no reset). Only on dual-core devices (RM0399)."]
         #[inline(always)]
-        pub const fn set_rss2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        pub const fn set_nrst_stby_d2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
         #[doc = "I/O high-speed at low-voltage (PRODUCT_BELOW_25V)"]
         #[must_use]
@@ -1832,14 +1770,14 @@ pub mod regs {
         pub const fn set_io_hslv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "Bank swapping option configuration bit"]
+        #[doc = "Bank swapping option configuration bit (not on STM32H72x/H73x)."]
         #[must_use]
         #[inline(always)]
         pub const fn swap_bank_opt(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Bank swapping option configuration bit"]
+        #[doc = "Bank swapping option configuration bit (not on STM32H72x/H73x)."]
         #[inline(always)]
         pub const fn set_swap_bank_opt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1856,18 +1794,19 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("OptsrPrg")
                 .field("bor_lev", &self.bor_lev())
-                .field("iwdg1_hw", &self.iwdg1_hw())
-                .field("n_rst_stop_d1", &self.n_rst_stop_d1())
-                .field("n_rst_stby_d1", &self.n_rst_stby_d1())
+                .field("iwdg1_sw", &self.iwdg1_sw())
+                .field("iwdg2_sw", &self.iwdg2_sw())
+                .field("nrst_stop_d1", &self.nrst_stop_d1())
+                .field("nrst_stby_d1", &self.nrst_stby_d1())
                 .field("rdp", &self.rdp())
-                .field("fz_iwdg_stop", &self.fz_iwdg_stop())
-                .field("fz_iwdg_sdby", &self.fz_iwdg_sdby())
+                .field("iwdg_fz_stop", &self.iwdg_fz_stop())
+                .field("iwdg_fz_sdby", &self.iwdg_fz_sdby())
                 .field("st_ram_size", &self.st_ram_size())
                 .field("security", &self.security())
                 .field("boot_cm4", &self.boot_cm4())
                 .field("boot_cm7", &self.boot_cm7())
-                .field("rss1", &self.rss1())
-                .field("rss2", &self.rss2())
+                .field("nrst_stop_d2", &self.nrst_stop_d2())
+                .field("nrst_stby_d2", &self.nrst_stby_d2())
                 .field("io_hslv", &self.io_hslv())
                 .field("swap_bank_opt", &self.swap_bank_opt())
                 .finish()
@@ -1878,30 +1817,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "OptsrPrg {{ bor_lev: {=u8:?}, iwdg1_hw: {=bool:?}, n_rst_stop_d1: {=bool:?}, n_rst_stby_d1: {=bool:?}, rdp: {=u8:?}, fz_iwdg_stop: {=bool:?}, fz_iwdg_sdby: {=bool:?}, st_ram_size: {=u8:?}, security: {=bool:?}, boot_cm4: {=bool:?}, boot_cm7: {=bool:?}, rss1: {=bool:?}, rss2: {=bool:?}, io_hslv: {=bool:?}, swap_bank_opt: {=bool:?} }}",
+                "OptsrPrg {{ bor_lev: {:?}, iwdg1_sw: {=bool:?}, iwdg2_sw: {=bool:?}, nrst_stop_d1: {=bool:?}, nrst_stby_d1: {=bool:?}, rdp: {:?}, iwdg_fz_stop: {=bool:?}, iwdg_fz_sdby: {=bool:?}, st_ram_size: {:?}, security: {=bool:?}, boot_cm4: {=bool:?}, boot_cm7: {=bool:?}, nrst_stop_d2: {=bool:?}, nrst_stby_d2: {=bool:?}, io_hslv: {=bool:?}, swap_bank_opt: {=bool:?} }}",
                 self.bor_lev(),
-                self.iwdg1_hw(),
-                self.n_rst_stop_d1(),
-                self.n_rst_stby_d1(),
+                self.iwdg1_sw(),
+                self.iwdg2_sw(),
+                self.nrst_stop_d1(),
+                self.nrst_stby_d1(),
                 self.rdp(),
-                self.fz_iwdg_stop(),
-                self.fz_iwdg_sdby(),
+                self.iwdg_fz_stop(),
+                self.iwdg_fz_sdby(),
                 self.st_ram_size(),
                 self.security(),
                 self.boot_cm4(),
                 self.boot_cm7(),
-                self.rss1(),
-                self.rss2(),
+                self.nrst_stop_d2(),
+                self.nrst_stby_d2(),
                 self.io_hslv(),
                 self.swap_bank_opt()
             )
         }
     }
-    #[doc = "FLASH protection address for bank 1"]
+    #[doc = "FLASH protection address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct PrarCur(pub u32);
-    impl PrarCur {
+    pub struct Prar(pub u32);
+    impl Prar {
         #[doc = "Bank 1 lowest PCROP protected address"]
         #[must_use]
         #[inline(always)]
@@ -1939,16 +1879,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for PrarCur {
+    impl Default for Prar {
         #[inline(always)]
-        fn default() -> PrarCur {
-            PrarCur(0)
+        fn default() -> Prar {
+            Prar(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for PrarCur {
+    impl core::fmt::Debug for Prar {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("PrarCur")
+            f.debug_struct("Prar")
                 .field("prot_area_start", &self.prot_area_start())
                 .field("prot_area_end", &self.prot_area_end())
                 .field("dmep", &self.dmep())
@@ -1956,92 +1896,22 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for PrarCur {
+    impl defmt::Format for Prar {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "PrarCur {{ prot_area_start: {=u16:?}, prot_area_end: {=u16:?}, dmep: {=bool:?} }}",
+                "Prar {{ prot_area_start: {=u16:?}, prot_area_end: {=u16:?}, dmep: {=bool:?} }}",
                 self.prot_area_start(),
                 self.prot_area_end(),
                 self.dmep()
             )
         }
     }
-    #[doc = "FLASH protection address for bank 1"]
+    #[doc = "FLASH secure address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct PrarPrg(pub u32);
-    impl PrarPrg {
-        #[doc = "Bank 1 lowest PCROP protected address configuration"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn prot_area_start(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "Bank 1 lowest PCROP protected address configuration"]
-        #[inline(always)]
-        pub const fn set_prot_area_start(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-        }
-        #[doc = "Bank 1 highest PCROP protected address configuration"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn prot_area_end(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "Bank 1 highest PCROP protected address configuration"]
-        #[inline(always)]
-        pub const fn set_prot_area_end(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
-        }
-        #[doc = "Bank 1 PCROP protected erase enable option configuration bit"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dmep(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Bank 1 PCROP protected erase enable option configuration bit"]
-        #[inline(always)]
-        pub const fn set_dmep(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
-    }
-    impl Default for PrarPrg {
-        #[inline(always)]
-        fn default() -> PrarPrg {
-            PrarPrg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for PrarPrg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("PrarPrg")
-                .field("prot_area_start", &self.prot_area_start())
-                .field("prot_area_end", &self.prot_area_end())
-                .field("dmep", &self.dmep())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for PrarPrg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "PrarPrg {{ prot_area_start: {=u16:?}, prot_area_end: {=u16:?}, dmep: {=bool:?} }}",
-                self.prot_area_start(),
-                self.prot_area_end(),
-                self.dmep()
-            )
-        }
-    }
-    #[doc = "FLASH secure address for bank 1"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct ScarCur(pub u32);
-    impl ScarCur {
+    pub struct Scar(pub u32);
+    impl Scar {
         #[doc = "Bank 1 lowest secure protected address"]
         #[must_use]
         #[inline(always)]
@@ -2079,16 +1949,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
-    impl Default for ScarCur {
+    impl Default for Scar {
         #[inline(always)]
-        fn default() -> ScarCur {
-            ScarCur(0)
+        fn default() -> Scar {
+            Scar(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for ScarCur {
+    impl core::fmt::Debug for Scar {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("ScarCur")
+            f.debug_struct("Scar")
                 .field("sec_area_start", &self.sec_area_start())
                 .field("sec_area_end", &self.sec_area_end())
                 .field("dmes", &self.dmes())
@@ -2096,81 +1966,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for ScarCur {
+    impl defmt::Format for Scar {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "ScarCur {{ sec_area_start: {=u16:?}, sec_area_end: {=u16:?}, dmes: {=bool:?} }}",
-                self.sec_area_start(),
-                self.sec_area_end(),
-                self.dmes()
-            )
-        }
-    }
-    #[doc = "FLASH secure address for bank 1"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct ScarPrg(pub u32);
-    impl ScarPrg {
-        #[doc = "Bank 1 lowest secure protected address configuration"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec_area_start(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "Bank 1 lowest secure protected address configuration"]
-        #[inline(always)]
-        pub const fn set_sec_area_start(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
-        }
-        #[doc = "Bank 1 highest secure protected address configuration"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sec_area_end(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x0fff;
-            val as u16
-        }
-        #[doc = "Bank 1 highest secure protected address configuration"]
-        #[inline(always)]
-        pub const fn set_sec_area_end(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
-        }
-        #[doc = "Bank 1 secure protected erase enable option configuration bit"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dmes(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Bank 1 secure protected erase enable option configuration bit"]
-        #[inline(always)]
-        pub const fn set_dmes(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
-    }
-    impl Default for ScarPrg {
-        #[inline(always)]
-        fn default() -> ScarPrg {
-            ScarPrg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for ScarPrg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("ScarPrg")
-                .field("sec_area_start", &self.sec_area_start())
-                .field("sec_area_end", &self.sec_area_end())
-                .field("dmes", &self.dmes())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for ScarPrg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "ScarPrg {{ sec_area_start: {=u16:?}, sec_area_end: {=u16:?}, dmes: {=bool:?} }}",
+                "Scar {{ sec_area_start: {=u16:?}, sec_area_end: {=u16:?}, dmes: {=bool:?} }}",
                 self.sec_area_start(),
                 self.sec_area_end(),
                 self.dmes()
@@ -2326,16 +2126,16 @@ pub mod regs {
         pub const fn set_rdserr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "Bank 1 single correction error flag"]
+        #[doc = "Single correction error flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn sneccerr1(&self) -> bool {
+        pub const fn sneccerr(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "Bank 1 single correction error flag"]
+        #[doc = "Single correction error flag."]
         #[inline(always)]
-        pub const fn set_sneccerr1(&mut self, val: bool) {
+        pub const fn set_sneccerr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
         #[doc = "Bank 1 ECC double detection error flag"]
@@ -2397,7 +2197,7 @@ pub mod regs {
                 .field("operr", &self.operr())
                 .field("rdperr", &self.rdperr())
                 .field("rdserr", &self.rdserr())
-                .field("sneccerr1", &self.sneccerr1())
+                .field("sneccerr", &self.sneccerr())
                 .field("dbeccerr", &self.dbeccerr())
                 .field("crcend", &self.crcend())
                 .field("crcrderr", &self.crcrderr())
@@ -2409,7 +2209,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ bsy: {=bool:?}, wbne: {=bool:?}, qw: {=bool:?}, crc_busy: {=bool:?}, eop: {=bool:?}, wrperr: {=bool:?}, pgserr: {=bool:?}, strberr: {=bool:?}, incerr: {=bool:?}, operr: {=bool:?}, rdperr: {=bool:?}, rdserr: {=bool:?}, sneccerr1: {=bool:?}, dbeccerr: {=bool:?}, crcend: {=bool:?}, crcrderr: {=bool:?} }}",
+                "Sr {{ bsy: {=bool:?}, wbne: {=bool:?}, qw: {=bool:?}, crc_busy: {=bool:?}, eop: {=bool:?}, wrperr: {=bool:?}, pgserr: {=bool:?}, strberr: {=bool:?}, incerr: {=bool:?}, operr: {=bool:?}, rdperr: {=bool:?}, rdserr: {=bool:?}, sneccerr: {=bool:?}, dbeccerr: {=bool:?}, crcend: {=bool:?}, crcrderr: {=bool:?} }}",
                 self.bsy(),
                 self.wbne(),
                 self.qw(),
@@ -2422,83 +2222,306 @@ pub mod regs {
                 self.operr(),
                 self.rdperr(),
                 self.rdserr(),
-                self.sneccerr1(),
+                self.sneccerr(),
                 self.dbeccerr(),
                 self.crcend(),
                 self.crcrderr()
             )
         }
     }
-    #[doc = "FLASH write sector protection for bank 1"]
+    #[doc = "FLASH write sector protection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct WpsnCurr(pub u32);
-    impl WpsnCurr {
-        #[doc = "Bank 1 sector write protection option status byte"]
+    pub struct Wpsn(pub u32);
+    impl Wpsn {
+        #[doc = "Sector write protection (0: write protected, 1: not write protected)."]
         #[must_use]
         #[inline(always)]
-        pub const fn wrp_sn(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+        pub const fn wrps(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Bank 1 sector write protection option status byte"]
+        #[doc = "Sector write protection (0: write protected, 1: not write protected)."]
         #[inline(always)]
-        pub const fn set_wrp_sn(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_wrps(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for WpsnCurr {
+    impl Default for Wpsn {
         #[inline(always)]
-        fn default() -> WpsnCurr {
-            WpsnCurr(0)
+        fn default() -> Wpsn {
+            Wpsn(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for WpsnCurr {
+    impl core::fmt::Debug for Wpsn {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("WpsnCurr").field("wrp_sn", &self.wrp_sn()).finish()
+            f.debug_struct("Wpsn")
+                .field("wrps[0]", &self.wrps(0usize))
+                .field("wrps[1]", &self.wrps(1usize))
+                .field("wrps[2]", &self.wrps(2usize))
+                .field("wrps[3]", &self.wrps(3usize))
+                .field("wrps[4]", &self.wrps(4usize))
+                .field("wrps[5]", &self.wrps(5usize))
+                .field("wrps[6]", &self.wrps(6usize))
+                .field("wrps[7]", &self.wrps(7usize))
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for WpsnCurr {
+    impl defmt::Format for Wpsn {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "WpsnCurr {{ wrp_sn: {=u8:?} }}", self.wrp_sn())
+            defmt::write!(
+                f,
+                "Wpsn {{ wrps[0]: {=bool:?}, wrps[1]: {=bool:?}, wrps[2]: {=bool:?}, wrps[3]: {=bool:?}, wrps[4]: {=bool:?}, wrps[5]: {=bool:?}, wrps[6]: {=bool:?}, wrps[7]: {=bool:?} }}",
+                self.wrps(0usize),
+                self.wrps(1usize),
+                self.wrps(2usize),
+                self.wrps(3usize),
+                self.wrps(4usize),
+                self.wrps(5usize),
+                self.wrps(6usize),
+                self.wrps(7usize)
+            )
         }
     }
-    #[doc = "FLASH write sector protection for bank 1"]
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum BorLev {
+        #[doc = "BOR off (VBOR0), POR/PDR reset threshold level is applied."]
+        Disabled = 0x0,
+        #[doc = "BOR level 1 (VBOR1), the threshold level is low (around 2.1 V)."]
+        Level1 = 0x01,
+        #[doc = "BOR level 2 (VBOR2), the threshold level is medium (around 2.4 V)."]
+        Level2 = 0x02,
+        #[doc = "BOR level 3 (VBOR3), the threshold level is high (around 2.7 V)."]
+        Level3 = 0x03,
+    }
+    impl BorLev {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> BorLev {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for BorLev {
+        #[inline(always)]
+        fn from(val: u8) -> BorLev {
+            BorLev::from_bits(val)
+        }
+    }
+    impl From<BorLev> for u8 {
+        #[inline(always)]
+        fn from(val: BorLev) -> u8 {
+            BorLev::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum CrcBurst {
+        #[doc = "Every burst has a size of 4 flash words."]
+        Word4 = 0x0,
+        #[doc = "Every burst has a size of 16 flash words."]
+        Word16 = 0x01,
+        #[doc = "Every burst has a size of 64 flash words."]
+        Word64 = 0x02,
+        #[doc = "Every burst has a size of 256 flash words."]
+        Word256 = 0x03,
+    }
+    impl CrcBurst {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> CrcBurst {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for CrcBurst {
+        #[inline(always)]
+        fn from(val: u8) -> CrcBurst {
+            CrcBurst::from_bits(val)
+        }
+    }
+    impl From<CrcBurst> for u8 {
+        #[inline(always)]
+        fn from(val: CrcBurst) -> u8 {
+            CrcBurst::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Psize {
+        #[doc = "Program/erase x8"]
+        Psize8 = 0x0,
+        #[doc = "Program/erase x16"]
+        Psize16 = 0x01,
+        #[doc = "Program/erase x32"]
+        Psize32 = 0x02,
+        #[doc = "Program/erase x64"]
+        Psize64 = 0x03,
+    }
+    impl Psize {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Psize {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Psize {
+        #[inline(always)]
+        fn from(val: u8) -> Psize {
+            Psize::from_bits(val)
+        }
+    }
+    impl From<Psize> for u8 {
+        #[inline(always)]
+        fn from(val: Psize) -> u8 {
+            Psize::to_bits(val)
+        }
+    }
     #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct WpsnPrgr(pub u32);
-    impl WpsnPrgr {
-        #[doc = "Bank 1 sector write protection configuration byte"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wrp_sn(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Bank 1 sector write protection configuration byte"]
-        #[inline(always)]
-        pub const fn set_wrp_sn(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Rdp(u8);
+    impl Rdp {
+        #[doc = "Level 0 (readout protection not active)."]
+        pub const Level0: Self = Self(0xaa);
+        #[doc = "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1."]
+        pub const Level1: Self = Self(0xbb);
+        #[doc = "Level 2 (chip readout protection active)."]
+        pub const Level2: Self = Self(0xcc);
     }
-    impl Default for WpsnPrgr {
-        #[inline(always)]
-        fn default() -> WpsnPrgr {
-            WpsnPrgr(0)
+    impl Rdp {
+        pub const fn from_bits(val: u8) -> Rdp {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for WpsnPrgr {
+    impl core::fmt::Debug for Rdp {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("WpsnPrgr").field("wrp_sn", &self.wrp_sn()).finish()
+            match self.0 {
+                0xaa => f.write_str("Level0"),
+                0xbb => f.write_str("Level1"),
+                0xcc => f.write_str("Level2"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for WpsnPrgr {
+    impl defmt::Format for Rdp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "WpsnPrgr {{ wrp_sn: {=u8:?} }}", self.wrp_sn())
+            match self.0 {
+                0xaa => defmt::write!(f, "Level0"),
+                0xbb => defmt::write!(f, "Level1"),
+                0xcc => defmt::write!(f, "Level2"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Rdp {
+        #[inline(always)]
+        fn from(val: u8) -> Rdp {
+            Rdp::from_bits(val)
+        }
+    }
+    impl From<Rdp> for u8 {
+        #[inline(always)]
+        fn from(val: Rdp) -> u8 {
+            Rdp::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum StRamSize {
+        #[doc = "2 Kbytes reserved to ST code."]
+        Kb2 = 0x0,
+        #[doc = "4 Kbytes reserved to ST code."]
+        Kb4 = 0x01,
+        #[doc = "8 Kbytes reserved to ST code."]
+        Kb8 = 0x02,
+        #[doc = "16 Kbytes reserved to ST code."]
+        Kb16 = 0x03,
+    }
+    impl StRamSize {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> StRamSize {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for StRamSize {
+        #[inline(always)]
+        fn from(val: u8) -> StRamSize {
+            StRamSize::from_bits(val)
+        }
+    }
+    impl From<StRamSize> for u8 {
+        #[inline(always)]
+        fn from(val: StRamSize) -> u8 {
+            StRamSize::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum TcmAxiShared {
+        #[doc = "64 Kbytes ITCM, 320 Kbytes system AXI RAM."]
+        Itcm64k = 0x0,
+        #[doc = "128 Kbytes ITCM, 256 Kbytes system AXI RAM."]
+        Itcm128k = 0x01,
+        #[doc = "192 Kbytes ITCM, 192 Kbytes system AXI RAM."]
+        Itcm192k = 0x02,
+        #[doc = "256 Kbytes ITCM, 128 Kbytes system AXI RAM."]
+        Itcm256k = 0x03,
+    }
+    impl TcmAxiShared {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> TcmAxiShared {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for TcmAxiShared {
+        #[inline(always)]
+        fn from(val: u8) -> TcmAxiShared {
+            TcmAxiShared::from_bits(val)
+        }
+    }
+    impl From<TcmAxiShared> for u8 {
+        #[inline(always)]
+        fn from(val: TcmAxiShared) -> u8 {
+            TcmAxiShared::to_bits(val)
         }
     }
 }

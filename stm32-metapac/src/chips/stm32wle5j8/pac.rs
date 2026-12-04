@@ -358,7 +358,7 @@ pub mod comp;
 pub mod crc;
 #[path = "../../peripherals/dac_v4.rs"]
 pub mod dac;
-#[path = "../../peripherals/dbgmcu_wl.rs"]
+#[path = "../../peripherals/dbgmcu_wb.rs"]
 pub mod dbgmcu;
 #[path = "../../peripherals/dmamux_v1.rs"]
 pub mod dmamux;

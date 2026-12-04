@@ -309,8 +309,8 @@ pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x4002_2000usize
 pub const CRC: crc::Crc = unsafe { crc::Crc::from_ptr(0x4002_3000usize as _) };
 pub const RAMCFG: ramcfg::Ramcfg = unsafe { ramcfg::Ramcfg::from_ptr(0x4002_6000usize as _) };
 pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400usize as _) };
-pub const GTZC: gtzc::GtzcTzsc = unsafe { gtzc::GtzcTzsc::from_ptr(0x4003_2400usize as _) };
-pub const GTZC_TZSC: gtzc::GtzcTzsc = unsafe { gtzc::GtzcTzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
+pub const GTZC_TZSC: gtzc::Tzsc = unsafe { gtzc::Tzsc::from_ptr(0x4003_2400usize as _) };
 pub const GTZC_MPCBB1: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_2c00usize as _) };
 pub const GTZC_MPCBB2: gtzc::Mpcbb = unsafe { gtzc::Mpcbb::from_ptr(0x4003_3000usize as _) };
 pub const GPIOA: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4202_0000usize as _) };
@@ -329,7 +329,7 @@ pub const LPUART1: usart::Lpuart = unsafe { usart::Lpuart::from_ptr(0x4600_2400u
 pub const I2C3: i2c::I2c = unsafe { i2c::I2c::from_ptr(0x4600_2800usize as _) };
 pub const LPTIM1: lptim::Lptim = unsafe { lptim::Lptim::from_ptr(0x4600_4400usize as _) };
 pub const RTC: rtc::Rtc = unsafe { rtc::Rtc::from_ptr(0x4600_7800usize as _) };
-pub const TAMP: *mut () = 0x4600_7c00usize as _;
+pub const TAMP: tamp::Tamp = unsafe { tamp::Tamp::from_ptr(0x4600_7c00usize as _) };
 pub const PWR: pwr::Pwr = unsafe { pwr::Pwr::from_ptr(0x4602_0800usize as _) };
 pub const RCC: rcc::Rcc = unsafe { rcc::Rcc::from_ptr(0x4602_0c00usize as _) };
 pub const ADC4: adc::Adc = unsafe { adc::Adc::from_ptr(0x4602_1000usize as _) };
@@ -350,11 +350,11 @@ pub mod adc;
 pub mod aes;
 #[path = "../../peripherals/crc_v3.rs"]
 pub mod crc;
-#[path = "../../peripherals/dbgmcu_wba.rs"]
+#[path = "../../peripherals/dbgmcu_wba2.rs"]
 pub mod dbgmcu;
 #[path = "../../peripherals/desig_wba.rs"]
 pub mod desig;
-#[path = "../../peripherals/exti_l5.rs"]
+#[path = "../../peripherals/exti_u3.rs"]
 pub mod exti;
 #[path = "../../peripherals/flash_v4_wba.rs"]
 pub mod flash;
@@ -364,11 +364,11 @@ pub mod gpio;
 pub mod gtzc;
 #[path = "../../peripherals/hash_v4.rs"]
 pub mod hash;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/icache_v1_4crr.rs"]
 pub mod icache;
-#[path = "../../peripherals/iwdg_v3.rs"]
+#[path = "../../peripherals/iwdg_wba2.rs"]
 pub mod iwdg;
 #[path = "../../peripherals/lpdma_v1.rs"]
 pub mod lpdma;
@@ -384,9 +384,9 @@ pub mod pka;
 pub mod pwr;
 #[path = "../../peripherals/ramcfg_wba.rs"]
 pub mod ramcfg;
-#[path = "../../peripherals/rcc_wba.rs"]
+#[path = "../../peripherals/rcc_wba2.rs"]
 pub mod rcc;
-#[path = "../../peripherals/rng_v1.rs"]
+#[path = "../../peripherals/rng_v4.rs"]
 pub mod rng;
 #[path = "../../peripherals/rtc_v3_wba.rs"]
 pub mod rtc;
@@ -396,6 +396,8 @@ pub mod sai;
 pub mod spi;
 #[path = "../../peripherals/syscfg_wba.rs"]
 pub mod syscfg;
+#[path = "../../peripherals/tamp_wba.rs"]
+pub mod tamp;
 #[path = "../../peripherals/timer_v2.rs"]
 pub mod timer;
 #[path = "../../peripherals/tscal_v1.rs"]
@@ -404,9 +406,9 @@ pub mod tscal;
 pub mod uid;
 #[path = "../../peripherals/usart_v4.rs"]
 pub mod usart;
-#[path = "../../peripherals/usb_v3.rs"]
+#[path = "../../peripherals/usb_v4.rs"]
 pub mod usb;
-#[path = "../../peripherals/usbram_16x2_1024.rs"]
+#[path = "../../peripherals/usbram_32_2048.rs"]
 pub mod usbram;
 #[path = "../../peripherals/vrefintcal_v1.rs"]
 pub mod vrefintcal;

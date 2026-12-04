@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Extended interrupt and event controller"]
+#[doc = "Extended interrupts and event controller"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Exti {
     ptr: *mut u8,
@@ -19,79 +19,79 @@ impl Exti {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "rising trigger selection register"]
+    #[doc = "Rising trigger selection register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn rtsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
     }
-    #[doc = "falling trigger selection register"]
+    #[doc = "Falling trigger selection register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn ftsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 32usize) as _) }
     }
-    #[doc = "software interrupt event register"]
+    #[doc = "Software interrupt event register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn swier(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 32usize) as _) }
     }
-    #[doc = "rising edge pending register"]
+    #[doc = "Rising edge pending register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn rpr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 32usize) as _) }
     }
-    #[doc = "falling edge pending register"]
+    #[doc = "Falling edge pending register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn fpr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 32usize) as _) }
     }
-    #[doc = "security configuration register"]
+    #[doc = "Security configuration register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
-    pub const fn seccfgr(self, n: usize) -> crate::common::Reg<regs::Sec, crate::common::RW> {
-        assert!(n < 2usize);
+    pub const fn seccfgr(self, n: usize) -> crate::common::Reg<regs::Seccfgr, crate::common::RW> {
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 32usize) as _) }
     }
-    #[doc = "privilege configuration register"]
+    #[doc = "Privilege configuration register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
-    pub const fn privcfgr(self, n: usize) -> crate::common::Reg<regs::Priv, crate::common::RW> {
-        assert!(n < 2usize);
+    pub const fn privcfgr(self, n: usize) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 32usize) as _) }
     }
-    #[doc = "external interrupt selection register"]
+    #[doc = "External interrupt selection register."]
     #[inline(always)]
-    pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exti, crate::common::RW> {
+    pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize + n * 4usize) as _) }
     }
-    #[doc = "lock register"]
+    #[doc = "Lock register."]
     #[inline(always)]
     pub const fn lockr(self) -> crate::common::Reg<regs::Lockr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
     }
-    #[doc = "CPU wakeup with interrupt mask register"]
+    #[doc = "CPU wake-up with interrupt mask register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn imr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 16usize) as _) }
     }
-    #[doc = "CPU wakeup with event mask register"]
+    #[doc = "CPU wake-up with event mask register. Index 2 (lines 64-95) only on STM32H543/553 and STM32H5E/H5F."]
     #[inline(always)]
     pub const fn emr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
-        assert!(n < 2usize);
+        assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize + n * 16usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "EXTI external interrupt selection register"]
+    #[doc = "External interrupt selection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Exti(pub u32);
-    impl Exti {
-        #[doc = "EXTI12 GPIO port selection These bits are written by software to select the source input for EXTI12 external interrupt. When EXTI_PRIVCFGR.PRIV12 is disabled, EXTI12 can be accessed with privileged and unprivileged access. When EXTI_PRIVCFGR.PRIV12 is enabled, EXTI12 can only be accessed with privileged access. Unprivileged write to this bit is discarded. Others: reserved"]
+    pub struct Exticr(pub u32);
+    impl Exticr {
+        #[doc = "EXTI GPIO port selection."]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -100,7 +100,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "EXTI12 GPIO port selection These bits are written by software to select the source input for EXTI12 external interrupt. When EXTI_PRIVCFGR.PRIV12 is disabled, EXTI12 can be accessed with privileged and unprivileged access. When EXTI_PRIVCFGR.PRIV12 is enabled, EXTI12 can only be accessed with privileged access. Unprivileged write to this bit is discarded. Others: reserved"]
+        #[doc = "EXTI GPIO port selection."]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -108,16 +108,16 @@ pub mod regs {
             self.0 = (self.0 & !(0xff << offs)) | (((val as u32) & 0xff) << offs);
         }
     }
-    impl Default for Exti {
+    impl Default for Exticr {
         #[inline(always)]
-        fn default() -> Exti {
-            Exti(0)
+        fn default() -> Exticr {
+            Exticr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Exti {
+    impl core::fmt::Debug for Exticr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Exti")
+            f.debug_struct("Exticr")
                 .field("exti[0]", &self.exti(0usize))
                 .field("exti[1]", &self.exti(1usize))
                 .field("exti[2]", &self.exti(2usize))
@@ -126,11 +126,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Exti {
+    impl defmt::Format for Exticr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Exti {{ exti[0]: {=u8:?}, exti[1]: {=u8:?}, exti[2]: {=u8:?}, exti[3]: {=u8:?} }}",
+                "Exticr {{ exti[0]: {=u8:?}, exti[1]: {=u8:?}, exti[2]: {=u8:?}, exti[3]: {=u8:?} }}",
                 self.exti(0usize),
                 self.exti(1usize),
                 self.exti(2usize),
@@ -246,19 +246,19 @@ pub mod regs {
             )
         }
     }
-    #[doc = "lock register"]
+    #[doc = "Lock register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lockr(pub u32);
     impl Lockr {
-        #[doc = "Global security and privilege configuration registers (EXTI_SECCFGR and EXTI_PRIVCFGR) lock This bit is written once after reset."]
+        #[doc = "Global security and privilege configuration registers (SECCFGR and PRIVCFGR) lock. Written once after reset."]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Global security and privilege configuration registers (EXTI_SECCFGR and EXTI_PRIVCFGR) lock This bit is written once after reset."]
+        #[doc = "Global security and privilege configuration registers (SECCFGR and PRIVCFGR) lock. Written once after reset."]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -282,12 +282,12 @@ pub mod regs {
             defmt::write!(f, "Lockr {{ lock: {=bool:?} }}", self.lock())
         }
     }
-    #[doc = "privilege configuration register"]
+    #[doc = "Privilege configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Priv(pub u32);
-    impl Priv {
-        #[doc = "Security enable on event input x When EXTI_SECCFGR.SECx is disabled, PRIVx can be accessed with secure and non-secure access. When EXTI_SECCFGR.SECx is enabled, PRIVx can only be written with secure access. Non-secure write to this PRIVx is discarded."]
+    pub struct Privcfgr(pub u32);
+    impl Privcfgr {
+        #[doc = "Privilege enable on event input x."]
         #[must_use]
         #[inline(always)]
         pub const fn priv_(&self, n: usize) -> bool {
@@ -296,7 +296,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Security enable on event input x When EXTI_SECCFGR.SECx is disabled, PRIVx can be accessed with secure and non-secure access. When EXTI_SECCFGR.SECx is enabled, PRIVx can only be written with secure access. Non-secure write to this PRIVx is discarded."]
+        #[doc = "Privilege enable on event input x."]
         #[inline(always)]
         pub const fn set_priv_(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
@@ -304,16 +304,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for Priv {
+    impl Default for Privcfgr {
         #[inline(always)]
-        fn default() -> Priv {
-            Priv(0)
+        fn default() -> Privcfgr {
+            Privcfgr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Priv {
+    impl core::fmt::Debug for Privcfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Priv")
+            f.debug_struct("Privcfgr")
                 .field("priv_[0]", &self.priv_(0usize))
                 .field("priv_[1]", &self.priv_(1usize))
                 .field("priv_[2]", &self.priv_(2usize))
@@ -350,11 +350,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Priv {
+    impl defmt::Format for Privcfgr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Priv {{ priv_[0]: {=bool:?}, priv_[1]: {=bool:?}, priv_[2]: {=bool:?}, priv_[3]: {=bool:?}, priv_[4]: {=bool:?}, priv_[5]: {=bool:?}, priv_[6]: {=bool:?}, priv_[7]: {=bool:?}, priv_[8]: {=bool:?}, priv_[9]: {=bool:?}, priv_[10]: {=bool:?}, priv_[11]: {=bool:?}, priv_[12]: {=bool:?}, priv_[13]: {=bool:?}, priv_[14]: {=bool:?}, priv_[15]: {=bool:?}, priv_[16]: {=bool:?}, priv_[17]: {=bool:?}, priv_[18]: {=bool:?}, priv_[19]: {=bool:?}, priv_[20]: {=bool:?}, priv_[21]: {=bool:?}, priv_[22]: {=bool:?}, priv_[23]: {=bool:?}, priv_[24]: {=bool:?}, priv_[25]: {=bool:?}, priv_[26]: {=bool:?}, priv_[27]: {=bool:?}, priv_[28]: {=bool:?}, priv_[29]: {=bool:?}, priv_[30]: {=bool:?}, priv_[31]: {=bool:?} }}",
+                "Privcfgr {{ priv_[0]: {=bool:?}, priv_[1]: {=bool:?}, priv_[2]: {=bool:?}, priv_[3]: {=bool:?}, priv_[4]: {=bool:?}, priv_[5]: {=bool:?}, priv_[6]: {=bool:?}, priv_[7]: {=bool:?}, priv_[8]: {=bool:?}, priv_[9]: {=bool:?}, priv_[10]: {=bool:?}, priv_[11]: {=bool:?}, priv_[12]: {=bool:?}, priv_[13]: {=bool:?}, priv_[14]: {=bool:?}, priv_[15]: {=bool:?}, priv_[16]: {=bool:?}, priv_[17]: {=bool:?}, priv_[18]: {=bool:?}, priv_[19]: {=bool:?}, priv_[20]: {=bool:?}, priv_[21]: {=bool:?}, priv_[22]: {=bool:?}, priv_[23]: {=bool:?}, priv_[24]: {=bool:?}, priv_[25]: {=bool:?}, priv_[26]: {=bool:?}, priv_[27]: {=bool:?}, priv_[28]: {=bool:?}, priv_[29]: {=bool:?}, priv_[30]: {=bool:?}, priv_[31]: {=bool:?} }}",
                 self.priv_(0usize),
                 self.priv_(1usize),
                 self.priv_(2usize),
@@ -390,12 +390,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "security configuration register"]
+    #[doc = "Security configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Sec(pub u32);
-    impl Sec {
-        #[doc = "Security enable on event input x When EXTI_PRIVCFGR.PRIVx is disabled, SECx can be accessed with privileged and unprivileged access. When EXTI_PRIVCFGR.PRIVx is enabled, SECx can only be written with privileged access. Unprivileged write to this SECx is discarded."]
+    pub struct Seccfgr(pub u32);
+    impl Seccfgr {
+        #[doc = "Security enable on event input x."]
         #[must_use]
         #[inline(always)]
         pub const fn sec(&self, n: usize) -> bool {
@@ -404,7 +404,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Security enable on event input x When EXTI_PRIVCFGR.PRIVx is disabled, SECx can be accessed with privileged and unprivileged access. When EXTI_PRIVCFGR.PRIVx is enabled, SECx can only be written with privileged access. Unprivileged write to this SECx is discarded."]
+        #[doc = "Security enable on event input x."]
         #[inline(always)]
         pub const fn set_sec(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
@@ -412,16 +412,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for Sec {
+    impl Default for Seccfgr {
         #[inline(always)]
-        fn default() -> Sec {
-            Sec(0)
+        fn default() -> Seccfgr {
+            Seccfgr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Sec {
+    impl core::fmt::Debug for Seccfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Sec")
+            f.debug_struct("Seccfgr")
                 .field("sec[0]", &self.sec(0usize))
                 .field("sec[1]", &self.sec(1usize))
                 .field("sec[2]", &self.sec(2usize))
@@ -458,11 +458,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Sec {
+    impl defmt::Format for Seccfgr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sec {{ sec[0]: {=bool:?}, sec[1]: {=bool:?}, sec[2]: {=bool:?}, sec[3]: {=bool:?}, sec[4]: {=bool:?}, sec[5]: {=bool:?}, sec[6]: {=bool:?}, sec[7]: {=bool:?}, sec[8]: {=bool:?}, sec[9]: {=bool:?}, sec[10]: {=bool:?}, sec[11]: {=bool:?}, sec[12]: {=bool:?}, sec[13]: {=bool:?}, sec[14]: {=bool:?}, sec[15]: {=bool:?}, sec[16]: {=bool:?}, sec[17]: {=bool:?}, sec[18]: {=bool:?}, sec[19]: {=bool:?}, sec[20]: {=bool:?}, sec[21]: {=bool:?}, sec[22]: {=bool:?}, sec[23]: {=bool:?}, sec[24]: {=bool:?}, sec[25]: {=bool:?}, sec[26]: {=bool:?}, sec[27]: {=bool:?}, sec[28]: {=bool:?}, sec[29]: {=bool:?}, sec[30]: {=bool:?}, sec[31]: {=bool:?} }}",
+                "Seccfgr {{ sec[0]: {=bool:?}, sec[1]: {=bool:?}, sec[2]: {=bool:?}, sec[3]: {=bool:?}, sec[4]: {=bool:?}, sec[5]: {=bool:?}, sec[6]: {=bool:?}, sec[7]: {=bool:?}, sec[8]: {=bool:?}, sec[9]: {=bool:?}, sec[10]: {=bool:?}, sec[11]: {=bool:?}, sec[12]: {=bool:?}, sec[13]: {=bool:?}, sec[14]: {=bool:?}, sec[15]: {=bool:?}, sec[16]: {=bool:?}, sec[17]: {=bool:?}, sec[18]: {=bool:?}, sec[19]: {=bool:?}, sec[20]: {=bool:?}, sec[21]: {=bool:?}, sec[22]: {=bool:?}, sec[23]: {=bool:?}, sec[24]: {=bool:?}, sec[25]: {=bool:?}, sec[26]: {=bool:?}, sec[27]: {=bool:?}, sec[28]: {=bool:?}, sec[29]: {=bool:?}, sec[30]: {=bool:?}, sec[31]: {=bool:?} }}",
                 self.sec(0usize),
                 self.sec(1usize),
                 self.sec(2usize),

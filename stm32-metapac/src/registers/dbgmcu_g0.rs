@@ -61,7 +61,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim2",
-                    description: Some("Debug Timer 2 stopped when Core is halted"),
+                    description: Some("TIM2 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -76,8 +76,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "tim4",
+                    description: Some("TIM4 counter stopped when core is halted (only on devices with TIM4)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "tim6",
-                    description: Some("Debug Timer 6 stopped when Core is halted"),
+                    description: Some("TIM6 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -93,7 +101,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtc",
-                    description: Some("Debug RTC stopped when Core is halted"),
+                    description: Some("RTC counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -101,7 +109,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wwdg",
-                    description: Some("Debug Window Wachdog stopped when Core is halted"),
+                    description: Some("Window watchdog counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -109,7 +117,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iwdg",
-                    description: Some("Debug Independent Wachdog stopped when Core is halted"),
+                    description: Some("Independent watchdog counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -124,8 +132,18 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "i2c2",
+                    description: Some(
+                        "I2C2 SMBUS timeout mode stopped when core is halted (only on devices with I2C2)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "lptim2",
-                    description: Some("Clocking of LPTIMER2 counter when the core is halted"),
+                    description: Some("LPTIM2 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -133,7 +151,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lptim1",
-                    description: Some("Clocking of LPTIMER1 counter when the core is halted"),
+                    description: Some("LPTIM1 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -149,7 +167,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tim1",
-                    description: Some("TIM1"),
+                    description: Some("TIM1 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -157,7 +175,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim14",
-                    description: Some("TIM14"),
+                    description: Some("TIM14 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -165,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim15",
-                    description: Some("TIM15"),
+                    description: Some("TIM15 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -173,7 +191,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim16",
-                    description: Some("TIM16"),
+                    description: Some("TIM16 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -181,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim17",
-                    description: Some("TIM17"),
+                    description: Some("TIM17 counter stopped when core is halted"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -197,7 +215,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "dbg_stop",
-                    description: Some("Debug Stop Mode"),
+                    description: Some("Debug Stop mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -205,7 +223,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbg_standby",
-                    description: Some("Debug Standby Mode"),
+                    description: Some("Debug Standby and Shutdown modes"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -223,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "dev_id",
                     description: Some("Device Identifier"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 12,
                     array: None,
                     enumm: None,
                 },

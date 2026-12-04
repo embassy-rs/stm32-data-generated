@@ -238,17 +238,6 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "difsel",
-                description: Some("Differential mode selection register"),
-                array: None,
-                byte_offset: 0xc0,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Difsel"),
-                }),
-            },
-            BlockItem {
                 name: "calfact",
                 description: Some("Calibration factors register"),
                 array: None,
@@ -283,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
                 description: Some("Analog watchdog 2 channel-x selection"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 19, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -297,7 +286,7 @@ pub(crate) static REGISTERS: IR = IR {
                 description: Some("Analog watchdog 3 channel-x selection"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 19, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -540,14 +529,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "lftrig",
-                    description: Some("Low frequency trigger mode enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "lshift",
                     description: Some("Left shift factor"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
@@ -636,20 +617,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "Difsel",
-            extends: None,
-            description: Some("Differential mode selection register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "difsel",
-                description: Some("Differential mode for channel x (0: single-ended, 1: differential)"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Dr",
@@ -1017,8 +984,10 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("Option register"),
             bit_size: 32,
             fields: &[Field {
-                name: "vddcoreen",
-                description: Some("VDDCORE channel enable"),
+                name: "op0",
+                description: Some(
+                    "Option bit 0. VDDCORE channel enable (marked reserved in RM0487, from SVD and CMSIS header).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -1035,7 +1004,7 @@ pub(crate) static REGISTERS: IR = IR {
                 description: Some("Channel x preselection"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 19, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -1046,7 +1015,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "smp",
-                description: Some("Channel x sampling time selection"),
+                description: Some("Channel x sampling time selection (SMPR[1] only has channels 10 to 18)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: Some(Array::Regular(RegularArray { len: 10, stride: 3 })),
@@ -1127,6 +1096,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
+                    name: "Adf",
+                    description: Some("ADF mode selected"),
+                    value: 2,
+                },
+                EnumVariant {
                     name: "DmaCircular",
                     description: Some("DMA circular mode selected"),
                     value: 3,
@@ -1140,11 +1114,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Dr",
                     description: Some("Regular conversion data stored in DR only"),
                     value: 0,
-                },
-                EnumVariant {
-                    name: "Mdf",
-                    description: Some("MDF mode selected"),
-                    value: 2,
                 },
             ],
         },

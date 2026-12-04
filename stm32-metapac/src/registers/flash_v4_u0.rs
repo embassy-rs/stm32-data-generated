@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Flash",
         extends: None,
-        description: Some("Mamba FLASH register block"),
+        description: Some("Flash"),
         items: &[
             BlockItem {
                 name: "acr",
@@ -114,6 +114,61 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Secr"),
+                }),
+            },
+            BlockItem {
+                name: "oem1keyr",
+                description: Some("Flash OEM1 key register (OEM1KEY[127:0], 32 bits per register)"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                byte_offset: 0x88,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Write,
+                    bit_size: 32,
+                    fieldset: None,
+                }),
+            },
+            BlockItem {
+                name: "oem2keyr",
+                description: Some("Flash OEM2 key register (OEM2KEY[127:0], 32 bits per register)"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                byte_offset: 0x98,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Write,
+                    bit_size: 32,
+                    fieldset: None,
+                }),
+            },
+            BlockItem {
+                name: "oemkeysr",
+                description: Some("Flash OEM key status register"),
+                array: None,
+                byte_offset: 0xa8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Oemkeysr"),
+                }),
+            },
+            BlockItem {
+                name: "hdpcr",
+                description: Some("Flash HDP control register"),
+                array: None,
+                byte_offset: 0xac,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Hdpcr"),
+                }),
+            },
+            BlockItem {
+                name: "hdpextr",
+                description: Some("Flash HDP extension register"),
+                array: None,
+                byte_offset: 0xb0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Hdpextr"),
                 }),
             },
         ],
@@ -274,31 +329,11 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rderrie",
-                    description: Some(
-                        "PCROP read error interrupt enable This bit enables the interrupt generation upon setting the RDERR flag in the FLASH_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "obl_launch",
                     description: Some(
                         "Option byte load launch When set, this bit triggers the load of option bytes into option registers. It is automatically cleared upon the completion of the load. The high state of the bit indicates pending option byte load. The bit cannot be cleared by software. It cannot be written as long as OPTLOCK is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sec_prot",
-                    description: Some(
-                        "Securable memory area protection enable This bit enables the protection on securable area, provided that a non-null securable memory area size (SEC_SIZE[4:0]) is defined in option bytes. This bit is possible to set only by software and to clear only through a system reset.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -352,7 +387,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ecccie",
+                    name: "eccie",
                     description: Some("ECC correction interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
@@ -382,6 +417,74 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Hdpcr",
+            extends: None,
+            description: Some("Flash HDP control register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "hdp1_accdis",
+                    description: Some(
+                        "HDP1 area access disable. 0xA3: access granted, others: access denied until reset",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "hdp1ext_accdis",
+                    description: Some(
+                        "HDP1 extension area access disable. 0xA3: access granted, 0x5C: access denied but HDP1_EXT can be incremented, others: access denied",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Hdpextr",
+            extends: None,
+            description: Some("Flash HDP extension register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "hdp1_ext",
+                description: Some(
+                    "HDP1 extension area size, in 2-Kbyte pages. The extension starts at page HDP1_PEND + 1.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 7,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Oemkeysr",
+            extends: None,
+            description: Some("Flash OEM key status register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "oem1keycrc",
+                    description: Some("8-bit CRC value calculated from the OEM1 key"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "oem2keycrc",
+                    description: Some("8-bit CRC value calculated from the OEM2 key"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Optr",
             extends: None,
             description: Some("FLASH option register"),
@@ -396,15 +499,23 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Rdp"),
                 },
                 Field {
-                    name: "borr_lev",
-                    description: Some("BOR reset level"),
+                    name: "bor_en",
+                    description: Some("BOR enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 3,
+                    bit_size: 1,
                     array: None,
-                    enumm: Some("BorrLev"),
+                    enumm: None,
                 },
                 Field {
-                    name: "nrst_stop",
+                    name: "bor_lev",
+                    description: Some("BOR reset level"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("BorLev"),
+                },
+                Field {
+                    name: "n_rst_stop",
                     description: Some("Reset generated when entering Stop mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
@@ -412,7 +523,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "nrst_stdby",
+                    name: "n_rst_stdby",
                     description: Some("Reset generated when entering Standby mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -420,7 +531,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "nrst_shdw",
+                    name: "n_rst_shdw",
                     description: Some("Reset generated when entering Shutdown mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -461,7 +572,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bdrst",
-                    description: Some("Backup domain reset"),
+                    description: Some("Backup domain reset on shutdown exit (0: forced, 1: not reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -469,7 +580,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ram_parity_check",
-                    description: Some("SRAM parity check control enable/disable"),
+                    description: Some("SRAM parity check control (0: enabled, 1: disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -477,26 +588,24 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkpsram_hw_erase_disable",
-                    description: Some("Backup SRAM erase prevention"),
+                    description: Some("Backup SRAM2 erase prevention (0: erased on system reset, 1: kept)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "nboot_sel",
-                    description: Some(
-                        "BOOT0 signal source selection This option bit defines the source of the BOOT0 signal.",
-                    ),
+                    name: "n_boot_sel",
+                    description: Some("BOOT0 signal source selection (0: BOOT0 pin, 1: nBOOT0 option bit)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "nboot1",
+                    name: "n_boot1",
                     description: Some(
-                        "Boot configuration Together with the BOOT0 pin or option bit NBOOT0 (depending on NBOOT_SEL option bit configuration), this bit selects boot mode from the main flash memory, SRAM or the system memory. Refer to Section12.5: Boot configuration.",
+                        "Boot configuration. Together with the BOOT0 pin or option bit nBOOT0 (depending on nBOOT_SEL), selects boot from main flash, SRAM or system memory.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
@@ -504,8 +613,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "nboot0",
-                    description: Some("NBOOT0 option bit"),
+                    name: "n_boot0",
+                    description: Some("nBOOT0 option bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -632,7 +741,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pgserr",
                     description: Some(
-                        "Programming sequence error Set by hardware when a write access to the flash memory is performed by the code while PG or FSTPG have not been set previously. Set also by hardware when PROGERR, SIZERR, PGAERR, WRPERR, MISSERR or FASTERR is set due to a previous programming error. Cleared by writing 1.",
+                        "Programming sequence error Set by hardware when a write access to the flash memory is performed by the code while PG or FSTPG have not been set previously. Set also by hardware when PROGERR, SIZERR, PGAERR, WRPERR, MISERR or FASTERR is set due to a previous programming error. Cleared by writing 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -640,9 +749,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "misserr",
+                    name: "miserr",
                     description: Some(
-                        "Fast programming data miss error In Fast programming mode, 16 double words (128 bytes) must be sent to flash memory successively, and the new data must be sent to the logic control before the current data is fully programmed. MISSERR is set by hardware when the new data is not present in time. Cleared by writing 1.",
+                        "Fast programming data miss error In Fast programming mode, 16 double words (128 bytes) must be sent to flash memory successively, and the new data must be sent to the logic control before the current data is fully programmed. MISERR is set by hardware when the new data is not present in time. Cleared by writing 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -652,7 +761,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fasterr",
                     description: Some(
-                        "Fast programming error Set by hardware when a fast programming sequence (activated by FSTPG) is interrupted due to an error (alignment, size, write protection or data miss). The corresponding status bit (PGAERR, SIZERR, WRPERR or MISSERR) is set at the same time. Cleared by writing 1.",
+                        "Fast programming error Set by hardware when a fast programming sequence (activated by FSTPG) is interrupted due to an error (alignment, size, write protection or data miss). The corresponding status bit (PGAERR, SIZERR, WRPERR or MISERR) is set at the same time. Cleared by writing 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -660,11 +769,21 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rderr",
+                    name: "hdpoptwerr",
                     description: Some(
-                        "PCROP read error Set by hardware when an address to be read belongs to a read protected area of the flash memory (PCROP protection). An interrupt is generated if RDERRIE is set in FLASH_CR. Cleared by writing 1.",
+                        "HDP option bytes write error. Set when the requested HDP related option modifications are not allowed. Cleared by writing 1.",
                     ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "oemoptwerr",
+                    description: Some(
+                        "OEM option bytes write error. Set when the requested modifications of the OEM keys are not allowed.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -693,6 +812,26 @@ pub(crate) static REGISTERS: IR = IR {
                         "Programming or erase configuration busy. This flag is set and cleared by hardware. It is set when the first word is sent for program or when setting the STRT bit of FLASH control register (FLASH_CR) for erase. It is cleared when the flash memory program or erase operation completes or ends with an error. When set, launching any other operation through the FLASH control register (FLASH_CR) is impossible, and must be postponed (a programming or erase operation is ongoing). When cleared, the program and erase settings in the FLASH control register (FLASH_CR) can be modified.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "oem1lock",
+                    description: Some(
+                        "OEM1 lock flag. The OEM1 RDP key read during option byte loading is not virgin, the OEM1 RDP lock mechanism is active.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "oem2lock",
+                    description: Some(
+                        "OEM2 lock flag. The OEM2 RDP key read during option byte loading is not virgin, the OEM2 RDP lock mechanism is active.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -758,28 +897,28 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "BorrLev",
+            name: "BorLev",
             description: None,
-            bit_size: 3,
+            bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Level1",
-                    description: Some("BOR rising level 1 with threshold around 2.1 V"),
+                    name: "Level0",
+                    description: Some("BOR level 0 (reset level threshold around 2.0 V)"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Level2",
-                    description: Some("BOR rising level 2 with threshold around 2.3 V"),
+                    name: "Level1",
+                    description: Some("BOR level 1 (reset level threshold around 2.2 V)"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Level3",
-                    description: Some("BOR rising level 3 with threshold around 2.6 V"),
+                    name: "Level2",
+                    description: Some("BOR level 2 (reset level threshold around 2.5 V)"),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Level4",
-                    description: Some("BOR rising level 4 with threshold around 2.9 V"),
+                    name: "Level3",
+                    description: Some("BOR level 3 (reset level threshold around 2.8 V)"),
                     value: 3,
                 },
             ],
@@ -790,23 +929,23 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Bidirectional",
-                    description: Some(
-                        "Bidirectional reset: the NRST pin is configured in reset input/output (legacy) mode",
-                    ),
-                    value: 3,
+                    name: "Gpio",
+                    description: Some("Standard GPIO: only internal reset is possible"),
+                    value: 2,
                 },
                 EnumVariant {
-                    name: "OnlyInput",
+                    name: "InputOnly",
                     description: Some(
-                        "Reset input only: a low level on the NRST pin generates system reset; internal RESET is not propagated to the NRST pin.",
+                        "Reset input only: a low level on the NRST pin generates system reset, internal reset is not propagated to the pin",
                     ),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "OnlyInternal",
-                    description: Some("Standard GPIO: only internal RESET is possible"),
-                    value: 2,
+                    name: "InputOutput",
+                    description: Some(
+                        "Bidirectional reset: the NRST pin is configured in reset input/output (legacy) mode",
+                    ),
+                    value: 3,
                 },
             ],
         },
@@ -817,12 +956,19 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Level0",
-                    description: Some("Level 0, read protection not active"),
+                    description: Some("Level 0 (readout protection not active)"),
                     value: 170,
                 },
                 EnumVariant {
+                    name: "Level1",
+                    description: Some(
+                        "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1",
+                    ),
+                    value: 187,
+                },
+                EnumVariant {
                     name: "Level2",
-                    description: Some("Level 2, chip read protection active"),
+                    description: Some("Level 2 (chip readout protection active)"),
                     value: 204,
                 },
             ],

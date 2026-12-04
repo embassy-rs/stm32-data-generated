@@ -338,7 +338,7 @@ pub(crate) static REGISTERS: IR = IR {
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
                         bit_size: 32,
-                        fieldset: Some("Adc3Tr"),
+                        fieldset: Some("Tr"),
                     }),
                 },
                 BlockItem {
@@ -549,7 +549,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Adc3Dmacfg"),
+                    enumm: Some("Dmacfg"),
                 },
                 Field {
                     name: "dfsdmcfg",
@@ -615,7 +615,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Adc3Align"),
+                    enumm: Some("Align"),
                 },
                 Field {
                     name: "discen",
@@ -727,7 +727,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Adc3Ovsr"),
+                    enumm: Some("Ovsr"),
                 },
                 Field {
                     name: "ovss",
@@ -761,7 +761,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Swtrig"),
                 },
                 Field {
                     name: "bulb",
@@ -1047,7 +1047,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "smp",
-                    description: Some("Channel x sampling time selection"),
+                    description: Some("Channel x sampling time selection (SMPR[1] only has channels 10 to 18)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: Some(Array::Regular(RegularArray { len: 10, stride: 3 })),
@@ -1059,41 +1059,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Adc3Tr",
-            extends: None,
-            description: Some(
-                "Analog watchdog threshold register. Watchdog 1 has 12-bit thresholds, watchdogs 2 and 3 only the 8 low bits of each.",
-            ),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "lt",
-                    description: Some("Analog watchdog lower threshold"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "awdfilt",
-                    description: Some("Analog watchdog filtering parameter (TR[0] only)"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ht",
-                    description: Some("Analog watchdog higher threshold"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
+                    enumm: Some("Smpplus"),
                 },
             ],
         },
@@ -1437,7 +1403,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "boost",
-                    description: Some("Boost mode control"),
+                    description: Some(
+                        "Boost mode control. On STM32H742/743/750/753 revision Y only bit 8 exists (0 for ADC clock below 20 MHz, 1 above).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
@@ -1897,89 +1865,42 @@ pub(crate) static REGISTERS: IR = IR {
                 enumm: None,
             }],
         },
+        FieldSet {
+            name: "Tr",
+            extends: None,
+            description: Some(
+                "Analog watchdog threshold register. Watchdog 1 has 12-bit thresholds. For TR[1] and TR[2] (watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4).",
+            ),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "lt",
+                    description: Some("Analog watchdog lower threshold"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 12,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "awdfilt",
+                    description: Some("Analog watchdog filtering parameter (TR[0] only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ht",
+                    description: Some("Analog watchdog higher threshold"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 12,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
     ],
     enums: &[
-        Enum {
-            name: "Adc3Align",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Left",
-                    description: Some("Left alignment"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Right",
-                    description: Some("Right alignment"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Adc3Dmacfg",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Circular",
-                    description: Some("DMA circular mode selected"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "OneShot",
-                    description: Some("DMA one shot mode selected"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Adc3Ovsr",
-            description: None,
-            bit_size: 3,
-            variants: &[
-                EnumVariant {
-                    name: "Mul128",
-                    description: Some("128x oversampling ratio"),
-                    value: 6,
-                },
-                EnumVariant {
-                    name: "Mul16",
-                    description: Some("16x oversampling ratio"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Mul2",
-                    description: Some("2x oversampling ratio"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Mul256",
-                    description: Some("256x oversampling ratio"),
-                    value: 7,
-                },
-                EnumVariant {
-                    name: "Mul32",
-                    description: Some("32x oversampling ratio"),
-                    value: 4,
-                },
-                EnumVariant {
-                    name: "Mul4",
-                    description: Some("4x oversampling ratio"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Mul64",
-                    description: Some("64x oversampling ratio"),
-                    value: 5,
-                },
-                EnumVariant {
-                    name: "Mul8",
-                    description: Some("8x oversampling ratio"),
-                    value: 2,
-                },
-            ],
-        },
         Enum {
             name: "Adc3Res",
             description: None,
@@ -2055,6 +1976,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Align",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Left",
+                    description: Some("Left alignment"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Right",
+                    description: Some("Right alignment"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Boost",
             description: None,
             bit_size: 2,
@@ -2077,6 +2015,23 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Lt6_25",
                     description: Some("ADC clock <= 6.25 MHz"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Dmacfg",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Circular",
+                    description: Some("DMA circular mode selected"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "OneShot",
+                    description: Some("DMA one shot mode selected"),
                     value: 0,
                 },
             ],
@@ -2136,6 +2091,53 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Ovsr",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Mul128",
+                    description: Some("128x oversampling ratio"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Mul16",
+                    description: Some("16x oversampling ratio"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Mul2",
+                    description: Some("2x oversampling ratio"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Mul256",
+                    description: Some("256x oversampling ratio"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Mul32",
+                    description: Some("32x oversampling ratio"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Mul4",
+                    description: Some("4x oversampling ratio"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mul64",
+                    description: Some("64x oversampling ratio"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Mul8",
+                    description: Some("8x oversampling ratio"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
             name: "Res",
             description: None,
             bit_size: 3,
@@ -2147,23 +2149,27 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Bits12",
-                    description: Some("12-bit"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Bits12v",
-                    description: Some("12-bit (for revision V devices)"),
+                    description: Some("12-bit (not available on STM32H742/743/750/753 revision Y)"),
                     value: 6,
                 },
                 EnumVariant {
-                    name: "Bits14",
-                    description: Some("14-bit"),
-                    value: 1,
+                    name: "Bits12legacy",
+                    description: Some(
+                        "12-bit in legacy mode (not optimized power consumption). The only 12-bit code on STM32H742/743/750/753 revision Y.",
+                    ),
+                    value: 2,
                 },
                 EnumVariant {
-                    name: "Bits14v",
-                    description: Some("14-bit (for revision V devices)"),
+                    name: "Bits14",
+                    description: Some("14-bit (not available on STM32H742/743/750/753 revision Y)"),
                     value: 5,
+                },
+                EnumVariant {
+                    name: "Bits14legacy",
+                    description: Some(
+                        "14-bit in legacy mode (not optimized power consumption). The only 14-bit code on STM32H742/743/750/753 revision Y.",
+                    ),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "Bits16",
@@ -2172,8 +2178,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Bits8",
-                    description: Some("8-bit"),
+                    description: Some("8-bit (not available on STM32H742/743/750/753 revision Y)"),
                     value: 7,
+                },
+                EnumVariant {
+                    name: "Bits8revY",
+                    description: Some("8-bit (STM32H742/743/750/753 revision Y only)"),
+                    value: 4,
                 },
             ],
         },
@@ -2242,6 +2253,42 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Cycles8_5",
                     description: Some("8.5 ADC clock cycles"),
                     value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Smpplus",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Cycles2_5",
+                    description: Some("SMP = 000 selects 2.5 ADC clock cycles"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Cycles3_5",
+                    description: Some("SMP = 000 selects 3.5 ADC clock cycles"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Swtrig",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Conversion",
+                    description: Some("Software trigger starts the conversion"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sampling",
+                    description: Some(
+                        "Software trigger starts the sampling phase (the conversion starts when the trigger is cleared)",
+                    ),
+                    value: 1,
                 },
             ],
         },

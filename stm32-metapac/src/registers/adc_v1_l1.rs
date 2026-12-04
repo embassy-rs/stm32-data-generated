@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "smpr",
                 description: Some(
-                    "Sample time register. SMPR[i] holds the sample times of channels 10*i to 10*i+9 (SMPR[0] is what ST calls SMPR2, SMPR[1] SMPR1, ...).",
+                    "Sample time register. SMPR[i] holds the sample times of channels 10*i to 10*i+9. SMPR[0] is what ST calls SMPR3, SMPR[1] SMPR2, SMPR[2] SMPR1, SMPR[3] SMPR0 (channels 30-31 only).",
                 ),
                 array: Some(Array::Cursed(CursedArray {
                     offsets: &[8, 4, 0, 80],

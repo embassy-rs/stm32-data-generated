@@ -185,19 +185,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR",
-              "field": "ADC1SEL"
+              "field": "ADCSEL"
             },
             "enable": {
               "register": "APBENR2",
-              "field": "ADC1EN"
+              "field": "ADCEN"
             },
             "reset": {
               "register": "APBRSTR2",
-              "field": "ADC1RST"
+              "field": "ADCRST"
             },
             "stop_enable": {
               "register": "APBSMENR2",
-              "field": "ADC1SMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -320,7 +320,7 @@
           "address": 1073829888,
           "registers": {
             "kind": "dbgmcu",
-            "version": "c0",
+            "version": "g0",
             "block": "DBGMCU"
           },
           "rcc": {
@@ -884,7 +884,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": "PCLK1",
+            "kernel_clock": {
+              "register": "CSR1",
+              "field": "RTCSEL"
+            },
             "enable": {
               "register": "APBENR1",
               "field": "RTCAPBEN"

@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Channel cluster: CCR?, CNDTR?, CPAR?, and CMAR? registers"]
+#[doc = "Channel cluster: CCR?, CNDTR?, CPAR?, CMAR? (CM0AR?) and CM1AR? registers"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Ch {
     ptr: *mut u8,
@@ -19,25 +19,30 @@ impl Ch {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "DMA channel configuration register (DMA_CCR)"]
+    #[doc = "DMA channel x configuration register (DMA_CCR)"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "DMA channel 1 number of data register"]
+    #[doc = "DMA channel x number of data register"]
     #[inline(always)]
     pub const fn ndtr(self) -> crate::common::Reg<regs::Ndtr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "DMA channel 1 peripheral address register"]
+    #[doc = "DMA channel x peripheral address register"]
     #[inline(always)]
     pub const fn par(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "DMA channel 1 memory address register"]
+    #[doc = "DMA channel x memory address register (memory 0 address register CM0AR on STM32H7 BDMA and STM32L5)"]
     #[inline(always)]
     pub const fn mar(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    }
+    #[doc = "DMA channel x memory 1 address register, used in double-buffer mode (only on STM32H7 BDMA and STM32L5; reserved on other chips)"]
+    #[inline(always)]
+    pub const fn m1ar(self) -> crate::common::Reg<u32, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
 }
 #[doc = "DMA controller"]
@@ -66,7 +71,7 @@ impl Dma {
     pub const fn ifcr(self) -> crate::common::Reg<regs::Isr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "Channel cluster: CCR?, CNDTR?, CPAR?, and CMAR? registers"]
+    #[doc = "Channel cluster: CCR?, CNDTR?, CPAR?, CMAR? (CM0AR?) and CM1AR? registers"]
     #[inline(always)]
     pub const fn ch(self, n: usize) -> Ch {
         assert!(n < 8usize);
@@ -74,7 +79,7 @@ impl Dma {
     }
 }
 pub mod regs {
-    #[doc = "DMA channel configuration register (DMA_CCR)"]
+    #[doc = "DMA channel x configuration register (DMA_CCR)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
@@ -223,6 +228,78 @@ pub mod regs {
         pub const fn set_mem2mem(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
+        #[doc = "Double-buffer mode (only on STM32H7 BDMA and STM32L5)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dbm(&self) -> bool {
+            let val = (self.0 >> 15usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Double-buffer mode (only on STM32H7 BDMA and STM32L5)"]
+        #[inline(always)]
+        pub const fn set_dbm(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        }
+        #[doc = "Current target memory of DMA transfer in double-buffer mode (only on STM32H7 BDMA and STM32L5)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ct(&self) -> super::vals::Ct {
+            let val = (self.0 >> 16usize) & 0x01;
+            super::vals::Ct::from_bits(val as u8)
+        }
+        #[doc = "Current target memory of DMA transfer in double-buffer mode (only on STM32H7 BDMA and STM32L5)"]
+        #[inline(always)]
+        pub const fn set_ct(&mut self, val: super::vals::Ct) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        }
+        #[doc = "Secure mode (only on STM32L5 and STM32WL5x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn secm(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Secure mode (only on STM32L5 and STM32WL5x)"]
+        #[inline(always)]
+        pub const fn set_secm(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "Security of the DMA transfer from the source (only on STM32L5 and STM32WL5x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ssec(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Security of the DMA transfer from the source (only on STM32L5 and STM32WL5x)"]
+        #[inline(always)]
+        pub const fn set_ssec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
+        #[doc = "Security of the DMA transfer to the destination (only on STM32L5 and STM32WL5x)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dsec(&self) -> bool {
+            let val = (self.0 >> 19usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Security of the DMA transfer to the destination (only on STM32L5 and STM32WL5x)"]
+        #[inline(always)]
+        pub const fn set_dsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "Privileged mode (only on STM32L5 and STM32WL)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn priv_(&self) -> bool {
+            let val = (self.0 >> 20usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Privileged mode (only on STM32L5 and STM32WL)"]
+        #[inline(always)]
+        pub const fn set_priv_(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        }
     }
     impl Default for Cr {
         #[inline(always)]
@@ -246,6 +323,12 @@ pub mod regs {
                 .field("msize", &self.msize())
                 .field("pl", &self.pl())
                 .field("mem2mem", &self.mem2mem())
+                .field("dbm", &self.dbm())
+                .field("ct", &self.ct())
+                .field("secm", &self.secm())
+                .field("ssec", &self.ssec())
+                .field("dsec", &self.dsec())
+                .field("priv_", &self.priv_())
                 .finish()
         }
     }
@@ -254,7 +337,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, tcie: {=bool:?}, htie: {=bool:?}, teie: {=bool:?}, dir: {:?}, circ: {=bool:?}, pinc: {=bool:?}, minc: {=bool:?}, psize: {:?}, msize: {:?}, pl: {:?}, mem2mem: {=bool:?} }}",
+                "Cr {{ en: {=bool:?}, tcie: {=bool:?}, htie: {=bool:?}, teie: {=bool:?}, dir: {:?}, circ: {=bool:?}, pinc: {=bool:?}, minc: {=bool:?}, psize: {:?}, msize: {:?}, pl: {:?}, mem2mem: {=bool:?}, dbm: {=bool:?}, ct: {:?}, secm: {=bool:?}, ssec: {=bool:?}, dsec: {=bool:?}, priv_: {=bool:?} }}",
                 self.en(),
                 self.tcie(),
                 self.htie(),
@@ -266,16 +349,22 @@ pub mod regs {
                 self.psize(),
                 self.msize(),
                 self.pl(),
-                self.mem2mem()
+                self.mem2mem(),
+                self.dbm(),
+                self.ct(),
+                self.secm(),
+                self.ssec(),
+                self.dsec(),
+                self.priv_()
             )
         }
     }
-    #[doc = "DMA interrupt status register (DMA_ISR)"]
+    #[doc = "DMA interrupt status register (DMA_ISR) / interrupt flag clear register (DMA_IFCR)"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr(pub u32);
     impl Isr {
-        #[doc = "Channel 1 Global interrupt flag"]
+        #[doc = "Channel x global interrupt flag"]
         #[must_use]
         #[inline(always)]
         pub const fn gif(&self, n: usize) -> bool {
@@ -284,14 +373,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Global interrupt flag"]
+        #[doc = "Channel x global interrupt flag"]
         #[inline(always)]
         pub const fn set_gif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 0usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Channel 1 Transfer Complete flag"]
+        #[doc = "Channel x transfer complete flag"]
         #[must_use]
         #[inline(always)]
         pub const fn tcif(&self, n: usize) -> bool {
@@ -300,14 +389,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Transfer Complete flag"]
+        #[doc = "Channel x transfer complete flag"]
         #[inline(always)]
         pub const fn set_tcif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 1usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Channel 1 Half Transfer Complete flag"]
+        #[doc = "Channel x half transfer flag"]
         #[must_use]
         #[inline(always)]
         pub const fn htif(&self, n: usize) -> bool {
@@ -316,14 +405,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Half Transfer Complete flag"]
+        #[doc = "Channel x half transfer flag"]
         #[inline(always)]
         pub const fn set_htif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
             let offs = 2usize + n * 4usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Channel 1 Transfer Error flag"]
+        #[doc = "Channel x transfer error flag"]
         #[must_use]
         #[inline(always)]
         pub const fn teif(&self, n: usize) -> bool {
@@ -332,7 +421,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel 1 Transfer Error flag"]
+        #[doc = "Channel x transfer error flag"]
         #[inline(always)]
         pub const fn set_teif(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -426,22 +515,22 @@ pub mod regs {
             )
         }
     }
-    #[doc = "DMA channel 1 number of data register"]
+    #[doc = "DMA channel x number of data register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ndtr(pub u32);
     impl Ndtr {
-        #[doc = "Number of data to transfer"]
+        #[doc = "Number of data to transfer (bits 17:16 only on STM32L5 and STM32WL; 16-bit on other chips)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ndt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn ndt(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0003_ffff;
+            val as u32
         }
-        #[doc = "Number of data to transfer"]
+        #[doc = "Number of data to transfer (bits 17:16 only on STM32L5 and STM32WL; 16-bit on other chips)"]
         #[inline(always)]
-        pub const fn set_ndt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_ndt(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0003_ffff << 0usize)) | (((val as u32) & 0x0003_ffff) << 0usize);
         }
     }
     impl Default for Ndtr {
@@ -459,11 +548,43 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Ndtr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ndtr {{ ndt: {=u16:?} }}", self.ndt())
+            defmt::write!(f, "Ndtr {{ ndt: {=u32:?} }}", self.ndt())
         }
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ct {
+        #[doc = "The current target memory is Memory 0 (addressed by MAR)"]
+        Memory0 = 0x0,
+        #[doc = "The current target memory is Memory 1 (addressed by M1AR)"]
+        Memory1 = 0x01,
+    }
+    impl Ct {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ct {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ct {
+        #[inline(always)]
+        fn from(val: u8) -> Ct {
+            Ct::from_bits(val)
+        }
+    }
+    impl From<Ct> for u8 {
+        #[inline(always)]
+        fn from(val: Ct) -> u8 {
+            Ct::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

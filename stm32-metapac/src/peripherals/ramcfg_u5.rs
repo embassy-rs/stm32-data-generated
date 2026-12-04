@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "RAMCFG."]
+#[doc = "RAMs configuration controller."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Ramcfg {
     ptr: *mut u8,
@@ -19,222 +19,262 @@ impl Ramcfg {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "RAMCFG SRAM x control register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) control register."]
     #[inline(always)]
-    pub const fn ram1cr(self) -> crate::common::Reg<regs::Ram1cr, crate::common::RW> {
+    pub const fn m1cr(self) -> crate::common::Reg<regs::CrNoecc, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "RAMCFG RAMx interrupt status register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) interrupt status register."]
     #[inline(always)]
-    pub const fn ram1isr(self) -> crate::common::Reg<regs::Ram1isr, crate::common::R> {
+    pub const fn m1isr(self) -> crate::common::Reg<regs::IsrNoecc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x erase key register."]
+    #[doc = "RAMCFG memory 1 (SRAM1) erase key register."]
     #[inline(always)]
-    pub const fn ram1erkeyr(self) -> crate::common::Reg<regs::Ram1erkeyr, crate::common::W> {
+    pub const fn m1erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x control register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) control register."]
     #[inline(always)]
-    pub const fn ram2cr(self) -> crate::common::Reg<regs::Ram2cr, crate::common::RW> {
+    pub const fn m2cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x interrupt enable register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) interrupt enable register."]
     #[inline(always)]
-    pub const fn ram2ier(self) -> crate::common::Reg<regs::Ram2ier, crate::common::RW> {
+    pub const fn m2ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
-    #[doc = "RAMCFG RAMx interrupt status register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) interrupt status register."]
     #[inline(always)]
-    pub const fn ram2isr(self) -> crate::common::Reg<regs::Ram2isr, crate::common::R> {
+    pub const fn m2isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
-    #[doc = "RAMCFG RAM x ECC single error address register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) ECC single error address register."]
     #[inline(always)]
-    pub const fn ram2sear(self) -> crate::common::Reg<regs::Ram2sear, crate::common::R> {
+    pub const fn m2sear(self) -> crate::common::Reg<regs::Sear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
-    #[doc = "RAMCFG RAM x ECC double error address register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) ECC double error address register."]
     #[inline(always)]
-    pub const fn ram2dear(self) -> crate::common::Reg<regs::Ram2dear, crate::common::R> {
+    pub const fn m2dear(self) -> crate::common::Reg<regs::Dear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
-    #[doc = "RAMCFG RAM x interrupt clear register x."]
+    #[doc = "RAMCFG memory 2 (SRAM2) interrupt clear register."]
     #[inline(always)]
-    pub const fn ram2icr(self) -> crate::common::Reg<regs::Ram2icr, crate::common::RW> {
+    pub const fn m2icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
-    #[doc = "RAMCFG SRAM2 write protection register 1."]
+    #[doc = "RAMCFG memory 2 (SRAM2) write protection register 1."]
     #[inline(always)]
-    pub const fn ram2wpr1(self) -> crate::common::Reg<regs::Ram2wpr1, crate::common::RW> {
+    pub const fn m2wpr1(self) -> crate::common::Reg<regs::Wpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
     }
-    #[doc = "RAMCFG SRAM2 write protection register 2."]
+    #[doc = "RAMCFG memory 2 (SRAM2) write protection register 2."]
     #[inline(always)]
-    pub const fn ram2wpr2(self) -> crate::common::Reg<regs::Ram2wpr2, crate::common::RW> {
+    pub const fn m2wpr2(self) -> crate::common::Reg<regs::Wpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
     }
-    #[doc = "RAMCFG SRAM x ECC key register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) ECC key register."]
     #[inline(always)]
-    pub const fn ram2ecckeyr(self) -> crate::common::Reg<regs::Ram2ecckeyr, crate::common::W> {
+    pub const fn m2ecckeyr(self) -> crate::common::Reg<regs::Ecckeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x erase key register."]
+    #[doc = "RAMCFG memory 2 (SRAM2) erase key register."]
     #[inline(always)]
-    pub const fn ram2erkeyr(self) -> crate::common::Reg<regs::Ram2erkeyr, crate::common::W> {
+    pub const fn m2erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x control register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) control register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3cr(self) -> crate::common::Reg<regs::Ram3cr, crate::common::RW> {
+    pub const fn m3cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x interrupt enable register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) interrupt enable register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3ier(self) -> crate::common::Reg<regs::Ram3ier, crate::common::RW> {
+    pub const fn m3ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
-    #[doc = "RAMCFG RAMx interrupt status register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) interrupt status register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3isr(self) -> crate::common::Reg<regs::Ram3isr, crate::common::R> {
+    pub const fn m3isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
     }
-    #[doc = "RAMCFG RAM x ECC single error address register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) ECC single error address register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3sear(self) -> crate::common::Reg<regs::Ram3sear, crate::common::R> {
+    pub const fn m3sear(self) -> crate::common::Reg<regs::Sear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
     }
-    #[doc = "RAMCFG RAM x ECC double error address register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) ECC double error address register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3dear(self) -> crate::common::Reg<regs::Ram3dear, crate::common::R> {
+    pub const fn m3dear(self) -> crate::common::Reg<regs::Dear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
     }
-    #[doc = "RAMCFG RAM x interrupt clear register x."]
+    #[doc = "RAMCFG memory 3 (SRAM3) interrupt clear register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3icr(self) -> crate::common::Reg<regs::Ram3icr, crate::common::RW> {
+    pub const fn m3icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x ECC key register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) ECC key register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3ecckeyr(self) -> crate::common::Reg<regs::Ram3ecckeyr, crate::common::W> {
+    pub const fn m3ecckeyr(self) -> crate::common::Reg<regs::Ecckeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x erase key register."]
+    #[doc = "RAMCFG memory 3 (SRAM3) erase key register. Not on STM32U535/545."]
     #[inline(always)]
-    pub const fn ram3erkeyr(self) -> crate::common::Reg<regs::Ram3erkeyr, crate::common::W> {
+    pub const fn m3erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa8usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x control register."]
+    #[doc = "RAMCFG memory 4 (SRAM4) control register."]
     #[inline(always)]
-    pub const fn ram4cr(self) -> crate::common::Reg<regs::Ram4cr, crate::common::RW> {
+    pub const fn m4cr(self) -> crate::common::Reg<regs::CrNoecc, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc0usize) as _) }
     }
-    #[doc = "RAMCFG RAMx interrupt status register."]
+    #[doc = "RAMCFG memory 4 (SRAM4) interrupt status register."]
     #[inline(always)]
-    pub const fn ram4isr(self) -> crate::common::Reg<regs::Ram4isr, crate::common::R> {
+    pub const fn m4isr(self) -> crate::common::Reg<regs::IsrNoecc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc8usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x erase key register."]
+    #[doc = "RAMCFG memory 4 (SRAM4) erase key register."]
     #[inline(always)]
-    pub const fn ram4erkeyr(self) -> crate::common::Reg<regs::Ram4erkeyr, crate::common::W> {
+    pub const fn m4erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xe8usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x control register."]
+    #[doc = "RAMCFG memory 5 (BKPSRAM) control register."]
     #[inline(always)]
-    pub const fn ram5cr(self) -> crate::common::Reg<regs::Ram5cr, crate::common::RW> {
+    pub const fn m5cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0100usize) as _) }
     }
-    #[doc = "RAMCFG SRAM x interrupt enable register."]
+    #[doc = "RAMCFG memory 5 (BKPSRAM) interrupt enable register."]
     #[inline(always)]
-    pub const fn ram5ier(self) -> crate::common::Reg<regs::Ram5ier, crate::common::RW> {
+    pub const fn m5ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize) as _) }
     }
-    #[doc = "RAMCFG RAMx interrupt status register."]
+    #[doc = "RAMCFG memory 5 (BKPSRAM) interrupt status register."]
     #[inline(always)]
-    pub const fn ram5isr(self) -> crate::common::Reg<regs::Ram5isr, crate::common::R> {
+    pub const fn m5isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0108usize) as _) }
     }
-    #[doc = "RAMCFG RAM x ECC single error address register."]
+    #[doc = "RAMCFG memory 5 (BKPSRAM) ECC single error address register."]
     #[inline(always)]
-    pub const fn ram5sear(self) -> crate::common::Reg<regs::Ram5sear, crate::common::R> {
+    pub const fn m5sear(self) -> crate::common::Reg<regs::Sear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x010cusize) as _) }
     }
-    #[doc = "RAMCFG RAM x ECC double error address register."]
+    #[doc = "RAMCFG memory 5 (BKPSRAM) ECC double error address register."]
     #[inline(always)]
-    pub const fn ram5dear(self) -> crate::common::Reg<regs::Ram5dear, crate::common::R> {
+    pub const fn m5dear(self) -> crate::common::Reg<regs::Dear, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0110usize) as _) }
     }
-    #[doc = "RAMCFG RAM x interrupt clear register x."]
+    #[doc = "RAMCFG memory 5 (BKPSRAM) interrupt clear register."]
     #[inline(always)]
-    pub const fn ram5icr(self) -> crate::common::Reg<regs::Ram5icr, crate::common::RW> {
+    pub const fn m5icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0114usize) as _) }
+    }
+    #[doc = "RAMCFG memory 5 (BKPSRAM) ECC key register."]
+    #[inline(always)]
+    pub const fn m5ecckeyr(self) -> crate::common::Reg<regs::Ecckeyr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0124usize) as _) }
+    }
+    #[doc = "RAMCFG memory 5 (BKPSRAM) erase key register."]
+    #[inline(always)]
+    pub const fn m5erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0128usize) as _) }
+    }
+    #[doc = "RAMCFG memory 6 (SRAM5) control register. Only on STM32U59x/5Ax/5Fx/5Gx."]
+    #[inline(always)]
+    pub const fn m6cr(self) -> crate::common::Reg<regs::CrNoecc, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
+    }
+    #[doc = "RAMCFG memory 6 (SRAM5) interrupt status register. Only on STM32U59x/5Ax/5Fx/5Gx."]
+    #[inline(always)]
+    pub const fn m6isr(self) -> crate::common::Reg<regs::IsrNoecc, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0148usize) as _) }
+    }
+    #[doc = "RAMCFG memory 6 (SRAM5) erase key register. Only on STM32U59x/5Ax/5Fx/5Gx."]
+    #[inline(always)]
+    pub const fn m6erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0168usize) as _) }
+    }
+    #[doc = "RAMCFG memory 7 (SRAM6) control register. Only on STM32U5Fx/5Gx."]
+    #[inline(always)]
+    pub const fn m7cr(self) -> crate::common::Reg<regs::CrNoecc, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0180usize) as _) }
+    }
+    #[doc = "RAMCFG memory 7 (SRAM6) interrupt status register. Only on STM32U5Fx/5Gx."]
+    #[inline(always)]
+    pub const fn m7isr(self) -> crate::common::Reg<regs::IsrNoecc, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0188usize) as _) }
+    }
+    #[doc = "RAMCFG memory 7 (SRAM6) erase key register. Only on STM32U5Fx/5Gx."]
+    #[inline(always)]
+    pub const fn m7erkeyr(self) -> crate::common::Reg<regs::Erkeyr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01a8usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "RAMCFG SRAM x control register."]
+    #[doc = "RAMCFG memory control register (memories with ECC)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram1cr(pub u32);
-    impl Ram1cr {
-        #[doc = "ECCE."]
+    pub struct Cr(pub u32);
+    impl Cr {
+        #[doc = "ECC enable."]
         #[must_use]
         #[inline(always)]
         pub const fn ecce(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "ECCE."]
+        #[doc = "ECC enable."]
         #[inline(always)]
         pub const fn set_ecce(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "ALE."]
+        #[doc = "Address latch enable."]
         #[must_use]
         #[inline(always)]
         pub const fn ale(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "ALE."]
+        #[doc = "Address latch enable."]
         #[inline(always)]
         pub const fn set_ale(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "SRAMER."]
+        #[doc = "SRAM erase."]
         #[must_use]
         #[inline(always)]
         pub const fn sramer(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAMER."]
+        #[doc = "SRAM erase."]
         #[inline(always)]
         pub const fn set_sramer(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "WSC."]
+        #[doc = "Wait state configuration (number of wait states, 0 to 7)."]
         #[must_use]
         #[inline(always)]
         pub const fn wsc(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x07;
             val as u8
         }
-        #[doc = "WSC."]
+        #[doc = "Wait state configuration (number of wait states, 0 to 7)."]
         #[inline(always)]
         pub const fn set_wsc(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
         }
     }
-    impl Default for Ram1cr {
+    impl Default for Cr {
         #[inline(always)]
-        fn default() -> Ram1cr {
-            Ram1cr(0)
+        fn default() -> Cr {
+            Cr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram1cr {
+    impl core::fmt::Debug for Cr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram1cr")
+            f.debug_struct("Cr")
                 .field("ecce", &self.ecce())
                 .field("ale", &self.ale())
                 .field("sramer", &self.sramer())
@@ -243,11 +283,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram1cr {
+    impl defmt::Format for Cr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ram1cr {{ ecce: {=bool:?}, ale: {=bool:?}, sramer: {=bool:?}, wsc: {=u8:?} }}",
+                "Cr {{ ecce: {=bool:?}, ale: {=bool:?}, sramer: {=bool:?}, wsc: {=u8:?} }}",
                 self.ecce(),
                 self.ale(),
                 self.sramer(),
@@ -255,416 +295,278 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RAMCFG SRAM x erase key register."]
+    #[doc = "RAMCFG memory control register (memories without ECC)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram1erkeyr(pub u32);
-    impl Ram1erkeyr {
-        #[doc = "ERASEKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn erasekey(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "ERASEKEY."]
-        #[inline(always)]
-        pub const fn set_erasekey(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Ram1erkeyr {
-        #[inline(always)]
-        fn default() -> Ram1erkeyr {
-            Ram1erkeyr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram1erkeyr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram1erkeyr")
-                .field("erasekey", &self.erasekey())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram1erkeyr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram1erkeyr {{ erasekey: {=u8:?} }}", self.erasekey())
-        }
-    }
-    #[doc = "RAMCFG RAMx interrupt status register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram1isr(pub u32);
-    impl Ram1isr {
-        #[doc = "SEDC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sedc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SEDC."]
-        #[inline(always)]
-        pub const fn set_sedc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "DED."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ded(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DED."]
-        #[inline(always)]
-        pub const fn set_ded(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "SRAMBUSY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn srambusy(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMBUSY."]
-        #[inline(always)]
-        pub const fn set_srambusy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-    }
-    impl Default for Ram1isr {
-        #[inline(always)]
-        fn default() -> Ram1isr {
-            Ram1isr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram1isr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram1isr")
-                .field("sedc", &self.sedc())
-                .field("ded", &self.ded())
-                .field("srambusy", &self.srambusy())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram1isr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram1isr {{ sedc: {=bool:?}, ded: {=bool:?}, srambusy: {=bool:?} }}",
-                self.sedc(),
-                self.ded(),
-                self.srambusy()
-            )
-        }
-    }
-    #[doc = "RAMCFG SRAM x control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2cr(pub u32);
-    impl Ram2cr {
-        #[doc = "ECCE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ecce(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECCE."]
-        #[inline(always)]
-        pub const fn set_ecce(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "ALE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ale(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ALE."]
-        #[inline(always)]
-        pub const fn set_ale(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "SRAMER."]
+    pub struct CrNoecc(pub u32);
+    impl CrNoecc {
+        #[doc = "SRAM erase."]
         #[must_use]
         #[inline(always)]
         pub const fn sramer(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAMER."]
+        #[doc = "SRAM erase."]
         #[inline(always)]
         pub const fn set_sramer(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "WSC."]
+        #[doc = "Wait state configuration (number of wait states, 0 to 7)."]
         #[must_use]
         #[inline(always)]
         pub const fn wsc(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x07;
             val as u8
         }
-        #[doc = "WSC."]
+        #[doc = "Wait state configuration (number of wait states, 0 to 7)."]
         #[inline(always)]
         pub const fn set_wsc(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
         }
     }
-    impl Default for Ram2cr {
+    impl Default for CrNoecc {
         #[inline(always)]
-        fn default() -> Ram2cr {
-            Ram2cr(0)
+        fn default() -> CrNoecc {
+            CrNoecc(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2cr {
+    impl core::fmt::Debug for CrNoecc {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2cr")
-                .field("ecce", &self.ecce())
-                .field("ale", &self.ale())
+            f.debug_struct("CrNoecc")
                 .field("sramer", &self.sramer())
                 .field("wsc", &self.wsc())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2cr {
+    impl defmt::Format for CrNoecc {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ram2cr {{ ecce: {=bool:?}, ale: {=bool:?}, sramer: {=bool:?}, wsc: {=u8:?} }}",
-                self.ecce(),
-                self.ale(),
+                "CrNoecc {{ sramer: {=bool:?}, wsc: {=u8:?} }}",
                 self.sramer(),
                 self.wsc()
             )
         }
     }
-    #[doc = "RAMCFG RAM x ECC double error address register."]
+    #[doc = "RAMCFG memory ECC double error address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2dear(pub u32);
-    impl Ram2dear {
-        #[doc = "EDEA."]
+    pub struct Dear(pub u32);
+    impl Dear {
+        #[doc = "ECC double error address."]
         #[must_use]
         #[inline(always)]
         pub const fn edea(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "EDEA."]
+        #[doc = "ECC double error address."]
         #[inline(always)]
         pub const fn set_edea(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for Ram2dear {
+    impl Default for Dear {
         #[inline(always)]
-        fn default() -> Ram2dear {
-            Ram2dear(0)
+        fn default() -> Dear {
+            Dear(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2dear {
+    impl core::fmt::Debug for Dear {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2dear").field("edea", &self.edea()).finish()
+            f.debug_struct("Dear").field("edea", &self.edea()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2dear {
+    impl defmt::Format for Dear {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram2dear {{ edea: {=u32:?} }}", self.edea())
+            defmt::write!(f, "Dear {{ edea: {=u32:?} }}", self.edea())
         }
     }
-    #[doc = "RAMCFG SRAM x ECC key register."]
+    #[doc = "RAMCFG memory ECC key register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2ecckeyr(pub u32);
-    impl Ram2ecckeyr {
-        #[doc = "ECCKEY."]
+    pub struct Ecckeyr(pub u32);
+    impl Ecckeyr {
+        #[doc = "ECC write protection key."]
         #[must_use]
         #[inline(always)]
         pub const fn ecckey(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "ECCKEY."]
+        #[doc = "ECC write protection key."]
         #[inline(always)]
         pub const fn set_ecckey(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
-    impl Default for Ram2ecckeyr {
+    impl Default for Ecckeyr {
         #[inline(always)]
-        fn default() -> Ram2ecckeyr {
-            Ram2ecckeyr(0)
+        fn default() -> Ecckeyr {
+            Ecckeyr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2ecckeyr {
+    impl core::fmt::Debug for Ecckeyr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2ecckeyr").field("ecckey", &self.ecckey()).finish()
+            f.debug_struct("Ecckeyr").field("ecckey", &self.ecckey()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2ecckeyr {
+    impl defmt::Format for Ecckeyr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram2ecckeyr {{ ecckey: {=u8:?} }}", self.ecckey())
+            defmt::write!(f, "Ecckeyr {{ ecckey: {=u8:?} }}", self.ecckey())
         }
     }
-    #[doc = "RAMCFG SRAM x erase key register."]
+    #[doc = "RAMCFG memory erase key register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2erkeyr(pub u32);
-    impl Ram2erkeyr {
-        #[doc = "ERASEKEY."]
+    pub struct Erkeyr(pub u32);
+    impl Erkeyr {
+        #[doc = "Erase write protection key."]
         #[must_use]
         #[inline(always)]
         pub const fn erasekey(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "ERASEKEY."]
+        #[doc = "Erase write protection key."]
         #[inline(always)]
         pub const fn set_erasekey(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
-    impl Default for Ram2erkeyr {
+    impl Default for Erkeyr {
         #[inline(always)]
-        fn default() -> Ram2erkeyr {
-            Ram2erkeyr(0)
+        fn default() -> Erkeyr {
+            Erkeyr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2erkeyr {
+    impl core::fmt::Debug for Erkeyr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2erkeyr")
-                .field("erasekey", &self.erasekey())
-                .finish()
+            f.debug_struct("Erkeyr").field("erasekey", &self.erasekey()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2erkeyr {
+    impl defmt::Format for Erkeyr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram2erkeyr {{ erasekey: {=u8:?} }}", self.erasekey())
+            defmt::write!(f, "Erkeyr {{ erasekey: {=u8:?} }}", self.erasekey())
         }
     }
-    #[doc = "RAMCFG RAM x interrupt clear register x."]
+    #[doc = "RAMCFG memory interrupt clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2icr(pub u32);
-    impl Ram2icr {
-        #[doc = "CSEDC."]
+    pub struct Icr(pub u32);
+    impl Icr {
+        #[doc = "Clear ECC single error detected and corrected."]
         #[must_use]
         #[inline(always)]
         pub const fn csedc(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "CSEDC."]
+        #[doc = "Clear ECC single error detected and corrected."]
         #[inline(always)]
         pub const fn set_csedc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "CDED."]
+        #[doc = "Clear ECC double error detected."]
         #[must_use]
         #[inline(always)]
         pub const fn cded(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "CDED."]
+        #[doc = "Clear ECC double error detected."]
         #[inline(always)]
         pub const fn set_cded(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
     }
-    impl Default for Ram2icr {
+    impl Default for Icr {
         #[inline(always)]
-        fn default() -> Ram2icr {
-            Ram2icr(0)
+        fn default() -> Icr {
+            Icr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2icr {
+    impl core::fmt::Debug for Icr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2icr")
+            f.debug_struct("Icr")
                 .field("csedc", &self.csedc())
                 .field("cded", &self.cded())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2icr {
+    impl defmt::Format for Icr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ram2icr {{ csedc: {=bool:?}, cded: {=bool:?} }}",
+                "Icr {{ csedc: {=bool:?}, cded: {=bool:?} }}",
                 self.csedc(),
                 self.cded()
             )
         }
     }
-    #[doc = "RAMCFG SRAM x interrupt enable register."]
+    #[doc = "RAMCFG memory interrupt enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2ier(pub u32);
-    impl Ram2ier {
-        #[doc = "SEIE."]
+    pub struct Ier(pub u32);
+    impl Ier {
+        #[doc = "ECC single error interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn seie(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "SEIE."]
+        #[doc = "ECC single error interrupt enable."]
         #[inline(always)]
         pub const fn set_seie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "DEIE."]
+        #[doc = "ECC double error interrupt enable."]
         #[must_use]
         #[inline(always)]
         pub const fn deie(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "DEIE."]
+        #[doc = "ECC double error interrupt enable."]
         #[inline(always)]
         pub const fn set_deie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "ECCNMI."]
+        #[doc = "Double error NMI."]
         #[must_use]
         #[inline(always)]
         pub const fn eccnmi(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "ECCNMI."]
+        #[doc = "Double error NMI."]
         #[inline(always)]
         pub const fn set_eccnmi(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
-    impl Default for Ram2ier {
+    impl Default for Ier {
         #[inline(always)]
-        fn default() -> Ram2ier {
-            Ram2ier(0)
+        fn default() -> Ier {
+            Ier(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2ier {
+    impl core::fmt::Debug for Ier {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2ier")
+            f.debug_struct("Ier")
                 .field("seie", &self.seie())
                 .field("deie", &self.deie())
                 .field("eccnmi", &self.eccnmi())
@@ -672,69 +574,69 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2ier {
+    impl defmt::Format for Ier {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ram2ier {{ seie: {=bool:?}, deie: {=bool:?}, eccnmi: {=bool:?} }}",
+                "Ier {{ seie: {=bool:?}, deie: {=bool:?}, eccnmi: {=bool:?} }}",
                 self.seie(),
                 self.deie(),
                 self.eccnmi()
             )
         }
     }
-    #[doc = "RAMCFG RAMx interrupt status register."]
+    #[doc = "RAMCFG memory interrupt status register (memories with ECC)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2isr(pub u32);
-    impl Ram2isr {
-        #[doc = "SEDC."]
+    pub struct Isr(pub u32);
+    impl Isr {
+        #[doc = "ECC single error detected and corrected."]
         #[must_use]
         #[inline(always)]
         pub const fn sedc(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "SEDC."]
+        #[doc = "ECC single error detected and corrected."]
         #[inline(always)]
         pub const fn set_sedc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "DED."]
+        #[doc = "ECC double error detected."]
         #[must_use]
         #[inline(always)]
         pub const fn ded(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "DED."]
+        #[doc = "ECC double error detected."]
         #[inline(always)]
         pub const fn set_ded(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "SRAMBUSY."]
+        #[doc = "SRAM busy with erase operation."]
         #[must_use]
         #[inline(always)]
         pub const fn srambusy(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAMBUSY."]
+        #[doc = "SRAM busy with erase operation."]
         #[inline(always)]
         pub const fn set_srambusy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
     }
-    impl Default for Ram2isr {
+    impl Default for Isr {
         #[inline(always)]
-        fn default() -> Ram2isr {
-            Ram2isr(0)
+        fn default() -> Isr {
+            Isr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2isr {
+    impl core::fmt::Debug for Isr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2isr")
+            f.debug_struct("Isr")
                 .field("sedc", &self.sedc())
                 .field("ded", &self.ded())
                 .field("srambusy", &self.srambusy())
@@ -742,59 +644,95 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2isr {
+    impl defmt::Format for Isr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ram2isr {{ sedc: {=bool:?}, ded: {=bool:?}, srambusy: {=bool:?} }}",
+                "Isr {{ sedc: {=bool:?}, ded: {=bool:?}, srambusy: {=bool:?} }}",
                 self.sedc(),
                 self.ded(),
                 self.srambusy()
             )
         }
     }
-    #[doc = "RAMCFG RAM x ECC single error address register."]
+    #[doc = "RAMCFG memory interrupt status register (memories without ECC)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2sear(pub u32);
-    impl Ram2sear {
-        #[doc = "ESEA."]
+    pub struct IsrNoecc(pub u32);
+    impl IsrNoecc {
+        #[doc = "SRAM busy with erase operation."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn srambusy(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SRAM busy with erase operation."]
+        #[inline(always)]
+        pub const fn set_srambusy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+    }
+    impl Default for IsrNoecc {
+        #[inline(always)]
+        fn default() -> IsrNoecc {
+            IsrNoecc(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for IsrNoecc {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("IsrNoecc").field("srambusy", &self.srambusy()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for IsrNoecc {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "IsrNoecc {{ srambusy: {=bool:?} }}", self.srambusy())
+        }
+    }
+    #[doc = "RAMCFG memory ECC single error address register."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Sear(pub u32);
+    impl Sear {
+        #[doc = "ECC single error address."]
         #[must_use]
         #[inline(always)]
         pub const fn esea(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "ESEA."]
+        #[doc = "ECC single error address."]
         #[inline(always)]
         pub const fn set_esea(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for Ram2sear {
+    impl Default for Sear {
         #[inline(always)]
-        fn default() -> Ram2sear {
-            Ram2sear(0)
+        fn default() -> Sear {
+            Sear(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2sear {
+    impl core::fmt::Debug for Sear {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2sear").field("esea", &self.esea()).finish()
+            f.debug_struct("Sear").field("esea", &self.esea()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2sear {
+    impl defmt::Format for Sear {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram2sear {{ esea: {=u32:?} }}", self.esea())
+            defmt::write!(f, "Sear {{ esea: {=u32:?} }}", self.esea())
         }
     }
-    #[doc = "RAMCFG SRAM2 write protection register 1."]
+    #[doc = "RAMCFG memory write protection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2wpr1(pub u32);
-    impl Ram2wpr1 {
-        #[doc = "P0WP."]
+    pub struct Wpr(pub u32);
+    impl Wpr {
+        #[doc = "SRAM 1-Kbyte page write protection (index 0 is the lowest page covered by this register)."]
         #[must_use]
         #[inline(always)]
         pub const fn pwp(&self, n: usize) -> bool {
@@ -803,7 +741,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "P0WP."]
+        #[doc = "SRAM 1-Kbyte page write protection (index 0 is the lowest page covered by this register)."]
         #[inline(always)]
         pub const fn set_pwp(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
@@ -811,16 +749,16 @@ pub mod regs {
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for Ram2wpr1 {
+    impl Default for Wpr {
         #[inline(always)]
-        fn default() -> Ram2wpr1 {
-            Ram2wpr1(0)
+        fn default() -> Wpr {
+            Wpr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2wpr1 {
+    impl core::fmt::Debug for Wpr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2wpr1")
+            f.debug_struct("Wpr")
                 .field("pwp[0]", &self.pwp(0usize))
                 .field("pwp[1]", &self.pwp(1usize))
                 .field("pwp[2]", &self.pwp(2usize))
@@ -857,11 +795,11 @@ pub mod regs {
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2wpr1 {
+    impl defmt::Format for Wpr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ram2wpr1 {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?}, pwp[16]: {=bool:?}, pwp[17]: {=bool:?}, pwp[18]: {=bool:?}, pwp[19]: {=bool:?}, pwp[20]: {=bool:?}, pwp[21]: {=bool:?}, pwp[22]: {=bool:?}, pwp[23]: {=bool:?}, pwp[24]: {=bool:?}, pwp[25]: {=bool:?}, pwp[26]: {=bool:?}, pwp[27]: {=bool:?}, pwp[28]: {=bool:?}, pwp[29]: {=bool:?}, pwp[30]: {=bool:?}, pwp[31]: {=bool:?} }}",
+                "Wpr {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?}, pwp[16]: {=bool:?}, pwp[17]: {=bool:?}, pwp[18]: {=bool:?}, pwp[19]: {=bool:?}, pwp[20]: {=bool:?}, pwp[21]: {=bool:?}, pwp[22]: {=bool:?}, pwp[23]: {=bool:?}, pwp[24]: {=bool:?}, pwp[25]: {=bool:?}, pwp[26]: {=bool:?}, pwp[27]: {=bool:?}, pwp[28]: {=bool:?}, pwp[29]: {=bool:?}, pwp[30]: {=bool:?}, pwp[31]: {=bool:?} }}",
                 self.pwp(0usize),
                 self.pwp(1usize),
                 self.pwp(2usize),
@@ -895,1084 +833,6 @@ pub mod regs {
                 self.pwp(30usize),
                 self.pwp(31usize)
             )
-        }
-    }
-    #[doc = "RAMCFG SRAM2 write protection register 2."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram2wpr2(pub u32);
-    impl Ram2wpr2 {
-        #[doc = "P32WP."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pwp(&self, n: usize) -> bool {
-            assert!(n < 32usize);
-            let offs = 0usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "P32WP."]
-        #[inline(always)]
-        pub const fn set_pwp(&mut self, n: usize, val: bool) {
-            assert!(n < 32usize);
-            let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for Ram2wpr2 {
-        #[inline(always)]
-        fn default() -> Ram2wpr2 {
-            Ram2wpr2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram2wpr2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram2wpr2")
-                .field("pwp[0]", &self.pwp(0usize))
-                .field("pwp[1]", &self.pwp(1usize))
-                .field("pwp[2]", &self.pwp(2usize))
-                .field("pwp[3]", &self.pwp(3usize))
-                .field("pwp[4]", &self.pwp(4usize))
-                .field("pwp[5]", &self.pwp(5usize))
-                .field("pwp[6]", &self.pwp(6usize))
-                .field("pwp[7]", &self.pwp(7usize))
-                .field("pwp[8]", &self.pwp(8usize))
-                .field("pwp[9]", &self.pwp(9usize))
-                .field("pwp[10]", &self.pwp(10usize))
-                .field("pwp[11]", &self.pwp(11usize))
-                .field("pwp[12]", &self.pwp(12usize))
-                .field("pwp[13]", &self.pwp(13usize))
-                .field("pwp[14]", &self.pwp(14usize))
-                .field("pwp[15]", &self.pwp(15usize))
-                .field("pwp[16]", &self.pwp(16usize))
-                .field("pwp[17]", &self.pwp(17usize))
-                .field("pwp[18]", &self.pwp(18usize))
-                .field("pwp[19]", &self.pwp(19usize))
-                .field("pwp[20]", &self.pwp(20usize))
-                .field("pwp[21]", &self.pwp(21usize))
-                .field("pwp[22]", &self.pwp(22usize))
-                .field("pwp[23]", &self.pwp(23usize))
-                .field("pwp[24]", &self.pwp(24usize))
-                .field("pwp[25]", &self.pwp(25usize))
-                .field("pwp[26]", &self.pwp(26usize))
-                .field("pwp[27]", &self.pwp(27usize))
-                .field("pwp[28]", &self.pwp(28usize))
-                .field("pwp[29]", &self.pwp(29usize))
-                .field("pwp[30]", &self.pwp(30usize))
-                .field("pwp[31]", &self.pwp(31usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram2wpr2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram2wpr2 {{ pwp[0]: {=bool:?}, pwp[1]: {=bool:?}, pwp[2]: {=bool:?}, pwp[3]: {=bool:?}, pwp[4]: {=bool:?}, pwp[5]: {=bool:?}, pwp[6]: {=bool:?}, pwp[7]: {=bool:?}, pwp[8]: {=bool:?}, pwp[9]: {=bool:?}, pwp[10]: {=bool:?}, pwp[11]: {=bool:?}, pwp[12]: {=bool:?}, pwp[13]: {=bool:?}, pwp[14]: {=bool:?}, pwp[15]: {=bool:?}, pwp[16]: {=bool:?}, pwp[17]: {=bool:?}, pwp[18]: {=bool:?}, pwp[19]: {=bool:?}, pwp[20]: {=bool:?}, pwp[21]: {=bool:?}, pwp[22]: {=bool:?}, pwp[23]: {=bool:?}, pwp[24]: {=bool:?}, pwp[25]: {=bool:?}, pwp[26]: {=bool:?}, pwp[27]: {=bool:?}, pwp[28]: {=bool:?}, pwp[29]: {=bool:?}, pwp[30]: {=bool:?}, pwp[31]: {=bool:?} }}",
-                self.pwp(0usize),
-                self.pwp(1usize),
-                self.pwp(2usize),
-                self.pwp(3usize),
-                self.pwp(4usize),
-                self.pwp(5usize),
-                self.pwp(6usize),
-                self.pwp(7usize),
-                self.pwp(8usize),
-                self.pwp(9usize),
-                self.pwp(10usize),
-                self.pwp(11usize),
-                self.pwp(12usize),
-                self.pwp(13usize),
-                self.pwp(14usize),
-                self.pwp(15usize),
-                self.pwp(16usize),
-                self.pwp(17usize),
-                self.pwp(18usize),
-                self.pwp(19usize),
-                self.pwp(20usize),
-                self.pwp(21usize),
-                self.pwp(22usize),
-                self.pwp(23usize),
-                self.pwp(24usize),
-                self.pwp(25usize),
-                self.pwp(26usize),
-                self.pwp(27usize),
-                self.pwp(28usize),
-                self.pwp(29usize),
-                self.pwp(30usize),
-                self.pwp(31usize)
-            )
-        }
-    }
-    #[doc = "RAMCFG SRAM x control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3cr(pub u32);
-    impl Ram3cr {
-        #[doc = "ECCE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ecce(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECCE."]
-        #[inline(always)]
-        pub const fn set_ecce(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "ALE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ale(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ALE."]
-        #[inline(always)]
-        pub const fn set_ale(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "SRAMER."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sramer(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMER."]
-        #[inline(always)]
-        pub const fn set_sramer(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "WSC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wsc(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x07;
-            val as u8
-        }
-        #[doc = "WSC."]
-        #[inline(always)]
-        pub const fn set_wsc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-        }
-    }
-    impl Default for Ram3cr {
-        #[inline(always)]
-        fn default() -> Ram3cr {
-            Ram3cr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3cr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3cr")
-                .field("ecce", &self.ecce())
-                .field("ale", &self.ale())
-                .field("sramer", &self.sramer())
-                .field("wsc", &self.wsc())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3cr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram3cr {{ ecce: {=bool:?}, ale: {=bool:?}, sramer: {=bool:?}, wsc: {=u8:?} }}",
-                self.ecce(),
-                self.ale(),
-                self.sramer(),
-                self.wsc()
-            )
-        }
-    }
-    #[doc = "RAMCFG RAM x ECC double error address register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3dear(pub u32);
-    impl Ram3dear {
-        #[doc = "EDEA."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn edea(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "EDEA."]
-        #[inline(always)]
-        pub const fn set_edea(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ram3dear {
-        #[inline(always)]
-        fn default() -> Ram3dear {
-            Ram3dear(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3dear {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3dear").field("edea", &self.edea()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3dear {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram3dear {{ edea: {=u32:?} }}", self.edea())
-        }
-    }
-    #[doc = "RAMCFG SRAM x ECC key register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3ecckeyr(pub u32);
-    impl Ram3ecckeyr {
-        #[doc = "ECCKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ecckey(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "ECCKEY."]
-        #[inline(always)]
-        pub const fn set_ecckey(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Ram3ecckeyr {
-        #[inline(always)]
-        fn default() -> Ram3ecckeyr {
-            Ram3ecckeyr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3ecckeyr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3ecckeyr").field("ecckey", &self.ecckey()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3ecckeyr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram3ecckeyr {{ ecckey: {=u8:?} }}", self.ecckey())
-        }
-    }
-    #[doc = "RAMCFG SRAM x erase key register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3erkeyr(pub u32);
-    impl Ram3erkeyr {
-        #[doc = "ERASEKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn erasekey(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "ERASEKEY."]
-        #[inline(always)]
-        pub const fn set_erasekey(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Ram3erkeyr {
-        #[inline(always)]
-        fn default() -> Ram3erkeyr {
-            Ram3erkeyr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3erkeyr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3erkeyr")
-                .field("erasekey", &self.erasekey())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3erkeyr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram3erkeyr {{ erasekey: {=u8:?} }}", self.erasekey())
-        }
-    }
-    #[doc = "RAMCFG RAM x interrupt clear register x."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3icr(pub u32);
-    impl Ram3icr {
-        #[doc = "CSEDC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn csedc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "CSEDC."]
-        #[inline(always)]
-        pub const fn set_csedc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "CDED."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cded(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "CDED."]
-        #[inline(always)]
-        pub const fn set_cded(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-    }
-    impl Default for Ram3icr {
-        #[inline(always)]
-        fn default() -> Ram3icr {
-            Ram3icr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3icr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3icr")
-                .field("csedc", &self.csedc())
-                .field("cded", &self.cded())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3icr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram3icr {{ csedc: {=bool:?}, cded: {=bool:?} }}",
-                self.csedc(),
-                self.cded()
-            )
-        }
-    }
-    #[doc = "RAMCFG SRAM x interrupt enable register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3ier(pub u32);
-    impl Ram3ier {
-        #[doc = "SEIE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn seie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SEIE."]
-        #[inline(always)]
-        pub const fn set_seie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "DEIE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn deie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DEIE."]
-        #[inline(always)]
-        pub const fn set_deie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "ECCNMI."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eccnmi(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECCNMI."]
-        #[inline(always)]
-        pub const fn set_eccnmi(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for Ram3ier {
-        #[inline(always)]
-        fn default() -> Ram3ier {
-            Ram3ier(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3ier {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3ier")
-                .field("seie", &self.seie())
-                .field("deie", &self.deie())
-                .field("eccnmi", &self.eccnmi())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3ier {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram3ier {{ seie: {=bool:?}, deie: {=bool:?}, eccnmi: {=bool:?} }}",
-                self.seie(),
-                self.deie(),
-                self.eccnmi()
-            )
-        }
-    }
-    #[doc = "RAMCFG RAMx interrupt status register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3isr(pub u32);
-    impl Ram3isr {
-        #[doc = "SEDC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sedc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SEDC."]
-        #[inline(always)]
-        pub const fn set_sedc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "DED."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ded(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DED."]
-        #[inline(always)]
-        pub const fn set_ded(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "SRAMBUSY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn srambusy(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMBUSY."]
-        #[inline(always)]
-        pub const fn set_srambusy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-    }
-    impl Default for Ram3isr {
-        #[inline(always)]
-        fn default() -> Ram3isr {
-            Ram3isr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3isr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3isr")
-                .field("sedc", &self.sedc())
-                .field("ded", &self.ded())
-                .field("srambusy", &self.srambusy())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3isr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram3isr {{ sedc: {=bool:?}, ded: {=bool:?}, srambusy: {=bool:?} }}",
-                self.sedc(),
-                self.ded(),
-                self.srambusy()
-            )
-        }
-    }
-    #[doc = "RAMCFG RAM x ECC single error address register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram3sear(pub u32);
-    impl Ram3sear {
-        #[doc = "ESEA."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn esea(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "ESEA."]
-        #[inline(always)]
-        pub const fn set_esea(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ram3sear {
-        #[inline(always)]
-        fn default() -> Ram3sear {
-            Ram3sear(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram3sear {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram3sear").field("esea", &self.esea()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram3sear {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram3sear {{ esea: {=u32:?} }}", self.esea())
-        }
-    }
-    #[doc = "RAMCFG SRAM x control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram4cr(pub u32);
-    impl Ram4cr {
-        #[doc = "ECCE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ecce(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECCE."]
-        #[inline(always)]
-        pub const fn set_ecce(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "ALE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ale(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ALE."]
-        #[inline(always)]
-        pub const fn set_ale(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "SRAMER."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sramer(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMER."]
-        #[inline(always)]
-        pub const fn set_sramer(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "WSC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wsc(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x07;
-            val as u8
-        }
-        #[doc = "WSC."]
-        #[inline(always)]
-        pub const fn set_wsc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-        }
-    }
-    impl Default for Ram4cr {
-        #[inline(always)]
-        fn default() -> Ram4cr {
-            Ram4cr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram4cr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram4cr")
-                .field("ecce", &self.ecce())
-                .field("ale", &self.ale())
-                .field("sramer", &self.sramer())
-                .field("wsc", &self.wsc())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram4cr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram4cr {{ ecce: {=bool:?}, ale: {=bool:?}, sramer: {=bool:?}, wsc: {=u8:?} }}",
-                self.ecce(),
-                self.ale(),
-                self.sramer(),
-                self.wsc()
-            )
-        }
-    }
-    #[doc = "RAMCFG SRAM x erase key register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram4erkeyr(pub u32);
-    impl Ram4erkeyr {
-        #[doc = "ERASEKEY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn erasekey(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "ERASEKEY."]
-        #[inline(always)]
-        pub const fn set_erasekey(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for Ram4erkeyr {
-        #[inline(always)]
-        fn default() -> Ram4erkeyr {
-            Ram4erkeyr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram4erkeyr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram4erkeyr")
-                .field("erasekey", &self.erasekey())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram4erkeyr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram4erkeyr {{ erasekey: {=u8:?} }}", self.erasekey())
-        }
-    }
-    #[doc = "RAMCFG RAMx interrupt status register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram4isr(pub u32);
-    impl Ram4isr {
-        #[doc = "SEDC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sedc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SEDC."]
-        #[inline(always)]
-        pub const fn set_sedc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "DED."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ded(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DED."]
-        #[inline(always)]
-        pub const fn set_ded(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "SRAMBUSY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn srambusy(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMBUSY."]
-        #[inline(always)]
-        pub const fn set_srambusy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-    }
-    impl Default for Ram4isr {
-        #[inline(always)]
-        fn default() -> Ram4isr {
-            Ram4isr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram4isr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram4isr")
-                .field("sedc", &self.sedc())
-                .field("ded", &self.ded())
-                .field("srambusy", &self.srambusy())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram4isr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram4isr {{ sedc: {=bool:?}, ded: {=bool:?}, srambusy: {=bool:?} }}",
-                self.sedc(),
-                self.ded(),
-                self.srambusy()
-            )
-        }
-    }
-    #[doc = "RAMCFG SRAM x control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram5cr(pub u32);
-    impl Ram5cr {
-        #[doc = "ECCE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ecce(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECCE."]
-        #[inline(always)]
-        pub const fn set_ecce(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "ALE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ale(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ALE."]
-        #[inline(always)]
-        pub const fn set_ale(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "SRAMER."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sramer(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMER."]
-        #[inline(always)]
-        pub const fn set_sramer(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "WSC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wsc(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x07;
-            val as u8
-        }
-        #[doc = "WSC."]
-        #[inline(always)]
-        pub const fn set_wsc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
-        }
-    }
-    impl Default for Ram5cr {
-        #[inline(always)]
-        fn default() -> Ram5cr {
-            Ram5cr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram5cr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram5cr")
-                .field("ecce", &self.ecce())
-                .field("ale", &self.ale())
-                .field("sramer", &self.sramer())
-                .field("wsc", &self.wsc())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram5cr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram5cr {{ ecce: {=bool:?}, ale: {=bool:?}, sramer: {=bool:?}, wsc: {=u8:?} }}",
-                self.ecce(),
-                self.ale(),
-                self.sramer(),
-                self.wsc()
-            )
-        }
-    }
-    #[doc = "RAMCFG RAM x ECC double error address register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram5dear(pub u32);
-    impl Ram5dear {
-        #[doc = "EDEA."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn edea(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "EDEA."]
-        #[inline(always)]
-        pub const fn set_edea(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ram5dear {
-        #[inline(always)]
-        fn default() -> Ram5dear {
-            Ram5dear(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram5dear {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram5dear").field("edea", &self.edea()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram5dear {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram5dear {{ edea: {=u32:?} }}", self.edea())
-        }
-    }
-    #[doc = "RAMCFG RAM x interrupt clear register x."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram5icr(pub u32);
-    impl Ram5icr {
-        #[doc = "CSEDC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn csedc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "CSEDC."]
-        #[inline(always)]
-        pub const fn set_csedc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "CDED."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cded(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "CDED."]
-        #[inline(always)]
-        pub const fn set_cded(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-    }
-    impl Default for Ram5icr {
-        #[inline(always)]
-        fn default() -> Ram5icr {
-            Ram5icr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram5icr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram5icr")
-                .field("csedc", &self.csedc())
-                .field("cded", &self.cded())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram5icr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram5icr {{ csedc: {=bool:?}, cded: {=bool:?} }}",
-                self.csedc(),
-                self.cded()
-            )
-        }
-    }
-    #[doc = "RAMCFG SRAM x interrupt enable register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram5ier(pub u32);
-    impl Ram5ier {
-        #[doc = "SEIE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn seie(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SEIE."]
-        #[inline(always)]
-        pub const fn set_seie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "DEIE."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn deie(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DEIE."]
-        #[inline(always)]
-        pub const fn set_deie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "ECCNMI."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn eccnmi(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ECCNMI."]
-        #[inline(always)]
-        pub const fn set_eccnmi(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for Ram5ier {
-        #[inline(always)]
-        fn default() -> Ram5ier {
-            Ram5ier(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram5ier {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram5ier")
-                .field("seie", &self.seie())
-                .field("deie", &self.deie())
-                .field("eccnmi", &self.eccnmi())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram5ier {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram5ier {{ seie: {=bool:?}, deie: {=bool:?}, eccnmi: {=bool:?} }}",
-                self.seie(),
-                self.deie(),
-                self.eccnmi()
-            )
-        }
-    }
-    #[doc = "RAMCFG RAMx interrupt status register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram5isr(pub u32);
-    impl Ram5isr {
-        #[doc = "SEDC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sedc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SEDC."]
-        #[inline(always)]
-        pub const fn set_sedc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "DED."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ded(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "DED."]
-        #[inline(always)]
-        pub const fn set_ded(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "SRAMBUSY."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn srambusy(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAMBUSY."]
-        #[inline(always)]
-        pub const fn set_srambusy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-    }
-    impl Default for Ram5isr {
-        #[inline(always)]
-        fn default() -> Ram5isr {
-            Ram5isr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram5isr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram5isr")
-                .field("sedc", &self.sedc())
-                .field("ded", &self.ded())
-                .field("srambusy", &self.srambusy())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram5isr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ram5isr {{ sedc: {=bool:?}, ded: {=bool:?}, srambusy: {=bool:?} }}",
-                self.sedc(),
-                self.ded(),
-                self.srambusy()
-            )
-        }
-    }
-    #[doc = "RAMCFG RAM x ECC single error address register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ram5sear(pub u32);
-    impl Ram5sear {
-        #[doc = "ESEA."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn esea(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "ESEA."]
-        #[inline(always)]
-        pub const fn set_esea(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ram5sear {
-        #[inline(always)]
-        fn default() -> Ram5sear {
-            Ram5sear(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ram5sear {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ram5sear").field("esea", &self.esea()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ram5sear {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ram5sear {{ esea: {=u32:?} }}", self.esea())
         }
     }
 }

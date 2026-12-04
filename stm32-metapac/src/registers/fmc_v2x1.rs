@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pcr",
-                description: Some("PC Card/NAND Flash control register"),
+                description: Some("NAND Flash control register"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -588,7 +588,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pcr",
             extends: None,
-            description: Some("PC Card/NAND Flash control register"),
+            description: Some("NAND Flash control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1162,7 +1162,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "LoadModeRegister",
-                    description: Some("Load Mode Resgier"),
+                    description: Some("Load Mode Register"),
                     value: 4,
                 },
                 EnumVariant {
@@ -1374,7 +1374,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
+                    name: "Disable",
                     description: Some("SDCLK clock disabled"),
                     value: 0,
                 },

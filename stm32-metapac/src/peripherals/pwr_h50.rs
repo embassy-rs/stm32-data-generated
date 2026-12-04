@@ -26,7 +26,7 @@ impl Pwr {
     }
     #[doc = "PWR status register."]
     #[inline(always)]
-    pub const fn pmsr(self) -> crate::common::Reg<regs::Pmsr, crate::common::RW> {
+    pub const fn pmsr(self) -> crate::common::Reg<regs::Pmsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "PWR voltage scaling control register."]
@@ -36,7 +36,7 @@ impl Pwr {
     }
     #[doc = "PWR voltage scaling status register."]
     #[inline(always)]
-    pub const fn vossr(self) -> crate::common::Reg<regs::Vossr, crate::common::RW> {
+    pub const fn vossr(self) -> crate::common::Reg<regs::Vossr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "PWR Backup domain control register."]
@@ -66,17 +66,17 @@ impl Pwr {
     }
     #[doc = "PWR voltage monitor status register."]
     #[inline(always)]
-    pub const fn vmsr(self) -> crate::common::Reg<regs::Vmsr, crate::common::RW> {
+    pub const fn vmsr(self) -> crate::common::Reg<regs::Vmsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
     #[doc = "PWR wakeup status clear register."]
     #[inline(always)]
-    pub const fn wuscr(self) -> crate::common::Reg<regs::Wuscr, crate::common::RW> {
+    pub const fn wuscr(self) -> crate::common::Reg<regs::Wuscr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
     #[doc = "PWR wakeup status register."]
     #[inline(always)]
-    pub const fn wusr(self) -> crate::common::Reg<regs::Wusr, crate::common::RW> {
+    pub const fn wusr(self) -> crate::common::Reg<regs::Wusr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
     #[doc = "PWR wakeup configuration register."]
@@ -450,25 +450,25 @@ pub mod regs {
         #[doc = "AHB SRAM2 shut-off in Stop mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram2so(&self) -> super::vals::ShutOff {
+        pub const fn sram2so(&self) -> super::vals::Pds {
             let val = (self.0 >> 25usize) & 0x01;
-            super::vals::ShutOff::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "AHB SRAM2 shut-off in Stop mode."]
         #[inline(always)]
-        pub const fn set_sram2so(&mut self, val: super::vals::ShutOff) {
+        pub const fn set_sram2so(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
         #[doc = "AHB SRAM1 shut-off in Stop mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram1so(&self) -> super::vals::ShutOff {
+        pub const fn sram1so(&self) -> super::vals::Pds {
             let val = (self.0 >> 26usize) & 0x01;
-            super::vals::ShutOff::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
         #[doc = "AHB SRAM1 shut-off in Stop mode."]
         #[inline(always)]
-        pub const fn set_sram1so(&mut self, val: super::vals::ShutOff) {
+        pub const fn set_sram1so(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val.to_bits() as u32) & 0x01) << 26usize);
         }
     }
@@ -1206,6 +1206,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pds {
+        #[doc = "Content is retained."]
+        Retained = 0x0,
+        #[doc = "Content is lost."]
+        Lost = 0x01,
+    }
+    impl Pds {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pds {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pds {
+        #[inline(always)]
+        fn from(val: u8) -> Pds {
+            Pds::from_bits(val)
+        }
+    }
+    impl From<Pds> for u8 {
+        #[inline(always)]
+        fn from(val: Pds) -> u8 {
+            Pds::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pls {
         #[doc = "PVD level0 (VPVD0 ~ 1.95 V)"]
         Level0 = 0x0,
@@ -1221,8 +1253,8 @@ pub mod vals {
         Level5 = 0x05,
         #[doc = "PVD level6 (VPVD6 ~ 2.85 V)"]
         Level6 = 0x06,
-        #[doc = "PVD_IN pin"]
-        PvdInPin = 0x07,
+        #[doc = "External input analog voltage on PVD_IN pin (compared internally to VREFINT)."]
+        External = 0x07,
     }
     impl Pls {
         #[inline(always)]
@@ -1314,38 +1346,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum ShutOff {
-        #[doc = "Content is kept."]
-        Kept = 0x0,
-        #[doc = "Content is lost."]
-        Lost = 0x01,
-    }
-    impl ShutOff {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> ShutOff {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for ShutOff {
-        #[inline(always)]
-        fn from(val: u8) -> ShutOff {
-            ShutOff::from_bits(val)
-        }
-    }
-    impl From<ShutOff> for u8 {
-        #[inline(always)]
-        fn from(val: ShutOff) -> u8 {
-            ShutOff::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Svos {
         _RESERVED_0 = 0x0,
         #[doc = "SVOS5 scale 5"]
@@ -1414,9 +1414,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vos {
+        #[doc = "Scale 3 (lowest power, default)."]
         Scale3 = 0x0,
+        #[doc = "Scale 2."]
         Scale2 = 0x01,
+        #[doc = "Scale 1."]
         Scale1 = 0x02,
+        #[doc = "Scale 0 (highest frequency)."]
         Scale0 = 0x03,
     }
     impl Vos {
@@ -1478,8 +1482,11 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wuppupd {
-        NoPullUp = 0x0,
+        #[doc = "No pull-up or pull-down."]
+        NoPull = 0x0,
+        #[doc = "Pull-up."]
         PullUp = 0x01,
+        #[doc = "Pull-down."]
         PullDown = 0x02,
         _RESERVED_3 = 0x03,
     }

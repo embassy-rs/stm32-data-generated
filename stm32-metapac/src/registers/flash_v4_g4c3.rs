@@ -263,7 +263,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "run_pd",
-                    description: Some("Flash Power-down mode during Low-power run mode"),
+                    description: Some("Flash Power-down mode during Run or Low-power run mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -271,7 +271,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sleep_pd",
-                    description: Some("Flash Power-down mode during Low-power sleep mode"),
+                    description: Some("Flash Power-down mode during Sleep or Low-power sleep mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -447,7 +447,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bk_ecc",
-                    description: Some("ECC fail for Corrected ECC Error or Double ECC Error in info block"),
+                    description: Some("ECC fail bank (DBANK=1: 0 = bank 1, 1 = bank 2; DBANK=0: reserved)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -455,7 +455,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sysf_ecc",
-                    description: Some("ECC fail for Corrected ECC Error or Double ECC Error in info block"),
+                    description: Some("System flash ECC fail"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -471,7 +471,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eccc2",
-                    description: Some("ECC correction"),
+                    description: Some(
+                        "ECC correction on the upper double-word (64-bit MSB) of a 128-bit read, DBANK=0 only",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -479,7 +481,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eccd2",
-                    description: Some("ECC2 detection"),
+                    description: Some(
+                        "ECC detection on the upper double-word (64-bit MSB) of a 128-bit read, DBANK=0 only",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -523,11 +527,11 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -535,7 +539,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -543,14 +547,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_shdw",
-                    description: Some("nRST_SHDW"),
+                    description: Some("Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "idwg_sw",
+                    name: "iwdg_sw",
                     description: Some("Independent watchdog selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -607,7 +611,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sram_pe",
-                    description: Some("SRAM1 and CCM SRAM parity check enable"),
+                    description: Some(
+                        "SRAM1 and CCM SRAM parity check enable (0: parity check enabled, 1: parity check disabled)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -615,7 +621,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ccmsram_rst",
-                    description: Some("CCM SRAM Erase when system reset"),
+                    description: Some("CCM SRAM erase when system reset (0: erased, 1: not erased)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -639,7 +645,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nrst_mode",
-                    description: Some("NRST_MODE"),
+                    description: Some("NRST pin mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 2,
                     array: None,
@@ -729,7 +735,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "sec_size1",
-                    description: Some("SEC_SIZE1"),
+                    description: Some("Number of pages in the bank 1 securable area"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -752,7 +758,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "sec_size2",
-                description: Some("SEC_SIZE2"),
+                description: Some("Number of pages in the bank 2 securable area"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -871,7 +877,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "wrp1a_strt",
-                    description: Some("Bank 1 WRP first area start offset"),
+                    description: Some("Bank 1 WRP first area A start offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -895,7 +901,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "wrp1b_strt",
-                    description: Some("Bank 1 WRP second area B end offset"),
+                    description: Some("Bank 1 WRP second area B start offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
                     array: None,
@@ -903,7 +909,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrp1b_end",
-                    description: Some("Bank 1 WRP second area B start offset"),
+                    description: Some("Bank 1 WRP second area B end offset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
@@ -961,6 +967,38 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("BOR level 0 (reset level threshold around 1.7 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (reset level threshold around 2.0 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (reset level threshold around 2.2 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (reset level threshold around 2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("BOR level 4 (reset level threshold around 2.8 V)"),
+                    value: 4,
+                },
+            ],
+        },
         Enum {
             name: "Latency",
             description: None,

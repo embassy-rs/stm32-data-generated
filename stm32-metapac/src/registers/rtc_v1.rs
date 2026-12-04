@@ -259,7 +259,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rtoff"),
+                    enumm: None,
                 },
             ],
         },
@@ -312,7 +312,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "prll",
-                description: Some("Prescaler divider register low"),
+                description: Some("RTC prescaler reload value low"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -320,21 +320,5 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[Enum {
-        name: "Rtoff",
-        description: None,
-        bit_size: 1,
-        variants: &[
-            EnumVariant {
-                name: "Ongoing",
-                description: Some("Last write operation on RTC registers is still ongoing"),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Terminated",
-                description: Some("Last write operation on RTC registers terminated"),
-                value: 1,
-            },
-        ],
-    }],
+    enums: &[],
 };

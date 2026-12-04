@@ -425,7 +425,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40007400,
         registers: Some(PeripheralRegisters {
             kind: "dac",
-            version: "v2",
+            version: "v2_f334",
             block: "DAC",
             ir: &dac::REGISTERS,
         }),
@@ -434,11 +434,11 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Clock("PCLK1"),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
-                field: "DACEN",
+                field: "DAC1EN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "APB1RSTR",
-                field: "DACRST",
+                field: "DAC1RST",
             }),
             stop_enable: None,
             autonomous_enable: None,
@@ -530,7 +530,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40009800,
         registers: Some(PeripheralRegisters {
             kind: "dac",
-            version: "v2",
+            version: "v2_f334",
             block: "DAC",
             ir: &dac::REGISTERS,
         }),
@@ -618,31 +618,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "DBGMCU",
             ir: &dbgmcu::REGISTERS,
         }),
-        rcc: Some(PeripheralRcc {
-            bus_clock: "PCLK2",
-            kernel_clock: Clock("PCLK2"),
-            enable: Some(PeripheralRccRegister {
-                register: "APB2ENR",
-                field: "DBGMCUEN",
-            }),
-            reset: Some(PeripheralRccRegister {
-                register: "APB2RSTR",
-                field: "DBGMCURST",
-            }),
-            stop_enable: None,
-            autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: false,
-                    stop1: false,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: false,
-                wake_capable: false,
-                wake_exti: None,
-            },
-        }),
+        rcc: None,
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -2262,12 +2238,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("CFGR3"),
-                field: Some("TIM2SW"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PCLK1_TIM"),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
                 field: "TIM2EN",
@@ -2768,7 +2739,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40024000,
         registers: Some(PeripheralRegisters {
             kind: "tsc",
-            version: "v1",
+            version: "v3",
             block: "TSC",
             ir: &tsc::REGISTERS,
         }),
@@ -3072,12 +3043,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("CFGR3"),
-                field: Some("USART2SW"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PCLK1"),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
                 field: "USART2EN",
@@ -3516,7 +3482,7 @@ pub mod can;
 pub mod comp;
 #[path = "../registers/crc_v3.rs"]
 pub mod crc;
-#[path = "../registers/dac_v2.rs"]
+#[path = "../registers/dac_v2_f334.rs"]
 pub mod dac;
 #[path = "../registers/dbgmcu_f3.rs"]
 pub mod dbgmcu;
@@ -3544,7 +3510,7 @@ pub mod spi;
 pub mod syscfg;
 #[path = "../registers/timer_v1.rs"]
 pub mod timer;
-#[path = "../registers/tsc_v1.rs"]
+#[path = "../registers/tsc_v3.rs"]
 pub mod tsc;
 #[path = "../registers/tscal_v1.rs"]
 pub mod tscal;

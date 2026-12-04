@@ -43,6 +43,7 @@
         "name": "CICR",
         "description": "RCC clock source interrupt clear register",
         "byte_offset": 88,
+        "access": "Write",
         "fieldset": "CICR"
       },
       {
@@ -225,7 +226,7 @@
         "bit_size": 1
       },
       {
-        "name": "FLITFEN",
+        "name": "FLASHEN",
         "description": "Flash interface clock enable",
         "bit_offset": 8,
         "bit_size": 1
@@ -302,7 +303,7 @@
         "bit_size": 1
       },
       {
-        "name": "FLITFLPEN",
+        "name": "FLASHLPEN",
         "description": "Flash interface clock enable during Sleep mode",
         "bit_offset": 8,
         "bit_size": 1
@@ -462,7 +463,7 @@
         "bit_size": 1
       },
       {
-        "name": "ADCEN",
+        "name": "ADC12EN",
         "description": "ADC1 and ADC2 clock enable",
         "bit_offset": 10,
         "bit_size": 1
@@ -569,7 +570,7 @@
         "bit_size": 1
       },
       {
-        "name": "ADCLPEN",
+        "name": "ADC12LPEN",
         "description": "ADC1 and ADC2 clock enable during Sleep mode",
         "bit_offset": 10,
         "bit_size": 1
@@ -676,7 +677,7 @@
         "bit_size": 1
       },
       {
-        "name": "ADCRST",
+        "name": "ADC12RST",
         "description": "ADC1 and ADC2 reset",
         "bit_offset": 10,
         "bit_size": 1
@@ -1365,7 +1366,7 @@
     "description": "RCC APB3 peripheral clock register",
     "fields": [
       {
-        "name": "SBSEN",
+        "name": "SYSCFGEN",
         "description": "SBS clock enable",
         "bit_offset": 1,
         "bit_size": 1
@@ -1394,7 +1395,7 @@
     "description": "RCC APB3 sleep clock register",
     "fields": [
       {
-        "name": "SBSLPEN",
+        "name": "SYSCFGLPEN",
         "description": "SBS clock enable during Sleep mode",
         "bit_offset": 1,
         "bit_size": 1
@@ -1423,7 +1424,7 @@
     "description": "RCC APB3 peripheral reset register",
     "fields": [
       {
-        "name": "SBSRST",
+        "name": "SYSCFGRST",
         "description": "SBS reset",
         "bit_offset": 1,
         "bit_size": 1
@@ -1450,7 +1451,7 @@
         "description": "USART1 kernel clock source selection",
         "bit_offset": 0,
         "bit_size": 2,
-        "enum": "USARTSEL"
+        "enum": "USART1SEL"
       },
       {
         "name": "USART2SEL",
@@ -1461,7 +1462,7 @@
       },
       {
         "name": "USART3SEL",
-        "description": "UART3 kernel clock source selection",
+        "description": "USART3 kernel clock source selection",
         "bit_offset": 4,
         "bit_size": 2,
         "enum": "USARTSEL"
@@ -1471,14 +1472,14 @@
         "description": "UART4 kernel clock source selection",
         "bit_offset": 6,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "UART5SEL",
         "description": "UART5 kernel clock source selection",
         "bit_offset": 8,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "USART6SEL",
@@ -1492,7 +1493,7 @@
         "description": "UART7 kernel clock source selection",
         "bit_offset": 12,
         "bit_size": 2,
-        "enum": "UARTSEL"
+        "enum": "USARTSEL"
       },
       {
         "name": "LPUART1SEL",
@@ -1506,21 +1507,21 @@
         "description": "SPI1 kernel clock source selection",
         "bit_offset": 16,
         "bit_size": 2,
-        "enum": "SPISEL"
+        "enum": "SPI1SEL"
       },
       {
         "name": "SPI2SEL",
         "description": "SPI2 kernel clock source selection",
         "bit_offset": 18,
         "bit_size": 2,
-        "enum": "SPISEL"
+        "enum": "SPI23SEL"
       },
       {
         "name": "SPI3SEL",
         "description": "SPI3 kernel clock source selection",
         "bit_offset": 20,
         "bit_size": 2,
-        "enum": "SPISEL"
+        "enum": "SPI23SEL"
       },
       {
         "name": "FDCANSEL",
@@ -1539,21 +1540,21 @@
         "description": "I2C1 kernel clock source selection",
         "bit_offset": 0,
         "bit_size": 2,
-        "enum": "ICSEL"
+        "enum": "I2CSEL"
       },
       {
         "name": "I2C2SEL",
         "description": "I2C2 kernel clock source selection",
         "bit_offset": 2,
         "bit_size": 2,
-        "enum": "ICSEL"
+        "enum": "I2CSEL"
       },
       {
         "name": "I3C1SEL",
         "description": "I3C1 kernel clock source selection",
         "bit_offset": 6,
         "bit_size": 2,
-        "enum": "ICSEL"
+        "enum": "I2CSEL"
       },
       {
         "name": "ADCDACSEL",
@@ -1588,14 +1589,14 @@
         "description": "CK48 clock source selection",
         "bit_offset": 24,
         "bit_size": 2,
-        "enum": "CLKSEL"
+        "enum": "CLK48SEL"
       },
       {
-        "name": "SYSTICLKSEL",
+        "name": "SYSTICKSEL",
         "description": "SYSTICK clock source selection",
         "bit_offset": 30,
         "bit_size": 2,
-        "enum": "SYSTICLKSEL"
+        "enum": "SYSTICKSEL"
       }
     ]
   },
@@ -1688,7 +1689,7 @@
         "description": "Microcontroller clock output 1",
         "bit_offset": 22,
         "bit_size": 3,
-        "enum": "MCOSEL"
+        "enum": "MCO1SEL"
       },
       {
         "name": "MCO2PRE",
@@ -1702,7 +1703,7 @@
         "description": "Microcontroller clock output 2",
         "bit_offset": 29,
         "bit_size": 3,
-        "enum": "MCOSEL"
+        "enum": "MCO2SEL"
       }
     ]
   },
@@ -1966,6 +1967,12 @@
         "name": "HSECSSF",
         "description": "HSE clock security system interrupt flag",
         "bit_offset": 10,
+        "bit_size": 1
+      },
+      {
+        "name": "LSECSSF",
+        "description": "LSE clock security system interrupt flag Reset by software by writing LSECSSC bit. Set by hardware in case of LSE clock failure.",
+        "bit_offset": 11,
         "bit_size": 1
       }
     ]
@@ -2336,7 +2343,7 @@
       },
       {
         "name": "PSI",
-        "description": "psi_ck selected as kernel clock (default after reset)",
+        "description": "psis_ck selected as kernel clock (default after reset)",
         "value": 1
       },
       {
@@ -2351,7 +2358,7 @@
       }
     ]
   },
-  "enum/CLKSEL": {
+  "enum/CLK48SEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -2411,7 +2418,7 @@
     "variants": [
       {
         "name": "PSI",
-        "description": "psi_ck selected as kernel clock",
+        "description": "psis_ck selected as kernel clock",
         "value": 1
       },
       {
@@ -2436,7 +2443,7 @@
       },
       {
         "name": "PSI",
-        "description": "psi_ck selected as kernel clock",
+        "description": "psis_ck selected as kernel clock",
         "value": 2
       },
       {
@@ -2556,7 +2563,7 @@
       },
       {
         "name": "PSI",
-        "description": "psi_ck selected as kernel clock",
+        "description": "psis_ck selected as kernel clock",
         "value": 1
       },
       {
@@ -2716,7 +2723,7 @@
       }
     ]
   },
-  "enum/ICSEL": {
+  "enum/I2CSEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -2841,11 +2848,101 @@
       }
     ]
   },
+  "enum/MCO1SEL": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "SYS",
+        "description": "System clock selected (sys_ck) (default after reset)",
+        "value": 0
+      },
+      {
+        "name": "HSE",
+        "description": "HSE clock selected (hse_ck)",
+        "value": 1
+      },
+      {
+        "name": "LSE",
+        "description": "LSE clock selected (lse_ck)",
+        "value": 2
+      },
+      {
+        "name": "LSI",
+        "description": "LSI clock selected (lsi_ck)",
+        "value": 3
+      },
+      {
+        "name": "PSIK",
+        "description": "PSIK clock selected (psik_ck)",
+        "value": 4
+      },
+      {
+        "name": "HSIK",
+        "description": "HSIK clock selected (hsik_ck)",
+        "value": 5
+      },
+      {
+        "name": "PSI",
+        "description": "PSIS clock selected (psis_ck)",
+        "value": 6
+      },
+      {
+        "name": "HSI",
+        "description": "HSIS clock selected (hsis_ck)",
+        "value": 7
+      }
+    ]
+  },
+  "enum/MCO2SEL": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "SYS",
+        "description": "System clock selected (sys_ck) (default after reset)",
+        "value": 0
+      },
+      {
+        "name": "HSE",
+        "description": "HSE clock selected (hse_ck)",
+        "value": 1
+      },
+      {
+        "name": "LSE",
+        "description": "LSE clock selected (lse_ck)",
+        "value": 2
+      },
+      {
+        "name": "LSI",
+        "description": "LSI clock selected (lsi_ck)",
+        "value": 3
+      },
+      {
+        "name": "PSIK",
+        "description": "PSIK clock selected (psik_ck)",
+        "value": 4
+      },
+      {
+        "name": "HSIK",
+        "description": "HSIK clock selected (hsik_ck)",
+        "value": 5
+      },
+      {
+        "name": "PSIDIV3",
+        "description": "PSIDIV3 clock selected (psidiv3_ck)",
+        "value": 6
+      },
+      {
+        "name": "HSIDIV3",
+        "description": "HSIDIV3 clock selected (hsidiv3_ck)",
+        "value": 7
+      }
+    ]
+  },
   "enum/MCOPRE": {
     "bit_size": 4,
     "variants": [
       {
-        "name": "Disabled",
+        "name": "DISABLE",
         "description": "Prescaler disabled (default after reset)",
         "value": 0
       },
@@ -2923,51 +3020,6 @@
         "name": "Div15",
         "description": "Division by 15",
         "value": 15
-      }
-    ]
-  },
-  "enum/MCOSEL": {
-    "bit_size": 3,
-    "variants": [
-      {
-        "name": "SYS",
-        "description": "System clock selected (sys_ck) (default after reset)",
-        "value": 0
-      },
-      {
-        "name": "HSE",
-        "description": "HSE clock selected (hse_ck)",
-        "value": 1
-      },
-      {
-        "name": "LSE",
-        "description": "LSE clock selected (lse_ck)",
-        "value": 2
-      },
-      {
-        "name": "LSI",
-        "description": "LSI clock selected (lsi_ck)",
-        "value": 3
-      },
-      {
-        "name": "PSIK",
-        "description": "PSIK clock selected (psik_ck)",
-        "value": 4
-      },
-      {
-        "name": "HSIK",
-        "description": "HSIK clock selected (hsik_ck)",
-        "value": 5
-      },
-      {
-        "name": "PSI",
-        "description": "PSI clock selected (psi_ck)",
-        "value": 6
-      },
-      {
-        "name": "HSI",
-        "description": "HSI clock selected (hsi_ck)",
-        "value": 7
       }
     ]
   },
@@ -3160,7 +3212,7 @@
         "value": 1
       },
       {
-        "name": "HSI",
+        "name": "HSI_DIV_18",
         "description": "HSI clock divided by 18 used as reference for PSI",
         "value": 2
       }
@@ -3191,12 +3243,37 @@
       }
     ]
   },
-  "enum/SPISEL": {
+  "enum/SPI1SEL": {
     "bit_size": 2,
     "variants": [
       {
         "name": "PCLK2",
         "description": "rcc_pclk2 selected as kernel clock (default after reset)",
+        "value": 0
+      },
+      {
+        "name": "PSIK",
+        "description": "psik_ck selected as kernel clock",
+        "value": 1
+      },
+      {
+        "name": "HSIK",
+        "description": "hsik_ck selected as kernel clock",
+        "value": 2
+      },
+      {
+        "name": "AUDIOCLK",
+        "description": "AUDIOCLK selected as kernel clock",
+        "value": 3
+      }
+    ]
+  },
+  "enum/SPI23SEL": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "PCLK1",
+        "description": "rcc_pclk1 selected as kernel clock (default after reset)",
         "value": 0
       },
       {
@@ -3241,7 +3318,7 @@
       },
       {
         "name": "HSI",
-        "description": "HSI selected as system clock (hsi_ck)",
+        "description": "HSI selected as system clock (hsis_ck)",
         "value": 1
       },
       {
@@ -3251,12 +3328,12 @@
       },
       {
         "name": "PSI",
-        "description": "PSI selected as system clock (psi_ck)",
+        "description": "PSI selected as system clock (psis_ck)",
         "value": 3
       }
     ]
   },
-  "enum/SYSTICLKSEL": {
+  "enum/SYSTICKSEL": {
     "bit_size": 2,
     "variants": [
       {
@@ -3276,12 +3353,12 @@
       }
     ]
   },
-  "enum/UARTSEL": {
+  "enum/USART1SEL": {
     "bit_size": 2,
     "variants": [
       {
-        "name": "PCLK1",
-        "description": "rcc_pclk1 selected as kernel clock (default after reset)",
+        "name": "PCLK2",
+        "description": "rcc_pclk2 selected as kernel clock (default after reset)",
         "value": 0
       },
       {
@@ -3305,8 +3382,8 @@
     "bit_size": 2,
     "variants": [
       {
-        "name": "PCLK2",
-        "description": "rcc_pclk2 selected as kernel clock (default after reset)",
+        "name": "PCLK1",
+        "description": "rcc_pclk1 selected as kernel clock (default after reset)",
         "value": 0
       },
       {

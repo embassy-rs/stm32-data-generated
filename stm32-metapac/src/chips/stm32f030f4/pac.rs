@@ -174,7 +174,7 @@ pub mod i2c;
 pub mod iwdg;
 #[path = "../../peripherals/pwr_f0x0.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_f0v1.rs"]
+#[path = "../../peripherals/rcc_f0v2.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rtc_v2_f0_x0_nowut.rs"]
 pub mod rtc;

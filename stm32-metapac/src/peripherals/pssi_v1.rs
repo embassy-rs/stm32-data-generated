@@ -26,12 +26,12 @@ impl Pssi {
     }
     #[doc = "PSSI status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "PSSI raw interrupt status register."]
     #[inline(always)]
-    pub const fn ris(self) -> crate::common::Reg<regs::Ris, crate::common::RW> {
+    pub const fn ris(self) -> crate::common::Reg<regs::Ris, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "PSSI interrupt enable register."]
@@ -41,12 +41,12 @@ impl Pssi {
     }
     #[doc = "PSSI masked interrupt status register."]
     #[inline(always)]
-    pub const fn mis(self) -> crate::common::Reg<regs::Mis, crate::common::RW> {
+    pub const fn mis(self) -> crate::common::Reg<regs::Mis, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "PSSI interrupt clear register."]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "PSSI data register."]
@@ -201,7 +201,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dr(pub u32);
     impl Dr {
-        #[doc = "Data byte 0."]
+        #[doc = "Data byte n."]
         #[must_use]
         #[inline(always)]
         pub const fn byte(&self, n: usize) -> u8 {
@@ -210,7 +210,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "Data byte 0."]
+        #[doc = "Data byte n."]
         #[inline(always)]
         pub const fn set_byte(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);

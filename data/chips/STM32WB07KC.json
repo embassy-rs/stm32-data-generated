@@ -264,7 +264,7 @@
           "address": 1090543616,
           "registers": {
             "kind": "adc",
-            "version": "wb0",
+            "version": "wb07",
             "block": "ADC"
           },
           "pins": [
@@ -504,7 +504,7 @@
           "address": 1090519040,
           "registers": {
             "kind": "i2c",
-            "version": "v1",
+            "version": "v2",
             "block": "I2C"
           },
           "rcc": {
@@ -564,7 +564,7 @@
           "address": 1090523136,
           "registers": {
             "kind": "i2c",
-            "version": "v1",
+            "version": "v2",
             "block": "I2C"
           },
           "rcc": {
@@ -619,6 +619,18 @@
             "kind": "iwdg",
             "version": "v2",
             "block": "IWDG"
+          },
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "WDGEN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "WDGRST"
+            }
           }
         },
         {
@@ -708,7 +720,7 @@
           "address": 1211105280,
           "registers": {
             "kind": "pka",
-            "version": "v1c",
+            "version": "wb07",
             "block": "PKA"
           },
           "rcc": {
@@ -735,7 +747,7 @@
           "address": 1213202432,
           "registers": {
             "kind": "pwr",
-            "version": "wb0",
+            "version": "wb07",
             "block": "PWR"
           },
           "pins": [
@@ -877,7 +889,7 @@
           "address": 1212153856,
           "registers": {
             "kind": "rcc",
-            "version": "wb0",
+            "version": "wb07",
             "block": "RCC"
           },
           "pins": [
@@ -922,7 +934,7 @@
           "address": 1214251008,
           "registers": {
             "kind": "rng",
-            "version": "v1",
+            "version": "wb0",
             "block": "RNG"
           },
           "rcc": {
@@ -1021,7 +1033,7 @@
           "address": 1090527232,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -1102,7 +1114,7 @@
           "address": 1090531328,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -1188,7 +1200,7 @@
           "address": 1090547712,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {

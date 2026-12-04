@@ -976,7 +976,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -1227,7 +1227,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -1469,7 +1469,7 @@
             },
             "stop_enable": {
               "register": "AHB2SMENR",
-              "field": "ADCFSSMEN"
+              "field": "ADCSMEN"
             }
           },
           "pins": [
@@ -1929,19 +1929,19 @@
             "bus_clock": "PCLK2",
             "kernel_clock": {
               "register": "CCIPR",
-              "field": "DFSDMSEL"
+              "field": "DFSDM1SEL"
             },
             "enable": {
               "register": "APB2ENR",
-              "field": "DFSDMEN"
+              "field": "DFSDM1EN"
             },
             "reset": {
               "register": "APB2RSTR",
-              "field": "DFSDMRST"
+              "field": "DFSDM1RST"
             },
             "stop_enable": {
               "register": "APB2SMENR",
-              "field": "DFSDMSMEN"
+              "field": "DFSDM1SMEN"
             }
           },
           "pins": [
@@ -4124,15 +4124,15 @@
             },
             "enable": {
               "register": "APB2ENR",
-              "field": "SDMMCEN"
+              "field": "SDMMC1EN"
             },
             "reset": {
               "register": "APB2RSTR",
-              "field": "SDMMCRST"
+              "field": "SDMMC1RST"
             },
             "stop_enable": {
               "register": "APB2SMENR",
-              "field": "SDMMCSMEN"
+              "field": "SDMMC1SMEN"
             }
           },
           "pins": [
@@ -4432,7 +4432,7 @@
             },
             "stop_enable": {
               "register": "APB1SMENR1",
-              "field": "SP3SMEN"
+              "field": "SPI3SMEN"
             }
           },
           "pins": [

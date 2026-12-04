@@ -19,19 +19,19 @@ impl Vrefbuf {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "VREFBUF Control and Status Register."]
+    #[doc = "VREFBUF control and status register."]
     #[inline(always)]
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "VREFBUF Calibration Control Register."]
+    #[doc = "VREFBUF calibration control register."]
     #[inline(always)]
     pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "VREFBUF Calibration Control Register."]
+    #[doc = "VREFBUF calibration control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -67,31 +67,31 @@ pub mod regs {
             defmt::write!(f, "Ccr {{ trim: {=u8:?} }}", self.trim())
         }
     }
-    #[doc = "VREFBUF Control and Status Register."]
+    #[doc = "VREFBUF control and status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Csr(pub u32);
     impl Csr {
-        #[doc = "Enable Voltage Reference."]
+        #[doc = "Voltage reference buffer mode enable."]
         #[must_use]
         #[inline(always)]
         pub const fn envr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Enable Voltage Reference."]
+        #[doc = "Voltage reference buffer mode enable."]
         #[inline(always)]
         pub const fn set_envr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "High impedence mode for the VREFBUF."]
+        #[doc = "High impedance mode."]
         #[must_use]
         #[inline(always)]
         pub const fn hiz(&self) -> super::vals::Hiz {
             let val = (self.0 >> 1usize) & 0x01;
             super::vals::Hiz::from_bits(val as u8)
         }
-        #[doc = "High impedence mode for the VREFBUF."]
+        #[doc = "High impedance mode."]
         #[inline(always)]
         pub const fn set_hiz(&mut self, val: super::vals::Hiz) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);

@@ -12,6 +12,7 @@
         "name": "PMSR",
         "description": "PWR status register.",
         "byte_offset": 4,
+        "access": "Read",
         "fieldset": "PMSR"
       },
       {
@@ -24,6 +25,7 @@
         "name": "VOSSR",
         "description": "PWR voltage scaling status register.",
         "byte_offset": 20,
+        "access": "Read",
         "fieldset": "VOSSR"
       },
       {
@@ -72,18 +74,21 @@
         "name": "VMSR",
         "description": "PWR voltage monitor status register.",
         "byte_offset": 60,
+        "access": "Read",
         "fieldset": "VMSR"
       },
       {
         "name": "WUSCR",
         "description": "PWR wakeup status clear register.",
         "byte_offset": 64,
+        "access": "Write",
         "fieldset": "WUSCR"
       },
       {
         "name": "WUSR",
         "description": "PWR wakeup status register.",
         "byte_offset": 68,
+        "access": "Read",
         "fieldset": "WUSR"
       },
       {
@@ -253,70 +258,70 @@
         "description": "ETHERNET RAM shut-off in Stop mode.",
         "bit_offset": 16,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
         "name": "LTDCSO",
         "description": "LTDC FIFO RAM shut-off in Stop mode.",
         "bit_offset": 17,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
         "name": "SRAM5SO",
         "description": "AHB SRAM5 shut-off in Stop mode.",
         "bit_offset": 24,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
         "name": "SRAM4SO",
         "description": "AHB SRAM4 shut-off in Stop mode.",
         "bit_offset": 25,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
         "name": "SRAM3SO",
         "description": "AHB SRAM3 shut-off in Stop mode.",
         "bit_offset": 26,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
-        "name": "SRAM2_16SOL",
+        "name": "SRAM2_16LSO",
         "description": "AHB SRAM2 16-Kbyte Low shut-off in Stop mode.",
         "bit_offset": 27,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
-        "name": "SRAM2_16SOH",
+        "name": "SRAM2_16HSO",
         "description": "AHB SRAM2 16-Kbyte High shut-off in Stop mode.",
         "bit_offset": 28,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
-        "name": "SRAM2_48SOL",
+        "name": "SRAM2_48LSO",
         "description": "AHB SRAM2 48-Kbyte Low shut-off in Stop mode.",
         "bit_offset": 29,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
-        "name": "SRAM2_48SOH",
+        "name": "SRAM2_48HSO",
         "description": "AHB SRAM2 48-Kbyte High shut-off in Stop mode.",
         "bit_offset": 30,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       },
       {
         "name": "SRAM1SO",
         "description": "AHB SRAM1 shut-off in Stop mode.",
         "bit_offset": 31,
         "bit_size": 1,
-        "enum": "ShutOff"
+        "enum": "PDS"
       }
     ]
   },
@@ -665,6 +670,21 @@
       }
     ]
   },
+  "enum/PDS": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "Retained",
+        "description": "Content is retained.",
+        "value": 0
+      },
+      {
+        "name": "Lost",
+        "description": "Content is lost.",
+        "value": 1
+      }
+    ]
+  },
   "enum/PLS": {
     "bit_size": 3,
     "variants": [
@@ -704,8 +724,8 @@
         "value": 6
       },
       {
-        "name": "PVDInPin",
-        "description": "PVD_IN pin",
+        "name": "External",
+        "description": "External input analog voltage on PVD_IN pin (compared internally to VREFINT).",
         "value": 7
       }
     ]
@@ -760,21 +780,6 @@
       }
     ]
   },
-  "enum/ShutOff": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Kept",
-        "description": "Content is kept.",
-        "value": 0
-      },
-      {
-        "name": "Lost",
-        "description": "Content is lost.",
-        "value": 1
-      }
-    ]
-  },
   "enum/VBRS": {
     "bit_size": 1,
     "variants": [
@@ -795,18 +800,22 @@
     "variants": [
       {
         "name": "Scale3",
+        "description": "Scale 3 (lowest power, default).",
         "value": 0
       },
       {
         "name": "Scale2",
+        "description": "Scale 2.",
         "value": 1
       },
       {
         "name": "Scale1",
+        "description": "Scale 1.",
         "value": 2
       },
       {
         "name": "Scale0",
+        "description": "Scale 0 (highest frequency).",
         "value": 3
       }
     ]
@@ -830,15 +839,18 @@
     "bit_size": 2,
     "variants": [
       {
-        "name": "NoPullUp",
+        "name": "NoPull",
+        "description": "No pull-up or pull-down.",
         "value": 0
       },
       {
         "name": "PullUp",
+        "description": "Pull-up.",
         "value": 1
       },
       {
         "name": "PullDown",
+        "description": "Pull-down.",
         "value": 2
       }
     ]

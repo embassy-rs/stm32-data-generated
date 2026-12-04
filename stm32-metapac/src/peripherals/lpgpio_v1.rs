@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "LPGPIO1."]
+#[doc = "Low-power general-purpose I/Os"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Lpgpio {
     ptr: *mut u8,
@@ -19,229 +19,53 @@ impl Lpgpio {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "LPGPIO port mode register."]
+    #[doc = "LPGPIO port mode register"]
     #[inline(always)]
     pub const fn moder(self) -> crate::common::Reg<regs::Moder, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "LPGPIO port input data register."]
+    #[doc = "LPGPIO port input data register"]
     #[inline(always)]
     pub const fn idr(self) -> crate::common::Reg<regs::Idr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "LPGPIO port output data register."]
+    #[doc = "LPGPIO port output data register"]
     #[inline(always)]
     pub const fn odr(self) -> crate::common::Reg<regs::Odr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "LPGPIO port bit set/reset register."]
+    #[doc = "LPGPIO port bit set/reset register"]
     #[inline(always)]
     pub const fn bsrr(self) -> crate::common::Reg<regs::Bsrr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "LPGPIO port bit reset register."]
+    #[doc = "LPGPIO port bit reset register"]
     #[inline(always)]
     pub const fn brr(self) -> crate::common::Reg<regs::Brr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "LPGPIO port bit reset register."]
+    #[doc = "LPGPIO port bit reset register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Brr(pub u32);
     impl Brr {
-        #[doc = "BR0."]
+        #[doc = "Reset I/O pin y (resets ODy)"]
         #[must_use]
         #[inline(always)]
-        pub const fn br0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn br(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "BR0."]
+        #[doc = "Reset I/O pin y (resets ODy)"]
         #[inline(always)]
-        pub const fn set_br0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "BR1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR1."]
-        #[inline(always)]
-        pub const fn set_br1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "BR2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR2."]
-        #[inline(always)]
-        pub const fn set_br2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "BR3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR3."]
-        #[inline(always)]
-        pub const fn set_br3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "BR4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR4."]
-        #[inline(always)]
-        pub const fn set_br4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "BR5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR5."]
-        #[inline(always)]
-        pub const fn set_br5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "BR6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR6."]
-        #[inline(always)]
-        pub const fn set_br6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "BR7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR7."]
-        #[inline(always)]
-        pub const fn set_br7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "BR8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR8."]
-        #[inline(always)]
-        pub const fn set_br8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "BR9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR9."]
-        #[inline(always)]
-        pub const fn set_br9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "BR10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR10."]
-        #[inline(always)]
-        pub const fn set_br10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "BR11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR11."]
-        #[inline(always)]
-        pub const fn set_br11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "BR12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR12."]
-        #[inline(always)]
-        pub const fn set_br12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "BR13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR13."]
-        #[inline(always)]
-        pub const fn set_br13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "BR14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR14."]
-        #[inline(always)]
-        pub const fn set_br14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "BR15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR15."]
-        #[inline(always)]
-        pub const fn set_br15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_br(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Brr {
@@ -254,22 +78,22 @@ pub mod regs {
     impl core::fmt::Debug for Brr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Brr")
-                .field("br0", &self.br0())
-                .field("br1", &self.br1())
-                .field("br2", &self.br2())
-                .field("br3", &self.br3())
-                .field("br4", &self.br4())
-                .field("br5", &self.br5())
-                .field("br6", &self.br6())
-                .field("br7", &self.br7())
-                .field("br8", &self.br8())
-                .field("br9", &self.br9())
-                .field("br10", &self.br10())
-                .field("br11", &self.br11())
-                .field("br12", &self.br12())
-                .field("br13", &self.br13())
-                .field("br14", &self.br14())
-                .field("br15", &self.br15())
+                .field("br[0]", &self.br(0usize))
+                .field("br[1]", &self.br(1usize))
+                .field("br[2]", &self.br(2usize))
+                .field("br[3]", &self.br(3usize))
+                .field("br[4]", &self.br(4usize))
+                .field("br[5]", &self.br(5usize))
+                .field("br[6]", &self.br(6usize))
+                .field("br[7]", &self.br(7usize))
+                .field("br[8]", &self.br(8usize))
+                .field("br[9]", &self.br(9usize))
+                .field("br[10]", &self.br(10usize))
+                .field("br[11]", &self.br(11usize))
+                .field("br[12]", &self.br(12usize))
+                .field("br[13]", &self.br(13usize))
+                .field("br[14]", &self.br(14usize))
+                .field("br[15]", &self.br(15usize))
                 .finish()
         }
     }
@@ -278,414 +102,62 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Brr {{ br0: {=bool:?}, br1: {=bool:?}, br2: {=bool:?}, br3: {=bool:?}, br4: {=bool:?}, br5: {=bool:?}, br6: {=bool:?}, br7: {=bool:?}, br8: {=bool:?}, br9: {=bool:?}, br10: {=bool:?}, br11: {=bool:?}, br12: {=bool:?}, br13: {=bool:?}, br14: {=bool:?}, br15: {=bool:?} }}",
-                self.br0(),
-                self.br1(),
-                self.br2(),
-                self.br3(),
-                self.br4(),
-                self.br5(),
-                self.br6(),
-                self.br7(),
-                self.br8(),
-                self.br9(),
-                self.br10(),
-                self.br11(),
-                self.br12(),
-                self.br13(),
-                self.br14(),
-                self.br15()
+                "Brr {{ br[0]: {=bool:?}, br[1]: {=bool:?}, br[2]: {=bool:?}, br[3]: {=bool:?}, br[4]: {=bool:?}, br[5]: {=bool:?}, br[6]: {=bool:?}, br[7]: {=bool:?}, br[8]: {=bool:?}, br[9]: {=bool:?}, br[10]: {=bool:?}, br[11]: {=bool:?}, br[12]: {=bool:?}, br[13]: {=bool:?}, br[14]: {=bool:?}, br[15]: {=bool:?} }}",
+                self.br(0usize),
+                self.br(1usize),
+                self.br(2usize),
+                self.br(3usize),
+                self.br(4usize),
+                self.br(5usize),
+                self.br(6usize),
+                self.br(7usize),
+                self.br(8usize),
+                self.br(9usize),
+                self.br(10usize),
+                self.br(11usize),
+                self.br(12usize),
+                self.br(13usize),
+                self.br(14usize),
+                self.br(15usize)
             )
         }
     }
-    #[doc = "LPGPIO port bit set/reset register."]
+    #[doc = "LPGPIO port bit set/reset register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bsrr(pub u32);
     impl Bsrr {
-        #[doc = "BS0."]
+        #[doc = "Set I/O pin y (sets ODy)"]
         #[must_use]
         #[inline(always)]
-        pub const fn bs0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn bs(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "BS0."]
+        #[doc = "Set I/O pin y (sets ODy)"]
         #[inline(always)]
-        pub const fn set_bs0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_bs(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "BS1."]
+        #[doc = "Reset I/O pin y (resets ODy)"]
         #[must_use]
         #[inline(always)]
-        pub const fn bs1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn br(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "BS1."]
+        #[doc = "Reset I/O pin y (resets ODy)"]
         #[inline(always)]
-        pub const fn set_bs1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "BS2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS2."]
-        #[inline(always)]
-        pub const fn set_bs2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "BS3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS3."]
-        #[inline(always)]
-        pub const fn set_bs3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "BS4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS4."]
-        #[inline(always)]
-        pub const fn set_bs4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "BS5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS5."]
-        #[inline(always)]
-        pub const fn set_bs5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "BS6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS6."]
-        #[inline(always)]
-        pub const fn set_bs6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "BS7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS7."]
-        #[inline(always)]
-        pub const fn set_bs7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "BS8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS8."]
-        #[inline(always)]
-        pub const fn set_bs8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "BS9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS9."]
-        #[inline(always)]
-        pub const fn set_bs9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "BS10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS10."]
-        #[inline(always)]
-        pub const fn set_bs10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "BS11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS11."]
-        #[inline(always)]
-        pub const fn set_bs11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "BS12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS12."]
-        #[inline(always)]
-        pub const fn set_bs12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "BS13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS13."]
-        #[inline(always)]
-        pub const fn set_bs13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "BS14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS14."]
-        #[inline(always)]
-        pub const fn set_bs14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "BS15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bs15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BS15."]
-        #[inline(always)]
-        pub const fn set_bs15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "BR0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br0(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR0."]
-        #[inline(always)]
-        pub const fn set_br0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "BR1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br1(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR1."]
-        #[inline(always)]
-        pub const fn set_br1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "BR2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br2(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR2."]
-        #[inline(always)]
-        pub const fn set_br2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "BR3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br3(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR3."]
-        #[inline(always)]
-        pub const fn set_br3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "BR4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br4(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR4."]
-        #[inline(always)]
-        pub const fn set_br4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "BR5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br5(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR5."]
-        #[inline(always)]
-        pub const fn set_br5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "BR6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br6(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR6."]
-        #[inline(always)]
-        pub const fn set_br6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "BR7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br7(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR7."]
-        #[inline(always)]
-        pub const fn set_br7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "BR8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br8(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR8."]
-        #[inline(always)]
-        pub const fn set_br8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "BR9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br9(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR9."]
-        #[inline(always)]
-        pub const fn set_br9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "BR10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br10(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR10."]
-        #[inline(always)]
-        pub const fn set_br10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "BR11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br11(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR11."]
-        #[inline(always)]
-        pub const fn set_br11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
-        #[doc = "BR12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br12(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR12."]
-        #[inline(always)]
-        pub const fn set_br12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
-        }
-        #[doc = "BR13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br13(&self) -> bool {
-            let val = (self.0 >> 29usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR13."]
-        #[inline(always)]
-        pub const fn set_br13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
-        }
-        #[doc = "BR14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br14(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR14."]
-        #[inline(always)]
-        pub const fn set_br14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
-        #[doc = "BR15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn br15(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BR15."]
-        #[inline(always)]
-        pub const fn set_br15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_br(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Bsrr {
@@ -698,38 +170,38 @@ pub mod regs {
     impl core::fmt::Debug for Bsrr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Bsrr")
-                .field("bs0", &self.bs0())
-                .field("bs1", &self.bs1())
-                .field("bs2", &self.bs2())
-                .field("bs3", &self.bs3())
-                .field("bs4", &self.bs4())
-                .field("bs5", &self.bs5())
-                .field("bs6", &self.bs6())
-                .field("bs7", &self.bs7())
-                .field("bs8", &self.bs8())
-                .field("bs9", &self.bs9())
-                .field("bs10", &self.bs10())
-                .field("bs11", &self.bs11())
-                .field("bs12", &self.bs12())
-                .field("bs13", &self.bs13())
-                .field("bs14", &self.bs14())
-                .field("bs15", &self.bs15())
-                .field("br0", &self.br0())
-                .field("br1", &self.br1())
-                .field("br2", &self.br2())
-                .field("br3", &self.br3())
-                .field("br4", &self.br4())
-                .field("br5", &self.br5())
-                .field("br6", &self.br6())
-                .field("br7", &self.br7())
-                .field("br8", &self.br8())
-                .field("br9", &self.br9())
-                .field("br10", &self.br10())
-                .field("br11", &self.br11())
-                .field("br12", &self.br12())
-                .field("br13", &self.br13())
-                .field("br14", &self.br14())
-                .field("br15", &self.br15())
+                .field("bs[0]", &self.bs(0usize))
+                .field("bs[1]", &self.bs(1usize))
+                .field("bs[2]", &self.bs(2usize))
+                .field("bs[3]", &self.bs(3usize))
+                .field("bs[4]", &self.bs(4usize))
+                .field("bs[5]", &self.bs(5usize))
+                .field("bs[6]", &self.bs(6usize))
+                .field("bs[7]", &self.bs(7usize))
+                .field("bs[8]", &self.bs(8usize))
+                .field("bs[9]", &self.bs(9usize))
+                .field("bs[10]", &self.bs(10usize))
+                .field("bs[11]", &self.bs(11usize))
+                .field("bs[12]", &self.bs(12usize))
+                .field("bs[13]", &self.bs(13usize))
+                .field("bs[14]", &self.bs(14usize))
+                .field("bs[15]", &self.bs(15usize))
+                .field("br[0]", &self.br(0usize))
+                .field("br[1]", &self.br(1usize))
+                .field("br[2]", &self.br(2usize))
+                .field("br[3]", &self.br(3usize))
+                .field("br[4]", &self.br(4usize))
+                .field("br[5]", &self.br(5usize))
+                .field("br[6]", &self.br(6usize))
+                .field("br[7]", &self.br(7usize))
+                .field("br[8]", &self.br(8usize))
+                .field("br[9]", &self.br(9usize))
+                .field("br[10]", &self.br(10usize))
+                .field("br[11]", &self.br(11usize))
+                .field("br[12]", &self.br(12usize))
+                .field("br[13]", &self.br(13usize))
+                .field("br[14]", &self.br(14usize))
+                .field("br[15]", &self.br(15usize))
                 .finish()
         }
     }
@@ -738,238 +210,62 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bsrr {{ bs0: {=bool:?}, bs1: {=bool:?}, bs2: {=bool:?}, bs3: {=bool:?}, bs4: {=bool:?}, bs5: {=bool:?}, bs6: {=bool:?}, bs7: {=bool:?}, bs8: {=bool:?}, bs9: {=bool:?}, bs10: {=bool:?}, bs11: {=bool:?}, bs12: {=bool:?}, bs13: {=bool:?}, bs14: {=bool:?}, bs15: {=bool:?}, br0: {=bool:?}, br1: {=bool:?}, br2: {=bool:?}, br3: {=bool:?}, br4: {=bool:?}, br5: {=bool:?}, br6: {=bool:?}, br7: {=bool:?}, br8: {=bool:?}, br9: {=bool:?}, br10: {=bool:?}, br11: {=bool:?}, br12: {=bool:?}, br13: {=bool:?}, br14: {=bool:?}, br15: {=bool:?} }}",
-                self.bs0(),
-                self.bs1(),
-                self.bs2(),
-                self.bs3(),
-                self.bs4(),
-                self.bs5(),
-                self.bs6(),
-                self.bs7(),
-                self.bs8(),
-                self.bs9(),
-                self.bs10(),
-                self.bs11(),
-                self.bs12(),
-                self.bs13(),
-                self.bs14(),
-                self.bs15(),
-                self.br0(),
-                self.br1(),
-                self.br2(),
-                self.br3(),
-                self.br4(),
-                self.br5(),
-                self.br6(),
-                self.br7(),
-                self.br8(),
-                self.br9(),
-                self.br10(),
-                self.br11(),
-                self.br12(),
-                self.br13(),
-                self.br14(),
-                self.br15()
+                "Bsrr {{ bs[0]: {=bool:?}, bs[1]: {=bool:?}, bs[2]: {=bool:?}, bs[3]: {=bool:?}, bs[4]: {=bool:?}, bs[5]: {=bool:?}, bs[6]: {=bool:?}, bs[7]: {=bool:?}, bs[8]: {=bool:?}, bs[9]: {=bool:?}, bs[10]: {=bool:?}, bs[11]: {=bool:?}, bs[12]: {=bool:?}, bs[13]: {=bool:?}, bs[14]: {=bool:?}, bs[15]: {=bool:?}, br[0]: {=bool:?}, br[1]: {=bool:?}, br[2]: {=bool:?}, br[3]: {=bool:?}, br[4]: {=bool:?}, br[5]: {=bool:?}, br[6]: {=bool:?}, br[7]: {=bool:?}, br[8]: {=bool:?}, br[9]: {=bool:?}, br[10]: {=bool:?}, br[11]: {=bool:?}, br[12]: {=bool:?}, br[13]: {=bool:?}, br[14]: {=bool:?}, br[15]: {=bool:?} }}",
+                self.bs(0usize),
+                self.bs(1usize),
+                self.bs(2usize),
+                self.bs(3usize),
+                self.bs(4usize),
+                self.bs(5usize),
+                self.bs(6usize),
+                self.bs(7usize),
+                self.bs(8usize),
+                self.bs(9usize),
+                self.bs(10usize),
+                self.bs(11usize),
+                self.bs(12usize),
+                self.bs(13usize),
+                self.bs(14usize),
+                self.bs(15usize),
+                self.br(0usize),
+                self.br(1usize),
+                self.br(2usize),
+                self.br(3usize),
+                self.br(4usize),
+                self.br(5usize),
+                self.br(6usize),
+                self.br(7usize),
+                self.br(8usize),
+                self.br(9usize),
+                self.br(10usize),
+                self.br(11usize),
+                self.br(12usize),
+                self.br(13usize),
+                self.br(14usize),
+                self.br(15usize)
             )
         }
     }
-    #[doc = "LPGPIO port input data register."]
+    #[doc = "LPGPIO port input data register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Idr(pub u32);
     impl Idr {
-        #[doc = "ID0."]
+        #[doc = "Input data I/O pin y"]
         #[must_use]
         #[inline(always)]
-        pub const fn id0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn id(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ID0."]
+        #[doc = "Input data I/O pin y"]
         #[inline(always)]
-        pub const fn set_id0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "ID1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID1."]
-        #[inline(always)]
-        pub const fn set_id1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "ID2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID2."]
-        #[inline(always)]
-        pub const fn set_id2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "ID3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID3."]
-        #[inline(always)]
-        pub const fn set_id3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "ID4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID4."]
-        #[inline(always)]
-        pub const fn set_id4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "ID5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID5."]
-        #[inline(always)]
-        pub const fn set_id5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "ID6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID6."]
-        #[inline(always)]
-        pub const fn set_id6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "ID7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID7."]
-        #[inline(always)]
-        pub const fn set_id7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "ID8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID8."]
-        #[inline(always)]
-        pub const fn set_id8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "ID9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID9."]
-        #[inline(always)]
-        pub const fn set_id9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "ID10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID10."]
-        #[inline(always)]
-        pub const fn set_id10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "ID11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID11."]
-        #[inline(always)]
-        pub const fn set_id11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "ID12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID12."]
-        #[inline(always)]
-        pub const fn set_id12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "ID13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID13."]
-        #[inline(always)]
-        pub const fn set_id13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "ID14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID14."]
-        #[inline(always)]
-        pub const fn set_id14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "ID15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn id15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ID15."]
-        #[inline(always)]
-        pub const fn set_id15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_id(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Idr {
@@ -982,22 +278,22 @@ pub mod regs {
     impl core::fmt::Debug for Idr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Idr")
-                .field("id0", &self.id0())
-                .field("id1", &self.id1())
-                .field("id2", &self.id2())
-                .field("id3", &self.id3())
-                .field("id4", &self.id4())
-                .field("id5", &self.id5())
-                .field("id6", &self.id6())
-                .field("id7", &self.id7())
-                .field("id8", &self.id8())
-                .field("id9", &self.id9())
-                .field("id10", &self.id10())
-                .field("id11", &self.id11())
-                .field("id12", &self.id12())
-                .field("id13", &self.id13())
-                .field("id14", &self.id14())
-                .field("id15", &self.id15())
+                .field("id[0]", &self.id(0usize))
+                .field("id[1]", &self.id(1usize))
+                .field("id[2]", &self.id(2usize))
+                .field("id[3]", &self.id(3usize))
+                .field("id[4]", &self.id(4usize))
+                .field("id[5]", &self.id(5usize))
+                .field("id[6]", &self.id(6usize))
+                .field("id[7]", &self.id(7usize))
+                .field("id[8]", &self.id(8usize))
+                .field("id[9]", &self.id(9usize))
+                .field("id[10]", &self.id(10usize))
+                .field("id[11]", &self.id(11usize))
+                .field("id[12]", &self.id(12usize))
+                .field("id[13]", &self.id(13usize))
+                .field("id[14]", &self.id(14usize))
+                .field("id[15]", &self.id(15usize))
                 .finish()
         }
     }
@@ -1006,222 +302,46 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Idr {{ id0: {=bool:?}, id1: {=bool:?}, id2: {=bool:?}, id3: {=bool:?}, id4: {=bool:?}, id5: {=bool:?}, id6: {=bool:?}, id7: {=bool:?}, id8: {=bool:?}, id9: {=bool:?}, id10: {=bool:?}, id11: {=bool:?}, id12: {=bool:?}, id13: {=bool:?}, id14: {=bool:?}, id15: {=bool:?} }}",
-                self.id0(),
-                self.id1(),
-                self.id2(),
-                self.id3(),
-                self.id4(),
-                self.id5(),
-                self.id6(),
-                self.id7(),
-                self.id8(),
-                self.id9(),
-                self.id10(),
-                self.id11(),
-                self.id12(),
-                self.id13(),
-                self.id14(),
-                self.id15()
+                "Idr {{ id[0]: {=bool:?}, id[1]: {=bool:?}, id[2]: {=bool:?}, id[3]: {=bool:?}, id[4]: {=bool:?}, id[5]: {=bool:?}, id[6]: {=bool:?}, id[7]: {=bool:?}, id[8]: {=bool:?}, id[9]: {=bool:?}, id[10]: {=bool:?}, id[11]: {=bool:?}, id[12]: {=bool:?}, id[13]: {=bool:?}, id[14]: {=bool:?}, id[15]: {=bool:?} }}",
+                self.id(0usize),
+                self.id(1usize),
+                self.id(2usize),
+                self.id(3usize),
+                self.id(4usize),
+                self.id(5usize),
+                self.id(6usize),
+                self.id(7usize),
+                self.id(8usize),
+                self.id(9usize),
+                self.id(10usize),
+                self.id(11usize),
+                self.id(12usize),
+                self.id(13usize),
+                self.id(14usize),
+                self.id(15usize)
             )
         }
     }
-    #[doc = "LPGPIO port mode register."]
+    #[doc = "LPGPIO port mode register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Moder(pub u32);
     impl Moder {
-        #[doc = "MODE0."]
+        #[doc = "Configuration I/O pin y"]
         #[must_use]
         #[inline(always)]
-        pub const fn mode0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
+        pub const fn mode(&self, n: usize) -> super::vals::Mode {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            super::vals::Mode::from_bits(val as u8)
         }
-        #[doc = "MODE0."]
+        #[doc = "Configuration I/O pin y"]
         #[inline(always)]
-        pub const fn set_mode0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "MODE1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE1."]
-        #[inline(always)]
-        pub const fn set_mode1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "MODE2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE2."]
-        #[inline(always)]
-        pub const fn set_mode2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "MODE3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE3."]
-        #[inline(always)]
-        pub const fn set_mode3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "MODE4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE4."]
-        #[inline(always)]
-        pub const fn set_mode4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "MODE5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE5."]
-        #[inline(always)]
-        pub const fn set_mode5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "MODE6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE6."]
-        #[inline(always)]
-        pub const fn set_mode6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "MODE7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE7."]
-        #[inline(always)]
-        pub const fn set_mode7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "MODE8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE8."]
-        #[inline(always)]
-        pub const fn set_mode8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "MODE9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE9."]
-        #[inline(always)]
-        pub const fn set_mode9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "MODE10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE10."]
-        #[inline(always)]
-        pub const fn set_mode10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "MODE11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE11."]
-        #[inline(always)]
-        pub const fn set_mode11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "MODE12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE12."]
-        #[inline(always)]
-        pub const fn set_mode12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "MODE13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE13."]
-        #[inline(always)]
-        pub const fn set_mode13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "MODE14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE14."]
-        #[inline(always)]
-        pub const fn set_mode14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "MODE15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mode15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MODE15."]
-        #[inline(always)]
-        pub const fn set_mode15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_mode(&mut self, n: usize, val: super::vals::Mode) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
     }
     impl Default for Moder {
@@ -1234,22 +354,22 @@ pub mod regs {
     impl core::fmt::Debug for Moder {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Moder")
-                .field("mode0", &self.mode0())
-                .field("mode1", &self.mode1())
-                .field("mode2", &self.mode2())
-                .field("mode3", &self.mode3())
-                .field("mode4", &self.mode4())
-                .field("mode5", &self.mode5())
-                .field("mode6", &self.mode6())
-                .field("mode7", &self.mode7())
-                .field("mode8", &self.mode8())
-                .field("mode9", &self.mode9())
-                .field("mode10", &self.mode10())
-                .field("mode11", &self.mode11())
-                .field("mode12", &self.mode12())
-                .field("mode13", &self.mode13())
-                .field("mode14", &self.mode14())
-                .field("mode15", &self.mode15())
+                .field("mode[0]", &self.mode(0usize))
+                .field("mode[1]", &self.mode(1usize))
+                .field("mode[2]", &self.mode(2usize))
+                .field("mode[3]", &self.mode(3usize))
+                .field("mode[4]", &self.mode(4usize))
+                .field("mode[5]", &self.mode(5usize))
+                .field("mode[6]", &self.mode(6usize))
+                .field("mode[7]", &self.mode(7usize))
+                .field("mode[8]", &self.mode(8usize))
+                .field("mode[9]", &self.mode(9usize))
+                .field("mode[10]", &self.mode(10usize))
+                .field("mode[11]", &self.mode(11usize))
+                .field("mode[12]", &self.mode(12usize))
+                .field("mode[13]", &self.mode(13usize))
+                .field("mode[14]", &self.mode(14usize))
+                .field("mode[15]", &self.mode(15usize))
                 .finish()
         }
     }
@@ -1258,222 +378,46 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Moder {{ mode0: {=bool:?}, mode1: {=bool:?}, mode2: {=bool:?}, mode3: {=bool:?}, mode4: {=bool:?}, mode5: {=bool:?}, mode6: {=bool:?}, mode7: {=bool:?}, mode8: {=bool:?}, mode9: {=bool:?}, mode10: {=bool:?}, mode11: {=bool:?}, mode12: {=bool:?}, mode13: {=bool:?}, mode14: {=bool:?}, mode15: {=bool:?} }}",
-                self.mode0(),
-                self.mode1(),
-                self.mode2(),
-                self.mode3(),
-                self.mode4(),
-                self.mode5(),
-                self.mode6(),
-                self.mode7(),
-                self.mode8(),
-                self.mode9(),
-                self.mode10(),
-                self.mode11(),
-                self.mode12(),
-                self.mode13(),
-                self.mode14(),
-                self.mode15()
+                "Moder {{ mode[0]: {:?}, mode[1]: {:?}, mode[2]: {:?}, mode[3]: {:?}, mode[4]: {:?}, mode[5]: {:?}, mode[6]: {:?}, mode[7]: {:?}, mode[8]: {:?}, mode[9]: {:?}, mode[10]: {:?}, mode[11]: {:?}, mode[12]: {:?}, mode[13]: {:?}, mode[14]: {:?}, mode[15]: {:?} }}",
+                self.mode(0usize),
+                self.mode(1usize),
+                self.mode(2usize),
+                self.mode(3usize),
+                self.mode(4usize),
+                self.mode(5usize),
+                self.mode(6usize),
+                self.mode(7usize),
+                self.mode(8usize),
+                self.mode(9usize),
+                self.mode(10usize),
+                self.mode(11usize),
+                self.mode(12usize),
+                self.mode(13usize),
+                self.mode(14usize),
+                self.mode(15usize)
             )
         }
     }
-    #[doc = "LPGPIO port output data register."]
+    #[doc = "LPGPIO port output data register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Odr(pub u32);
     impl Odr {
-        #[doc = "OD0."]
+        #[doc = "Output data I/O pin y"]
         #[must_use]
         #[inline(always)]
-        pub const fn od0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn od(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "OD0."]
+        #[doc = "Output data I/O pin y"]
         #[inline(always)]
-        pub const fn set_od0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "OD1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD1."]
-        #[inline(always)]
-        pub const fn set_od1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "OD2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD2."]
-        #[inline(always)]
-        pub const fn set_od2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "OD3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD3."]
-        #[inline(always)]
-        pub const fn set_od3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "OD4."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD4."]
-        #[inline(always)]
-        pub const fn set_od4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "OD5."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD5."]
-        #[inline(always)]
-        pub const fn set_od5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "OD6."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD6."]
-        #[inline(always)]
-        pub const fn set_od6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "OD7."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD7."]
-        #[inline(always)]
-        pub const fn set_od7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "OD8."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD8."]
-        #[inline(always)]
-        pub const fn set_od8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "OD9."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD9."]
-        #[inline(always)]
-        pub const fn set_od9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "OD10."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD10."]
-        #[inline(always)]
-        pub const fn set_od10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "OD11."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD11."]
-        #[inline(always)]
-        pub const fn set_od11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "OD12."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD12."]
-        #[inline(always)]
-        pub const fn set_od12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "OD13."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD13."]
-        #[inline(always)]
-        pub const fn set_od13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "OD14."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD14."]
-        #[inline(always)]
-        pub const fn set_od14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "OD15."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn od15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "OD15."]
-        #[inline(always)]
-        pub const fn set_od15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_od(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Odr {
@@ -1486,22 +430,22 @@ pub mod regs {
     impl core::fmt::Debug for Odr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Odr")
-                .field("od0", &self.od0())
-                .field("od1", &self.od1())
-                .field("od2", &self.od2())
-                .field("od3", &self.od3())
-                .field("od4", &self.od4())
-                .field("od5", &self.od5())
-                .field("od6", &self.od6())
-                .field("od7", &self.od7())
-                .field("od8", &self.od8())
-                .field("od9", &self.od9())
-                .field("od10", &self.od10())
-                .field("od11", &self.od11())
-                .field("od12", &self.od12())
-                .field("od13", &self.od13())
-                .field("od14", &self.od14())
-                .field("od15", &self.od15())
+                .field("od[0]", &self.od(0usize))
+                .field("od[1]", &self.od(1usize))
+                .field("od[2]", &self.od(2usize))
+                .field("od[3]", &self.od(3usize))
+                .field("od[4]", &self.od(4usize))
+                .field("od[5]", &self.od(5usize))
+                .field("od[6]", &self.od(6usize))
+                .field("od[7]", &self.od(7usize))
+                .field("od[8]", &self.od(8usize))
+                .field("od[9]", &self.od(9usize))
+                .field("od[10]", &self.od(10usize))
+                .field("od[11]", &self.od(11usize))
+                .field("od[12]", &self.od(12usize))
+                .field("od[13]", &self.od(13usize))
+                .field("od[14]", &self.od(14usize))
+                .field("od[15]", &self.od(15usize))
                 .finish()
         }
     }
@@ -1510,24 +454,58 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Odr {{ od0: {=bool:?}, od1: {=bool:?}, od2: {=bool:?}, od3: {=bool:?}, od4: {=bool:?}, od5: {=bool:?}, od6: {=bool:?}, od7: {=bool:?}, od8: {=bool:?}, od9: {=bool:?}, od10: {=bool:?}, od11: {=bool:?}, od12: {=bool:?}, od13: {=bool:?}, od14: {=bool:?}, od15: {=bool:?} }}",
-                self.od0(),
-                self.od1(),
-                self.od2(),
-                self.od3(),
-                self.od4(),
-                self.od5(),
-                self.od6(),
-                self.od7(),
-                self.od8(),
-                self.od9(),
-                self.od10(),
-                self.od11(),
-                self.od12(),
-                self.od13(),
-                self.od14(),
-                self.od15()
+                "Odr {{ od[0]: {=bool:?}, od[1]: {=bool:?}, od[2]: {=bool:?}, od[3]: {=bool:?}, od[4]: {=bool:?}, od[5]: {=bool:?}, od[6]: {=bool:?}, od[7]: {=bool:?}, od[8]: {=bool:?}, od[9]: {=bool:?}, od[10]: {=bool:?}, od[11]: {=bool:?}, od[12]: {=bool:?}, od[13]: {=bool:?}, od[14]: {=bool:?}, od[15]: {=bool:?} }}",
+                self.od(0usize),
+                self.od(1usize),
+                self.od(2usize),
+                self.od(3usize),
+                self.od(4usize),
+                self.od(5usize),
+                self.od(6usize),
+                self.od(7usize),
+                self.od(8usize),
+                self.od(9usize),
+                self.od(10usize),
+                self.od(11usize),
+                self.od(12usize),
+                self.od(13usize),
+                self.od(14usize),
+                self.od(15usize)
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Mode {
+        #[doc = "Input mode"]
+        Input = 0x0,
+        #[doc = "Output mode"]
+        Output = 0x01,
+    }
+    impl Mode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Mode {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Mode {
+        #[inline(always)]
+        fn from(val: u8) -> Mode {
+            Mode::from_bits(val)
+        }
+    }
+    impl From<Mode> for u8 {
+        #[inline(always)]
+        fn from(val: Mode) -> u8 {
+            Mode::to_bits(val)
         }
     }
 }

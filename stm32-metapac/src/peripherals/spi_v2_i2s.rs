@@ -179,18 +179,6 @@ pub mod regs {
         pub const fn set_rxonly(&mut self, val: super::vals::Rxonly) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
         }
-        #[doc = "CRC length"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn crcl(&self) -> super::vals::Crcl {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Crcl::from_bits(val as u8)
-        }
-        #[doc = "CRC length"]
-        #[inline(always)]
-        pub const fn set_crcl(&mut self, val: super::vals::Crcl) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
         #[doc = "Data frame format"]
         #[must_use]
         #[inline(always)]
@@ -271,7 +259,6 @@ pub mod regs {
                 .field("ssi", &self.ssi())
                 .field("ssm", &self.ssm())
                 .field("rxonly", &self.rxonly())
-                .field("crcl", &self.crcl())
                 .field("dff", &self.dff())
                 .field("crcnext", &self.crcnext())
                 .field("crcen", &self.crcen())
@@ -285,7 +272,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ cpha: {:?}, cpol: {:?}, mstr: {:?}, br: {:?}, spe: {=bool:?}, lsbfirst: {:?}, ssi: {=bool:?}, ssm: {=bool:?}, rxonly: {:?}, crcl: {:?}, dff: {:?}, crcnext: {:?}, crcen: {=bool:?}, bidioe: {:?}, bidimode: {:?} }}",
+                "Cr1 {{ cpha: {:?}, cpol: {:?}, mstr: {:?}, br: {:?}, spe: {=bool:?}, lsbfirst: {:?}, ssi: {=bool:?}, ssm: {=bool:?}, rxonly: {:?}, dff: {:?}, crcnext: {:?}, crcen: {=bool:?}, bidioe: {:?}, bidimode: {:?} }}",
                 self.cpha(),
                 self.cpol(),
                 self.mstr(),
@@ -295,7 +282,6 @@ pub mod regs {
                 self.ssi(),
                 self.ssm(),
                 self.rxonly(),
-                self.crcl(),
                 self.dff(),
                 self.crcnext(),
                 self.crcen(),
@@ -345,18 +331,6 @@ pub mod regs {
         pub const fn set_ssoe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "NSS pulse management"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn nssp(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "NSS pulse management"]
-        #[inline(always)]
-        pub const fn set_nssp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
         #[doc = "Frame format"]
         #[must_use]
         #[inline(always)]
@@ -405,54 +379,6 @@ pub mod regs {
         pub const fn set_txeie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "Data size"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ds(&self) -> super::vals::Ds {
-            let val = (self.0 >> 8usize) & 0x0f;
-            super::vals::Ds::from_bits(val as u8)
-        }
-        #[doc = "Data size"]
-        #[inline(always)]
-        pub const fn set_ds(&mut self, val: super::vals::Ds) {
-            self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
-        }
-        #[doc = "FIFO reception threshold"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn frxth(&self) -> super::vals::Frxth {
-            let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Frxth::from_bits(val as u8)
-        }
-        #[doc = "FIFO reception threshold"]
-        #[inline(always)]
-        pub const fn set_frxth(&mut self, val: super::vals::Frxth) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Last DMA transfer for reception"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ldma_rx(&self) -> super::vals::Odd {
-            let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Odd::from_bits(val as u8)
-        }
-        #[doc = "Last DMA transfer for reception"]
-        #[inline(always)]
-        pub const fn set_ldma_rx(&mut self, val: super::vals::Odd) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Last DMA transfer for transmission"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ldma_tx(&self) -> super::vals::Odd {
-            let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Odd::from_bits(val as u8)
-        }
-        #[doc = "Last DMA transfer for transmission"]
-        #[inline(always)]
-        pub const fn set_ldma_tx(&mut self, val: super::vals::Odd) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
-        }
     }
     impl Default for Cr2 {
         #[inline(always)]
@@ -467,15 +393,10 @@ pub mod regs {
                 .field("rxdmaen", &self.rxdmaen())
                 .field("txdmaen", &self.txdmaen())
                 .field("ssoe", &self.ssoe())
-                .field("nssp", &self.nssp())
                 .field("frf", &self.frf())
                 .field("errie", &self.errie())
                 .field("rxneie", &self.rxneie())
                 .field("txeie", &self.txeie())
-                .field("ds", &self.ds())
-                .field("frxth", &self.frxth())
-                .field("ldma_rx", &self.ldma_rx())
-                .field("ldma_tx", &self.ldma_tx())
                 .finish()
         }
     }
@@ -484,19 +405,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ rxdmaen: {=bool:?}, txdmaen: {=bool:?}, ssoe: {=bool:?}, nssp: {=bool:?}, frf: {:?}, errie: {=bool:?}, rxneie: {=bool:?}, txeie: {=bool:?}, ds: {:?}, frxth: {:?}, ldma_rx: {:?}, ldma_tx: {:?} }}",
+                "Cr2 {{ rxdmaen: {=bool:?}, txdmaen: {=bool:?}, ssoe: {=bool:?}, frf: {:?}, errie: {=bool:?}, rxneie: {=bool:?}, txeie: {=bool:?} }}",
                 self.rxdmaen(),
                 self.txdmaen(),
                 self.ssoe(),
-                self.nssp(),
                 self.frf(),
                 self.errie(),
                 self.rxneie(),
-                self.txeie(),
-                self.ds(),
-                self.frxth(),
-                self.ldma_rx(),
-                self.ldma_tx()
+                self.txeie()
             )
         }
     }
@@ -673,6 +589,18 @@ pub mod regs {
         pub const fn set_i2smod(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
+        #[doc = "Asynchronous start enable (only on STM32F410/F412/F413/F423/F446)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn astrten(&self) -> bool {
+            let val = (self.0 >> 12usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Asynchronous start enable (only on STM32F410/F412/F413/F423/F446)"]
+        #[inline(always)]
+        pub const fn set_astrten(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        }
     }
     impl Default for I2scfgr {
         #[inline(always)]
@@ -692,6 +620,7 @@ pub mod regs {
                 .field("i2scfg", &self.i2scfg())
                 .field("i2se", &self.i2se())
                 .field("i2smod", &self.i2smod())
+                .field("astrten", &self.astrten())
                 .finish()
         }
     }
@@ -700,7 +629,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "I2scfgr {{ chlen: {:?}, datlen: {:?}, ckpol: {:?}, i2sstd: {:?}, pcmsync: {:?}, i2scfg: {:?}, i2se: {=bool:?}, i2smod: {=bool:?} }}",
+                "I2scfgr {{ chlen: {:?}, datlen: {:?}, ckpol: {:?}, i2sstd: {:?}, pcmsync: {:?}, i2scfg: {:?}, i2se: {=bool:?}, i2smod: {=bool:?}, astrten: {=bool:?} }}",
                 self.chlen(),
                 self.datlen(),
                 self.ckpol(),
@@ -708,7 +637,8 @@ pub mod regs {
                 self.pcmsync(),
                 self.i2scfg(),
                 self.i2se(),
-                self.i2smod()
+                self.i2smod(),
+                self.astrten()
             )
         }
     }
@@ -919,41 +849,17 @@ pub mod regs {
         pub const fn set_bsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "TI frame format error"]
+        #[doc = "Frame format error"]
         #[must_use]
         #[inline(always)]
         pub const fn fre(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "TI frame format error"]
+        #[doc = "Frame format error"]
         #[inline(always)]
         pub const fn set_fre(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "FIFO reception level"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn frlvl(&self) -> super::vals::Frl {
-            let val = (self.0 >> 9usize) & 0x03;
-            super::vals::Frl::from_bits(val as u8)
-        }
-        #[doc = "FIFO reception level"]
-        #[inline(always)]
-        pub const fn set_frlvl(&mut self, val: super::vals::Frl) {
-            self.0 = (self.0 & !(0x03 << 9usize)) | (((val.to_bits() as u32) & 0x03) << 9usize);
-        }
-        #[doc = "FIFO transmission level"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ftlvl(&self) -> super::vals::Frl {
-            let val = (self.0 >> 11usize) & 0x03;
-            super::vals::Frl::from_bits(val as u8)
-        }
-        #[doc = "FIFO transmission level"]
-        #[inline(always)]
-        pub const fn set_ftlvl(&mut self, val: super::vals::Frl) {
-            self.0 = (self.0 & !(0x03 << 11usize)) | (((val.to_bits() as u32) & 0x03) << 11usize);
         }
     }
     impl Default for Sr {
@@ -975,8 +881,6 @@ pub mod regs {
                 .field("ovr", &self.ovr())
                 .field("bsy", &self.bsy())
                 .field("fre", &self.fre())
-                .field("frlvl", &self.frlvl())
-                .field("ftlvl", &self.ftlvl())
                 .finish()
         }
     }
@@ -985,7 +889,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ rxne: {=bool:?}, txe: {=bool:?}, chside: {:?}, udr: {=bool:?}, crcerr: {=bool:?}, modf: {=bool:?}, ovr: {=bool:?}, bsy: {=bool:?}, fre: {=bool:?}, frlvl: {:?}, ftlvl: {:?} }}",
+                "Sr {{ rxne: {=bool:?}, txe: {=bool:?}, chside: {:?}, udr: {=bool:?}, crcerr: {=bool:?}, modf: {=bool:?}, ovr: {=bool:?}, bsy: {=bool:?}, fre: {=bool:?} }}",
                 self.rxne(),
                 self.txe(),
                 self.chside(),
@@ -994,9 +898,7 @@ pub mod regs {
                 self.modf(),
                 self.ovr(),
                 self.bsy(),
-                self.fre(),
-                self.frlvl(),
-                self.ftlvl()
+                self.fre()
             )
         }
     }
@@ -1310,38 +1212,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Crcl {
-        #[doc = "8-bit CRC length"]
-        Bits8 = 0x0,
-        #[doc = "16-bit CRC length"]
-        Bits16 = 0x01,
-    }
-    impl Crcl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Crcl {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Crcl {
-        #[inline(always)]
-        fn from(val: u8) -> Crcl {
-            Crcl::from_bits(val)
-        }
-    }
-    impl From<Crcl> for u8 {
-        #[inline(always)]
-        fn from(val: Crcl) -> u8 {
-            Crcl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Crcnext {
         #[doc = "Next transmit value is from Tx buffer"]
         TxBuffer = 0x0,
@@ -1441,63 +1311,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ds {
-        _RESERVED_0 = 0x0,
-        _RESERVED_1 = 0x01,
-        _RESERVED_2 = 0x02,
-        #[doc = "4-bit"]
-        Bits4 = 0x03,
-        #[doc = "5-bit"]
-        Bits5 = 0x04,
-        #[doc = "6-bit"]
-        Bits6 = 0x05,
-        #[doc = "7-bit"]
-        Bits7 = 0x06,
-        #[doc = "8-bit"]
-        Bits8 = 0x07,
-        #[doc = "9-bit"]
-        Bits9 = 0x08,
-        #[doc = "10-bit"]
-        Bits10 = 0x09,
-        #[doc = "11-bit"]
-        Bits11 = 0x0a,
-        #[doc = "12-bit"]
-        Bits12 = 0x0b,
-        #[doc = "13-bit"]
-        Bits13 = 0x0c,
-        #[doc = "14-bit"]
-        Bits14 = 0x0d,
-        #[doc = "15-bit"]
-        Bits15 = 0x0e,
-        #[doc = "16-bit"]
-        Bits16 = 0x0f,
-    }
-    impl Ds {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ds {
-            unsafe { core::mem::transmute(val & 0x0f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ds {
-        #[inline(always)]
-        fn from(val: u8) -> Ds {
-            Ds::from_bits(val)
-        }
-    }
-    impl From<Ds> for u8 {
-        #[inline(always)]
-        fn from(val: Ds) -> u8 {
-            Ds::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Frf {
         #[doc = "SPI Motorola mode"]
         Motorola = 0x0,
@@ -1524,74 +1337,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Frf) -> u8 {
             Frf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Frl {
-        #[doc = "Rx FIFO Empty"]
-        Empty = 0x0,
-        #[doc = "Rx 1/4 FIFO"]
-        Quarter = 0x01,
-        #[doc = "Rx 1/2 FIFO"]
-        Half = 0x02,
-        #[doc = "Rx FIFO full"]
-        Full = 0x03,
-    }
-    impl Frl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Frl {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Frl {
-        #[inline(always)]
-        fn from(val: u8) -> Frl {
-            Frl::from_bits(val)
-        }
-    }
-    impl From<Frl> for u8 {
-        #[inline(always)]
-        fn from(val: Frl) -> u8 {
-            Frl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Frxth {
-        #[doc = "RXNE event is generated if the FIFO level is greater than or equal to 1/2 (16-bit)"]
-        Half = 0x0,
-        #[doc = "RXNE event is generated if the FIFO level is greater than or equal to 1/4 (8-bit)"]
-        Quarter = 0x01,
-    }
-    impl Frxth {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Frxth {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Frxth {
-        #[inline(always)]
-        fn from(val: u8) -> Frxth {
-            Frxth::from_bits(val)
-        }
-    }
-    impl From<Frxth> for u8 {
-        #[inline(always)]
-        fn from(val: Frxth) -> u8 {
-            Frxth::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1735,9 +1480,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Odd {
-        #[doc = "Even Value"]
+        #[doc = "Real divider value is I2SDIV * 2"]
         Even = 0x0,
-        #[doc = "Odd Value"]
+        #[doc = "Real divider value is (I2SDIV * 2) + 1"]
         Odd = 0x01,
     }
     impl Odd {

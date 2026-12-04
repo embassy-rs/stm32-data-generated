@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Icr"),
                 }),
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pecr"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Rxdr"),
                 }),
@@ -859,12 +859,16 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Read",
-                    description: Some("Read transfer, slave enters transmitter mode"),
+                    description: Some(
+                        "Read transfer (CR2, master mode - master requests a read; ISR, slave mode - slave enters transmitter mode)",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Write",
-                    description: Some("Write transfer, slave enters receiver mode"),
+                    description: Some(
+                        "Write transfer (CR2, master mode - master requests a write; ISR, slave mode - slave enters receiver mode)",
+                    ),
                     value: 0,
                 },
             ],

@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "External interrupt/event controller"]
+#[doc = "Extended interrupts and event controller"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Exti {
     ptr: *mut u8,
@@ -19,66 +19,66 @@ impl Exti {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Rising Trigger selection register"]
+    #[doc = "Rising trigger selection register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn rtsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
     }
-    #[doc = "Falling Trigger selection register"]
+    #[doc = "Falling trigger selection register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn ftsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 32usize) as _) }
     }
-    #[doc = "Software interrupt event register"]
+    #[doc = "Software interrupt event register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn swier(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 32usize) as _) }
     }
-    #[doc = "Rising pending register"]
+    #[doc = "Rising edge pending register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn rpr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 32usize) as _) }
     }
-    #[doc = "Falling pending register"]
+    #[doc = "Falling edge pending register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn fpr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 32usize) as _) }
     }
-    #[doc = "Security configuration register"]
+    #[doc = "Security configuration register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn seccfgr(self, n: usize) -> crate::common::Reg<regs::Seccfgr, crate::common::RW> {
         assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 36usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize + n * 32usize) as _) }
     }
-    #[doc = "Privilege configuration register"]
+    #[doc = "Privilege configuration register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn privcfgr(self, n: usize) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
         assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 28usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize + n * 32usize) as _) }
     }
-    #[doc = "Configuration register"]
+    #[doc = "External interrupt selection register."]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize + n * 4usize) as _) }
     }
-    #[doc = "EXTI lock register"]
+    #[doc = "Lock register."]
     #[inline(always)]
-    pub const fn lockrg(self) -> crate::common::Reg<regs::Lockrg, crate::common::RW> {
+    pub const fn lockr(self) -> crate::common::Reg<regs::Lockr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
     }
-    #[doc = "Interrupt mask register"]
+    #[doc = "CPU wake-up with interrupt mask register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn imr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 16usize) as _) }
     }
-    #[doc = "Event mask register"]
+    #[doc = "CPU wake-up with event mask register. Index 1 (lines 32-63) not on STM32U5."]
     #[inline(always)]
     pub const fn emr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
@@ -86,12 +86,12 @@ impl Exti {
     }
 }
 pub mod regs {
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "External interrupt selection register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI configuration bits"]
+        #[doc = "EXTI GPIO port selection."]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -100,7 +100,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "EXTI configuration bits"]
+        #[doc = "EXTI GPIO port selection."]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -246,48 +246,48 @@ pub mod regs {
             )
         }
     }
-    #[doc = "EXTI lock register"]
+    #[doc = "Lock register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Lockrg(pub u32);
-    impl Lockrg {
-        #[doc = "LOCK"]
+    pub struct Lockr(pub u32);
+    impl Lockr {
+        #[doc = "Global security and privilege configuration registers (SECCFGR and PRIVCFGR) lock. Written once after reset."]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "LOCK"]
+        #[doc = "Global security and privilege configuration registers (SECCFGR and PRIVCFGR) lock. Written once after reset."]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
     }
-    impl Default for Lockrg {
+    impl Default for Lockr {
         #[inline(always)]
-        fn default() -> Lockrg {
-            Lockrg(0)
+        fn default() -> Lockr {
+            Lockr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Lockrg {
+    impl core::fmt::Debug for Lockr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Lockrg").field("lock", &self.lock()).finish()
+            f.debug_struct("Lockr").field("lock", &self.lock()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Lockrg {
+    impl defmt::Format for Lockr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Lockrg {{ lock: {=bool:?} }}", self.lock())
+            defmt::write!(f, "Lockr {{ lock: {=bool:?} }}", self.lock())
         }
     }
-    #[doc = "Privilege configuration register"]
+    #[doc = "Privilege configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr(pub u32);
     impl Privcfgr {
-        #[doc = "Security enable on event input x"]
+        #[doc = "Privilege enable on event input x."]
         #[must_use]
         #[inline(always)]
         pub const fn priv_(&self, n: usize) -> bool {
@@ -296,7 +296,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Security enable on event input x"]
+        #[doc = "Privilege enable on event input x."]
         #[inline(always)]
         pub const fn set_priv_(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
@@ -390,12 +390,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Security configuration register"]
+    #[doc = "Security configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "Security enable on event input x"]
+        #[doc = "Security enable on event input x."]
         #[must_use]
         #[inline(always)]
         pub const fn sec(&self, n: usize) -> bool {
@@ -404,7 +404,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Security enable on event input x"]
+        #[doc = "Security enable on event input x."]
         #[inline(always)]
         pub const fn set_sec(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);

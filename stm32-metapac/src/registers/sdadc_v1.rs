@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "confr",
-                description: Some("configuration 0 register."),
+                description: Some("configuration register (CONF0R..CONF2R)."),
                 array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -118,46 +118,46 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "jdata12r",
-                description: Some("SDADC1 and SDADC2 injected data register."),
+                description: Some("SDADC1 and SDADC2 injected data register (only in SDADC1)."),
                 array: None,
                 byte_offset: 0x70,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Jdata12r"),
                 }),
             },
             BlockItem {
                 name: "rdata12r",
-                description: Some("SDADC1 and SDADC2 regular data register."),
+                description: Some("SDADC1 and SDADC2 regular data register (only in SDADC1)."),
                 array: None,
                 byte_offset: 0x74,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Rdata12r"),
                 }),
             },
             BlockItem {
                 name: "jdata13r",
-                description: Some("SDADC1 and SDADC3 injected data register."),
+                description: Some("SDADC1 and SDADC3 injected data register (only in SDADC1)."),
                 array: None,
                 byte_offset: 0x78,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Jdata13r"),
                 }),
             },
             BlockItem {
                 name: "rdata13r",
-                description: Some("SDADC1 and SDADC3 regular data register."),
+                description: Some("SDADC1 and SDADC3 regular data register (only in SDADC1)."),
                 array: None,
                 byte_offset: 0x7c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Rdata13r"),
                 }),
             },
         ],
@@ -202,11 +202,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "confch",
-                description: Some("CONFCH0."),
+                description: Some("Channel i configuration (selects CONF0R..CONF2R), for channels 0..7."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
-                enumm: None,
+                enumm: Some("Confch"),
             }],
         },
         FieldSet {
@@ -216,22 +216,22 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "confch",
-                description: Some("Channel 8 configuration."),
+                description: Some("Channel 8 configuration (selects CONF0R..CONF2R). Index 0 is channel 8."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: Some(Array::Regular(RegularArray { len: 1, stride: 0 })),
-                enumm: None,
+                enumm: Some("Confch"),
             }],
         },
         FieldSet {
             name: "Confr",
             extends: None,
-            description: Some("configuration 0 register."),
+            description: Some("configuration register (CONF0R..CONF2R)."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "offset",
-                    description: Some("Twelve-bit calibration offset for configuration 0."),
+                    description: Some("Twelve-bit calibration offset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
                     array: None,
@@ -239,27 +239,27 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gain",
-                    description: Some("Gain setting for configuration 0."),
+                    description: Some("Gain setting."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Gain"),
                 },
                 Field {
                     name: "se",
-                    description: Some("Single-ended mode for configuration 0."),
+                    description: Some("Single-ended mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Se"),
                 },
                 Field {
                     name: "common",
-                    description: Some("Common mode for configuration 0."),
+                    description: Some("Common mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Common"),
                 },
             ],
         },
@@ -311,11 +311,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "refv",
-                    description: Some("Reference voltage selection."),
+                    description: Some("Reference voltage selection (only in SDADC1)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Refv"),
                 },
                 Field {
                     name: "slowck",
@@ -343,7 +343,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "jsync",
-                    description: Some("Launch a injected conversion synchronously with SDADC1."),
+                    description: Some(
+                        "Launch an injected conversion synchronously with SDADC1 (not available in SDADC1).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -351,7 +353,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rsync",
-                    description: Some("Launch regular conversion synchronously with SDADC1."),
+                    description: Some("Launch regular conversion synchronously with SDADC1 (not available in SDADC1)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -405,7 +407,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Calibcnt"),
                 },
                 Field {
                     name: "startcalib",
@@ -433,9 +435,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "jextsel",
-                    description: Some("Trigger signal selection for launching injected conversions."),
+                    description: Some(
+                        "Trigger signal selection for launching injected conversions. The trigger mapping differs per SDADC instance (see RM0313 SDADC_CR2).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
+                    bit_size: 3,
                     array: None,
                     enumm: None,
                 },
@@ -445,7 +449,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Jexten"),
                 },
                 Field {
                     name: "jswstart",
@@ -592,6 +596,54 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Jdata12r",
+            extends: None,
+            description: Some("SDADC1 and SDADC2 injected data register (only in SDADC1)."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "jdata1",
+                    description: Some("Injected group conversion data for SDADC1."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "jdata2",
+                    description: Some("Injected group conversion data for SDADC2."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Jdata13r",
+            extends: None,
+            description: Some("SDADC1 and SDADC3 injected data register (only in SDADC1)."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "jdata1",
+                    description: Some("Injected group conversion data for SDADC1."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "jdata3",
+                    description: Some("Injected group conversion data for SDADC3."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Jdatar",
             extends: None,
             description: Some("data register for injected group."),
@@ -616,6 +668,54 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Rdata12r",
+            extends: None,
+            description: Some("SDADC1 and SDADC2 regular data register (only in SDADC1)."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "rdata1",
+                    description: Some("Regular conversion data for SDADC1."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rdata2",
+                    description: Some("Regular conversion data for SDADC2."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Rdata13r",
+            extends: None,
+            description: Some("SDADC1 and SDADC3 regular data register (only in SDADC1)."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "rdata1",
+                    description: Some("Regular conversion data for SDADC1."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rdata3",
+                    description: Some("Regular conversion data for SDADC3."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Rdatar",
             extends: None,
             description: Some("data register for the regular channel."),
@@ -630,5 +730,198 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Calibcnt",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "One",
+                    description: Some("One calibration sequence to calculate OFFSET0[11:0] (for SDADC_CONF0R)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Three",
+                    description: Some(
+                        "Three calibration sequences to calculate OFFSET0[11:0], OFFSET1[11:0] and OFFSET2[11:0].",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Two",
+                    description: Some("Two calibration sequences to calculate OFFSET0[11:0] and OFFSET1[11:0]."),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Common",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Vddsd",
+                    description: Some("Common mode is VDDSDx."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "VddsdDiv2",
+                    description: Some("Common mode is VCM (VDDSDx/2)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Vsssd",
+                    description: Some("Common mode is ground (VSSSD)."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Confch",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Conf0",
+                    description: Some("Channel uses the configuration specified in SDADC_CONF0R."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Conf1",
+                    description: Some("Channel uses the configuration specified in SDADC_CONF1R."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Conf2",
+                    description: Some("Channel uses the configuration specified in SDADC_CONF2R."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Gain",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "X0_5",
+                    description: Some("0.5x gain."),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "X1",
+                    description: Some("1x gain."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "X16",
+                    description: Some("16x gain."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "X2",
+                    description: Some("2x gain."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "X32",
+                    description: Some("32x gain."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "X4",
+                    description: Some("4x gain."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "X8",
+                    description: Some("8x gain."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Jexten",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BothEdges",
+                    description: Some(
+                        "Both rising and falling edges on the selected trigger make requests to launch injected conversions.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Trigger detection is disabled."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "FallingEdge",
+                    description: Some(
+                        "Each falling edge on the selected trigger makes a request to launch an injected conversion.",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "RisingEdge",
+                    description: Some(
+                        "Each rising edge on the selected trigger makes a request to launch an injected conversion.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Refv",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("External reference, the VREFSD+ pin must be forced externally."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Internal1v2",
+                    description: Some("Internal reference forced to the 1.2 V bandgap voltage."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Internal1v8",
+                    description: Some("Internal reference forced to the 1.8 V bandgap voltage."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Vddsd",
+                    description: Some("Internal reference forced to VDDSDx."),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Se",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Differential",
+                    description: Some("Conversions are executed in differential mode."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "SingleEndedOffset",
+                    description: Some("Conversions are executed in single-ended offset mode."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "SingleEndedZeroReference",
+                    description: Some("Conversions are executed in single-ended zero-volt reference mode."),
+                    value: 3,
+                },
+            ],
+        },
+    ],
 };

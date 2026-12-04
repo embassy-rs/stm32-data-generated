@@ -241,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "l1resume",
-                    description: Some("LPM L1 request request"),
+                    description: Some("LPM L1 Resume request"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,

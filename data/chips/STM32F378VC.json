@@ -1887,11 +1887,11 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
-              "field": "DACEN"
+              "field": "DAC1EN"
             },
             "reset": {
               "register": "APB1RSTR",
-              "field": "DACRST"
+              "field": "DAC1RST"
             }
           },
           "pins": [
@@ -2088,10 +2088,6 @@
             "enable": {
               "register": "APB2ENR",
               "field": "DBGMCUEN"
-            },
-            "reset": {
-              "register": "APB2RSTR",
-              "field": "DBGMCURST"
             }
           }
         },
@@ -2774,6 +2770,11 @@
         {
           "name": "SDADC1",
           "address": 1073831936,
+          "registers": {
+            "kind": "sdadc",
+            "version": "v1",
+            "block": "SDADC"
+          },
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": "PCLK2",
@@ -2856,6 +2857,11 @@
         {
           "name": "SDADC2",
           "address": 1073832960,
+          "registers": {
+            "kind": "sdadc",
+            "version": "v1",
+            "block": "SDADC"
+          },
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": "PCLK2",
@@ -2938,6 +2944,11 @@
         {
           "name": "SDADC3",
           "address": 1073833984,
+          "registers": {
+            "kind": "sdadc",
+            "version": "v1",
+            "block": "SDADC"
+          },
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": "PCLK2",
@@ -3871,10 +3882,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "TIM15SW"
-            },
+            "kernel_clock": "PCLK2_TIM",
             "enable": {
               "register": "APB2ENR",
               "field": "TIM15EN"
@@ -3999,10 +4007,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "TIM16SW"
-            },
+            "kernel_clock": "PCLK2_TIM",
             "enable": {
               "register": "APB2ENR",
               "field": "TIM16EN"
@@ -4140,10 +4145,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "TIM17SW"
-            },
+            "kernel_clock": "PCLK2_TIM",
             "enable": {
               "register": "APB2ENR",
               "field": "TIM17EN"
@@ -4519,10 +4521,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "TIM2SW"
-            },
+            "kernel_clock": "PCLK1_TIM",
             "enable": {
               "register": "APB1ENR",
               "field": "TIM2EN"
@@ -5284,6 +5283,11 @@
         {
           "name": "TSC",
           "address": 1073889280,
+          "registers": {
+            "kind": "tsc",
+            "version": "v3",
+            "block": "TSC"
+          },
           "rcc": {
             "bus_clock": "HCLK1",
             "kernel_clock": "HCLK1",

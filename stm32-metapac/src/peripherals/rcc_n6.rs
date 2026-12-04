@@ -26,7 +26,7 @@ impl Rcc {
     }
     #[doc = "RCC status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "RCC Stop mode control register."]
@@ -43,11 +43,6 @@ impl Rcc {
     #[inline(always)]
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "RCC clock protection register."]
-    #[inline(always)]
-    pub const fn ckprotr(self) -> crate::common::Reg<regs::Ckprotr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
     #[doc = "RCC backup domain protection register."]
     #[inline(always)]
@@ -86,7 +81,7 @@ impl Rcc {
     }
     #[doc = "RCC HSI monitor status register."]
     #[inline(always)]
-    pub const fn hsimsr(self) -> crate::common::Reg<regs::Hsimsr, crate::common::RW> {
+    pub const fn hsimsr(self) -> crate::common::Reg<regs::Hsimsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
     #[doc = "RCC HSE configuration register."]
@@ -94,19 +89,19 @@ impl Rcc {
     pub const fn hsecfgr(self) -> crate::common::Reg<regs::Hsecfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
-    #[doc = "RCC PLL1 configuration register 1."]
+    #[doc = "RCC PLLx configuration register 1."]
     #[inline(always)]
     pub const fn pllcfgr1(self, n: usize) -> crate::common::Reg<regs::Pllcfgr1, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize + n * 16usize) as _) }
     }
-    #[doc = "RCC PLL1 configuration register 2."]
+    #[doc = "RCC PLLx configuration register 2."]
     #[inline(always)]
     pub const fn pllcfgr2(self, n: usize) -> crate::common::Reg<regs::Pllcfgr2, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize + n * 16usize) as _) }
     }
-    #[doc = "RCC PLL1 configuration register 3."]
+    #[doc = "RCC PLLx configuration register 3."]
     #[inline(always)]
     pub const fn pllcfgr3(self, n: usize) -> crate::common::Reg<regs::Pllcfgr3, crate::common::RW> {
         assert!(n < 4usize);
@@ -125,12 +120,12 @@ impl Rcc {
     }
     #[doc = "RCC clock-source interrupt flag register."]
     #[inline(always)]
-    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::RW> {
+    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0128usize) as _) }
     }
-    #[doc = "RCC clock-source interrupt Clear register."]
+    #[doc = "RCC clock-source interrupt clear register."]
     #[inline(always)]
-    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::RW> {
+    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x012cusize) as _) }
     }
     #[doc = "RCC clock configuration for independent peripheral register 1."]
@@ -153,7 +148,7 @@ impl Rcc {
     pub const fn ccipr4(self) -> crate::common::Reg<regs::Ccipr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0150usize) as _) }
     }
-    #[doc = "RCC lock configuration for independent peripheral register 5."]
+    #[doc = "RCC clock configuration for independent peripheral register 5."]
     #[inline(always)]
     pub const fn ccipr5(self) -> crate::common::Reg<regs::Ccipr5, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0154usize) as _) }
@@ -193,22 +188,17 @@ impl Rcc {
     pub const fn ccipr14(self) -> crate::common::Reg<regs::Ccipr14, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0178usize) as _) }
     }
-    #[doc = "RCC SoC buses reset register."]
-    #[inline(always)]
-    pub const fn busrstr(self) -> crate::common::Reg<regs::Busrstr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
-    }
     #[doc = "RCC miscellaneous configurations reset register."]
     #[inline(always)]
     pub const fn miscrstr(self) -> crate::common::Reg<regs::Miscrstr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
     }
-    #[doc = "RCC memories reset register."]
+    #[doc = "RCC embedded memories reset register."]
     #[inline(always)]
     pub const fn memrstr(self) -> crate::common::Reg<regs::Memrstr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x020cusize) as _) }
     }
-    #[doc = "RCC AHB1 Reset register."]
+    #[doc = "RCC AHB1 reset register."]
     #[inline(always)]
     pub const fn ahb1rstr(self) -> crate::common::Reg<regs::Ahb1rstr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
@@ -268,17 +258,17 @@ impl Rcc {
     pub const fn divenr(self) -> crate::common::Reg<regs::Divenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0240usize) as _) }
     }
-    #[doc = "RCC SoC buses enable register."]
+    #[doc = "RCC embedded buses enable register."]
     #[inline(always)]
     pub const fn busenr(self) -> crate::common::Reg<regs::Busenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0244usize) as _) }
     }
-    #[doc = "RCC miscellaneous configuration enable register."]
+    #[doc = "RCC miscellaneous configurations enable register."]
     #[inline(always)]
     pub const fn miscenr(self) -> crate::common::Reg<regs::Miscenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0248usize) as _) }
     }
-    #[doc = "RCC memory enable register."]
+    #[doc = "RCC embedded memories enable register."]
     #[inline(always)]
     pub const fn memenr(self) -> crate::common::Reg<regs::Memenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x024cusize) as _) }
@@ -343,799 +333,764 @@ impl Rcc {
     pub const fn apb5enr(self) -> crate::common::Reg<regs::Apb5enr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x027cusize) as _) }
     }
-    #[doc = "RCC dividers Sleep enable register."]
-    #[inline(always)]
-    pub const fn divlpenr(self) -> crate::common::Reg<regs::Divlpenr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0280usize) as _) }
-    }
-    #[doc = "RCC SoC buses Sleep enable register."]
+    #[doc = "RCC embedded buses sleep enable register."]
     #[inline(always)]
     pub const fn buslpenr(self) -> crate::common::Reg<regs::Buslpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0284usize) as _) }
     }
-    #[doc = "RCC miscellaneous configurations Sleep enable register."]
+    #[doc = "RCC miscellaneous configurations sleep enable register."]
     #[inline(always)]
     pub const fn misclpenr(self) -> crate::common::Reg<regs::Misclpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0288usize) as _) }
     }
-    #[doc = "RCC memory Sleep enable register."]
+    #[doc = "RCC embedded memories sleep enable register."]
     #[inline(always)]
     pub const fn memlpenr(self) -> crate::common::Reg<regs::Memlpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x028cusize) as _) }
     }
-    #[doc = "RCC AHB1 Sleep enable register."]
+    #[doc = "RCC AHB1 sleep enable register."]
     #[inline(always)]
     pub const fn ahb1lpenr(self) -> crate::common::Reg<regs::Ahb1lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0290usize) as _) }
     }
-    #[doc = "RCC AHB2 Sleep enable register."]
+    #[doc = "RCC AHB2 sleep enable register."]
     #[inline(always)]
     pub const fn ahb2lpenr(self) -> crate::common::Reg<regs::Ahb2lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0294usize) as _) }
     }
-    #[doc = "RCC AHB3 Sleep enable register."]
+    #[doc = "RCC AHB3 sleep enable register."]
     #[inline(always)]
     pub const fn ahb3lpenr(self) -> crate::common::Reg<regs::Ahb3lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0298usize) as _) }
     }
-    #[doc = "RCC AHB4 Sleep enable register."]
+    #[doc = "RCC AHB4 sleep enable register."]
     #[inline(always)]
     pub const fn ahb4lpenr(self) -> crate::common::Reg<regs::Ahb4lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x029cusize) as _) }
     }
-    #[doc = "RCC AHB5 Sleep enable register."]
+    #[doc = "RCC AHB5 sleep enable register."]
     #[inline(always)]
     pub const fn ahb5lpenr(self) -> crate::common::Reg<regs::Ahb5lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02a0usize) as _) }
     }
-    #[doc = "RCC APB1L Sleep enable register."]
+    #[doc = "RCC APB1L sleep enable register."]
     #[inline(always)]
     pub const fn apb1llpenr(self) -> crate::common::Reg<regs::Apb1llpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02a4usize) as _) }
     }
-    #[doc = "RCC APB1H Sleep enable register."]
+    #[doc = "RCC APB1H sleep enable register."]
     #[inline(always)]
     pub const fn apb1hlpenr(self) -> crate::common::Reg<regs::Apb1hlpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02a8usize) as _) }
     }
-    #[doc = "RCC APB2 Sleep enable register."]
+    #[doc = "RCC APB2 sleep enable register."]
     #[inline(always)]
     pub const fn apb2lpenr(self) -> crate::common::Reg<regs::Apb2lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02acusize) as _) }
     }
-    #[doc = "RCC APB3 Sleep enable register."]
+    #[doc = "RCC APB3 sleep enable register."]
     #[inline(always)]
     pub const fn apb3lpenr(self) -> crate::common::Reg<regs::Apb3lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02b0usize) as _) }
     }
-    #[doc = "RCC APB4L Sleep enable register."]
+    #[doc = "RCC APB4L sleep enable register."]
     #[inline(always)]
     pub const fn apb4llpenr(self) -> crate::common::Reg<regs::Apb4llpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02b4usize) as _) }
     }
-    #[doc = "RCC APB4H Sleep enable register."]
+    #[doc = "RCC APB4H sleep enable register."]
     #[inline(always)]
     pub const fn apb4hlpenr(self) -> crate::common::Reg<regs::Apb4hlpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02b8usize) as _) }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC APB5 sleep enable register."]
     #[inline(always)]
     pub const fn apb5lpenr(self) -> crate::common::Reg<regs::Apb5lpenr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02bcusize) as _) }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC reset duration control register."]
     #[inline(always)]
     pub const fn rdcr(self) -> crate::common::Reg<regs::Rdcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x044cusize) as _) }
     }
-    #[doc = "RCC oscillator secure configuration register0."]
+    #[doc = "RCC oscillator secure configuration register 0."]
     #[inline(always)]
     pub const fn seccfgr0(self) -> crate::common::Reg<regs::Seccfgr0, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0780usize) as _) }
     }
-    #[doc = "RCC oscillator privilege configuration register0."]
+    #[doc = "RCC oscillator privilege configuration register 0."]
     #[inline(always)]
     pub const fn privcfgr0(self) -> crate::common::Reg<regs::Privcfgr0, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0784usize) as _) }
     }
-    #[doc = "RCC oscillator lock configuration register0."]
+    #[doc = "RCC oscillator lock configuration register 0."]
     #[inline(always)]
     pub const fn lockcfgr0(self) -> crate::common::Reg<regs::Lockcfgr0, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0788usize) as _) }
     }
-    #[doc = "RCC oscillator public configuration register0."]
+    #[doc = "RCC oscillator public configuration register 0."]
     #[inline(always)]
     pub const fn pubcfgr0(self) -> crate::common::Reg<regs::Pubcfgr0, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x078cusize) as _) }
     }
-    #[doc = "RCC PLL secure configuration register1."]
+    #[doc = "RCC PLL secure configuration register 1."]
     #[inline(always)]
     pub const fn seccfgr1(self) -> crate::common::Reg<regs::Seccfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0790usize) as _) }
     }
-    #[doc = "RCC PLL privilege configuration register1."]
+    #[doc = "RCC PLL privilege configuration register 1."]
     #[inline(always)]
     pub const fn privcfgr1(self) -> crate::common::Reg<regs::Privcfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0794usize) as _) }
     }
-    #[doc = "RCC PLL lock configuration register1."]
+    #[doc = "RCC PLL lock configuration register 1."]
     #[inline(always)]
     pub const fn lockcfgr1(self) -> crate::common::Reg<regs::Lockcfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0798usize) as _) }
     }
-    #[doc = "RCC PLL public configuration register1."]
+    #[doc = "RCC PLL public configuration register 1."]
     #[inline(always)]
     pub const fn pubcfgr1(self) -> crate::common::Reg<regs::Pubcfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x079cusize) as _) }
     }
-    #[doc = "RCC divider secure configuration register2."]
+    #[doc = "RCC divider secure configuration register 2."]
     #[inline(always)]
     pub const fn seccfgr2(self) -> crate::common::Reg<regs::Seccfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07a0usize) as _) }
     }
-    #[doc = "RCC divider privilege configuration register2."]
+    #[doc = "RCC divider privilege configuration register 2."]
     #[inline(always)]
     pub const fn privcfgr2(self) -> crate::common::Reg<regs::Privcfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07a4usize) as _) }
     }
-    #[doc = "RCC divider lock configuration register2."]
+    #[doc = "RCC divider lock configuration register 2."]
     #[inline(always)]
     pub const fn lockcfgr2(self) -> crate::common::Reg<regs::Lockcfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07a8usize) as _) }
     }
-    #[doc = "RCC divider public configuration register2."]
+    #[doc = "RCC divider public configuration register 2."]
     #[inline(always)]
     pub const fn pubcfgr2(self) -> crate::common::Reg<regs::Pubcfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07acusize) as _) }
     }
-    #[doc = "RCC system secure configuration register3."]
+    #[doc = "RCC system secure configuration register 3."]
     #[inline(always)]
     pub const fn seccfgr3(self) -> crate::common::Reg<regs::Seccfgr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07b0usize) as _) }
     }
-    #[doc = "RCC system privilege configuration register3."]
+    #[doc = "RCC system privilege configuration register 3."]
     #[inline(always)]
     pub const fn privcfgr3(self) -> crate::common::Reg<regs::Privcfgr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07b4usize) as _) }
     }
-    #[doc = "RCC system lock configuration register3."]
+    #[doc = "RCC system lock configuration register 3."]
     #[inline(always)]
     pub const fn lockcfgr3(self) -> crate::common::Reg<regs::Lockcfgr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07b8usize) as _) }
     }
-    #[doc = "RCC system public configuration register3."]
+    #[doc = "RCC system public configuration register 3."]
     #[inline(always)]
     pub const fn pubcfgr3(self) -> crate::common::Reg<regs::Pubcfgr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07bcusize) as _) }
     }
-    #[doc = "RCC bus secure configuration register4."]
+    #[doc = "RCC bus secure configuration register 4."]
     #[inline(always)]
     pub const fn seccfgr4(self) -> crate::common::Reg<regs::Seccfgr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07c0usize) as _) }
     }
-    #[doc = "RCC bus privilege configuration register4."]
+    #[doc = "RCC bus privilege configuration register 4."]
     #[inline(always)]
     pub const fn privcfgr4(self) -> crate::common::Reg<regs::Privcfgr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07c4usize) as _) }
     }
-    #[doc = "RCC bus lock configuration register4."]
+    #[doc = "RCC bus lock configuration register 4."]
     #[inline(always)]
     pub const fn lockcfgr4(self) -> crate::common::Reg<regs::Lockcfgr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07c8usize) as _) }
     }
-    #[doc = "RCC bus public configuration register4."]
+    #[doc = "RCC bus public configuration register 4."]
     #[inline(always)]
     pub const fn pubcfgr4(self) -> crate::common::Reg<regs::Pubcfgr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07ccusize) as _) }
     }
-    #[doc = "RCC bus public configuration register4."]
+    #[doc = "RCC bus public configuration register 5."]
     #[inline(always)]
     pub const fn pubcfgr5(self) -> crate::common::Reg<regs::Pubcfgr5, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x07d0usize) as _) }
     }
     #[doc = "RCC control set register."]
     #[inline(always)]
-    pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::RW> {
+    pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0800usize) as _) }
     }
-    #[doc = "RCC Stop configuration register."]
+    #[doc = "RCC Stop mode control set register."]
     #[inline(always)]
-    pub const fn stopcsr(self) -> crate::common::Reg<regs::Stopcsr, crate::common::RW> {
+    pub const fn stopcsr(self) -> crate::common::Reg<regs::Stopcsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0808usize) as _) }
     }
-    #[doc = "RCC bus reset set register."]
+    #[doc = "RCC miscellaneous configurations reset set register."]
     #[inline(always)]
-    pub const fn busrstsr(self) -> crate::common::Reg<regs::Busrstsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a04usize) as _) }
-    }
-    #[doc = "RCC miscellaneous reset register."]
-    #[inline(always)]
-    pub const fn miscrstsr(self) -> crate::common::Reg<regs::Miscrstsr, crate::common::RW> {
+    pub const fn miscrstsr(self) -> crate::common::Reg<regs::Miscrstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a08usize) as _) }
     }
-    #[doc = "RCC memory reset register."]
+    #[doc = "RCC embedded memories reset set register."]
     #[inline(always)]
-    pub const fn memrstsr(self) -> crate::common::Reg<regs::Memrstsr, crate::common::RW> {
+    pub const fn memrstsr(self) -> crate::common::Reg<regs::Memrstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a0cusize) as _) }
     }
-    #[doc = "RCC AHB1 reset register."]
+    #[doc = "RCC AHB1 reset set register."]
     #[inline(always)]
-    pub const fn ahb1rstsr(self) -> crate::common::Reg<regs::Ahb1rstsr, crate::common::RW> {
+    pub const fn ahb1rstsr(self) -> crate::common::Reg<regs::Ahb1rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a10usize) as _) }
     }
-    #[doc = "RCC AHB2 reset register."]
+    #[doc = "RCC AHB2 reset set register."]
     #[inline(always)]
-    pub const fn ahb2rstsr(self) -> crate::common::Reg<regs::Ahb2rstsr, crate::common::RW> {
+    pub const fn ahb2rstsr(self) -> crate::common::Reg<regs::Ahb2rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a14usize) as _) }
     }
-    #[doc = "RCC AHB3 reset register."]
+    #[doc = "RCC AHB3 reset set register."]
     #[inline(always)]
-    pub const fn ahb3rstsr(self) -> crate::common::Reg<regs::Ahb3rstsr, crate::common::RW> {
+    pub const fn ahb3rstsr(self) -> crate::common::Reg<regs::Ahb3rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a18usize) as _) }
     }
-    #[doc = "RCC AHB4 reset register."]
+    #[doc = "RCC AHB4 reset set register."]
     #[inline(always)]
-    pub const fn ahb4rstsr(self) -> crate::common::Reg<regs::Ahb4rstsr, crate::common::RW> {
+    pub const fn ahb4rstsr(self) -> crate::common::Reg<regs::Ahb4rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a1cusize) as _) }
     }
-    #[doc = "RCC AHB5 reset register."]
+    #[doc = "RCC AHB5 reset set register."]
     #[inline(always)]
-    pub const fn ahb5rstsr(self) -> crate::common::Reg<regs::Ahb5rstsr, crate::common::RW> {
+    pub const fn ahb5rstsr(self) -> crate::common::Reg<regs::Ahb5rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a20usize) as _) }
     }
-    #[doc = "RCC APB1L reset register."]
+    #[doc = "RCC APB1L reset set register."]
     #[inline(always)]
-    pub const fn apb1lrstsr(self) -> crate::common::Reg<regs::Apb1lrstsr, crate::common::RW> {
+    pub const fn apb1lrstsr(self) -> crate::common::Reg<regs::Apb1lrstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a24usize) as _) }
     }
-    #[doc = "RCC APB1H reset register."]
+    #[doc = "RCC APB1H reset set register."]
     #[inline(always)]
-    pub const fn apb1hrstsr(self) -> crate::common::Reg<regs::Apb1hrstsr, crate::common::RW> {
+    pub const fn apb1hrstsr(self) -> crate::common::Reg<regs::Apb1hrstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a28usize) as _) }
     }
-    #[doc = "RCC APB2 reset register."]
+    #[doc = "RCC APB2 reset set register."]
     #[inline(always)]
-    pub const fn apb2rstsr(self) -> crate::common::Reg<regs::Apb2rstsr, crate::common::RW> {
+    pub const fn apb2rstsr(self) -> crate::common::Reg<regs::Apb2rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a2cusize) as _) }
     }
-    #[doc = "RCC APB4L reset register."]
+    #[doc = "RCC APB4L reset set register."]
     #[inline(always)]
-    pub const fn apb4lrstsr(self) -> crate::common::Reg<regs::Apb4lrstsr, crate::common::RW> {
+    pub const fn apb4lrstsr(self) -> crate::common::Reg<regs::Apb4lrstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a34usize) as _) }
     }
-    #[doc = "RCC APB4H reset register."]
+    #[doc = "RCC APB4H reset set register."]
     #[inline(always)]
-    pub const fn apb4hrstsr(self) -> crate::common::Reg<regs::Apb4hrstsr, crate::common::RW> {
+    pub const fn apb4hrstsr(self) -> crate::common::Reg<regs::Apb4hrstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a38usize) as _) }
     }
-    #[doc = "RCC APB5 reset register."]
+    #[doc = "RCC APB5 reset set register."]
     #[inline(always)]
-    pub const fn apb5rstsr(self) -> crate::common::Reg<regs::Apb5rstsr, crate::common::RW> {
+    pub const fn apb5rstsr(self) -> crate::common::Reg<regs::Apb5rstsr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a3cusize) as _) }
     }
-    #[doc = "RCC Divider enable register."]
+    #[doc = "RCC IC dividers enable set register."]
     #[inline(always)]
-    pub const fn divensr(self) -> crate::common::Reg<regs::Divensr, crate::common::RW> {
+    pub const fn divensr(self) -> crate::common::Reg<regs::Divensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a40usize) as _) }
     }
-    #[doc = "RCC bus enable register."]
+    #[doc = "RCC embedded buses enable set register."]
     #[inline(always)]
-    pub const fn busensr(self) -> crate::common::Reg<regs::Busensr, crate::common::RW> {
+    pub const fn busensr(self) -> crate::common::Reg<regs::Busensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a44usize) as _) }
     }
-    #[doc = "RCC miscellaneous enable register."]
+    #[doc = "RCC miscellaneous configurations enable set register."]
     #[inline(always)]
-    pub const fn miscensr(self) -> crate::common::Reg<regs::Miscensr, crate::common::RW> {
+    pub const fn miscensr(self) -> crate::common::Reg<regs::Miscensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a48usize) as _) }
     }
-    #[doc = "RCC memory enable register."]
+    #[doc = "RCC embedded memories enable set register."]
     #[inline(always)]
-    pub const fn memensr(self) -> crate::common::Reg<regs::Memensr, crate::common::RW> {
+    pub const fn memensr(self) -> crate::common::Reg<regs::Memensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a4cusize) as _) }
     }
-    #[doc = "RCC AHB1 enable register."]
+    #[doc = "RCC AHB1 enable set register."]
     #[inline(always)]
-    pub const fn ahb1ensr(self) -> crate::common::Reg<regs::Ahb1ensr, crate::common::RW> {
+    pub const fn ahb1ensr(self) -> crate::common::Reg<regs::Ahb1ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a50usize) as _) }
     }
-    #[doc = "RCC AHB2 enable register."]
+    #[doc = "RCC AHB2 enable set register."]
     #[inline(always)]
-    pub const fn ahb2ensr(self) -> crate::common::Reg<regs::Ahb2ensr, crate::common::RW> {
+    pub const fn ahb2ensr(self) -> crate::common::Reg<regs::Ahb2ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a54usize) as _) }
     }
-    #[doc = "RCC AHB3 enable register."]
+    #[doc = "RCC AHB3 enable set register."]
     #[inline(always)]
-    pub const fn ahb3ensr(self) -> crate::common::Reg<regs::Ahb3ensr, crate::common::RW> {
+    pub const fn ahb3ensr(self) -> crate::common::Reg<regs::Ahb3ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a58usize) as _) }
     }
-    #[doc = "RCC AHB4 enable register."]
+    #[doc = "RCC AHB4 enable set register."]
     #[inline(always)]
-    pub const fn ahb4ensr(self) -> crate::common::Reg<regs::Ahb4ensr, crate::common::RW> {
+    pub const fn ahb4ensr(self) -> crate::common::Reg<regs::Ahb4ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a5cusize) as _) }
     }
-    #[doc = "RCC AHB5 enable register."]
+    #[doc = "RCC AHB5 enable set register."]
     #[inline(always)]
-    pub const fn ahb5ensr(self) -> crate::common::Reg<regs::Ahb5ensr, crate::common::RW> {
+    pub const fn ahb5ensr(self) -> crate::common::Reg<regs::Ahb5ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a60usize) as _) }
     }
-    #[doc = "RCC APB1L enable register."]
+    #[doc = "RCC APB1L enable set register."]
     #[inline(always)]
-    pub const fn apb1lensr(self) -> crate::common::Reg<regs::Apb1lensr, crate::common::RW> {
+    pub const fn apb1lensr(self) -> crate::common::Reg<regs::Apb1lensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a64usize) as _) }
     }
-    #[doc = "RCC APB1H enable register."]
+    #[doc = "RCC APB1H enable set register."]
     #[inline(always)]
-    pub const fn apb1hensr(self) -> crate::common::Reg<regs::Apb1hensr, crate::common::RW> {
+    pub const fn apb1hensr(self) -> crate::common::Reg<regs::Apb1hensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a68usize) as _) }
     }
-    #[doc = "RCC APB2 enable register."]
+    #[doc = "RCC APB2 enable set register."]
     #[inline(always)]
-    pub const fn apb2ensr(self) -> crate::common::Reg<regs::Apb2ensr, crate::common::RW> {
+    pub const fn apb2ensr(self) -> crate::common::Reg<regs::Apb2ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a6cusize) as _) }
     }
-    #[doc = "RCC APB3 enable register."]
+    #[doc = "RCC APB3 enable set register."]
     #[inline(always)]
-    pub const fn apb3ensr(self) -> crate::common::Reg<regs::Apb3ensr, crate::common::RW> {
+    pub const fn apb3ensr(self) -> crate::common::Reg<regs::Apb3ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a70usize) as _) }
     }
-    #[doc = "RCC APB4L enable register."]
+    #[doc = "RCC APB4L enable set register."]
     #[inline(always)]
-    pub const fn apb4lensr(self) -> crate::common::Reg<regs::Apb4lensr, crate::common::RW> {
+    pub const fn apb4lensr(self) -> crate::common::Reg<regs::Apb4lensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a74usize) as _) }
     }
-    #[doc = "RCC APB4H enable register."]
+    #[doc = "RCC APB4H enable set register."]
     #[inline(always)]
-    pub const fn apb4hensr(self) -> crate::common::Reg<regs::Apb4hensr, crate::common::RW> {
+    pub const fn apb4hensr(self) -> crate::common::Reg<regs::Apb4hensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a78usize) as _) }
     }
-    #[doc = "RCC APB5 enable register."]
+    #[doc = "RCC APB5 enable set register."]
     #[inline(always)]
-    pub const fn apb5ensr(self) -> crate::common::Reg<regs::Apb5ensr, crate::common::RW> {
+    pub const fn apb5ensr(self) -> crate::common::Reg<regs::Apb5ensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a7cusize) as _) }
     }
-    #[doc = "RCC divider Sleep enable register."]
+    #[doc = "RCC embedded buses sleep enable set register."]
     #[inline(always)]
-    pub const fn divlpensr(self) -> crate::common::Reg<regs::Divlpensr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a80usize) as _) }
-    }
-    #[doc = "RCC bus Sleep enable register."]
-    #[inline(always)]
-    pub const fn buslpensr(self) -> crate::common::Reg<regs::Buslpensr, crate::common::RW> {
+    pub const fn buslpensr(self) -> crate::common::Reg<regs::Buslpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a84usize) as _) }
     }
-    #[doc = "RCC miscellaneous Sleep enable register."]
+    #[doc = "RCC miscellaneous configurations sleep enable set register."]
     #[inline(always)]
-    pub const fn misclpensr(self) -> crate::common::Reg<regs::Misclpensr, crate::common::RW> {
+    pub const fn misclpensr(self) -> crate::common::Reg<regs::Misclpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a88usize) as _) }
     }
-    #[doc = "RCC memory sleep enable register."]
+    #[doc = "RCC embedded memories sleep enable set register."]
     #[inline(always)]
-    pub const fn memlpensr(self) -> crate::common::Reg<regs::Memlpensr, crate::common::RW> {
+    pub const fn memlpensr(self) -> crate::common::Reg<regs::Memlpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a8cusize) as _) }
     }
-    #[doc = "RCC AHB1 Sleep enable register."]
+    #[doc = "RCC AHB1 sleep enable set register."]
     #[inline(always)]
-    pub const fn ahb1lpensr(self) -> crate::common::Reg<regs::Ahb1lpensr, crate::common::RW> {
+    pub const fn ahb1lpensr(self) -> crate::common::Reg<regs::Ahb1lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a90usize) as _) }
     }
-    #[doc = "RCC AHB2 Sleep enable register."]
+    #[doc = "RCC AHB2 sleep enable set register."]
     #[inline(always)]
-    pub const fn ahb2lpensr(self) -> crate::common::Reg<regs::Ahb2lpensr, crate::common::RW> {
+    pub const fn ahb2lpensr(self) -> crate::common::Reg<regs::Ahb2lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a94usize) as _) }
     }
-    #[doc = "RCC AHB3 Sleep enable register."]
+    #[doc = "RCC AHB3 sleep enable set register."]
     #[inline(always)]
-    pub const fn ahb3lpensr(self) -> crate::common::Reg<regs::Ahb3lpensr, crate::common::RW> {
+    pub const fn ahb3lpensr(self) -> crate::common::Reg<regs::Ahb3lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a98usize) as _) }
     }
-    #[doc = "RCC AHB4 Sleep enable register."]
+    #[doc = "RCC AHB4 sleep enable set register."]
     #[inline(always)]
-    pub const fn ahb4lpensr(self) -> crate::common::Reg<regs::Ahb4lpensr, crate::common::RW> {
+    pub const fn ahb4lpensr(self) -> crate::common::Reg<regs::Ahb4lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0a9cusize) as _) }
     }
-    #[doc = "RCC AHB5 Sleep enable register."]
+    #[doc = "RCC AHB5 sleep enable set register."]
     #[inline(always)]
-    pub const fn ahb5lpensr(self) -> crate::common::Reg<regs::Ahb5lpensr, crate::common::RW> {
+    pub const fn ahb5lpensr(self) -> crate::common::Reg<regs::Ahb5lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0aa0usize) as _) }
     }
-    #[doc = "RCC APB1L Sleep enable register."]
+    #[doc = "RCC APB1L sleep enable set register."]
     #[inline(always)]
-    pub const fn apb1llpensr(self) -> crate::common::Reg<regs::Apb1llpensr, crate::common::RW> {
+    pub const fn apb1llpensr(self) -> crate::common::Reg<regs::Apb1llpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0aa4usize) as _) }
     }
-    #[doc = "RCC APB1H Sleep enable register."]
+    #[doc = "RCC APB1H sleep enable set register."]
     #[inline(always)]
-    pub const fn apb1hlpensr(self) -> crate::common::Reg<regs::Apb1hlpensr, crate::common::RW> {
+    pub const fn apb1hlpensr(self) -> crate::common::Reg<regs::Apb1hlpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0aa8usize) as _) }
     }
-    #[doc = "RCC APB2 Sleep enable register."]
+    #[doc = "RCC APB2 sleep enable set register."]
     #[inline(always)]
-    pub const fn apb2lpensr(self) -> crate::common::Reg<regs::Apb2lpensr, crate::common::RW> {
+    pub const fn apb2lpensr(self) -> crate::common::Reg<regs::Apb2lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0aacusize) as _) }
     }
-    #[doc = "RCC APB3 Sleep enable register."]
+    #[doc = "RCC APB3 sleep enable set register."]
     #[inline(always)]
-    pub const fn apb3lpensr(self) -> crate::common::Reg<regs::Apb3lpensr, crate::common::RW> {
+    pub const fn apb3lpensr(self) -> crate::common::Reg<regs::Apb3lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ab0usize) as _) }
     }
-    #[doc = "RCC APB4L Sleep enable register."]
+    #[doc = "RCC APB4L sleep enable set register."]
     #[inline(always)]
-    pub const fn apb4llpensr(self) -> crate::common::Reg<regs::Apb4llpensr, crate::common::RW> {
+    pub const fn apb4llpensr(self) -> crate::common::Reg<regs::Apb4llpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ab4usize) as _) }
     }
-    #[doc = "RCC APB4H Sleep enable register."]
+    #[doc = "RCC APB4H sleep enable set register."]
     #[inline(always)]
-    pub const fn apb4hlpensr(self) -> crate::common::Reg<regs::Apb4hlpensr, crate::common::RW> {
+    pub const fn apb4hlpensr(self) -> crate::common::Reg<regs::Apb4hlpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0ab8usize) as _) }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC APB5 sleep enable set register."]
     #[inline(always)]
-    pub const fn apb5lpensr(self) -> crate::common::Reg<regs::Apb5lpensr, crate::common::RW> {
+    pub const fn apb5lpensr(self) -> crate::common::Reg<regs::Apb5lpensr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0abcusize) as _) }
     }
-    #[doc = "RCC oscillator privilege configuration register0."]
+    #[doc = "RCC oscillator privilege configuration set register 0."]
     #[inline(always)]
-    pub const fn privcfgsr0(self) -> crate::common::Reg<regs::Privcfgsr0, crate::common::RW> {
+    pub const fn privcfgsr0(self) -> crate::common::Reg<regs::Privcfgsr0, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0f84usize) as _) }
     }
-    #[doc = "RCC oscillator public configuration register0."]
+    #[doc = "RCC oscillator public configuration set register 0."]
     #[inline(always)]
-    pub const fn pubcfgsr0(self) -> crate::common::Reg<regs::Pubcfgsr0, crate::common::RW> {
+    pub const fn pubcfgsr0(self) -> crate::common::Reg<regs::Pubcfgsr0, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0f8cusize) as _) }
     }
-    #[doc = "RCC PLL privilege configuration register1."]
+    #[doc = "RCC PLL privilege configuration set register 1."]
     #[inline(always)]
-    pub const fn privcfgsr1(self) -> crate::common::Reg<regs::Privcfgsr1, crate::common::RW> {
+    pub const fn privcfgsr1(self) -> crate::common::Reg<regs::Privcfgsr1, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0f94usize) as _) }
     }
-    #[doc = "RCC PLL public configuration register1."]
+    #[doc = "RCC PLL public configuration set register 1."]
     #[inline(always)]
-    pub const fn pubcfgsr1(self) -> crate::common::Reg<regs::Pubcfgsr1, crate::common::RW> {
+    pub const fn pubcfgsr1(self) -> crate::common::Reg<regs::Pubcfgsr1, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0f9cusize) as _) }
     }
-    #[doc = "RCC divider privilege configuration register2."]
+    #[doc = "RCC divider privilege configuration set register 2."]
     #[inline(always)]
-    pub const fn privcfgsr2(self) -> crate::common::Reg<regs::Privcfgsr2, crate::common::RW> {
+    pub const fn privcfgsr2(self) -> crate::common::Reg<regs::Privcfgsr2, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fa4usize) as _) }
     }
-    #[doc = "RCC divider public configuration register2."]
+    #[doc = "RCC divider public configuration set register 2."]
     #[inline(always)]
-    pub const fn pubcfgsr2(self) -> crate::common::Reg<regs::Pubcfgsr2, crate::common::RW> {
+    pub const fn pubcfgsr2(self) -> crate::common::Reg<regs::Pubcfgsr2, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0facusize) as _) }
     }
-    #[doc = "RCC system secure configuration register3."]
+    #[doc = "RCC system privilege configuration set register 3."]
     #[inline(always)]
-    pub const fn seccfgsr3(self) -> crate::common::Reg<regs::Seccfgsr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fb0usize) as _) }
-    }
-    #[doc = "RCC system privilege configuration register3."]
-    #[inline(always)]
-    pub const fn privcfgsr3(self) -> crate::common::Reg<regs::Privcfgsr3, crate::common::RW> {
+    pub const fn privcfgsr3(self) -> crate::common::Reg<regs::Privcfgsr3, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fb4usize) as _) }
     }
-    #[doc = "RCC system lock configuration register3."]
+    #[doc = "RCC system public configuration set register 3."]
     #[inline(always)]
-    pub const fn lockcfgsr3(self) -> crate::common::Reg<regs::Lockcfgsr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fb8usize) as _) }
-    }
-    #[doc = "RCC system public configuration register3."]
-    #[inline(always)]
-    pub const fn pubcfgsr3(self) -> crate::common::Reg<regs::Pubcfgsr3, crate::common::RW> {
+    pub const fn pubcfgsr3(self) -> crate::common::Reg<regs::Pubcfgsr3, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fbcusize) as _) }
     }
-    #[doc = "RCC privilege configuration register4."]
+    #[doc = "RCC bus privilege configuration set register 4."]
     #[inline(always)]
-    pub const fn privcfgsr4(self) -> crate::common::Reg<regs::Privcfgsr4, crate::common::RW> {
+    pub const fn privcfgsr4(self) -> crate::common::Reg<regs::Privcfgsr4, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fc4usize) as _) }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration set register 4."]
     #[inline(always)]
-    pub const fn pubcfgsr4(self) -> crate::common::Reg<regs::Pubcfgsr4, crate::common::RW> {
+    pub const fn pubcfgsr4(self) -> crate::common::Reg<regs::Pubcfgsr4, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fccusize) as _) }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration set register 5."]
     #[inline(always)]
-    pub const fn pubcfgsr5(self) -> crate::common::Reg<regs::Pubcfgsr5, crate::common::RW> {
+    pub const fn pubcfgsr5(self) -> crate::common::Reg<regs::Pubcfgsr5, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0fd0usize) as _) }
     }
-    #[doc = "RCC control Clear register."]
+    #[doc = "RCC control clear register."]
     #[inline(always)]
-    pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
+    pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1000usize) as _) }
     }
-    #[doc = "RCC StopCCR configuration register."]
+    #[doc = "RCC Stop mode control clear register."]
     #[inline(always)]
-    pub const fn stopccr(self) -> crate::common::Reg<regs::Stopccr, crate::common::RW> {
+    pub const fn stopccr(self) -> crate::common::Reg<regs::Stopccr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1008usize) as _) }
     }
-    #[doc = "RCC bus reset register."]
+    #[doc = "RCC miscellaneous configurations reset clear register."]
     #[inline(always)]
-    pub const fn busrstcr(self) -> crate::common::Reg<regs::Busrstcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1204usize) as _) }
-    }
-    #[doc = "RCC miscellaneous reset register."]
-    #[inline(always)]
-    pub const fn miscrstcr(self) -> crate::common::Reg<regs::Miscrstcr, crate::common::RW> {
+    pub const fn miscrstcr(self) -> crate::common::Reg<regs::Miscrstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1208usize) as _) }
     }
-    #[doc = "RCC memory reset register."]
+    #[doc = "RCC embedded memories reset clear register."]
     #[inline(always)]
-    pub const fn memrstcr(self) -> crate::common::Reg<regs::Memrstcr, crate::common::RW> {
+    pub const fn memrstcr(self) -> crate::common::Reg<regs::Memrstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x120cusize) as _) }
     }
-    #[doc = "RCC AHB1 reset register."]
+    #[doc = "RCC AHB1 reset clear register."]
     #[inline(always)]
-    pub const fn ahb1rstcr(self) -> crate::common::Reg<regs::Ahb1rstcr, crate::common::RW> {
+    pub const fn ahb1rstcr(self) -> crate::common::Reg<regs::Ahb1rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1210usize) as _) }
     }
-    #[doc = "RCC AHB2 Reset register."]
+    #[doc = "RCC AHB2 reset clear register."]
     #[inline(always)]
-    pub const fn ahb2rstcr(self) -> crate::common::Reg<regs::Ahb2rstcr, crate::common::RW> {
+    pub const fn ahb2rstcr(self) -> crate::common::Reg<regs::Ahb2rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1214usize) as _) }
     }
-    #[doc = "RCC AHB3 reset register."]
+    #[doc = "RCC AHB3 reset clear register."]
     #[inline(always)]
-    pub const fn ahb3rstcr(self) -> crate::common::Reg<regs::Ahb3rstcr, crate::common::RW> {
+    pub const fn ahb3rstcr(self) -> crate::common::Reg<regs::Ahb3rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1218usize) as _) }
     }
-    #[doc = "RCC AHB4 reset register."]
+    #[doc = "RCC AHB4 reset clear register."]
     #[inline(always)]
-    pub const fn ahb4rstcr(self) -> crate::common::Reg<regs::Ahb4rstcr, crate::common::RW> {
+    pub const fn ahb4rstcr(self) -> crate::common::Reg<regs::Ahb4rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x121cusize) as _) }
     }
-    #[doc = "RCC AHB5 reset register."]
+    #[doc = "RCC AHB5 reset clear register."]
     #[inline(always)]
-    pub const fn ahb5rstcr(self) -> crate::common::Reg<regs::Ahb5rstcr, crate::common::RW> {
+    pub const fn ahb5rstcr(self) -> crate::common::Reg<regs::Ahb5rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1220usize) as _) }
     }
-    #[doc = "RCC APB1L reset register."]
+    #[doc = "RCC APB1L reset clear register."]
     #[inline(always)]
-    pub const fn apb1lrstcr(self) -> crate::common::Reg<regs::Apb1lrstcr, crate::common::RW> {
+    pub const fn apb1lrstcr(self) -> crate::common::Reg<regs::Apb1lrstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1224usize) as _) }
     }
-    #[doc = "RCC APB1H reset register."]
+    #[doc = "RCC APB1H reset clear register."]
     #[inline(always)]
-    pub const fn apb1hrstcr(self) -> crate::common::Reg<regs::Apb1hrstcr, crate::common::RW> {
+    pub const fn apb1hrstcr(self) -> crate::common::Reg<regs::Apb1hrstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1228usize) as _) }
     }
-    #[doc = "RCC APB2 reset register."]
+    #[doc = "RCC APB2 reset clear register."]
     #[inline(always)]
-    pub const fn apb2rstcr(self) -> crate::common::Reg<regs::Apb2rstcr, crate::common::RW> {
+    pub const fn apb2rstcr(self) -> crate::common::Reg<regs::Apb2rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x122cusize) as _) }
     }
-    #[doc = "RCC APB4L reset register."]
+    #[doc = "RCC APB4L reset clear register."]
     #[inline(always)]
-    pub const fn apb4lrstcr(self) -> crate::common::Reg<regs::Apb4lrstcr, crate::common::RW> {
+    pub const fn apb4lrstcr(self) -> crate::common::Reg<regs::Apb4lrstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1234usize) as _) }
     }
-    #[doc = "RCC APB4H reset register."]
+    #[doc = "RCC APB4H reset clear register."]
     #[inline(always)]
-    pub const fn apb4hrstcr(self) -> crate::common::Reg<regs::Apb4hrstcr, crate::common::RW> {
+    pub const fn apb4hrstcr(self) -> crate::common::Reg<regs::Apb4hrstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1238usize) as _) }
     }
-    #[doc = "RCC APB5 reset register."]
+    #[doc = "RCC APB5 reset clear register."]
     #[inline(always)]
-    pub const fn apb5rstcr(self) -> crate::common::Reg<regs::Apb5rstcr, crate::common::RW> {
+    pub const fn apb5rstcr(self) -> crate::common::Reg<regs::Apb5rstcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x123cusize) as _) }
     }
-    #[doc = "RCC divider enable register."]
+    #[doc = "RCC IC dividers enable clear register."]
     #[inline(always)]
-    pub const fn divencr(self) -> crate::common::Reg<regs::Divencr, crate::common::RW> {
+    pub const fn divencr(self) -> crate::common::Reg<regs::Divencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1240usize) as _) }
     }
-    #[doc = "RCC bus enable register."]
+    #[doc = "RCC embedded buses enable clear register."]
     #[inline(always)]
-    pub const fn busencr(self) -> crate::common::Reg<regs::Busencr, crate::common::RW> {
+    pub const fn busencr(self) -> crate::common::Reg<regs::Busencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1244usize) as _) }
     }
-    #[doc = "RCC miscellaneous enable register."]
+    #[doc = "RCC miscellaneous configurations enable clear register."]
     #[inline(always)]
-    pub const fn miscencr(self) -> crate::common::Reg<regs::Miscencr, crate::common::RW> {
+    pub const fn miscencr(self) -> crate::common::Reg<regs::Miscencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1248usize) as _) }
     }
-    #[doc = "RCC memory enable register."]
+    #[doc = "RCC embedded memories enable clear register."]
     #[inline(always)]
-    pub const fn memencr(self) -> crate::common::Reg<regs::Memencr, crate::common::RW> {
+    pub const fn memencr(self) -> crate::common::Reg<regs::Memencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x124cusize) as _) }
     }
-    #[doc = "RCC AHB1 enable register."]
+    #[doc = "RCC AHB1 enable clear register."]
     #[inline(always)]
-    pub const fn ahb1encr(self) -> crate::common::Reg<regs::Ahb1encr, crate::common::RW> {
+    pub const fn ahb1encr(self) -> crate::common::Reg<regs::Ahb1encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1250usize) as _) }
     }
-    #[doc = "RCC AHB2 enable register."]
+    #[doc = "RCC AHB2 enable clear register."]
     #[inline(always)]
-    pub const fn ahb2encr(self) -> crate::common::Reg<regs::Ahb2encr, crate::common::RW> {
+    pub const fn ahb2encr(self) -> crate::common::Reg<regs::Ahb2encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1254usize) as _) }
     }
-    #[doc = "RCC AHB3 enable register."]
+    #[doc = "RCC AHB3 enable clear register."]
     #[inline(always)]
-    pub const fn ahb3encr(self) -> crate::common::Reg<regs::Ahb3encr, crate::common::RW> {
+    pub const fn ahb3encr(self) -> crate::common::Reg<regs::Ahb3encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1258usize) as _) }
     }
-    #[doc = "RCC AHB4 enable register."]
+    #[doc = "RCC AHB4 enable clear register."]
     #[inline(always)]
-    pub const fn ahb4encr(self) -> crate::common::Reg<regs::Ahb4encr, crate::common::RW> {
+    pub const fn ahb4encr(self) -> crate::common::Reg<regs::Ahb4encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x125cusize) as _) }
     }
-    #[doc = "RCC AHB5 enable register."]
+    #[doc = "RCC AHB5 enable clear register."]
     #[inline(always)]
-    pub const fn ahb5encr(self) -> crate::common::Reg<regs::Ahb5encr, crate::common::RW> {
+    pub const fn ahb5encr(self) -> crate::common::Reg<regs::Ahb5encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1260usize) as _) }
     }
-    #[doc = "RCC APB1L enable register."]
+    #[doc = "RCC APB1L enable clear register."]
     #[inline(always)]
-    pub const fn apb1lencr(self) -> crate::common::Reg<regs::Apb1lencr, crate::common::RW> {
+    pub const fn apb1lencr(self) -> crate::common::Reg<regs::Apb1lencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1264usize) as _) }
     }
-    #[doc = "RCC APB1H enable register."]
+    #[doc = "RCC APB1H enable clear register."]
     #[inline(always)]
-    pub const fn apb1hencr(self) -> crate::common::Reg<regs::Apb1hencr, crate::common::RW> {
+    pub const fn apb1hencr(self) -> crate::common::Reg<regs::Apb1hencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1268usize) as _) }
     }
-    #[doc = "RCC APB2 enable register."]
+    #[doc = "RCC APB2 enable clear register."]
     #[inline(always)]
-    pub const fn apb2encr(self) -> crate::common::Reg<regs::Apb2encr, crate::common::RW> {
+    pub const fn apb2encr(self) -> crate::common::Reg<regs::Apb2encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x126cusize) as _) }
     }
-    #[doc = "RCC APB3 enable register."]
+    #[doc = "RCC APB3 enable clear register."]
     #[inline(always)]
-    pub const fn apb3encr(self) -> crate::common::Reg<regs::Apb3encr, crate::common::RW> {
+    pub const fn apb3encr(self) -> crate::common::Reg<regs::Apb3encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1270usize) as _) }
     }
-    #[doc = "RCC APB4L enable register."]
+    #[doc = "RCC APB4L enable clear register."]
     #[inline(always)]
-    pub const fn apb4lencr(self) -> crate::common::Reg<regs::Apb4lencr, crate::common::RW> {
+    pub const fn apb4lencr(self) -> crate::common::Reg<regs::Apb4lencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1274usize) as _) }
     }
-    #[doc = "RCC APB4H enable register."]
+    #[doc = "RCC APB4H enable clear register."]
     #[inline(always)]
-    pub const fn apb4hencr(self) -> crate::common::Reg<regs::Apb4hencr, crate::common::RW> {
+    pub const fn apb4hencr(self) -> crate::common::Reg<regs::Apb4hencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1278usize) as _) }
     }
-    #[doc = "RCC APB5 enable register."]
+    #[doc = "RCC APB5 enable clear register."]
     #[inline(always)]
-    pub const fn apb5encr(self) -> crate::common::Reg<regs::Apb5encr, crate::common::RW> {
+    pub const fn apb5encr(self) -> crate::common::Reg<regs::Apb5encr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x127cusize) as _) }
     }
-    #[doc = "RCC divider Sleep enable register."]
+    #[doc = "RCC embedded buses sleep enable clear register."]
     #[inline(always)]
-    pub const fn divlpencr(self) -> crate::common::Reg<regs::Divlpencr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1280usize) as _) }
-    }
-    #[doc = "RCC bus Sleep enable register."]
-    #[inline(always)]
-    pub const fn buslpencr(self) -> crate::common::Reg<regs::Buslpencr, crate::common::RW> {
+    pub const fn buslpencr(self) -> crate::common::Reg<regs::Buslpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1284usize) as _) }
     }
-    #[doc = "RCC miscellaneous Sleep enable register."]
+    #[doc = "RCC miscellaneous configurations sleep enable clear register."]
     #[inline(always)]
-    pub const fn misclpencr(self) -> crate::common::Reg<regs::Misclpencr, crate::common::RW> {
+    pub const fn misclpencr(self) -> crate::common::Reg<regs::Misclpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1288usize) as _) }
     }
-    #[doc = "RCC memory Sleep enable register."]
+    #[doc = "RCC embedded memories sleep enable clear register."]
     #[inline(always)]
-    pub const fn memlpencr(self) -> crate::common::Reg<regs::Memlpencr, crate::common::RW> {
+    pub const fn memlpencr(self) -> crate::common::Reg<regs::Memlpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x128cusize) as _) }
     }
-    #[doc = "RCC AHB1 Sleep enable register."]
+    #[doc = "RCC AHB1 sleep enable clear register."]
     #[inline(always)]
-    pub const fn ahb1lpencr(self) -> crate::common::Reg<regs::Ahb1lpencr, crate::common::RW> {
+    pub const fn ahb1lpencr(self) -> crate::common::Reg<regs::Ahb1lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1290usize) as _) }
     }
-    #[doc = "RCC AHB2 Sleep enable register."]
+    #[doc = "RCC AHB2 sleep enable clear register."]
     #[inline(always)]
-    pub const fn ahb2lpencr(self) -> crate::common::Reg<regs::Ahb2lpencr, crate::common::RW> {
+    pub const fn ahb2lpencr(self) -> crate::common::Reg<regs::Ahb2lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1294usize) as _) }
     }
-    #[doc = "RCC AHB3 Sleep enable register."]
+    #[doc = "RCC AHB3 sleep enable clear register."]
     #[inline(always)]
-    pub const fn ahb3lpencr(self) -> crate::common::Reg<regs::Ahb3lpencr, crate::common::RW> {
+    pub const fn ahb3lpencr(self) -> crate::common::Reg<regs::Ahb3lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1298usize) as _) }
     }
-    #[doc = "RCC AHB4 Sleep enable register."]
+    #[doc = "RCC AHB4 sleep enable clear register."]
     #[inline(always)]
-    pub const fn ahb4lpencr(self) -> crate::common::Reg<regs::Ahb4lpencr, crate::common::RW> {
+    pub const fn ahb4lpencr(self) -> crate::common::Reg<regs::Ahb4lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x129cusize) as _) }
     }
-    #[doc = "RCC AHB5 Sleep enable register."]
+    #[doc = "RCC AHB5 sleep enable clear register."]
     #[inline(always)]
-    pub const fn ahb5lpencr(self) -> crate::common::Reg<regs::Ahb5lpencr, crate::common::RW> {
+    pub const fn ahb5lpencr(self) -> crate::common::Reg<regs::Ahb5lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12a0usize) as _) }
     }
-    #[doc = "RCC APB1L Sleep enable register."]
+    #[doc = "RCC APB1L sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb1llpencr(self) -> crate::common::Reg<regs::Apb1llpencr, crate::common::RW> {
+    pub const fn apb1llpencr(self) -> crate::common::Reg<regs::Apb1llpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12a4usize) as _) }
     }
-    #[doc = "RCC APB1H Sleep enable register."]
+    #[doc = "RCC APB1H sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb1hlpencr(self) -> crate::common::Reg<regs::Apb1hlpencr, crate::common::RW> {
+    pub const fn apb1hlpencr(self) -> crate::common::Reg<regs::Apb1hlpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12a8usize) as _) }
     }
-    #[doc = "RCC APB2 Sleep enable register."]
+    #[doc = "RCC APB2 sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb2lpencr(self) -> crate::common::Reg<regs::Apb2lpencr, crate::common::RW> {
+    pub const fn apb2lpencr(self) -> crate::common::Reg<regs::Apb2lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12acusize) as _) }
     }
-    #[doc = "RCC APB3 Sleep enable register."]
+    #[doc = "RCC APB3 sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb3lpencr(self) -> crate::common::Reg<regs::Apb3lpencr, crate::common::RW> {
+    pub const fn apb3lpencr(self) -> crate::common::Reg<regs::Apb3lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12b0usize) as _) }
     }
-    #[doc = "RCC APB4L Sleep enable register."]
+    #[doc = "RCC APB4L sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb4llpencr(self) -> crate::common::Reg<regs::Apb4llpencr, crate::common::RW> {
+    pub const fn apb4llpencr(self) -> crate::common::Reg<regs::Apb4llpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12b4usize) as _) }
     }
-    #[doc = "RCC APB4H Sleep enable register."]
+    #[doc = "RCC APB4H sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb4hlpencr(self) -> crate::common::Reg<regs::Apb4hlpencr, crate::common::RW> {
+    pub const fn apb4hlpencr(self) -> crate::common::Reg<regs::Apb4hlpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12b8usize) as _) }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC APB5 sleep enable clear register."]
     #[inline(always)]
-    pub const fn apb5lpencr(self) -> crate::common::Reg<regs::Apb5lpencr, crate::common::RW> {
+    pub const fn apb5lpencr(self) -> crate::common::Reg<regs::Apb5lpencr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x12bcusize) as _) }
     }
-    #[doc = "RCC oscillator privilege configuration register0."]
+    #[doc = "RCC oscillator privilege configuration clear register 0."]
     #[inline(always)]
-    pub const fn privcfgcr0(self) -> crate::common::Reg<regs::Privcfgcr0, crate::common::RW> {
+    pub const fn privcfgcr0(self) -> crate::common::Reg<regs::Privcfgcr0, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1784usize) as _) }
     }
-    #[doc = "RCC oscillator public configuration register0."]
+    #[doc = "RCC oscillator public configuration clear register 0."]
     #[inline(always)]
-    pub const fn pubcfgcr0(self) -> crate::common::Reg<regs::Pubcfgcr0, crate::common::RW> {
+    pub const fn pubcfgcr0(self) -> crate::common::Reg<regs::Pubcfgcr0, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x178cusize) as _) }
     }
-    #[doc = "RCC PLL privilege configuration register1."]
+    #[doc = "RCC PLL privilege configuration clear register 1."]
     #[inline(always)]
-    pub const fn privcfgcr1(self) -> crate::common::Reg<regs::Privcfgcr1, crate::common::RW> {
+    pub const fn privcfgcr1(self) -> crate::common::Reg<regs::Privcfgcr1, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1794usize) as _) }
     }
-    #[doc = "RCC PLL public configuration register1."]
+    #[doc = "RCC PLL public configuration clear register 1."]
     #[inline(always)]
-    pub const fn pubcfgcr1(self) -> crate::common::Reg<regs::Pubcfgcr1, crate::common::RW> {
+    pub const fn pubcfgcr1(self) -> crate::common::Reg<regs::Pubcfgcr1, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x179cusize) as _) }
     }
-    #[doc = "RCC divider privilege configuration register2."]
+    #[doc = "RCC divider privilege configuration clear register 2."]
     #[inline(always)]
-    pub const fn privcfgcr2(self) -> crate::common::Reg<regs::Privcfgcr2, crate::common::RW> {
+    pub const fn privcfgcr2(self) -> crate::common::Reg<regs::Privcfgcr2, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17a4usize) as _) }
     }
-    #[doc = "RCC divider public configuration register2."]
+    #[doc = "RCC divider public configuration clear register 2."]
     #[inline(always)]
-    pub const fn pubcfgcr2(self) -> crate::common::Reg<regs::Pubcfgcr2, crate::common::RW> {
+    pub const fn pubcfgcr2(self) -> crate::common::Reg<regs::Pubcfgcr2, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17acusize) as _) }
     }
-    #[doc = "RCC system privilege configuration register3."]
+    #[doc = "RCC system privilege configuration clear register 3."]
     #[inline(always)]
-    pub const fn privcfgcr3(self) -> crate::common::Reg<regs::Privcfgcr3, crate::common::RW> {
+    pub const fn privcfgcr3(self) -> crate::common::Reg<regs::Privcfgcr3, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17b4usize) as _) }
     }
-    #[doc = "RCC system public configuration register3."]
+    #[doc = "RCC system public configuration clear register 3."]
     #[inline(always)]
-    pub const fn pubcfgcr3(self) -> crate::common::Reg<regs::Pubcfgcr3, crate::common::RW> {
+    pub const fn pubcfgcr3(self) -> crate::common::Reg<regs::Pubcfgcr3, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17bcusize) as _) }
     }
-    #[doc = "RCC privilege configuration register4."]
+    #[doc = "RCC bus privilege configuration clear register 4."]
     #[inline(always)]
-    pub const fn privcfgcr4(self) -> crate::common::Reg<regs::Privcfgcr4, crate::common::RW> {
+    pub const fn privcfgcr4(self) -> crate::common::Reg<regs::Privcfgcr4, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17c4usize) as _) }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration clear register 4."]
     #[inline(always)]
-    pub const fn pubcfgcr4(self) -> crate::common::Reg<regs::Pubcfgcr4, crate::common::RW> {
+    pub const fn pubcfgcr4(self) -> crate::common::Reg<regs::Pubcfgcr4, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17ccusize) as _) }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration clear register 5."]
     #[inline(always)]
-    pub const fn pubcfgcr5(self) -> crate::common::Reg<regs::Pubcfgcr5, crate::common::RW> {
+    pub const fn pubcfgcr5(self) -> crate::common::Reg<regs::Pubcfgcr5, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x17d0usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "RCC AHB1 enable register."]
+    #[doc = "RCC AHB1 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1encr(pub u32);
@@ -1247,7 +1202,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 enable register."]
+    #[doc = "RCC AHB1 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1ensr(pub u32);
@@ -1303,7 +1258,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 Sleep enable register."]
+    #[doc = "RCC AHB1 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1lpencr(pub u32);
@@ -1359,7 +1314,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 Sleep enable register."]
+    #[doc = "RCC AHB1 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1lpenr(pub u32);
@@ -1415,7 +1370,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 Sleep enable register."]
+    #[doc = "RCC AHB1 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1lpensr(pub u32);
@@ -1471,7 +1426,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 reset register."]
+    #[doc = "RCC AHB1 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1rstcr(pub u32);
@@ -1527,7 +1482,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 Reset register."]
+    #[doc = "RCC AHB1 reset register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1rstr(pub u32);
@@ -1583,7 +1538,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB1 reset register."]
+    #[doc = "RCC AHB1 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb1rstsr(pub u32);
@@ -1639,7 +1594,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 enable register."]
+    #[doc = "RCC AHB2 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2encr(pub u32);
@@ -1779,7 +1734,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 enable register."]
+    #[doc = "RCC AHB2 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2ensr(pub u32);
@@ -1849,7 +1804,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 Sleep enable register."]
+    #[doc = "RCC AHB2 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2lpencr(pub u32);
@@ -1919,7 +1874,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 Sleep enable register."]
+    #[doc = "RCC AHB2 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2lpenr(pub u32);
@@ -1989,7 +1944,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 Sleep enable register."]
+    #[doc = "RCC AHB2 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2lpensr(pub u32);
@@ -2059,7 +2014,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 Reset register."]
+    #[doc = "RCC AHB2 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2rstcr(pub u32);
@@ -2199,7 +2154,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB2 reset register."]
+    #[doc = "RCC AHB2 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb2rstsr(pub u32);
@@ -2269,7 +2224,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 enable register."]
+    #[doc = "RCC AHB3 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3encr(pub u32);
@@ -2549,7 +2504,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 enable register."]
+    #[doc = "RCC AHB3 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3ensr(pub u32);
@@ -2689,7 +2644,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 Sleep enable register."]
+    #[doc = "RCC AHB3 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3lpencr(pub u32);
@@ -2829,7 +2784,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 Sleep enable register."]
+    #[doc = "RCC AHB3 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3lpenr(pub u32);
@@ -2969,7 +2924,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 Sleep enable register."]
+    #[doc = "RCC AHB3 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3lpensr(pub u32);
@@ -3109,7 +3064,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 reset register."]
+    #[doc = "RCC AHB3 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3rstcr(pub u32);
@@ -3333,7 +3288,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB3 reset register."]
+    #[doc = "RCC AHB3 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb3rstsr(pub u32);
@@ -3445,7 +3400,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 enable register."]
+    #[doc = "RCC AHB4 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4encr(pub u32);
@@ -3893,7 +3848,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 enable register."]
+    #[doc = "RCC AHB4 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4ensr(pub u32);
@@ -4117,7 +4072,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 Sleep enable register."]
+    #[doc = "RCC AHB4 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4lpencr(pub u32);
@@ -4341,7 +4296,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 Sleep enable register."]
+    #[doc = "RCC AHB4 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4lpenr(pub u32);
@@ -4565,7 +4520,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 Sleep enable register."]
+    #[doc = "RCC AHB4 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4lpensr(pub u32);
@@ -4789,7 +4744,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 reset register."]
+    #[doc = "RCC AHB4 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4rstcr(pub u32);
@@ -5237,7 +5192,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB4 reset register."]
+    #[doc = "RCC AHB4 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb4rstsr(pub u32);
@@ -5461,7 +5416,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC AHB5 enable register."]
+    #[doc = "RCC AHB5 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5encr(pub u32);
@@ -5766,16 +5721,16 @@ pub mod regs {
         pub const fn set_otg2enc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE enable."]
+        #[doc = "CACHEAXI enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheenc(&self) -> bool {
+        pub const fn cacheaxienc(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE enable."]
+        #[doc = "CACHEAXI enable."]
         #[inline(always)]
-        pub const fn set_npucacheenc(&mut self, val: bool) {
+        pub const fn set_cacheaxienc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU enable."]
@@ -5826,7 +5781,7 @@ pub mod regs {
                 .field("otgphy1enc", &self.otgphy1enc())
                 .field("otgphy2enc", &self.otgphy2enc())
                 .field("otg2enc", &self.otg2enc())
-                .field("npucacheenc", &self.npucacheenc())
+                .field("cacheaxienc", &self.cacheaxienc())
                 .field("npuenc", &self.npuenc())
                 .finish()
         }
@@ -5836,7 +5791,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5encr {{ hpdma1enc: {=bool:?}, dma2denc: {=bool:?}, jpegenc: {=bool:?}, fmcenc: {=bool:?}, xspi1enc: {=bool:?}, pssienc: {=bool:?}, sdmmc2enc: {=bool:?}, sdmmc1enc: {=bool:?}, xspi2enc: {=bool:?}, xspimenc: {=bool:?}, mce1enc: {=bool:?}, mce2enc: {=bool:?}, mce3enc: {=bool:?}, xspi3enc: {=bool:?}, mce4enc: {=bool:?}, gfxmmuenc: {=bool:?}, gpu2denc: {=bool:?}, eth1macenc: {=bool:?}, eth1txenc: {=bool:?}, eth1rxenc: {=bool:?}, eth1enc: {=bool:?}, otg1enc: {=bool:?}, otgphy1enc: {=bool:?}, otgphy2enc: {=bool:?}, otg2enc: {=bool:?}, npucacheenc: {=bool:?}, npuenc: {=bool:?} }}",
+                "Ahb5encr {{ hpdma1enc: {=bool:?}, dma2denc: {=bool:?}, jpegenc: {=bool:?}, fmcenc: {=bool:?}, xspi1enc: {=bool:?}, pssienc: {=bool:?}, sdmmc2enc: {=bool:?}, sdmmc1enc: {=bool:?}, xspi2enc: {=bool:?}, xspimenc: {=bool:?}, mce1enc: {=bool:?}, mce2enc: {=bool:?}, mce3enc: {=bool:?}, xspi3enc: {=bool:?}, mce4enc: {=bool:?}, gfxmmuenc: {=bool:?}, gpu2denc: {=bool:?}, eth1macenc: {=bool:?}, eth1txenc: {=bool:?}, eth1rxenc: {=bool:?}, eth1enc: {=bool:?}, otg1enc: {=bool:?}, otgphy1enc: {=bool:?}, otgphy2enc: {=bool:?}, otg2enc: {=bool:?}, cacheaxienc: {=bool:?}, npuenc: {=bool:?} }}",
                 self.hpdma1enc(),
                 self.dma2denc(),
                 self.jpegenc(),
@@ -5862,7 +5817,7 @@ pub mod regs {
                 self.otgphy1enc(),
                 self.otgphy2enc(),
                 self.otg2enc(),
-                self.npucacheenc(),
+                self.cacheaxienc(),
                 self.npuenc()
             )
         }
@@ -6172,16 +6127,16 @@ pub mod regs {
         pub const fn set_otg2en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE enable."]
+        #[doc = "CACHEAXI enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheen(&self) -> bool {
+        pub const fn cacheaxien(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE enable."]
+        #[doc = "CACHEAXI enable."]
         #[inline(always)]
-        pub const fn set_npucacheen(&mut self, val: bool) {
+        pub const fn set_cacheaxien(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU enable."]
@@ -6232,7 +6187,7 @@ pub mod regs {
                 .field("otgphy1en", &self.otgphy1en())
                 .field("otgphy2en", &self.otgphy2en())
                 .field("otg2en", &self.otg2en())
-                .field("npucacheen", &self.npucacheen())
+                .field("cacheaxien", &self.cacheaxien())
                 .field("npuen", &self.npuen())
                 .finish()
         }
@@ -6242,7 +6197,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5enr {{ hpdma1en: {=bool:?}, dma2den: {=bool:?}, jpegen: {=bool:?}, fmcen: {=bool:?}, xspi1en: {=bool:?}, pssien: {=bool:?}, sdmmc2en: {=bool:?}, sdmmc1en: {=bool:?}, xspi2en: {=bool:?}, xspimen: {=bool:?}, mce1en: {=bool:?}, mce2en: {=bool:?}, mce3en: {=bool:?}, xspi3en: {=bool:?}, mce4en: {=bool:?}, gfxmmuen: {=bool:?}, gpu2den: {=bool:?}, eth1macen: {=bool:?}, eth1txen: {=bool:?}, eth1rxen: {=bool:?}, eth1en: {=bool:?}, otg1en: {=bool:?}, otgphy1en: {=bool:?}, otgphy2en: {=bool:?}, otg2en: {=bool:?}, npucacheen: {=bool:?}, npuen: {=bool:?} }}",
+                "Ahb5enr {{ hpdma1en: {=bool:?}, dma2den: {=bool:?}, jpegen: {=bool:?}, fmcen: {=bool:?}, xspi1en: {=bool:?}, pssien: {=bool:?}, sdmmc2en: {=bool:?}, sdmmc1en: {=bool:?}, xspi2en: {=bool:?}, xspimen: {=bool:?}, mce1en: {=bool:?}, mce2en: {=bool:?}, mce3en: {=bool:?}, xspi3en: {=bool:?}, mce4en: {=bool:?}, gfxmmuen: {=bool:?}, gpu2den: {=bool:?}, eth1macen: {=bool:?}, eth1txen: {=bool:?}, eth1rxen: {=bool:?}, eth1en: {=bool:?}, otg1en: {=bool:?}, otgphy1en: {=bool:?}, otgphy2en: {=bool:?}, otg2en: {=bool:?}, cacheaxien: {=bool:?}, npuen: {=bool:?} }}",
                 self.hpdma1en(),
                 self.dma2den(),
                 self.jpegen(),
@@ -6268,12 +6223,12 @@ pub mod regs {
                 self.otgphy1en(),
                 self.otgphy2en(),
                 self.otg2en(),
-                self.npucacheen(),
+                self.cacheaxien(),
                 self.npuen()
             )
         }
     }
-    #[doc = "RCC AHB5 enable register."]
+    #[doc = "RCC AHB5 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5ensr(pub u32);
@@ -6578,16 +6533,16 @@ pub mod regs {
         pub const fn set_otg2ens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE enable."]
+        #[doc = "CACHEAXI enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheens(&self) -> bool {
+        pub const fn cacheaxiens(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE enable."]
+        #[doc = "CACHEAXI enable."]
         #[inline(always)]
-        pub const fn set_npucacheens(&mut self, val: bool) {
+        pub const fn set_cacheaxiens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU enable."]
@@ -6638,7 +6593,7 @@ pub mod regs {
                 .field("otgphy1ens", &self.otgphy1ens())
                 .field("otgphy2ens", &self.otgphy2ens())
                 .field("otg2ens", &self.otg2ens())
-                .field("npucacheens", &self.npucacheens())
+                .field("cacheaxiens", &self.cacheaxiens())
                 .field("npuens", &self.npuens())
                 .finish()
         }
@@ -6648,7 +6603,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5ensr {{ hpdma1ens: {=bool:?}, dma2dens: {=bool:?}, jpegens: {=bool:?}, fmcens: {=bool:?}, xspi1ens: {=bool:?}, pssiens: {=bool:?}, sdmmc2ens: {=bool:?}, sdmmc1ens: {=bool:?}, xspi2ens: {=bool:?}, xspimens: {=bool:?}, mce1ens: {=bool:?}, mce2ens: {=bool:?}, mce3ens: {=bool:?}, xspi3ens: {=bool:?}, mce4ens: {=bool:?}, gfxmmuens: {=bool:?}, gpu2dens: {=bool:?}, eth1macens: {=bool:?}, eth1txens: {=bool:?}, eth1rxens: {=bool:?}, eth1ens: {=bool:?}, otg1ens: {=bool:?}, otgphy1ens: {=bool:?}, otgphy2ens: {=bool:?}, otg2ens: {=bool:?}, npucacheens: {=bool:?}, npuens: {=bool:?} }}",
+                "Ahb5ensr {{ hpdma1ens: {=bool:?}, dma2dens: {=bool:?}, jpegens: {=bool:?}, fmcens: {=bool:?}, xspi1ens: {=bool:?}, pssiens: {=bool:?}, sdmmc2ens: {=bool:?}, sdmmc1ens: {=bool:?}, xspi2ens: {=bool:?}, xspimens: {=bool:?}, mce1ens: {=bool:?}, mce2ens: {=bool:?}, mce3ens: {=bool:?}, xspi3ens: {=bool:?}, mce4ens: {=bool:?}, gfxmmuens: {=bool:?}, gpu2dens: {=bool:?}, eth1macens: {=bool:?}, eth1txens: {=bool:?}, eth1rxens: {=bool:?}, eth1ens: {=bool:?}, otg1ens: {=bool:?}, otgphy1ens: {=bool:?}, otgphy2ens: {=bool:?}, otg2ens: {=bool:?}, cacheaxiens: {=bool:?}, npuens: {=bool:?} }}",
                 self.hpdma1ens(),
                 self.dma2dens(),
                 self.jpegens(),
@@ -6674,12 +6629,12 @@ pub mod regs {
                 self.otgphy1ens(),
                 self.otgphy2ens(),
                 self.otg2ens(),
-                self.npucacheens(),
+                self.cacheaxiens(),
                 self.npuens()
             )
         }
     }
-    #[doc = "RCC AHB5 Sleep enable register."]
+    #[doc = "RCC AHB5 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5lpencr(pub u32);
@@ -6984,16 +6939,16 @@ pub mod regs {
         pub const fn set_otg2lpenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE sleep enable."]
+        #[doc = "CACHEAXI sleep enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucachelpenc(&self) -> bool {
+        pub const fn cacheaxilpenc(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE sleep enable."]
+        #[doc = "CACHEAXI sleep enable."]
         #[inline(always)]
-        pub const fn set_npucachelpenc(&mut self, val: bool) {
+        pub const fn set_cacheaxilpenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU sleep enable."]
@@ -7044,7 +6999,7 @@ pub mod regs {
                 .field("otgphy1lpenc", &self.otgphy1lpenc())
                 .field("otgphy2lpenc", &self.otgphy2lpenc())
                 .field("otg2lpenc", &self.otg2lpenc())
-                .field("npucachelpenc", &self.npucachelpenc())
+                .field("cacheaxilpenc", &self.cacheaxilpenc())
                 .field("npulpenc", &self.npulpenc())
                 .finish()
         }
@@ -7054,7 +7009,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5lpencr {{ hpdma1lpenc: {=bool:?}, dma2dlpenc: {=bool:?}, jpeglpenc: {=bool:?}, fmclpenc: {=bool:?}, xspi1lpenc: {=bool:?}, pssilpenc: {=bool:?}, sdmmc2lpenc: {=bool:?}, sdmmc1lpenc: {=bool:?}, xspi2lpenc: {=bool:?}, xspimlpenc: {=bool:?}, mce1lpenc: {=bool:?}, mce2lpenc: {=bool:?}, mce3lpenc: {=bool:?}, xspi3lpenc: {=bool:?}, mce4lpenc: {=bool:?}, gfxmmulpenc: {=bool:?}, gpu2dlpenc: {=bool:?}, eth1maclpenc: {=bool:?}, eth1txlpenc: {=bool:?}, eth1rxlpenc: {=bool:?}, eth1lpenc: {=bool:?}, otg1lpenc: {=bool:?}, otgphy1lpenc: {=bool:?}, otgphy2lpenc: {=bool:?}, otg2lpenc: {=bool:?}, npucachelpenc: {=bool:?}, npulpenc: {=bool:?} }}",
+                "Ahb5lpencr {{ hpdma1lpenc: {=bool:?}, dma2dlpenc: {=bool:?}, jpeglpenc: {=bool:?}, fmclpenc: {=bool:?}, xspi1lpenc: {=bool:?}, pssilpenc: {=bool:?}, sdmmc2lpenc: {=bool:?}, sdmmc1lpenc: {=bool:?}, xspi2lpenc: {=bool:?}, xspimlpenc: {=bool:?}, mce1lpenc: {=bool:?}, mce2lpenc: {=bool:?}, mce3lpenc: {=bool:?}, xspi3lpenc: {=bool:?}, mce4lpenc: {=bool:?}, gfxmmulpenc: {=bool:?}, gpu2dlpenc: {=bool:?}, eth1maclpenc: {=bool:?}, eth1txlpenc: {=bool:?}, eth1rxlpenc: {=bool:?}, eth1lpenc: {=bool:?}, otg1lpenc: {=bool:?}, otgphy1lpenc: {=bool:?}, otgphy2lpenc: {=bool:?}, otg2lpenc: {=bool:?}, cacheaxilpenc: {=bool:?}, npulpenc: {=bool:?} }}",
                 self.hpdma1lpenc(),
                 self.dma2dlpenc(),
                 self.jpeglpenc(),
@@ -7080,12 +7035,12 @@ pub mod regs {
                 self.otgphy1lpenc(),
                 self.otgphy2lpenc(),
                 self.otg2lpenc(),
-                self.npucachelpenc(),
+                self.cacheaxilpenc(),
                 self.npulpenc()
             )
         }
     }
-    #[doc = "RCC AHB5 Sleep enable register."]
+    #[doc = "RCC AHB5 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5lpenr(pub u32);
@@ -7390,16 +7345,16 @@ pub mod regs {
         pub const fn set_otg2lpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE sleep enable."]
+        #[doc = "CACHEAXI sleep enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucachelpen(&self) -> bool {
+        pub const fn cacheaxilpen(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE sleep enable."]
+        #[doc = "CACHEAXI sleep enable."]
         #[inline(always)]
-        pub const fn set_npucachelpen(&mut self, val: bool) {
+        pub const fn set_cacheaxilpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU sleep enable."]
@@ -7450,7 +7405,7 @@ pub mod regs {
                 .field("otgphy1lpen", &self.otgphy1lpen())
                 .field("otgphy2lpen", &self.otgphy2lpen())
                 .field("otg2lpen", &self.otg2lpen())
-                .field("npucachelpen", &self.npucachelpen())
+                .field("cacheaxilpen", &self.cacheaxilpen())
                 .field("npulpen", &self.npulpen())
                 .finish()
         }
@@ -7460,7 +7415,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5lpenr {{ hpdma1lpen: {=bool:?}, dma2dlpen: {=bool:?}, jpeglpen: {=bool:?}, fmclpen: {=bool:?}, xspi1lpen: {=bool:?}, pssilpen: {=bool:?}, sdmmc2lpen: {=bool:?}, sdmmc1lpen: {=bool:?}, xspi2lpen: {=bool:?}, xspimlpen: {=bool:?}, mce1lpen: {=bool:?}, mce2lpen: {=bool:?}, mce3lpen: {=bool:?}, xspi3lpen: {=bool:?}, mce4lpen: {=bool:?}, gfxmmulpen: {=bool:?}, gpu2dlpen: {=bool:?}, eth1maclpen: {=bool:?}, eth1txlpen: {=bool:?}, eth1rxlpen: {=bool:?}, eth1lpen: {=bool:?}, otg1lpen: {=bool:?}, otgphy1lpen: {=bool:?}, otgphy2lpen: {=bool:?}, otg2lpen: {=bool:?}, npucachelpen: {=bool:?}, npulpen: {=bool:?} }}",
+                "Ahb5lpenr {{ hpdma1lpen: {=bool:?}, dma2dlpen: {=bool:?}, jpeglpen: {=bool:?}, fmclpen: {=bool:?}, xspi1lpen: {=bool:?}, pssilpen: {=bool:?}, sdmmc2lpen: {=bool:?}, sdmmc1lpen: {=bool:?}, xspi2lpen: {=bool:?}, xspimlpen: {=bool:?}, mce1lpen: {=bool:?}, mce2lpen: {=bool:?}, mce3lpen: {=bool:?}, xspi3lpen: {=bool:?}, mce4lpen: {=bool:?}, gfxmmulpen: {=bool:?}, gpu2dlpen: {=bool:?}, eth1maclpen: {=bool:?}, eth1txlpen: {=bool:?}, eth1rxlpen: {=bool:?}, eth1lpen: {=bool:?}, otg1lpen: {=bool:?}, otgphy1lpen: {=bool:?}, otgphy2lpen: {=bool:?}, otg2lpen: {=bool:?}, cacheaxilpen: {=bool:?}, npulpen: {=bool:?} }}",
                 self.hpdma1lpen(),
                 self.dma2dlpen(),
                 self.jpeglpen(),
@@ -7486,12 +7441,12 @@ pub mod regs {
                 self.otgphy1lpen(),
                 self.otgphy2lpen(),
                 self.otg2lpen(),
-                self.npucachelpen(),
+                self.cacheaxilpen(),
                 self.npulpen()
             )
         }
     }
-    #[doc = "RCC AHB5 Sleep enable register."]
+    #[doc = "RCC AHB5 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5lpensr(pub u32);
@@ -7796,16 +7751,16 @@ pub mod regs {
         pub const fn set_otg2lpens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE sleep enable."]
+        #[doc = "CACHEAXI sleep enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucachelpens(&self) -> bool {
+        pub const fn cacheaxilpens(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE sleep enable."]
+        #[doc = "CACHEAXI sleep enable."]
         #[inline(always)]
-        pub const fn set_npucachelpens(&mut self, val: bool) {
+        pub const fn set_cacheaxilpens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU sleep enable."]
@@ -7856,7 +7811,7 @@ pub mod regs {
                 .field("otgphy1lpens", &self.otgphy1lpens())
                 .field("otgphy2lpens", &self.otgphy2lpens())
                 .field("otg2lpens", &self.otg2lpens())
-                .field("npucachelpens", &self.npucachelpens())
+                .field("cacheaxilpens", &self.cacheaxilpens())
                 .field("npulpens", &self.npulpens())
                 .finish()
         }
@@ -7866,7 +7821,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5lpensr {{ hpdma1lpens: {=bool:?}, dma2dlpens: {=bool:?}, jpeglpens: {=bool:?}, fmclpens: {=bool:?}, xspi1lpens: {=bool:?}, pssilpens: {=bool:?}, sdmmc2lpens: {=bool:?}, sdmmc1lpens: {=bool:?}, xspi2lpens: {=bool:?}, xspimlpens: {=bool:?}, mce1lpens: {=bool:?}, mce2lpens: {=bool:?}, mce3lpens: {=bool:?}, xspi3lpens: {=bool:?}, mce4lpens: {=bool:?}, gfxmmulpens: {=bool:?}, gpu2dlpens: {=bool:?}, eth1maclpens: {=bool:?}, eth1txlpens: {=bool:?}, eth1rxlpens: {=bool:?}, eth1lpens: {=bool:?}, otg1lpens: {=bool:?}, otgphy1lpens: {=bool:?}, otgphy2lpens: {=bool:?}, otg2lpens: {=bool:?}, npucachelpens: {=bool:?}, npulpens: {=bool:?} }}",
+                "Ahb5lpensr {{ hpdma1lpens: {=bool:?}, dma2dlpens: {=bool:?}, jpeglpens: {=bool:?}, fmclpens: {=bool:?}, xspi1lpens: {=bool:?}, pssilpens: {=bool:?}, sdmmc2lpens: {=bool:?}, sdmmc1lpens: {=bool:?}, xspi2lpens: {=bool:?}, xspimlpens: {=bool:?}, mce1lpens: {=bool:?}, mce2lpens: {=bool:?}, mce3lpens: {=bool:?}, xspi3lpens: {=bool:?}, mce4lpens: {=bool:?}, gfxmmulpens: {=bool:?}, gpu2dlpens: {=bool:?}, eth1maclpens: {=bool:?}, eth1txlpens: {=bool:?}, eth1rxlpens: {=bool:?}, eth1lpens: {=bool:?}, otg1lpens: {=bool:?}, otgphy1lpens: {=bool:?}, otgphy2lpens: {=bool:?}, otg2lpens: {=bool:?}, cacheaxilpens: {=bool:?}, npulpens: {=bool:?} }}",
                 self.hpdma1lpens(),
                 self.dma2dlpens(),
                 self.jpeglpens(),
@@ -7892,12 +7847,12 @@ pub mod regs {
                 self.otgphy1lpens(),
                 self.otgphy2lpens(),
                 self.otg2lpens(),
-                self.npucachelpens(),
+                self.cacheaxilpens(),
                 self.npulpens()
             )
         }
     }
-    #[doc = "RCC AHB5 reset register."]
+    #[doc = "RCC AHB5 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5rstcr(pub u32);
@@ -8034,18 +7989,6 @@ pub mod regs {
         pub const fn set_xspi3rstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "MCE4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mce4rstc(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCE4 reset."]
-        #[inline(always)]
-        pub const fn set_mce4rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
         #[doc = "GFXMMU reset."]
         #[must_use]
         #[inline(always)]
@@ -8070,28 +8013,28 @@ pub mod regs {
         pub const fn set_gpu2drstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "SYSCFGOTGHSPHY1 reset."]
+        #[doc = "OTG1PHYCTL reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn syscfgotghsphy1rstc(&self) -> bool {
+        pub const fn otg1phyctlrstc(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "SYSCFGOTGHSPHY1 reset."]
+        #[doc = "OTG1PHYCTL reset."]
         #[inline(always)]
-        pub const fn set_syscfgotghsphy1rstc(&mut self, val: bool) {
+        pub const fn set_otg1phyctlrstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "SYSCFGOTGHSPHY2 reset."]
+        #[doc = "OTG2PHYCTL reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn syscfgotghsphy2rstc(&self) -> bool {
+        pub const fn otg2phyctlrstc(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "SYSCFGOTGHSPHY2 reset."]
+        #[doc = "OTG2PHYCTL reset."]
         #[inline(always)]
-        pub const fn set_syscfgotghsphy2rstc(&mut self, val: bool) {
+        pub const fn set_otg2phyctlrstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
         #[doc = "ETH1 reset."]
@@ -8154,16 +8097,16 @@ pub mod regs {
         pub const fn set_otg2rstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE reset."]
+        #[doc = "CACHEAXI reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacherstc(&self) -> bool {
+        pub const fn cacheaxirstc(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE reset."]
+        #[doc = "CACHEAXI reset."]
         #[inline(always)]
-        pub const fn set_npucacherstc(&mut self, val: bool) {
+        pub const fn set_cacheaxirstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU reset."]
@@ -8200,17 +8143,16 @@ pub mod regs {
                 .field("xspi2rstc", &self.xspi2rstc())
                 .field("xspimrstc", &self.xspimrstc())
                 .field("xspi3rstc", &self.xspi3rstc())
-                .field("mce4rstc", &self.mce4rstc())
                 .field("gfxmmurstc", &self.gfxmmurstc())
                 .field("gpu2drstc", &self.gpu2drstc())
-                .field("syscfgotghsphy1rstc", &self.syscfgotghsphy1rstc())
-                .field("syscfgotghsphy2rstc", &self.syscfgotghsphy2rstc())
+                .field("otg1phyctlrstc", &self.otg1phyctlrstc())
+                .field("otg2phyctlrstc", &self.otg2phyctlrstc())
                 .field("eth1rstc", &self.eth1rstc())
                 .field("otg1rstc", &self.otg1rstc())
                 .field("otgphy1rstc", &self.otgphy1rstc())
                 .field("otgphy2rstc", &self.otgphy2rstc())
                 .field("otg2rstc", &self.otg2rstc())
-                .field("npucacherstc", &self.npucacherstc())
+                .field("cacheaxirstc", &self.cacheaxirstc())
                 .field("npurstc", &self.npurstc())
                 .finish()
         }
@@ -8220,7 +8162,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5rstcr {{ hpdma1rstc: {=bool:?}, dma2drstc: {=bool:?}, jpegrstc: {=bool:?}, fmcrstc: {=bool:?}, xspi1rstc: {=bool:?}, pssirstc: {=bool:?}, sdmmc2rstc: {=bool:?}, sdmmc1rstc: {=bool:?}, xspi2rstc: {=bool:?}, xspimrstc: {=bool:?}, xspi3rstc: {=bool:?}, mce4rstc: {=bool:?}, gfxmmurstc: {=bool:?}, gpu2drstc: {=bool:?}, syscfgotghsphy1rstc: {=bool:?}, syscfgotghsphy2rstc: {=bool:?}, eth1rstc: {=bool:?}, otg1rstc: {=bool:?}, otgphy1rstc: {=bool:?}, otgphy2rstc: {=bool:?}, otg2rstc: {=bool:?}, npucacherstc: {=bool:?}, npurstc: {=bool:?} }}",
+                "Ahb5rstcr {{ hpdma1rstc: {=bool:?}, dma2drstc: {=bool:?}, jpegrstc: {=bool:?}, fmcrstc: {=bool:?}, xspi1rstc: {=bool:?}, pssirstc: {=bool:?}, sdmmc2rstc: {=bool:?}, sdmmc1rstc: {=bool:?}, xspi2rstc: {=bool:?}, xspimrstc: {=bool:?}, xspi3rstc: {=bool:?}, gfxmmurstc: {=bool:?}, gpu2drstc: {=bool:?}, otg1phyctlrstc: {=bool:?}, otg2phyctlrstc: {=bool:?}, eth1rstc: {=bool:?}, otg1rstc: {=bool:?}, otgphy1rstc: {=bool:?}, otgphy2rstc: {=bool:?}, otg2rstc: {=bool:?}, cacheaxirstc: {=bool:?}, npurstc: {=bool:?} }}",
                 self.hpdma1rstc(),
                 self.dma2drstc(),
                 self.jpegrstc(),
@@ -8232,17 +8174,16 @@ pub mod regs {
                 self.xspi2rstc(),
                 self.xspimrstc(),
                 self.xspi3rstc(),
-                self.mce4rstc(),
                 self.gfxmmurstc(),
                 self.gpu2drstc(),
-                self.syscfgotghsphy1rstc(),
-                self.syscfgotghsphy2rstc(),
+                self.otg1phyctlrstc(),
+                self.otg2phyctlrstc(),
                 self.eth1rstc(),
                 self.otg1rstc(),
                 self.otgphy1rstc(),
                 self.otgphy2rstc(),
                 self.otg2rstc(),
-                self.npucacherstc(),
+                self.cacheaxirstc(),
                 self.npurstc()
             )
         }
@@ -8384,18 +8325,6 @@ pub mod regs {
         pub const fn set_xspi3rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "MCE4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mce4rst(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCE4 reset."]
-        #[inline(always)]
-        pub const fn set_mce4rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
         #[doc = "GFXMMU reset."]
         #[must_use]
         #[inline(always)]
@@ -8420,28 +8349,28 @@ pub mod regs {
         pub const fn set_gpu2drst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "SYSCFGOTGHSPHY1 reset."]
+        #[doc = "OTG1PHYCTL reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn syscfgotghsphy1rst(&self) -> bool {
+        pub const fn otg1phyctlrst(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "SYSCFGOTGHSPHY1 reset."]
+        #[doc = "OTG1PHYCTL reset."]
         #[inline(always)]
-        pub const fn set_syscfgotghsphy1rst(&mut self, val: bool) {
+        pub const fn set_otg1phyctlrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "SYSCFGOTGHSPHY2 reset."]
+        #[doc = "OTG2PHYCTL reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn syscfgotghsphy2rst(&self) -> bool {
+        pub const fn otg2phyctlrst(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "SYSCFGOTGHSPHY2 reset."]
+        #[doc = "OTG2PHYCTL reset."]
         #[inline(always)]
-        pub const fn set_syscfgotghsphy2rst(&mut self, val: bool) {
+        pub const fn set_otg2phyctlrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
         #[doc = "ETH1 reset."]
@@ -8504,16 +8433,16 @@ pub mod regs {
         pub const fn set_otg2rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE reset."]
+        #[doc = "CACHEAXI reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacherst(&self) -> bool {
+        pub const fn cacheaxirst(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE reset."]
+        #[doc = "CACHEAXI reset."]
         #[inline(always)]
-        pub const fn set_npucacherst(&mut self, val: bool) {
+        pub const fn set_cacheaxirst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU reset."]
@@ -8550,17 +8479,16 @@ pub mod regs {
                 .field("xspi2rst", &self.xspi2rst())
                 .field("xspimrst", &self.xspimrst())
                 .field("xspi3rst", &self.xspi3rst())
-                .field("mce4rst", &self.mce4rst())
                 .field("gfxmmurst", &self.gfxmmurst())
                 .field("gpu2drst", &self.gpu2drst())
-                .field("syscfgotghsphy1rst", &self.syscfgotghsphy1rst())
-                .field("syscfgotghsphy2rst", &self.syscfgotghsphy2rst())
+                .field("otg1phyctlrst", &self.otg1phyctlrst())
+                .field("otg2phyctlrst", &self.otg2phyctlrst())
                 .field("eth1rst", &self.eth1rst())
                 .field("otg1rst", &self.otg1rst())
                 .field("otgphy1rst", &self.otgphy1rst())
                 .field("otgphy2rst", &self.otgphy2rst())
                 .field("otg2rst", &self.otg2rst())
-                .field("npucacherst", &self.npucacherst())
+                .field("cacheaxirst", &self.cacheaxirst())
                 .field("npurst", &self.npurst())
                 .finish()
         }
@@ -8570,7 +8498,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5rstr {{ hpdma1rst: {=bool:?}, dma2drst: {=bool:?}, jpegrst: {=bool:?}, fmcrst: {=bool:?}, xspi1rst: {=bool:?}, pssirst: {=bool:?}, sdmmc2rst: {=bool:?}, sdmmc1rst: {=bool:?}, xspi2rst: {=bool:?}, xspimrst: {=bool:?}, xspi3rst: {=bool:?}, mce4rst: {=bool:?}, gfxmmurst: {=bool:?}, gpu2drst: {=bool:?}, syscfgotghsphy1rst: {=bool:?}, syscfgotghsphy2rst: {=bool:?}, eth1rst: {=bool:?}, otg1rst: {=bool:?}, otgphy1rst: {=bool:?}, otgphy2rst: {=bool:?}, otg2rst: {=bool:?}, npucacherst: {=bool:?}, npurst: {=bool:?} }}",
+                "Ahb5rstr {{ hpdma1rst: {=bool:?}, dma2drst: {=bool:?}, jpegrst: {=bool:?}, fmcrst: {=bool:?}, xspi1rst: {=bool:?}, pssirst: {=bool:?}, sdmmc2rst: {=bool:?}, sdmmc1rst: {=bool:?}, xspi2rst: {=bool:?}, xspimrst: {=bool:?}, xspi3rst: {=bool:?}, gfxmmurst: {=bool:?}, gpu2drst: {=bool:?}, otg1phyctlrst: {=bool:?}, otg2phyctlrst: {=bool:?}, eth1rst: {=bool:?}, otg1rst: {=bool:?}, otgphy1rst: {=bool:?}, otgphy2rst: {=bool:?}, otg2rst: {=bool:?}, cacheaxirst: {=bool:?}, npurst: {=bool:?} }}",
                 self.hpdma1rst(),
                 self.dma2drst(),
                 self.jpegrst(),
@@ -8582,22 +8510,21 @@ pub mod regs {
                 self.xspi2rst(),
                 self.xspimrst(),
                 self.xspi3rst(),
-                self.mce4rst(),
                 self.gfxmmurst(),
                 self.gpu2drst(),
-                self.syscfgotghsphy1rst(),
-                self.syscfgotghsphy2rst(),
+                self.otg1phyctlrst(),
+                self.otg2phyctlrst(),
                 self.eth1rst(),
                 self.otg1rst(),
                 self.otgphy1rst(),
                 self.otgphy2rst(),
                 self.otg2rst(),
-                self.npucacherst(),
+                self.cacheaxirst(),
                 self.npurst()
             )
         }
     }
-    #[doc = "RCC AHB5 reset register."]
+    #[doc = "RCC AHB5 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ahb5rstsr(pub u32);
@@ -8734,18 +8661,6 @@ pub mod regs {
         pub const fn set_xspi3rsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "MCE4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mce4rsts(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MCE4 reset."]
-        #[inline(always)]
-        pub const fn set_mce4rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
         #[doc = "GFXMMU reset."]
         #[must_use]
         #[inline(always)]
@@ -8770,28 +8685,28 @@ pub mod regs {
         pub const fn set_gpu2drsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "SYSCFGOTGHSPHY1 reset."]
+        #[doc = "OTG1PHYCTL reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn syscfgotghsphy1rsts(&self) -> bool {
+        pub const fn otg1phyctlrsts(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "SYSCFGOTGHSPHY1 reset."]
+        #[doc = "OTG1PHYCTL reset."]
         #[inline(always)]
-        pub const fn set_syscfgotghsphy1rsts(&mut self, val: bool) {
+        pub const fn set_otg1phyctlrsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "SYSCFGOTGHSPHY2 reset."]
+        #[doc = "OTG2PHYCTL reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn syscfgotghsphy2rsts(&self) -> bool {
+        pub const fn otg2phyctlrsts(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "SYSCFGOTGHSPHY2 reset."]
+        #[doc = "OTG2PHYCTL reset."]
         #[inline(always)]
-        pub const fn set_syscfgotghsphy2rsts(&mut self, val: bool) {
+        pub const fn set_otg2phyctlrsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
         #[doc = "ETH1 reset."]
@@ -8854,16 +8769,16 @@ pub mod regs {
         pub const fn set_otg2rsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "NPUCACHE reset."]
+        #[doc = "CACHEAXI reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucachersts(&self) -> bool {
+        pub const fn cacheaxirsts(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHE reset."]
+        #[doc = "CACHEAXI reset."]
         #[inline(always)]
-        pub const fn set_npucachersts(&mut self, val: bool) {
+        pub const fn set_cacheaxirsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
         #[doc = "NPU reset."]
@@ -8900,17 +8815,16 @@ pub mod regs {
                 .field("xspi2rsts", &self.xspi2rsts())
                 .field("xspimrsts", &self.xspimrsts())
                 .field("xspi3rsts", &self.xspi3rsts())
-                .field("mce4rsts", &self.mce4rsts())
                 .field("gfxmmursts", &self.gfxmmursts())
                 .field("gpu2drsts", &self.gpu2drsts())
-                .field("syscfgotghsphy1rsts", &self.syscfgotghsphy1rsts())
-                .field("syscfgotghsphy2rsts", &self.syscfgotghsphy2rsts())
+                .field("otg1phyctlrsts", &self.otg1phyctlrsts())
+                .field("otg2phyctlrsts", &self.otg2phyctlrsts())
                 .field("eth1rsts", &self.eth1rsts())
                 .field("otg1rsts", &self.otg1rsts())
                 .field("otgphy1rsts", &self.otgphy1rsts())
                 .field("otgphy2rsts", &self.otgphy2rsts())
                 .field("otg2rsts", &self.otg2rsts())
-                .field("npucachersts", &self.npucachersts())
+                .field("cacheaxirsts", &self.cacheaxirsts())
                 .field("npursts", &self.npursts())
                 .finish()
         }
@@ -8920,7 +8834,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb5rstsr {{ hpdma1rsts: {=bool:?}, dma2drsts: {=bool:?}, jpegrsts: {=bool:?}, fmcrsts: {=bool:?}, xspi1rsts: {=bool:?}, pssirsts: {=bool:?}, sdmmc2rsts: {=bool:?}, sdmmc1rsts: {=bool:?}, xspi2rsts: {=bool:?}, xspimrsts: {=bool:?}, xspi3rsts: {=bool:?}, mce4rsts: {=bool:?}, gfxmmursts: {=bool:?}, gpu2drsts: {=bool:?}, syscfgotghsphy1rsts: {=bool:?}, syscfgotghsphy2rsts: {=bool:?}, eth1rsts: {=bool:?}, otg1rsts: {=bool:?}, otgphy1rsts: {=bool:?}, otgphy2rsts: {=bool:?}, otg2rsts: {=bool:?}, npucachersts: {=bool:?}, npursts: {=bool:?} }}",
+                "Ahb5rstsr {{ hpdma1rsts: {=bool:?}, dma2drsts: {=bool:?}, jpegrsts: {=bool:?}, fmcrsts: {=bool:?}, xspi1rsts: {=bool:?}, pssirsts: {=bool:?}, sdmmc2rsts: {=bool:?}, sdmmc1rsts: {=bool:?}, xspi2rsts: {=bool:?}, xspimrsts: {=bool:?}, xspi3rsts: {=bool:?}, gfxmmursts: {=bool:?}, gpu2drsts: {=bool:?}, otg1phyctlrsts: {=bool:?}, otg2phyctlrsts: {=bool:?}, eth1rsts: {=bool:?}, otg1rsts: {=bool:?}, otgphy1rsts: {=bool:?}, otgphy2rsts: {=bool:?}, otg2rsts: {=bool:?}, cacheaxirsts: {=bool:?}, npursts: {=bool:?} }}",
                 self.hpdma1rsts(),
                 self.dma2drsts(),
                 self.jpegrsts(),
@@ -8932,22 +8846,21 @@ pub mod regs {
                 self.xspi2rsts(),
                 self.xspimrsts(),
                 self.xspi3rsts(),
-                self.mce4rsts(),
                 self.gfxmmursts(),
                 self.gpu2drsts(),
-                self.syscfgotghsphy1rsts(),
-                self.syscfgotghsphy2rsts(),
+                self.otg1phyctlrsts(),
+                self.otg2phyctlrsts(),
                 self.eth1rsts(),
                 self.otg1rsts(),
                 self.otgphy1rsts(),
                 self.otgphy2rsts(),
                 self.otg2rsts(),
-                self.npucachersts(),
+                self.cacheaxirsts(),
                 self.npursts()
             )
         }
     }
-    #[doc = "RCC APB1H enable register."]
+    #[doc = "RCC APB1H enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hencr(pub u32);
@@ -9087,7 +9000,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1H enable register."]
+    #[doc = "RCC APB1H enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hensr(pub u32);
@@ -9157,7 +9070,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1H Sleep enable register."]
+    #[doc = "RCC APB1H sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hlpencr(pub u32);
@@ -9227,7 +9140,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1H Sleep enable register."]
+    #[doc = "RCC APB1H sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hlpenr(pub u32);
@@ -9297,7 +9210,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1H Sleep enable register."]
+    #[doc = "RCC APB1H sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hlpensr(pub u32);
@@ -9367,7 +9280,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1H reset register."]
+    #[doc = "RCC APB1H reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hrstcr(pub u32);
@@ -9507,7 +9420,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1H reset register."]
+    #[doc = "RCC APB1H reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1hrstsr(pub u32);
@@ -9577,7 +9490,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L enable register."]
+    #[doc = "RCC APB1L enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1lencr(pub u32);
@@ -10375,7 +10288,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L enable register."]
+    #[doc = "RCC APB1L enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1lensr(pub u32);
@@ -10781,7 +10694,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L Sleep enable register."]
+    #[doc = "RCC APB1L sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1llpencr(pub u32);
@@ -11187,7 +11100,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L Sleep enable register."]
+    #[doc = "RCC APB1L sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1llpenr(pub u32);
@@ -11593,7 +11506,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L Sleep enable register."]
+    #[doc = "RCC APB1L sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1llpensr(pub u32);
@@ -11999,7 +11912,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L reset register."]
+    #[doc = "RCC APB1L reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1lrstcr(pub u32);
@@ -12811,7 +12724,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB1L reset register."]
+    #[doc = "RCC APB1L reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1lrstsr(pub u32);
@@ -13217,7 +13130,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 enable register."]
+    #[doc = "RCC APB2 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2encr(pub u32);
@@ -13721,7 +13634,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 enable register."]
+    #[doc = "RCC APB2 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2ensr(pub u32);
@@ -13973,7 +13886,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 Sleep enable register."]
+    #[doc = "RCC APB2 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2lpencr(pub u32);
@@ -14225,7 +14138,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 Sleep enable register."]
+    #[doc = "RCC APB2 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2lpenr(pub u32);
@@ -14477,7 +14390,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 Sleep enable register."]
+    #[doc = "RCC APB2 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2lpensr(pub u32);
@@ -14729,7 +14642,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 reset register."]
+    #[doc = "RCC APB2 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2rstcr(pub u32);
@@ -15233,7 +15146,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB2 reset register."]
+    #[doc = "RCC APB2 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2rstsr(pub u32);
@@ -15485,7 +15398,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB3 enable register."]
+    #[doc = "RCC APB3 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb3encr(pub u32);
@@ -15557,7 +15470,7 @@ pub mod regs {
             defmt::write!(f, "Apb3enr {{ dften: {=bool:?} }}", self.dften())
         }
     }
-    #[doc = "RCC APB3 enable register."]
+    #[doc = "RCC APB3 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb3ensr(pub u32);
@@ -15593,7 +15506,7 @@ pub mod regs {
             defmt::write!(f, "Apb3ensr {{ dftens: {=bool:?} }}", self.dftens())
         }
     }
-    #[doc = "RCC APB3 Sleep enable register."]
+    #[doc = "RCC APB3 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb3lpencr(pub u32);
@@ -15631,7 +15544,7 @@ pub mod regs {
             defmt::write!(f, "Apb3lpencr {{ dftlpenc: {=bool:?} }}", self.dftlpenc())
         }
     }
-    #[doc = "RCC APB3 Sleep enable register."]
+    #[doc = "RCC APB3 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb3lpenr(pub u32);
@@ -15667,7 +15580,7 @@ pub mod regs {
             defmt::write!(f, "Apb3lpenr {{ dftlpen: {=bool:?} }}", self.dftlpen())
         }
     }
-    #[doc = "RCC APB3 Sleep enable register."]
+    #[doc = "RCC APB3 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb3lpensr(pub u32);
@@ -15705,7 +15618,7 @@ pub mod regs {
             defmt::write!(f, "Apb3lpensr {{ dftlpens: {=bool:?} }}", self.dftlpens())
         }
     }
-    #[doc = "RCC APB4H enable register."]
+    #[doc = "RCC APB4H enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hencr(pub u32);
@@ -15746,18 +15659,6 @@ pub mod regs {
         pub const fn set_dtsenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmenc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM enable."]
-        #[inline(always)]
-        pub const fn set_busperfmenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hencr {
         #[inline(always)]
@@ -15772,7 +15673,6 @@ pub mod regs {
                 .field("syscfgenc", &self.syscfgenc())
                 .field("bsecenc", &self.bsecenc())
                 .field("dtsenc", &self.dtsenc())
-                .field("busperfmenc", &self.busperfmenc())
                 .finish()
         }
     }
@@ -15781,11 +15681,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hencr {{ syscfgenc: {=bool:?}, bsecenc: {=bool:?}, dtsenc: {=bool:?}, busperfmenc: {=bool:?} }}",
+                "Apb4hencr {{ syscfgenc: {=bool:?}, bsecenc: {=bool:?}, dtsenc: {=bool:?} }}",
                 self.syscfgenc(),
                 self.bsecenc(),
-                self.dtsenc(),
-                self.busperfmenc()
+                self.dtsenc()
             )
         }
     }
@@ -15830,18 +15729,6 @@ pub mod regs {
         pub const fn set_dtsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmen(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM enable."]
-        #[inline(always)]
-        pub const fn set_busperfmen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4henr {
         #[inline(always)]
@@ -15856,7 +15743,6 @@ pub mod regs {
                 .field("syscfgen", &self.syscfgen())
                 .field("bsecen", &self.bsecen())
                 .field("dtsen", &self.dtsen())
-                .field("busperfmen", &self.busperfmen())
                 .finish()
         }
     }
@@ -15865,15 +15751,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4henr {{ syscfgen: {=bool:?}, bsecen: {=bool:?}, dtsen: {=bool:?}, busperfmen: {=bool:?} }}",
+                "Apb4henr {{ syscfgen: {=bool:?}, bsecen: {=bool:?}, dtsen: {=bool:?} }}",
                 self.syscfgen(),
                 self.bsecen(),
-                self.dtsen(),
-                self.busperfmen()
+                self.dtsen()
             )
         }
     }
-    #[doc = "RCC APB4H enable register."]
+    #[doc = "RCC APB4H enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hensr(pub u32);
@@ -15914,18 +15799,6 @@ pub mod regs {
         pub const fn set_dtsens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmens(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM enable."]
-        #[inline(always)]
-        pub const fn set_busperfmens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hensr {
         #[inline(always)]
@@ -15940,7 +15813,6 @@ pub mod regs {
                 .field("syscfgens", &self.syscfgens())
                 .field("bsecens", &self.bsecens())
                 .field("dtsens", &self.dtsens())
-                .field("busperfmens", &self.busperfmens())
                 .finish()
         }
     }
@@ -15949,15 +15821,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hensr {{ syscfgens: {=bool:?}, bsecens: {=bool:?}, dtsens: {=bool:?}, busperfmens: {=bool:?} }}",
+                "Apb4hensr {{ syscfgens: {=bool:?}, bsecens: {=bool:?}, dtsens: {=bool:?} }}",
                 self.syscfgens(),
                 self.bsecens(),
-                self.dtsens(),
-                self.busperfmens()
+                self.dtsens()
             )
         }
     }
-    #[doc = "RCC APB4H Sleep enable register."]
+    #[doc = "RCC APB4H sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hlpencr(pub u32);
@@ -15998,18 +15869,6 @@ pub mod regs {
         pub const fn set_dtslpenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmlpenc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM sleep enable."]
-        #[inline(always)]
-        pub const fn set_busperfmlpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hlpencr {
         #[inline(always)]
@@ -16024,7 +15883,6 @@ pub mod regs {
                 .field("syscfglpenc", &self.syscfglpenc())
                 .field("bseclpenc", &self.bseclpenc())
                 .field("dtslpenc", &self.dtslpenc())
-                .field("busperfmlpenc", &self.busperfmlpenc())
                 .finish()
         }
     }
@@ -16033,15 +15891,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hlpencr {{ syscfglpenc: {=bool:?}, bseclpenc: {=bool:?}, dtslpenc: {=bool:?}, busperfmlpenc: {=bool:?} }}",
+                "Apb4hlpencr {{ syscfglpenc: {=bool:?}, bseclpenc: {=bool:?}, dtslpenc: {=bool:?} }}",
                 self.syscfglpenc(),
                 self.bseclpenc(),
-                self.dtslpenc(),
-                self.busperfmlpenc()
+                self.dtslpenc()
             )
         }
     }
-    #[doc = "RCC APB4H Sleep enable register."]
+    #[doc = "RCC APB4H sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hlpenr(pub u32);
@@ -16082,18 +15939,6 @@ pub mod regs {
         pub const fn set_dtslpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmlpen(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM sleep enable."]
-        #[inline(always)]
-        pub const fn set_busperfmlpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hlpenr {
         #[inline(always)]
@@ -16108,7 +15953,6 @@ pub mod regs {
                 .field("syscfglpen", &self.syscfglpen())
                 .field("bseclpen", &self.bseclpen())
                 .field("dtslpen", &self.dtslpen())
-                .field("busperfmlpen", &self.busperfmlpen())
                 .finish()
         }
     }
@@ -16117,15 +15961,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hlpenr {{ syscfglpen: {=bool:?}, bseclpen: {=bool:?}, dtslpen: {=bool:?}, busperfmlpen: {=bool:?} }}",
+                "Apb4hlpenr {{ syscfglpen: {=bool:?}, bseclpen: {=bool:?}, dtslpen: {=bool:?} }}",
                 self.syscfglpen(),
                 self.bseclpen(),
-                self.dtslpen(),
-                self.busperfmlpen()
+                self.dtslpen()
             )
         }
     }
-    #[doc = "RCC APB4H Sleep enable register."]
+    #[doc = "RCC APB4H sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hlpensr(pub u32);
@@ -16166,18 +16009,6 @@ pub mod regs {
         pub const fn set_dtslpens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmlpens(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM sleep enable."]
-        #[inline(always)]
-        pub const fn set_busperfmlpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hlpensr {
         #[inline(always)]
@@ -16192,7 +16023,6 @@ pub mod regs {
                 .field("syscfglpens", &self.syscfglpens())
                 .field("bseclpens", &self.bseclpens())
                 .field("dtslpens", &self.dtslpens())
-                .field("busperfmlpens", &self.busperfmlpens())
                 .finish()
         }
     }
@@ -16201,15 +16031,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hlpensr {{ syscfglpens: {=bool:?}, bseclpens: {=bool:?}, dtslpens: {=bool:?}, busperfmlpens: {=bool:?} }}",
+                "Apb4hlpensr {{ syscfglpens: {=bool:?}, bseclpens: {=bool:?}, dtslpens: {=bool:?} }}",
                 self.syscfglpens(),
                 self.bseclpens(),
-                self.dtslpens(),
-                self.busperfmlpens()
+                self.dtslpens()
             )
         }
     }
-    #[doc = "RCC APB4H reset register."]
+    #[doc = "RCC APB4H reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hrstcr(pub u32);
@@ -16238,18 +16067,6 @@ pub mod regs {
         pub const fn set_dtsrstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmrstc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM reset."]
-        #[inline(always)]
-        pub const fn set_busperfmrstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hrstcr {
         #[inline(always)]
@@ -16263,7 +16080,6 @@ pub mod regs {
             f.debug_struct("Apb4hrstcr")
                 .field("syscfgrstc", &self.syscfgrstc())
                 .field("dtsrstc", &self.dtsrstc())
-                .field("busperfmrstc", &self.busperfmrstc())
                 .finish()
         }
     }
@@ -16272,10 +16088,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hrstcr {{ syscfgrstc: {=bool:?}, dtsrstc: {=bool:?}, busperfmrstc: {=bool:?} }}",
+                "Apb4hrstcr {{ syscfgrstc: {=bool:?}, dtsrstc: {=bool:?} }}",
                 self.syscfgrstc(),
-                self.dtsrstc(),
-                self.busperfmrstc()
+                self.dtsrstc()
             )
         }
     }
@@ -16308,18 +16123,6 @@ pub mod regs {
         pub const fn set_dtsrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmrst(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM reset."]
-        #[inline(always)]
-        pub const fn set_busperfmrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hrstr {
         #[inline(always)]
@@ -16333,7 +16136,6 @@ pub mod regs {
             f.debug_struct("Apb4hrstr")
                 .field("syscfgrst", &self.syscfgrst())
                 .field("dtsrst", &self.dtsrst())
-                .field("busperfmrst", &self.busperfmrst())
                 .finish()
         }
     }
@@ -16342,14 +16144,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hrstr {{ syscfgrst: {=bool:?}, dtsrst: {=bool:?}, busperfmrst: {=bool:?} }}",
+                "Apb4hrstr {{ syscfgrst: {=bool:?}, dtsrst: {=bool:?} }}",
                 self.syscfgrst(),
-                self.dtsrst(),
-                self.busperfmrst()
+                self.dtsrst()
             )
         }
     }
-    #[doc = "RCC APB4H reset register."]
+    #[doc = "RCC APB4H reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4hrstsr(pub u32);
@@ -16378,18 +16179,6 @@ pub mod regs {
         pub const fn set_dtsrsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "BUSPERFM reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn busperfmrsts(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "BUSPERFM reset."]
-        #[inline(always)]
-        pub const fn set_busperfmrsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
     }
     impl Default for Apb4hrstsr {
         #[inline(always)]
@@ -16403,7 +16192,6 @@ pub mod regs {
             f.debug_struct("Apb4hrstsr")
                 .field("syscfgrsts", &self.syscfgrsts())
                 .field("dtsrsts", &self.dtsrsts())
-                .field("busperfmrsts", &self.busperfmrsts())
                 .finish()
         }
     }
@@ -16412,14 +16200,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4hrstsr {{ syscfgrsts: {=bool:?}, dtsrsts: {=bool:?}, busperfmrsts: {=bool:?} }}",
+                "Apb4hrstsr {{ syscfgrsts: {=bool:?}, dtsrsts: {=bool:?} }}",
                 self.syscfgrsts(),
-                self.dtsrsts(),
-                self.busperfmrsts()
+                self.dtsrsts()
             )
         }
     }
-    #[doc = "RCC APB4L enable register."]
+    #[doc = "RCC APB4L enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4lencr(pub u32);
@@ -16544,41 +16331,17 @@ pub mod regs {
         pub const fn set_rtcenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "R2GRET enable."]
+        #[doc = "RTCAPB enable clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn r2gretenc(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
+        pub const fn rtcapbenc(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "R2GRET enable."]
+        #[doc = "RTCAPB enable clear."]
         #[inline(always)]
-        pub const fn set_r2gretenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpuenc(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU enable."]
-        #[inline(always)]
-        pub const fn set_r2gnpuenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serfenc(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF enable."]
-        #[inline(always)]
-        pub const fn set_serfenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_rtcapbenc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
     impl Default for Apb4lencr {
@@ -16601,9 +16364,7 @@ pub mod regs {
                 .field("lptim5enc", &self.lptim5enc())
                 .field("vrefbufenc", &self.vrefbufenc())
                 .field("rtcenc", &self.rtcenc())
-                .field("r2gretenc", &self.r2gretenc())
-                .field("r2gnpuenc", &self.r2gnpuenc())
-                .field("serfenc", &self.serfenc())
+                .field("rtcapbenc", &self.rtcapbenc())
                 .finish()
         }
     }
@@ -16612,7 +16373,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lencr {{ hdpenc: {=bool:?}, lpuart1enc: {=bool:?}, spi6enc: {=bool:?}, i2c4enc: {=bool:?}, lptim2enc: {=bool:?}, lptim3enc: {=bool:?}, lptim4enc: {=bool:?}, lptim5enc: {=bool:?}, vrefbufenc: {=bool:?}, rtcenc: {=bool:?}, r2gretenc: {=bool:?}, r2gnpuenc: {=bool:?}, serfenc: {=bool:?} }}",
+                "Apb4lencr {{ hdpenc: {=bool:?}, lpuart1enc: {=bool:?}, spi6enc: {=bool:?}, i2c4enc: {=bool:?}, lptim2enc: {=bool:?}, lptim3enc: {=bool:?}, lptim4enc: {=bool:?}, lptim5enc: {=bool:?}, vrefbufenc: {=bool:?}, rtcenc: {=bool:?}, rtcapbenc: {=bool:?} }}",
                 self.hdpenc(),
                 self.lpuart1enc(),
                 self.spi6enc(),
@@ -16623,9 +16384,7 @@ pub mod regs {
                 self.lptim5enc(),
                 self.vrefbufenc(),
                 self.rtcenc(),
-                self.r2gretenc(),
-                self.r2gnpuenc(),
-                self.serfenc()
+                self.rtcapbenc()
             )
         }
     }
@@ -16754,41 +16513,17 @@ pub mod regs {
         pub const fn set_rtcen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "R2GRET enable."]
+        #[doc = "RTCAPB enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn r2greten(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
+        pub const fn rtcapben(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "R2GRET enable."]
+        #[doc = "RTCAPB enable."]
         #[inline(always)]
-        pub const fn set_r2greten(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpuen(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU enable."]
-        #[inline(always)]
-        pub const fn set_r2gnpuen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serfen(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF enable."]
-        #[inline(always)]
-        pub const fn set_serfen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_rtcapben(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
     impl Default for Apb4lenr {
@@ -16811,9 +16546,7 @@ pub mod regs {
                 .field("lptim5en", &self.lptim5en())
                 .field("vrefbufen", &self.vrefbufen())
                 .field("rtcen", &self.rtcen())
-                .field("r2greten", &self.r2greten())
-                .field("r2gnpuen", &self.r2gnpuen())
-                .field("serfen", &self.serfen())
+                .field("rtcapben", &self.rtcapben())
                 .finish()
         }
     }
@@ -16822,7 +16555,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lenr {{ hdpen: {=bool:?}, lpuart1en: {=bool:?}, spi6en: {=bool:?}, i2c4en: {=bool:?}, lptim2en: {=bool:?}, lptim3en: {=bool:?}, lptim4en: {=bool:?}, lptim5en: {=bool:?}, vrefbufen: {=bool:?}, rtcen: {=bool:?}, r2greten: {=bool:?}, r2gnpuen: {=bool:?}, serfen: {=bool:?} }}",
+                "Apb4lenr {{ hdpen: {=bool:?}, lpuart1en: {=bool:?}, spi6en: {=bool:?}, i2c4en: {=bool:?}, lptim2en: {=bool:?}, lptim3en: {=bool:?}, lptim4en: {=bool:?}, lptim5en: {=bool:?}, vrefbufen: {=bool:?}, rtcen: {=bool:?}, rtcapben: {=bool:?} }}",
                 self.hdpen(),
                 self.lpuart1en(),
                 self.spi6en(),
@@ -16833,13 +16566,11 @@ pub mod regs {
                 self.lptim5en(),
                 self.vrefbufen(),
                 self.rtcen(),
-                self.r2greten(),
-                self.r2gnpuen(),
-                self.serfen()
+                self.rtcapben()
             )
         }
     }
-    #[doc = "RCC APB4L enable register."]
+    #[doc = "RCC APB4L enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4lensr(pub u32);
@@ -16964,41 +16695,17 @@ pub mod regs {
         pub const fn set_rtcens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "R2GRET enable."]
+        #[doc = "RTCAPB enable set."]
         #[must_use]
         #[inline(always)]
-        pub const fn r2gretens(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
+        pub const fn rtcapbens(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "R2GRET enable."]
+        #[doc = "RTCAPB enable set."]
         #[inline(always)]
-        pub const fn set_r2gretens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpuens(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU enable."]
-        #[inline(always)]
-        pub const fn set_r2gnpuens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serfens(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF enable."]
-        #[inline(always)]
-        pub const fn set_serfens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_rtcapbens(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
     impl Default for Apb4lensr {
@@ -17021,9 +16728,7 @@ pub mod regs {
                 .field("lptim5ens", &self.lptim5ens())
                 .field("vrefbufens", &self.vrefbufens())
                 .field("rtcens", &self.rtcens())
-                .field("r2gretens", &self.r2gretens())
-                .field("r2gnpuens", &self.r2gnpuens())
-                .field("serfens", &self.serfens())
+                .field("rtcapbens", &self.rtcapbens())
                 .finish()
         }
     }
@@ -17032,7 +16737,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lensr {{ hdpens: {=bool:?}, lpuart1ens: {=bool:?}, spi6ens: {=bool:?}, i2c4ens: {=bool:?}, lptim2ens: {=bool:?}, lptim3ens: {=bool:?}, lptim4ens: {=bool:?}, lptim5ens: {=bool:?}, vrefbufens: {=bool:?}, rtcens: {=bool:?}, r2gretens: {=bool:?}, r2gnpuens: {=bool:?}, serfens: {=bool:?} }}",
+                "Apb4lensr {{ hdpens: {=bool:?}, lpuart1ens: {=bool:?}, spi6ens: {=bool:?}, i2c4ens: {=bool:?}, lptim2ens: {=bool:?}, lptim3ens: {=bool:?}, lptim4ens: {=bool:?}, lptim5ens: {=bool:?}, vrefbufens: {=bool:?}, rtcens: {=bool:?}, rtcapbens: {=bool:?} }}",
                 self.hdpens(),
                 self.lpuart1ens(),
                 self.spi6ens(),
@@ -17043,13 +16748,11 @@ pub mod regs {
                 self.lptim5ens(),
                 self.vrefbufens(),
                 self.rtcens(),
-                self.r2gretens(),
-                self.r2gnpuens(),
-                self.serfens()
+                self.rtcapbens()
             )
         }
     }
-    #[doc = "RCC APB4L Sleep enable register."]
+    #[doc = "RCC APB4L sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4llpencr(pub u32);
@@ -17186,42 +16889,6 @@ pub mod regs {
         pub const fn set_rtcapblpenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "R2GRET sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gretlpenc(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GRET sleep enable."]
-        #[inline(always)]
-        pub const fn set_r2gretlpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpulpenc(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU sleep enable."]
-        #[inline(always)]
-        pub const fn set_r2gnpulpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serflpenc(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF sleep enable."]
-        #[inline(always)]
-        pub const fn set_serflpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Apb4llpencr {
         #[inline(always)]
@@ -17244,9 +16911,6 @@ pub mod regs {
                 .field("vrefbuflpenc", &self.vrefbuflpenc())
                 .field("rtclpenc", &self.rtclpenc())
                 .field("rtcapblpenc", &self.rtcapblpenc())
-                .field("r2gretlpenc", &self.r2gretlpenc())
-                .field("r2gnpulpenc", &self.r2gnpulpenc())
-                .field("serflpenc", &self.serflpenc())
                 .finish()
         }
     }
@@ -17255,7 +16919,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4llpencr {{ hdplpenc: {=bool:?}, lpuart1lpenc: {=bool:?}, spi6lpenc: {=bool:?}, i2c4lpenc: {=bool:?}, lptim2lpenc: {=bool:?}, lptim3lpenc: {=bool:?}, lptim4lpenc: {=bool:?}, lptim5lpenc: {=bool:?}, vrefbuflpenc: {=bool:?}, rtclpenc: {=bool:?}, rtcapblpenc: {=bool:?}, r2gretlpenc: {=bool:?}, r2gnpulpenc: {=bool:?}, serflpenc: {=bool:?} }}",
+                "Apb4llpencr {{ hdplpenc: {=bool:?}, lpuart1lpenc: {=bool:?}, spi6lpenc: {=bool:?}, i2c4lpenc: {=bool:?}, lptim2lpenc: {=bool:?}, lptim3lpenc: {=bool:?}, lptim4lpenc: {=bool:?}, lptim5lpenc: {=bool:?}, vrefbuflpenc: {=bool:?}, rtclpenc: {=bool:?}, rtcapblpenc: {=bool:?} }}",
                 self.hdplpenc(),
                 self.lpuart1lpenc(),
                 self.spi6lpenc(),
@@ -17266,14 +16930,11 @@ pub mod regs {
                 self.lptim5lpenc(),
                 self.vrefbuflpenc(),
                 self.rtclpenc(),
-                self.rtcapblpenc(),
-                self.r2gretlpenc(),
-                self.r2gnpulpenc(),
-                self.serflpenc()
+                self.rtcapblpenc()
             )
         }
     }
-    #[doc = "RCC APB4L Sleep enable register."]
+    #[doc = "RCC APB4L sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4llpenr(pub u32);
@@ -17410,42 +17071,6 @@ pub mod regs {
         pub const fn set_rtcapblpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "R2GRET sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gretlpen(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GRET sleep enable."]
-        #[inline(always)]
-        pub const fn set_r2gretlpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpulpen(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU sleep enable."]
-        #[inline(always)]
-        pub const fn set_r2gnpulpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serflpen(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF sleep enable."]
-        #[inline(always)]
-        pub const fn set_serflpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Apb4llpenr {
         #[inline(always)]
@@ -17468,9 +17093,6 @@ pub mod regs {
                 .field("vrefbuflpen", &self.vrefbuflpen())
                 .field("rtclpen", &self.rtclpen())
                 .field("rtcapblpen", &self.rtcapblpen())
-                .field("r2gretlpen", &self.r2gretlpen())
-                .field("r2gnpulpen", &self.r2gnpulpen())
-                .field("serflpen", &self.serflpen())
                 .finish()
         }
     }
@@ -17479,7 +17101,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4llpenr {{ hdplpen: {=bool:?}, lpuart1lpen: {=bool:?}, spi6lpen: {=bool:?}, i2c4lpen: {=bool:?}, lptim2lpen: {=bool:?}, lptim3lpen: {=bool:?}, lptim4lpen: {=bool:?}, lptim5lpen: {=bool:?}, vrefbuflpen: {=bool:?}, rtclpen: {=bool:?}, rtcapblpen: {=bool:?}, r2gretlpen: {=bool:?}, r2gnpulpen: {=bool:?}, serflpen: {=bool:?} }}",
+                "Apb4llpenr {{ hdplpen: {=bool:?}, lpuart1lpen: {=bool:?}, spi6lpen: {=bool:?}, i2c4lpen: {=bool:?}, lptim2lpen: {=bool:?}, lptim3lpen: {=bool:?}, lptim4lpen: {=bool:?}, lptim5lpen: {=bool:?}, vrefbuflpen: {=bool:?}, rtclpen: {=bool:?}, rtcapblpen: {=bool:?} }}",
                 self.hdplpen(),
                 self.lpuart1lpen(),
                 self.spi6lpen(),
@@ -17490,14 +17112,11 @@ pub mod regs {
                 self.lptim5lpen(),
                 self.vrefbuflpen(),
                 self.rtclpen(),
-                self.rtcapblpen(),
-                self.r2gretlpen(),
-                self.r2gnpulpen(),
-                self.serflpen()
+                self.rtcapblpen()
             )
         }
     }
-    #[doc = "RCC APB4L Sleep enable register."]
+    #[doc = "RCC APB4L sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4llpensr(pub u32);
@@ -17634,42 +17253,6 @@ pub mod regs {
         pub const fn set_rtcapblpens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "R2GRET sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gretlpens(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GRET sleep enable."]
-        #[inline(always)]
-        pub const fn set_r2gretlpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpulpens(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU sleep enable."]
-        #[inline(always)]
-        pub const fn set_r2gnpulpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serflpens(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF sleep enable."]
-        #[inline(always)]
-        pub const fn set_serflpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Apb4llpensr {
         #[inline(always)]
@@ -17692,9 +17275,6 @@ pub mod regs {
                 .field("vrefbuflpens", &self.vrefbuflpens())
                 .field("rtclpens", &self.rtclpens())
                 .field("rtcapblpens", &self.rtcapblpens())
-                .field("r2gretlpens", &self.r2gretlpens())
-                .field("r2gnpulpens", &self.r2gnpulpens())
-                .field("serflpens", &self.serflpens())
                 .finish()
         }
     }
@@ -17703,7 +17283,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4llpensr {{ hdplpens: {=bool:?}, lpuart1lpens: {=bool:?}, spi6lpens: {=bool:?}, i2c4lpens: {=bool:?}, lptim2lpens: {=bool:?}, lptim3lpens: {=bool:?}, lptim4lpens: {=bool:?}, lptim5lpens: {=bool:?}, vrefbuflpens: {=bool:?}, rtclpens: {=bool:?}, rtcapblpens: {=bool:?}, r2gretlpens: {=bool:?}, r2gnpulpens: {=bool:?}, serflpens: {=bool:?} }}",
+                "Apb4llpensr {{ hdplpens: {=bool:?}, lpuart1lpens: {=bool:?}, spi6lpens: {=bool:?}, i2c4lpens: {=bool:?}, lptim2lpens: {=bool:?}, lptim3lpens: {=bool:?}, lptim4lpens: {=bool:?}, lptim5lpens: {=bool:?}, vrefbuflpens: {=bool:?}, rtclpens: {=bool:?}, rtcapblpens: {=bool:?} }}",
                 self.hdplpens(),
                 self.lpuart1lpens(),
                 self.spi6lpens(),
@@ -17714,14 +17294,11 @@ pub mod regs {
                 self.lptim5lpens(),
                 self.vrefbuflpens(),
                 self.rtclpens(),
-                self.rtcapblpens(),
-                self.r2gretlpens(),
-                self.r2gnpulpens(),
-                self.serflpens()
+                self.rtcapblpens()
             )
         }
     }
-    #[doc = "RCC APB4L reset register."]
+    #[doc = "RCC APB4L reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4lrstcr(pub u32);
@@ -17846,42 +17423,6 @@ pub mod regs {
         pub const fn set_rtcrstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "R2GRET reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gretrstc(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GRET reset."]
-        #[inline(always)]
-        pub const fn set_r2gretrstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpurstc(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU reset."]
-        #[inline(always)]
-        pub const fn set_r2gnpurstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serfrstc(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF reset."]
-        #[inline(always)]
-        pub const fn set_serfrstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Apb4lrstcr {
         #[inline(always)]
@@ -17903,9 +17444,6 @@ pub mod regs {
                 .field("lptim5rstc", &self.lptim5rstc())
                 .field("vrefbufrstc", &self.vrefbufrstc())
                 .field("rtcrstc", &self.rtcrstc())
-                .field("r2gretrstc", &self.r2gretrstc())
-                .field("r2gnpurstc", &self.r2gnpurstc())
-                .field("serfrstc", &self.serfrstc())
                 .finish()
         }
     }
@@ -17914,7 +17452,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lrstcr {{ hdprstc: {=bool:?}, lpuart1rstc: {=bool:?}, spi6rstc: {=bool:?}, i2c4rstc: {=bool:?}, lptim2rstc: {=bool:?}, lptim3rstc: {=bool:?}, lptim4rstc: {=bool:?}, lptim5rstc: {=bool:?}, vrefbufrstc: {=bool:?}, rtcrstc: {=bool:?}, r2gretrstc: {=bool:?}, r2gnpurstc: {=bool:?}, serfrstc: {=bool:?} }}",
+                "Apb4lrstcr {{ hdprstc: {=bool:?}, lpuart1rstc: {=bool:?}, spi6rstc: {=bool:?}, i2c4rstc: {=bool:?}, lptim2rstc: {=bool:?}, lptim3rstc: {=bool:?}, lptim4rstc: {=bool:?}, lptim5rstc: {=bool:?}, vrefbufrstc: {=bool:?}, rtcrstc: {=bool:?} }}",
                 self.hdprstc(),
                 self.lpuart1rstc(),
                 self.spi6rstc(),
@@ -17924,10 +17462,7 @@ pub mod regs {
                 self.lptim4rstc(),
                 self.lptim5rstc(),
                 self.vrefbufrstc(),
-                self.rtcrstc(),
-                self.r2gretrstc(),
-                self.r2gnpurstc(),
-                self.serfrstc()
+                self.rtcrstc()
             )
         }
     }
@@ -18056,42 +17591,6 @@ pub mod regs {
         pub const fn set_rtcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "R2GRET reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gretrst(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GRET reset."]
-        #[inline(always)]
-        pub const fn set_r2gretrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpurst(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU reset."]
-        #[inline(always)]
-        pub const fn set_r2gnpurst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serfrst(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF reset."]
-        #[inline(always)]
-        pub const fn set_serfrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Apb4lrstr {
         #[inline(always)]
@@ -18113,9 +17612,6 @@ pub mod regs {
                 .field("lptim5rst", &self.lptim5rst())
                 .field("vrefbufrst", &self.vrefbufrst())
                 .field("rtcrst", &self.rtcrst())
-                .field("r2gretrst", &self.r2gretrst())
-                .field("r2gnpurst", &self.r2gnpurst())
-                .field("serfrst", &self.serfrst())
                 .finish()
         }
     }
@@ -18124,7 +17620,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lrstr {{ hdprst: {=bool:?}, lpuart1rst: {=bool:?}, spi6rst: {=bool:?}, i2c4rst: {=bool:?}, lptim2rst: {=bool:?}, lptim3rst: {=bool:?}, lptim4rst: {=bool:?}, lptim5rst: {=bool:?}, vrefbufrst: {=bool:?}, rtcrst: {=bool:?}, r2gretrst: {=bool:?}, r2gnpurst: {=bool:?}, serfrst: {=bool:?} }}",
+                "Apb4lrstr {{ hdprst: {=bool:?}, lpuart1rst: {=bool:?}, spi6rst: {=bool:?}, i2c4rst: {=bool:?}, lptim2rst: {=bool:?}, lptim3rst: {=bool:?}, lptim4rst: {=bool:?}, lptim5rst: {=bool:?}, vrefbufrst: {=bool:?}, rtcrst: {=bool:?} }}",
                 self.hdprst(),
                 self.lpuart1rst(),
                 self.spi6rst(),
@@ -18134,14 +17630,11 @@ pub mod regs {
                 self.lptim4rst(),
                 self.lptim5rst(),
                 self.vrefbufrst(),
-                self.rtcrst(),
-                self.r2gretrst(),
-                self.r2gnpurst(),
-                self.serfrst()
+                self.rtcrst()
             )
         }
     }
-    #[doc = "RCC APB4L reset register."]
+    #[doc = "RCC APB4L reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb4lrstsr(pub u32);
@@ -18266,42 +17759,6 @@ pub mod regs {
         pub const fn set_rtcrsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "R2GRET reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gretrsts(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GRET reset."]
-        #[inline(always)]
-        pub const fn set_r2gretrsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "R2GNPU reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn r2gnpursts(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "R2GNPU reset."]
-        #[inline(always)]
-        pub const fn set_r2gnpursts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "SERF reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn serfrsts(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SERF reset."]
-        #[inline(always)]
-        pub const fn set_serfrsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
     }
     impl Default for Apb4lrstsr {
         #[inline(always)]
@@ -18323,9 +17780,6 @@ pub mod regs {
                 .field("lptim5rsts", &self.lptim5rsts())
                 .field("vrefbufrsts", &self.vrefbufrsts())
                 .field("rtcrsts", &self.rtcrsts())
-                .field("r2gretrsts", &self.r2gretrsts())
-                .field("r2gnpursts", &self.r2gnpursts())
-                .field("serfrsts", &self.serfrsts())
                 .finish()
         }
     }
@@ -18334,7 +17788,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb4lrstsr {{ hdprsts: {=bool:?}, lpuart1rsts: {=bool:?}, spi6rsts: {=bool:?}, i2c4rsts: {=bool:?}, lptim2rsts: {=bool:?}, lptim3rsts: {=bool:?}, lptim4rsts: {=bool:?}, lptim5rsts: {=bool:?}, vrefbufrsts: {=bool:?}, rtcrsts: {=bool:?}, r2gretrsts: {=bool:?}, r2gnpursts: {=bool:?}, serfrsts: {=bool:?} }}",
+                "Apb4lrstsr {{ hdprsts: {=bool:?}, lpuart1rsts: {=bool:?}, spi6rsts: {=bool:?}, i2c4rsts: {=bool:?}, lptim2rsts: {=bool:?}, lptim3rsts: {=bool:?}, lptim4rsts: {=bool:?}, lptim5rsts: {=bool:?}, vrefbufrsts: {=bool:?}, rtcrsts: {=bool:?} }}",
                 self.hdprsts(),
                 self.lpuart1rsts(),
                 self.spi6rsts(),
@@ -18344,14 +17798,11 @@ pub mod regs {
                 self.lptim4rsts(),
                 self.lptim5rsts(),
                 self.vrefbufrsts(),
-                self.rtcrsts(),
-                self.r2gretrsts(),
-                self.r2gnpursts(),
-                self.serfrsts()
+                self.rtcrsts()
             )
         }
     }
-    #[doc = "RCC APB5 enable register."]
+    #[doc = "RCC APB5 enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5encr(pub u32);
@@ -18547,7 +17998,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB5 enable register."]
+    #[doc = "RCC APB5 enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5ensr(pub u32);
@@ -18645,7 +18096,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC APB5 sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5lpencr(pub u32);
@@ -18743,7 +18194,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC APB5 sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5lpenr(pub u32);
@@ -18841,7 +18292,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC APB5 sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5lpensr(pub u32);
@@ -18939,7 +18390,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB5 reset register."]
+    #[doc = "RCC APB5 reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5rstcr(pub u32);
@@ -19135,7 +18586,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC APB5 reset register."]
+    #[doc = "RCC APB5 reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb5rstsr(pub u32);
@@ -19269,7 +18720,7 @@ pub mod regs {
             defmt::write!(f, "Bdcr {{ vswrst: {=bool:?} }}", self.vswrst())
         }
     }
-    #[doc = "RCC bus enable register."]
+    #[doc = "RCC embedded buses enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Busencr(pub u32);
@@ -19479,7 +18930,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC SoC buses enable register."]
+    #[doc = "RCC embedded buses enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Busenr(pub u32);
@@ -19689,7 +19140,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus enable register."]
+    #[doc = "RCC embedded buses enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Busensr(pub u32);
@@ -19899,7 +19350,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus Sleep enable register."]
+    #[doc = "RCC embedded buses sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Buslpencr(pub u32);
@@ -20109,7 +19560,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC SoC buses Sleep enable register."]
+    #[doc = "RCC embedded buses sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Buslpenr(pub u32);
@@ -20319,7 +19770,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus Sleep enable register."]
+    #[doc = "RCC embedded buses sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Buslpensr(pub u32);
@@ -20529,637 +19980,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus reset register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Busrstcr(pub u32);
-    impl Busrstcr {
-        #[doc = "ACLKN reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn aclknrstc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ACLKN reset."]
-        #[inline(always)]
-        pub const fn set_aclknrstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "AHBM reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahbmrstc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHBM reset."]
-        #[inline(always)]
-        pub const fn set_ahbmrstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "AHB1 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb1rstc(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB1 reset."]
-        #[inline(always)]
-        pub const fn set_ahb1rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "AHB2 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb2rstc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB2 reset."]
-        #[inline(always)]
-        pub const fn set_ahb2rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "AHB3 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb3rstc(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB3 reset."]
-        #[inline(always)]
-        pub const fn set_ahb3rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "AHB4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb4rstc(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB4 reset."]
-        #[inline(always)]
-        pub const fn set_ahb4rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "AHB5 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb5rstc(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB5 reset."]
-        #[inline(always)]
-        pub const fn set_ahb5rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "APB1 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb1rstc(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB1 reset."]
-        #[inline(always)]
-        pub const fn set_apb1rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "APB2 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb2rstc(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB2 reset."]
-        #[inline(always)]
-        pub const fn set_apb2rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "APB3 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb3rstc(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB3 reset."]
-        #[inline(always)]
-        pub const fn set_apb3rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "APB4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb4rstc(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB4 reset."]
-        #[inline(always)]
-        pub const fn set_apb4rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "APB5 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb5rstc(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB5 reset."]
-        #[inline(always)]
-        pub const fn set_apb5rstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "NOC reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn nocrstc(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "NOC reset."]
-        #[inline(always)]
-        pub const fn set_nocrstc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-    }
-    impl Default for Busrstcr {
-        #[inline(always)]
-        fn default() -> Busrstcr {
-            Busrstcr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Busrstcr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Busrstcr")
-                .field("aclknrstc", &self.aclknrstc())
-                .field("ahbmrstc", &self.ahbmrstc())
-                .field("ahb1rstc", &self.ahb1rstc())
-                .field("ahb2rstc", &self.ahb2rstc())
-                .field("ahb3rstc", &self.ahb3rstc())
-                .field("ahb4rstc", &self.ahb4rstc())
-                .field("ahb5rstc", &self.ahb5rstc())
-                .field("apb1rstc", &self.apb1rstc())
-                .field("apb2rstc", &self.apb2rstc())
-                .field("apb3rstc", &self.apb3rstc())
-                .field("apb4rstc", &self.apb4rstc())
-                .field("apb5rstc", &self.apb5rstc())
-                .field("nocrstc", &self.nocrstc())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Busrstcr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Busrstcr {{ aclknrstc: {=bool:?}, ahbmrstc: {=bool:?}, ahb1rstc: {=bool:?}, ahb2rstc: {=bool:?}, ahb3rstc: {=bool:?}, ahb4rstc: {=bool:?}, ahb5rstc: {=bool:?}, apb1rstc: {=bool:?}, apb2rstc: {=bool:?}, apb3rstc: {=bool:?}, apb4rstc: {=bool:?}, apb5rstc: {=bool:?}, nocrstc: {=bool:?} }}",
-                self.aclknrstc(),
-                self.ahbmrstc(),
-                self.ahb1rstc(),
-                self.ahb2rstc(),
-                self.ahb3rstc(),
-                self.ahb4rstc(),
-                self.ahb5rstc(),
-                self.apb1rstc(),
-                self.apb2rstc(),
-                self.apb3rstc(),
-                self.apb4rstc(),
-                self.apb5rstc(),
-                self.nocrstc()
-            )
-        }
-    }
-    #[doc = "RCC SoC buses reset register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Busrstr(pub u32);
-    impl Busrstr {
-        #[doc = "ACLKN reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn aclknrst(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ACLKN reset."]
-        #[inline(always)]
-        pub const fn set_aclknrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "AHBM reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahbmrst(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHBM reset."]
-        #[inline(always)]
-        pub const fn set_ahbmrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "AHB1 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb1rst(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB1 reset."]
-        #[inline(always)]
-        pub const fn set_ahb1rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "AHB2 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb2rst(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB2 reset."]
-        #[inline(always)]
-        pub const fn set_ahb2rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "AHB3 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb3rst(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB3 reset."]
-        #[inline(always)]
-        pub const fn set_ahb3rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "AHB4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb4rst(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB4 reset."]
-        #[inline(always)]
-        pub const fn set_ahb4rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "AHB5 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb5rst(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB5 reset."]
-        #[inline(always)]
-        pub const fn set_ahb5rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "APB1 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb1rst(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB1 reset."]
-        #[inline(always)]
-        pub const fn set_apb1rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "APB2 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb2rst(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB2 reset."]
-        #[inline(always)]
-        pub const fn set_apb2rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "APB3 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb3rst(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB3 reset."]
-        #[inline(always)]
-        pub const fn set_apb3rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "APB4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb4rst(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB4 reset."]
-        #[inline(always)]
-        pub const fn set_apb4rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "APB5 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb5rst(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB5 reset."]
-        #[inline(always)]
-        pub const fn set_apb5rst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "NOC reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn nocrst(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "NOC reset."]
-        #[inline(always)]
-        pub const fn set_nocrst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-    }
-    impl Default for Busrstr {
-        #[inline(always)]
-        fn default() -> Busrstr {
-            Busrstr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Busrstr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Busrstr")
-                .field("aclknrst", &self.aclknrst())
-                .field("ahbmrst", &self.ahbmrst())
-                .field("ahb1rst", &self.ahb1rst())
-                .field("ahb2rst", &self.ahb2rst())
-                .field("ahb3rst", &self.ahb3rst())
-                .field("ahb4rst", &self.ahb4rst())
-                .field("ahb5rst", &self.ahb5rst())
-                .field("apb1rst", &self.apb1rst())
-                .field("apb2rst", &self.apb2rst())
-                .field("apb3rst", &self.apb3rst())
-                .field("apb4rst", &self.apb4rst())
-                .field("apb5rst", &self.apb5rst())
-                .field("nocrst", &self.nocrst())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Busrstr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Busrstr {{ aclknrst: {=bool:?}, ahbmrst: {=bool:?}, ahb1rst: {=bool:?}, ahb2rst: {=bool:?}, ahb3rst: {=bool:?}, ahb4rst: {=bool:?}, ahb5rst: {=bool:?}, apb1rst: {=bool:?}, apb2rst: {=bool:?}, apb3rst: {=bool:?}, apb4rst: {=bool:?}, apb5rst: {=bool:?}, nocrst: {=bool:?} }}",
-                self.aclknrst(),
-                self.ahbmrst(),
-                self.ahb1rst(),
-                self.ahb2rst(),
-                self.ahb3rst(),
-                self.ahb4rst(),
-                self.ahb5rst(),
-                self.apb1rst(),
-                self.apb2rst(),
-                self.apb3rst(),
-                self.apb4rst(),
-                self.apb5rst(),
-                self.nocrst()
-            )
-        }
-    }
-    #[doc = "RCC bus reset set register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Busrstsr(pub u32);
-    impl Busrstsr {
-        #[doc = "ACLKN reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn aclknrsts(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "ACLKN reset."]
-        #[inline(always)]
-        pub const fn set_aclknrsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "AHBM reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahbmrsts(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHBM reset."]
-        #[inline(always)]
-        pub const fn set_ahbmrsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "AHB1 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb1rsts(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB1 reset."]
-        #[inline(always)]
-        pub const fn set_ahb1rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "AHB2 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb2rsts(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB2 reset."]
-        #[inline(always)]
-        pub const fn set_ahb2rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "AHB3 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb3rsts(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB3 reset."]
-        #[inline(always)]
-        pub const fn set_ahb3rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "AHB4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb4rsts(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB4 reset."]
-        #[inline(always)]
-        pub const fn set_ahb4rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "AHB5 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ahb5rsts(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "AHB5 reset."]
-        #[inline(always)]
-        pub const fn set_ahb5rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "APB1 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb1rsts(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB1 reset."]
-        #[inline(always)]
-        pub const fn set_apb1rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "APB2 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb2rsts(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB2 reset."]
-        #[inline(always)]
-        pub const fn set_apb2rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "APB3 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb3rsts(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB3 reset."]
-        #[inline(always)]
-        pub const fn set_apb3rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "APB4 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb4rsts(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB4 reset."]
-        #[inline(always)]
-        pub const fn set_apb4rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "APB5 reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn apb5rsts(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "APB5 reset."]
-        #[inline(always)]
-        pub const fn set_apb5rsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "NOC reset."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn nocrsts(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "NOC reset."]
-        #[inline(always)]
-        pub const fn set_nocrsts(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-    }
-    impl Default for Busrstsr {
-        #[inline(always)]
-        fn default() -> Busrstsr {
-            Busrstsr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Busrstsr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Busrstsr")
-                .field("aclknrsts", &self.aclknrsts())
-                .field("ahbmrsts", &self.ahbmrsts())
-                .field("ahb1rsts", &self.ahb1rsts())
-                .field("ahb2rsts", &self.ahb2rsts())
-                .field("ahb3rsts", &self.ahb3rsts())
-                .field("ahb4rsts", &self.ahb4rsts())
-                .field("ahb5rsts", &self.ahb5rsts())
-                .field("apb1rsts", &self.apb1rsts())
-                .field("apb2rsts", &self.apb2rsts())
-                .field("apb3rsts", &self.apb3rsts())
-                .field("apb4rsts", &self.apb4rsts())
-                .field("apb5rsts", &self.apb5rsts())
-                .field("nocrsts", &self.nocrsts())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Busrstsr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Busrstsr {{ aclknrsts: {=bool:?}, ahbmrsts: {=bool:?}, ahb1rsts: {=bool:?}, ahb2rsts: {=bool:?}, ahb3rsts: {=bool:?}, ahb4rsts: {=bool:?}, ahb5rsts: {=bool:?}, apb1rsts: {=bool:?}, apb2rsts: {=bool:?}, apb3rsts: {=bool:?}, apb4rsts: {=bool:?}, apb5rsts: {=bool:?}, nocrsts: {=bool:?} }}",
-                self.aclknrsts(),
-                self.ahbmrsts(),
-                self.ahb1rsts(),
-                self.ahb2rsts(),
-                self.ahb3rsts(),
-                self.ahb4rsts(),
-                self.ahb5rsts(),
-                self.apb1rsts(),
-                self.apb2rsts(),
-                self.apb3rsts(),
-                self.apb4rsts(),
-                self.apb5rsts(),
-                self.nocrsts()
-            )
-        }
-    }
-    #[doc = "RCC clock configuration for independent peripheral register1."]
+    #[doc = "RCC clock configuration for independent peripheral register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr1(pub u32);
@@ -21188,14 +20009,14 @@ pub mod regs {
         pub const fn set_adc12sel(&mut self, val: super::vals::Adcsel) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
-        #[doc = "ADC12 Prog clock divider selection (for clock ck_icn_p_adf1)."]
+        #[doc = "ADC12 kernel clock divider selection (for clock ck_ker_adc12)."]
         #[must_use]
         #[inline(always)]
         pub const fn adcpre(&self) -> super::vals::Adcpre {
             let val = (self.0 >> 8usize) & 0xff;
             super::vals::Adcpre::from_bits(val as u8)
         }
-        #[doc = "ADC12 Prog clock divider selection (for clock ck_icn_p_adf1)."]
+        #[doc = "ADC12 kernel clock divider selection (for clock ck_ker_adc12)."]
         #[inline(always)]
         pub const fn set_adcpre(&mut self, val: super::vals::Adcpre) {
             self.0 = (self.0 & !(0xff << 8usize)) | (((val.to_bits() as u32) & 0xff) << 8usize);
@@ -21243,7 +20064,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register12."]
+    #[doc = "RCC clock configuration for independent peripheral register 12."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr12(pub u32);
@@ -21251,13 +20072,13 @@ pub mod regs {
         #[doc = "Source selection for the LPTIM1 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim1sel(&self) -> super::vals::Lptim1sel {
+        pub const fn lptim1sel(&self) -> super::vals::Lptimsel {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::Lptim1sel::from_bits(val as u8)
+            super::vals::Lptimsel::from_bits(val as u8)
         }
         #[doc = "Source selection for the LPTIM1 kernel clock."]
         #[inline(always)]
-        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptim1sel) {
+        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptimsel) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Source selection for the LPTIM2 kernel clock."]
@@ -21341,7 +20162,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register13."]
+    #[doc = "RCC clock configuration for independent peripheral register 13."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr13(pub u32);
@@ -21481,7 +20302,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register14."]
+    #[doc = "RCC clock configuration for independent peripheral register 14."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr14(pub u32);
@@ -21556,14 +20377,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr2(pub u32);
     impl Ccipr2 {
-        #[doc = "Source selection for the ETH1 kernel clock."]
+        #[doc = "Source selection for the ETH1 PTP kernel clock."]
         #[must_use]
         #[inline(always)]
         pub const fn eth1ptpsel(&self) -> super::vals::Ethptpsel {
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::Ethptpsel::from_bits(val as u8)
         }
-        #[doc = "Source selection for the ETH1 kernel clock."]
+        #[doc = "Source selection for the ETH1 PTP kernel clock."]
         #[inline(always)]
         pub const fn set_eth1ptpsel(&mut self, val: super::vals::Ethptpsel) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
@@ -21580,17 +20401,17 @@ pub mod regs {
         pub const fn set_eth1ptpdiv(&mut self, val: super::vals::Ethptpdiv) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val.to_bits() as u32) & 0x0f) << 4usize);
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 power-down status. 0: power-down sequence start not yet acknowledged, 1: acknowledged."]
         #[must_use]
         #[inline(always)]
-        pub const fn eth1pwrdownack(&self) -> super::vals::Ethpwrdownack {
+        pub const fn eth1pwrdownack(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Ethpwrdownack::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 power-down status. 0: power-down sequence start not yet acknowledged, 1: acknowledged."]
         #[inline(always)]
-        pub const fn set_eth1pwrdownack(&mut self, val: super::vals::Ethpwrdownack) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_eth1pwrdownack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Source selection for the ETH1 kernel clock."]
         #[must_use]
@@ -21604,41 +20425,41 @@ pub mod regs {
         pub const fn set_eth1clksel(&mut self, val: super::vals::Ethclksel) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 PHY interface selection. 000: MII, 001: RGMII, 100: RMII, others: reserved. Apply this configuration while the ETH1 is under reset, before enabling the ETH1 clocks."]
         #[must_use]
         #[inline(always)]
         pub const fn eth1sel(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x07;
             val as u8
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 PHY interface selection. 000: MII, 001: RGMII, 100: RMII, others: reserved. Apply this configuration while the ETH1 is under reset, before enabling the ETH1 clocks."]
         #[inline(always)]
         pub const fn set_eth1sel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 reference Rx clock selection. 0: external clock (ETH_RX/REF_CLK) is used, 1: internal clock (ck_ker_eth1 from RCC) is used."]
         #[must_use]
         #[inline(always)]
         pub const fn eth1refclksel(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 reference Rx clock selection. 0: external clock (ETH_RX/REF_CLK) is used, 1: internal clock (ck_ker_eth1 from RCC) is used."]
         #[inline(always)]
         pub const fn set_eth1refclksel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 reference Tx RGMII 125 MHz clock selection. 0: external clock (ETH1_CLK125) is used, 1: internal clock from the RCC is used."]
         #[must_use]
         #[inline(always)]
-        pub const fn eth1gtxclksel(&self) -> super::vals::Ethgtxclksel {
+        pub const fn eth1gtxclksel(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Ethgtxclksel::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "Ethernet 1 reference Tx RGMII 125 MHz clock selection. 0: external clock (ETH1_CLK125) is used, 1: internal clock from the RCC is used."]
         #[inline(always)]
-        pub const fn set_eth1gtxclksel(&mut self, val: super::vals::Ethgtxclksel) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        pub const fn set_eth1gtxclksel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
     }
     impl Default for Ccipr2 {
@@ -21666,7 +20487,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccipr2 {{ eth1ptpsel: {:?}, eth1ptpdiv: {:?}, eth1pwrdownack: {:?}, eth1clksel: {:?}, eth1sel: {=u8:?}, eth1refclksel: {=bool:?}, eth1gtxclksel: {:?} }}",
+                "Ccipr2 {{ eth1ptpsel: {:?}, eth1ptpdiv: {:?}, eth1pwrdownack: {=bool:?}, eth1clksel: {:?}, eth1sel: {=u8:?}, eth1refclksel: {=bool:?}, eth1gtxclksel: {=bool:?} }}",
                 self.eth1ptpsel(),
                 self.eth1ptpdiv(),
                 self.eth1pwrdownack(),
@@ -21677,7 +20498,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register3."]
+    #[doc = "RCC clock configuration for independent peripheral register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr3(pub u32);
@@ -21706,14 +20527,14 @@ pub mod regs {
         pub const fn set_fmcsel(&mut self, val: super::vals::Fmcsel) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "Source selection for the DFT kernel clock."]
+        #[doc = "Source selection for the DFT kernel clock. Not documented in RM0486 (bit 8 reserved there), present in the SVD and CMSIS header."]
         #[must_use]
         #[inline(always)]
         pub const fn dftsel(&self) -> super::vals::Dftsel {
             let val = (self.0 >> 8usize) & 0x01;
             super::vals::Dftsel::from_bits(val as u8)
         }
-        #[doc = "Source selection for the DFT kernel clock."]
+        #[doc = "Source selection for the DFT kernel clock. Not documented in RM0486 (bit 8 reserved there), present in the SVD and CMSIS header."]
         #[inline(always)]
         pub const fn set_dftsel(&mut self, val: super::vals::Dftsel) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
@@ -21747,7 +20568,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register4."]
+    #[doc = "RCC clock configuration for independent peripheral register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr4(pub u32);
@@ -21755,73 +20576,73 @@ pub mod regs {
         #[doc = "Source selection for the I2C1 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c1sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c1sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 0usize) & 0x07;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "Source selection for the I2C1 kernel clock."]
         #[inline(always)]
-        pub const fn set_i2c1sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c1sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
         #[doc = "Source selection for the I2C2 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c2sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c2sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 4usize) & 0x07;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "Source selection for the I2C2 kernel clock."]
         #[inline(always)]
-        pub const fn set_i2c2sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c2sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "Source selection for the I2C3 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c3sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c3sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "Source selection for the I2C3 kernel clock."]
         #[inline(always)]
-        pub const fn set_i2c3sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c3sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Source selection for the I2C4 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c4sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c4sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 12usize) & 0x07;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "Source selection for the I2C4 kernel clock."]
         #[inline(always)]
-        pub const fn set_i2c4sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c4sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
         }
         #[doc = "Source selection for the I3C1 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn i3c1sel(&self) -> super::vals::I2c1sel {
+        pub const fn i3c1sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 16usize) & 0x07;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "Source selection for the I3C1 kernel clock."]
         #[inline(always)]
-        pub const fn set_i3c1sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i3c1sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Source selection for the I3C2 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn i3c2sel(&self) -> super::vals::I2c1sel {
+        pub const fn i3c2sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 20usize) & 0x07;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "Source selection for the I3C2 kernel clock."]
         #[inline(always)]
-        pub const fn set_i3c2sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i3c2sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
         }
         #[doc = "Source selection for the LTDC kernel clock."]
@@ -21873,7 +20694,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC lock configuration for independent peripheral register5."]
+    #[doc = "RCC clock configuration for independent peripheral register 5."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr5(pub u32);
@@ -21890,14 +20711,14 @@ pub mod regs {
         pub const fn set_mco1sel(&mut self, val: super::vals::Mco1sel) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "MCO1 Prog clock divider selection (for clock ck_icn_p_mce3)."]
+        #[doc = "MCO1 kernel clock divider selection (for clock MCO1)."]
         #[must_use]
         #[inline(always)]
         pub const fn mco1pre(&self) -> super::vals::Mcopre {
             let val = (self.0 >> 4usize) & 0x0f;
             super::vals::Mcopre::from_bits(val as u8)
         }
-        #[doc = "MCO1 Prog clock divider selection (for clock ck_icn_p_mce3)."]
+        #[doc = "MCO1 kernel clock divider selection (for clock MCO1)."]
         #[inline(always)]
         pub const fn set_mco1pre(&mut self, val: super::vals::Mcopre) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val.to_bits() as u32) & 0x0f) << 4usize);
@@ -21914,14 +20735,14 @@ pub mod regs {
         pub const fn set_mco2sel(&mut self, val: super::vals::Mco2sel) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
-        #[doc = "MCO2 Prog clock divider selection (for clock ck_icn_p_mce4)."]
+        #[doc = "MCO2 kernel clock divider selection (for clock MCO2)."]
         #[must_use]
         #[inline(always)]
         pub const fn mco2pre(&self) -> super::vals::Mcopre {
             let val = (self.0 >> 12usize) & 0x0f;
             super::vals::Mcopre::from_bits(val as u8)
         }
-        #[doc = "MCO2 Prog clock divider selection (for clock ck_icn_p_mce4)."]
+        #[doc = "MCO2 kernel clock divider selection (for clock MCO2)."]
         #[inline(always)]
         pub const fn set_mco2pre(&mut self, val: super::vals::Mcopre) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
@@ -21971,7 +20792,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register6."]
+    #[doc = "RCC clock configuration for independent peripheral register 6."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr6(pub u32);
@@ -21979,37 +20800,37 @@ pub mod regs {
         #[doc = "Source selection for the XSPI1 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn xspi1sel(&self) -> super::vals::Fmcsel {
+        pub const fn xspi1sel(&self) -> super::vals::Xspisel {
             let val = (self.0 >> 0usize) & 0x03;
-            super::vals::Fmcsel::from_bits(val as u8)
+            super::vals::Xspisel::from_bits(val as u8)
         }
         #[doc = "Source selection for the XSPI1 kernel clock."]
         #[inline(always)]
-        pub const fn set_xspi1sel(&mut self, val: super::vals::Fmcsel) {
+        pub const fn set_xspi1sel(&mut self, val: super::vals::Xspisel) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "Source selection for the XSPI2 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn xspi2sel(&self) -> super::vals::Fmcsel {
+        pub const fn xspi2sel(&self) -> super::vals::Xspisel {
             let val = (self.0 >> 4usize) & 0x03;
-            super::vals::Fmcsel::from_bits(val as u8)
+            super::vals::Xspisel::from_bits(val as u8)
         }
         #[doc = "Source selection for the XSPI2 kernel clock."]
         #[inline(always)]
-        pub const fn set_xspi2sel(&mut self, val: super::vals::Fmcsel) {
+        pub const fn set_xspi2sel(&mut self, val: super::vals::Xspisel) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Source selection for the XSPI3 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn xspi3sel(&self) -> super::vals::Fmcsel {
+        pub const fn xspi3sel(&self) -> super::vals::Xspisel {
             let val = (self.0 >> 8usize) & 0x03;
-            super::vals::Fmcsel::from_bits(val as u8)
+            super::vals::Xspisel::from_bits(val as u8)
         }
         #[doc = "Source selection for the XSPI3 kernel clock."]
         #[inline(always)]
-        pub const fn set_xspi3sel(&mut self, val: super::vals::Fmcsel) {
+        pub const fn set_xspi3sel(&mut self, val: super::vals::Xspisel) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "Source selection for the OTGPHY1 kernel clock."]
@@ -22024,14 +20845,14 @@ pub mod regs {
         pub const fn set_otgphy1sel(&mut self, val: super::vals::Otgphysel) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "OTGPHY1 reference clock selection. 0: otgphy1_ker_ck selected, 1: hse_div2_osc_ck selected."]
         #[must_use]
         #[inline(always)]
         pub const fn otgphy1ckrefsel(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "OTGPHY1 reference clock selection. 0: otgphy1_ker_ck selected, 1: hse_div2_osc_ck selected."]
         #[inline(always)]
         pub const fn set_otgphy1ckrefsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
@@ -22048,14 +20869,14 @@ pub mod regs {
         pub const fn set_otgphy2sel(&mut self, val: super::vals::Otgphysel) {
             self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "OTGPHY2 reference clock selection. 0: otgphy2_ker_ck selected, 1: hse_div2_osc_ck selected."]
         #[must_use]
         #[inline(always)]
         pub const fn otgphy2ckrefsel(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "Set and reset by software."]
+        #[doc = "OTGPHY2 reference clock selection. 0: otgphy2_ker_ck selected, 1: hse_div2_osc_ck selected."]
         #[inline(always)]
         pub const fn set_otgphy2ckrefsel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
@@ -22097,7 +20918,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register7."]
+    #[doc = "RCC clock configuration for independent peripheral register 7."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr7(pub u32);
@@ -22138,17 +20959,17 @@ pub mod regs {
         pub const fn set_rtcsel(&mut self, val: super::vals::Rtcsel) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
-        #[doc = "RTC Prog clock divider selection (for clock ck_icn_p_risaf)."]
+        #[doc = "RTC HSE clock divider selection (for clock hse_ck to the RTC). The division ratio is nonlinear: v: hse_ck / (v+1)^2 (0: /1, 1: /4, 2: /9, 3: /16, ..., 63: /4096)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rtcpre(&self) -> super::vals::Rtcpre {
+        pub const fn rtcpre(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x3f;
-            super::vals::Rtcpre::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "RTC Prog clock divider selection (for clock ck_icn_p_risaf)."]
+        #[doc = "RTC HSE clock divider selection (for clock hse_ck to the RTC). The division ratio is nonlinear: v: hse_ck / (v+1)^2 (0: /1, 1: /4, 2: /9, 3: /16, ..., 63: /4096)."]
         #[inline(always)]
-        pub const fn set_rtcpre(&mut self, val: super::vals::Rtcpre) {
-            self.0 = (self.0 & !(0x3f << 12usize)) | (((val.to_bits() as u32) & 0x3f) << 12usize);
+        pub const fn set_rtcpre(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 12usize)) | (((val as u32) & 0x3f) << 12usize);
         }
         #[doc = "Source selection for the SAI1 kernel clock."]
         #[must_use]
@@ -22199,7 +21020,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccipr7 {{ persel: {:?}, pssisel: {:?}, rtcsel: {:?}, rtcpre: {:?}, sai1sel: {:?}, sai2sel: {:?} }}",
+                "Ccipr7 {{ persel: {:?}, pssisel: {:?}, rtcsel: {:?}, rtcpre: {=u8:?}, sai1sel: {:?}, sai2sel: {:?} }}",
                 self.persel(),
                 self.pssisel(),
                 self.rtcsel(),
@@ -22209,7 +21030,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register8."]
+    #[doc = "RCC clock configuration for independent peripheral register 8."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr8(pub u32);
@@ -22265,7 +21086,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock configuration for independent peripheral register9."]
+    #[doc = "RCC clock configuration for independent peripheral register 9."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccipr9(pub u32);
@@ -22285,73 +21106,73 @@ pub mod regs {
         #[doc = "Source selection for the SPI1 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn spi1sel(&self) -> super::vals::Spisel1 {
+        pub const fn spi1sel(&self) -> super::vals::Spi1sel {
             let val = (self.0 >> 4usize) & 0x07;
-            super::vals::Spisel1::from_bits(val as u8)
+            super::vals::Spi1sel::from_bits(val as u8)
         }
         #[doc = "Source selection for the SPI1 kernel clock."]
         #[inline(always)]
-        pub const fn set_spi1sel(&mut self, val: super::vals::Spisel1) {
+        pub const fn set_spi1sel(&mut self, val: super::vals::Spi1sel) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val.to_bits() as u32) & 0x07) << 4usize);
         }
         #[doc = "Source selection for the SPI2 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn spi2sel(&self) -> super::vals::Spisel23 {
+        pub const fn spi2sel(&self) -> super::vals::Spi23sel {
             let val = (self.0 >> 8usize) & 0x07;
-            super::vals::Spisel23::from_bits(val as u8)
+            super::vals::Spi23sel::from_bits(val as u8)
         }
         #[doc = "Source selection for the SPI2 kernel clock."]
         #[inline(always)]
-        pub const fn set_spi2sel(&mut self, val: super::vals::Spisel23) {
+        pub const fn set_spi2sel(&mut self, val: super::vals::Spi23sel) {
             self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
         #[doc = "Source selection for the SPI3 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn spi3sel(&self) -> super::vals::Spisel23 {
+        pub const fn spi3sel(&self) -> super::vals::Spi23sel {
             let val = (self.0 >> 12usize) & 0x07;
-            super::vals::Spisel23::from_bits(val as u8)
+            super::vals::Spi23sel::from_bits(val as u8)
         }
         #[doc = "Source selection for the SPI3 kernel clock."]
         #[inline(always)]
-        pub const fn set_spi3sel(&mut self, val: super::vals::Spisel23) {
+        pub const fn set_spi3sel(&mut self, val: super::vals::Spi23sel) {
             self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
         }
         #[doc = "Source selection for the SPI4 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn spi4sel(&self) -> super::vals::Spisel45 {
+        pub const fn spi4sel(&self) -> super::vals::Spi45sel {
             let val = (self.0 >> 16usize) & 0x07;
-            super::vals::Spisel45::from_bits(val as u8)
+            super::vals::Spi45sel::from_bits(val as u8)
         }
         #[doc = "Source selection for the SPI4 kernel clock."]
         #[inline(always)]
-        pub const fn set_spi4sel(&mut self, val: super::vals::Spisel45) {
+        pub const fn set_spi4sel(&mut self, val: super::vals::Spi45sel) {
             self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
         #[doc = "Source selection for the SPI5 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn spi5sel(&self) -> super::vals::Spisel45 {
+        pub const fn spi5sel(&self) -> super::vals::Spi45sel {
             let val = (self.0 >> 20usize) & 0x07;
-            super::vals::Spisel45::from_bits(val as u8)
+            super::vals::Spi45sel::from_bits(val as u8)
         }
         #[doc = "Source selection for the SPI5 kernel clock."]
         #[inline(always)]
-        pub const fn set_spi5sel(&mut self, val: super::vals::Spisel45) {
+        pub const fn set_spi5sel(&mut self, val: super::vals::Spi45sel) {
             self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
         }
         #[doc = "Source selection for the SPI6 kernel clock."]
         #[must_use]
         #[inline(always)]
-        pub const fn spi6sel(&self) -> super::vals::Spisel6 {
+        pub const fn spi6sel(&self) -> super::vals::Spi6sel {
             let val = (self.0 >> 24usize) & 0x07;
-            super::vals::Spisel6::from_bits(val as u8)
+            super::vals::Spi6sel::from_bits(val as u8)
         }
         #[doc = "Source selection for the SPI6 kernel clock."]
         #[inline(always)]
-        pub const fn set_spi6sel(&mut self, val: super::vals::Spisel6) {
+        pub const fn set_spi6sel(&mut self, val: super::vals::Spi6sel) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
         }
     }
@@ -22391,7 +21212,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC control Clear register."]
+    #[doc = "RCC control clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -22456,7 +21277,7 @@ pub mod regs {
         pub const fn set_hseonc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 oscillator enable in Run/Sleep mode."]
+        #[doc = "PLLx oscillator enable in Run/Sleep mode."]
         #[must_use]
         #[inline(always)]
         pub const fn pllonc(&self, n: usize) -> bool {
@@ -22465,7 +21286,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 oscillator enable in Run/Sleep mode."]
+        #[doc = "PLLx oscillator enable in Run/Sleep mode."]
         #[inline(always)]
         pub const fn set_pllonc(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -22723,7 +21544,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC clock-source interrupt Clear register."]
+    #[doc = "RCC clock-source interrupt clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cicr(pub u32);
@@ -22743,102 +21564,102 @@ pub mod regs {
         #[doc = "LSE ready interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn lserdyc(&self) -> super::vals::Lserdyc {
+        pub const fn lserdyc(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lserdyc::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE ready interrupt clear."]
         #[inline(always)]
-        pub const fn set_lserdyc(&mut self, val: super::vals::Lserdyc) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lserdyc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "MSI ready interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn msirdyc(&self) -> super::vals::Msirdyc {
+        pub const fn msirdyc(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msirdyc::from_bits(val as u8)
+            val != 0
         }
         #[doc = "MSI ready interrupt clear."]
         #[inline(always)]
-        pub const fn set_msirdyc(&mut self, val: super::vals::Msirdyc) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msirdyc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "HSI ready interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsirdyc(&self) -> super::vals::Hsirdyc {
+        pub const fn hsirdyc(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsirdyc::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSI ready interrupt clear."]
         #[inline(always)]
-        pub const fn set_hsirdyc(&mut self, val: super::vals::Hsirdyc) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsirdyc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "HSE ready interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn hserdyc(&self) -> super::vals::Hserdyc {
+        pub const fn hserdyc(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hserdyc::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE ready interrupt clear."]
         #[inline(always)]
-        pub const fn set_hserdyc(&mut self, val: super::vals::Hserdyc) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hserdyc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 ready interrupt clear."]
+        #[doc = "PLLx ready interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllrdyc(&self, n: usize) -> super::vals::Pllrdyc {
+        pub const fn pllrdyc(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 8usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Pllrdyc::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "PLL1 ready interrupt clear."]
+        #[doc = "PLLx ready interrupt clear."]
         #[inline(always)]
-        pub const fn set_pllrdyc(&mut self, n: usize, val: super::vals::Pllrdyc) {
+        pub const fn set_pllrdyc(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 8usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "LSE ready interrupt clear."]
+        #[doc = "LSE clock security system (CSS) interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsecssc(&self) -> super::vals::Lsecssc {
+        pub const fn lsecssc(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Lsecssc::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "LSE ready interrupt clear."]
+        #[doc = "LSE clock security system (CSS) interrupt clear."]
         #[inline(always)]
-        pub const fn set_lsecssc(&mut self, val: super::vals::Lsecssc) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_lsecssc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "HSE ready interrupt clear."]
+        #[doc = "HSE clock security system (CSS) interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsecssc(&self) -> super::vals::Hsecssc {
+        pub const fn hsecssc(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Hsecssc::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "HSE ready interrupt clear."]
+        #[doc = "HSE clock security system (CSS) interrupt clear."]
         #[inline(always)]
-        pub const fn set_hsecssc(&mut self, val: super::vals::Hsecssc) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
+        pub const fn set_hsecssc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "CPU Wakeup ready interrupt clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupfc(&self) -> super::vals::Wkupfc {
+        pub const fn wkupfc(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Wkupfc::from_bits(val as u8)
+            val != 0
         }
         #[doc = "CPU Wakeup ready interrupt clear."]
         #[inline(always)]
-        pub const fn set_wkupfc(&mut self, val: super::vals::Wkupfc) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        pub const fn set_wkupfc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
     }
     impl Default for Cicr {
@@ -22871,7 +21692,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cicr {{ lsirdyc: {=bool:?}, lserdyc: {:?}, msirdyc: {:?}, hsirdyc: {:?}, hserdyc: {:?}, pllrdyc[0]: {:?}, pllrdyc[1]: {:?}, pllrdyc[2]: {:?}, pllrdyc[3]: {:?}, lsecssc: {:?}, hsecssc: {:?}, wkupfc: {:?} }}",
+                "Cicr {{ lsirdyc: {=bool:?}, lserdyc: {=bool:?}, msirdyc: {=bool:?}, hsirdyc: {=bool:?}, hserdyc: {=bool:?}, pllrdyc[0]: {=bool:?}, pllrdyc[1]: {=bool:?}, pllrdyc[2]: {=bool:?}, pllrdyc[3]: {=bool:?}, lsecssc: {=bool:?}, hsecssc: {=bool:?}, wkupfc: {=bool:?} }}",
                 self.lsirdyc(),
                 self.lserdyc(),
                 self.msirdyc(),
@@ -22907,102 +21728,102 @@ pub mod regs {
         #[doc = "LSE ready interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lserdyie(&self) -> super::vals::Lserdyie {
+        pub const fn lserdyie(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lserdyie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE ready interrupt enable."]
         #[inline(always)]
-        pub const fn set_lserdyie(&mut self, val: super::vals::Lserdyie) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lserdyie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "MSI ready interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn msirdyie(&self) -> super::vals::Msirdyie {
+        pub const fn msirdyie(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msirdyie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "MSI ready interrupt enable."]
         #[inline(always)]
-        pub const fn set_msirdyie(&mut self, val: super::vals::Msirdyie) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msirdyie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "HSI ready interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsirdyie(&self) -> super::vals::Hsirdyie {
+        pub const fn hsirdyie(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsirdyie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSI ready interrupt enable."]
         #[inline(always)]
-        pub const fn set_hsirdyie(&mut self, val: super::vals::Hsirdyie) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsirdyie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "HSE ready interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn hserdyie(&self) -> super::vals::Hserdyie {
+        pub const fn hserdyie(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hserdyie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE ready interrupt enable."]
         #[inline(always)]
-        pub const fn set_hserdyie(&mut self, val: super::vals::Hserdyie) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hserdyie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 ready interrupt enable."]
+        #[doc = "PLLx ready interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllrdyie(&self, n: usize) -> super::vals::Pllrdyie {
+        pub const fn pllrdyie(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 8usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Pllrdyie::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "PLL1 ready interrupt enable."]
+        #[doc = "PLLx ready interrupt enable."]
         #[inline(always)]
-        pub const fn set_pllrdyie(&mut self, n: usize, val: super::vals::Pllrdyie) {
+        pub const fn set_pllrdyie(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 8usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "LSE clock security system (CSS) interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsecssie(&self) -> super::vals::Lsecssie {
+        pub const fn lsecssie(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Lsecssie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE clock security system (CSS) interrupt enable."]
         #[inline(always)]
-        pub const fn set_lsecssie(&mut self, val: super::vals::Lsecssie) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_lsecssie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "HSE clock security system (CSS) interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsecssie(&self) -> super::vals::Hsecssie {
+        pub const fn hsecssie(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Hsecssie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE clock security system (CSS) interrupt enable."]
         #[inline(always)]
-        pub const fn set_hsecssie(&mut self, val: super::vals::Hsecssie) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
+        pub const fn set_hsecssie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "CPU wakeup from Stop interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupie(&self) -> super::vals::Wkupie {
+        pub const fn wkupie(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Wkupie::from_bits(val as u8)
+            val != 0
         }
         #[doc = "CPU wakeup from Stop interrupt enable."]
         #[inline(always)]
-        pub const fn set_wkupie(&mut self, val: super::vals::Wkupie) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        pub const fn set_wkupie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
     }
     impl Default for Cier {
@@ -23035,7 +21856,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cier {{ lsirdyie: {=bool:?}, lserdyie: {:?}, msirdyie: {:?}, hsirdyie: {:?}, hserdyie: {:?}, pllrdyie[0]: {:?}, pllrdyie[1]: {:?}, pllrdyie[2]: {:?}, pllrdyie[3]: {:?}, lsecssie: {:?}, hsecssie: {:?}, wkupie: {:?} }}",
+                "Cier {{ lsirdyie: {=bool:?}, lserdyie: {=bool:?}, msirdyie: {=bool:?}, hsirdyie: {=bool:?}, hserdyie: {=bool:?}, pllrdyie[0]: {=bool:?}, pllrdyie[1]: {=bool:?}, pllrdyie[2]: {=bool:?}, pllrdyie[3]: {=bool:?}, lsecssie: {=bool:?}, hsecssie: {=bool:?}, wkupie: {=bool:?} }}",
                 self.lsirdyie(),
                 self.lserdyie(),
                 self.msirdyie(),
@@ -23071,102 +21892,102 @@ pub mod regs {
         #[doc = "LSE ready interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn lserdyf(&self) -> super::vals::Lsecssf {
+        pub const fn lserdyf(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lsecssf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE ready interrupt flag."]
         #[inline(always)]
-        pub const fn set_lserdyf(&mut self, val: super::vals::Lsecssf) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lserdyf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "MSI ready interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn msirdyf(&self) -> super::vals::Msirdyf {
+        pub const fn msirdyf(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msirdyf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "MSI ready interrupt flag."]
         #[inline(always)]
-        pub const fn set_msirdyf(&mut self, val: super::vals::Msirdyf) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msirdyf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "HSI ready interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsirdyf(&self) -> super::vals::Hsirdyf {
+        pub const fn hsirdyf(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsirdyf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSI ready interrupt flag."]
         #[inline(always)]
-        pub const fn set_hsirdyf(&mut self, val: super::vals::Hsirdyf) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsirdyf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "HSE ready interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn hserdyf(&self) -> super::vals::Hsecssf {
+        pub const fn hserdyf(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hsecssf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE ready interrupt flag."]
         #[inline(always)]
-        pub const fn set_hserdyf(&mut self, val: super::vals::Hsecssf) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hserdyf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 ready interrupt flag."]
+        #[doc = "PLLx ready interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllrdyf(&self, n: usize) -> super::vals::Pllrdyf {
+        pub const fn pllrdyf(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 8usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Pllrdyf::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "PLL1 ready interrupt flag."]
+        #[doc = "PLLx ready interrupt flag."]
         #[inline(always)]
-        pub const fn set_pllrdyf(&mut self, n: usize, val: super::vals::Pllrdyf) {
+        pub const fn set_pllrdyf(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 8usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "LSE ready interrupt flag."]
+        #[doc = "LSE clock security system (CSS) interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsecssf(&self) -> super::vals::Lsecssf {
+        pub const fn lsecssf(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Lsecssf::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "LSE ready interrupt flag."]
+        #[doc = "LSE clock security system (CSS) interrupt flag."]
         #[inline(always)]
-        pub const fn set_lsecssf(&mut self, val: super::vals::Lsecssf) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_lsecssf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "HSE ready interrupt flag."]
+        #[doc = "HSE clock security system (CSS) interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsecssf(&self) -> super::vals::Hsecssf {
+        pub const fn hsecssf(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Hsecssf::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "HSE ready interrupt flag."]
+        #[doc = "HSE clock security system (CSS) interrupt flag."]
         #[inline(always)]
-        pub const fn set_hsecssf(&mut self, val: super::vals::Hsecssf) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
+        pub const fn set_hsecssf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "CPU wakeup from Stop interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn wkupf(&self) -> super::vals::Wkupf {
+        pub const fn wkupf(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::Wkupf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "CPU wakeup from Stop interrupt flag."]
         #[inline(always)]
-        pub const fn set_wkupf(&mut self, val: super::vals::Wkupf) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        pub const fn set_wkupf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
     }
     impl Default for Cifr {
@@ -23199,7 +22020,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cifr {{ lsirdyf: {=bool:?}, lserdyf: {:?}, msirdyf: {:?}, hsirdyf: {:?}, hserdyf: {:?}, pllrdyf[0]: {:?}, pllrdyf[1]: {:?}, pllrdyf[2]: {:?}, pllrdyf[3]: {:?}, lsecssf: {:?}, hsecssf: {:?}, wkupf: {:?} }}",
+                "Cifr {{ lsirdyf: {=bool:?}, lserdyf: {=bool:?}, msirdyf: {=bool:?}, hsirdyf: {=bool:?}, hserdyf: {=bool:?}, pllrdyf[0]: {=bool:?}, pllrdyf[1]: {=bool:?}, pllrdyf[2]: {=bool:?}, pllrdyf[3]: {=bool:?}, lsecssf: {=bool:?}, hsecssf: {=bool:?}, wkupf: {=bool:?} }}",
                 self.lsirdyf(),
                 self.lserdyf(),
                 self.msirdyf(),
@@ -23212,90 +22033,6 @@ pub mod regs {
                 self.lsecssf(),
                 self.hsecssf(),
                 self.wkupf()
-            )
-        }
-    }
-    #[doc = "RCC clock protection register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ckprotr(pub u32);
-    impl Ckprotr {
-        #[doc = "XSPI3 clock selection current status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn xspi3sels(&self) -> super::vals::Xspisels {
-            let val = (self.0 >> 16usize) & 0x03;
-            super::vals::Xspisels::from_bits(val as u8)
-        }
-        #[doc = "XSPI3 clock selection current status."]
-        #[inline(always)]
-        pub const fn set_xspi3sels(&mut self, val: super::vals::Xspisels) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
-        }
-        #[doc = "XSPI2 clock selection current status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn xspi2sels(&self) -> super::vals::Xspisels {
-            let val = (self.0 >> 20usize) & 0x03;
-            super::vals::Xspisels::from_bits(val as u8)
-        }
-        #[doc = "XSPI2 clock selection current status."]
-        #[inline(always)]
-        pub const fn set_xspi2sels(&mut self, val: super::vals::Xspisels) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-        }
-        #[doc = "XSPI1 clock selection current status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn xspi1sels(&self) -> super::vals::Xspisels {
-            let val = (self.0 >> 24usize) & 0x03;
-            super::vals::Xspisels::from_bits(val as u8)
-        }
-        #[doc = "XSPI1 clock selection current status."]
-        #[inline(always)]
-        pub const fn set_xspi1sels(&mut self, val: super::vals::Xspisels) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
-        }
-        #[doc = "FMC clock selection current status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmcsels(&self) -> super::vals::Fmcsels {
-            let val = (self.0 >> 28usize) & 0x03;
-            super::vals::Fmcsels::from_bits(val as u8)
-        }
-        #[doc = "FMC clock selection current status."]
-        #[inline(always)]
-        pub const fn set_fmcsels(&mut self, val: super::vals::Fmcsels) {
-            self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
-        }
-    }
-    impl Default for Ckprotr {
-        #[inline(always)]
-        fn default() -> Ckprotr {
-            Ckprotr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ckprotr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ckprotr")
-                .field("xspi3sels", &self.xspi3sels())
-                .field("xspi2sels", &self.xspi2sels())
-                .field("xspi1sels", &self.xspi1sels())
-                .field("fmcsels", &self.fmcsels())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ckprotr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Ckprotr {{ xspi3sels: {:?}, xspi2sels: {:?}, xspi1sels: {:?}, fmcsels: {:?} }}",
-                self.xspi3sels(),
-                self.xspi2sels(),
-                self.xspi1sels(),
-                self.fmcsels()
             )
         }
     }
@@ -23364,7 +22101,7 @@ pub mod regs {
         pub const fn set_hseon(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 enable in Run/Sleep mode."]
+        #[doc = "PLLx enable in Run/Sleep mode."]
         #[must_use]
         #[inline(always)]
         pub const fn pllon(&self, n: usize) -> bool {
@@ -23373,7 +22110,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 enable in Run/Sleep mode."]
+        #[doc = "PLLx enable in Run/Sleep mode."]
         #[inline(always)]
         pub const fn set_pllon(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -23486,7 +22223,7 @@ pub mod regs {
         pub const fn set_hseons(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 oscillator enable in Run/Sleep mode."]
+        #[doc = "PLLx oscillator enable in Run/Sleep mode."]
         #[must_use]
         #[inline(always)]
         pub const fn pllons(&self, n: usize) -> bool {
@@ -23495,7 +22232,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 oscillator enable in Run/Sleep mode."]
+        #[doc = "PLLx oscillator enable in Run/Sleep mode."]
         #[inline(always)]
         pub const fn set_pllons(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -23543,250 +22280,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC divider enable register."]
+    #[doc = "RCC IC dividers enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Divencr(pub u32);
     impl Divencr {
-        #[doc = "IC1 enable."]
+        #[doc = "ICx divider enable clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1enc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icenc(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "IC1 enable."]
+        #[doc = "ICx divider enable clear."]
         #[inline(always)]
-        pub const fn set_ic1enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IC2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2enc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC2 enable."]
-        #[inline(always)]
-        pub const fn set_ic2enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IC3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3enc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC3 enable."]
-        #[inline(always)]
-        pub const fn set_ic3enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "IC4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4enc(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC4 enable."]
-        #[inline(always)]
-        pub const fn set_ic4enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "IC5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5enc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC5 enable."]
-        #[inline(always)]
-        pub const fn set_ic5enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "IC6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6enc(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC6 enable."]
-        #[inline(always)]
-        pub const fn set_ic6enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "IC7 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7enc(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC7 enable."]
-        #[inline(always)]
-        pub const fn set_ic7enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "IC8 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8enc(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC8 enable."]
-        #[inline(always)]
-        pub const fn set_ic8enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "IC9 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9enc(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC9 enable."]
-        #[inline(always)]
-        pub const fn set_ic9enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "IC10 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10enc(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC10 enable."]
-        #[inline(always)]
-        pub const fn set_ic10enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "IC11 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11enc(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC11 enable."]
-        #[inline(always)]
-        pub const fn set_ic11enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "IC12 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12enc(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC12 enable."]
-        #[inline(always)]
-        pub const fn set_ic12enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "IC13 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13enc(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC13 enable."]
-        #[inline(always)]
-        pub const fn set_ic13enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "IC14 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14enc(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC14 enable."]
-        #[inline(always)]
-        pub const fn set_ic14enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "IC15 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15enc(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC15 enable."]
-        #[inline(always)]
-        pub const fn set_ic15enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "IC16 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16enc(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC16 enable."]
-        #[inline(always)]
-        pub const fn set_ic16enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "IC17 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17enc(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC17 enable."]
-        #[inline(always)]
-        pub const fn set_ic17enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "IC18 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18enc(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC18 enable."]
-        #[inline(always)]
-        pub const fn set_ic18enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "IC19 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19enc(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC19 enable."]
-        #[inline(always)]
-        pub const fn set_ic19enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "IC20 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20enc(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC20 enable."]
-        #[inline(always)]
-        pub const fn set_ic20enc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icenc(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Divencr {
@@ -23799,26 +22312,26 @@ pub mod regs {
     impl core::fmt::Debug for Divencr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Divencr")
-                .field("ic1enc", &self.ic1enc())
-                .field("ic2enc", &self.ic2enc())
-                .field("ic3enc", &self.ic3enc())
-                .field("ic4enc", &self.ic4enc())
-                .field("ic5enc", &self.ic5enc())
-                .field("ic6enc", &self.ic6enc())
-                .field("ic7enc", &self.ic7enc())
-                .field("ic8enc", &self.ic8enc())
-                .field("ic9enc", &self.ic9enc())
-                .field("ic10enc", &self.ic10enc())
-                .field("ic11enc", &self.ic11enc())
-                .field("ic12enc", &self.ic12enc())
-                .field("ic13enc", &self.ic13enc())
-                .field("ic14enc", &self.ic14enc())
-                .field("ic15enc", &self.ic15enc())
-                .field("ic16enc", &self.ic16enc())
-                .field("ic17enc", &self.ic17enc())
-                .field("ic18enc", &self.ic18enc())
-                .field("ic19enc", &self.ic19enc())
-                .field("ic20enc", &self.ic20enc())
+                .field("icenc[0]", &self.icenc(0usize))
+                .field("icenc[1]", &self.icenc(1usize))
+                .field("icenc[2]", &self.icenc(2usize))
+                .field("icenc[3]", &self.icenc(3usize))
+                .field("icenc[4]", &self.icenc(4usize))
+                .field("icenc[5]", &self.icenc(5usize))
+                .field("icenc[6]", &self.icenc(6usize))
+                .field("icenc[7]", &self.icenc(7usize))
+                .field("icenc[8]", &self.icenc(8usize))
+                .field("icenc[9]", &self.icenc(9usize))
+                .field("icenc[10]", &self.icenc(10usize))
+                .field("icenc[11]", &self.icenc(11usize))
+                .field("icenc[12]", &self.icenc(12usize))
+                .field("icenc[13]", &self.icenc(13usize))
+                .field("icenc[14]", &self.icenc(14usize))
+                .field("icenc[15]", &self.icenc(15usize))
+                .field("icenc[16]", &self.icenc(16usize))
+                .field("icenc[17]", &self.icenc(17usize))
+                .field("icenc[18]", &self.icenc(18usize))
+                .field("icenc[19]", &self.icenc(19usize))
                 .finish()
         }
     }
@@ -23827,27 +22340,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Divencr {{ ic1enc: {=bool:?}, ic2enc: {=bool:?}, ic3enc: {=bool:?}, ic4enc: {=bool:?}, ic5enc: {=bool:?}, ic6enc: {=bool:?}, ic7enc: {=bool:?}, ic8enc: {=bool:?}, ic9enc: {=bool:?}, ic10enc: {=bool:?}, ic11enc: {=bool:?}, ic12enc: {=bool:?}, ic13enc: {=bool:?}, ic14enc: {=bool:?}, ic15enc: {=bool:?}, ic16enc: {=bool:?}, ic17enc: {=bool:?}, ic18enc: {=bool:?}, ic19enc: {=bool:?}, ic20enc: {=bool:?} }}",
-                self.ic1enc(),
-                self.ic2enc(),
-                self.ic3enc(),
-                self.ic4enc(),
-                self.ic5enc(),
-                self.ic6enc(),
-                self.ic7enc(),
-                self.ic8enc(),
-                self.ic9enc(),
-                self.ic10enc(),
-                self.ic11enc(),
-                self.ic12enc(),
-                self.ic13enc(),
-                self.ic14enc(),
-                self.ic15enc(),
-                self.ic16enc(),
-                self.ic17enc(),
-                self.ic18enc(),
-                self.ic19enc(),
-                self.ic20enc()
+                "Divencr {{ icenc[0]: {=bool:?}, icenc[1]: {=bool:?}, icenc[2]: {=bool:?}, icenc[3]: {=bool:?}, icenc[4]: {=bool:?}, icenc[5]: {=bool:?}, icenc[6]: {=bool:?}, icenc[7]: {=bool:?}, icenc[8]: {=bool:?}, icenc[9]: {=bool:?}, icenc[10]: {=bool:?}, icenc[11]: {=bool:?}, icenc[12]: {=bool:?}, icenc[13]: {=bool:?}, icenc[14]: {=bool:?}, icenc[15]: {=bool:?}, icenc[16]: {=bool:?}, icenc[17]: {=bool:?}, icenc[18]: {=bool:?}, icenc[19]: {=bool:?} }}",
+                self.icenc(0usize),
+                self.icenc(1usize),
+                self.icenc(2usize),
+                self.icenc(3usize),
+                self.icenc(4usize),
+                self.icenc(5usize),
+                self.icenc(6usize),
+                self.icenc(7usize),
+                self.icenc(8usize),
+                self.icenc(9usize),
+                self.icenc(10usize),
+                self.icenc(11usize),
+                self.icenc(12usize),
+                self.icenc(13usize),
+                self.icenc(14usize),
+                self.icenc(15usize),
+                self.icenc(16usize),
+                self.icenc(17usize),
+                self.icenc(18usize),
+                self.icenc(19usize)
             )
         }
     }
@@ -23856,245 +22369,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Divenr(pub u32);
     impl Divenr {
-        #[doc = "IC1 enable."]
+        #[doc = "ICx divider enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1en(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icen(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "IC1 enable."]
+        #[doc = "ICx divider enable."]
         #[inline(always)]
-        pub const fn set_ic1en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IC2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2en(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC2 enable."]
-        #[inline(always)]
-        pub const fn set_ic2en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IC3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3en(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC3 enable."]
-        #[inline(always)]
-        pub const fn set_ic3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "IC4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4en(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC4 enable."]
-        #[inline(always)]
-        pub const fn set_ic4en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "IC5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5en(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC5 enable."]
-        #[inline(always)]
-        pub const fn set_ic5en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "IC6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6en(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC6 enable."]
-        #[inline(always)]
-        pub const fn set_ic6en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "IC7 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7en(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC7 enable."]
-        #[inline(always)]
-        pub const fn set_ic7en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "IC8 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8en(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC8 enable."]
-        #[inline(always)]
-        pub const fn set_ic8en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "IC9 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9en(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC9 enable."]
-        #[inline(always)]
-        pub const fn set_ic9en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "IC10 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10en(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC10 enable."]
-        #[inline(always)]
-        pub const fn set_ic10en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "IC11 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11en(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC11 enable."]
-        #[inline(always)]
-        pub const fn set_ic11en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "IC12 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12en(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC12 enable."]
-        #[inline(always)]
-        pub const fn set_ic12en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "IC13 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13en(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC13 enable."]
-        #[inline(always)]
-        pub const fn set_ic13en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "IC14 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14en(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC14 enable."]
-        #[inline(always)]
-        pub const fn set_ic14en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "IC15 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15en(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC15 enable."]
-        #[inline(always)]
-        pub const fn set_ic15en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "IC16 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16en(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC16 enable."]
-        #[inline(always)]
-        pub const fn set_ic16en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "IC17 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17en(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC17 enable."]
-        #[inline(always)]
-        pub const fn set_ic17en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "IC18 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18en(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC18 enable."]
-        #[inline(always)]
-        pub const fn set_ic18en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "IC19 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19en(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC19 enable."]
-        #[inline(always)]
-        pub const fn set_ic19en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "IC20 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20en(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC20 enable."]
-        #[inline(always)]
-        pub const fn set_ic20en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icen(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Divenr {
@@ -24107,26 +22396,26 @@ pub mod regs {
     impl core::fmt::Debug for Divenr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Divenr")
-                .field("ic1en", &self.ic1en())
-                .field("ic2en", &self.ic2en())
-                .field("ic3en", &self.ic3en())
-                .field("ic4en", &self.ic4en())
-                .field("ic5en", &self.ic5en())
-                .field("ic6en", &self.ic6en())
-                .field("ic7en", &self.ic7en())
-                .field("ic8en", &self.ic8en())
-                .field("ic9en", &self.ic9en())
-                .field("ic10en", &self.ic10en())
-                .field("ic11en", &self.ic11en())
-                .field("ic12en", &self.ic12en())
-                .field("ic13en", &self.ic13en())
-                .field("ic14en", &self.ic14en())
-                .field("ic15en", &self.ic15en())
-                .field("ic16en", &self.ic16en())
-                .field("ic17en", &self.ic17en())
-                .field("ic18en", &self.ic18en())
-                .field("ic19en", &self.ic19en())
-                .field("ic20en", &self.ic20en())
+                .field("icen[0]", &self.icen(0usize))
+                .field("icen[1]", &self.icen(1usize))
+                .field("icen[2]", &self.icen(2usize))
+                .field("icen[3]", &self.icen(3usize))
+                .field("icen[4]", &self.icen(4usize))
+                .field("icen[5]", &self.icen(5usize))
+                .field("icen[6]", &self.icen(6usize))
+                .field("icen[7]", &self.icen(7usize))
+                .field("icen[8]", &self.icen(8usize))
+                .field("icen[9]", &self.icen(9usize))
+                .field("icen[10]", &self.icen(10usize))
+                .field("icen[11]", &self.icen(11usize))
+                .field("icen[12]", &self.icen(12usize))
+                .field("icen[13]", &self.icen(13usize))
+                .field("icen[14]", &self.icen(14usize))
+                .field("icen[15]", &self.icen(15usize))
+                .field("icen[16]", &self.icen(16usize))
+                .field("icen[17]", &self.icen(17usize))
+                .field("icen[18]", &self.icen(18usize))
+                .field("icen[19]", &self.icen(19usize))
                 .finish()
         }
     }
@@ -24135,274 +22424,50 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Divenr {{ ic1en: {=bool:?}, ic2en: {=bool:?}, ic3en: {=bool:?}, ic4en: {=bool:?}, ic5en: {=bool:?}, ic6en: {=bool:?}, ic7en: {=bool:?}, ic8en: {=bool:?}, ic9en: {=bool:?}, ic10en: {=bool:?}, ic11en: {=bool:?}, ic12en: {=bool:?}, ic13en: {=bool:?}, ic14en: {=bool:?}, ic15en: {=bool:?}, ic16en: {=bool:?}, ic17en: {=bool:?}, ic18en: {=bool:?}, ic19en: {=bool:?}, ic20en: {=bool:?} }}",
-                self.ic1en(),
-                self.ic2en(),
-                self.ic3en(),
-                self.ic4en(),
-                self.ic5en(),
-                self.ic6en(),
-                self.ic7en(),
-                self.ic8en(),
-                self.ic9en(),
-                self.ic10en(),
-                self.ic11en(),
-                self.ic12en(),
-                self.ic13en(),
-                self.ic14en(),
-                self.ic15en(),
-                self.ic16en(),
-                self.ic17en(),
-                self.ic18en(),
-                self.ic19en(),
-                self.ic20en()
+                "Divenr {{ icen[0]: {=bool:?}, icen[1]: {=bool:?}, icen[2]: {=bool:?}, icen[3]: {=bool:?}, icen[4]: {=bool:?}, icen[5]: {=bool:?}, icen[6]: {=bool:?}, icen[7]: {=bool:?}, icen[8]: {=bool:?}, icen[9]: {=bool:?}, icen[10]: {=bool:?}, icen[11]: {=bool:?}, icen[12]: {=bool:?}, icen[13]: {=bool:?}, icen[14]: {=bool:?}, icen[15]: {=bool:?}, icen[16]: {=bool:?}, icen[17]: {=bool:?}, icen[18]: {=bool:?}, icen[19]: {=bool:?} }}",
+                self.icen(0usize),
+                self.icen(1usize),
+                self.icen(2usize),
+                self.icen(3usize),
+                self.icen(4usize),
+                self.icen(5usize),
+                self.icen(6usize),
+                self.icen(7usize),
+                self.icen(8usize),
+                self.icen(9usize),
+                self.icen(10usize),
+                self.icen(11usize),
+                self.icen(12usize),
+                self.icen(13usize),
+                self.icen(14usize),
+                self.icen(15usize),
+                self.icen(16usize),
+                self.icen(17usize),
+                self.icen(18usize),
+                self.icen(19usize)
             )
         }
     }
-    #[doc = "RCC Divider enable register."]
+    #[doc = "RCC IC dividers enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Divensr(pub u32);
     impl Divensr {
-        #[doc = "IC1 enable."]
+        #[doc = "ICx divider enable set."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1ens(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icens(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "IC1 enable."]
+        #[doc = "ICx divider enable set."]
         #[inline(always)]
-        pub const fn set_ic1ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IC2 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2ens(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC2 enable."]
-        #[inline(always)]
-        pub const fn set_ic2ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IC3 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3ens(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC3 enable."]
-        #[inline(always)]
-        pub const fn set_ic3ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "IC4 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4ens(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC4 enable."]
-        #[inline(always)]
-        pub const fn set_ic4ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "IC5 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5ens(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC5 enable."]
-        #[inline(always)]
-        pub const fn set_ic5ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "IC6 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6ens(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC6 enable."]
-        #[inline(always)]
-        pub const fn set_ic6ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "IC7 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7ens(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC7 enable."]
-        #[inline(always)]
-        pub const fn set_ic7ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "IC8 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8ens(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC8 enable."]
-        #[inline(always)]
-        pub const fn set_ic8ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "IC9 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9ens(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC9 enable."]
-        #[inline(always)]
-        pub const fn set_ic9ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "IC10 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10ens(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC10 enable."]
-        #[inline(always)]
-        pub const fn set_ic10ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "IC11 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11ens(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC11 enable."]
-        #[inline(always)]
-        pub const fn set_ic11ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "IC12 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12ens(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC12 enable."]
-        #[inline(always)]
-        pub const fn set_ic12ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "IC13 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13ens(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC13 enable."]
-        #[inline(always)]
-        pub const fn set_ic13ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "IC14 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14ens(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC14 enable."]
-        #[inline(always)]
-        pub const fn set_ic14ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "IC15 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15ens(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC15 enable."]
-        #[inline(always)]
-        pub const fn set_ic15ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "IC16 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16ens(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC16 enable."]
-        #[inline(always)]
-        pub const fn set_ic16ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "IC17 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17ens(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC17 enable."]
-        #[inline(always)]
-        pub const fn set_ic17ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "IC18 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18ens(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC18 enable."]
-        #[inline(always)]
-        pub const fn set_ic18ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "IC19 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19ens(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC19 enable."]
-        #[inline(always)]
-        pub const fn set_ic19ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "IC20 enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20ens(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC20 enable."]
-        #[inline(always)]
-        pub const fn set_ic20ens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icens(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Divensr {
@@ -24415,26 +22480,26 @@ pub mod regs {
     impl core::fmt::Debug for Divensr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Divensr")
-                .field("ic1ens", &self.ic1ens())
-                .field("ic2ens", &self.ic2ens())
-                .field("ic3ens", &self.ic3ens())
-                .field("ic4ens", &self.ic4ens())
-                .field("ic5ens", &self.ic5ens())
-                .field("ic6ens", &self.ic6ens())
-                .field("ic7ens", &self.ic7ens())
-                .field("ic8ens", &self.ic8ens())
-                .field("ic9ens", &self.ic9ens())
-                .field("ic10ens", &self.ic10ens())
-                .field("ic11ens", &self.ic11ens())
-                .field("ic12ens", &self.ic12ens())
-                .field("ic13ens", &self.ic13ens())
-                .field("ic14ens", &self.ic14ens())
-                .field("ic15ens", &self.ic15ens())
-                .field("ic16ens", &self.ic16ens())
-                .field("ic17ens", &self.ic17ens())
-                .field("ic18ens", &self.ic18ens())
-                .field("ic19ens", &self.ic19ens())
-                .field("ic20ens", &self.ic20ens())
+                .field("icens[0]", &self.icens(0usize))
+                .field("icens[1]", &self.icens(1usize))
+                .field("icens[2]", &self.icens(2usize))
+                .field("icens[3]", &self.icens(3usize))
+                .field("icens[4]", &self.icens(4usize))
+                .field("icens[5]", &self.icens(5usize))
+                .field("icens[6]", &self.icens(6usize))
+                .field("icens[7]", &self.icens(7usize))
+                .field("icens[8]", &self.icens(8usize))
+                .field("icens[9]", &self.icens(9usize))
+                .field("icens[10]", &self.icens(10usize))
+                .field("icens[11]", &self.icens(11usize))
+                .field("icens[12]", &self.icens(12usize))
+                .field("icens[13]", &self.icens(13usize))
+                .field("icens[14]", &self.icens(14usize))
+                .field("icens[15]", &self.icens(15usize))
+                .field("icens[16]", &self.icens(16usize))
+                .field("icens[17]", &self.icens(17usize))
+                .field("icens[18]", &self.icens(18usize))
+                .field("icens[19]", &self.icens(19usize))
                 .finish()
         }
     }
@@ -24443,951 +22508,27 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Divensr {{ ic1ens: {=bool:?}, ic2ens: {=bool:?}, ic3ens: {=bool:?}, ic4ens: {=bool:?}, ic5ens: {=bool:?}, ic6ens: {=bool:?}, ic7ens: {=bool:?}, ic8ens: {=bool:?}, ic9ens: {=bool:?}, ic10ens: {=bool:?}, ic11ens: {=bool:?}, ic12ens: {=bool:?}, ic13ens: {=bool:?}, ic14ens: {=bool:?}, ic15ens: {=bool:?}, ic16ens: {=bool:?}, ic17ens: {=bool:?}, ic18ens: {=bool:?}, ic19ens: {=bool:?}, ic20ens: {=bool:?} }}",
-                self.ic1ens(),
-                self.ic2ens(),
-                self.ic3ens(),
-                self.ic4ens(),
-                self.ic5ens(),
-                self.ic6ens(),
-                self.ic7ens(),
-                self.ic8ens(),
-                self.ic9ens(),
-                self.ic10ens(),
-                self.ic11ens(),
-                self.ic12ens(),
-                self.ic13ens(),
-                self.ic14ens(),
-                self.ic15ens(),
-                self.ic16ens(),
-                self.ic17ens(),
-                self.ic18ens(),
-                self.ic19ens(),
-                self.ic20ens()
-            )
-        }
-    }
-    #[doc = "RCC divider Sleep enable register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Divlpencr(pub u32);
-    impl Divlpencr {
-        #[doc = "IC1 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic1lpenc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC1 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic1lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IC2 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2lpenc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC2 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic2lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IC3 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3lpenc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC3 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic3lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "IC4 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4lpenc(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC4 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic4lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "IC5 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5lpenc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC5 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic5lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "IC6 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6lpenc(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC6 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic6lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "IC7 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7lpenc(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC7 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic7lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "IC8 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8lpenc(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC8 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic8lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "IC9 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9lpenc(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC9 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic9lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "IC10 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10lpenc(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC10 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic10lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "IC11 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11lpenc(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC11 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic11lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "IC12 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12lpenc(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC12 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic12lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "IC13 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13lpenc(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC13 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic13lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "IC14 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14lpenc(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC14 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic14lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "IC15 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15lpenc(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC15 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic15lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "IC16 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16lpenc(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC16 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic16lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "IC17 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17lpenc(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC17 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic17lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "IC18 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18lpenc(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC18 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic18lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "IC19 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19lpenc(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC19 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic19lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "IC20 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20lpenc(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC20 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic20lpenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-    }
-    impl Default for Divlpencr {
-        #[inline(always)]
-        fn default() -> Divlpencr {
-            Divlpencr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Divlpencr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Divlpencr")
-                .field("ic1lpenc", &self.ic1lpenc())
-                .field("ic2lpenc", &self.ic2lpenc())
-                .field("ic3lpenc", &self.ic3lpenc())
-                .field("ic4lpenc", &self.ic4lpenc())
-                .field("ic5lpenc", &self.ic5lpenc())
-                .field("ic6lpenc", &self.ic6lpenc())
-                .field("ic7lpenc", &self.ic7lpenc())
-                .field("ic8lpenc", &self.ic8lpenc())
-                .field("ic9lpenc", &self.ic9lpenc())
-                .field("ic10lpenc", &self.ic10lpenc())
-                .field("ic11lpenc", &self.ic11lpenc())
-                .field("ic12lpenc", &self.ic12lpenc())
-                .field("ic13lpenc", &self.ic13lpenc())
-                .field("ic14lpenc", &self.ic14lpenc())
-                .field("ic15lpenc", &self.ic15lpenc())
-                .field("ic16lpenc", &self.ic16lpenc())
-                .field("ic17lpenc", &self.ic17lpenc())
-                .field("ic18lpenc", &self.ic18lpenc())
-                .field("ic19lpenc", &self.ic19lpenc())
-                .field("ic20lpenc", &self.ic20lpenc())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Divlpencr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Divlpencr {{ ic1lpenc: {=bool:?}, ic2lpenc: {=bool:?}, ic3lpenc: {=bool:?}, ic4lpenc: {=bool:?}, ic5lpenc: {=bool:?}, ic6lpenc: {=bool:?}, ic7lpenc: {=bool:?}, ic8lpenc: {=bool:?}, ic9lpenc: {=bool:?}, ic10lpenc: {=bool:?}, ic11lpenc: {=bool:?}, ic12lpenc: {=bool:?}, ic13lpenc: {=bool:?}, ic14lpenc: {=bool:?}, ic15lpenc: {=bool:?}, ic16lpenc: {=bool:?}, ic17lpenc: {=bool:?}, ic18lpenc: {=bool:?}, ic19lpenc: {=bool:?}, ic20lpenc: {=bool:?} }}",
-                self.ic1lpenc(),
-                self.ic2lpenc(),
-                self.ic3lpenc(),
-                self.ic4lpenc(),
-                self.ic5lpenc(),
-                self.ic6lpenc(),
-                self.ic7lpenc(),
-                self.ic8lpenc(),
-                self.ic9lpenc(),
-                self.ic10lpenc(),
-                self.ic11lpenc(),
-                self.ic12lpenc(),
-                self.ic13lpenc(),
-                self.ic14lpenc(),
-                self.ic15lpenc(),
-                self.ic16lpenc(),
-                self.ic17lpenc(),
-                self.ic18lpenc(),
-                self.ic19lpenc(),
-                self.ic20lpenc()
-            )
-        }
-    }
-    #[doc = "RCC dividers Sleep enable register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Divlpenr(pub u32);
-    impl Divlpenr {
-        #[doc = "IC1 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic1lpen(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC1 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic1lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IC2 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2lpen(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC2 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic2lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IC3 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3lpen(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC3 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic3lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "IC4 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4lpen(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC4 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic4lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "IC5 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5lpen(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC5 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic5lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "IC6 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6lpen(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC6 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic6lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "IC7 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7lpen(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC7 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic7lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "IC8 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8lpen(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC8 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic8lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "IC9 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9lpen(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC9 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic9lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "IC10 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10lpen(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC10 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic10lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "IC11 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11lpen(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC11 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic11lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "IC12 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12lpen(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC12 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic12lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "IC13 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13lpen(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC13 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic13lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "IC14 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14lpen(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC14 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic14lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "IC15 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15lpen(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC15 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic15lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "IC16 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16lpen(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC16 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic16lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "IC17 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17lpen(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC17 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic17lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "IC18 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18lpen(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC18 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic18lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "IC19 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19lpen(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC19 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic19lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "IC20 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20lpen(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC20 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic20lpen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-    }
-    impl Default for Divlpenr {
-        #[inline(always)]
-        fn default() -> Divlpenr {
-            Divlpenr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Divlpenr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Divlpenr")
-                .field("ic1lpen", &self.ic1lpen())
-                .field("ic2lpen", &self.ic2lpen())
-                .field("ic3lpen", &self.ic3lpen())
-                .field("ic4lpen", &self.ic4lpen())
-                .field("ic5lpen", &self.ic5lpen())
-                .field("ic6lpen", &self.ic6lpen())
-                .field("ic7lpen", &self.ic7lpen())
-                .field("ic8lpen", &self.ic8lpen())
-                .field("ic9lpen", &self.ic9lpen())
-                .field("ic10lpen", &self.ic10lpen())
-                .field("ic11lpen", &self.ic11lpen())
-                .field("ic12lpen", &self.ic12lpen())
-                .field("ic13lpen", &self.ic13lpen())
-                .field("ic14lpen", &self.ic14lpen())
-                .field("ic15lpen", &self.ic15lpen())
-                .field("ic16lpen", &self.ic16lpen())
-                .field("ic17lpen", &self.ic17lpen())
-                .field("ic18lpen", &self.ic18lpen())
-                .field("ic19lpen", &self.ic19lpen())
-                .field("ic20lpen", &self.ic20lpen())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Divlpenr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Divlpenr {{ ic1lpen: {=bool:?}, ic2lpen: {=bool:?}, ic3lpen: {=bool:?}, ic4lpen: {=bool:?}, ic5lpen: {=bool:?}, ic6lpen: {=bool:?}, ic7lpen: {=bool:?}, ic8lpen: {=bool:?}, ic9lpen: {=bool:?}, ic10lpen: {=bool:?}, ic11lpen: {=bool:?}, ic12lpen: {=bool:?}, ic13lpen: {=bool:?}, ic14lpen: {=bool:?}, ic15lpen: {=bool:?}, ic16lpen: {=bool:?}, ic17lpen: {=bool:?}, ic18lpen: {=bool:?}, ic19lpen: {=bool:?}, ic20lpen: {=bool:?} }}",
-                self.ic1lpen(),
-                self.ic2lpen(),
-                self.ic3lpen(),
-                self.ic4lpen(),
-                self.ic5lpen(),
-                self.ic6lpen(),
-                self.ic7lpen(),
-                self.ic8lpen(),
-                self.ic9lpen(),
-                self.ic10lpen(),
-                self.ic11lpen(),
-                self.ic12lpen(),
-                self.ic13lpen(),
-                self.ic14lpen(),
-                self.ic15lpen(),
-                self.ic16lpen(),
-                self.ic17lpen(),
-                self.ic18lpen(),
-                self.ic19lpen(),
-                self.ic20lpen()
-            )
-        }
-    }
-    #[doc = "RCC divider Sleep enable register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Divlpensr(pub u32);
-    impl Divlpensr {
-        #[doc = "IC1 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic1lpens(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC1 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic1lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "IC2 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2lpens(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC2 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic2lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "IC3 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3lpens(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC3 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic3lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "IC4 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4lpens(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC4 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic4lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "IC5 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5lpens(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC5 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic5lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "IC6 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6lpens(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC6 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic6lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "IC7 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7lpens(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC7 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic7lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "IC8 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8lpens(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC8 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic8lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "IC9 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9lpens(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC9 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic9lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "IC10 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10lpens(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC10 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic10lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "IC11 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11lpens(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC11 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic11lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "IC12 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12lpens(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC12 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic12lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "IC13 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13lpens(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC13 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic13lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "IC14 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14lpens(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC14 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic14lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "IC15 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15lpens(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC15 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic15lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "IC16 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16lpens(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC16 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic16lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "IC17 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17lpens(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC17 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic17lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "IC18 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18lpens(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC18 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic18lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "IC19 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19lpens(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC19 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic19lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "IC20 sleep enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20lpens(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "IC20 sleep enable."]
-        #[inline(always)]
-        pub const fn set_ic20lpens(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-    }
-    impl Default for Divlpensr {
-        #[inline(always)]
-        fn default() -> Divlpensr {
-            Divlpensr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Divlpensr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Divlpensr")
-                .field("ic1lpens", &self.ic1lpens())
-                .field("ic2lpens", &self.ic2lpens())
-                .field("ic3lpens", &self.ic3lpens())
-                .field("ic4lpens", &self.ic4lpens())
-                .field("ic5lpens", &self.ic5lpens())
-                .field("ic6lpens", &self.ic6lpens())
-                .field("ic7lpens", &self.ic7lpens())
-                .field("ic8lpens", &self.ic8lpens())
-                .field("ic9lpens", &self.ic9lpens())
-                .field("ic10lpens", &self.ic10lpens())
-                .field("ic11lpens", &self.ic11lpens())
-                .field("ic12lpens", &self.ic12lpens())
-                .field("ic13lpens", &self.ic13lpens())
-                .field("ic14lpens", &self.ic14lpens())
-                .field("ic15lpens", &self.ic15lpens())
-                .field("ic16lpens", &self.ic16lpens())
-                .field("ic17lpens", &self.ic17lpens())
-                .field("ic18lpens", &self.ic18lpens())
-                .field("ic19lpens", &self.ic19lpens())
-                .field("ic20lpens", &self.ic20lpens())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Divlpensr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Divlpensr {{ ic1lpens: {=bool:?}, ic2lpens: {=bool:?}, ic3lpens: {=bool:?}, ic4lpens: {=bool:?}, ic5lpens: {=bool:?}, ic6lpens: {=bool:?}, ic7lpens: {=bool:?}, ic8lpens: {=bool:?}, ic9lpens: {=bool:?}, ic10lpens: {=bool:?}, ic11lpens: {=bool:?}, ic12lpens: {=bool:?}, ic13lpens: {=bool:?}, ic14lpens: {=bool:?}, ic15lpens: {=bool:?}, ic16lpens: {=bool:?}, ic17lpens: {=bool:?}, ic18lpens: {=bool:?}, ic19lpens: {=bool:?}, ic20lpens: {=bool:?} }}",
-                self.ic1lpens(),
-                self.ic2lpens(),
-                self.ic3lpens(),
-                self.ic4lpens(),
-                self.ic5lpens(),
-                self.ic6lpens(),
-                self.ic7lpens(),
-                self.ic8lpens(),
-                self.ic9lpens(),
-                self.ic10lpens(),
-                self.ic11lpens(),
-                self.ic12lpens(),
-                self.ic13lpens(),
-                self.ic14lpens(),
-                self.ic15lpens(),
-                self.ic16lpens(),
-                self.ic17lpens(),
-                self.ic18lpens(),
-                self.ic19lpens(),
-                self.ic20lpens()
+                "Divensr {{ icens[0]: {=bool:?}, icens[1]: {=bool:?}, icens[2]: {=bool:?}, icens[3]: {=bool:?}, icens[4]: {=bool:?}, icens[5]: {=bool:?}, icens[6]: {=bool:?}, icens[7]: {=bool:?}, icens[8]: {=bool:?}, icens[9]: {=bool:?}, icens[10]: {=bool:?}, icens[11]: {=bool:?}, icens[12]: {=bool:?}, icens[13]: {=bool:?}, icens[14]: {=bool:?}, icens[15]: {=bool:?}, icens[16]: {=bool:?}, icens[17]: {=bool:?}, icens[18]: {=bool:?}, icens[19]: {=bool:?} }}",
+                self.icens(0usize),
+                self.icens(1usize),
+                self.icens(2usize),
+                self.icens(3usize),
+                self.icens(4usize),
+                self.icens(5usize),
+                self.icens(6usize),
+                self.icens(7usize),
+                self.icens(8usize),
+                self.icens(9usize),
+                self.icens(10usize),
+                self.icens(11usize),
+                self.icens(12usize),
+                self.icens(13usize),
+                self.icens(14usize),
+                self.icens(15usize),
+                self.icens(16usize),
+                self.icens(17usize),
+                self.icens(18usize),
+                self.icens(19usize)
             )
         }
     }
@@ -25420,41 +22561,29 @@ pub mod regs {
         pub const fn set_hsecsson(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "HSE clock security system (CSS) re-arm function."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hsecssra(&self) -> super::vals::Hsecssra {
-            let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Hsecssra::from_bits(val as u8)
-        }
-        #[doc = "HSE clock security system (CSS) re-arm function."]
-        #[inline(always)]
-        pub const fn set_hsecssra(&mut self, val: super::vals::Hsecssra) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
-        }
         #[doc = "HSE clock security system (CSS) failure detection."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsecssd(&self) -> super::vals::Hsecssd {
+        pub const fn hsecssd(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Hsecssd::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE clock security system (CSS) failure detection."]
         #[inline(always)]
-        pub const fn set_hsecssd(&mut self, val: super::vals::Hsecssd) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_hsecssd(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "HSE clock security system (CSS) bypass enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsecssbyp(&self) -> super::vals::Hsecssbyp {
+        pub const fn hsecssbyp(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Hsecssbyp::from_bits(val as u8)
+            val != 0
         }
         #[doc = "HSE clock security system (CSS) bypass enable."]
         #[inline(always)]
-        pub const fn set_hsecssbyp(&mut self, val: super::vals::Hsecssbyp) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_hsecssbyp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "HSE clock security system (CSS) bypass divider."]
         #[must_use]
@@ -25492,30 +22621,6 @@ pub mod regs {
         pub const fn set_hseext(&mut self, val: super::vals::Hseext) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
-        #[doc = "HSE clock glitch filter enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hsegfon(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "HSE clock glitch filter enable."]
-        #[inline(always)]
-        pub const fn set_hsegfon(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "HSE oscillator driving capability."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hsedrv(&self) -> super::vals::Hsedrv {
-            let val = (self.0 >> 18usize) & 0x03;
-            super::vals::Hsedrv::from_bits(val as u8)
-        }
-        #[doc = "HSE oscillator driving capability."]
-        #[inline(always)]
-        pub const fn set_hsedrv(&mut self, val: super::vals::Hsedrv) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-        }
     }
     impl Default for Hsecfgr {
         #[inline(always)]
@@ -25529,14 +22634,11 @@ pub mod regs {
             f.debug_struct("Hsecfgr")
                 .field("hsediv2sel", &self.hsediv2sel())
                 .field("hsecsson", &self.hsecsson())
-                .field("hsecssra", &self.hsecssra())
                 .field("hsecssd", &self.hsecssd())
                 .field("hsecssbyp", &self.hsecssbyp())
                 .field("hsecssbpre", &self.hsecssbpre())
                 .field("hsebyp", &self.hsebyp())
                 .field("hseext", &self.hseext())
-                .field("hsegfon", &self.hsegfon())
-                .field("hsedrv", &self.hsedrv())
                 .finish()
         }
     }
@@ -25545,17 +22647,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Hsecfgr {{ hsediv2sel: {:?}, hsecsson: {=bool:?}, hsecssra: {:?}, hsecssd: {:?}, hsecssbyp: {:?}, hsecssbpre: {:?}, hsebyp: {=bool:?}, hseext: {:?}, hsegfon: {=bool:?}, hsedrv: {:?} }}",
+                "Hsecfgr {{ hsediv2sel: {:?}, hsecsson: {=bool:?}, hsecssd: {=bool:?}, hsecssbyp: {=bool:?}, hsecssbpre: {:?}, hsebyp: {=bool:?}, hseext: {:?} }}",
                 self.hsediv2sel(),
                 self.hsecsson(),
-                self.hsecssra(),
                 self.hsecssd(),
                 self.hsecssbyp(),
                 self.hsecssbpre(),
                 self.hsebyp(),
-                self.hseext(),
-                self.hsegfon(),
-                self.hsedrv()
+                self.hseext()
             )
         }
     }
@@ -25579,14 +22678,14 @@ pub mod regs {
         #[doc = "HSI clock trimming."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsitrim(&self) -> super::vals::Hsitrim {
+        pub const fn hsitrim(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x7f;
-            super::vals::Hsitrim::from_bits(val as u8)
+            val as u8
         }
         #[doc = "HSI clock trimming."]
         #[inline(always)]
-        pub const fn set_hsitrim(&mut self, val: super::vals::Hsitrim) {
-            self.0 = (self.0 & !(0x7f << 16usize)) | (((val.to_bits() as u32) & 0x7f) << 16usize);
+        pub const fn set_hsitrim(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 16usize)) | (((val as u32) & 0x7f) << 16usize);
         }
         #[doc = "HSI clock calibration."]
         #[must_use]
@@ -25622,7 +22721,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Hsicfgr {{ hsidiv: {:?}, hsitrim: {:?}, hsical: {=u16:?} }}",
+                "Hsicfgr {{ hsidiv: {:?}, hsitrim: {=u8:?}, hsical: {=u16:?} }}",
                 self.hsidiv(),
                 self.hsitrim(),
                 self.hsical()
@@ -25940,7 +23039,7 @@ pub mod regs {
             defmt::write!(f, "Iccfgr {{ icint: {:?}, icsel: {:?} }}", self.icint(), self.icsel())
         }
     }
-    #[doc = "RCC oscillator lock configuration register0."]
+    #[doc = "RCC oscillator lock configuration register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lockcfgr0(pub u32);
@@ -25948,62 +23047,62 @@ pub mod regs {
         #[doc = "Defines the lock protection of the LSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsilock(&self) -> super::vals::Lsilock {
+        pub const fn lsilock(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Lsilock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the LSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsilock(&mut self, val: super::vals::Lsilock) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_lsilock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the lock protection of the LSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lselock(&self) -> super::vals::Lselock {
+        pub const fn lselock(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lselock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the LSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lselock(&mut self, val: super::vals::Lselock) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lselock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the lock protection of the MSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn msilock(&self) -> super::vals::Msilock {
+        pub const fn msilock(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msilock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the MSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_msilock(&mut self, val: super::vals::Msilock) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msilock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the lock protection of the HSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsilock(&self) -> super::vals::Hsilock {
+        pub const fn hsilock(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsilock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the HSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsilock(&mut self, val: super::vals::Hsilock) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsilock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the lock protection of the HSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hselock(&self) -> super::vals::Hselock {
+        pub const fn hselock(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hselock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the HSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hselock(&mut self, val: super::vals::Hselock) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hselock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
     impl Default for Lockcfgr0 {
@@ -26029,7 +23128,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lockcfgr0 {{ lsilock: {:?}, lselock: {:?}, msilock: {:?}, hsilock: {:?}, hselock: {:?} }}",
+                "Lockcfgr0 {{ lsilock: {=bool:?}, lselock: {=bool:?}, msilock: {=bool:?}, hsilock: {=bool:?}, hselock: {=bool:?} }}",
                 self.lsilock(),
                 self.lselock(),
                 self.msilock(),
@@ -26038,26 +23137,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL lock configuration register1."]
+    #[doc = "RCC PLL lock configuration register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lockcfgr1(pub u32);
     impl Lockcfgr1 {
-        #[doc = "Defines the lock protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the lock protection of the PLLx PLL configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn plllock(&self, n: usize) -> super::vals::Plllock {
+        pub const fn plllock(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Plllock::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Defines the lock protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the lock protection of the PLLx PLL configuration bits."]
         #[inline(always)]
-        pub const fn set_plllock(&mut self, n: usize, val: super::vals::Plllock) {
+        pub const fn set_plllock(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Lockcfgr1 {
@@ -26082,7 +23181,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lockcfgr1 {{ plllock[0]: {:?}, plllock[1]: {:?}, plllock[2]: {:?}, plllock[3]: {:?} }}",
+                "Lockcfgr1 {{ plllock[0]: {=bool:?}, plllock[1]: {=bool:?}, plllock[2]: {=bool:?}, plllock[3]: {=bool:?} }}",
                 self.plllock(0usize),
                 self.plllock(1usize),
                 self.plllock(2usize),
@@ -26090,250 +23189,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC divider lock configuration register2."]
+    #[doc = "RCC divider lock configuration register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lockcfgr2(pub u32);
     impl Lockcfgr2 {
-        #[doc = "Defines the lock protection of the IC1 divider configuration bits."]
+        #[doc = "ICx divider configuration lock."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
+        pub const fn iclock(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Defines the lock protection of the IC1 divider configuration bits."]
+        #[doc = "ICx divider configuration lock."]
         #[inline(always)]
-        pub const fn set_ic1lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the lock protection of the IC2 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC2 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic2lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the lock protection of the IC3 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC3 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic3lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the lock protection of the IC4 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC4 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic4lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the lock protection of the IC5 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC5 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic5lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the lock protection of the IC6 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC6 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic6lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the lock protection of the IC7 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC7 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic7lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the lock protection of the IC8 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC8 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic8lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the lock protection of the IC9 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC9 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic9lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the lock protection of the IC10 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC10 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic10lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the lock protection of the IC11 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC11 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic11lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the lock protection of the IC12 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC12 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic12lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the lock protection of the IC13 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC13 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic13lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the lock protection of the IC14 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC14 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic14lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the lock protection of the IC15 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC15 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic15lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the lock protection of the IC16 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 15usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC16 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic16lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the lock protection of the IC17 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC17 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic17lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the lock protection of the IC18 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC18 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic18lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the lock protection of the IC19 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC19 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic19lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the lock protection of the IC20 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20lock(&self) -> super::vals::Iclock {
-            let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Iclock::from_bits(val as u8)
-        }
-        #[doc = "Defines the lock protection of the IC20 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic20lock(&mut self, val: super::vals::Iclock) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_iclock(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Lockcfgr2 {
@@ -26346,26 +23221,26 @@ pub mod regs {
     impl core::fmt::Debug for Lockcfgr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Lockcfgr2")
-                .field("ic1lock", &self.ic1lock())
-                .field("ic2lock", &self.ic2lock())
-                .field("ic3lock", &self.ic3lock())
-                .field("ic4lock", &self.ic4lock())
-                .field("ic5lock", &self.ic5lock())
-                .field("ic6lock", &self.ic6lock())
-                .field("ic7lock", &self.ic7lock())
-                .field("ic8lock", &self.ic8lock())
-                .field("ic9lock", &self.ic9lock())
-                .field("ic10lock", &self.ic10lock())
-                .field("ic11lock", &self.ic11lock())
-                .field("ic12lock", &self.ic12lock())
-                .field("ic13lock", &self.ic13lock())
-                .field("ic14lock", &self.ic14lock())
-                .field("ic15lock", &self.ic15lock())
-                .field("ic16lock", &self.ic16lock())
-                .field("ic17lock", &self.ic17lock())
-                .field("ic18lock", &self.ic18lock())
-                .field("ic19lock", &self.ic19lock())
-                .field("ic20lock", &self.ic20lock())
+                .field("iclock[0]", &self.iclock(0usize))
+                .field("iclock[1]", &self.iclock(1usize))
+                .field("iclock[2]", &self.iclock(2usize))
+                .field("iclock[3]", &self.iclock(3usize))
+                .field("iclock[4]", &self.iclock(4usize))
+                .field("iclock[5]", &self.iclock(5usize))
+                .field("iclock[6]", &self.iclock(6usize))
+                .field("iclock[7]", &self.iclock(7usize))
+                .field("iclock[8]", &self.iclock(8usize))
+                .field("iclock[9]", &self.iclock(9usize))
+                .field("iclock[10]", &self.iclock(10usize))
+                .field("iclock[11]", &self.iclock(11usize))
+                .field("iclock[12]", &self.iclock(12usize))
+                .field("iclock[13]", &self.iclock(13usize))
+                .field("iclock[14]", &self.iclock(14usize))
+                .field("iclock[15]", &self.iclock(15usize))
+                .field("iclock[16]", &self.iclock(16usize))
+                .field("iclock[17]", &self.iclock(17usize))
+                .field("iclock[18]", &self.iclock(18usize))
+                .field("iclock[19]", &self.iclock(19usize))
                 .finish()
         }
     }
@@ -26374,31 +23249,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lockcfgr2 {{ ic1lock: {:?}, ic2lock: {:?}, ic3lock: {:?}, ic4lock: {:?}, ic5lock: {:?}, ic6lock: {:?}, ic7lock: {:?}, ic8lock: {:?}, ic9lock: {:?}, ic10lock: {:?}, ic11lock: {:?}, ic12lock: {:?}, ic13lock: {:?}, ic14lock: {:?}, ic15lock: {:?}, ic16lock: {:?}, ic17lock: {:?}, ic18lock: {:?}, ic19lock: {:?}, ic20lock: {:?} }}",
-                self.ic1lock(),
-                self.ic2lock(),
-                self.ic3lock(),
-                self.ic4lock(),
-                self.ic5lock(),
-                self.ic6lock(),
-                self.ic7lock(),
-                self.ic8lock(),
-                self.ic9lock(),
-                self.ic10lock(),
-                self.ic11lock(),
-                self.ic12lock(),
-                self.ic13lock(),
-                self.ic14lock(),
-                self.ic15lock(),
-                self.ic16lock(),
-                self.ic17lock(),
-                self.ic18lock(),
-                self.ic19lock(),
-                self.ic20lock()
+                "Lockcfgr2 {{ iclock[0]: {=bool:?}, iclock[1]: {=bool:?}, iclock[2]: {=bool:?}, iclock[3]: {=bool:?}, iclock[4]: {=bool:?}, iclock[5]: {=bool:?}, iclock[6]: {=bool:?}, iclock[7]: {=bool:?}, iclock[8]: {=bool:?}, iclock[9]: {=bool:?}, iclock[10]: {=bool:?}, iclock[11]: {=bool:?}, iclock[12]: {=bool:?}, iclock[13]: {=bool:?}, iclock[14]: {=bool:?}, iclock[15]: {=bool:?}, iclock[16]: {=bool:?}, iclock[17]: {=bool:?}, iclock[18]: {=bool:?}, iclock[19]: {=bool:?} }}",
+                self.iclock(0usize),
+                self.iclock(1usize),
+                self.iclock(2usize),
+                self.iclock(3usize),
+                self.iclock(4usize),
+                self.iclock(5usize),
+                self.iclock(6usize),
+                self.iclock(7usize),
+                self.iclock(8usize),
+                self.iclock(9usize),
+                self.iclock(10usize),
+                self.iclock(11usize),
+                self.iclock(12usize),
+                self.iclock(13usize),
+                self.iclock(14usize),
+                self.iclock(15usize),
+                self.iclock(16usize),
+                self.iclock(17usize),
+                self.iclock(18usize),
+                self.iclock(19usize)
             )
         }
     }
-    #[doc = "RCC system lock configuration register3."]
+    #[doc = "RCC system lock configuration register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lockcfgr3(pub u32);
@@ -26406,86 +23281,86 @@ pub mod regs {
         #[doc = "Defines the lock protection of the MOD system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn modlock(&self) -> super::vals::Modlock {
+        pub const fn modlock(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Modlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the MOD system configuration bits."]
         #[inline(always)]
-        pub const fn set_modlock(&mut self, val: super::vals::Modlock) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_modlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the lock protection of the SYS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn syslock(&self) -> super::vals::Syslock {
+        pub const fn syslock(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Syslock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the SYS system configuration bits."]
         #[inline(always)]
-        pub const fn set_syslock(&mut self, val: super::vals::Syslock) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_syslock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the lock protection of the BUS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn buslock(&self) -> super::vals::Buslock {
+        pub const fn buslock(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Buslock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the BUS system configuration bits."]
         #[inline(always)]
-        pub const fn set_buslock(&mut self, val: super::vals::Buslock) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_buslock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the lock protection of the PER system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn perlock(&self) -> super::vals::Perlock {
+        pub const fn perlock(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Perlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the PER system configuration bits."]
         #[inline(always)]
-        pub const fn set_perlock(&mut self, val: super::vals::Perlock) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_perlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the lock protection of the INT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn intlock(&self) -> super::vals::Intlock {
+        pub const fn intlock(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Intlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the INT system configuration bits."]
         #[inline(always)]
-        pub const fn set_intlock(&mut self, val: super::vals::Intlock) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_intlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the lock protection of the RST system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn rstlock(&self) -> super::vals::Rstlock {
+        pub const fn rstlock(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Rstlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the RST system configuration bits."]
         #[inline(always)]
-        pub const fn set_rstlock(&mut self, val: super::vals::Rstlock) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_rstlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the lock protection of the DFT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn dftlock(&self) -> super::vals::Dftlock {
+        pub const fn dftlock(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Dftlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the DFT system configuration bits."]
         #[inline(always)]
-        pub const fn set_dftlock(&mut self, val: super::vals::Dftlock) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_dftlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Lockcfgr3 {
@@ -26513,7 +23388,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lockcfgr3 {{ modlock: {:?}, syslock: {:?}, buslock: {:?}, perlock: {:?}, intlock: {:?}, rstlock: {:?}, dftlock: {:?} }}",
+                "Lockcfgr3 {{ modlock: {=bool:?}, syslock: {=bool:?}, buslock: {=bool:?}, perlock: {=bool:?}, intlock: {=bool:?}, rstlock: {=bool:?}, dftlock: {=bool:?} }}",
                 self.modlock(),
                 self.syslock(),
                 self.buslock(),
@@ -26524,7 +23399,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus lock configuration register4."]
+    #[doc = "RCC bus lock configuration register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lockcfgr4(pub u32);
@@ -26532,170 +23407,170 @@ pub mod regs {
         #[doc = "Defines the lock protection of the ACLKN bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknlock(&self) -> super::vals::Aclknlock {
+        pub const fn aclknlock(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Aclknlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the ACLKN bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclknlock(&mut self, val: super::vals::Aclknlock) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_aclknlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the lock protection of the ACLKNC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknclock(&self) -> super::vals::Aclknclock {
+        pub const fn aclknclock(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Aclknclock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the ACLKNC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclknclock(&mut self, val: super::vals::Aclknclock) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_aclknclock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the lock protection of the AHBM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbmlock(&self) -> super::vals::Ahbmlock {
+        pub const fn ahbmlock(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Ahbmlock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the AHBM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahbmlock(&mut self, val: super::vals::Ahbmlock) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_ahbmlock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the lock protection of the AHB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb1lock(&self) -> super::vals::Ahblock {
+        pub const fn ahb1lock(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Ahblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the AHB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb1lock(&mut self, val: super::vals::Ahblock) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_ahb1lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the lock protection of the AHB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb2lock(&self) -> super::vals::Ahblock {
+        pub const fn ahb2lock(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Ahblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the AHB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb2lock(&mut self, val: super::vals::Ahblock) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_ahb2lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the lock protection of the AHB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb3lock(&self) -> super::vals::Ahblock {
+        pub const fn ahb3lock(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Ahblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the AHB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb3lock(&mut self, val: super::vals::Ahblock) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_ahb3lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the lock protection of the AHB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb4lock(&self) -> super::vals::Ahblock {
+        pub const fn ahb4lock(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Ahblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the AHB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb4lock(&mut self, val: super::vals::Ahblock) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_ahb4lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the lock protection of the AHB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb5lock(&self) -> super::vals::Ahblock {
+        pub const fn ahb5lock(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Ahblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the AHB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb5lock(&mut self, val: super::vals::Ahblock) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_ahb5lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the lock protection of the APB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb1lock(&self) -> super::vals::Apblock {
+        pub const fn apb1lock(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Apblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the APB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb1lock(&mut self, val: super::vals::Apblock) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_apb1lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the lock protection of the APB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb2lock(&self) -> super::vals::Apblock {
+        pub const fn apb2lock(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Apblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the APB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb2lock(&mut self, val: super::vals::Apblock) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_apb2lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Defines the lock protection of the APB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb3lock(&self) -> super::vals::Apblock {
+        pub const fn apb3lock(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Apblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the APB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb3lock(&mut self, val: super::vals::Apblock) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_apb3lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the lock protection of the APB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb4lock(&self) -> super::vals::Apblock {
+        pub const fn apb4lock(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Apblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the APB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb4lock(&mut self, val: super::vals::Apblock) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        pub const fn set_apb4lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Defines the lock protection of the APB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb5lock(&self) -> super::vals::Apblock {
+        pub const fn apb5lock(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Apblock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the APB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb5lock(&mut self, val: super::vals::Apblock) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
+        pub const fn set_apb5lock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "Defines the lock protection of the NOC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn noclock(&self) -> super::vals::Noclock {
+        pub const fn noclock(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Noclock::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the lock protection of the NOC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_noclock(&mut self, val: super::vals::Noclock) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
+        pub const fn set_noclock(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
     impl Default for Lockcfgr4 {
@@ -26730,7 +23605,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lockcfgr4 {{ aclknlock: {:?}, aclknclock: {:?}, ahbmlock: {:?}, ahb1lock: {:?}, ahb2lock: {:?}, ahb3lock: {:?}, ahb4lock: {:?}, ahb5lock: {:?}, apb1lock: {:?}, apb2lock: {:?}, apb3lock: {:?}, apb4lock: {:?}, apb5lock: {:?}, noclock: {:?} }}",
+                "Lockcfgr4 {{ aclknlock: {=bool:?}, aclknclock: {=bool:?}, ahbmlock: {=bool:?}, ahb1lock: {=bool:?}, ahb2lock: {=bool:?}, ahb3lock: {=bool:?}, ahb4lock: {=bool:?}, ahb5lock: {=bool:?}, apb1lock: {=bool:?}, apb2lock: {=bool:?}, apb3lock: {=bool:?}, apb4lock: {=bool:?}, apb5lock: {=bool:?}, noclock: {=bool:?} }}",
                 self.aclknlock(),
                 self.aclknclock(),
                 self.ahbmlock(),
@@ -26745,132 +23620,6 @@ pub mod regs {
                 self.apb4lock(),
                 self.apb5lock(),
                 self.noclock()
-            )
-        }
-    }
-    #[doc = "RCC system lock configuration register3."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Lockcfgsr3(pub u32);
-    impl Lockcfgsr3 {
-        #[doc = "Defines the lock protection of the MOD configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn modlocks(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the MOD configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_modlocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the lock protection of the SYS configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn syslocks(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the SYS configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_syslocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the lock protection of the BUS configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn buslocks(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the BUS configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_buslocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the lock protection of the PER configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn perlocks(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the PER configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_perlocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the lock protection of the INT configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn intlocks(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the INT configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_intlocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the lock protection of the RST configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rstlocks(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the RST configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_rstlocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the lock protection of the DFT configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dftlocks(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the lock protection of the DFT configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_dftlocks(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-    }
-    impl Default for Lockcfgsr3 {
-        #[inline(always)]
-        fn default() -> Lockcfgsr3 {
-            Lockcfgsr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Lockcfgsr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Lockcfgsr3")
-                .field("modlocks", &self.modlocks())
-                .field("syslocks", &self.syslocks())
-                .field("buslocks", &self.buslocks())
-                .field("perlocks", &self.perlocks())
-                .field("intlocks", &self.intlocks())
-                .field("rstlocks", &self.rstlocks())
-                .field("dftlocks", &self.dftlocks())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Lockcfgsr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Lockcfgsr3 {{ modlocks: {=bool:?}, syslocks: {=bool:?}, buslocks: {=bool:?}, perlocks: {=bool:?}, intlocks: {=bool:?}, rstlocks: {=bool:?}, dftlocks: {=bool:?} }}",
-                self.modlocks(),
-                self.syslocks(),
-                self.buslocks(),
-                self.perlocks(),
-                self.intlocks(),
-                self.rstlocks(),
-                self.dftlocks()
             )
         }
     }
@@ -26894,26 +23643,26 @@ pub mod regs {
         #[doc = "LSE clock security system (CSS) re-arm function."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsecssra(&self) -> super::vals::Lsecssra {
+        pub const fn lsecssra(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Lsecssra::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE clock security system (CSS) re-arm function."]
         #[inline(always)]
-        pub const fn set_lsecssra(&mut self, val: super::vals::Lsecssra) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_lsecssra(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "LSE clock security system (CSS) failure detection."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsecssd(&self) -> super::vals::Lsecssd {
+        pub const fn lsecssd(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Lsecssd::from_bits(val as u8)
+            val != 0
         }
         #[doc = "LSE clock security system (CSS) failure detection."]
         #[inline(always)]
-        pub const fn set_lsecssd(&mut self, val: super::vals::Lsecssd) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_lsecssd(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "LSE clock bypass."]
         #[must_use]
@@ -26989,7 +23738,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lsecfgr {{ lsecsson: {=bool:?}, lsecssra: {:?}, lsecssd: {:?}, lsebyp: {=bool:?}, lseext: {:?}, lsegfon: {=bool:?}, lsedrv: {:?} }}",
+                "Lsecfgr {{ lsecsson: {=bool:?}, lsecssra: {=bool:?}, lsecssd: {=bool:?}, lsebyp: {=bool:?}, lseext: {:?}, lsegfon: {=bool:?}, lsedrv: {:?} }}",
                 self.lsecsson(),
                 self.lsecssra(),
                 self.lsecssd(),
@@ -27000,7 +23749,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC memory enable register."]
+    #[doc = "RCC embedded memories enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memencr(pub u32);
@@ -27125,16 +23874,16 @@ pub mod regs {
         pub const fn set_flexramenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM enable."]
+        #[doc = "CACHEAXIRAM enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramenc(&self) -> bool {
+        pub const fn cacheaxiramenc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM enable."]
+        #[doc = "CACHEAXIRAM enable."]
         #[inline(always)]
-        pub const fn set_npucacheramenc(&mut self, val: bool) {
+        pub const fn set_cacheaxiramenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM enable."]
@@ -27182,7 +23931,7 @@ pub mod regs {
                 .field("axisram1enc", &self.axisram1enc())
                 .field("axisram2enc", &self.axisram2enc())
                 .field("flexramenc", &self.flexramenc())
-                .field("npucacheramenc", &self.npucacheramenc())
+                .field("cacheaxiramenc", &self.cacheaxiramenc())
                 .field("vencramenc", &self.vencramenc())
                 .field("bootromenc", &self.bootromenc())
                 .finish()
@@ -27193,7 +23942,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memencr {{ axisram3enc: {=bool:?}, axisram4enc: {=bool:?}, axisram5enc: {=bool:?}, axisram6enc: {=bool:?}, ahbsram1enc: {=bool:?}, ahbsram2enc: {=bool:?}, bkpsramenc: {=bool:?}, axisram1enc: {=bool:?}, axisram2enc: {=bool:?}, flexramenc: {=bool:?}, npucacheramenc: {=bool:?}, vencramenc: {=bool:?}, bootromenc: {=bool:?} }}",
+                "Memencr {{ axisram3enc: {=bool:?}, axisram4enc: {=bool:?}, axisram5enc: {=bool:?}, axisram6enc: {=bool:?}, ahbsram1enc: {=bool:?}, ahbsram2enc: {=bool:?}, bkpsramenc: {=bool:?}, axisram1enc: {=bool:?}, axisram2enc: {=bool:?}, flexramenc: {=bool:?}, cacheaxiramenc: {=bool:?}, vencramenc: {=bool:?}, bootromenc: {=bool:?} }}",
                 self.axisram3enc(),
                 self.axisram4enc(),
                 self.axisram5enc(),
@@ -27204,13 +23953,13 @@ pub mod regs {
                 self.axisram1enc(),
                 self.axisram2enc(),
                 self.flexramenc(),
-                self.npucacheramenc(),
+                self.cacheaxiramenc(),
                 self.vencramenc(),
                 self.bootromenc()
             )
         }
     }
-    #[doc = "RCC memory enable register."]
+    #[doc = "RCC embedded memories enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memenr(pub u32);
@@ -27335,16 +24084,16 @@ pub mod regs {
         pub const fn set_flexramen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM enable."]
+        #[doc = "CACHEAXIRAM enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramen(&self) -> bool {
+        pub const fn cacheaxiramen(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM enable."]
+        #[doc = "CACHEAXIRAM enable."]
         #[inline(always)]
-        pub const fn set_npucacheramen(&mut self, val: bool) {
+        pub const fn set_cacheaxiramen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM enable."]
@@ -27392,7 +24141,7 @@ pub mod regs {
                 .field("axisram1en", &self.axisram1en())
                 .field("axisram2en", &self.axisram2en())
                 .field("flexramen", &self.flexramen())
-                .field("npucacheramen", &self.npucacheramen())
+                .field("cacheaxiramen", &self.cacheaxiramen())
                 .field("vencramen", &self.vencramen())
                 .field("bootromen", &self.bootromen())
                 .finish()
@@ -27403,7 +24152,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memenr {{ axisram3en: {=bool:?}, axisram4en: {=bool:?}, axisram5en: {=bool:?}, axisram6en: {=bool:?}, ahbsram1en: {=bool:?}, ahbsram2en: {=bool:?}, bkpsramen: {=bool:?}, axisram1en: {=bool:?}, axisram2en: {=bool:?}, flexramen: {=bool:?}, npucacheramen: {=bool:?}, vencramen: {=bool:?}, bootromen: {=bool:?} }}",
+                "Memenr {{ axisram3en: {=bool:?}, axisram4en: {=bool:?}, axisram5en: {=bool:?}, axisram6en: {=bool:?}, ahbsram1en: {=bool:?}, ahbsram2en: {=bool:?}, bkpsramen: {=bool:?}, axisram1en: {=bool:?}, axisram2en: {=bool:?}, flexramen: {=bool:?}, cacheaxiramen: {=bool:?}, vencramen: {=bool:?}, bootromen: {=bool:?} }}",
                 self.axisram3en(),
                 self.axisram4en(),
                 self.axisram5en(),
@@ -27414,13 +24163,13 @@ pub mod regs {
                 self.axisram1en(),
                 self.axisram2en(),
                 self.flexramen(),
-                self.npucacheramen(),
+                self.cacheaxiramen(),
                 self.vencramen(),
                 self.bootromen()
             )
         }
     }
-    #[doc = "RCC memory enable register."]
+    #[doc = "RCC embedded memories enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memensr(pub u32);
@@ -27545,16 +24294,16 @@ pub mod regs {
         pub const fn set_flexramens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM enable."]
+        #[doc = "CACHEAXIRAM enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramens(&self) -> bool {
+        pub const fn cacheaxiramens(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM enable."]
+        #[doc = "CACHEAXIRAM enable."]
         #[inline(always)]
-        pub const fn set_npucacheramens(&mut self, val: bool) {
+        pub const fn set_cacheaxiramens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM enable."]
@@ -27602,7 +24351,7 @@ pub mod regs {
                 .field("axisram1ens", &self.axisram1ens())
                 .field("axisram2ens", &self.axisram2ens())
                 .field("flexramens", &self.flexramens())
-                .field("npucacheramens", &self.npucacheramens())
+                .field("cacheaxiramens", &self.cacheaxiramens())
                 .field("vencramens", &self.vencramens())
                 .field("bootromens", &self.bootromens())
                 .finish()
@@ -27613,7 +24362,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memensr {{ axisram3ens: {=bool:?}, axisram4ens: {=bool:?}, axisram5ens: {=bool:?}, axisram6ens: {=bool:?}, ahbsram1ens: {=bool:?}, ahbsram2ens: {=bool:?}, bkpsramens: {=bool:?}, axisram1ens: {=bool:?}, axisram2ens: {=bool:?}, flexramens: {=bool:?}, npucacheramens: {=bool:?}, vencramens: {=bool:?}, bootromens: {=bool:?} }}",
+                "Memensr {{ axisram3ens: {=bool:?}, axisram4ens: {=bool:?}, axisram5ens: {=bool:?}, axisram6ens: {=bool:?}, ahbsram1ens: {=bool:?}, ahbsram2ens: {=bool:?}, bkpsramens: {=bool:?}, axisram1ens: {=bool:?}, axisram2ens: {=bool:?}, flexramens: {=bool:?}, cacheaxiramens: {=bool:?}, vencramens: {=bool:?}, bootromens: {=bool:?} }}",
                 self.axisram3ens(),
                 self.axisram4ens(),
                 self.axisram5ens(),
@@ -27624,13 +24373,13 @@ pub mod regs {
                 self.axisram1ens(),
                 self.axisram2ens(),
                 self.flexramens(),
-                self.npucacheramens(),
+                self.cacheaxiramens(),
                 self.vencramens(),
                 self.bootromens()
             )
         }
     }
-    #[doc = "RCC memory Sleep enable register."]
+    #[doc = "RCC embedded memories sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memlpencr(pub u32);
@@ -27755,16 +24504,16 @@ pub mod regs {
         pub const fn set_flexramlpenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM sleep enable."]
+        #[doc = "CACHEAXIRAM sleep enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramlpenc(&self) -> bool {
+        pub const fn cacheaxiramlpenc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM sleep enable."]
+        #[doc = "CACHEAXIRAM sleep enable."]
         #[inline(always)]
-        pub const fn set_npucacheramlpenc(&mut self, val: bool) {
+        pub const fn set_cacheaxiramlpenc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM sleep enable."]
@@ -27812,7 +24561,7 @@ pub mod regs {
                 .field("axisram1lpenc", &self.axisram1lpenc())
                 .field("axisram2lpenc", &self.axisram2lpenc())
                 .field("flexramlpenc", &self.flexramlpenc())
-                .field("npucacheramlpenc", &self.npucacheramlpenc())
+                .field("cacheaxiramlpenc", &self.cacheaxiramlpenc())
                 .field("vencramlpenc", &self.vencramlpenc())
                 .field("bootromlpenc", &self.bootromlpenc())
                 .finish()
@@ -27823,7 +24572,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memlpencr {{ axisram3lpenc: {=bool:?}, axisram4lpenc: {=bool:?}, axisram5lpenc: {=bool:?}, axisram6lpenc: {=bool:?}, ahbsram1lpenc: {=bool:?}, ahbsram2lpenc: {=bool:?}, bkpsramlpenc: {=bool:?}, axisram1lpenc: {=bool:?}, axisram2lpenc: {=bool:?}, flexramlpenc: {=bool:?}, npucacheramlpenc: {=bool:?}, vencramlpenc: {=bool:?}, bootromlpenc: {=bool:?} }}",
+                "Memlpencr {{ axisram3lpenc: {=bool:?}, axisram4lpenc: {=bool:?}, axisram5lpenc: {=bool:?}, axisram6lpenc: {=bool:?}, ahbsram1lpenc: {=bool:?}, ahbsram2lpenc: {=bool:?}, bkpsramlpenc: {=bool:?}, axisram1lpenc: {=bool:?}, axisram2lpenc: {=bool:?}, flexramlpenc: {=bool:?}, cacheaxiramlpenc: {=bool:?}, vencramlpenc: {=bool:?}, bootromlpenc: {=bool:?} }}",
                 self.axisram3lpenc(),
                 self.axisram4lpenc(),
                 self.axisram5lpenc(),
@@ -27834,13 +24583,13 @@ pub mod regs {
                 self.axisram1lpenc(),
                 self.axisram2lpenc(),
                 self.flexramlpenc(),
-                self.npucacheramlpenc(),
+                self.cacheaxiramlpenc(),
                 self.vencramlpenc(),
                 self.bootromlpenc()
             )
         }
     }
-    #[doc = "RCC memory Sleep enable register."]
+    #[doc = "RCC embedded memories sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memlpenr(pub u32);
@@ -27965,16 +24714,16 @@ pub mod regs {
         pub const fn set_flexramlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM sleep enable."]
+        #[doc = "CACHEAXIRAM sleep enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramlpen(&self) -> bool {
+        pub const fn cacheaxiramlpen(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM sleep enable."]
+        #[doc = "CACHEAXIRAM sleep enable."]
         #[inline(always)]
-        pub const fn set_npucacheramlpen(&mut self, val: bool) {
+        pub const fn set_cacheaxiramlpen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM sleep enable."]
@@ -28022,7 +24771,7 @@ pub mod regs {
                 .field("axisram1lpen", &self.axisram1lpen())
                 .field("axisram2lpen", &self.axisram2lpen())
                 .field("flexramlpen", &self.flexramlpen())
-                .field("npucacheramlpen", &self.npucacheramlpen())
+                .field("cacheaxiramlpen", &self.cacheaxiramlpen())
                 .field("vencramlpen", &self.vencramlpen())
                 .field("bootromlpen", &self.bootromlpen())
                 .finish()
@@ -28033,7 +24782,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memlpenr {{ axisram3lpen: {=bool:?}, axisram4lpen: {=bool:?}, axisram5lpen: {=bool:?}, axisram6lpen: {=bool:?}, ahbsram1lpen: {=bool:?}, ahbsram2lpen: {=bool:?}, bkpsramlpen: {=bool:?}, axisram1lpen: {=bool:?}, axisram2lpen: {=bool:?}, flexramlpen: {=bool:?}, npucacheramlpen: {=bool:?}, vencramlpen: {=bool:?}, bootromlpen: {=bool:?} }}",
+                "Memlpenr {{ axisram3lpen: {=bool:?}, axisram4lpen: {=bool:?}, axisram5lpen: {=bool:?}, axisram6lpen: {=bool:?}, ahbsram1lpen: {=bool:?}, ahbsram2lpen: {=bool:?}, bkpsramlpen: {=bool:?}, axisram1lpen: {=bool:?}, axisram2lpen: {=bool:?}, flexramlpen: {=bool:?}, cacheaxiramlpen: {=bool:?}, vencramlpen: {=bool:?}, bootromlpen: {=bool:?} }}",
                 self.axisram3lpen(),
                 self.axisram4lpen(),
                 self.axisram5lpen(),
@@ -28044,13 +24793,13 @@ pub mod regs {
                 self.axisram1lpen(),
                 self.axisram2lpen(),
                 self.flexramlpen(),
-                self.npucacheramlpen(),
+                self.cacheaxiramlpen(),
                 self.vencramlpen(),
                 self.bootromlpen()
             )
         }
     }
-    #[doc = "RCC memory sleep enable register."]
+    #[doc = "RCC embedded memories sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memlpensr(pub u32);
@@ -28175,16 +24924,16 @@ pub mod regs {
         pub const fn set_flexramlpens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM sleep enable."]
+        #[doc = "CACHEAXIRAM sleep enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramlpens(&self) -> bool {
+        pub const fn cacheaxiramlpens(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM sleep enable."]
+        #[doc = "CACHEAXIRAM sleep enable."]
         #[inline(always)]
-        pub const fn set_npucacheramlpens(&mut self, val: bool) {
+        pub const fn set_cacheaxiramlpens(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM sleep enable."]
@@ -28232,7 +24981,7 @@ pub mod regs {
                 .field("axisram1lpens", &self.axisram1lpens())
                 .field("axisram2lpens", &self.axisram2lpens())
                 .field("flexramlpens", &self.flexramlpens())
-                .field("npucacheramlpens", &self.npucacheramlpens())
+                .field("cacheaxiramlpens", &self.cacheaxiramlpens())
                 .field("vencramlpens", &self.vencramlpens())
                 .field("bootromlpens", &self.bootromlpens())
                 .finish()
@@ -28243,7 +24992,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memlpensr {{ axisram3lpens: {=bool:?}, axisram4lpens: {=bool:?}, axisram5lpens: {=bool:?}, axisram6lpens: {=bool:?}, ahbsram1lpens: {=bool:?}, ahbsram2lpens: {=bool:?}, bkpsramlpens: {=bool:?}, axisram1lpens: {=bool:?}, axisram2lpens: {=bool:?}, flexramlpens: {=bool:?}, npucacheramlpens: {=bool:?}, vencramlpens: {=bool:?}, bootromlpens: {=bool:?} }}",
+                "Memlpensr {{ axisram3lpens: {=bool:?}, axisram4lpens: {=bool:?}, axisram5lpens: {=bool:?}, axisram6lpens: {=bool:?}, ahbsram1lpens: {=bool:?}, ahbsram2lpens: {=bool:?}, bkpsramlpens: {=bool:?}, axisram1lpens: {=bool:?}, axisram2lpens: {=bool:?}, flexramlpens: {=bool:?}, cacheaxiramlpens: {=bool:?}, vencramlpens: {=bool:?}, bootromlpens: {=bool:?} }}",
                 self.axisram3lpens(),
                 self.axisram4lpens(),
                 self.axisram5lpens(),
@@ -28254,13 +25003,13 @@ pub mod regs {
                 self.axisram1lpens(),
                 self.axisram2lpens(),
                 self.flexramlpens(),
-                self.npucacheramlpens(),
+                self.cacheaxiramlpens(),
                 self.vencramlpens(),
                 self.bootromlpens()
             )
         }
     }
-    #[doc = "RCC memory reset register."]
+    #[doc = "RCC embedded memories reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memrstcr(pub u32);
@@ -28373,16 +25122,16 @@ pub mod regs {
         pub const fn set_flexramrstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM reset."]
+        #[doc = "CACHEAXIRAM reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramrstc(&self) -> bool {
+        pub const fn cacheaxiramrstc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM reset."]
+        #[doc = "CACHEAXIRAM reset."]
         #[inline(always)]
-        pub const fn set_npucacheramrstc(&mut self, val: bool) {
+        pub const fn set_cacheaxiramrstc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM reset."]
@@ -28429,7 +25178,7 @@ pub mod regs {
                 .field("axisram1rstc", &self.axisram1rstc())
                 .field("axisram2rstc", &self.axisram2rstc())
                 .field("flexramrstc", &self.flexramrstc())
-                .field("npucacheramrstc", &self.npucacheramrstc())
+                .field("cacheaxiramrstc", &self.cacheaxiramrstc())
                 .field("vencramrstc", &self.vencramrstc())
                 .field("bootromrstc", &self.bootromrstc())
                 .finish()
@@ -28440,7 +25189,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memrstcr {{ axisram3rstc: {=bool:?}, axisram4rstc: {=bool:?}, axisram5rstc: {=bool:?}, axisram6rstc: {=bool:?}, ahbsram1rstc: {=bool:?}, ahbsram2rstc: {=bool:?}, axisram1rstc: {=bool:?}, axisram2rstc: {=bool:?}, flexramrstc: {=bool:?}, npucacheramrstc: {=bool:?}, vencramrstc: {=bool:?}, bootromrstc: {=bool:?} }}",
+                "Memrstcr {{ axisram3rstc: {=bool:?}, axisram4rstc: {=bool:?}, axisram5rstc: {=bool:?}, axisram6rstc: {=bool:?}, ahbsram1rstc: {=bool:?}, ahbsram2rstc: {=bool:?}, axisram1rstc: {=bool:?}, axisram2rstc: {=bool:?}, flexramrstc: {=bool:?}, cacheaxiramrstc: {=bool:?}, vencramrstc: {=bool:?}, bootromrstc: {=bool:?} }}",
                 self.axisram3rstc(),
                 self.axisram4rstc(),
                 self.axisram5rstc(),
@@ -28450,13 +25199,13 @@ pub mod regs {
                 self.axisram1rstc(),
                 self.axisram2rstc(),
                 self.flexramrstc(),
-                self.npucacheramrstc(),
+                self.cacheaxiramrstc(),
                 self.vencramrstc(),
                 self.bootromrstc()
             )
         }
     }
-    #[doc = "RCC memories reset register."]
+    #[doc = "RCC embedded memories reset register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memrstr(pub u32);
@@ -28569,16 +25318,16 @@ pub mod regs {
         pub const fn set_flexramrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM reset."]
+        #[doc = "CACHEAXIRAM reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramrst(&self) -> bool {
+        pub const fn cacheaxiramrst(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM reset."]
+        #[doc = "CACHEAXIRAM reset."]
         #[inline(always)]
-        pub const fn set_npucacheramrst(&mut self, val: bool) {
+        pub const fn set_cacheaxiramrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM reset."]
@@ -28625,7 +25374,7 @@ pub mod regs {
                 .field("axisram1rst", &self.axisram1rst())
                 .field("axisram2rst", &self.axisram2rst())
                 .field("flexramrst", &self.flexramrst())
-                .field("npucacheramrst", &self.npucacheramrst())
+                .field("cacheaxiramrst", &self.cacheaxiramrst())
                 .field("vencramrst", &self.vencramrst())
                 .field("bootromrst", &self.bootromrst())
                 .finish()
@@ -28636,7 +25385,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memrstr {{ axisram3rst: {=bool:?}, axisram4rst: {=bool:?}, axisram5rst: {=bool:?}, axisram6rst: {=bool:?}, ahbsram1rst: {=bool:?}, ahbsram2rst: {=bool:?}, axisram1rst: {=bool:?}, axisram2rst: {=bool:?}, flexramrst: {=bool:?}, npucacheramrst: {=bool:?}, vencramrst: {=bool:?}, bootromrst: {=bool:?} }}",
+                "Memrstr {{ axisram3rst: {=bool:?}, axisram4rst: {=bool:?}, axisram5rst: {=bool:?}, axisram6rst: {=bool:?}, ahbsram1rst: {=bool:?}, ahbsram2rst: {=bool:?}, axisram1rst: {=bool:?}, axisram2rst: {=bool:?}, flexramrst: {=bool:?}, cacheaxiramrst: {=bool:?}, vencramrst: {=bool:?}, bootromrst: {=bool:?} }}",
                 self.axisram3rst(),
                 self.axisram4rst(),
                 self.axisram5rst(),
@@ -28646,13 +25395,13 @@ pub mod regs {
                 self.axisram1rst(),
                 self.axisram2rst(),
                 self.flexramrst(),
-                self.npucacheramrst(),
+                self.cacheaxiramrst(),
                 self.vencramrst(),
                 self.bootromrst()
             )
         }
     }
-    #[doc = "RCC memory reset register."]
+    #[doc = "RCC embedded memories reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Memrstsr(pub u32);
@@ -28765,16 +25514,16 @@ pub mod regs {
         pub const fn set_flexramrsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "NPUCACHERAM reset."]
+        #[doc = "CACHEAXIRAM reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacheramrsts(&self) -> bool {
+        pub const fn cacheaxiramrsts(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "NPUCACHERAM reset."]
+        #[doc = "CACHEAXIRAM reset."]
         #[inline(always)]
-        pub const fn set_npucacheramrsts(&mut self, val: bool) {
+        pub const fn set_cacheaxiramrsts(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "VENCRAM reset."]
@@ -28821,7 +25570,7 @@ pub mod regs {
                 .field("axisram1rsts", &self.axisram1rsts())
                 .field("axisram2rsts", &self.axisram2rsts())
                 .field("flexramrsts", &self.flexramrsts())
-                .field("npucacheramrsts", &self.npucacheramrsts())
+                .field("cacheaxiramrsts", &self.cacheaxiramrsts())
                 .field("vencramrsts", &self.vencramrsts())
                 .field("bootromrsts", &self.bootromrsts())
                 .finish()
@@ -28832,7 +25581,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Memrstsr {{ axisram3rsts: {=bool:?}, axisram4rsts: {=bool:?}, axisram5rsts: {=bool:?}, axisram6rsts: {=bool:?}, ahbsram1rsts: {=bool:?}, ahbsram2rsts: {=bool:?}, axisram1rsts: {=bool:?}, axisram2rsts: {=bool:?}, flexramrsts: {=bool:?}, npucacheramrsts: {=bool:?}, vencramrsts: {=bool:?}, bootromrsts: {=bool:?} }}",
+                "Memrstsr {{ axisram3rsts: {=bool:?}, axisram4rsts: {=bool:?}, axisram5rsts: {=bool:?}, axisram6rsts: {=bool:?}, ahbsram1rsts: {=bool:?}, ahbsram2rsts: {=bool:?}, axisram1rsts: {=bool:?}, axisram2rsts: {=bool:?}, flexramrsts: {=bool:?}, cacheaxiramrsts: {=bool:?}, vencramrsts: {=bool:?}, bootromrsts: {=bool:?} }}",
                 self.axisram3rsts(),
                 self.axisram4rsts(),
                 self.axisram5rsts(),
@@ -28842,13 +25591,13 @@ pub mod regs {
                 self.axisram1rsts(),
                 self.axisram2rsts(),
                 self.flexramrsts(),
-                self.npucacheramrsts(),
+                self.cacheaxiramrsts(),
                 self.vencramrsts(),
                 self.bootromrsts()
             )
         }
     }
-    #[doc = "RCC miscellaneous enable register."]
+    #[doc = "RCC miscellaneous configurations enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Miscencr(pub u32);
@@ -28946,7 +25695,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous configuration enable register."]
+    #[doc = "RCC miscellaneous configurations enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Miscenr(pub u32);
@@ -29044,7 +25793,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous enable register."]
+    #[doc = "RCC miscellaneous configurations enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Miscensr(pub u32);
@@ -29142,7 +25891,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous Sleep enable register."]
+    #[doc = "RCC miscellaneous configurations sleep enable clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misclpencr(pub u32);
@@ -29212,7 +25961,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous configurations Sleep enable register."]
+    #[doc = "RCC miscellaneous configurations sleep enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misclpenr(pub u32);
@@ -29282,7 +26031,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous Sleep enable register."]
+    #[doc = "RCC miscellaneous configurations sleep enable set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misclpensr(pub u32);
@@ -29352,7 +26101,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous reset register."]
+    #[doc = "RCC miscellaneous configurations reset clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Miscrstcr(pub u32);
@@ -29548,7 +26297,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC miscellaneous reset register."]
+    #[doc = "RCC miscellaneous configurations reset set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Miscrstsr(pub u32);
@@ -29716,7 +26465,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL configuration register 1."]
+    #[doc = "RCC PLLx configuration register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pllcfgr1(pub u32);
@@ -29800,7 +26549,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL configuration register 2."]
+    #[doc = "RCC PLLx configuration register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pllcfgr2(pub u32);
@@ -29838,7 +26587,7 @@ pub mod regs {
             defmt::write!(f, "Pllcfgr2 {{ plldivnfrac: {=u32:?} }}", self.plldivnfrac())
         }
     }
-    #[doc = "RCC PLL configuration register 3."]
+    #[doc = "RCC PLLx configuration register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pllcfgr3(pub u32);
@@ -30006,7 +26755,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC oscillator privilege configuration register0."]
+    #[doc = "RCC oscillator privilege configuration clear register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgcr0(pub u32);
@@ -30014,61 +26763,61 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the LSI configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsipvc(&self) -> bool {
+        pub const fn lsiprivc(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the LSI configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_lsipvc(&mut self, val: bool) {
+        pub const fn set_lsiprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the LSE configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsepvc(&self) -> bool {
+        pub const fn lseprivc(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the LSE configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_lsepvc(&mut self, val: bool) {
+        pub const fn set_lseprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the MSI configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn msipvc(&self) -> bool {
+        pub const fn msiprivc(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the MSI configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_msipvc(&mut self, val: bool) {
+        pub const fn set_msiprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the HSI configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsipvc(&self) -> bool {
+        pub const fn hsiprivc(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the HSI configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_hsipvc(&mut self, val: bool) {
+        pub const fn set_hsiprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the HSE configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsepvc(&self) -> bool {
+        pub const fn hseprivc(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the HSE configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_hsepvc(&mut self, val: bool) {
+        pub const fn set_hseprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
@@ -30082,11 +26831,11 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgcr0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgcr0")
-                .field("lsipvc", &self.lsipvc())
-                .field("lsepvc", &self.lsepvc())
-                .field("msipvc", &self.msipvc())
-                .field("hsipvc", &self.hsipvc())
-                .field("hsepvc", &self.hsepvc())
+                .field("lsiprivc", &self.lsiprivc())
+                .field("lseprivc", &self.lseprivc())
+                .field("msiprivc", &self.msiprivc())
+                .field("hsiprivc", &self.hsiprivc())
+                .field("hseprivc", &self.hseprivc())
                 .finish()
         }
     }
@@ -30095,32 +26844,32 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgcr0 {{ lsipvc: {=bool:?}, lsepvc: {=bool:?}, msipvc: {=bool:?}, hsipvc: {=bool:?}, hsepvc: {=bool:?} }}",
-                self.lsipvc(),
-                self.lsepvc(),
-                self.msipvc(),
-                self.hsipvc(),
-                self.hsepvc()
+                "Privcfgcr0 {{ lsiprivc: {=bool:?}, lseprivc: {=bool:?}, msiprivc: {=bool:?}, hsiprivc: {=bool:?}, hseprivc: {=bool:?} }}",
+                self.lsiprivc(),
+                self.lseprivc(),
+                self.msiprivc(),
+                self.hsiprivc(),
+                self.hseprivc()
             )
         }
     }
-    #[doc = "RCC PLL privilege configuration register1."]
+    #[doc = "RCC PLL privilege configuration clear register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgcr1(pub u32);
     impl Privcfgcr1 {
-        #[doc = "Defines the privilege protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the privilege protection of the PLLx configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllpvc(&self, n: usize) -> bool {
+        pub const fn pllprivc(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the privilege protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the privilege protection of the PLLx configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_pllpvc(&mut self, n: usize, val: bool) {
+        pub const fn set_pllprivc(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -30136,10 +26885,10 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgcr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgcr1")
-                .field("pllpvc[0]", &self.pllpvc(0usize))
-                .field("pllpvc[1]", &self.pllpvc(1usize))
-                .field("pllpvc[2]", &self.pllpvc(2usize))
-                .field("pllpvc[3]", &self.pllpvc(3usize))
+                .field("pllprivc[0]", &self.pllprivc(0usize))
+                .field("pllprivc[1]", &self.pllprivc(1usize))
+                .field("pllprivc[2]", &self.pllprivc(2usize))
+                .field("pllprivc[3]", &self.pllprivc(3usize))
                 .finish()
         }
     }
@@ -30148,258 +26897,34 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgcr1 {{ pllpvc[0]: {=bool:?}, pllpvc[1]: {=bool:?}, pllpvc[2]: {=bool:?}, pllpvc[3]: {=bool:?} }}",
-                self.pllpvc(0usize),
-                self.pllpvc(1usize),
-                self.pllpvc(2usize),
-                self.pllpvc(3usize)
+                "Privcfgcr1 {{ pllprivc[0]: {=bool:?}, pllprivc[1]: {=bool:?}, pllprivc[2]: {=bool:?}, pllprivc[3]: {=bool:?} }}",
+                self.pllprivc(0usize),
+                self.pllprivc(1usize),
+                self.pllprivc(2usize),
+                self.pllprivc(3usize)
             )
         }
     }
-    #[doc = "RCC divider privilege configuration register2."]
+    #[doc = "RCC divider privilege configuration clear register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgcr2(pub u32);
     impl Privcfgcr2 {
-        #[doc = "Defines the privilege protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider privilege protection clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1pvc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icprivc(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the privilege protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider privilege protection clear."]
         #[inline(always)]
-        pub const fn set_ic1pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the privilege protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2pvc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic2pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the privilege protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3pvc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic3pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the privilege protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4pvc(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic4pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the privilege protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5pvc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic5pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the privilege protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6pvc(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic6pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the privilege protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7pvc(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic7pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the privilege protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8pvc(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic8pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the privilege protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9pvc(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic9pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the privilege protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10pvc(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic10pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the privilege protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11pvc(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic11pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the privilege protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12pvc(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic12pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the privilege protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13pvc(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic13pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the privilege protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14pvc(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic14pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the privilege protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15pvc(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic15pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the privilege protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16pvc(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic16pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the privilege protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17pvc(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic17pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the privilege protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18pvc(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic18pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the privilege protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19pvc(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic19pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the privilege protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20pvc(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic20pvc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icprivc(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Privcfgcr2 {
@@ -30412,26 +26937,26 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgcr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgcr2")
-                .field("ic1pvc", &self.ic1pvc())
-                .field("ic2pvc", &self.ic2pvc())
-                .field("ic3pvc", &self.ic3pvc())
-                .field("ic4pvc", &self.ic4pvc())
-                .field("ic5pvc", &self.ic5pvc())
-                .field("ic6pvc", &self.ic6pvc())
-                .field("ic7pvc", &self.ic7pvc())
-                .field("ic8pvc", &self.ic8pvc())
-                .field("ic9pvc", &self.ic9pvc())
-                .field("ic10pvc", &self.ic10pvc())
-                .field("ic11pvc", &self.ic11pvc())
-                .field("ic12pvc", &self.ic12pvc())
-                .field("ic13pvc", &self.ic13pvc())
-                .field("ic14pvc", &self.ic14pvc())
-                .field("ic15pvc", &self.ic15pvc())
-                .field("ic16pvc", &self.ic16pvc())
-                .field("ic17pvc", &self.ic17pvc())
-                .field("ic18pvc", &self.ic18pvc())
-                .field("ic19pvc", &self.ic19pvc())
-                .field("ic20pvc", &self.ic20pvc())
+                .field("icprivc[0]", &self.icprivc(0usize))
+                .field("icprivc[1]", &self.icprivc(1usize))
+                .field("icprivc[2]", &self.icprivc(2usize))
+                .field("icprivc[3]", &self.icprivc(3usize))
+                .field("icprivc[4]", &self.icprivc(4usize))
+                .field("icprivc[5]", &self.icprivc(5usize))
+                .field("icprivc[6]", &self.icprivc(6usize))
+                .field("icprivc[7]", &self.icprivc(7usize))
+                .field("icprivc[8]", &self.icprivc(8usize))
+                .field("icprivc[9]", &self.icprivc(9usize))
+                .field("icprivc[10]", &self.icprivc(10usize))
+                .field("icprivc[11]", &self.icprivc(11usize))
+                .field("icprivc[12]", &self.icprivc(12usize))
+                .field("icprivc[13]", &self.icprivc(13usize))
+                .field("icprivc[14]", &self.icprivc(14usize))
+                .field("icprivc[15]", &self.icprivc(15usize))
+                .field("icprivc[16]", &self.icprivc(16usize))
+                .field("icprivc[17]", &self.icprivc(17usize))
+                .field("icprivc[18]", &self.icprivc(18usize))
+                .field("icprivc[19]", &self.icprivc(19usize))
                 .finish()
         }
     }
@@ -30440,31 +26965,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgcr2 {{ ic1pvc: {=bool:?}, ic2pvc: {=bool:?}, ic3pvc: {=bool:?}, ic4pvc: {=bool:?}, ic5pvc: {=bool:?}, ic6pvc: {=bool:?}, ic7pvc: {=bool:?}, ic8pvc: {=bool:?}, ic9pvc: {=bool:?}, ic10pvc: {=bool:?}, ic11pvc: {=bool:?}, ic12pvc: {=bool:?}, ic13pvc: {=bool:?}, ic14pvc: {=bool:?}, ic15pvc: {=bool:?}, ic16pvc: {=bool:?}, ic17pvc: {=bool:?}, ic18pvc: {=bool:?}, ic19pvc: {=bool:?}, ic20pvc: {=bool:?} }}",
-                self.ic1pvc(),
-                self.ic2pvc(),
-                self.ic3pvc(),
-                self.ic4pvc(),
-                self.ic5pvc(),
-                self.ic6pvc(),
-                self.ic7pvc(),
-                self.ic8pvc(),
-                self.ic9pvc(),
-                self.ic10pvc(),
-                self.ic11pvc(),
-                self.ic12pvc(),
-                self.ic13pvc(),
-                self.ic14pvc(),
-                self.ic15pvc(),
-                self.ic16pvc(),
-                self.ic17pvc(),
-                self.ic18pvc(),
-                self.ic19pvc(),
-                self.ic20pvc()
+                "Privcfgcr2 {{ icprivc[0]: {=bool:?}, icprivc[1]: {=bool:?}, icprivc[2]: {=bool:?}, icprivc[3]: {=bool:?}, icprivc[4]: {=bool:?}, icprivc[5]: {=bool:?}, icprivc[6]: {=bool:?}, icprivc[7]: {=bool:?}, icprivc[8]: {=bool:?}, icprivc[9]: {=bool:?}, icprivc[10]: {=bool:?}, icprivc[11]: {=bool:?}, icprivc[12]: {=bool:?}, icprivc[13]: {=bool:?}, icprivc[14]: {=bool:?}, icprivc[15]: {=bool:?}, icprivc[16]: {=bool:?}, icprivc[17]: {=bool:?}, icprivc[18]: {=bool:?}, icprivc[19]: {=bool:?} }}",
+                self.icprivc(0usize),
+                self.icprivc(1usize),
+                self.icprivc(2usize),
+                self.icprivc(3usize),
+                self.icprivc(4usize),
+                self.icprivc(5usize),
+                self.icprivc(6usize),
+                self.icprivc(7usize),
+                self.icprivc(8usize),
+                self.icprivc(9usize),
+                self.icprivc(10usize),
+                self.icprivc(11usize),
+                self.icprivc(12usize),
+                self.icprivc(13usize),
+                self.icprivc(14usize),
+                self.icprivc(15usize),
+                self.icprivc(16usize),
+                self.icprivc(17usize),
+                self.icprivc(18usize),
+                self.icprivc(19usize)
             )
         }
     }
-    #[doc = "RCC system privilege configuration register3."]
+    #[doc = "RCC system privilege configuration clear register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgcr3(pub u32);
@@ -30472,85 +26997,85 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the MOD configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn modpvc(&self) -> bool {
+        pub const fn modprivc(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the MOD configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_modpvc(&mut self, val: bool) {
+        pub const fn set_modprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the SYS configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn syspvc(&self) -> bool {
+        pub const fn sysprivc(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the SYS configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_syspvc(&mut self, val: bool) {
+        pub const fn set_sysprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the BUS configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn buspvc(&self) -> bool {
+        pub const fn busprivc(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the BUS configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_buspvc(&mut self, val: bool) {
+        pub const fn set_busprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the PER configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn perpvc(&self) -> bool {
+        pub const fn perprivc(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the PER configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_perpvc(&mut self, val: bool) {
+        pub const fn set_perprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the INT configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn intpvc(&self) -> bool {
+        pub const fn intprivc(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the INT configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_intpvc(&mut self, val: bool) {
+        pub const fn set_intprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the privilege protection of the RST configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rstpvc(&self) -> bool {
+        pub const fn rstprivc(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the RST configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_rstpvc(&mut self, val: bool) {
+        pub const fn set_rstprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the privilege protection of the DFT configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn dftpvc(&self) -> bool {
+        pub const fn dftprivc(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the DFT configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_dftpvc(&mut self, val: bool) {
+        pub const fn set_dftprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
@@ -30564,13 +27089,13 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgcr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgcr3")
-                .field("modpvc", &self.modpvc())
-                .field("syspvc", &self.syspvc())
-                .field("buspvc", &self.buspvc())
-                .field("perpvc", &self.perpvc())
-                .field("intpvc", &self.intpvc())
-                .field("rstpvc", &self.rstpvc())
-                .field("dftpvc", &self.dftpvc())
+                .field("modprivc", &self.modprivc())
+                .field("sysprivc", &self.sysprivc())
+                .field("busprivc", &self.busprivc())
+                .field("perprivc", &self.perprivc())
+                .field("intprivc", &self.intprivc())
+                .field("rstprivc", &self.rstprivc())
+                .field("dftprivc", &self.dftprivc())
                 .finish()
         }
     }
@@ -30579,18 +27104,18 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgcr3 {{ modpvc: {=bool:?}, syspvc: {=bool:?}, buspvc: {=bool:?}, perpvc: {=bool:?}, intpvc: {=bool:?}, rstpvc: {=bool:?}, dftpvc: {=bool:?} }}",
-                self.modpvc(),
-                self.syspvc(),
-                self.buspvc(),
-                self.perpvc(),
-                self.intpvc(),
-                self.rstpvc(),
-                self.dftpvc()
+                "Privcfgcr3 {{ modprivc: {=bool:?}, sysprivc: {=bool:?}, busprivc: {=bool:?}, perprivc: {=bool:?}, intprivc: {=bool:?}, rstprivc: {=bool:?}, dftprivc: {=bool:?} }}",
+                self.modprivc(),
+                self.sysprivc(),
+                self.busprivc(),
+                self.perprivc(),
+                self.intprivc(),
+                self.rstprivc(),
+                self.dftprivc()
             )
         }
     }
-    #[doc = "RCC privilege configuration register4."]
+    #[doc = "RCC bus privilege configuration clear register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgcr4(pub u32);
@@ -30598,169 +27123,169 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the ACLKN configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknpvc(&self) -> bool {
+        pub const fn aclknprivc(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the ACLKN configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_aclknpvc(&mut self, val: bool) {
+        pub const fn set_aclknprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the ACLKNC configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclkncpvc(&self) -> bool {
+        pub const fn aclkncprivc(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the ACLKNC configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_aclkncpvc(&mut self, val: bool) {
+        pub const fn set_aclkncprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the AHBM configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbmpvc(&self) -> bool {
+        pub const fn ahbmprivc(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHBM configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahbmpvc(&mut self, val: bool) {
+        pub const fn set_ahbmprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the AHB1 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb1pvc(&self) -> bool {
+        pub const fn ahb1privc(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB1 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb1pvc(&mut self, val: bool) {
+        pub const fn set_ahb1privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the AHB2 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb2pvc(&self) -> bool {
+        pub const fn ahb2privc(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB2 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb2pvc(&mut self, val: bool) {
+        pub const fn set_ahb2privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the privilege protection of the AHB3 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb3pvc(&self) -> bool {
+        pub const fn ahb3privc(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB3 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb3pvc(&mut self, val: bool) {
+        pub const fn set_ahb3privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the privilege protection of the AHB4 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb4pvc(&self) -> bool {
+        pub const fn ahb4privc(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB4 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb4pvc(&mut self, val: bool) {
+        pub const fn set_ahb4privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the privilege protection of the AHB5 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb5pvc(&self) -> bool {
+        pub const fn ahb5privc(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB5 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb5pvc(&mut self, val: bool) {
+        pub const fn set_ahb5privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the privilege protection of the APB1 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb1pvc(&self) -> bool {
+        pub const fn apb1privc(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB1 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb1pvc(&mut self, val: bool) {
+        pub const fn set_apb1privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the privilege protection of the APB2 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb2pvc(&self) -> bool {
+        pub const fn apb2privc(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB2 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb2pvc(&mut self, val: bool) {
+        pub const fn set_apb2privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Defines the privilege protection of the APB3 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb3pvc(&self) -> bool {
+        pub const fn apb3privc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB3 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb3pvc(&mut self, val: bool) {
+        pub const fn set_apb3privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the privilege protection of the APB4 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb4pvc(&self) -> bool {
+        pub const fn apb4privc(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB4 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb4pvc(&mut self, val: bool) {
+        pub const fn set_apb4privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Defines the privilege protection of the APB5 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb5pvc(&self) -> bool {
+        pub const fn apb5privc(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB5 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb5pvc(&mut self, val: bool) {
+        pub const fn set_apb5privc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "Defines the privilege protection of the NOC configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn nocpvc(&self) -> bool {
+        pub const fn nocprivc(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the NOC configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_nocpvc(&mut self, val: bool) {
+        pub const fn set_nocprivc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
@@ -30774,20 +27299,20 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgcr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgcr4")
-                .field("aclknpvc", &self.aclknpvc())
-                .field("aclkncpvc", &self.aclkncpvc())
-                .field("ahbmpvc", &self.ahbmpvc())
-                .field("ahb1pvc", &self.ahb1pvc())
-                .field("ahb2pvc", &self.ahb2pvc())
-                .field("ahb3pvc", &self.ahb3pvc())
-                .field("ahb4pvc", &self.ahb4pvc())
-                .field("ahb5pvc", &self.ahb5pvc())
-                .field("apb1pvc", &self.apb1pvc())
-                .field("apb2pvc", &self.apb2pvc())
-                .field("apb3pvc", &self.apb3pvc())
-                .field("apb4pvc", &self.apb4pvc())
-                .field("apb5pvc", &self.apb5pvc())
-                .field("nocpvc", &self.nocpvc())
+                .field("aclknprivc", &self.aclknprivc())
+                .field("aclkncprivc", &self.aclkncprivc())
+                .field("ahbmprivc", &self.ahbmprivc())
+                .field("ahb1privc", &self.ahb1privc())
+                .field("ahb2privc", &self.ahb2privc())
+                .field("ahb3privc", &self.ahb3privc())
+                .field("ahb4privc", &self.ahb4privc())
+                .field("ahb5privc", &self.ahb5privc())
+                .field("apb1privc", &self.apb1privc())
+                .field("apb2privc", &self.apb2privc())
+                .field("apb3privc", &self.apb3privc())
+                .field("apb4privc", &self.apb4privc())
+                .field("apb5privc", &self.apb5privc())
+                .field("nocprivc", &self.nocprivc())
                 .finish()
         }
     }
@@ -30796,25 +27321,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgcr4 {{ aclknpvc: {=bool:?}, aclkncpvc: {=bool:?}, ahbmpvc: {=bool:?}, ahb1pvc: {=bool:?}, ahb2pvc: {=bool:?}, ahb3pvc: {=bool:?}, ahb4pvc: {=bool:?}, ahb5pvc: {=bool:?}, apb1pvc: {=bool:?}, apb2pvc: {=bool:?}, apb3pvc: {=bool:?}, apb4pvc: {=bool:?}, apb5pvc: {=bool:?}, nocpvc: {=bool:?} }}",
-                self.aclknpvc(),
-                self.aclkncpvc(),
-                self.ahbmpvc(),
-                self.ahb1pvc(),
-                self.ahb2pvc(),
-                self.ahb3pvc(),
-                self.ahb4pvc(),
-                self.ahb5pvc(),
-                self.apb1pvc(),
-                self.apb2pvc(),
-                self.apb3pvc(),
-                self.apb4pvc(),
-                self.apb5pvc(),
-                self.nocpvc()
+                "Privcfgcr4 {{ aclknprivc: {=bool:?}, aclkncprivc: {=bool:?}, ahbmprivc: {=bool:?}, ahb1privc: {=bool:?}, ahb2privc: {=bool:?}, ahb3privc: {=bool:?}, ahb4privc: {=bool:?}, ahb5privc: {=bool:?}, apb1privc: {=bool:?}, apb2privc: {=bool:?}, apb3privc: {=bool:?}, apb4privc: {=bool:?}, apb5privc: {=bool:?}, nocprivc: {=bool:?} }}",
+                self.aclknprivc(),
+                self.aclkncprivc(),
+                self.ahbmprivc(),
+                self.ahb1privc(),
+                self.ahb2privc(),
+                self.ahb3privc(),
+                self.ahb4privc(),
+                self.ahb5privc(),
+                self.apb1privc(),
+                self.apb2privc(),
+                self.apb3privc(),
+                self.apb4privc(),
+                self.apb5privc(),
+                self.nocprivc()
             )
         }
     }
-    #[doc = "RCC oscillator privilege configuration register0."]
+    #[doc = "RCC oscillator privilege configuration register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr0(pub u32);
@@ -30822,62 +27347,62 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the LSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsipv(&self) -> super::vals::Lsipv {
+        pub const fn lsipriv(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Lsipv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the LSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsipv(&mut self, val: super::vals::Lsipv) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_lsipriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the LSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsepv(&self) -> super::vals::Lsepv {
+        pub const fn lsepriv(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lsepv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the LSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsepv(&mut self, val: super::vals::Lsepv) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lsepriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the MSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn msipv(&self) -> super::vals::Msipv {
+        pub const fn msipriv(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msipv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the MSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_msipv(&mut self, val: super::vals::Msipv) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msipriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the HSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsipv(&self) -> super::vals::Hsipv {
+        pub const fn hsipriv(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsipv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the HSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsipv(&mut self, val: super::vals::Hsipv) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsipriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the HSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsepv(&self) -> super::vals::Hsepv {
+        pub const fn hsepriv(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hsepv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the HSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsepv(&mut self, val: super::vals::Hsepv) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hsepriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
     impl Default for Privcfgr0 {
@@ -30890,11 +27415,11 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgr0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgr0")
-                .field("lsipv", &self.lsipv())
-                .field("lsepv", &self.lsepv())
-                .field("msipv", &self.msipv())
-                .field("hsipv", &self.hsipv())
-                .field("hsepv", &self.hsepv())
+                .field("lsipriv", &self.lsipriv())
+                .field("lsepriv", &self.lsepriv())
+                .field("msipriv", &self.msipriv())
+                .field("hsipriv", &self.hsipriv())
+                .field("hsepriv", &self.hsepriv())
                 .finish()
         }
     }
@@ -30903,35 +27428,35 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgr0 {{ lsipv: {:?}, lsepv: {:?}, msipv: {:?}, hsipv: {:?}, hsepv: {:?} }}",
-                self.lsipv(),
-                self.lsepv(),
-                self.msipv(),
-                self.hsipv(),
-                self.hsepv()
+                "Privcfgr0 {{ lsipriv: {=bool:?}, lsepriv: {=bool:?}, msipriv: {=bool:?}, hsipriv: {=bool:?}, hsepriv: {=bool:?} }}",
+                self.lsipriv(),
+                self.lsepriv(),
+                self.msipriv(),
+                self.hsipriv(),
+                self.hsepriv()
             )
         }
     }
-    #[doc = "RCC PLL privilege configuration register1."]
+    #[doc = "RCC PLL privilege configuration register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr1(pub u32);
     impl Privcfgr1 {
-        #[doc = "Defines the privilege protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the privilege protection of the PLLx PLL configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllpv(&self, n: usize) -> super::vals::Pllpv {
+        pub const fn pllpriv(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Pllpv::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Defines the privilege protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the privilege protection of the PLLx PLL configuration bits."]
         #[inline(always)]
-        pub const fn set_pllpv(&mut self, n: usize, val: super::vals::Pllpv) {
+        pub const fn set_pllpriv(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Privcfgr1 {
@@ -30944,10 +27469,10 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgr1")
-                .field("pllpv[0]", &self.pllpv(0usize))
-                .field("pllpv[1]", &self.pllpv(1usize))
-                .field("pllpv[2]", &self.pllpv(2usize))
-                .field("pllpv[3]", &self.pllpv(3usize))
+                .field("pllpriv[0]", &self.pllpriv(0usize))
+                .field("pllpriv[1]", &self.pllpriv(1usize))
+                .field("pllpriv[2]", &self.pllpriv(2usize))
+                .field("pllpriv[3]", &self.pllpriv(3usize))
                 .finish()
         }
     }
@@ -30956,258 +27481,34 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgr1 {{ pllpv[0]: {:?}, pllpv[1]: {:?}, pllpv[2]: {:?}, pllpv[3]: {:?} }}",
-                self.pllpv(0usize),
-                self.pllpv(1usize),
-                self.pllpv(2usize),
-                self.pllpv(3usize)
+                "Privcfgr1 {{ pllpriv[0]: {=bool:?}, pllpriv[1]: {=bool:?}, pllpriv[2]: {=bool:?}, pllpriv[3]: {=bool:?} }}",
+                self.pllpriv(0usize),
+                self.pllpriv(1usize),
+                self.pllpriv(2usize),
+                self.pllpriv(3usize)
             )
         }
     }
-    #[doc = "RCC divider privilege configuration register2."]
+    #[doc = "RCC divider privilege configuration register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr2(pub u32);
     impl Privcfgr2 {
-        #[doc = "Defines the privilege protection of the IC1 divider configuration bits."]
+        #[doc = "ICx divider privilege protection."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
+        pub const fn icpriv(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Defines the privilege protection of the IC1 divider configuration bits."]
+        #[doc = "ICx divider privilege protection."]
         #[inline(always)]
-        pub const fn set_ic1pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the privilege protection of the IC2 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC2 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic2pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the privilege protection of the IC3 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC3 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic3pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the privilege protection of the IC4 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC4 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic4pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the privilege protection of the IC5 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC5 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic5pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the privilege protection of the IC6 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC6 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic6pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the privilege protection of the IC7 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC7 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic7pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the privilege protection of the IC8 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC8 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic8pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the privilege protection of the IC9 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC9 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic9pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the privilege protection of the IC10 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC10 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic10pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the privilege protection of the IC11 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC11 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic11pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the privilege protection of the IC12 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC12 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic12pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the privilege protection of the IC13 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC13 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic13pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the privilege protection of the IC14 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC14 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic14pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the privilege protection of the IC15 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC15 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic15pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the privilege protection of the IC16 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 15usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC16 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic16pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the privilege protection of the IC17 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC17 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic17pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the privilege protection of the IC18 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC18 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic18pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the privilege protection of the IC19 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC19 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic19pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the privilege protection of the IC20 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20pv(&self) -> super::vals::Icpv {
-            let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Icpv::from_bits(val as u8)
-        }
-        #[doc = "Defines the privilege protection of the IC20 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic20pv(&mut self, val: super::vals::Icpv) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_icpriv(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Privcfgr2 {
@@ -31220,26 +27521,26 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgr2")
-                .field("ic1pv", &self.ic1pv())
-                .field("ic2pv", &self.ic2pv())
-                .field("ic3pv", &self.ic3pv())
-                .field("ic4pv", &self.ic4pv())
-                .field("ic5pv", &self.ic5pv())
-                .field("ic6pv", &self.ic6pv())
-                .field("ic7pv", &self.ic7pv())
-                .field("ic8pv", &self.ic8pv())
-                .field("ic9pv", &self.ic9pv())
-                .field("ic10pv", &self.ic10pv())
-                .field("ic11pv", &self.ic11pv())
-                .field("ic12pv", &self.ic12pv())
-                .field("ic13pv", &self.ic13pv())
-                .field("ic14pv", &self.ic14pv())
-                .field("ic15pv", &self.ic15pv())
-                .field("ic16pv", &self.ic16pv())
-                .field("ic17pv", &self.ic17pv())
-                .field("ic18pv", &self.ic18pv())
-                .field("ic19pv", &self.ic19pv())
-                .field("ic20pv", &self.ic20pv())
+                .field("icpriv[0]", &self.icpriv(0usize))
+                .field("icpriv[1]", &self.icpriv(1usize))
+                .field("icpriv[2]", &self.icpriv(2usize))
+                .field("icpriv[3]", &self.icpriv(3usize))
+                .field("icpriv[4]", &self.icpriv(4usize))
+                .field("icpriv[5]", &self.icpriv(5usize))
+                .field("icpriv[6]", &self.icpriv(6usize))
+                .field("icpriv[7]", &self.icpriv(7usize))
+                .field("icpriv[8]", &self.icpriv(8usize))
+                .field("icpriv[9]", &self.icpriv(9usize))
+                .field("icpriv[10]", &self.icpriv(10usize))
+                .field("icpriv[11]", &self.icpriv(11usize))
+                .field("icpriv[12]", &self.icpriv(12usize))
+                .field("icpriv[13]", &self.icpriv(13usize))
+                .field("icpriv[14]", &self.icpriv(14usize))
+                .field("icpriv[15]", &self.icpriv(15usize))
+                .field("icpriv[16]", &self.icpriv(16usize))
+                .field("icpriv[17]", &self.icpriv(17usize))
+                .field("icpriv[18]", &self.icpriv(18usize))
+                .field("icpriv[19]", &self.icpriv(19usize))
                 .finish()
         }
     }
@@ -31248,31 +27549,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgr2 {{ ic1pv: {:?}, ic2pv: {:?}, ic3pv: {:?}, ic4pv: {:?}, ic5pv: {:?}, ic6pv: {:?}, ic7pv: {:?}, ic8pv: {:?}, ic9pv: {:?}, ic10pv: {:?}, ic11pv: {:?}, ic12pv: {:?}, ic13pv: {:?}, ic14pv: {:?}, ic15pv: {:?}, ic16pv: {:?}, ic17pv: {:?}, ic18pv: {:?}, ic19pv: {:?}, ic20pv: {:?} }}",
-                self.ic1pv(),
-                self.ic2pv(),
-                self.ic3pv(),
-                self.ic4pv(),
-                self.ic5pv(),
-                self.ic6pv(),
-                self.ic7pv(),
-                self.ic8pv(),
-                self.ic9pv(),
-                self.ic10pv(),
-                self.ic11pv(),
-                self.ic12pv(),
-                self.ic13pv(),
-                self.ic14pv(),
-                self.ic15pv(),
-                self.ic16pv(),
-                self.ic17pv(),
-                self.ic18pv(),
-                self.ic19pv(),
-                self.ic20pv()
+                "Privcfgr2 {{ icpriv[0]: {=bool:?}, icpriv[1]: {=bool:?}, icpriv[2]: {=bool:?}, icpriv[3]: {=bool:?}, icpriv[4]: {=bool:?}, icpriv[5]: {=bool:?}, icpriv[6]: {=bool:?}, icpriv[7]: {=bool:?}, icpriv[8]: {=bool:?}, icpriv[9]: {=bool:?}, icpriv[10]: {=bool:?}, icpriv[11]: {=bool:?}, icpriv[12]: {=bool:?}, icpriv[13]: {=bool:?}, icpriv[14]: {=bool:?}, icpriv[15]: {=bool:?}, icpriv[16]: {=bool:?}, icpriv[17]: {=bool:?}, icpriv[18]: {=bool:?}, icpriv[19]: {=bool:?} }}",
+                self.icpriv(0usize),
+                self.icpriv(1usize),
+                self.icpriv(2usize),
+                self.icpriv(3usize),
+                self.icpriv(4usize),
+                self.icpriv(5usize),
+                self.icpriv(6usize),
+                self.icpriv(7usize),
+                self.icpriv(8usize),
+                self.icpriv(9usize),
+                self.icpriv(10usize),
+                self.icpriv(11usize),
+                self.icpriv(12usize),
+                self.icpriv(13usize),
+                self.icpriv(14usize),
+                self.icpriv(15usize),
+                self.icpriv(16usize),
+                self.icpriv(17usize),
+                self.icpriv(18usize),
+                self.icpriv(19usize)
             )
         }
     }
-    #[doc = "RCC system privilege configuration register3."]
+    #[doc = "RCC system privilege configuration register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr3(pub u32);
@@ -31280,86 +27581,86 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the MOD system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn modpv(&self) -> super::vals::Modpv {
+        pub const fn modpriv(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Modpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the MOD system configuration bits."]
         #[inline(always)]
-        pub const fn set_modpv(&mut self, val: super::vals::Modpv) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_modpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the SYS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn syspv(&self) -> super::vals::Syspv {
+        pub const fn syspriv(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Syspv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the SYS system configuration bits."]
         #[inline(always)]
-        pub const fn set_syspv(&mut self, val: super::vals::Syspv) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_syspriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the BUS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn buspv(&self) -> super::vals::Buspv {
+        pub const fn buspriv(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Buspv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the BUS system configuration bits."]
         #[inline(always)]
-        pub const fn set_buspv(&mut self, val: super::vals::Buspv) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_buspriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the PER system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn perpv(&self) -> super::vals::Perpv {
+        pub const fn perpriv(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Perpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the PER system configuration bits."]
         #[inline(always)]
-        pub const fn set_perpv(&mut self, val: super::vals::Perpv) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_perpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the INT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn intpv(&self) -> super::vals::Intpv {
+        pub const fn intpriv(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Intpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the INT system configuration bits."]
         #[inline(always)]
-        pub const fn set_intpv(&mut self, val: super::vals::Intpv) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_intpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the privilege protection of the RST system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn rstpv(&self) -> super::vals::Rstpv {
+        pub const fn rstpriv(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Rstpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the RST system configuration bits."]
         #[inline(always)]
-        pub const fn set_rstpv(&mut self, val: super::vals::Rstpv) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_rstpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the privilege protection of the DFT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn dftpv(&self) -> super::vals::Dftpv {
+        pub const fn dftpriv(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Dftpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the DFT system configuration bits."]
         #[inline(always)]
-        pub const fn set_dftpv(&mut self, val: super::vals::Dftpv) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_dftpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Privcfgr3 {
@@ -31372,13 +27673,13 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgr3")
-                .field("modpv", &self.modpv())
-                .field("syspv", &self.syspv())
-                .field("buspv", &self.buspv())
-                .field("perpv", &self.perpv())
-                .field("intpv", &self.intpv())
-                .field("rstpv", &self.rstpv())
-                .field("dftpv", &self.dftpv())
+                .field("modpriv", &self.modpriv())
+                .field("syspriv", &self.syspriv())
+                .field("buspriv", &self.buspriv())
+                .field("perpriv", &self.perpriv())
+                .field("intpriv", &self.intpriv())
+                .field("rstpriv", &self.rstpriv())
+                .field("dftpriv", &self.dftpriv())
                 .finish()
         }
     }
@@ -31387,18 +27688,18 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgr3 {{ modpv: {:?}, syspv: {:?}, buspv: {:?}, perpv: {:?}, intpv: {:?}, rstpv: {:?}, dftpv: {:?} }}",
-                self.modpv(),
-                self.syspv(),
-                self.buspv(),
-                self.perpv(),
-                self.intpv(),
-                self.rstpv(),
-                self.dftpv()
+                "Privcfgr3 {{ modpriv: {=bool:?}, syspriv: {=bool:?}, buspriv: {=bool:?}, perpriv: {=bool:?}, intpriv: {=bool:?}, rstpriv: {=bool:?}, dftpriv: {=bool:?} }}",
+                self.modpriv(),
+                self.syspriv(),
+                self.buspriv(),
+                self.perpriv(),
+                self.intpriv(),
+                self.rstpriv(),
+                self.dftpriv()
             )
         }
     }
-    #[doc = "RCC bus privilege configuration register4."]
+    #[doc = "RCC bus privilege configuration register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr4(pub u32);
@@ -31406,170 +27707,170 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the ACLKN bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknpv(&self) -> super::vals::Aclknpv {
+        pub const fn aclknpriv(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Aclknpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the ACLKN bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclknpv(&mut self, val: super::vals::Aclknpv) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_aclknpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the ACLKNC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclkncpv(&self) -> super::vals::Aclkncpv {
+        pub const fn aclkncpriv(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Aclkncpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the ACLKNC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclkncpv(&mut self, val: super::vals::Aclkncpv) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_aclkncpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the AHBM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbmpv(&self) -> super::vals::Ahbmpv {
+        pub const fn ahbmpriv(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Ahbmpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the AHBM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahbmpv(&mut self, val: super::vals::Ahbmpv) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_ahbmpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the AHB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb1pv(&self) -> super::vals::Ahbpv {
+        pub const fn ahb1priv(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Ahbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the AHB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb1pv(&mut self, val: super::vals::Ahbpv) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_ahb1priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the AHB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb2pv(&self) -> super::vals::Ahbpv {
+        pub const fn ahb2priv(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Ahbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the AHB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb2pv(&mut self, val: super::vals::Ahbpv) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_ahb2priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the privilege protection of the AHB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb3pv(&self) -> super::vals::Ahbpv {
+        pub const fn ahb3priv(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Ahbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the AHB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb3pv(&mut self, val: super::vals::Ahbpv) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_ahb3priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the privilege protection of the AHB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb4pv(&self) -> super::vals::Ahbpv {
+        pub const fn ahb4priv(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Ahbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the AHB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb4pv(&mut self, val: super::vals::Ahbpv) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_ahb4priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the privilege protection of the AHB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb5pv(&self) -> super::vals::Ahbpv {
+        pub const fn ahb5priv(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Ahbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the AHB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb5pv(&mut self, val: super::vals::Ahbpv) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_ahb5priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the privilege protection of the APB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb1pv(&self) -> super::vals::Apbpv {
+        pub const fn apb1priv(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Apbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the APB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb1pv(&mut self, val: super::vals::Apbpv) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_apb1priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the privilege protection of the APB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb2pv(&self) -> super::vals::Apbpv {
+        pub const fn apb2priv(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Apbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the APB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb2pv(&mut self, val: super::vals::Apbpv) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_apb2priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Defines the privilege protection of the APB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb3pv(&self) -> super::vals::Apbpv {
+        pub const fn apb3priv(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Apbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the APB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb3pv(&mut self, val: super::vals::Apbpv) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_apb3priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the privilege protection of the APB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb4pv(&self) -> super::vals::Apbpv {
+        pub const fn apb4priv(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Apbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the APB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb4pv(&mut self, val: super::vals::Apbpv) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        pub const fn set_apb4priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Defines the privilege protection of the APB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb5pv(&self) -> super::vals::Apbpv {
+        pub const fn apb5priv(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Apbpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the APB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb5pv(&mut self, val: super::vals::Apbpv) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
+        pub const fn set_apb5priv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "Defines the privilege protection of the NOC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn nocpv(&self) -> super::vals::Nocpv {
+        pub const fn nocpriv(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Nocpv::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the privilege protection of the NOC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_nocpv(&mut self, val: super::vals::Nocpv) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
+        pub const fn set_nocpriv(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
     impl Default for Privcfgr4 {
@@ -31582,20 +27883,20 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgr4")
-                .field("aclknpv", &self.aclknpv())
-                .field("aclkncpv", &self.aclkncpv())
-                .field("ahbmpv", &self.ahbmpv())
-                .field("ahb1pv", &self.ahb1pv())
-                .field("ahb2pv", &self.ahb2pv())
-                .field("ahb3pv", &self.ahb3pv())
-                .field("ahb4pv", &self.ahb4pv())
-                .field("ahb5pv", &self.ahb5pv())
-                .field("apb1pv", &self.apb1pv())
-                .field("apb2pv", &self.apb2pv())
-                .field("apb3pv", &self.apb3pv())
-                .field("apb4pv", &self.apb4pv())
-                .field("apb5pv", &self.apb5pv())
-                .field("nocpv", &self.nocpv())
+                .field("aclknpriv", &self.aclknpriv())
+                .field("aclkncpriv", &self.aclkncpriv())
+                .field("ahbmpriv", &self.ahbmpriv())
+                .field("ahb1priv", &self.ahb1priv())
+                .field("ahb2priv", &self.ahb2priv())
+                .field("ahb3priv", &self.ahb3priv())
+                .field("ahb4priv", &self.ahb4priv())
+                .field("ahb5priv", &self.ahb5priv())
+                .field("apb1priv", &self.apb1priv())
+                .field("apb2priv", &self.apb2priv())
+                .field("apb3priv", &self.apb3priv())
+                .field("apb4priv", &self.apb4priv())
+                .field("apb5priv", &self.apb5priv())
+                .field("nocpriv", &self.nocpriv())
                 .finish()
         }
     }
@@ -31604,25 +27905,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgr4 {{ aclknpv: {:?}, aclkncpv: {:?}, ahbmpv: {:?}, ahb1pv: {:?}, ahb2pv: {:?}, ahb3pv: {:?}, ahb4pv: {:?}, ahb5pv: {:?}, apb1pv: {:?}, apb2pv: {:?}, apb3pv: {:?}, apb4pv: {:?}, apb5pv: {:?}, nocpv: {:?} }}",
-                self.aclknpv(),
-                self.aclkncpv(),
-                self.ahbmpv(),
-                self.ahb1pv(),
-                self.ahb2pv(),
-                self.ahb3pv(),
-                self.ahb4pv(),
-                self.ahb5pv(),
-                self.apb1pv(),
-                self.apb2pv(),
-                self.apb3pv(),
-                self.apb4pv(),
-                self.apb5pv(),
-                self.nocpv()
+                "Privcfgr4 {{ aclknpriv: {=bool:?}, aclkncpriv: {=bool:?}, ahbmpriv: {=bool:?}, ahb1priv: {=bool:?}, ahb2priv: {=bool:?}, ahb3priv: {=bool:?}, ahb4priv: {=bool:?}, ahb5priv: {=bool:?}, apb1priv: {=bool:?}, apb2priv: {=bool:?}, apb3priv: {=bool:?}, apb4priv: {=bool:?}, apb5priv: {=bool:?}, nocpriv: {=bool:?} }}",
+                self.aclknpriv(),
+                self.aclkncpriv(),
+                self.ahbmpriv(),
+                self.ahb1priv(),
+                self.ahb2priv(),
+                self.ahb3priv(),
+                self.ahb4priv(),
+                self.ahb5priv(),
+                self.apb1priv(),
+                self.apb2priv(),
+                self.apb3priv(),
+                self.apb4priv(),
+                self.apb5priv(),
+                self.nocpriv()
             )
         }
     }
-    #[doc = "RCC oscillator privilege configuration register0."]
+    #[doc = "RCC oscillator privilege configuration set register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgsr0(pub u32);
@@ -31630,61 +27931,61 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the LSI configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsipvs(&self) -> bool {
+        pub const fn lsiprivs(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the LSI configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_lsipvs(&mut self, val: bool) {
+        pub const fn set_lsiprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the LSE configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsepvs(&self) -> bool {
+        pub const fn lseprivs(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the LSE configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_lsepvs(&mut self, val: bool) {
+        pub const fn set_lseprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the MSI configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn msipvs(&self) -> bool {
+        pub const fn msiprivs(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the MSI configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_msipvs(&mut self, val: bool) {
+        pub const fn set_msiprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the HSI configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsipvs(&self) -> bool {
+        pub const fn hsiprivs(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the HSI configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_hsipvs(&mut self, val: bool) {
+        pub const fn set_hsiprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the HSE configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsepvs(&self) -> bool {
+        pub const fn hseprivs(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the HSE configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_hsepvs(&mut self, val: bool) {
+        pub const fn set_hseprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
@@ -31698,11 +27999,11 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgsr0 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgsr0")
-                .field("lsipvs", &self.lsipvs())
-                .field("lsepvs", &self.lsepvs())
-                .field("msipvs", &self.msipvs())
-                .field("hsipvs", &self.hsipvs())
-                .field("hsepvs", &self.hsepvs())
+                .field("lsiprivs", &self.lsiprivs())
+                .field("lseprivs", &self.lseprivs())
+                .field("msiprivs", &self.msiprivs())
+                .field("hsiprivs", &self.hsiprivs())
+                .field("hseprivs", &self.hseprivs())
                 .finish()
         }
     }
@@ -31711,32 +28012,32 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgsr0 {{ lsipvs: {=bool:?}, lsepvs: {=bool:?}, msipvs: {=bool:?}, hsipvs: {=bool:?}, hsepvs: {=bool:?} }}",
-                self.lsipvs(),
-                self.lsepvs(),
-                self.msipvs(),
-                self.hsipvs(),
-                self.hsepvs()
+                "Privcfgsr0 {{ lsiprivs: {=bool:?}, lseprivs: {=bool:?}, msiprivs: {=bool:?}, hsiprivs: {=bool:?}, hseprivs: {=bool:?} }}",
+                self.lsiprivs(),
+                self.lseprivs(),
+                self.msiprivs(),
+                self.hsiprivs(),
+                self.hseprivs()
             )
         }
     }
-    #[doc = "RCC PLL privilege configuration register1."]
+    #[doc = "RCC PLL privilege configuration set register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgsr1(pub u32);
     impl Privcfgsr1 {
-        #[doc = "Defines the privilege protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the privilege protection of the PLLx configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllpvs(&self, n: usize) -> bool {
+        pub const fn pllprivs(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the privilege protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the privilege protection of the PLLx configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_pllpvs(&mut self, n: usize, val: bool) {
+        pub const fn set_pllprivs(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -31752,10 +28053,10 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgsr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgsr1")
-                .field("pllpvs[0]", &self.pllpvs(0usize))
-                .field("pllpvs[1]", &self.pllpvs(1usize))
-                .field("pllpvs[2]", &self.pllpvs(2usize))
-                .field("pllpvs[3]", &self.pllpvs(3usize))
+                .field("pllprivs[0]", &self.pllprivs(0usize))
+                .field("pllprivs[1]", &self.pllprivs(1usize))
+                .field("pllprivs[2]", &self.pllprivs(2usize))
+                .field("pllprivs[3]", &self.pllprivs(3usize))
                 .finish()
         }
     }
@@ -31764,258 +28065,34 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgsr1 {{ pllpvs[0]: {=bool:?}, pllpvs[1]: {=bool:?}, pllpvs[2]: {=bool:?}, pllpvs[3]: {=bool:?} }}",
-                self.pllpvs(0usize),
-                self.pllpvs(1usize),
-                self.pllpvs(2usize),
-                self.pllpvs(3usize)
+                "Privcfgsr1 {{ pllprivs[0]: {=bool:?}, pllprivs[1]: {=bool:?}, pllprivs[2]: {=bool:?}, pllprivs[3]: {=bool:?} }}",
+                self.pllprivs(0usize),
+                self.pllprivs(1usize),
+                self.pllprivs(2usize),
+                self.pllprivs(3usize)
             )
         }
     }
-    #[doc = "RCC divider privilege configuration register2."]
+    #[doc = "RCC divider privilege configuration set register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgsr2(pub u32);
     impl Privcfgsr2 {
-        #[doc = "Defines the privilege protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider privilege protection set."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1pvs(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icprivs(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the privilege protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider privilege protection set."]
         #[inline(always)]
-        pub const fn set_ic1pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the privilege protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2pvs(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic2pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the privilege protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3pvs(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic3pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the privilege protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4pvs(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic4pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the privilege protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5pvs(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic5pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the privilege protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6pvs(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic6pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the privilege protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7pvs(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic7pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the privilege protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8pvs(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic8pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the privilege protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9pvs(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic9pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the privilege protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10pvs(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic10pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the privilege protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11pvs(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic11pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the privilege protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12pvs(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic12pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the privilege protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13pvs(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic13pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the privilege protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14pvs(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic14pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the privilege protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15pvs(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic15pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the privilege protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16pvs(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic16pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the privilege protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17pvs(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic17pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the privilege protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18pvs(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic18pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the privilege protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19pvs(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic19pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the privilege protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20pvs(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the privilege protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic20pvs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icprivs(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Privcfgsr2 {
@@ -32028,26 +28105,26 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgsr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgsr2")
-                .field("ic1pvs", &self.ic1pvs())
-                .field("ic2pvs", &self.ic2pvs())
-                .field("ic3pvs", &self.ic3pvs())
-                .field("ic4pvs", &self.ic4pvs())
-                .field("ic5pvs", &self.ic5pvs())
-                .field("ic6pvs", &self.ic6pvs())
-                .field("ic7pvs", &self.ic7pvs())
-                .field("ic8pvs", &self.ic8pvs())
-                .field("ic9pvs", &self.ic9pvs())
-                .field("ic10pvs", &self.ic10pvs())
-                .field("ic11pvs", &self.ic11pvs())
-                .field("ic12pvs", &self.ic12pvs())
-                .field("ic13pvs", &self.ic13pvs())
-                .field("ic14pvs", &self.ic14pvs())
-                .field("ic15pvs", &self.ic15pvs())
-                .field("ic16pvs", &self.ic16pvs())
-                .field("ic17pvs", &self.ic17pvs())
-                .field("ic18pvs", &self.ic18pvs())
-                .field("ic19pvs", &self.ic19pvs())
-                .field("ic20pvs", &self.ic20pvs())
+                .field("icprivs[0]", &self.icprivs(0usize))
+                .field("icprivs[1]", &self.icprivs(1usize))
+                .field("icprivs[2]", &self.icprivs(2usize))
+                .field("icprivs[3]", &self.icprivs(3usize))
+                .field("icprivs[4]", &self.icprivs(4usize))
+                .field("icprivs[5]", &self.icprivs(5usize))
+                .field("icprivs[6]", &self.icprivs(6usize))
+                .field("icprivs[7]", &self.icprivs(7usize))
+                .field("icprivs[8]", &self.icprivs(8usize))
+                .field("icprivs[9]", &self.icprivs(9usize))
+                .field("icprivs[10]", &self.icprivs(10usize))
+                .field("icprivs[11]", &self.icprivs(11usize))
+                .field("icprivs[12]", &self.icprivs(12usize))
+                .field("icprivs[13]", &self.icprivs(13usize))
+                .field("icprivs[14]", &self.icprivs(14usize))
+                .field("icprivs[15]", &self.icprivs(15usize))
+                .field("icprivs[16]", &self.icprivs(16usize))
+                .field("icprivs[17]", &self.icprivs(17usize))
+                .field("icprivs[18]", &self.icprivs(18usize))
+                .field("icprivs[19]", &self.icprivs(19usize))
                 .finish()
         }
     }
@@ -32056,31 +28133,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgsr2 {{ ic1pvs: {=bool:?}, ic2pvs: {=bool:?}, ic3pvs: {=bool:?}, ic4pvs: {=bool:?}, ic5pvs: {=bool:?}, ic6pvs: {=bool:?}, ic7pvs: {=bool:?}, ic8pvs: {=bool:?}, ic9pvs: {=bool:?}, ic10pvs: {=bool:?}, ic11pvs: {=bool:?}, ic12pvs: {=bool:?}, ic13pvs: {=bool:?}, ic14pvs: {=bool:?}, ic15pvs: {=bool:?}, ic16pvs: {=bool:?}, ic17pvs: {=bool:?}, ic18pvs: {=bool:?}, ic19pvs: {=bool:?}, ic20pvs: {=bool:?} }}",
-                self.ic1pvs(),
-                self.ic2pvs(),
-                self.ic3pvs(),
-                self.ic4pvs(),
-                self.ic5pvs(),
-                self.ic6pvs(),
-                self.ic7pvs(),
-                self.ic8pvs(),
-                self.ic9pvs(),
-                self.ic10pvs(),
-                self.ic11pvs(),
-                self.ic12pvs(),
-                self.ic13pvs(),
-                self.ic14pvs(),
-                self.ic15pvs(),
-                self.ic16pvs(),
-                self.ic17pvs(),
-                self.ic18pvs(),
-                self.ic19pvs(),
-                self.ic20pvs()
+                "Privcfgsr2 {{ icprivs[0]: {=bool:?}, icprivs[1]: {=bool:?}, icprivs[2]: {=bool:?}, icprivs[3]: {=bool:?}, icprivs[4]: {=bool:?}, icprivs[5]: {=bool:?}, icprivs[6]: {=bool:?}, icprivs[7]: {=bool:?}, icprivs[8]: {=bool:?}, icprivs[9]: {=bool:?}, icprivs[10]: {=bool:?}, icprivs[11]: {=bool:?}, icprivs[12]: {=bool:?}, icprivs[13]: {=bool:?}, icprivs[14]: {=bool:?}, icprivs[15]: {=bool:?}, icprivs[16]: {=bool:?}, icprivs[17]: {=bool:?}, icprivs[18]: {=bool:?}, icprivs[19]: {=bool:?} }}",
+                self.icprivs(0usize),
+                self.icprivs(1usize),
+                self.icprivs(2usize),
+                self.icprivs(3usize),
+                self.icprivs(4usize),
+                self.icprivs(5usize),
+                self.icprivs(6usize),
+                self.icprivs(7usize),
+                self.icprivs(8usize),
+                self.icprivs(9usize),
+                self.icprivs(10usize),
+                self.icprivs(11usize),
+                self.icprivs(12usize),
+                self.icprivs(13usize),
+                self.icprivs(14usize),
+                self.icprivs(15usize),
+                self.icprivs(16usize),
+                self.icprivs(17usize),
+                self.icprivs(18usize),
+                self.icprivs(19usize)
             )
         }
     }
-    #[doc = "RCC system privilege configuration register3."]
+    #[doc = "RCC system privilege configuration set register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgsr3(pub u32);
@@ -32088,85 +28165,85 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the MOD configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn modpvs(&self) -> bool {
+        pub const fn modprivs(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the MOD configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_modpvs(&mut self, val: bool) {
+        pub const fn set_modprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the SYS configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn syspvs(&self) -> bool {
+        pub const fn sysprivs(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the SYS configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_syspvs(&mut self, val: bool) {
+        pub const fn set_sysprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the BUS configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn buspvs(&self) -> bool {
+        pub const fn busprivs(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the BUS configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_buspvs(&mut self, val: bool) {
+        pub const fn set_busprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the PER configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn perpvs(&self) -> bool {
+        pub const fn perprivs(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the PER configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_perpvs(&mut self, val: bool) {
+        pub const fn set_perprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the INT configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn intpvs(&self) -> bool {
+        pub const fn intprivs(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the INT configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_intpvs(&mut self, val: bool) {
+        pub const fn set_intprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the privilege protection of the RST configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn rstpvs(&self) -> bool {
+        pub const fn rstprivs(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the RST configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_rstpvs(&mut self, val: bool) {
+        pub const fn set_rstprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the privilege protection of the DFT configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn dftpvs(&self) -> bool {
+        pub const fn dftprivs(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the DFT configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_dftpvs(&mut self, val: bool) {
+        pub const fn set_dftprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
@@ -32180,13 +28257,13 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgsr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgsr3")
-                .field("modpvs", &self.modpvs())
-                .field("syspvs", &self.syspvs())
-                .field("buspvs", &self.buspvs())
-                .field("perpvs", &self.perpvs())
-                .field("intpvs", &self.intpvs())
-                .field("rstpvs", &self.rstpvs())
-                .field("dftpvs", &self.dftpvs())
+                .field("modprivs", &self.modprivs())
+                .field("sysprivs", &self.sysprivs())
+                .field("busprivs", &self.busprivs())
+                .field("perprivs", &self.perprivs())
+                .field("intprivs", &self.intprivs())
+                .field("rstprivs", &self.rstprivs())
+                .field("dftprivs", &self.dftprivs())
                 .finish()
         }
     }
@@ -32195,18 +28272,18 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgsr3 {{ modpvs: {=bool:?}, syspvs: {=bool:?}, buspvs: {=bool:?}, perpvs: {=bool:?}, intpvs: {=bool:?}, rstpvs: {=bool:?}, dftpvs: {=bool:?} }}",
-                self.modpvs(),
-                self.syspvs(),
-                self.buspvs(),
-                self.perpvs(),
-                self.intpvs(),
-                self.rstpvs(),
-                self.dftpvs()
+                "Privcfgsr3 {{ modprivs: {=bool:?}, sysprivs: {=bool:?}, busprivs: {=bool:?}, perprivs: {=bool:?}, intprivs: {=bool:?}, rstprivs: {=bool:?}, dftprivs: {=bool:?} }}",
+                self.modprivs(),
+                self.sysprivs(),
+                self.busprivs(),
+                self.perprivs(),
+                self.intprivs(),
+                self.rstprivs(),
+                self.dftprivs()
             )
         }
     }
-    #[doc = "RCC privilege configuration register4."]
+    #[doc = "RCC bus privilege configuration set register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgsr4(pub u32);
@@ -32214,169 +28291,169 @@ pub mod regs {
         #[doc = "Defines the privilege protection of the ACLKN configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknpvs(&self) -> bool {
+        pub const fn aclknprivs(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the ACLKN configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_aclknpvs(&mut self, val: bool) {
+        pub const fn set_aclknprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the privilege protection of the ACLKNC configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclkncpvs(&self) -> bool {
+        pub const fn aclkncprivs(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the ACLKNC configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_aclkncpvs(&mut self, val: bool) {
+        pub const fn set_aclkncprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the privilege protection of the AHBM configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbmpvs(&self) -> bool {
+        pub const fn ahbmprivs(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHBM configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahbmpvs(&mut self, val: bool) {
+        pub const fn set_ahbmprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the privilege protection of the AHB1 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb1pvs(&self) -> bool {
+        pub const fn ahb1privs(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB1 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb1pvs(&mut self, val: bool) {
+        pub const fn set_ahb1privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the privilege protection of the AHB2 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb2pvs(&self) -> bool {
+        pub const fn ahb2privs(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB2 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb2pvs(&mut self, val: bool) {
+        pub const fn set_ahb2privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the privilege protection of the AHB3 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb3pvs(&self) -> bool {
+        pub const fn ahb3privs(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB3 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb3pvs(&mut self, val: bool) {
+        pub const fn set_ahb3privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the privilege protection of the AHB4 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb4pvs(&self) -> bool {
+        pub const fn ahb4privs(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB4 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb4pvs(&mut self, val: bool) {
+        pub const fn set_ahb4privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the privilege protection of the AHB5 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb5pvs(&self) -> bool {
+        pub const fn ahb5privs(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the AHB5 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_ahb5pvs(&mut self, val: bool) {
+        pub const fn set_ahb5privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the privilege protection of the APB1 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb1pvs(&self) -> bool {
+        pub const fn apb1privs(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB1 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb1pvs(&mut self, val: bool) {
+        pub const fn set_apb1privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the privilege protection of the APB2 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb2pvs(&self) -> bool {
+        pub const fn apb2privs(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB2 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb2pvs(&mut self, val: bool) {
+        pub const fn set_apb2privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Defines the privilege protection of the APB3 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb3pvs(&self) -> bool {
+        pub const fn apb3privs(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB3 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb3pvs(&mut self, val: bool) {
+        pub const fn set_apb3privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the privilege protection of the APB4 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb4pvs(&self) -> bool {
+        pub const fn apb4privs(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB4 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb4pvs(&mut self, val: bool) {
+        pub const fn set_apb4privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Defines the privilege protection of the APB5 configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb5pvs(&self) -> bool {
+        pub const fn apb5privs(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the APB5 configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_apb5pvs(&mut self, val: bool) {
+        pub const fn set_apb5privs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "Defines the privilege protection of the NOC configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn nocpvs(&self) -> bool {
+        pub const fn nocprivs(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
         #[doc = "Defines the privilege protection of the NOC configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_nocpvs(&mut self, val: bool) {
+        pub const fn set_nocprivs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
@@ -32390,20 +28467,20 @@ pub mod regs {
     impl core::fmt::Debug for Privcfgsr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Privcfgsr4")
-                .field("aclknpvs", &self.aclknpvs())
-                .field("aclkncpvs", &self.aclkncpvs())
-                .field("ahbmpvs", &self.ahbmpvs())
-                .field("ahb1pvs", &self.ahb1pvs())
-                .field("ahb2pvs", &self.ahb2pvs())
-                .field("ahb3pvs", &self.ahb3pvs())
-                .field("ahb4pvs", &self.ahb4pvs())
-                .field("ahb5pvs", &self.ahb5pvs())
-                .field("apb1pvs", &self.apb1pvs())
-                .field("apb2pvs", &self.apb2pvs())
-                .field("apb3pvs", &self.apb3pvs())
-                .field("apb4pvs", &self.apb4pvs())
-                .field("apb5pvs", &self.apb5pvs())
-                .field("nocpvs", &self.nocpvs())
+                .field("aclknprivs", &self.aclknprivs())
+                .field("aclkncprivs", &self.aclkncprivs())
+                .field("ahbmprivs", &self.ahbmprivs())
+                .field("ahb1privs", &self.ahb1privs())
+                .field("ahb2privs", &self.ahb2privs())
+                .field("ahb3privs", &self.ahb3privs())
+                .field("ahb4privs", &self.ahb4privs())
+                .field("ahb5privs", &self.ahb5privs())
+                .field("apb1privs", &self.apb1privs())
+                .field("apb2privs", &self.apb2privs())
+                .field("apb3privs", &self.apb3privs())
+                .field("apb4privs", &self.apb4privs())
+                .field("apb5privs", &self.apb5privs())
+                .field("nocprivs", &self.nocprivs())
                 .finish()
         }
     }
@@ -32412,25 +28489,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Privcfgsr4 {{ aclknpvs: {=bool:?}, aclkncpvs: {=bool:?}, ahbmpvs: {=bool:?}, ahb1pvs: {=bool:?}, ahb2pvs: {=bool:?}, ahb3pvs: {=bool:?}, ahb4pvs: {=bool:?}, ahb5pvs: {=bool:?}, apb1pvs: {=bool:?}, apb2pvs: {=bool:?}, apb3pvs: {=bool:?}, apb4pvs: {=bool:?}, apb5pvs: {=bool:?}, nocpvs: {=bool:?} }}",
-                self.aclknpvs(),
-                self.aclkncpvs(),
-                self.ahbmpvs(),
-                self.ahb1pvs(),
-                self.ahb2pvs(),
-                self.ahb3pvs(),
-                self.ahb4pvs(),
-                self.ahb5pvs(),
-                self.apb1pvs(),
-                self.apb2pvs(),
-                self.apb3pvs(),
-                self.apb4pvs(),
-                self.apb5pvs(),
-                self.nocpvs()
+                "Privcfgsr4 {{ aclknprivs: {=bool:?}, aclkncprivs: {=bool:?}, ahbmprivs: {=bool:?}, ahb1privs: {=bool:?}, ahb2privs: {=bool:?}, ahb3privs: {=bool:?}, ahb4privs: {=bool:?}, ahb5privs: {=bool:?}, apb1privs: {=bool:?}, apb2privs: {=bool:?}, apb3privs: {=bool:?}, apb4privs: {=bool:?}, apb5privs: {=bool:?}, nocprivs: {=bool:?} }}",
+                self.aclknprivs(),
+                self.aclkncprivs(),
+                self.ahbmprivs(),
+                self.ahb1privs(),
+                self.ahb2privs(),
+                self.ahb3privs(),
+                self.ahb4privs(),
+                self.ahb5privs(),
+                self.apb1privs(),
+                self.apb2privs(),
+                self.apb3privs(),
+                self.apb4privs(),
+                self.apb5privs(),
+                self.nocprivs()
             )
         }
     }
-    #[doc = "RCC oscillator public configuration register0."]
+    #[doc = "RCC oscillator public configuration clear register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgcr0(pub u32);
@@ -32528,12 +28605,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL public configuration register1."]
+    #[doc = "RCC PLL public configuration clear register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgcr1(pub u32);
     impl Pubcfgcr1 {
-        #[doc = "Defines the public protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the public protection of the PLLx configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllpubc(&self, n: usize) -> bool {
@@ -32542,7 +28619,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the public protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the public protection of the PLLx configuration bits (enable, ready, divider)."]
         #[inline(always)]
         pub const fn set_pllpubc(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -32580,250 +28657,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC divider public configuration register2."]
+    #[doc = "RCC divider public configuration clear register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgcr2(pub u32);
     impl Pubcfgcr2 {
-        #[doc = "Defines the public protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider public protection clear."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1pubc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icpubc(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the public protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider public protection clear."]
         #[inline(always)]
-        pub const fn set_ic1pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the public protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2pubc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic2pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the public protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3pubc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic3pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the public protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4pubc(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic4pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the public protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5pubc(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic5pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the public protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6pubc(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic6pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the public protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7pubc(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic7pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the public protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8pubc(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic8pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the public protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9pubc(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic9pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the public protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10pubc(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic10pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the public protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11pubc(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic11pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the public protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12pubc(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic12pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the public protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13pubc(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic13pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the public protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14pubc(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic14pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the public protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15pubc(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic15pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the public protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16pubc(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic16pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the public protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17pubc(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic17pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the public protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18pubc(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic18pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the public protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19pubc(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic19pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the public protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20pubc(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic20pubc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icpubc(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Pubcfgcr2 {
@@ -32836,26 +28689,26 @@ pub mod regs {
     impl core::fmt::Debug for Pubcfgcr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pubcfgcr2")
-                .field("ic1pubc", &self.ic1pubc())
-                .field("ic2pubc", &self.ic2pubc())
-                .field("ic3pubc", &self.ic3pubc())
-                .field("ic4pubc", &self.ic4pubc())
-                .field("ic5pubc", &self.ic5pubc())
-                .field("ic6pubc", &self.ic6pubc())
-                .field("ic7pubc", &self.ic7pubc())
-                .field("ic8pubc", &self.ic8pubc())
-                .field("ic9pubc", &self.ic9pubc())
-                .field("ic10pubc", &self.ic10pubc())
-                .field("ic11pubc", &self.ic11pubc())
-                .field("ic12pubc", &self.ic12pubc())
-                .field("ic13pubc", &self.ic13pubc())
-                .field("ic14pubc", &self.ic14pubc())
-                .field("ic15pubc", &self.ic15pubc())
-                .field("ic16pubc", &self.ic16pubc())
-                .field("ic17pubc", &self.ic17pubc())
-                .field("ic18pubc", &self.ic18pubc())
-                .field("ic19pubc", &self.ic19pubc())
-                .field("ic20pubc", &self.ic20pubc())
+                .field("icpubc[0]", &self.icpubc(0usize))
+                .field("icpubc[1]", &self.icpubc(1usize))
+                .field("icpubc[2]", &self.icpubc(2usize))
+                .field("icpubc[3]", &self.icpubc(3usize))
+                .field("icpubc[4]", &self.icpubc(4usize))
+                .field("icpubc[5]", &self.icpubc(5usize))
+                .field("icpubc[6]", &self.icpubc(6usize))
+                .field("icpubc[7]", &self.icpubc(7usize))
+                .field("icpubc[8]", &self.icpubc(8usize))
+                .field("icpubc[9]", &self.icpubc(9usize))
+                .field("icpubc[10]", &self.icpubc(10usize))
+                .field("icpubc[11]", &self.icpubc(11usize))
+                .field("icpubc[12]", &self.icpubc(12usize))
+                .field("icpubc[13]", &self.icpubc(13usize))
+                .field("icpubc[14]", &self.icpubc(14usize))
+                .field("icpubc[15]", &self.icpubc(15usize))
+                .field("icpubc[16]", &self.icpubc(16usize))
+                .field("icpubc[17]", &self.icpubc(17usize))
+                .field("icpubc[18]", &self.icpubc(18usize))
+                .field("icpubc[19]", &self.icpubc(19usize))
                 .finish()
         }
     }
@@ -32864,31 +28717,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgcr2 {{ ic1pubc: {=bool:?}, ic2pubc: {=bool:?}, ic3pubc: {=bool:?}, ic4pubc: {=bool:?}, ic5pubc: {=bool:?}, ic6pubc: {=bool:?}, ic7pubc: {=bool:?}, ic8pubc: {=bool:?}, ic9pubc: {=bool:?}, ic10pubc: {=bool:?}, ic11pubc: {=bool:?}, ic12pubc: {=bool:?}, ic13pubc: {=bool:?}, ic14pubc: {=bool:?}, ic15pubc: {=bool:?}, ic16pubc: {=bool:?}, ic17pubc: {=bool:?}, ic18pubc: {=bool:?}, ic19pubc: {=bool:?}, ic20pubc: {=bool:?} }}",
-                self.ic1pubc(),
-                self.ic2pubc(),
-                self.ic3pubc(),
-                self.ic4pubc(),
-                self.ic5pubc(),
-                self.ic6pubc(),
-                self.ic7pubc(),
-                self.ic8pubc(),
-                self.ic9pubc(),
-                self.ic10pubc(),
-                self.ic11pubc(),
-                self.ic12pubc(),
-                self.ic13pubc(),
-                self.ic14pubc(),
-                self.ic15pubc(),
-                self.ic16pubc(),
-                self.ic17pubc(),
-                self.ic18pubc(),
-                self.ic19pubc(),
-                self.ic20pubc()
+                "Pubcfgcr2 {{ icpubc[0]: {=bool:?}, icpubc[1]: {=bool:?}, icpubc[2]: {=bool:?}, icpubc[3]: {=bool:?}, icpubc[4]: {=bool:?}, icpubc[5]: {=bool:?}, icpubc[6]: {=bool:?}, icpubc[7]: {=bool:?}, icpubc[8]: {=bool:?}, icpubc[9]: {=bool:?}, icpubc[10]: {=bool:?}, icpubc[11]: {=bool:?}, icpubc[12]: {=bool:?}, icpubc[13]: {=bool:?}, icpubc[14]: {=bool:?}, icpubc[15]: {=bool:?}, icpubc[16]: {=bool:?}, icpubc[17]: {=bool:?}, icpubc[18]: {=bool:?}, icpubc[19]: {=bool:?} }}",
+                self.icpubc(0usize),
+                self.icpubc(1usize),
+                self.icpubc(2usize),
+                self.icpubc(3usize),
+                self.icpubc(4usize),
+                self.icpubc(5usize),
+                self.icpubc(6usize),
+                self.icpubc(7usize),
+                self.icpubc(8usize),
+                self.icpubc(9usize),
+                self.icpubc(10usize),
+                self.icpubc(11usize),
+                self.icpubc(12usize),
+                self.icpubc(13usize),
+                self.icpubc(14usize),
+                self.icpubc(15usize),
+                self.icpubc(16usize),
+                self.icpubc(17usize),
+                self.icpubc(18usize),
+                self.icpubc(19usize)
             )
         }
     }
-    #[doc = "RCC system public configuration register3."]
+    #[doc = "RCC system public configuration clear register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgcr3(pub u32);
@@ -33014,7 +28867,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration clear register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgcr4(pub u32);
@@ -33238,7 +29091,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration clear register 5."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgcr5(pub u32);
@@ -33434,7 +29287,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC oscillator public configuration register0."]
+    #[doc = "RCC oscillator public configuration register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgr0(pub u32);
@@ -33442,62 +29295,62 @@ pub mod regs {
         #[doc = "Defines the public protection of the LSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsipub(&self) -> super::vals::Lsipub {
+        pub const fn lsipub(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Lsipub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the LSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsipub(&mut self, val: super::vals::Lsipub) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_lsipub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the public protection of the LSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsepub(&self) -> super::vals::Lsepub {
+        pub const fn lsepub(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lsepub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the LSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsepub(&mut self, val: super::vals::Lsepub) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lsepub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the public protection of the MSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn msipub(&self) -> super::vals::Msipub {
+        pub const fn msipub(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msipub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the MSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_msipub(&mut self, val: super::vals::Msipub) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msipub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the public protection of the HSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsipub(&self) -> super::vals::Hsipub {
+        pub const fn hsipub(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsipub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the HSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsipub(&mut self, val: super::vals::Hsipub) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsipub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the public protection of the HSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsepub(&self) -> super::vals::Hsepub {
+        pub const fn hsepub(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hsepub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the HSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsepub(&mut self, val: super::vals::Hsepub) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hsepub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
     impl Default for Pubcfgr0 {
@@ -33523,7 +29376,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgr0 {{ lsipub: {:?}, lsepub: {:?}, msipub: {:?}, hsipub: {:?}, hsepub: {:?} }}",
+                "Pubcfgr0 {{ lsipub: {=bool:?}, lsepub: {=bool:?}, msipub: {=bool:?}, hsipub: {=bool:?}, hsepub: {=bool:?} }}",
                 self.lsipub(),
                 self.lsepub(),
                 self.msipub(),
@@ -33532,26 +29385,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL public configuration register1."]
+    #[doc = "RCC PLL public configuration register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgr1(pub u32);
     impl Pubcfgr1 {
-        #[doc = "Defines the public protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the public protection of the PLLx PLL configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllpub(&self, n: usize) -> super::vals::Pllpub {
+        pub const fn pllpub(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Pllpub::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Defines the public protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the public protection of the PLLx PLL configuration bits."]
         #[inline(always)]
-        pub const fn set_pllpub(&mut self, n: usize, val: super::vals::Pllpub) {
+        pub const fn set_pllpub(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Pubcfgr1 {
@@ -33576,7 +29429,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgr1 {{ pllpub[0]: {:?}, pllpub[1]: {:?}, pllpub[2]: {:?}, pllpub[3]: {:?} }}",
+                "Pubcfgr1 {{ pllpub[0]: {=bool:?}, pllpub[1]: {=bool:?}, pllpub[2]: {=bool:?}, pllpub[3]: {=bool:?} }}",
                 self.pllpub(0usize),
                 self.pllpub(1usize),
                 self.pllpub(2usize),
@@ -33584,250 +29437,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC divider public configuration register2."]
+    #[doc = "RCC divider public configuration register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgr2(pub u32);
     impl Pubcfgr2 {
-        #[doc = "Defines the public protection of the IC1 divider configuration bits."]
+        #[doc = "ICx divider public protection."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
+        pub const fn icpub(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Defines the public protection of the IC1 divider configuration bits."]
+        #[doc = "ICx divider public protection."]
         #[inline(always)]
-        pub const fn set_ic1pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the public protection of the IC2 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC2 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic2pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the public protection of the IC3 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC3 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic3pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the public protection of the IC4 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC4 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic4pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the public protection of the IC5 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC5 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic5pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the public protection of the IC6 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC6 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic6pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the public protection of the IC7 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC7 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic7pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the public protection of the IC8 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC8 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic8pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the public protection of the IC9 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC9 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic9pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the public protection of the IC10 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC10 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic10pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the public protection of the IC11 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC11 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic11pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the public protection of the IC12 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC12 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic12pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the public protection of the IC13 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC13 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic13pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the public protection of the IC14 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC14 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic14pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the public protection of the IC15 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC15 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic15pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the public protection of the IC16 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 15usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC16 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic16pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the public protection of the IC17 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC17 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic17pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the public protection of the IC18 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 17usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC18 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic18pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the public protection of the IC19 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 18usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC19 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic19pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the public protection of the IC20 divider configuration bits."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20pub(&self) -> super::vals::Icpub {
-            let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Icpub::from_bits(val as u8)
-        }
-        #[doc = "Defines the public protection of the IC20 divider configuration bits."]
-        #[inline(always)]
-        pub const fn set_ic20pub(&mut self, val: super::vals::Icpub) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_icpub(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Pubcfgr2 {
@@ -33840,26 +29469,26 @@ pub mod regs {
     impl core::fmt::Debug for Pubcfgr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pubcfgr2")
-                .field("ic1pub", &self.ic1pub())
-                .field("ic2pub", &self.ic2pub())
-                .field("ic3pub", &self.ic3pub())
-                .field("ic4pub", &self.ic4pub())
-                .field("ic5pub", &self.ic5pub())
-                .field("ic6pub", &self.ic6pub())
-                .field("ic7pub", &self.ic7pub())
-                .field("ic8pub", &self.ic8pub())
-                .field("ic9pub", &self.ic9pub())
-                .field("ic10pub", &self.ic10pub())
-                .field("ic11pub", &self.ic11pub())
-                .field("ic12pub", &self.ic12pub())
-                .field("ic13pub", &self.ic13pub())
-                .field("ic14pub", &self.ic14pub())
-                .field("ic15pub", &self.ic15pub())
-                .field("ic16pub", &self.ic16pub())
-                .field("ic17pub", &self.ic17pub())
-                .field("ic18pub", &self.ic18pub())
-                .field("ic19pub", &self.ic19pub())
-                .field("ic20pub", &self.ic20pub())
+                .field("icpub[0]", &self.icpub(0usize))
+                .field("icpub[1]", &self.icpub(1usize))
+                .field("icpub[2]", &self.icpub(2usize))
+                .field("icpub[3]", &self.icpub(3usize))
+                .field("icpub[4]", &self.icpub(4usize))
+                .field("icpub[5]", &self.icpub(5usize))
+                .field("icpub[6]", &self.icpub(6usize))
+                .field("icpub[7]", &self.icpub(7usize))
+                .field("icpub[8]", &self.icpub(8usize))
+                .field("icpub[9]", &self.icpub(9usize))
+                .field("icpub[10]", &self.icpub(10usize))
+                .field("icpub[11]", &self.icpub(11usize))
+                .field("icpub[12]", &self.icpub(12usize))
+                .field("icpub[13]", &self.icpub(13usize))
+                .field("icpub[14]", &self.icpub(14usize))
+                .field("icpub[15]", &self.icpub(15usize))
+                .field("icpub[16]", &self.icpub(16usize))
+                .field("icpub[17]", &self.icpub(17usize))
+                .field("icpub[18]", &self.icpub(18usize))
+                .field("icpub[19]", &self.icpub(19usize))
                 .finish()
         }
     }
@@ -33868,31 +29497,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgr2 {{ ic1pub: {:?}, ic2pub: {:?}, ic3pub: {:?}, ic4pub: {:?}, ic5pub: {:?}, ic6pub: {:?}, ic7pub: {:?}, ic8pub: {:?}, ic9pub: {:?}, ic10pub: {:?}, ic11pub: {:?}, ic12pub: {:?}, ic13pub: {:?}, ic14pub: {:?}, ic15pub: {:?}, ic16pub: {:?}, ic17pub: {:?}, ic18pub: {:?}, ic19pub: {:?}, ic20pub: {:?} }}",
-                self.ic1pub(),
-                self.ic2pub(),
-                self.ic3pub(),
-                self.ic4pub(),
-                self.ic5pub(),
-                self.ic6pub(),
-                self.ic7pub(),
-                self.ic8pub(),
-                self.ic9pub(),
-                self.ic10pub(),
-                self.ic11pub(),
-                self.ic12pub(),
-                self.ic13pub(),
-                self.ic14pub(),
-                self.ic15pub(),
-                self.ic16pub(),
-                self.ic17pub(),
-                self.ic18pub(),
-                self.ic19pub(),
-                self.ic20pub()
+                "Pubcfgr2 {{ icpub[0]: {=bool:?}, icpub[1]: {=bool:?}, icpub[2]: {=bool:?}, icpub[3]: {=bool:?}, icpub[4]: {=bool:?}, icpub[5]: {=bool:?}, icpub[6]: {=bool:?}, icpub[7]: {=bool:?}, icpub[8]: {=bool:?}, icpub[9]: {=bool:?}, icpub[10]: {=bool:?}, icpub[11]: {=bool:?}, icpub[12]: {=bool:?}, icpub[13]: {=bool:?}, icpub[14]: {=bool:?}, icpub[15]: {=bool:?}, icpub[16]: {=bool:?}, icpub[17]: {=bool:?}, icpub[18]: {=bool:?}, icpub[19]: {=bool:?} }}",
+                self.icpub(0usize),
+                self.icpub(1usize),
+                self.icpub(2usize),
+                self.icpub(3usize),
+                self.icpub(4usize),
+                self.icpub(5usize),
+                self.icpub(6usize),
+                self.icpub(7usize),
+                self.icpub(8usize),
+                self.icpub(9usize),
+                self.icpub(10usize),
+                self.icpub(11usize),
+                self.icpub(12usize),
+                self.icpub(13usize),
+                self.icpub(14usize),
+                self.icpub(15usize),
+                self.icpub(16usize),
+                self.icpub(17usize),
+                self.icpub(18usize),
+                self.icpub(19usize)
             )
         }
     }
-    #[doc = "RCC system public configuration register3."]
+    #[doc = "RCC system public configuration register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgr3(pub u32);
@@ -33900,86 +29529,86 @@ pub mod regs {
         #[doc = "Defines the public protection of the MOD system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn modpub(&self) -> super::vals::Modpub {
+        pub const fn modpub(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Modpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the MOD system configuration bits."]
         #[inline(always)]
-        pub const fn set_modpub(&mut self, val: super::vals::Modpub) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_modpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the public protection of the SYS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn syspub(&self) -> super::vals::Syspub {
+        pub const fn syspub(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Syspub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the SYS system configuration bits."]
         #[inline(always)]
-        pub const fn set_syspub(&mut self, val: super::vals::Syspub) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_syspub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the public protection of the BUS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn buspub(&self) -> super::vals::Buspub {
+        pub const fn buspub(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Buspub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the BUS system configuration bits."]
         #[inline(always)]
-        pub const fn set_buspub(&mut self, val: super::vals::Buspub) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_buspub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the public protection of the PER system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn perpub(&self) -> super::vals::Perpub {
+        pub const fn perpub(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Perpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the PER system configuration bits."]
         #[inline(always)]
-        pub const fn set_perpub(&mut self, val: super::vals::Perpub) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_perpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the public protection of the INT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn intpub(&self) -> super::vals::Intpub {
+        pub const fn intpub(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Intpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the INT system configuration bits."]
         #[inline(always)]
-        pub const fn set_intpub(&mut self, val: super::vals::Intpub) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_intpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the public protection of the RST system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn rstpub(&self) -> super::vals::Rstpub {
+        pub const fn rstpub(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Rstpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the RST system configuration bits."]
         #[inline(always)]
-        pub const fn set_rstpub(&mut self, val: super::vals::Rstpub) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_rstpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the public protection of the DFT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn dftpub(&self) -> super::vals::Dftpub {
+        pub const fn dftpub(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Dftpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the DFT system configuration bits."]
         #[inline(always)]
-        pub const fn set_dftpub(&mut self, val: super::vals::Dftpub) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_dftpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Pubcfgr3 {
@@ -34007,7 +29636,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgr3 {{ modpub: {:?}, syspub: {:?}, buspub: {:?}, perpub: {:?}, intpub: {:?}, rstpub: {:?}, dftpub: {:?} }}",
+                "Pubcfgr3 {{ modpub: {=bool:?}, syspub: {=bool:?}, buspub: {=bool:?}, perpub: {=bool:?}, intpub: {=bool:?}, rstpub: {=bool:?}, dftpub: {=bool:?} }}",
                 self.modpub(),
                 self.syspub(),
                 self.buspub(),
@@ -34018,7 +29647,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus public configuration register4."]
+    #[doc = "RCC bus public configuration register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgr4(pub u32);
@@ -34026,170 +29655,170 @@ pub mod regs {
         #[doc = "Defines the public protection of the ACLKN bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknpub(&self) -> super::vals::Aclknpub {
+        pub const fn aclknpub(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Aclknpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the ACLKN bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclknpub(&mut self, val: super::vals::Aclknpub) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_aclknpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the public protection of the ACLKNC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclkncpub(&self) -> super::vals::Aclkncpub {
+        pub const fn aclkncpub(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Aclkncpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the ACLKNC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclkncpub(&mut self, val: super::vals::Aclkncpub) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_aclkncpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the public protection of the AHBM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbmpub(&self) -> super::vals::Ahbmpub {
+        pub const fn ahbmpub(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Ahbmpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHBM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahbmpub(&mut self, val: super::vals::Ahbmpub) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_ahbmpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the public protection of the AHB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb1pub(&self) -> super::vals::Ahbpub {
+        pub const fn ahb1pub(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Ahbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb1pub(&mut self, val: super::vals::Ahbpub) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_ahb1pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the public protection of the AHB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb2pub(&self) -> super::vals::Ahbpub {
+        pub const fn ahb2pub(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Ahbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb2pub(&mut self, val: super::vals::Ahbpub) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_ahb2pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the public protection of the AHB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb3pub(&self) -> super::vals::Ahbpub {
+        pub const fn ahb3pub(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Ahbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb3pub(&mut self, val: super::vals::Ahbpub) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_ahb3pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the public protection of the AHB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb4pub(&self) -> super::vals::Ahbpub {
+        pub const fn ahb4pub(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Ahbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb4pub(&mut self, val: super::vals::Ahbpub) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_ahb4pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the public protection of the AHB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb5pub(&self) -> super::vals::Ahbpub {
+        pub const fn ahb5pub(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Ahbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb5pub(&mut self, val: super::vals::Ahbpub) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_ahb5pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the public protection of the APB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb1pub(&self) -> super::vals::Apbpub {
+        pub const fn apb1pub(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Apbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the APB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb1pub(&mut self, val: super::vals::Apbpub) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_apb1pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the public protection of the APB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb2pub(&self) -> super::vals::Apbpub {
+        pub const fn apb2pub(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Apbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the APB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb2pub(&mut self, val: super::vals::Apbpub) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_apb2pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Defines the public protection of the APB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb3pub(&self) -> super::vals::Apbpub {
+        pub const fn apb3pub(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Apbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the APB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb3pub(&mut self, val: super::vals::Apbpub) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_apb3pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the public protection of the APB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb4pub(&self) -> super::vals::Apbpub {
+        pub const fn apb4pub(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Apbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the APB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb4pub(&mut self, val: super::vals::Apbpub) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        pub const fn set_apb4pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Defines the public protection of the APB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb5pub(&self) -> super::vals::Apbpub {
+        pub const fn apb5pub(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Apbpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the APB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb5pub(&mut self, val: super::vals::Apbpub) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
+        pub const fn set_apb5pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "Defines the public protection of the NOC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn nocpub(&self) -> super::vals::Nocpub {
+        pub const fn nocpub(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Nocpub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the NOC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_nocpub(&mut self, val: super::vals::Nocpub) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
+        pub const fn set_nocpub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
     impl Default for Pubcfgr4 {
@@ -34224,7 +29853,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgr4 {{ aclknpub: {:?}, aclkncpub: {:?}, ahbmpub: {:?}, ahb1pub: {:?}, ahb2pub: {:?}, ahb3pub: {:?}, ahb4pub: {:?}, ahb5pub: {:?}, apb1pub: {:?}, apb2pub: {:?}, apb3pub: {:?}, apb4pub: {:?}, apb5pub: {:?}, nocpub: {:?} }}",
+                "Pubcfgr4 {{ aclknpub: {=bool:?}, aclkncpub: {=bool:?}, ahbmpub: {=bool:?}, ahb1pub: {=bool:?}, ahb2pub: {=bool:?}, ahb3pub: {=bool:?}, ahb4pub: {=bool:?}, ahb5pub: {=bool:?}, apb1pub: {=bool:?}, apb2pub: {=bool:?}, apb3pub: {=bool:?}, apb4pub: {=bool:?}, apb5pub: {=bool:?}, nocpub: {=bool:?} }}",
                 self.aclknpub(),
                 self.aclkncpub(),
                 self.ahbmpub(),
@@ -34242,7 +29871,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus public configuration register4."]
+    #[doc = "RCC bus public configuration register 5."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgr5(pub u32);
@@ -34250,146 +29879,146 @@ pub mod regs {
         #[doc = "Defines the public protection of the AXISRAM3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn axisram3pub(&self) -> super::vals::Axisrampub {
+        pub const fn axisram3pub(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Axisrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AXISRAM3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_axisram3pub(&mut self, val: super::vals::Axisrampub) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_axisram3pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the public protection of the AXISRAM4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn axisram4pub(&self) -> super::vals::Axisrampub {
+        pub const fn axisram4pub(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Axisrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AXISRAM4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_axisram4pub(&mut self, val: super::vals::Axisrampub) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_axisram4pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the public protection of the AXISRAM5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn axisram5pub(&self) -> super::vals::Axisrampub {
+        pub const fn axisram5pub(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Axisrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AXISRAM5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_axisram5pub(&mut self, val: super::vals::Axisrampub) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_axisram5pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the public protection of the AXISRAM6 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn axisram6pub(&self) -> super::vals::Axisrampub {
+        pub const fn axisram6pub(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Axisrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AXISRAM6 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_axisram6pub(&mut self, val: super::vals::Axisrampub) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_axisram6pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the public protection of the AHBSRAM1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbsram1pub(&self) -> super::vals::Ahbsrampub {
+        pub const fn ahbsram1pub(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Ahbsrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHBSRAM1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahbsram1pub(&mut self, val: super::vals::Ahbsrampub) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_ahbsram1pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the public protection of the AHBSRAM2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbsram2pub(&self) -> super::vals::Ahbsrampub {
+        pub const fn ahbsram2pub(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Ahbsrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AHBSRAM2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahbsram2pub(&mut self, val: super::vals::Ahbsrampub) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_ahbsram2pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the public protection of the BKPSRAM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn bkpsrampub(&self) -> super::vals::Bkpsrampub {
+        pub const fn bkpsrampub(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Bkpsrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the BKPSRAM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_bkpsrampub(&mut self, val: super::vals::Bkpsrampub) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_bkpsrampub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the public protection of the AXISRAM1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn axisram1pub(&self) -> super::vals::Axisrampub {
+        pub const fn axisram1pub(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Axisrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AXISRAM1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_axisram1pub(&mut self, val: super::vals::Axisrampub) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_axisram1pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the public protection of the AXISRAM2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn axisram2pub(&self) -> super::vals::Axisrampub {
+        pub const fn axisram2pub(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Axisrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the AXISRAM2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_axisram2pub(&mut self, val: super::vals::Axisrampub) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_axisram2pub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the public protection of the FLEXRAM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn flexrampub(&self) -> super::vals::Flexrampub {
+        pub const fn flexrampub(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Flexrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the FLEXRAM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_flexrampub(&mut self, val: super::vals::Flexrampub) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_flexrampub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Defines the public protection of the NPUCACHERAM bus configuration bits."]
+        #[doc = "Defines the public protection of the CACHEAXIRAM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacherampub(&self) -> super::vals::Npucacherampub {
+        pub const fn cacheaxirampub(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Npucacherampub::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Defines the public protection of the NPUCACHERAM bus configuration bits."]
+        #[doc = "Defines the public protection of the CACHEAXIRAM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_npucacherampub(&mut self, val: super::vals::Npucacherampub) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_cacheaxirampub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the public protection of the VENCRAM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn vencrampub(&self) -> super::vals::Vencrampub {
+        pub const fn vencrampub(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Vencrampub::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the public protection of the VENCRAM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_vencrampub(&mut self, val: super::vals::Vencrampub) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        pub const fn set_vencrampub(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
     }
     impl Default for Pubcfgr5 {
@@ -34412,7 +30041,7 @@ pub mod regs {
                 .field("axisram1pub", &self.axisram1pub())
                 .field("axisram2pub", &self.axisram2pub())
                 .field("flexrampub", &self.flexrampub())
-                .field("npucacherampub", &self.npucacherampub())
+                .field("cacheaxirampub", &self.cacheaxirampub())
                 .field("vencrampub", &self.vencrampub())
                 .finish()
         }
@@ -34422,7 +30051,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgr5 {{ axisram3pub: {:?}, axisram4pub: {:?}, axisram5pub: {:?}, axisram6pub: {:?}, ahbsram1pub: {:?}, ahbsram2pub: {:?}, bkpsrampub: {:?}, axisram1pub: {:?}, axisram2pub: {:?}, flexrampub: {:?}, npucacherampub: {:?}, vencrampub: {:?} }}",
+                "Pubcfgr5 {{ axisram3pub: {=bool:?}, axisram4pub: {=bool:?}, axisram5pub: {=bool:?}, axisram6pub: {=bool:?}, ahbsram1pub: {=bool:?}, ahbsram2pub: {=bool:?}, bkpsrampub: {=bool:?}, axisram1pub: {=bool:?}, axisram2pub: {=bool:?}, flexrampub: {=bool:?}, cacheaxirampub: {=bool:?}, vencrampub: {=bool:?} }}",
                 self.axisram3pub(),
                 self.axisram4pub(),
                 self.axisram5pub(),
@@ -34433,12 +30062,12 @@ pub mod regs {
                 self.axisram1pub(),
                 self.axisram2pub(),
                 self.flexrampub(),
-                self.npucacherampub(),
+                self.cacheaxirampub(),
                 self.vencrampub()
             )
         }
     }
-    #[doc = "RCC oscillator public configuration register0."]
+    #[doc = "RCC oscillator public configuration set register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgsr0(pub u32);
@@ -34536,12 +30165,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL public configuration register1."]
+    #[doc = "RCC PLL public configuration set register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgsr1(pub u32);
     impl Pubcfgsr1 {
-        #[doc = "Defines the public protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the public protection of the PLLx configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
         pub const fn pllpubs(&self, n: usize) -> bool {
@@ -34550,7 +30179,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the public protection of the PLL1 configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the public protection of the PLLx configuration bits (enable, ready, divider)."]
         #[inline(always)]
         pub const fn set_pllpubs(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -34588,250 +30217,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC divider public configuration register2."]
+    #[doc = "RCC divider public configuration set register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgsr2(pub u32);
     impl Pubcfgsr2 {
-        #[doc = "Defines the public protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider public protection set."]
         #[must_use]
         #[inline(always)]
-        pub const fn ic1pubs(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn icpubs(&self, n: usize) -> bool {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Defines the public protection of the IC1 configuration bits (enable, ready, divider)."]
+        #[doc = "ICx divider public protection set."]
         #[inline(always)]
-        pub const fn set_ic1pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the public protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic2pubs(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC2 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic2pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the public protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic3pubs(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC3 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic3pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the public protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic4pubs(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC4 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic4pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the public protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic5pubs(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC5 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic5pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the public protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic6pubs(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC6 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic6pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the public protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic7pubs(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC7 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic7pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Defines the public protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic8pubs(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC8 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic8pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Defines the public protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic9pubs(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC9 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic9pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Defines the public protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic10pubs(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC10 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic10pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Defines the public protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic11pubs(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC11 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic11pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Defines the public protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic12pubs(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC12 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic12pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Defines the public protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic13pubs(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC13 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic13pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Defines the public protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic14pubs(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC14 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic14pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Defines the public protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic15pubs(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC15 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic15pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Defines the public protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic16pubs(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC16 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic16pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "Defines the public protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic17pubs(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC17 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic17pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Defines the public protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic18pubs(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC18 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic18pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Defines the public protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic19pubs(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC19 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic19pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Defines the public protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ic20pubs(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the public protection of the IC20 configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_ic20pubs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_icpubs(&mut self, n: usize, val: bool) {
+            assert!(n < 20usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Pubcfgsr2 {
@@ -34844,26 +30249,26 @@ pub mod regs {
     impl core::fmt::Debug for Pubcfgsr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pubcfgsr2")
-                .field("ic1pubs", &self.ic1pubs())
-                .field("ic2pubs", &self.ic2pubs())
-                .field("ic3pubs", &self.ic3pubs())
-                .field("ic4pubs", &self.ic4pubs())
-                .field("ic5pubs", &self.ic5pubs())
-                .field("ic6pubs", &self.ic6pubs())
-                .field("ic7pubs", &self.ic7pubs())
-                .field("ic8pubs", &self.ic8pubs())
-                .field("ic9pubs", &self.ic9pubs())
-                .field("ic10pubs", &self.ic10pubs())
-                .field("ic11pubs", &self.ic11pubs())
-                .field("ic12pubs", &self.ic12pubs())
-                .field("ic13pubs", &self.ic13pubs())
-                .field("ic14pubs", &self.ic14pubs())
-                .field("ic15pubs", &self.ic15pubs())
-                .field("ic16pubs", &self.ic16pubs())
-                .field("ic17pubs", &self.ic17pubs())
-                .field("ic18pubs", &self.ic18pubs())
-                .field("ic19pubs", &self.ic19pubs())
-                .field("ic20pubs", &self.ic20pubs())
+                .field("icpubs[0]", &self.icpubs(0usize))
+                .field("icpubs[1]", &self.icpubs(1usize))
+                .field("icpubs[2]", &self.icpubs(2usize))
+                .field("icpubs[3]", &self.icpubs(3usize))
+                .field("icpubs[4]", &self.icpubs(4usize))
+                .field("icpubs[5]", &self.icpubs(5usize))
+                .field("icpubs[6]", &self.icpubs(6usize))
+                .field("icpubs[7]", &self.icpubs(7usize))
+                .field("icpubs[8]", &self.icpubs(8usize))
+                .field("icpubs[9]", &self.icpubs(9usize))
+                .field("icpubs[10]", &self.icpubs(10usize))
+                .field("icpubs[11]", &self.icpubs(11usize))
+                .field("icpubs[12]", &self.icpubs(12usize))
+                .field("icpubs[13]", &self.icpubs(13usize))
+                .field("icpubs[14]", &self.icpubs(14usize))
+                .field("icpubs[15]", &self.icpubs(15usize))
+                .field("icpubs[16]", &self.icpubs(16usize))
+                .field("icpubs[17]", &self.icpubs(17usize))
+                .field("icpubs[18]", &self.icpubs(18usize))
+                .field("icpubs[19]", &self.icpubs(19usize))
                 .finish()
         }
     }
@@ -34872,31 +30277,31 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgsr2 {{ ic1pubs: {=bool:?}, ic2pubs: {=bool:?}, ic3pubs: {=bool:?}, ic4pubs: {=bool:?}, ic5pubs: {=bool:?}, ic6pubs: {=bool:?}, ic7pubs: {=bool:?}, ic8pubs: {=bool:?}, ic9pubs: {=bool:?}, ic10pubs: {=bool:?}, ic11pubs: {=bool:?}, ic12pubs: {=bool:?}, ic13pubs: {=bool:?}, ic14pubs: {=bool:?}, ic15pubs: {=bool:?}, ic16pubs: {=bool:?}, ic17pubs: {=bool:?}, ic18pubs: {=bool:?}, ic19pubs: {=bool:?}, ic20pubs: {=bool:?} }}",
-                self.ic1pubs(),
-                self.ic2pubs(),
-                self.ic3pubs(),
-                self.ic4pubs(),
-                self.ic5pubs(),
-                self.ic6pubs(),
-                self.ic7pubs(),
-                self.ic8pubs(),
-                self.ic9pubs(),
-                self.ic10pubs(),
-                self.ic11pubs(),
-                self.ic12pubs(),
-                self.ic13pubs(),
-                self.ic14pubs(),
-                self.ic15pubs(),
-                self.ic16pubs(),
-                self.ic17pubs(),
-                self.ic18pubs(),
-                self.ic19pubs(),
-                self.ic20pubs()
+                "Pubcfgsr2 {{ icpubs[0]: {=bool:?}, icpubs[1]: {=bool:?}, icpubs[2]: {=bool:?}, icpubs[3]: {=bool:?}, icpubs[4]: {=bool:?}, icpubs[5]: {=bool:?}, icpubs[6]: {=bool:?}, icpubs[7]: {=bool:?}, icpubs[8]: {=bool:?}, icpubs[9]: {=bool:?}, icpubs[10]: {=bool:?}, icpubs[11]: {=bool:?}, icpubs[12]: {=bool:?}, icpubs[13]: {=bool:?}, icpubs[14]: {=bool:?}, icpubs[15]: {=bool:?}, icpubs[16]: {=bool:?}, icpubs[17]: {=bool:?}, icpubs[18]: {=bool:?}, icpubs[19]: {=bool:?} }}",
+                self.icpubs(0usize),
+                self.icpubs(1usize),
+                self.icpubs(2usize),
+                self.icpubs(3usize),
+                self.icpubs(4usize),
+                self.icpubs(5usize),
+                self.icpubs(6usize),
+                self.icpubs(7usize),
+                self.icpubs(8usize),
+                self.icpubs(9usize),
+                self.icpubs(10usize),
+                self.icpubs(11usize),
+                self.icpubs(12usize),
+                self.icpubs(13usize),
+                self.icpubs(14usize),
+                self.icpubs(15usize),
+                self.icpubs(16usize),
+                self.icpubs(17usize),
+                self.icpubs(18usize),
+                self.icpubs(19usize)
             )
         }
     }
-    #[doc = "RCC system public configuration register3."]
+    #[doc = "RCC system public configuration set register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgsr3(pub u32);
@@ -35022,7 +30427,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration set register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgsr4(pub u32);
@@ -35246,7 +30651,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC public configuration register4."]
+    #[doc = "RCC bus public configuration set register 5."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pubcfgsr5(pub u32);
@@ -35371,16 +30776,16 @@ pub mod regs {
         pub const fn set_flexrampubs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Defines the public protection of the NPUCACHERAM configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the public protection of the CACHEAXIRAM configuration bits (enable, ready, divider)."]
         #[must_use]
         #[inline(always)]
-        pub const fn npucacherampubs(&self) -> bool {
+        pub const fn cacheaxirampubs(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Defines the public protection of the NPUCACHERAM configuration bits (enable, ready, divider)."]
+        #[doc = "Defines the public protection of the CACHEAXIRAM configuration bits (enable, ready, divider)."]
         #[inline(always)]
-        pub const fn set_npucacherampubs(&mut self, val: bool) {
+        pub const fn set_cacheaxirampubs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the public protection of the VENCRAM configuration bits (enable, ready, divider)."]
@@ -35416,7 +30821,7 @@ pub mod regs {
                 .field("axisram1pubs", &self.axisram1pubs())
                 .field("axisram2pubs", &self.axisram2pubs())
                 .field("flexrampubs", &self.flexrampubs())
-                .field("npucacherampubs", &self.npucacherampubs())
+                .field("cacheaxirampubs", &self.cacheaxirampubs())
                 .field("vencrampubs", &self.vencrampubs())
                 .finish()
         }
@@ -35426,7 +30831,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pubcfgsr5 {{ axisram3pubs: {=bool:?}, axisram4pubs: {=bool:?}, axisram5pubs: {=bool:?}, axisram6pubs: {=bool:?}, ahbsram1pubs: {=bool:?}, ahbsram2pubs: {=bool:?}, bkpsrampubs: {=bool:?}, axisram1pubs: {=bool:?}, axisram2pubs: {=bool:?}, flexrampubs: {=bool:?}, npucacherampubs: {=bool:?}, vencrampubs: {=bool:?} }}",
+                "Pubcfgsr5 {{ axisram3pubs: {=bool:?}, axisram4pubs: {=bool:?}, axisram5pubs: {=bool:?}, axisram6pubs: {=bool:?}, ahbsram1pubs: {=bool:?}, ahbsram2pubs: {=bool:?}, bkpsrampubs: {=bool:?}, axisram1pubs: {=bool:?}, axisram2pubs: {=bool:?}, flexrampubs: {=bool:?}, cacheaxirampubs: {=bool:?}, vencrampubs: {=bool:?} }}",
                 self.axisram3pubs(),
                 self.axisram4pubs(),
                 self.axisram5pubs(),
@@ -35437,36 +30842,36 @@ pub mod regs {
                 self.axisram1pubs(),
                 self.axisram2pubs(),
                 self.flexrampubs(),
-                self.npucacherampubs(),
+                self.cacheaxirampubs(),
                 self.vencrampubs()
             )
         }
     }
-    #[doc = "RCC APB5 Sleep enable register."]
+    #[doc = "RCC reset duration control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rdcr(pub u32);
     impl Rdcr {
-        #[doc = "BOOTROM sleep enable."]
+        #[doc = "Minimum reset duration. 0: NRST duration is guaranteed by the pulse stretcher of the PAD, the RPCTL is bypassed (default after reset). v (1..31): guaranteed NRST duration is about v ms (v x 32 lsi_ck cycles)."]
         #[must_use]
         #[inline(always)]
-        pub const fn mrd(&self) -> super::vals::Mrd {
+        pub const fn mrd(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0x1f;
-            super::vals::Mrd::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "BOOTROM sleep enable."]
+        #[doc = "Minimum reset duration. 0: NRST duration is guaranteed by the pulse stretcher of the PAD, the RPCTL is bypassed (default after reset). v (1..31): guaranteed NRST duration is about v ms (v x 32 lsi_ck cycles)."]
         #[inline(always)]
-        pub const fn set_mrd(&mut self, val: super::vals::Mrd) {
-            self.0 = (self.0 & !(0x1f << 16usize)) | (((val.to_bits() as u32) & 0x1f) << 16usize);
+        pub const fn set_mrd(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
         }
-        #[doc = "BOOTROM sleep enable."]
+        #[doc = "External access delay. Time to wait before the BOOTROM performs any external device access."]
         #[must_use]
         #[inline(always)]
         pub const fn eadly(&self) -> super::vals::Eadly {
             let val = (self.0 >> 24usize) & 0x0f;
             super::vals::Eadly::from_bits(val as u8)
         }
-        #[doc = "BOOTROM sleep enable."]
+        #[doc = "External access delay. Time to wait before the BOOTROM performs any external device access."]
         #[inline(always)]
         pub const fn set_eadly(&mut self, val: super::vals::Eadly) {
             self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
@@ -35490,7 +30895,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Rdcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Rdcr {{ mrd: {:?}, eadly: {:?} }}", self.mrd(), self.eadly())
+            defmt::write!(f, "Rdcr {{ mrd: {=u8:?}, eadly: {:?} }}", self.mrd(), self.eadly())
         }
     }
     #[doc = "RCC reset register."]
@@ -35647,7 +31052,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC oscillator secure configuration register0."]
+    #[doc = "RCC oscillator secure configuration register 0."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr0(pub u32);
@@ -35655,62 +31060,62 @@ pub mod regs {
         #[doc = "Defines the secure protection of the LSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsisec(&self) -> super::vals::Lsisec {
+        pub const fn lsisec(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Lsisec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the LSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsisec(&mut self, val: super::vals::Lsisec) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_lsisec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the secure protection of the LSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn lsesec(&self) -> super::vals::Lsesec {
+        pub const fn lsesec(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Lsesec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the LSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_lsesec(&mut self, val: super::vals::Lsesec) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_lsesec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the secure protection of the MSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn msisec(&self) -> super::vals::Msisec {
+        pub const fn msisec(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Msisec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the MSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_msisec(&mut self, val: super::vals::Msisec) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_msisec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the secure protection of the HSI oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsisec(&self) -> super::vals::Hsisec {
+        pub const fn hsisec(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Hsisec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the HSI oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsisec(&mut self, val: super::vals::Hsisec) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_hsisec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the secure protection of the HSE oscillator configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn hsesec(&self) -> super::vals::Hsesec {
+        pub const fn hsesec(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Hsesec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the HSE oscillator configuration bits."]
         #[inline(always)]
-        pub const fn set_hsesec(&mut self, val: super::vals::Hsesec) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_hsesec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
     }
     impl Default for Seccfgr0 {
@@ -35736,7 +31141,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr0 {{ lsisec: {:?}, lsesec: {:?}, msisec: {:?}, hsisec: {:?}, hsesec: {:?} }}",
+                "Seccfgr0 {{ lsisec: {=bool:?}, lsesec: {=bool:?}, msisec: {=bool:?}, hsisec: {=bool:?}, hsesec: {=bool:?} }}",
                 self.lsisec(),
                 self.lsesec(),
                 self.msisec(),
@@ -35745,26 +31150,26 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC PLL secure configuration register1."]
+    #[doc = "RCC PLL secure configuration register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr1(pub u32);
     impl Seccfgr1 {
-        #[doc = "Defines the secure protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the secure protection of the PLLx PLL configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn pllsec(&self, n: usize) -> super::vals::Pllsec {
+        pub const fn pllsec(&self, n: usize) -> bool {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Pllsec::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Defines the secure protection of the PLL1 PLL configuration bits."]
+        #[doc = "Defines the secure protection of the PLLx PLL configuration bits."]
         #[inline(always)]
-        pub const fn set_pllsec(&mut self, n: usize, val: super::vals::Pllsec) {
+        pub const fn set_pllsec(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Seccfgr1 {
@@ -35789,7 +31194,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr1 {{ pllsec[0]: {:?}, pllsec[1]: {:?}, pllsec[2]: {:?}, pllsec[3]: {:?} }}",
+                "Seccfgr1 {{ pllsec[0]: {=bool:?}, pllsec[1]: {=bool:?}, pllsec[2]: {=bool:?}, pllsec[3]: {=bool:?} }}",
                 self.pllsec(0usize),
                 self.pllsec(1usize),
                 self.pllsec(2usize),
@@ -35797,7 +31202,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC divider secure configuration register2."]
+    #[doc = "RCC divider secure configuration register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr2(pub u32);
@@ -35881,7 +31286,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC system secure configuration register3."]
+    #[doc = "RCC system secure configuration register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr3(pub u32);
@@ -35889,86 +31294,86 @@ pub mod regs {
         #[doc = "Defines the secure protection of the MOD system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn modsec(&self) -> super::vals::Modsec {
+        pub const fn modsec(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Modsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the MOD system configuration bits."]
         #[inline(always)]
-        pub const fn set_modsec(&mut self, val: super::vals::Modsec) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_modsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the secure protection of the SYS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn syssec(&self) -> super::vals::Syssec {
+        pub const fn syssec(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Syssec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the SYS system configuration bits."]
         #[inline(always)]
-        pub const fn set_syssec(&mut self, val: super::vals::Syssec) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_syssec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the secure protection of the BUS system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn bussec(&self) -> super::vals::Bussec {
+        pub const fn bussec(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Bussec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the BUS system configuration bits."]
         #[inline(always)]
-        pub const fn set_bussec(&mut self, val: super::vals::Bussec) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_bussec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the secure protection of the PER system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn persec(&self) -> super::vals::Persec {
+        pub const fn persec(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Persec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the PER system configuration bits."]
         #[inline(always)]
-        pub const fn set_persec(&mut self, val: super::vals::Persec) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_persec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the secure protection of the INT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn intsec(&self) -> super::vals::Intsec {
+        pub const fn intsec(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Intsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the INT system configuration bits."]
         #[inline(always)]
-        pub const fn set_intsec(&mut self, val: super::vals::Intsec) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_intsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the secure protection of the RST system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn rstsec(&self) -> super::vals::Rstsec {
+        pub const fn rstsec(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Rstsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the RST system configuration bits."]
         #[inline(always)]
-        pub const fn set_rstsec(&mut self, val: super::vals::Rstsec) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_rstsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the secure protection of the DFT system configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn dftsec(&self) -> super::vals::Dftsec {
+        pub const fn dftsec(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Dftsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the DFT system configuration bits."]
         #[inline(always)]
-        pub const fn set_dftsec(&mut self, val: super::vals::Dftsec) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_dftsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Seccfgr3 {
@@ -35996,7 +31401,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr3 {{ modsec: {:?}, syssec: {:?}, bussec: {:?}, persec: {:?}, intsec: {:?}, rstsec: {:?}, dftsec: {:?} }}",
+                "Seccfgr3 {{ modsec: {=bool:?}, syssec: {=bool:?}, bussec: {=bool:?}, persec: {=bool:?}, intsec: {=bool:?}, rstsec: {=bool:?}, dftsec: {=bool:?} }}",
                 self.modsec(),
                 self.syssec(),
                 self.bussec(),
@@ -36007,7 +31412,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC bus secure configuration register4."]
+    #[doc = "RCC bus secure configuration register 4."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr4(pub u32);
@@ -36015,170 +31420,170 @@ pub mod regs {
         #[doc = "Defines the secure protection of the ACLKN bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclknsec(&self) -> super::vals::Aclknsec {
+        pub const fn aclknsec(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Aclknsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the ACLKN bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclknsec(&mut self, val: super::vals::Aclknsec) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_aclknsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Defines the secure protection of the ACLKNC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn aclkncsec(&self) -> super::vals::Aclkncsec {
+        pub const fn aclkncsec(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Aclkncsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the ACLKNC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_aclkncsec(&mut self, val: super::vals::Aclkncsec) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_aclkncsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "Defines the secure protection of the AHBM bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahbmsec(&self) -> super::vals::Ahbmsec {
+        pub const fn ahbmsec(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Ahbmsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the AHBM bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahbmsec(&mut self, val: super::vals::Ahbmsec) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_ahbmsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Defines the secure protection of the AHB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb1sec(&self) -> super::vals::Ahbsec {
+        pub const fn ahb1sec(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Ahbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the AHB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb1sec(&mut self, val: super::vals::Ahbsec) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_ahb1sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Defines the secure protection of the AHB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb2sec(&self) -> super::vals::Ahbsec {
+        pub const fn ahb2sec(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Ahbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the AHB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb2sec(&mut self, val: super::vals::Ahbsec) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_ahb2sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Defines the secure protection of the AHB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb3sec(&self) -> super::vals::Ahbsec {
+        pub const fn ahb3sec(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Ahbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the AHB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb3sec(&mut self, val: super::vals::Ahbsec) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_ahb3sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Defines the secure protection of the AHB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb4sec(&self) -> super::vals::Ahbsec {
+        pub const fn ahb4sec(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Ahbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the AHB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb4sec(&mut self, val: super::vals::Ahbsec) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_ahb4sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Defines the secure protection of the AHB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn ahb5sec(&self) -> super::vals::Ahbsec {
+        pub const fn ahb5sec(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Ahbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the AHB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_ahb5sec(&mut self, val: super::vals::Ahbsec) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_ahb5sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Defines the secure protection of the APB1 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb1sec(&self) -> super::vals::Apbsec {
+        pub const fn apb1sec(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
-            super::vals::Apbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the APB1 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb1sec(&mut self, val: super::vals::Apbsec) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_apb1sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Defines the secure protection of the APB2 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb2sec(&self) -> super::vals::Apbsec {
+        pub const fn apb2sec(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Apbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the APB2 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb2sec(&mut self, val: super::vals::Apbsec) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
+        pub const fn set_apb2sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
         #[doc = "Defines the secure protection of the APB3 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb3sec(&self) -> super::vals::Apbsec {
+        pub const fn apb3sec(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Apbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the APB3 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb3sec(&mut self, val: super::vals::Apbsec) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        pub const fn set_apb3sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
         #[doc = "Defines the secure protection of the APB4 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb4sec(&self) -> super::vals::Apbsec {
+        pub const fn apb4sec(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Apbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the APB4 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb4sec(&mut self, val: super::vals::Apbsec) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        pub const fn set_apb4sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
         #[doc = "Defines the secure protection of the APB5 bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn apb5sec(&self) -> super::vals::Apbsec {
+        pub const fn apb5sec(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Apbsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the APB5 bus configuration bits."]
         #[inline(always)]
-        pub const fn set_apb5sec(&mut self, val: super::vals::Apbsec) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
+        pub const fn set_apb5sec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
         #[doc = "Defines the secure protection of the NOC bus configuration bits."]
         #[must_use]
         #[inline(always)]
-        pub const fn nocsec(&self) -> super::vals::Nocsec {
+        pub const fn nocsec(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Nocsec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Defines the secure protection of the NOC bus configuration bits."]
         #[inline(always)]
-        pub const fn set_nocsec(&mut self, val: super::vals::Nocsec) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
+        pub const fn set_nocsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
     impl Default for Seccfgr4 {
@@ -36213,7 +31618,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr4 {{ aclknsec: {:?}, aclkncsec: {:?}, ahbmsec: {:?}, ahb1sec: {:?}, ahb2sec: {:?}, ahb3sec: {:?}, ahb4sec: {:?}, ahb5sec: {:?}, apb1sec: {:?}, apb2sec: {:?}, apb3sec: {:?}, apb4sec: {:?}, apb5sec: {:?}, nocsec: {:?} }}",
+                "Seccfgr4 {{ aclknsec: {=bool:?}, aclkncsec: {=bool:?}, ahbmsec: {=bool:?}, ahb1sec: {=bool:?}, ahb2sec: {=bool:?}, ahb3sec: {=bool:?}, ahb4sec: {=bool:?}, ahb5sec: {=bool:?}, apb1sec: {=bool:?}, apb2sec: {=bool:?}, apb3sec: {=bool:?}, apb4sec: {=bool:?}, apb5sec: {=bool:?}, nocsec: {=bool:?} }}",
                 self.aclknsec(),
                 self.aclkncsec(),
                 self.ahbmsec(),
@@ -36228,132 +31633,6 @@ pub mod regs {
                 self.apb4sec(),
                 self.apb5sec(),
                 self.nocsec()
-            )
-        }
-    }
-    #[doc = "RCC system secure configuration register3."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Seccfgsr3(pub u32);
-    impl Seccfgsr3 {
-        #[doc = "Defines the secure protection of the MOD configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn modsecs(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the MOD configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_modsecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Defines the secure protection of the SYS configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn syssecs(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the SYS configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_syssecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Defines the secure protection of the BUS configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bussecs(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the BUS configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_bussecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Defines the secure protection of the PER configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn persecs(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the PER configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_persecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Defines the secure protection of the INT configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn intsecs(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the INT configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_intsecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Defines the secure protection of the RST configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rstsecs(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the RST configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_rstsecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Defines the secure protection of the DFT configuration bits (enable, ready, divider)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dftsecs(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Defines the secure protection of the DFT configuration bits (enable, ready, divider)."]
-        #[inline(always)]
-        pub const fn set_dftsecs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-    }
-    impl Default for Seccfgsr3 {
-        #[inline(always)]
-        fn default() -> Seccfgsr3 {
-            Seccfgsr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Seccfgsr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Seccfgsr3")
-                .field("modsecs", &self.modsecs())
-                .field("syssecs", &self.syssecs())
-                .field("bussecs", &self.bussecs())
-                .field("persecs", &self.persecs())
-                .field("intsecs", &self.intsecs())
-                .field("rstsecs", &self.rstsecs())
-                .field("dftsecs", &self.dftsecs())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Seccfgsr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Seccfgsr3 {{ modsecs: {=bool:?}, syssecs: {=bool:?}, bussecs: {=bool:?}, persecs: {=bool:?}, intsecs: {=bool:?}, rstsecs: {=bool:?}, dftsecs: {=bool:?} }}",
-                self.modsecs(),
-                self.syssecs(),
-                self.bussecs(),
-                self.persecs(),
-                self.intsecs(),
-                self.rstsecs(),
-                self.dftsecs()
             )
         }
     }
@@ -36422,7 +31701,7 @@ pub mod regs {
         pub const fn set_hserdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PLL1 clock ready flag."]
+        #[doc = "PLLx clock ready flag."]
         #[must_use]
         #[inline(always)]
         pub const fn pllrdy(&self, n: usize) -> bool {
@@ -36431,7 +31710,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "PLL1 clock ready flag."]
+        #[doc = "PLLx clock ready flag."]
         #[inline(always)]
         pub const fn set_pllrdy(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -36479,58 +31758,34 @@ pub mod regs {
             )
         }
     }
-    #[doc = "RCC StopCCR configuration register."]
+    #[doc = "RCC Stop mode control clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Stopccr(pub u32);
     impl Stopccr {
-        #[doc = "LSI oscillator enable in Run/Sleep mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lsistopenc(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LSI oscillator enable in Run/Sleep mode."]
-        #[inline(always)]
-        pub const fn set_lsistopenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "LSE oscillator enable in Run/Sleep mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lsestopenc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LSE oscillator enable in Run/Sleep mode."]
-        #[inline(always)]
-        pub const fn set_lsestopenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "MSI oscillator enable in Run/Sleep mode."]
+        #[doc = "MSI oscillator enable in Stop mode clear."]
         #[must_use]
         #[inline(always)]
         pub const fn msistopenc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "MSI oscillator enable in Run/Sleep mode."]
+        #[doc = "MSI oscillator enable in Stop mode clear."]
         #[inline(always)]
         pub const fn set_msistopenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "HSI oscillator enable in Run/Sleep mode."]
+        #[doc = "HSI oscillator enable in Stop mode clear."]
         #[must_use]
         #[inline(always)]
         pub const fn hsistopenc(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+            let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "HSI oscillator enable in Run/Sleep mode."]
+        #[doc = "HSI oscillator enable in Stop mode clear."]
         #[inline(always)]
         pub const fn set_hsistopenc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
     }
     impl Default for Stopccr {
@@ -36543,8 +31798,6 @@ pub mod regs {
     impl core::fmt::Debug for Stopccr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Stopccr")
-                .field("lsistopenc", &self.lsistopenc())
-                .field("lsestopenc", &self.lsestopenc())
                 .field("msistopenc", &self.msistopenc())
                 .field("hsistopenc", &self.hsistopenc())
                 .finish()
@@ -36555,9 +31808,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Stopccr {{ lsistopenc: {=bool:?}, lsestopenc: {=bool:?}, msistopenc: {=bool:?}, hsistopenc: {=bool:?} }}",
-                self.lsistopenc(),
-                self.lsestopenc(),
+                "Stopccr {{ msistopenc: {=bool:?}, hsistopenc: {=bool:?} }}",
                 self.msistopenc(),
                 self.hsistopenc()
             )
@@ -36568,53 +31819,29 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Stopcr(pub u32);
     impl Stopcr {
-        #[doc = "LSI oscillator enable in Stop mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lsistopen(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LSI oscillator enable in Stop mode."]
-        #[inline(always)]
-        pub const fn set_lsistopen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "LSE oscillator enable in Stop mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lsestopen(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "LSE oscillator enable in Stop mode."]
-        #[inline(always)]
-        pub const fn set_lsestopen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
         #[doc = "MSI oscillator enable in Stop mode."]
         #[must_use]
         #[inline(always)]
         pub const fn msistopen(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "MSI oscillator enable in Stop mode."]
         #[inline(always)]
         pub const fn set_msistopen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "HSI oscillator enable in Stop mode."]
         #[must_use]
         #[inline(always)]
         pub const fn hsistopen(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
+            let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
         #[doc = "HSI oscillator enable in Stop mode."]
         #[inline(always)]
         pub const fn set_hsistopen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
     }
     impl Default for Stopcr {
@@ -36627,8 +31854,6 @@ pub mod regs {
     impl core::fmt::Debug for Stopcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Stopcr")
-                .field("lsistopen", &self.lsistopen())
-                .field("lsestopen", &self.lsestopen())
                 .field("msistopen", &self.msistopen())
                 .field("hsistopen", &self.hsistopen())
                 .finish()
@@ -36639,15 +31864,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Stopcr {{ lsistopen: {=bool:?}, lsestopen: {=bool:?}, msistopen: {=bool:?}, hsistopen: {=bool:?} }}",
-                self.lsistopen(),
-                self.lsestopen(),
+                "Stopcr {{ msistopen: {=bool:?}, hsistopen: {=bool:?} }}",
                 self.msistopen(),
                 self.hsistopen()
             )
         }
     }
-    #[doc = "RCC Stop configuration register."]
+    #[doc = "RCC Stop mode control set register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Stopcsr(pub u32);
@@ -36709,301 +31932,528 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclknclock {
-        #[doc = "ACLKNC configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "ACLKNC configuration bits are accessible by lock software only."]
-        Lock = 0x01,
+    pub enum Adcpre {
+        #[doc = "ck_ker_adc12 divided by 1"]
+        Div1 = 0x0,
+        #[doc = "ck_ker_adc12 divided by 2"]
+        Div2 = 0x01,
+        #[doc = "ck_ker_adc12 divided by 3"]
+        Div3 = 0x02,
+        #[doc = "ck_ker_adc12 divided by 4"]
+        Div4 = 0x03,
+        #[doc = "ck_ker_adc12 divided by 5"]
+        Div5 = 0x04,
+        #[doc = "ck_ker_adc12 divided by 6"]
+        Div6 = 0x05,
+        #[doc = "ck_ker_adc12 divided by 7"]
+        Div7 = 0x06,
+        #[doc = "ck_ker_adc12 divided by 8"]
+        Div8 = 0x07,
+        #[doc = "ck_ker_adc12 divided by 9"]
+        Div9 = 0x08,
+        #[doc = "ck_ker_adc12 divided by 10"]
+        Div10 = 0x09,
+        #[doc = "ck_ker_adc12 divided by 11"]
+        Div11 = 0x0a,
+        #[doc = "ck_ker_adc12 divided by 12"]
+        Div12 = 0x0b,
+        #[doc = "ck_ker_adc12 divided by 13"]
+        Div13 = 0x0c,
+        #[doc = "ck_ker_adc12 divided by 14"]
+        Div14 = 0x0d,
+        #[doc = "ck_ker_adc12 divided by 15"]
+        Div15 = 0x0e,
+        #[doc = "ck_ker_adc12 divided by 16"]
+        Div16 = 0x0f,
+        #[doc = "ck_ker_adc12 divided by 17"]
+        Div17 = 0x10,
+        #[doc = "ck_ker_adc12 divided by 18"]
+        Div18 = 0x11,
+        #[doc = "ck_ker_adc12 divided by 19"]
+        Div19 = 0x12,
+        #[doc = "ck_ker_adc12 divided by 20"]
+        Div20 = 0x13,
+        #[doc = "ck_ker_adc12 divided by 21"]
+        Div21 = 0x14,
+        #[doc = "ck_ker_adc12 divided by 22"]
+        Div22 = 0x15,
+        #[doc = "ck_ker_adc12 divided by 23"]
+        Div23 = 0x16,
+        #[doc = "ck_ker_adc12 divided by 24"]
+        Div24 = 0x17,
+        #[doc = "ck_ker_adc12 divided by 25"]
+        Div25 = 0x18,
+        #[doc = "ck_ker_adc12 divided by 26"]
+        Div26 = 0x19,
+        #[doc = "ck_ker_adc12 divided by 27"]
+        Div27 = 0x1a,
+        #[doc = "ck_ker_adc12 divided by 28"]
+        Div28 = 0x1b,
+        #[doc = "ck_ker_adc12 divided by 29"]
+        Div29 = 0x1c,
+        #[doc = "ck_ker_adc12 divided by 30"]
+        Div30 = 0x1d,
+        #[doc = "ck_ker_adc12 divided by 31"]
+        Div31 = 0x1e,
+        #[doc = "ck_ker_adc12 divided by 32"]
+        Div32 = 0x1f,
+        #[doc = "ck_ker_adc12 divided by 33"]
+        Div33 = 0x20,
+        #[doc = "ck_ker_adc12 divided by 34"]
+        Div34 = 0x21,
+        #[doc = "ck_ker_adc12 divided by 35"]
+        Div35 = 0x22,
+        #[doc = "ck_ker_adc12 divided by 36"]
+        Div36 = 0x23,
+        #[doc = "ck_ker_adc12 divided by 37"]
+        Div37 = 0x24,
+        #[doc = "ck_ker_adc12 divided by 38"]
+        Div38 = 0x25,
+        #[doc = "ck_ker_adc12 divided by 39"]
+        Div39 = 0x26,
+        #[doc = "ck_ker_adc12 divided by 40"]
+        Div40 = 0x27,
+        #[doc = "ck_ker_adc12 divided by 41"]
+        Div41 = 0x28,
+        #[doc = "ck_ker_adc12 divided by 42"]
+        Div42 = 0x29,
+        #[doc = "ck_ker_adc12 divided by 43"]
+        Div43 = 0x2a,
+        #[doc = "ck_ker_adc12 divided by 44"]
+        Div44 = 0x2b,
+        #[doc = "ck_ker_adc12 divided by 45"]
+        Div45 = 0x2c,
+        #[doc = "ck_ker_adc12 divided by 46"]
+        Div46 = 0x2d,
+        #[doc = "ck_ker_adc12 divided by 47"]
+        Div47 = 0x2e,
+        #[doc = "ck_ker_adc12 divided by 48"]
+        Div48 = 0x2f,
+        #[doc = "ck_ker_adc12 divided by 49"]
+        Div49 = 0x30,
+        #[doc = "ck_ker_adc12 divided by 50"]
+        Div50 = 0x31,
+        #[doc = "ck_ker_adc12 divided by 51"]
+        Div51 = 0x32,
+        #[doc = "ck_ker_adc12 divided by 52"]
+        Div52 = 0x33,
+        #[doc = "ck_ker_adc12 divided by 53"]
+        Div53 = 0x34,
+        #[doc = "ck_ker_adc12 divided by 54"]
+        Div54 = 0x35,
+        #[doc = "ck_ker_adc12 divided by 55"]
+        Div55 = 0x36,
+        #[doc = "ck_ker_adc12 divided by 56"]
+        Div56 = 0x37,
+        #[doc = "ck_ker_adc12 divided by 57"]
+        Div57 = 0x38,
+        #[doc = "ck_ker_adc12 divided by 58"]
+        Div58 = 0x39,
+        #[doc = "ck_ker_adc12 divided by 59"]
+        Div59 = 0x3a,
+        #[doc = "ck_ker_adc12 divided by 60"]
+        Div60 = 0x3b,
+        #[doc = "ck_ker_adc12 divided by 61"]
+        Div61 = 0x3c,
+        #[doc = "ck_ker_adc12 divided by 62"]
+        Div62 = 0x3d,
+        #[doc = "ck_ker_adc12 divided by 63"]
+        Div63 = 0x3e,
+        #[doc = "ck_ker_adc12 divided by 64"]
+        Div64 = 0x3f,
+        #[doc = "ck_ker_adc12 divided by 65"]
+        Div65 = 0x40,
+        #[doc = "ck_ker_adc12 divided by 66"]
+        Div66 = 0x41,
+        #[doc = "ck_ker_adc12 divided by 67"]
+        Div67 = 0x42,
+        #[doc = "ck_ker_adc12 divided by 68"]
+        Div68 = 0x43,
+        #[doc = "ck_ker_adc12 divided by 69"]
+        Div69 = 0x44,
+        #[doc = "ck_ker_adc12 divided by 70"]
+        Div70 = 0x45,
+        #[doc = "ck_ker_adc12 divided by 71"]
+        Div71 = 0x46,
+        #[doc = "ck_ker_adc12 divided by 72"]
+        Div72 = 0x47,
+        #[doc = "ck_ker_adc12 divided by 73"]
+        Div73 = 0x48,
+        #[doc = "ck_ker_adc12 divided by 74"]
+        Div74 = 0x49,
+        #[doc = "ck_ker_adc12 divided by 75"]
+        Div75 = 0x4a,
+        #[doc = "ck_ker_adc12 divided by 76"]
+        Div76 = 0x4b,
+        #[doc = "ck_ker_adc12 divided by 77"]
+        Div77 = 0x4c,
+        #[doc = "ck_ker_adc12 divided by 78"]
+        Div78 = 0x4d,
+        #[doc = "ck_ker_adc12 divided by 79"]
+        Div79 = 0x4e,
+        #[doc = "ck_ker_adc12 divided by 80"]
+        Div80 = 0x4f,
+        #[doc = "ck_ker_adc12 divided by 81"]
+        Div81 = 0x50,
+        #[doc = "ck_ker_adc12 divided by 82"]
+        Div82 = 0x51,
+        #[doc = "ck_ker_adc12 divided by 83"]
+        Div83 = 0x52,
+        #[doc = "ck_ker_adc12 divided by 84"]
+        Div84 = 0x53,
+        #[doc = "ck_ker_adc12 divided by 85"]
+        Div85 = 0x54,
+        #[doc = "ck_ker_adc12 divided by 86"]
+        Div86 = 0x55,
+        #[doc = "ck_ker_adc12 divided by 87"]
+        Div87 = 0x56,
+        #[doc = "ck_ker_adc12 divided by 88"]
+        Div88 = 0x57,
+        #[doc = "ck_ker_adc12 divided by 89"]
+        Div89 = 0x58,
+        #[doc = "ck_ker_adc12 divided by 90"]
+        Div90 = 0x59,
+        #[doc = "ck_ker_adc12 divided by 91"]
+        Div91 = 0x5a,
+        #[doc = "ck_ker_adc12 divided by 92"]
+        Div92 = 0x5b,
+        #[doc = "ck_ker_adc12 divided by 93"]
+        Div93 = 0x5c,
+        #[doc = "ck_ker_adc12 divided by 94"]
+        Div94 = 0x5d,
+        #[doc = "ck_ker_adc12 divided by 95"]
+        Div95 = 0x5e,
+        #[doc = "ck_ker_adc12 divided by 96"]
+        Div96 = 0x5f,
+        #[doc = "ck_ker_adc12 divided by 97"]
+        Div97 = 0x60,
+        #[doc = "ck_ker_adc12 divided by 98"]
+        Div98 = 0x61,
+        #[doc = "ck_ker_adc12 divided by 99"]
+        Div99 = 0x62,
+        #[doc = "ck_ker_adc12 divided by 100"]
+        Div100 = 0x63,
+        #[doc = "ck_ker_adc12 divided by 101"]
+        Div101 = 0x64,
+        #[doc = "ck_ker_adc12 divided by 102"]
+        Div102 = 0x65,
+        #[doc = "ck_ker_adc12 divided by 103"]
+        Div103 = 0x66,
+        #[doc = "ck_ker_adc12 divided by 104"]
+        Div104 = 0x67,
+        #[doc = "ck_ker_adc12 divided by 105"]
+        Div105 = 0x68,
+        #[doc = "ck_ker_adc12 divided by 106"]
+        Div106 = 0x69,
+        #[doc = "ck_ker_adc12 divided by 107"]
+        Div107 = 0x6a,
+        #[doc = "ck_ker_adc12 divided by 108"]
+        Div108 = 0x6b,
+        #[doc = "ck_ker_adc12 divided by 109"]
+        Div109 = 0x6c,
+        #[doc = "ck_ker_adc12 divided by 110"]
+        Div110 = 0x6d,
+        #[doc = "ck_ker_adc12 divided by 111"]
+        Div111 = 0x6e,
+        #[doc = "ck_ker_adc12 divided by 112"]
+        Div112 = 0x6f,
+        #[doc = "ck_ker_adc12 divided by 113"]
+        Div113 = 0x70,
+        #[doc = "ck_ker_adc12 divided by 114"]
+        Div114 = 0x71,
+        #[doc = "ck_ker_adc12 divided by 115"]
+        Div115 = 0x72,
+        #[doc = "ck_ker_adc12 divided by 116"]
+        Div116 = 0x73,
+        #[doc = "ck_ker_adc12 divided by 117"]
+        Div117 = 0x74,
+        #[doc = "ck_ker_adc12 divided by 118"]
+        Div118 = 0x75,
+        #[doc = "ck_ker_adc12 divided by 119"]
+        Div119 = 0x76,
+        #[doc = "ck_ker_adc12 divided by 120"]
+        Div120 = 0x77,
+        #[doc = "ck_ker_adc12 divided by 121"]
+        Div121 = 0x78,
+        #[doc = "ck_ker_adc12 divided by 122"]
+        Div122 = 0x79,
+        #[doc = "ck_ker_adc12 divided by 123"]
+        Div123 = 0x7a,
+        #[doc = "ck_ker_adc12 divided by 124"]
+        Div124 = 0x7b,
+        #[doc = "ck_ker_adc12 divided by 125"]
+        Div125 = 0x7c,
+        #[doc = "ck_ker_adc12 divided by 126"]
+        Div126 = 0x7d,
+        #[doc = "ck_ker_adc12 divided by 127"]
+        Div127 = 0x7e,
+        #[doc = "ck_ker_adc12 divided by 128"]
+        Div128 = 0x7f,
+        #[doc = "ck_ker_adc12 divided by 129"]
+        Div129 = 0x80,
+        #[doc = "ck_ker_adc12 divided by 130"]
+        Div130 = 0x81,
+        #[doc = "ck_ker_adc12 divided by 131"]
+        Div131 = 0x82,
+        #[doc = "ck_ker_adc12 divided by 132"]
+        Div132 = 0x83,
+        #[doc = "ck_ker_adc12 divided by 133"]
+        Div133 = 0x84,
+        #[doc = "ck_ker_adc12 divided by 134"]
+        Div134 = 0x85,
+        #[doc = "ck_ker_adc12 divided by 135"]
+        Div135 = 0x86,
+        #[doc = "ck_ker_adc12 divided by 136"]
+        Div136 = 0x87,
+        #[doc = "ck_ker_adc12 divided by 137"]
+        Div137 = 0x88,
+        #[doc = "ck_ker_adc12 divided by 138"]
+        Div138 = 0x89,
+        #[doc = "ck_ker_adc12 divided by 139"]
+        Div139 = 0x8a,
+        #[doc = "ck_ker_adc12 divided by 140"]
+        Div140 = 0x8b,
+        #[doc = "ck_ker_adc12 divided by 141"]
+        Div141 = 0x8c,
+        #[doc = "ck_ker_adc12 divided by 142"]
+        Div142 = 0x8d,
+        #[doc = "ck_ker_adc12 divided by 143"]
+        Div143 = 0x8e,
+        #[doc = "ck_ker_adc12 divided by 144"]
+        Div144 = 0x8f,
+        #[doc = "ck_ker_adc12 divided by 145"]
+        Div145 = 0x90,
+        #[doc = "ck_ker_adc12 divided by 146"]
+        Div146 = 0x91,
+        #[doc = "ck_ker_adc12 divided by 147"]
+        Div147 = 0x92,
+        #[doc = "ck_ker_adc12 divided by 148"]
+        Div148 = 0x93,
+        #[doc = "ck_ker_adc12 divided by 149"]
+        Div149 = 0x94,
+        #[doc = "ck_ker_adc12 divided by 150"]
+        Div150 = 0x95,
+        #[doc = "ck_ker_adc12 divided by 151"]
+        Div151 = 0x96,
+        #[doc = "ck_ker_adc12 divided by 152"]
+        Div152 = 0x97,
+        #[doc = "ck_ker_adc12 divided by 153"]
+        Div153 = 0x98,
+        #[doc = "ck_ker_adc12 divided by 154"]
+        Div154 = 0x99,
+        #[doc = "ck_ker_adc12 divided by 155"]
+        Div155 = 0x9a,
+        #[doc = "ck_ker_adc12 divided by 156"]
+        Div156 = 0x9b,
+        #[doc = "ck_ker_adc12 divided by 157"]
+        Div157 = 0x9c,
+        #[doc = "ck_ker_adc12 divided by 158"]
+        Div158 = 0x9d,
+        #[doc = "ck_ker_adc12 divided by 159"]
+        Div159 = 0x9e,
+        #[doc = "ck_ker_adc12 divided by 160"]
+        Div160 = 0x9f,
+        #[doc = "ck_ker_adc12 divided by 161"]
+        Div161 = 0xa0,
+        #[doc = "ck_ker_adc12 divided by 162"]
+        Div162 = 0xa1,
+        #[doc = "ck_ker_adc12 divided by 163"]
+        Div163 = 0xa2,
+        #[doc = "ck_ker_adc12 divided by 164"]
+        Div164 = 0xa3,
+        #[doc = "ck_ker_adc12 divided by 165"]
+        Div165 = 0xa4,
+        #[doc = "ck_ker_adc12 divided by 166"]
+        Div166 = 0xa5,
+        #[doc = "ck_ker_adc12 divided by 167"]
+        Div167 = 0xa6,
+        #[doc = "ck_ker_adc12 divided by 168"]
+        Div168 = 0xa7,
+        #[doc = "ck_ker_adc12 divided by 169"]
+        Div169 = 0xa8,
+        #[doc = "ck_ker_adc12 divided by 170"]
+        Div170 = 0xa9,
+        #[doc = "ck_ker_adc12 divided by 171"]
+        Div171 = 0xaa,
+        #[doc = "ck_ker_adc12 divided by 172"]
+        Div172 = 0xab,
+        #[doc = "ck_ker_adc12 divided by 173"]
+        Div173 = 0xac,
+        #[doc = "ck_ker_adc12 divided by 174"]
+        Div174 = 0xad,
+        #[doc = "ck_ker_adc12 divided by 175"]
+        Div175 = 0xae,
+        #[doc = "ck_ker_adc12 divided by 176"]
+        Div176 = 0xaf,
+        #[doc = "ck_ker_adc12 divided by 177"]
+        Div177 = 0xb0,
+        #[doc = "ck_ker_adc12 divided by 178"]
+        Div178 = 0xb1,
+        #[doc = "ck_ker_adc12 divided by 179"]
+        Div179 = 0xb2,
+        #[doc = "ck_ker_adc12 divided by 180"]
+        Div180 = 0xb3,
+        #[doc = "ck_ker_adc12 divided by 181"]
+        Div181 = 0xb4,
+        #[doc = "ck_ker_adc12 divided by 182"]
+        Div182 = 0xb5,
+        #[doc = "ck_ker_adc12 divided by 183"]
+        Div183 = 0xb6,
+        #[doc = "ck_ker_adc12 divided by 184"]
+        Div184 = 0xb7,
+        #[doc = "ck_ker_adc12 divided by 185"]
+        Div185 = 0xb8,
+        #[doc = "ck_ker_adc12 divided by 186"]
+        Div186 = 0xb9,
+        #[doc = "ck_ker_adc12 divided by 187"]
+        Div187 = 0xba,
+        #[doc = "ck_ker_adc12 divided by 188"]
+        Div188 = 0xbb,
+        #[doc = "ck_ker_adc12 divided by 189"]
+        Div189 = 0xbc,
+        #[doc = "ck_ker_adc12 divided by 190"]
+        Div190 = 0xbd,
+        #[doc = "ck_ker_adc12 divided by 191"]
+        Div191 = 0xbe,
+        #[doc = "ck_ker_adc12 divided by 192"]
+        Div192 = 0xbf,
+        #[doc = "ck_ker_adc12 divided by 193"]
+        Div193 = 0xc0,
+        #[doc = "ck_ker_adc12 divided by 194"]
+        Div194 = 0xc1,
+        #[doc = "ck_ker_adc12 divided by 195"]
+        Div195 = 0xc2,
+        #[doc = "ck_ker_adc12 divided by 196"]
+        Div196 = 0xc3,
+        #[doc = "ck_ker_adc12 divided by 197"]
+        Div197 = 0xc4,
+        #[doc = "ck_ker_adc12 divided by 198"]
+        Div198 = 0xc5,
+        #[doc = "ck_ker_adc12 divided by 199"]
+        Div199 = 0xc6,
+        #[doc = "ck_ker_adc12 divided by 200"]
+        Div200 = 0xc7,
+        #[doc = "ck_ker_adc12 divided by 201"]
+        Div201 = 0xc8,
+        #[doc = "ck_ker_adc12 divided by 202"]
+        Div202 = 0xc9,
+        #[doc = "ck_ker_adc12 divided by 203"]
+        Div203 = 0xca,
+        #[doc = "ck_ker_adc12 divided by 204"]
+        Div204 = 0xcb,
+        #[doc = "ck_ker_adc12 divided by 205"]
+        Div205 = 0xcc,
+        #[doc = "ck_ker_adc12 divided by 206"]
+        Div206 = 0xcd,
+        #[doc = "ck_ker_adc12 divided by 207"]
+        Div207 = 0xce,
+        #[doc = "ck_ker_adc12 divided by 208"]
+        Div208 = 0xcf,
+        #[doc = "ck_ker_adc12 divided by 209"]
+        Div209 = 0xd0,
+        #[doc = "ck_ker_adc12 divided by 210"]
+        Div210 = 0xd1,
+        #[doc = "ck_ker_adc12 divided by 211"]
+        Div211 = 0xd2,
+        #[doc = "ck_ker_adc12 divided by 212"]
+        Div212 = 0xd3,
+        #[doc = "ck_ker_adc12 divided by 213"]
+        Div213 = 0xd4,
+        #[doc = "ck_ker_adc12 divided by 214"]
+        Div214 = 0xd5,
+        #[doc = "ck_ker_adc12 divided by 215"]
+        Div215 = 0xd6,
+        #[doc = "ck_ker_adc12 divided by 216"]
+        Div216 = 0xd7,
+        #[doc = "ck_ker_adc12 divided by 217"]
+        Div217 = 0xd8,
+        #[doc = "ck_ker_adc12 divided by 218"]
+        Div218 = 0xd9,
+        #[doc = "ck_ker_adc12 divided by 219"]
+        Div219 = 0xda,
+        #[doc = "ck_ker_adc12 divided by 220"]
+        Div220 = 0xdb,
+        #[doc = "ck_ker_adc12 divided by 221"]
+        Div221 = 0xdc,
+        #[doc = "ck_ker_adc12 divided by 222"]
+        Div222 = 0xdd,
+        #[doc = "ck_ker_adc12 divided by 223"]
+        Div223 = 0xde,
+        #[doc = "ck_ker_adc12 divided by 224"]
+        Div224 = 0xdf,
+        #[doc = "ck_ker_adc12 divided by 225"]
+        Div225 = 0xe0,
+        #[doc = "ck_ker_adc12 divided by 226"]
+        Div226 = 0xe1,
+        #[doc = "ck_ker_adc12 divided by 227"]
+        Div227 = 0xe2,
+        #[doc = "ck_ker_adc12 divided by 228"]
+        Div228 = 0xe3,
+        #[doc = "ck_ker_adc12 divided by 229"]
+        Div229 = 0xe4,
+        #[doc = "ck_ker_adc12 divided by 230"]
+        Div230 = 0xe5,
+        #[doc = "ck_ker_adc12 divided by 231"]
+        Div231 = 0xe6,
+        #[doc = "ck_ker_adc12 divided by 232"]
+        Div232 = 0xe7,
+        #[doc = "ck_ker_adc12 divided by 233"]
+        Div233 = 0xe8,
+        #[doc = "ck_ker_adc12 divided by 234"]
+        Div234 = 0xe9,
+        #[doc = "ck_ker_adc12 divided by 235"]
+        Div235 = 0xea,
+        #[doc = "ck_ker_adc12 divided by 236"]
+        Div236 = 0xeb,
+        #[doc = "ck_ker_adc12 divided by 237"]
+        Div237 = 0xec,
+        #[doc = "ck_ker_adc12 divided by 238"]
+        Div238 = 0xed,
+        #[doc = "ck_ker_adc12 divided by 239"]
+        Div239 = 0xee,
+        #[doc = "ck_ker_adc12 divided by 240"]
+        Div240 = 0xef,
+        #[doc = "ck_ker_adc12 divided by 241"]
+        Div241 = 0xf0,
+        #[doc = "ck_ker_adc12 divided by 242"]
+        Div242 = 0xf1,
+        #[doc = "ck_ker_adc12 divided by 243"]
+        Div243 = 0xf2,
+        #[doc = "ck_ker_adc12 divided by 244"]
+        Div244 = 0xf3,
+        #[doc = "ck_ker_adc12 divided by 245"]
+        Div245 = 0xf4,
+        #[doc = "ck_ker_adc12 divided by 246"]
+        Div246 = 0xf5,
+        #[doc = "ck_ker_adc12 divided by 247"]
+        Div247 = 0xf6,
+        #[doc = "ck_ker_adc12 divided by 248"]
+        Div248 = 0xf7,
+        #[doc = "ck_ker_adc12 divided by 249"]
+        Div249 = 0xf8,
+        #[doc = "ck_ker_adc12 divided by 250"]
+        Div250 = 0xf9,
+        #[doc = "ck_ker_adc12 divided by 251"]
+        Div251 = 0xfa,
+        #[doc = "ck_ker_adc12 divided by 252"]
+        Div252 = 0xfb,
+        #[doc = "ck_ker_adc12 divided by 253"]
+        Div253 = 0xfc,
+        #[doc = "ck_ker_adc12 divided by 254"]
+        Div254 = 0xfd,
+        #[doc = "ck_ker_adc12 divided by 255"]
+        Div255 = 0xfe,
+        #[doc = "ck_ker_adc12 divided by 256"]
+        Div256 = 0xff,
     }
-    impl Aclknclock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclknclock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclknclock {
-        #[inline(always)]
-        fn from(val: u8) -> Aclknclock {
-            Aclknclock::from_bits(val)
-        }
-    }
-    impl From<Aclknclock> for u8 {
-        #[inline(always)]
-        fn from(val: Aclknclock) -> u8 {
-            Aclknclock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclkncpub {
-        #[doc = "ACLKNC configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "ACLKNC configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Aclkncpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclkncpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclkncpub {
-        #[inline(always)]
-        fn from(val: u8) -> Aclkncpub {
-            Aclkncpub::from_bits(val)
-        }
-    }
-    impl From<Aclkncpub> for u8 {
-        #[inline(always)]
-        fn from(val: Aclkncpub) -> u8 {
-            Aclkncpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclkncpv {
-        #[doc = "ACLKNC configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "ACLKNC configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Aclkncpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclkncpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclkncpv {
-        #[inline(always)]
-        fn from(val: u8) -> Aclkncpv {
-            Aclkncpv::from_bits(val)
-        }
-    }
-    impl From<Aclkncpv> for u8 {
-        #[inline(always)]
-        fn from(val: Aclkncpv) -> u8 {
-            Aclkncpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclkncsec {
-        #[doc = "ACLKNC configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "ACLKNC configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Aclkncsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclkncsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclkncsec {
-        #[inline(always)]
-        fn from(val: u8) -> Aclkncsec {
-            Aclkncsec::from_bits(val)
-        }
-    }
-    impl From<Aclkncsec> for u8 {
-        #[inline(always)]
-        fn from(val: Aclkncsec) -> u8 {
-            Aclkncsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclknlock {
-        #[doc = "ACLKN configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "ACLKN configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Aclknlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclknlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclknlock {
-        #[inline(always)]
-        fn from(val: u8) -> Aclknlock {
-            Aclknlock::from_bits(val)
-        }
-    }
-    impl From<Aclknlock> for u8 {
-        #[inline(always)]
-        fn from(val: Aclknlock) -> u8 {
-            Aclknlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclknpub {
-        #[doc = "ACLKN configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "ACLKN configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Aclknpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclknpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclknpub {
-        #[inline(always)]
-        fn from(val: u8) -> Aclknpub {
-            Aclknpub::from_bits(val)
-        }
-    }
-    impl From<Aclknpub> for u8 {
-        #[inline(always)]
-        fn from(val: Aclknpub) -> u8 {
-            Aclknpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclknpv {
-        #[doc = "ACLKN configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "ACLKN configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Aclknpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclknpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclknpv {
-        #[inline(always)]
-        fn from(val: u8) -> Aclknpv {
-            Aclknpv::from_bits(val)
-        }
-    }
-    impl From<Aclknpv> for u8 {
-        #[inline(always)]
-        fn from(val: Aclknpv) -> u8 {
-            Aclknpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Aclknsec {
-        #[doc = "ACLKN configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "ACLKN configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Aclknsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Aclknsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Aclknsec {
-        #[inline(always)]
-        fn from(val: u8) -> Aclknsec {
-            Aclknsec::from_bits(val)
-        }
-    }
-    impl From<Aclknsec> for u8 {
-        #[inline(always)]
-        fn from(val: Aclknsec) -> u8 {
-            Aclknsec::to_bits(val)
-        }
-    }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Adcpre(u8);
     impl Adcpre {
-        #[doc = "ck_icn_p_adf1 is divided by 1."]
-        pub const Div1: Self = Self(0x0);
-        #[doc = "ck_icn_p_adf1 is divided by 2."]
-        pub const Div2: Self = Self(0x01);
-        #[doc = "ck_icn_p_adf1 is divided by 3."]
-        pub const Div3: Self = Self(0x02);
-        #[doc = "ck_icn_p_adf1 is divided by 4."]
-        pub const Div4: Self = Self(0x03);
-    }
-    impl Adcpre {
+        #[inline(always)]
         pub const fn from_bits(val: u8) -> Adcpre {
-            Self(val & 0xff)
+            unsafe { core::mem::transmute(val & 0xff) }
         }
+        #[inline(always)]
         pub const fn to_bits(self) -> u8 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Adcpre {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Div1"),
-                0x01 => f.write_str("Div2"),
-                0x02 => f.write_str("Div3"),
-                0x03 => f.write_str("Div4"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Adcpre {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Div1"),
-                0x01 => defmt::write!(f, "Div2"),
-                0x02 => defmt::write!(f, "Div3"),
-                0x03 => defmt::write!(f, "Div4"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
+            unsafe { core::mem::transmute(self) }
         }
     }
     impl From<u8> for Adcpre {
@@ -37110,614 +32560,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahblock {
-        #[doc = "AHB1 configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "AHB1 configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Ahblock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahblock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahblock {
-        #[inline(always)]
-        fn from(val: u8) -> Ahblock {
-            Ahblock::from_bits(val)
-        }
-    }
-    impl From<Ahblock> for u8 {
-        #[inline(always)]
-        fn from(val: Ahblock) -> u8 {
-            Ahblock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbmlock {
-        #[doc = "AHBM configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "AHBM configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Ahbmlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbmlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbmlock {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbmlock {
-            Ahbmlock::from_bits(val)
-        }
-    }
-    impl From<Ahbmlock> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbmlock) -> u8 {
-            Ahbmlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbmpub {
-        #[doc = "AHBM configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "AHBM configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Ahbmpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbmpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbmpub {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbmpub {
-            Ahbmpub::from_bits(val)
-        }
-    }
-    impl From<Ahbmpub> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbmpub) -> u8 {
-            Ahbmpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbmpv {
-        #[doc = "AHBM configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "AHBM configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Ahbmpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbmpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbmpv {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbmpv {
-            Ahbmpv::from_bits(val)
-        }
-    }
-    impl From<Ahbmpv> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbmpv) -> u8 {
-            Ahbmpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbmsec {
-        #[doc = "AHBM configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "AHBM configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Ahbmsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbmsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbmsec {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbmsec {
-            Ahbmsec::from_bits(val)
-        }
-    }
-    impl From<Ahbmsec> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbmsec) -> u8 {
-            Ahbmsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbpub {
-        #[doc = "AHB1 configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "AHB1 configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Ahbpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbpub {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbpub {
-            Ahbpub::from_bits(val)
-        }
-    }
-    impl From<Ahbpub> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbpub) -> u8 {
-            Ahbpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbpv {
-        #[doc = "AHB1 configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "AHB1 configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Ahbpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbpv {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbpv {
-            Ahbpv::from_bits(val)
-        }
-    }
-    impl From<Ahbpv> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbpv) -> u8 {
-            Ahbpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbsec {
-        #[doc = "AHB1 configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "AHB1 configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Ahbsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbsec {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbsec {
-            Ahbsec::from_bits(val)
-        }
-    }
-    impl From<Ahbsec> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbsec) -> u8 {
-            Ahbsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ahbsrampub {
-        #[doc = "AHBSRAM1 configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "AHBSRAM1 configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Ahbsrampub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ahbsrampub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ahbsrampub {
-        #[inline(always)]
-        fn from(val: u8) -> Ahbsrampub {
-            Ahbsrampub::from_bits(val)
-        }
-    }
-    impl From<Ahbsrampub> for u8 {
-        #[inline(always)]
-        fn from(val: Ahbsrampub) -> u8 {
-            Ahbsrampub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Apblock {
-        #[doc = "APB1 configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "APB1 configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Apblock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Apblock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Apblock {
-        #[inline(always)]
-        fn from(val: u8) -> Apblock {
-            Apblock::from_bits(val)
-        }
-    }
-    impl From<Apblock> for u8 {
-        #[inline(always)]
-        fn from(val: Apblock) -> u8 {
-            Apblock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Apbpub {
-        #[doc = "APB1 configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "APB1 configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Apbpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Apbpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Apbpub {
-        #[inline(always)]
-        fn from(val: u8) -> Apbpub {
-            Apbpub::from_bits(val)
-        }
-    }
-    impl From<Apbpub> for u8 {
-        #[inline(always)]
-        fn from(val: Apbpub) -> u8 {
-            Apbpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Apbpv {
-        #[doc = "APB1 configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "APB1 configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Apbpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Apbpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Apbpv {
-        #[inline(always)]
-        fn from(val: u8) -> Apbpv {
-            Apbpv::from_bits(val)
-        }
-    }
-    impl From<Apbpv> for u8 {
-        #[inline(always)]
-        fn from(val: Apbpv) -> u8 {
-            Apbpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Apbsec {
-        #[doc = "APB1 configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "APB1 configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Apbsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Apbsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Apbsec {
-        #[inline(always)]
-        fn from(val: u8) -> Apbsec {
-            Apbsec::from_bits(val)
-        }
-    }
-    impl From<Apbsec> for u8 {
-        #[inline(always)]
-        fn from(val: Apbsec) -> u8 {
-            Apbsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Axisrampub {
-        #[doc = "AXISRAM1 configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "AXISRAM1 configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Axisrampub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Axisrampub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Axisrampub {
-        #[inline(always)]
-        fn from(val: u8) -> Axisrampub {
-            Axisrampub::from_bits(val)
-        }
-    }
-    impl From<Axisrampub> for u8 {
-        #[inline(always)]
-        fn from(val: Axisrampub) -> u8 {
-            Axisrampub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Bkpsrampub {
-        #[doc = "BKPSRAM configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "BKPSRAM configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Bkpsrampub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Bkpsrampub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Bkpsrampub {
-        #[inline(always)]
-        fn from(val: u8) -> Bkpsrampub {
-            Bkpsrampub::from_bits(val)
-        }
-    }
-    impl From<Bkpsrampub> for u8 {
-        #[inline(always)]
-        fn from(val: Bkpsrampub) -> u8 {
-            Bkpsrampub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Buslock {
-        #[doc = "BUS configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "BUS configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Buslock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Buslock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Buslock {
-        #[inline(always)]
-        fn from(val: u8) -> Buslock {
-            Buslock::from_bits(val)
-        }
-    }
-    impl From<Buslock> for u8 {
-        #[inline(always)]
-        fn from(val: Buslock) -> u8 {
-            Buslock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Buspub {
-        #[doc = "BUS configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "BUS configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Buspub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Buspub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Buspub {
-        #[inline(always)]
-        fn from(val: u8) -> Buspub {
-            Buspub::from_bits(val)
-        }
-    }
-    impl From<Buspub> for u8 {
-        #[inline(always)]
-        fn from(val: Buspub) -> u8 {
-            Buspub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Buspv {
-        #[doc = "BUS configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "BUS configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Buspv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Buspv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Buspv {
-        #[inline(always)]
-        fn from(val: u8) -> Buspv {
-            Buspv::from_bits(val)
-        }
-    }
-    impl From<Buspv> for u8 {
-        #[inline(always)]
-        fn from(val: Buspv) -> u8 {
-            Buspv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Bussec {
-        #[doc = "BUS configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "BUS configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Bussec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Bussec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Bussec {
-        #[inline(always)]
-        fn from(val: u8) -> Bussec {
-            Bussec::from_bits(val)
-        }
-    }
-    impl From<Bussec> for u8 {
-        #[inline(always)]
-        fn from(val: Bussec) -> u8 {
-            Bussec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Cpusw {
         #[doc = "hsi_ck selected as system clock (default after reset)."]
         Hsi = 0x0,
@@ -37790,134 +32632,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Dftlock {
-        #[doc = "DFT configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "DFT configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Dftlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Dftlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Dftlock {
-        #[inline(always)]
-        fn from(val: u8) -> Dftlock {
-            Dftlock::from_bits(val)
-        }
-    }
-    impl From<Dftlock> for u8 {
-        #[inline(always)]
-        fn from(val: Dftlock) -> u8 {
-            Dftlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Dftpub {
-        #[doc = "DFT configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "DFT configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Dftpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Dftpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Dftpub {
-        #[inline(always)]
-        fn from(val: u8) -> Dftpub {
-            Dftpub::from_bits(val)
-        }
-    }
-    impl From<Dftpub> for u8 {
-        #[inline(always)]
-        fn from(val: Dftpub) -> u8 {
-            Dftpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Dftpv {
-        #[doc = "DFT configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "DFT configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Dftpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Dftpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Dftpv {
-        #[inline(always)]
-        fn from(val: u8) -> Dftpv {
-            Dftpv::from_bits(val)
-        }
-    }
-    impl From<Dftpv> for u8 {
-        #[inline(always)]
-        fn from(val: Dftpv) -> u8 {
-            Dftpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Dftsec {
-        #[doc = "DFT configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "DFT configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Dftsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Dftsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Dftsec {
-        #[inline(always)]
-        fn from(val: u8) -> Dftsec {
-            Dftsec::from_bits(val)
-        }
-    }
-    impl From<Dftsec> for u8 {
-        #[inline(always)]
-        fn from(val: Dftsec) -> u8 {
-            Dftsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Dftsel {
         #[doc = "jtag_tck selected as reference clock (default after reset)."]
         JtagTck = 0x0,
@@ -37951,25 +32665,38 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Eadly {
-        #[doc = "sysrstn low pulse duration is guaranteed by the pulse stretcher of the PAD. The RPCTL is bypassed (default after reset)."]
-        Bypass = 0x0,
-        #[doc = "The guaranteed sysrstn low pulse duration is about 1 ms (1 x 32 lsi_ck cycles)."]
-        _1ms = 0x01,
-        #[doc = "The guaranteed sysrstn low pulse duration is about 2 ms (2 x 32 lsi_ck cycles)."]
-        _2ms = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
+        #[doc = "No extra delay added by the BOOTROM"]
+        NoDelay = 0x0,
+        #[doc = "100 us"]
+        Us100 = 0x01,
+        #[doc = "200 us"]
+        Us200 = 0x02,
+        #[doc = "500 us"]
+        Us500 = 0x03,
+        #[doc = "1 ms"]
+        Ms1 = 0x04,
+        #[doc = "2 ms"]
+        Ms2 = 0x05,
+        #[doc = "5 ms (default after reset)"]
+        Ms5 = 0x06,
+        #[doc = "10 ms"]
+        Ms10 = 0x07,
+        #[doc = "20 ms"]
+        Ms20 = 0x08,
+        #[doc = "50 ms"]
+        Ms50 = 0x09,
+        #[doc = "100 ms"]
+        Ms100 = 0x0a,
+        #[doc = "200 ms"]
+        Ms200 = 0x0b,
+        #[doc = "500 ms"]
+        Ms500 = 0x0c,
+        #[doc = "1 s"]
+        S1 = 0x0d,
+        #[doc = "2 s"]
+        S2 = 0x0e,
+        #[doc = "5 s"]
+        S5 = 0x0f,
     }
     impl Eadly {
         #[inline(always)]
@@ -38033,59 +32760,38 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ethgtxclksel {
-        #[doc = "MII."]
-        Mii = 0x0,
-        #[doc = "RGMII."]
-        Rgmii = 0x01,
-    }
-    impl Ethgtxclksel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ethgtxclksel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ethgtxclksel {
-        #[inline(always)]
-        fn from(val: u8) -> Ethgtxclksel {
-            Ethgtxclksel::from_bits(val)
-        }
-    }
-    impl From<Ethgtxclksel> for u8 {
-        #[inline(always)]
-        fn from(val: Ethgtxclksel) -> u8 {
-            Ethgtxclksel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ethptpdiv {
-        #[doc = "ck_ker_eth1ptp is divided by 1."]
+        #[doc = "ck_ker_eth1ptp divided by 1"]
         Div1 = 0x0,
-        #[doc = "ck_ker_eth1ptp is divided by 2."]
+        #[doc = "ck_ker_eth1ptp divided by 2"]
         Div2 = 0x01,
-        #[doc = "ck_ker_eth1ptp is divided by 3."]
+        #[doc = "ck_ker_eth1ptp divided by 3"]
         Div3 = 0x02,
-        #[doc = "ck_ker_eth1ptp is divided by 4."]
+        #[doc = "ck_ker_eth1ptp divided by 4"]
         Div4 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        #[doc = "ck_ker_eth1ptp is divided by 16."]
+        #[doc = "ck_ker_eth1ptp divided by 5"]
+        Div5 = 0x04,
+        #[doc = "ck_ker_eth1ptp divided by 6"]
+        Div6 = 0x05,
+        #[doc = "ck_ker_eth1ptp divided by 7"]
+        Div7 = 0x06,
+        #[doc = "ck_ker_eth1ptp divided by 8"]
+        Div8 = 0x07,
+        #[doc = "ck_ker_eth1ptp divided by 9"]
+        Div9 = 0x08,
+        #[doc = "ck_ker_eth1ptp divided by 10"]
+        Div10 = 0x09,
+        #[doc = "ck_ker_eth1ptp divided by 11"]
+        Div11 = 0x0a,
+        #[doc = "ck_ker_eth1ptp divided by 12"]
+        Div12 = 0x0b,
+        #[doc = "ck_ker_eth1ptp divided by 13"]
+        Div13 = 0x0c,
+        #[doc = "ck_ker_eth1ptp divided by 14"]
+        Div14 = 0x0d,
+        #[doc = "ck_ker_eth1ptp divided by 15"]
+        Div15 = 0x0e,
+        #[doc = "ck_ker_eth1ptp divided by 16"]
         Div16 = 0x0f,
     }
     impl Ethptpdiv {
@@ -38150,38 +32856,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ethpwrdownack {
-        #[doc = "Power-down sequence start not yet acknowledged."]
-        NotAck = 0x0,
-        #[doc = "Power-down sequence start acknowledged."]
-        Ack = 0x01,
-    }
-    impl Ethpwrdownack {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ethpwrdownack {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ethpwrdownack {
-        #[inline(always)]
-        fn from(val: u8) -> Ethpwrdownack {
-            Ethpwrdownack::from_bits(val)
-        }
-    }
-    impl From<Ethpwrdownack> for u8 {
-        #[inline(always)]
-        fn from(val: Ethpwrdownack) -> u8 {
-            Ethpwrdownack::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Fdcansel {
         #[doc = "pclk1 selected as reference clock."]
         Pclk1 = 0x0,
@@ -38218,38 +32892,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Flexrampub {
-        #[doc = "FLEXRAM configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "FLEXRAM configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Flexrampub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Flexrampub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Flexrampub {
-        #[inline(always)]
-        fn from(val: u8) -> Flexrampub {
-            Flexrampub::from_bits(val)
-        }
-    }
-    impl From<Flexrampub> for u8 {
-        #[inline(always)]
-        fn from(val: Flexrampub) -> u8 {
-            Flexrampub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Fmcsel {
         #[doc = "hclk5 selected as reference clock."]
         Hclk5 = 0x0,
@@ -38280,42 +32922,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Fmcsel) -> u8 {
             Fmcsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fmcsels {
-        #[doc = "hclk5 selected as FMC clock (default after reset)."]
-        Hclk5 = 0x0,
-        #[doc = "per_ck selected as FMC clock."]
-        Per = 0x01,
-        #[doc = "ic3_ck selected as FMC clock."]
-        Ic3 = 0x02,
-        #[doc = "ic4_ck selected as FMC clock."]
-        Ic4 = 0x03,
-    }
-    impl Fmcsels {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fmcsels {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fmcsels {
-        #[inline(always)]
-        fn from(val: u8) -> Fmcsels {
-            Fmcsels::from_bits(val)
-        }
-    }
-    impl From<Fmcsels> for u8 {
-        #[inline(always)]
-        fn from(val: Fmcsels) -> u8 {
-            Fmcsels::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -38367,27 +32973,38 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Hsecssbpre {
-        #[doc = "HSI clock is divided by 1."]
+        #[doc = "HSI clock divided by 1"]
         Div1 = 0x0,
-        #[doc = "HSI clock is divided by 2 (default after reset)."]
+        #[doc = "HSI clock divided by 2"]
         Div2 = 0x01,
-        #[doc = "HSI clock is divided by 3."]
+        #[doc = "HSI clock divided by 3"]
         Div3 = 0x02,
-        #[doc = "HSI clock is divided by 4."]
+        #[doc = "HSI clock divided by 4"]
         Div4 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        #[doc = "HSI clock is divided by 15."]
-        Div15 = 0x0f,
+        #[doc = "HSI clock divided by 5"]
+        Div5 = 0x04,
+        #[doc = "HSI clock divided by 6"]
+        Div6 = 0x05,
+        #[doc = "HSI clock divided by 7"]
+        Div7 = 0x06,
+        #[doc = "HSI clock divided by 8"]
+        Div8 = 0x07,
+        #[doc = "HSI clock divided by 9"]
+        Div9 = 0x08,
+        #[doc = "HSI clock divided by 10"]
+        Div10 = 0x09,
+        #[doc = "HSI clock divided by 11"]
+        Div11 = 0x0a,
+        #[doc = "HSI clock divided by 12"]
+        Div12 = 0x0b,
+        #[doc = "HSI clock divided by 13"]
+        Div13 = 0x0c,
+        #[doc = "HSI clock divided by 14"]
+        Div14 = 0x0d,
+        #[doc = "HSI clock divided by 15"]
+        Div15 = 0x0e,
+        #[doc = "HSI clock divided by 16"]
+        Div16 = 0x0f,
     }
     impl Hsecssbpre {
         #[inline(always)]
@@ -38409,198 +33026,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Hsecssbpre) -> u8 {
             Hsecssbpre::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsecssbyp {
-        #[doc = "clock Security System Bypass of the HSE oscillator is OFF (default after reset)."]
-        NoBypass = 0x0,
-        #[doc = "clock Security System Bypass on the HSE oscillator is ON."]
-        Bypass = 0x01,
-    }
-    impl Hsecssbyp {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsecssbyp {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsecssbyp {
-        #[inline(always)]
-        fn from(val: u8) -> Hsecssbyp {
-            Hsecssbyp::from_bits(val)
-        }
-    }
-    impl From<Hsecssbyp> for u8 {
-        #[inline(always)]
-        fn from(val: Hsecssbyp) -> u8 {
-            Hsecssbyp::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsecssc {
-        #[doc = "HSECSSF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "HSECSSF cleared."]
-        Cleared = 0x01,
-    }
-    impl Hsecssc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsecssc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsecssc {
-        #[inline(always)]
-        fn from(val: u8) -> Hsecssc {
-            Hsecssc::from_bits(val)
-        }
-    }
-    impl From<Hsecssc> for u8 {
-        #[inline(always)]
-        fn from(val: Hsecssc) -> u8 {
-            Hsecssc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsecssd {
-        #[doc = "No failure detected on the oscillator (default after reset)."]
-        NoFailure = 0x0,
-        #[doc = "Failure detected on the oscillator."]
-        Failure = 0x01,
-    }
-    impl Hsecssd {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsecssd {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsecssd {
-        #[inline(always)]
-        fn from(val: u8) -> Hsecssd {
-            Hsecssd::from_bits(val)
-        }
-    }
-    impl From<Hsecssd> for u8 {
-        #[inline(always)]
-        fn from(val: Hsecssd) -> u8 {
-            Hsecssd::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsecssf {
-        #[doc = "no clock ready interrupt caused by the HSE (default after reset)."]
-        NoClockReady = 0x0,
-        #[doc = "clock ready interrupt caused by the HSE."]
-        ClockReady = 0x01,
-    }
-    impl Hsecssf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsecssf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsecssf {
-        #[inline(always)]
-        fn from(val: u8) -> Hsecssf {
-            Hsecssf::from_bits(val)
-        }
-    }
-    impl From<Hsecssf> for u8 {
-        #[inline(always)]
-        fn from(val: Hsecssf) -> u8 {
-            Hsecssf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsecssie {
-        #[doc = "HSE CSS interrupt disabled."]
-        Disabled = 0x0,
-        #[doc = "HSE CSS interrupt enabled (default after reset)."]
-        Enabled = 0x01,
-    }
-    impl Hsecssie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsecssie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsecssie {
-        #[inline(always)]
-        fn from(val: u8) -> Hsecssie {
-            Hsecssie::from_bits(val)
-        }
-    }
-    impl From<Hsecssie> for u8 {
-        #[inline(always)]
-        fn from(val: Hsecssie) -> u8 {
-            Hsecssie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsecssra {
-        #[doc = "Writing 0 has no effect (default after reset)."]
-        NoReArm = 0x0,
-        #[doc = "Writing 1 generates a re-arm pulse for the HSECSS function."]
-        ReArm = 0x01,
-    }
-    impl Hsecssra {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsecssra {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsecssra {
-        #[inline(always)]
-        fn from(val: u8) -> Hsecssra {
-            Hsecssra::from_bits(val)
-        }
-    }
-    impl From<Hsecssra> for u8 {
-        #[inline(always)]
-        fn from(val: Hsecssra) -> u8 {
-            Hsecssra::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -38639,42 +33064,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsedrv {
-        #[doc = "Lowest drive (default after reset)."]
-        Lowest = 0x0,
-        #[doc = "Medium low drive."]
-        Low = 0x01,
-        #[doc = "Medium high drive."]
-        High = 0x02,
-        #[doc = "Highest drive."]
-        Highest = 0x03,
-    }
-    impl Hsedrv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsedrv {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsedrv {
-        #[inline(always)]
-        fn from(val: u8) -> Hsedrv {
-            Hsedrv::from_bits(val)
-        }
-    }
-    impl From<Hsedrv> for u8 {
-        #[inline(always)]
-        fn from(val: Hsedrv) -> u8 {
-            Hsedrv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Hseext {
         #[doc = "HSE in analog mode (default after reset)."]
         Analog = 0x0,
@@ -38701,198 +33090,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Hseext) -> u8 {
             Hseext::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hselock {
-        #[doc = "HSE configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "HSE configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Hselock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hselock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hselock {
-        #[inline(always)]
-        fn from(val: u8) -> Hselock {
-            Hselock::from_bits(val)
-        }
-    }
-    impl From<Hselock> for u8 {
-        #[inline(always)]
-        fn from(val: Hselock) -> u8 {
-            Hselock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsepub {
-        #[doc = "HSE configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "HSE configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Hsepub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsepub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsepub {
-        #[inline(always)]
-        fn from(val: u8) -> Hsepub {
-            Hsepub::from_bits(val)
-        }
-    }
-    impl From<Hsepub> for u8 {
-        #[inline(always)]
-        fn from(val: Hsepub) -> u8 {
-            Hsepub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsepv {
-        #[doc = "HSE configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "HSE configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Hsepv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsepv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsepv {
-        #[inline(always)]
-        fn from(val: u8) -> Hsepv {
-            Hsepv::from_bits(val)
-        }
-    }
-    impl From<Hsepv> for u8 {
-        #[inline(always)]
-        fn from(val: Hsepv) -> u8 {
-            Hsepv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hserdyc {
-        #[doc = "HSERDYF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "HSERDYF cleared."]
-        Cleared = 0x01,
-    }
-    impl Hserdyc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hserdyc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hserdyc {
-        #[inline(always)]
-        fn from(val: u8) -> Hserdyc {
-            Hserdyc::from_bits(val)
-        }
-    }
-    impl From<Hserdyc> for u8 {
-        #[inline(always)]
-        fn from(val: Hserdyc) -> u8 {
-            Hserdyc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hserdyie {
-        #[doc = "HSE ready interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "HSE ready interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Hserdyie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hserdyie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hserdyie {
-        #[inline(always)]
-        fn from(val: u8) -> Hserdyie {
-            Hserdyie::from_bits(val)
-        }
-    }
-    impl From<Hserdyie> for u8 {
-        #[inline(always)]
-        fn from(val: Hserdyie) -> u8 {
-            Hserdyie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsesec {
-        #[doc = "HSE configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "HSE configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Hsesec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsesec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsesec {
-        #[inline(always)]
-        fn from(val: u8) -> Hsesec {
-            Hsesec::from_bits(val)
-        }
-    }
-    impl From<Hsesec> for u8 {
-        #[inline(always)]
-        fn from(val: Hsesec) -> u8 {
-            Hsesec::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -38935,297 +33132,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsilock {
-        #[doc = "HSI configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "HSI configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Hsilock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsilock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsilock {
-        #[inline(always)]
-        fn from(val: u8) -> Hsilock {
-            Hsilock::from_bits(val)
-        }
-    }
-    impl From<Hsilock> for u8 {
-        #[inline(always)]
-        fn from(val: Hsilock) -> u8 {
-            Hsilock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsipub {
-        #[doc = "HSI configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "HSI configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Hsipub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsipub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsipub {
-        #[inline(always)]
-        fn from(val: u8) -> Hsipub {
-            Hsipub::from_bits(val)
-        }
-    }
-    impl From<Hsipub> for u8 {
-        #[inline(always)]
-        fn from(val: Hsipub) -> u8 {
-            Hsipub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsipv {
-        #[doc = "HSI configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPriv = 0x0,
-        #[doc = "HSI configuration bits are accessible by privilege software only."]
-        Priv = 0x01,
-    }
-    impl Hsipv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsipv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsipv {
-        #[inline(always)]
-        fn from(val: u8) -> Hsipv {
-            Hsipv::from_bits(val)
-        }
-    }
-    impl From<Hsipv> for u8 {
-        #[inline(always)]
-        fn from(val: Hsipv) -> u8 {
-            Hsipv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsirdyc {
-        #[doc = "HSIRDYF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "HSIRDYF cleared."]
-        Cleared = 0x01,
-    }
-    impl Hsirdyc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsirdyc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsirdyc {
-        #[inline(always)]
-        fn from(val: u8) -> Hsirdyc {
-            Hsirdyc::from_bits(val)
-        }
-    }
-    impl From<Hsirdyc> for u8 {
-        #[inline(always)]
-        fn from(val: Hsirdyc) -> u8 {
-            Hsirdyc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsirdyf {
-        #[doc = "no clock ready interrupt caused by the HSI (default after reset)."]
-        NoClockReady = 0x0,
-        #[doc = "clock ready interrupt caused by the HSI."]
-        ClockReady = 0x01,
-    }
-    impl Hsirdyf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsirdyf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsirdyf {
-        #[inline(always)]
-        fn from(val: u8) -> Hsirdyf {
-            Hsirdyf::from_bits(val)
-        }
-    }
-    impl From<Hsirdyf> for u8 {
-        #[inline(always)]
-        fn from(val: Hsirdyf) -> u8 {
-            Hsirdyf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsirdyie {
-        #[doc = "HSI ready interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "HSI ready interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Hsirdyie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsirdyie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsirdyie {
-        #[inline(always)]
-        fn from(val: u8) -> Hsirdyie {
-            Hsirdyie::from_bits(val)
-        }
-    }
-    impl From<Hsirdyie> for u8 {
-        #[inline(always)]
-        fn from(val: Hsirdyie) -> u8 {
-            Hsirdyie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hsisec {
-        #[doc = "HSI configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "HSI configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Hsisec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hsisec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Hsisec {
-        #[inline(always)]
-        fn from(val: u8) -> Hsisec {
-            Hsisec::from_bits(val)
-        }
-    }
-    impl From<Hsisec> for u8 {
-        #[inline(always)]
-        fn from(val: Hsisec) -> u8 {
-            Hsisec::to_bits(val)
-        }
-    }
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    pub struct Hsitrim(u8);
-    impl Hsitrim {
-        #[doc = "bsec_hsi_cal\\[8:0\\]
-(default after reset)."]
-        pub const Zero: Self = Self(0x0);
-        #[doc = "bsec_hsi_cal\\[8:0\\]
-+ 62."]
-        pub const Plus62: Self = Self(0x3e);
-        #[doc = "bsec_hsi_cal\\[8:0\\]
-+ 63."]
-        pub const Plus63: Self = Self(0x3f);
-        #[doc = "bsec_hsi_cal\\[8:0\\]
-- 64."]
-        pub const Minus64: Self = Self(0x40);
-        #[doc = "bsec_hsi_cal\\[8:0\\]
-- 63."]
-        pub const Minus63: Self = Self(0x41);
-    }
-    impl Hsitrim {
-        pub const fn from_bits(val: u8) -> Hsitrim {
-            Self(val & 0x7f)
-        }
-        pub const fn to_bits(self) -> u8 {
-            self.0
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Hsitrim {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            match self.0 {
-                0x0 => f.write_str("Zero"),
-                0x3e => f.write_str("Plus62"),
-                0x3f => f.write_str("Plus63"),
-                0x40 => f.write_str("Minus64"),
-                0x41 => f.write_str("Minus63"),
-                other => core::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Hsitrim {
-        fn format(&self, f: defmt::Formatter) {
-            match self.0 {
-                0x0 => defmt::write!(f, "Zero"),
-                0x3e => defmt::write!(f, "Plus62"),
-                0x3f => defmt::write!(f, "Plus63"),
-                0x40 => defmt::write!(f, "Minus64"),
-                0x41 => defmt::write!(f, "Minus63"),
-                other => defmt::write!(f, "0x{:02X}", other),
-            }
-        }
-    }
-    impl From<u8> for Hsitrim {
-        #[inline(always)]
-        fn from(val: u8) -> Hsitrim {
-            Hsitrim::from_bits(val)
-        }
-    }
-    impl From<Hsitrim> for u8 {
-        #[inline(always)]
-        fn from(val: Hsitrim) -> u8 {
-            Hsitrim::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum I2c1sel {
+    pub enum I2csel {
         #[doc = "pclk1 selected as reference clock."]
         Pclk1 = 0x0,
         #[doc = "per_ck selected as reference clock."]
@@ -39241,9 +33148,9 @@ pub mod vals {
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl I2c1sel {
+    impl I2csel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> I2c1sel {
+        pub const fn from_bits(val: u8) -> I2csel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -39251,16 +33158,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for I2c1sel {
+    impl From<u8> for I2csel {
         #[inline(always)]
-        fn from(val: u8) -> I2c1sel {
-            I2c1sel::from_bits(val)
+        fn from(val: u8) -> I2csel {
+            I2csel::from_bits(val)
         }
     }
-    impl From<I2c1sel> for u8 {
+    impl From<I2csel> for u8 {
         #[inline(always)]
-        fn from(val: I2c1sel) -> u8 {
-            I2c1sel::to_bits(val)
+        fn from(val: I2csel) -> u8 {
+            I2csel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -39807,102 +33714,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Iclock {
-        #[doc = "IC10 configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "IC10 configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Iclock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Iclock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Iclock {
-        #[inline(always)]
-        fn from(val: u8) -> Iclock {
-            Iclock::from_bits(val)
-        }
-    }
-    impl From<Iclock> for u8 {
-        #[inline(always)]
-        fn from(val: Iclock) -> u8 {
-            Iclock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Icpub {
-        #[doc = "IC10 configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "IC10 configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Icpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Icpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Icpub {
-        #[inline(always)]
-        fn from(val: u8) -> Icpub {
-            Icpub::from_bits(val)
-        }
-    }
-    impl From<Icpub> for u8 {
-        #[inline(always)]
-        fn from(val: Icpub) -> u8 {
-            Icpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Icpv {
-        #[doc = "IC10 configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "IC10 configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Icpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Icpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Icpv {
-        #[inline(always)]
-        fn from(val: u8) -> Icpv {
-            Icpv::from_bits(val)
-        }
-    }
-    impl From<Icpv> for u8 {
-        #[inline(always)]
-        fn from(val: Icpv) -> u8 {
-            Icpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Icsel {
         #[doc = "pll1_ck is selected."]
         Pll1 = 0x0,
@@ -39933,176 +33744,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Icsel) -> u8 {
             Icsel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Intlock {
-        #[doc = "INT configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "INT configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Intlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Intlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Intlock {
-        #[inline(always)]
-        fn from(val: u8) -> Intlock {
-            Intlock::from_bits(val)
-        }
-    }
-    impl From<Intlock> for u8 {
-        #[inline(always)]
-        fn from(val: Intlock) -> u8 {
-            Intlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Intpub {
-        #[doc = "INT configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "INT configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Intpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Intpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Intpub {
-        #[inline(always)]
-        fn from(val: u8) -> Intpub {
-            Intpub::from_bits(val)
-        }
-    }
-    impl From<Intpub> for u8 {
-        #[inline(always)]
-        fn from(val: Intpub) -> u8 {
-            Intpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Intpv {
-        #[doc = "INT configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "INT configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Intpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Intpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Intpv {
-        #[inline(always)]
-        fn from(val: u8) -> Intpv {
-            Intpv::from_bits(val)
-        }
-    }
-    impl From<Intpv> for u8 {
-        #[inline(always)]
-        fn from(val: Intpv) -> u8 {
-            Intpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Intsec {
-        #[doc = "INT configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "INT configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Intsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Intsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Intsec {
-        #[inline(always)]
-        fn from(val: u8) -> Intsec {
-            Intsec::from_bits(val)
-        }
-    }
-    impl From<Intsec> for u8 {
-        #[inline(always)]
-        fn from(val: Intsec) -> u8 {
-            Intsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lptim1sel {
-        #[doc = "pclk1 selected as reference clock."]
-        Pclk1 = 0x0,
-        #[doc = "per_ck selected as reference clock."]
-        Per = 0x01,
-        #[doc = "ic15_ck selected as reference clock."]
-        Ic15 = 0x02,
-        #[doc = "lse_ck selected as reference clock."]
-        Lse = 0x03,
-        #[doc = "lsi_ck selected as reference clock."]
-        Lsi = 0x04,
-        #[doc = "timg_ck selected as reference clock."]
-        Timg = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-    }
-    impl Lptim1sel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lptim1sel {
-            unsafe { core::mem::transmute(val & 0x07) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lptim1sel {
-        #[inline(always)]
-        fn from(val: u8) -> Lptim1sel {
-            Lptim1sel::from_bits(val)
-        }
-    }
-    impl From<Lptim1sel> for u8 {
-        #[inline(always)]
-        fn from(val: Lptim1sel) -> u8 {
-            Lptim1sel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -40145,6 +33786,48 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Lptim2345sel) -> u8 {
             Lptim2345sel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lptimsel {
+        #[doc = "pclk1 selected as reference clock."]
+        Pclk1 = 0x0,
+        #[doc = "per_ck selected as reference clock."]
+        Per = 0x01,
+        #[doc = "ic15_ck selected as reference clock."]
+        Ic15 = 0x02,
+        #[doc = "lse_ck selected as reference clock."]
+        Lse = 0x03,
+        #[doc = "lsi_ck selected as reference clock."]
+        Lsi = 0x04,
+        #[doc = "timg_ck selected as reference clock."]
+        Timg = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Lptimsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lptimsel {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lptimsel {
+        #[inline(always)]
+        fn from(val: u8) -> Lptimsel {
+            Lptimsel::from_bits(val)
+        }
+    }
+    impl From<Lptimsel> for u8 {
+        #[inline(always)]
+        fn from(val: Lptimsel) -> u8 {
+            Lptimsel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -40194,174 +33877,14 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsecssc {
-        #[doc = "LSECSSF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "LSECSSF cleared."]
-        Cleared = 0x01,
-    }
-    impl Lsecssc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsecssc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsecssc {
-        #[inline(always)]
-        fn from(val: u8) -> Lsecssc {
-            Lsecssc::from_bits(val)
-        }
-    }
-    impl From<Lsecssc> for u8 {
-        #[inline(always)]
-        fn from(val: Lsecssc) -> u8 {
-            Lsecssc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsecssd {
-        #[doc = "No failure detected on the oscillator (default after reset)."]
-        NotDetected = 0x0,
-        #[doc = "Failure detected on the oscillator."]
-        Detected = 0x01,
-    }
-    impl Lsecssd {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsecssd {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsecssd {
-        #[inline(always)]
-        fn from(val: u8) -> Lsecssd {
-            Lsecssd::from_bits(val)
-        }
-    }
-    impl From<Lsecssd> for u8 {
-        #[inline(always)]
-        fn from(val: Lsecssd) -> u8 {
-            Lsecssd::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsecssf {
-        #[doc = "no clock ready interrupt caused by the LSE (default after reset)."]
-        NoReady = 0x0,
-        #[doc = "clock ready interrupt caused by the LSE."]
-        Ready = 0x01,
-    }
-    impl Lsecssf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsecssf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsecssf {
-        #[inline(always)]
-        fn from(val: u8) -> Lsecssf {
-            Lsecssf::from_bits(val)
-        }
-    }
-    impl From<Lsecssf> for u8 {
-        #[inline(always)]
-        fn from(val: Lsecssf) -> u8 {
-            Lsecssf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsecssie {
-        #[doc = "LSE CSS interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "LSE CSS interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Lsecssie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsecssie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsecssie {
-        #[inline(always)]
-        fn from(val: u8) -> Lsecssie {
-            Lsecssie::from_bits(val)
-        }
-    }
-    impl From<Lsecssie> for u8 {
-        #[inline(always)]
-        fn from(val: Lsecssie) -> u8 {
-            Lsecssie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsecssra {
-        #[doc = "Writing 0 has no effect (default after reset)."]
-        NoEffect = 0x0,
-        #[doc = "Writing 1 generates a re-arm pulse for the LSECSS function."]
-        ReArm = 0x01,
-    }
-    impl Lsecssra {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsecssra {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsecssra {
-        #[inline(always)]
-        fn from(val: u8) -> Lsecssra {
-            Lsecssra::from_bits(val)
-        }
-    }
-    impl From<Lsecssra> for u8 {
-        #[inline(always)]
-        fn from(val: Lsecssra) -> u8 {
-            Lsecssra::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lsedrv {
-        #[doc = "Lowest drive (default after reset)."]
+        #[doc = "Lowest drive (default after reset)"]
         Low = 0x0,
-        #[doc = "Medium low drive."]
-        MediumLow = 0x01,
-        #[doc = "Medium high drive."]
-        MediumHigh = 0x02,
-        #[doc = "Highest drive."]
+        #[doc = "Medium-high drive"]
+        MediumHigh = 0x01,
+        #[doc = "Medium-low drive"]
+        MediumLow = 0x02,
+        #[doc = "Highest drive"]
         High = 0x03,
     }
     impl Lsedrv {
@@ -40422,326 +33945,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lselock {
-        #[doc = "LSE configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "LSE configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Lselock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lselock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lselock {
-        #[inline(always)]
-        fn from(val: u8) -> Lselock {
-            Lselock::from_bits(val)
-        }
-    }
-    impl From<Lselock> for u8 {
-        #[inline(always)]
-        fn from(val: Lselock) -> u8 {
-            Lselock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsepub {
-        #[doc = "LSE configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "LSE configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Lsepub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsepub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsepub {
-        #[inline(always)]
-        fn from(val: u8) -> Lsepub {
-            Lsepub::from_bits(val)
-        }
-    }
-    impl From<Lsepub> for u8 {
-        #[inline(always)]
-        fn from(val: Lsepub) -> u8 {
-            Lsepub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsepv {
-        #[doc = "LSE configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "LSE configuration bits are accessible by privilege software only."]
-        Privilage = 0x01,
-    }
-    impl Lsepv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsepv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsepv {
-        #[inline(always)]
-        fn from(val: u8) -> Lsepv {
-            Lsepv::from_bits(val)
-        }
-    }
-    impl From<Lsepv> for u8 {
-        #[inline(always)]
-        fn from(val: Lsepv) -> u8 {
-            Lsepv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lserdyc {
-        #[doc = "LSERDYF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "LSERDYF cleared."]
-        Cleared = 0x01,
-    }
-    impl Lserdyc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lserdyc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lserdyc {
-        #[inline(always)]
-        fn from(val: u8) -> Lserdyc {
-            Lserdyc::from_bits(val)
-        }
-    }
-    impl From<Lserdyc> for u8 {
-        #[inline(always)]
-        fn from(val: Lserdyc) -> u8 {
-            Lserdyc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lserdyie {
-        #[doc = "LSE ready interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "LSE ready interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Lserdyie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lserdyie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lserdyie {
-        #[inline(always)]
-        fn from(val: u8) -> Lserdyie {
-            Lserdyie::from_bits(val)
-        }
-    }
-    impl From<Lserdyie> for u8 {
-        #[inline(always)]
-        fn from(val: Lserdyie) -> u8 {
-            Lserdyie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsesec {
-        #[doc = "LSE configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "LSE configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Lsesec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsesec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsesec {
-        #[inline(always)]
-        fn from(val: u8) -> Lsesec {
-            Lsesec::from_bits(val)
-        }
-    }
-    impl From<Lsesec> for u8 {
-        #[inline(always)]
-        fn from(val: Lsesec) -> u8 {
-            Lsesec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsilock {
-        #[doc = "LSI configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "LSI configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Lsilock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsilock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsilock {
-        #[inline(always)]
-        fn from(val: u8) -> Lsilock {
-            Lsilock::from_bits(val)
-        }
-    }
-    impl From<Lsilock> for u8 {
-        #[inline(always)]
-        fn from(val: Lsilock) -> u8 {
-            Lsilock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsipub {
-        #[doc = "LSI configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "LSI configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Lsipub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsipub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsipub {
-        #[inline(always)]
-        fn from(val: u8) -> Lsipub {
-            Lsipub::from_bits(val)
-        }
-    }
-    impl From<Lsipub> for u8 {
-        #[inline(always)]
-        fn from(val: Lsipub) -> u8 {
-            Lsipub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsipv {
-        #[doc = "LSI configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "LSI configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Lsipv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsipv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsipv {
-        #[inline(always)]
-        fn from(val: u8) -> Lsipv {
-            Lsipv::from_bits(val)
-        }
-    }
-    impl From<Lsipv> for u8 {
-        #[inline(always)]
-        fn from(val: Lsipv) -> u8 {
-            Lsipv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lsisec {
-        #[doc = "LSI configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "LSI configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Lsisec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lsisec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lsisec {
-        #[inline(always)]
-        fn from(val: u8) -> Lsisec {
-            Lsisec::from_bits(val)
-        }
-    }
-    impl From<Lsisec> for u8 {
-        #[inline(always)]
-        fn from(val: Lsisec) -> u8 {
-            Lsisec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ltdcsel {
         #[doc = "pclk5 selected as reference clock."]
         Pclk5 = 0x0,
@@ -40779,8 +33982,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mco1sel {
-        #[doc = "hsi selected as reference clock (default after reset)."]
-        Hsi = 0x0,
+        #[doc = "hsi_div_ck selected as reference clock (default after reset)"]
+        HsiDiv = 0x0,
         #[doc = "lse_ck selected as reference clock."]
         Lse = 0x01,
         #[doc = "msi_ck selected as reference clock."]
@@ -40823,8 +34026,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mco2sel {
-        #[doc = "hsi selected as reference clock (default after reset)."]
-        Hsi = 0x0,
+        #[doc = "hsi_div_ck selected as reference clock (default after reset)"]
+        HsiDiv = 0x0,
         #[doc = "lse_ck selected as reference clock."]
         Lse = 0x01,
         #[doc = "msi_ck selected as reference clock."]
@@ -40867,26 +34070,37 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mcopre {
-        #[doc = "ck_icn_p_mce3 is divided by 1."]
+        #[doc = "MCO divided by 1"]
         Div1 = 0x0,
-        #[doc = "ck_icn_p_mce3 is divided by 2."]
+        #[doc = "MCO divided by 2"]
         Div2 = 0x01,
-        #[doc = "ck_icn_p_mce3 is divided by 3."]
+        #[doc = "MCO divided by 3"]
         Div3 = 0x02,
-        #[doc = "ck_icn_p_mce3 is divided by 4."]
+        #[doc = "MCO divided by 4"]
         Div4 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        #[doc = "ck_icn_p_mce3 is divided by 16."]
+        #[doc = "MCO divided by 5"]
+        Div5 = 0x04,
+        #[doc = "MCO divided by 6"]
+        Div6 = 0x05,
+        #[doc = "MCO divided by 7"]
+        Div7 = 0x06,
+        #[doc = "MCO divided by 8"]
+        Div8 = 0x07,
+        #[doc = "MCO divided by 9"]
+        Div9 = 0x08,
+        #[doc = "MCO divided by 10"]
+        Div10 = 0x09,
+        #[doc = "MCO divided by 11"]
+        Div11 = 0x0a,
+        #[doc = "MCO divided by 12"]
+        Div12 = 0x0b,
+        #[doc = "MCO divided by 13"]
+        Div13 = 0x0c,
+        #[doc = "MCO divided by 14"]
+        Div14 = 0x0d,
+        #[doc = "MCO divided by 15"]
+        Div15 = 0x0e,
+        #[doc = "MCO divided by 16"]
         Div16 = 0x0f,
     }
     impl Mcopre {
@@ -40909,210 +34123,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Mcopre) -> u8 {
             Mcopre::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Modlock {
-        #[doc = "MOD configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "MOD configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Modlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Modlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Modlock {
-        #[inline(always)]
-        fn from(val: u8) -> Modlock {
-            Modlock::from_bits(val)
-        }
-    }
-    impl From<Modlock> for u8 {
-        #[inline(always)]
-        fn from(val: Modlock) -> u8 {
-            Modlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Modpub {
-        #[doc = "MOD configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "MOD configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Modpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Modpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Modpub {
-        #[inline(always)]
-        fn from(val: u8) -> Modpub {
-            Modpub::from_bits(val)
-        }
-    }
-    impl From<Modpub> for u8 {
-        #[inline(always)]
-        fn from(val: Modpub) -> u8 {
-            Modpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Modpv {
-        #[doc = "MOD configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "MOD configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Modpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Modpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Modpv {
-        #[inline(always)]
-        fn from(val: u8) -> Modpv {
-            Modpv::from_bits(val)
-        }
-    }
-    impl From<Modpv> for u8 {
-        #[inline(always)]
-        fn from(val: Modpv) -> u8 {
-            Modpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Modsec {
-        #[doc = "MOD configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "MOD configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Modsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Modsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Modsec {
-        #[inline(always)]
-        fn from(val: u8) -> Modsec {
-            Modsec::from_bits(val)
-        }
-    }
-    impl From<Modsec> for u8 {
-        #[inline(always)]
-        fn from(val: Modsec) -> u8 {
-            Modsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Mrd {
-        #[doc = "No extra delay added by the BOOTROM."]
-        NoDelay = 0x0,
-        #[doc = "100 us."]
-        _100us = 0x01,
-        #[doc = "200 us."]
-        _200us = 0x02,
-        #[doc = "500 us."]
-        _500us = 0x03,
-        #[doc = "1 ms."]
-        _1ms = 0x04,
-        #[doc = "2 ms."]
-        _2ms = 0x05,
-        #[doc = "5 ms (default after reset)."]
-        _5ms = 0x06,
-        #[doc = "10 ms."]
-        _10ms = 0x07,
-        #[doc = "20 ms."]
-        _20ms = 0x08,
-        #[doc = "50 ms."]
-        _50ms = 0x09,
-        #[doc = "100 ms."]
-        _100ms = 0x0a,
-        #[doc = "200 ms."]
-        _200ms = 0x0b,
-        #[doc = "500 ms."]
-        _500ms = 0x0c,
-        #[doc = "1 s."]
-        _1s = 0x0d,
-        #[doc = "2 s."]
-        _2s = 0x0e,
-        #[doc = "5 s."]
-        _3s = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-    }
-    impl Mrd {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Mrd {
-            unsafe { core::mem::transmute(val & 0x1f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Mrd {
-        #[inline(always)]
-        fn from(val: u8) -> Mrd {
-            Mrd::from_bits(val)
-        }
-    }
-    impl From<Mrd> for u8 {
-        #[inline(always)]
-        fn from(val: Mrd) -> u8 {
-            Mrd::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -41151,390 +34161,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msilock {
-        #[doc = "MSI configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "MSI configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Msilock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msilock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msilock {
-        #[inline(always)]
-        fn from(val: u8) -> Msilock {
-            Msilock::from_bits(val)
-        }
-    }
-    impl From<Msilock> for u8 {
-        #[inline(always)]
-        fn from(val: Msilock) -> u8 {
-            Msilock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msipub {
-        #[doc = "MSI configuration bits are accessible by non-public software only (default after reset)."]
-        NonPub = 0x0,
-        #[doc = "MSI configuration bits are accessible by public software only."]
-        Pub = 0x01,
-    }
-    impl Msipub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msipub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msipub {
-        #[inline(always)]
-        fn from(val: u8) -> Msipub {
-            Msipub::from_bits(val)
-        }
-    }
-    impl From<Msipub> for u8 {
-        #[inline(always)]
-        fn from(val: Msipub) -> u8 {
-            Msipub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msipv {
-        #[doc = "MSI configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "MSI configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Msipv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msipv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msipv {
-        #[inline(always)]
-        fn from(val: u8) -> Msipv {
-            Msipv::from_bits(val)
-        }
-    }
-    impl From<Msipv> for u8 {
-        #[inline(always)]
-        fn from(val: Msipv) -> u8 {
-            Msipv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msirdyc {
-        #[doc = "MSIRDYF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "MSIRDYF cleared."]
-        Cleared = 0x01,
-    }
-    impl Msirdyc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msirdyc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msirdyc {
-        #[inline(always)]
-        fn from(val: u8) -> Msirdyc {
-            Msirdyc::from_bits(val)
-        }
-    }
-    impl From<Msirdyc> for u8 {
-        #[inline(always)]
-        fn from(val: Msirdyc) -> u8 {
-            Msirdyc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msirdyf {
-        #[doc = "no clock ready interrupt caused by the MSI (default after reset)."]
-        NoInterrupt = 0x0,
-        #[doc = "clock ready interrupt caused by the MSI."]
-        Interrupt = 0x01,
-    }
-    impl Msirdyf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msirdyf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msirdyf {
-        #[inline(always)]
-        fn from(val: u8) -> Msirdyf {
-            Msirdyf::from_bits(val)
-        }
-    }
-    impl From<Msirdyf> for u8 {
-        #[inline(always)]
-        fn from(val: Msirdyf) -> u8 {
-            Msirdyf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msirdyie {
-        #[doc = "MSI ready interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "MSI ready interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Msirdyie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msirdyie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msirdyie {
-        #[inline(always)]
-        fn from(val: u8) -> Msirdyie {
-            Msirdyie::from_bits(val)
-        }
-    }
-    impl From<Msirdyie> for u8 {
-        #[inline(always)]
-        fn from(val: Msirdyie) -> u8 {
-            Msirdyie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Msisec {
-        #[doc = "MSI configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "MSI configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Msisec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Msisec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Msisec {
-        #[inline(always)]
-        fn from(val: u8) -> Msisec {
-            Msisec::from_bits(val)
-        }
-    }
-    impl From<Msisec> for u8 {
-        #[inline(always)]
-        fn from(val: Msisec) -> u8 {
-            Msisec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Noclock {
-        #[doc = "NOC configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "NOC configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Noclock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Noclock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Noclock {
-        #[inline(always)]
-        fn from(val: u8) -> Noclock {
-            Noclock::from_bits(val)
-        }
-    }
-    impl From<Noclock> for u8 {
-        #[inline(always)]
-        fn from(val: Noclock) -> u8 {
-            Noclock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Nocpub {
-        #[doc = "NOC configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "NOC configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Nocpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Nocpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Nocpub {
-        #[inline(always)]
-        fn from(val: u8) -> Nocpub {
-            Nocpub::from_bits(val)
-        }
-    }
-    impl From<Nocpub> for u8 {
-        #[inline(always)]
-        fn from(val: Nocpub) -> u8 {
-            Nocpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Nocpv {
-        #[doc = "NOC configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "NOC configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Nocpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Nocpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Nocpv {
-        #[inline(always)]
-        fn from(val: u8) -> Nocpv {
-            Nocpv::from_bits(val)
-        }
-    }
-    impl From<Nocpv> for u8 {
-        #[inline(always)]
-        fn from(val: Nocpv) -> u8 {
-            Nocpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Nocsec {
-        #[doc = "NOC configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "NOC configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Nocsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Nocsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Nocsec {
-        #[inline(always)]
-        fn from(val: u8) -> Nocsec {
-            Nocsec::from_bits(val)
-        }
-    }
-    impl From<Nocsec> for u8 {
-        #[inline(always)]
-        fn from(val: Nocsec) -> u8 {
-            Nocsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Npucacherampub {
-        #[doc = "NPUCACHERAM configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "NPUCACHERAM configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Npucacherampub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Npucacherampub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Npucacherampub {
-        #[inline(always)]
-        fn from(val: u8) -> Npucacherampub {
-            Npucacherampub::from_bits(val)
-        }
-    }
-    impl From<Npucacherampub> for u8 {
-        #[inline(always)]
-        fn from(val: Npucacherampub) -> u8 {
-            Npucacherampub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Otgphysel {
         #[doc = "hse_div2_ck selected as reference clock."]
         HseDiv2 = 0x0,
@@ -41565,134 +34191,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Otgphysel) -> u8 {
             Otgphysel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Perlock {
-        #[doc = "PER configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "PER configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Perlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Perlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Perlock {
-        #[inline(always)]
-        fn from(val: u8) -> Perlock {
-            Perlock::from_bits(val)
-        }
-    }
-    impl From<Perlock> for u8 {
-        #[inline(always)]
-        fn from(val: Perlock) -> u8 {
-            Perlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Perpub {
-        #[doc = "PER configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "PER configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Perpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Perpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Perpub {
-        #[inline(always)]
-        fn from(val: u8) -> Perpub {
-            Perpub::from_bits(val)
-        }
-    }
-    impl From<Perpub> for u8 {
-        #[inline(always)]
-        fn from(val: Perpub) -> u8 {
-            Perpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Perpv {
-        #[doc = "PER configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "PER configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Perpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Perpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Perpv {
-        #[inline(always)]
-        fn from(val: u8) -> Perpv {
-            Perpv::from_bits(val)
-        }
-    }
-    impl From<Perpv> for u8 {
-        #[inline(always)]
-        fn from(val: Perpv) -> u8 {
-            Perpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Persec {
-        #[doc = "PER configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "PER configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Persec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Persec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Persec {
-        #[inline(always)]
-        fn from(val: u8) -> Persec {
-            Persec::from_bits(val)
-        }
-    }
-    impl From<Persec> for u8 {
-        #[inline(always)]
-        fn from(val: Persec) -> u8 {
-            Persec::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -41898,38 +34396,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Plllock {
-        #[doc = "PLL1 configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "PLL1 configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Plllock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Plllock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Plllock {
-        #[inline(always)]
-        fn from(val: u8) -> Plllock {
-            Plllock::from_bits(val)
-        }
-    }
-    impl From<Plllock> for u8 {
-        #[inline(always)]
-        fn from(val: Plllock) -> u8 {
-            Plllock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pllmodsprdw {
         #[doc = "Center-spread modulation selected (default after reset)."]
         CenterSpread = 0x0,
@@ -42031,198 +34497,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pllpdiv) -> u8 {
             Pllpdiv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pllpub {
-        #[doc = "PLL1 configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "PLL1 configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Pllpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pllpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pllpub {
-        #[inline(always)]
-        fn from(val: u8) -> Pllpub {
-            Pllpub::from_bits(val)
-        }
-    }
-    impl From<Pllpub> for u8 {
-        #[inline(always)]
-        fn from(val: Pllpub) -> u8 {
-            Pllpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pllpv {
-        #[doc = "PLL1 configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "PLL1 configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Pllpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pllpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pllpv {
-        #[inline(always)]
-        fn from(val: u8) -> Pllpv {
-            Pllpv::from_bits(val)
-        }
-    }
-    impl From<Pllpv> for u8 {
-        #[inline(always)]
-        fn from(val: Pllpv) -> u8 {
-            Pllpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pllrdyc {
-        #[doc = "PLL1RDYF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "PLL1RDYF cleared."]
-        Cleared = 0x01,
-    }
-    impl Pllrdyc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pllrdyc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pllrdyc {
-        #[inline(always)]
-        fn from(val: u8) -> Pllrdyc {
-            Pllrdyc::from_bits(val)
-        }
-    }
-    impl From<Pllrdyc> for u8 {
-        #[inline(always)]
-        fn from(val: Pllrdyc) -> u8 {
-            Pllrdyc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pllrdyf {
-        #[doc = "no clock ready interrupt caused by the PLL1 (default after reset)."]
-        NoInterrupt = 0x0,
-        #[doc = "clock ready interrupt caused by the PLL1."]
-        Interrupt = 0x01,
-    }
-    impl Pllrdyf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pllrdyf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pllrdyf {
-        #[inline(always)]
-        fn from(val: u8) -> Pllrdyf {
-            Pllrdyf::from_bits(val)
-        }
-    }
-    impl From<Pllrdyf> for u8 {
-        #[inline(always)]
-        fn from(val: Pllrdyf) -> u8 {
-            Pllrdyf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pllrdyie {
-        #[doc = "PLL1 lock interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "PLL1 lock interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Pllrdyie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pllrdyie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pllrdyie {
-        #[inline(always)]
-        fn from(val: u8) -> Pllrdyie {
-            Pllrdyie::from_bits(val)
-        }
-    }
-    impl From<Pllrdyie> for u8 {
-        #[inline(always)]
-        fn from(val: Pllrdyie) -> u8 {
-            Pllrdyie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pllsec {
-        #[doc = "PLL1 configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "PLL1 configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Pllsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pllsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pllsec {
-        #[inline(always)]
-        fn from(val: u8) -> Pllsec {
-            Pllsec::from_bits(val)
-        }
-    }
-    impl From<Pllsec> for u8 {
-        #[inline(always)]
-        fn from(val: Pllsec) -> u8 {
-            Pllsec::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -42349,231 +34623,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rstlock {
-        #[doc = "RST configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "RST configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Rstlock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rstlock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rstlock {
-        #[inline(always)]
-        fn from(val: u8) -> Rstlock {
-            Rstlock::from_bits(val)
-        }
-    }
-    impl From<Rstlock> for u8 {
-        #[inline(always)]
-        fn from(val: Rstlock) -> u8 {
-            Rstlock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rstpub {
-        #[doc = "RST configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "RST configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Rstpub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rstpub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rstpub {
-        #[inline(always)]
-        fn from(val: u8) -> Rstpub {
-            Rstpub::from_bits(val)
-        }
-    }
-    impl From<Rstpub> for u8 {
-        #[inline(always)]
-        fn from(val: Rstpub) -> u8 {
-            Rstpub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rstpv {
-        #[doc = "RST configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "RST configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Rstpv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rstpv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rstpv {
-        #[inline(always)]
-        fn from(val: u8) -> Rstpv {
-            Rstpv::from_bits(val)
-        }
-    }
-    impl From<Rstpv> for u8 {
-        #[inline(always)]
-        fn from(val: Rstpv) -> u8 {
-            Rstpv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rstsec {
-        #[doc = "RST configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "RST configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Rstsec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rstsec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rstsec {
-        #[inline(always)]
-        fn from(val: u8) -> Rstsec {
-            Rstsec::from_bits(val)
-        }
-    }
-    impl From<Rstsec> for u8 {
-        #[inline(always)]
-        fn from(val: Rstsec) -> u8 {
-            Rstsec::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rtcpre {
-        #[doc = "ck_icn_p_risaf is divided by 1."]
-        Div1 = 0x0,
-        #[doc = "ck_icn_p_risaf is divided by 2."]
-        Div2 = 0x01,
-        #[doc = "ck_icn_p_risaf is divided by 3."]
-        Div3 = 0x02,
-        #[doc = "ck_icn_p_risaf is divided by 4."]
-        Div4 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-        _RESERVED_20 = 0x20,
-        _RESERVED_21 = 0x21,
-        _RESERVED_22 = 0x22,
-        _RESERVED_23 = 0x23,
-        _RESERVED_24 = 0x24,
-        _RESERVED_25 = 0x25,
-        _RESERVED_26 = 0x26,
-        _RESERVED_27 = 0x27,
-        _RESERVED_28 = 0x28,
-        _RESERVED_29 = 0x29,
-        _RESERVED_2a = 0x2a,
-        _RESERVED_2b = 0x2b,
-        _RESERVED_2c = 0x2c,
-        _RESERVED_2d = 0x2d,
-        _RESERVED_2e = 0x2e,
-        _RESERVED_2f = 0x2f,
-        _RESERVED_30 = 0x30,
-        _RESERVED_31 = 0x31,
-        _RESERVED_32 = 0x32,
-        _RESERVED_33 = 0x33,
-        _RESERVED_34 = 0x34,
-        _RESERVED_35 = 0x35,
-        _RESERVED_36 = 0x36,
-        _RESERVED_37 = 0x37,
-        _RESERVED_38 = 0x38,
-        _RESERVED_39 = 0x39,
-        _RESERVED_3a = 0x3a,
-        _RESERVED_3b = 0x3b,
-        _RESERVED_3c = 0x3c,
-        _RESERVED_3d = 0x3d,
-        _RESERVED_3e = 0x3e,
-        #[doc = "ck_icn_p_risaf is divided by 64."]
-        Div64 = 0x3f,
-    }
-    impl Rtcpre {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rtcpre {
-            unsafe { core::mem::transmute(val & 0x3f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rtcpre {
-        #[inline(always)]
-        fn from(val: u8) -> Rtcpre {
-            Rtcpre::from_bits(val)
-        }
-    }
-    impl From<Rtcpre> for u8 {
-        #[inline(always)]
-        fn from(val: Rtcpre) -> u8 {
-            Rtcpre::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Rtcsel {
         #[doc = "No clock used as RTC clock."]
         Disable = 0x0,
@@ -42582,7 +34631,7 @@ pub mod vals {
         #[doc = "lsi_ck selected as reference clock."]
         Lsi = 0x02,
         #[doc = "hse_rtc_ck selected as reference clock."]
-        HseRtc = 0x03,
+        HseDivRtcpre = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]
@@ -42733,7 +34782,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Spisel1 {
+    pub enum Spi1sel {
         #[doc = "pclk2 selected as reference clock."]
         Pclk2 = 0x0,
         #[doc = "per_ck selected as reference clock."]
@@ -42750,9 +34799,9 @@ pub mod vals {
         I2sCkin = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Spisel1 {
+    impl Spi1sel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Spisel1 {
+        pub const fn from_bits(val: u8) -> Spi1sel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -42760,23 +34809,23 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Spisel1 {
+    impl From<u8> for Spi1sel {
         #[inline(always)]
-        fn from(val: u8) -> Spisel1 {
-            Spisel1::from_bits(val)
+        fn from(val: u8) -> Spi1sel {
+            Spi1sel::from_bits(val)
         }
     }
-    impl From<Spisel1> for u8 {
+    impl From<Spi1sel> for u8 {
         #[inline(always)]
-        fn from(val: Spisel1) -> u8 {
-            Spisel1::to_bits(val)
+        fn from(val: Spi1sel) -> u8 {
+            Spi1sel::to_bits(val)
         }
     }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Spisel23 {
+    pub enum Spi23sel {
         #[doc = "pclk1 selected as reference clock."]
         Pclk1 = 0x0,
         #[doc = "per_ck selected as reference clock."]
@@ -42793,9 +34842,9 @@ pub mod vals {
         I2sCkin = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Spisel23 {
+    impl Spi23sel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Spisel23 {
+        pub const fn from_bits(val: u8) -> Spi23sel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -42803,23 +34852,23 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Spisel23 {
+    impl From<u8> for Spi23sel {
         #[inline(always)]
-        fn from(val: u8) -> Spisel23 {
-            Spisel23::from_bits(val)
+        fn from(val: u8) -> Spi23sel {
+            Spi23sel::from_bits(val)
         }
     }
-    impl From<Spisel23> for u8 {
+    impl From<Spi23sel> for u8 {
         #[inline(always)]
-        fn from(val: Spisel23) -> u8 {
-            Spisel23::to_bits(val)
+        fn from(val: Spi23sel) -> u8 {
+            Spi23sel::to_bits(val)
         }
     }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Spisel45 {
+    pub enum Spi45sel {
         #[doc = "pclk2 selected as reference clock."]
         Pclk2 = 0x0,
         #[doc = "per_ck selected as reference clock."]
@@ -42832,13 +34881,13 @@ pub mod vals {
         Msi = 0x04,
         #[doc = "hsi_div_ck selected as reference clock."]
         HsiDiv = 0x05,
-        #[doc = "I2S_CKIN selected as reference clock."]
-        I2sCkin = 0x06,
+        #[doc = "hse_ck selected as reference clock"]
+        Hse = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Spisel45 {
+    impl Spi45sel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Spisel45 {
+        pub const fn from_bits(val: u8) -> Spi45sel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -42846,23 +34895,23 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Spisel45 {
+    impl From<u8> for Spi45sel {
         #[inline(always)]
-        fn from(val: u8) -> Spisel45 {
-            Spisel45::from_bits(val)
+        fn from(val: u8) -> Spi45sel {
+            Spi45sel::from_bits(val)
         }
     }
-    impl From<Spisel45> for u8 {
+    impl From<Spi45sel> for u8 {
         #[inline(always)]
-        fn from(val: Spisel45) -> u8 {
-            Spisel45::to_bits(val)
+        fn from(val: Spi45sel) -> u8 {
+            Spi45sel::to_bits(val)
         }
     }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Spisel6 {
+    pub enum Spi6sel {
         #[doc = "pclk2 selected as reference clock."]
         Pclk4 = 0x0,
         #[doc = "per_ck selected as reference clock."]
@@ -42879,9 +34928,9 @@ pub mod vals {
         I2sCkin = 0x06,
         _RESERVED_7 = 0x07,
     }
-    impl Spisel6 {
+    impl Spi6sel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Spisel6 {
+        pub const fn from_bits(val: u8) -> Spi6sel {
             unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
@@ -42889,16 +34938,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Spisel6 {
+    impl From<u8> for Spi6sel {
         #[inline(always)]
-        fn from(val: u8) -> Spisel6 {
-            Spisel6::from_bits(val)
+        fn from(val: u8) -> Spi6sel {
+            Spi6sel::from_bits(val)
         }
     }
-    impl From<Spisel6> for u8 {
+    impl From<Spi6sel> for u8 {
         #[inline(always)]
-        fn from(val: Spisel6) -> u8 {
-            Spisel6::to_bits(val)
+        fn from(val: Spi6sel) -> u8 {
+            Spi6sel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -42908,8 +34957,8 @@ pub mod vals {
     pub enum Stopwuck {
         #[doc = "HSI selected as wake up clock from system Stop (default after reset)."]
         Hsi = 0x0,
-        #[doc = "CSI selected as wake up clock from system Stop."]
-        Csi = 0x01,
+        #[doc = "MSI selected as wake-up clock from system Stop"]
+        Msi = 0x01,
     }
     impl Stopwuck {
         #[inline(always)]
@@ -42931,134 +34980,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Stopwuck) -> u8 {
             Stopwuck::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Syslock {
-        #[doc = "SYS configuration bits are accessible by non-lock software only (default after reset)."]
-        NonLock = 0x0,
-        #[doc = "SYS configuration bits are accessible by lock software only."]
-        Lock = 0x01,
-    }
-    impl Syslock {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Syslock {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Syslock {
-        #[inline(always)]
-        fn from(val: u8) -> Syslock {
-            Syslock::from_bits(val)
-        }
-    }
-    impl From<Syslock> for u8 {
-        #[inline(always)]
-        fn from(val: Syslock) -> u8 {
-            Syslock::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Syspub {
-        #[doc = "SYS configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "SYS configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Syspub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Syspub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Syspub {
-        #[inline(always)]
-        fn from(val: u8) -> Syspub {
-            Syspub::from_bits(val)
-        }
-    }
-    impl From<Syspub> for u8 {
-        #[inline(always)]
-        fn from(val: Syspub) -> u8 {
-            Syspub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Syspv {
-        #[doc = "SYS configuration bits are accessible by non-privilege software only (default after reset)."]
-        NonPrivilege = 0x0,
-        #[doc = "SYS configuration bits are accessible by privilege software only."]
-        Privilege = 0x01,
-    }
-    impl Syspv {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Syspv {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Syspv {
-        #[inline(always)]
-        fn from(val: u8) -> Syspv {
-            Syspv::from_bits(val)
-        }
-    }
-    impl From<Syspv> for u8 {
-        #[inline(always)]
-        fn from(val: Syspv) -> u8 {
-            Syspv::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Syssec {
-        #[doc = "SYS configuration bits are accessible by non-secure software only (default after reset)."]
-        NonSecure = 0x0,
-        #[doc = "SYS configuration bits are accessible by secure software only."]
-        Secure = 0x01,
-    }
-    impl Syssec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Syssec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Syssec {
-        #[inline(always)]
-        fn from(val: u8) -> Syssec {
-            Syssec::from_bits(val)
-        }
-    }
-    impl From<Syssec> for u8 {
-        #[inline(always)]
-        fn from(val: Syssec) -> u8 {
-            Syssec::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -43102,13 +35023,14 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Timpre {
-        #[doc = "timg_ck = sys_bus_ck (default after reset)."]
+        #[doc = "timg_ck = sys_bus_ck (default after reset)"]
         Div1 = 0x0,
-        #[doc = "timg_ck = sys_bus_ck / 2."]
+        #[doc = "timg_ck = sys_bus_ck / 2"]
         Div2 = 0x01,
-        #[doc = "timg_ck = sys_bus_ck / 4."]
+        #[doc = "timg_ck = sys_bus_ck / 4"]
         Div4 = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "timg_ck = sys_bus_ck / 8"]
+        Div8 = 0x03,
     }
     impl Timpre {
         #[inline(always)]
@@ -43192,8 +35114,8 @@ pub mod vals {
         Lse = 0x04,
         #[doc = "msi_ck selected as reference clock."]
         Msi = 0x05,
-        #[doc = "hsi_div_ck selected as reference clock."]
-        Hsi = 0x06,
+        #[doc = "hsi_div_ck selected as reference clock"]
+        HsiDiv = 0x06,
         _RESERVED_7 = 0x07,
     }
     impl Uart234578sel {
@@ -43222,147 +35144,19 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Vencrampub {
-        #[doc = "VENCRAM configuration bits are accessible by non-public software only (default after reset)."]
-        NonPublic = 0x0,
-        #[doc = "VENCRAM configuration bits are accessible by public software only."]
-        Public = 0x01,
-    }
-    impl Vencrampub {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Vencrampub {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Vencrampub {
-        #[inline(always)]
-        fn from(val: u8) -> Vencrampub {
-            Vencrampub::from_bits(val)
-        }
-    }
-    impl From<Vencrampub> for u8 {
-        #[inline(always)]
-        fn from(val: Vencrampub) -> u8 {
-            Vencrampub::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupf {
-        #[doc = "no wakeup interrupt caused by the PWR (default after reset)."]
-        NoInterrupt = 0x0,
-        #[doc = "wakeup interrupt caused by the PWR."]
-        Interrupt = 0x01,
-    }
-    impl Wkupf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupf {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupf {
-            Wkupf::from_bits(val)
-        }
-    }
-    impl From<Wkupf> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupf) -> u8 {
-            Wkupf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupfc {
-        #[doc = "WKUPF not modified (default after reset)."]
-        NotModified = 0x0,
-        #[doc = "WKUPF cleared."]
-        Cleared = 0x01,
-    }
-    impl Wkupfc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupfc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupfc {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupfc {
-            Wkupfc::from_bits(val)
-        }
-    }
-    impl From<Wkupfc> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupfc) -> u8 {
-            Wkupfc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wkupie {
-        #[doc = "Wakeup interrupt disabled (default after reset)."]
-        Disabled = 0x0,
-        #[doc = "Wakeup interrupt enabled."]
-        Enabled = 0x01,
-    }
-    impl Wkupie {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wkupie {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wkupie {
-        #[inline(always)]
-        fn from(val: u8) -> Wkupie {
-            Wkupie::from_bits(val)
-        }
-    }
-    impl From<Wkupie> for u8 {
-        #[inline(always)]
-        fn from(val: Wkupie) -> u8 {
-            Wkupie::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Xspisels {
-        #[doc = "hclk5 selected as XSPI1 clock (default after reset)."]
+    pub enum Xspisel {
+        #[doc = "hclk5 selected as reference clock."]
         Hclk5 = 0x0,
-        #[doc = "per_ck selected as XSPI1 clock."]
+        #[doc = "per_ck selected as reference clock."]
         Per = 0x01,
-        #[doc = "ic3_ck selected as XSPI1 clock."]
+        #[doc = "ic3_ck selected as reference clock."]
         Ic3 = 0x02,
-        #[doc = "ic4_ck selected as XSPI1 clock."]
+        #[doc = "ic4_ck selected as reference clock."]
         Ic4 = 0x03,
     }
-    impl Xspisels {
+    impl Xspisel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Xspisels {
+        pub const fn from_bits(val: u8) -> Xspisel {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -43370,16 +35164,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Xspisels {
+    impl From<u8> for Xspisel {
         #[inline(always)]
-        fn from(val: u8) -> Xspisels {
-            Xspisels::from_bits(val)
+        fn from(val: u8) -> Xspisel {
+            Xspisel::from_bits(val)
         }
     }
-    impl From<Xspisels> for u8 {
+    impl From<Xspisel> for u8 {
         #[inline(always)]
-        fn from(val: Xspisels) -> u8 {
-            Xspisels::to_bits(val)
+        fn from(val: Xspisel) -> u8 {
+            Xspisel::to_bits(val)
         }
     }
 }

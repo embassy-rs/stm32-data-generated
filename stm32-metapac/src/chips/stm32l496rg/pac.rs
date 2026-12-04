@@ -518,7 +518,7 @@ pub mod crs;
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_l4.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dfsdm_v1.rs"]
 pub mod dfsdm;

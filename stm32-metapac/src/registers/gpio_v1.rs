@@ -8,7 +8,9 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "cr",
-                description: Some("Port configuration register low (GPIOn_CRL)"),
+                description: Some(
+                    "Port configuration register low/high (GPIOn_CRL/CRH). Index 0 is CRL (pins 0-7), index 1 is CRH (pins 8-15).",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {

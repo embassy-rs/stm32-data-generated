@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Hdplsr"),
                 }),
@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x114,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Ccvalr"),
                 }),
@@ -195,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "eccnmir",
-                description: Some("SBS flift ECC NMI mask register"),
+                description: Some("SBS flash ECC NMI mask register"),
                 array: None,
                 byte_offset: 0x14c,
                 inner: BlockItemInner::Register(Register {
@@ -214,33 +214,51 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "en",
-                    description: Some(
-                        "enable compensation cell for VDDIO power rail\r This bit enables the I/O compensation cell.",
-                    ),
+                    name: "en1",
+                    description: Some("Enable compensation cell for VDD power rail."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 2 })),
+                    array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "cs",
-                    description: Some(
-                        "code selection for VDDIO power rail (reset value set to 1)\r This bit selects the code to be applied for the I/O compensation cell.",
-                    ),
+                    name: "cs1",
+                    description: Some("Code selection for VDD power rail (reset value set to 1)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 2 })),
+                    array: None,
                     enumm: Some("Cs"),
                 },
                 Field {
-                    name: "rdy",
-                    description: Some(
-                        "VDDIO compensation cell ready flag\r This bit provides the status of the compensation cell.",
-                    ),
+                    name: "en2",
+                    description: Some("Enable compensation cell for VDDIO2 power rail."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cs2",
+                    description: Some("Code selection for VDDIO2 power rail (reset value set to 1)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Cs"),
+                },
+                Field {
+                    name: "rdy1",
+                    description: Some("VDD compensation cell ready flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rdy2",
+                    description: Some("VDDIO2 compensation cell ready flag."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
                     enumm: None,
                 },
             ],
@@ -254,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sw_ansrc1",
                     description: Some(
-                        "NMOS compensation code for VDD power rails\r This bitfield is written by software to define an I/O compensation cell code for NMOS transistors of the VDD power rail. This code is applied to the I/O when CS1 is set in SBS_CCSR.",
+                        "NMOS compensation code for the VDD power rail. Applied to the I/Os when CS1 is set in SBS_CCCSR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
@@ -264,7 +282,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sw_apsrc1",
                     description: Some(
-                        "PMOS compensation code for the VDD power rails\r This bitfield is written by software to define an I/O compensation cell code for PMOS transistors of the VDDIO power rail. This code is applied to the I/O when CS1 is set in SBS_CCSR.",
+                        "PMOS compensation code for the VDD power rail. Applied to the I/Os when CS1 is set in SBS_CCCSR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -274,7 +292,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sw_ansrc2",
                     description: Some(
-                        "NMOS compensation code for VDDIO power rails\r This bitfield is written by software to define an I/O compensation cell code for NMOS transistors of the VDD power rail. This code is applied to the I/O when CS2 is set in SBS_CCSR.",
+                        "NMOS compensation code for the VDDIO2 power rail. Applied to the I/Os when CS2 is set in SBS_CCCSR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -284,7 +302,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sw_apsrc2",
                     description: Some(
-                        "PMOS compensation code for the VDDIO power rails\r This bitfield is written by software to define an I/O compensation cell code for PMOS transistors of the VDDIO power rail. This code is applied to the I/O when CS2 is set in SBS_CCSR.",
+                        "PMOS compensation code for the VDDIO2 power rail. Applied to the I/Os when CS2 is set in SBS_CCCSR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
@@ -302,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ansrc1",
                     description: Some(
-                        "compensation value for the NMOS transistor\r This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range.",
+                        "Compensation value for the NMOS transistor of the VDD power rail, provided by the cell.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
@@ -312,7 +330,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apsrc1",
                     description: Some(
-                        "compensation value for the PMOS transistor\r This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range.",
+                        "Compensation value for the PMOS transistor of the VDD power rail, provided by the cell.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -322,7 +340,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ansrc2",
                     description: Some(
-                        "Compensation value for the NMOS transistor\r This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range.",
+                        "Compensation value for the NMOS transistor of the VDDIO2 power rail, provided by the cell.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
@@ -332,7 +350,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apsrc2",
                     description: Some(
-                        "compensation value for the PMOS transistor\r This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range.",
+                        "Compensation value for the PMOS transistor of the VDDIO2 power rail, provided by the cell.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
@@ -350,7 +368,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cll",
                     description: Some(
-                        "core lockup lock\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the lockup (HardFault) output of Cortex-M33 with TIM1/8/15/16/17 break inputs.",
+                        "core lockup lock This bit is set by software and cleared only by a system reset. It can be used to enable and lock the lockup (HardFault) output of Cortex-M33 with TIM1/8/15/16/17 break inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -360,7 +378,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sel",
                     description: Some(
-                        "SRAM ECC error lock\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the SRAM double ECC error signal with break input of TIM1/8/15/16/17.",
+                        "SRAM ECC error lock This bit is set by software and cleared only by a system reset. It can be used to enable and lock the SRAM double ECC error signal with break input of TIM1/8/15/16/17.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -370,7 +388,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pvdl",
                     description: Some(
-                        "PVD lock\r This bit is set by software and cleared only by a system reset. It can be used to enable and lock the PVD connection with TIM1/8/15/16/17 break inputs.",
+                        "PVD lock This bit is set by software and cleared only by a system reset. It can be used to enable and lock the PVD connection with TIM1/8/15/16/17 break inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -380,7 +398,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eccl",
                     description: Some(
-                        "ECC lock\r This bit is set and cleared by software. It can be used to enable and lock the Flash memory double ECC error with break input of TIM1/8/15/6/17.",
+                        "ECC lock This bit is set and cleared by software. It can be used to enable and lock the Flash memory double ECC error with break input of TIM1/8/15/6/17.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -398,7 +416,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locknsvtor",
                     description: Some(
-                        "VTOR_NS register lock\r This bit is set by software and cleared only by a system reset.",
+                        "VTOR_NS register lock This bit is set by software and cleared only by a system reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -408,7 +426,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locknsmpu",
                     description: Some(
-                        "non-secure MPU register lock\r This bit is set by software and cleared only by a system reset. When set, this bit disables write access to non-secure MPU_CTRL_NS, MPU_RNR_NS and MPU_RBAR_NS registers.",
+                        "non-secure MPU register lock This bit is set by software and cleared only by a system reset. When set, this bit disables write access to non-secure MPU_CTRL_NS, MPU_RNR_NS and MPU_RBAR_NS registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -426,7 +444,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locksvtaircr",
                     description: Some(
-                        "VTOR_S and AIRCR register lock\r This bit is set by software and cleared only by a system reset. When set, this bit disables write access to VTOR_S register, PRIS and BFHFNMINS bits in the AIRCR register.",
+                        "VTOR_S and AIRCR register lock This bit is set by software and cleared only by a system reset. When set, this bit disables write access to VTOR_S register, PRIS and BFHFNMINS bits in the AIRCR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -436,7 +454,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locksmpu",
                     description: Some(
-                        "secure MPU registers lock\r This bit is set by software and cleared only by a system reset. When set, this bit disables write access to secure MPU_CTRL, MPU_RNR and MPU_RBAR registers.",
+                        "secure MPU registers lock This bit is set by software and cleared only by a system reset. When set, this bit disables write access to secure MPU_CTRL, MPU_RNR and MPU_RBAR registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -446,7 +464,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "locksau",
                     description: Some(
-                        "SAU registers lock\r This bit is set by software and cleared only by a system reset. When set, this bit disables write access to SAU_CTRL, SAU_RNR, SAU_RBAR and SAU_RLAR registers.",
+                        "SAU registers lock This bit is set by software and cleared only by a system reset. When set, this bit disables write access to SAU_CTRL, SAU_RNR, SAU_RBAR and SAU_RLAR registers.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -463,9 +481,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ap_unlock",
-                    description: Some(
-                        "access port unlock\r Write 0xB4 to this bitfield to open the device access port.",
-                    ),
+                    description: Some("access port unlock Write 0xB4 to this bitfield to open the device access port."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -474,7 +490,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbg_unlock",
                     description: Some(
-                        "debug unlock when DBG_AUTH_HDPL is reached\r Write 0xB4 to this bitfield to open the debug when HDPL in SBS_HDPLSR equals to DBG_AUTH_HDPL in this register.",
+                        "debug unlock when DBG_AUTH_HDPL is reached Write 0xB4 to this bitfield to open the debug when HDPL in SBS_HDPLSR equals to DBG_AUTH_HDPL in this register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
@@ -484,7 +500,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbg_auth_hdpl",
                     description: Some(
-                        "authenticated debug temporal isolation level\r Writing to this bitfield defines at which HDPL the authenticated debug opens.\r Note: Writing any other values is ignored. Reading any other value means the debug never opens.",
+                        "authenticated debug temporal isolation level Writing to this bitfield defines at which HDPL the authenticated debug opens. Note: Writing any other values is ignored. Reading any other value means the debug never opens.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
@@ -494,7 +510,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbg_auth_sec",
                     description: Some(
-                        "control debug opening secure/non-secure\r Write 0xB4 to this bitfield to open debug for secure and non-secure.\r Writing any other values only open non-secure.",
+                        "control debug opening secure/non-secure Write 0xB4 to this bitfield to open debug for secure and non-secure. Writing any other values only open non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
@@ -511,7 +527,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "dbgcfg_lock",
                 description: Some(
-                    "debug configuration lock\r Reading this bitfield returns 0x6A if the bitfield value is different from 0xB4.\r 0xC3 is the recommended value to lock the debug configuration using this bitfield.\r Other: Writes to SBS_DBGCR ignored",
+                    "debug configuration lock Reading this bitfield returns 0x6A if the bitfield value is different from 0xB4. 0xC3 is the recommended value to lock the debug configuration using this bitfield. Other: Writes to SBS_DBGCR ignored",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
@@ -522,11 +538,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Eccnmir",
             extends: None,
-            description: Some("SBS flift ECC NMI mask register"),
+            description: Some("SBS flash ECC NMI mask register"),
             bit_size: 32,
             fields: &[Field {
                 name: "eccnmi_mask_en",
-                description: Some("NMI behavior setup when a double ECC error occurs on flitf data part"),
+                description: Some("NMI behavior setup when a double ECC error occurs on flash data part"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -540,9 +556,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "epoch_sel",
-                description: Some(
-                    "select EPOCH value to be sent to the SAES\r 1x: EPOCH forced to zero (value used to retrieve PUF reference value at boot time)",
-                ),
+                description: Some("Select EPOCH value to be sent to the SAES."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: None,
@@ -557,7 +571,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "fpu_ie",
                 description: Some(
-                    "FPU interrupt enable\r Set and cleared by software to enable the Cortex-M33 FPU interrupts\r FPU_IE[5]: inexact interrupt enable (interrupt disabled at reset)\r FPU_IE[4]: input abnormal interrupt enable\r FPU_IE[3]: overflow interrupt enable\r FPU_IE[2]: underflow interrupt enable\r FPU_IE[1]: divide-by-zero interrupt enable\r FPU_IE[0]: invalid operation interrupt enable",
+                    "FPU interrupt enable Set and cleared by software to enable the Cortex-M33 FPU interrupts FPU_IE[5]: inexact interrupt enable (interrupt disabled at reset) FPU_IE[4]: input abnormal interrupt enable FPU_IE[3]: overflow interrupt enable FPU_IE[2]: underflow interrupt enable FPU_IE[1]: divide-by-zero interrupt enable FPU_IE[0]: invalid operation interrupt enable",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 6,
@@ -572,7 +586,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "incr_hdpl",
-                description: Some("increment HDPL value\r Other: all other values allow a HDPL level increment."),
+                description: Some("increment HDPL value Other: all other values allow a HDPL level increment."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -587,7 +601,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "hdpl",
                 description: Some(
-                    "temporal isolation level\r This bitfield returns the current temporal isolation level.",
+                    "temporal isolation level This bitfield returns the current temporal isolation level.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
@@ -604,7 +618,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mclr",
                     description: Some(
-                        "erase after reset status\r This bit shows the status of the protection for SRAM2, BKPRAM, ICACHE, DCACHE, ICACHE and PKA. It is set by hardware and reset by software",
+                        "Device memories erase status. Set by hardware when SRAM2, BKPSRAM, ICACHE, DCACHE and PKA RAM erase is completed after power-on reset, tamper detection or product state regression. Cleared by writing 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -614,7 +628,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ipmee",
                     description: Some(
-                        "end-of-erase status for ICACHE and PKA RAM\r This bit shows the status of the protection for ICACHE and PKA. It is set by hardware and reset by software.",
+                        "ICACHE and PKA RAM erase status. Set by hardware when ICACHE and PKA RAM erase is completed after tamper detection or product state regression. Cleared by writing 1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -631,7 +645,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "nexthdpl",
                 description: Some(
-                    "index to point to a higher HDPL than the current one\r Index to add to the current HDPL to point (through OBK-HDPL) to the next secure storage areas (OBK-HDPL = HDPL + NEXTHDPL). See for more details.",
+                    "index to point to a higher HDPL than the current one Index to add to the current HDPL to point (through OBK-HDPL) to the next secure storage areas (OBK-HDPL = HDPL + NEXTHDPL). See for more details.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
@@ -646,52 +660,32 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "boosten",
-                    description: Some(
-                        "booster enable\r Set this bit to reduce the total harmonic distortion of the analog switch when the processor supply is below 2.7 V. The booster can be activated to guaranty AC performance on analog switch when the supply is below 2.7 V. When the booster is activated, the analog switch performances are the same as with the full voltage range.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "boostvddsel",
-                    description: Some(
-                        "booster VDD selection\r Note: Booster must not be used when VDDA < 2.7 V, but VDD > 2.7 V (add current consumption).\r When both VDD < 2.7 V and VDDA < 2.7 V, booster is needed to get full AC performances from I/O analog switches.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pb6_fmplus",
-                    description: Some("Fast-mode Plus command on PB(6)"),
+                    name: "pb6_fmp",
+                    description: Some("Fast-mode Plus driving capability activation on PB6"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "pb7_fmplus",
-                    description: Some("Fast-mode Plus command on PB(7)"),
+                    name: "pb7_fmp",
+                    description: Some("Fast-mode Plus driving capability activation on PB7"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "pb8_fmplus",
-                    description: Some("Fast-mode Plus command on PB(8)"),
+                    name: "pb8_fmp",
+                    description: Some("Fast-mode Plus driving capability activation on PB8"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "pb9_fmplus",
-                    description: Some("Fast-mode Plus command on PB(9)"),
+                    name: "pb9_fmp",
+                    description: Some("Fast-mode Plus driving capability activation on PB9"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -699,11 +693,37 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eth_sel_phy",
-                    description: Some("Ethernet PHY interface selection\r Other: reserved"),
+                    description: Some(
+                        "Ethernet PHY interface selection. Only on devices with Ethernet. Bit 24 only exists on STM32H543/H553.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 3,
+                    bit_size: 4,
                     array: None,
                     enumm: Some("EthSelPhy"),
+                },
+                Field {
+                    name: "ethintpol",
+                    description: Some("ETH external PHY interrupt polarity configuration. Only on STM32H543/H553."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Ethintpol"),
+                },
+                Field {
+                    name: "ethpdack",
+                    description: Some("ETH power-down acknowledge (read-only). Only on STM32H543/H553."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ethtxlpi",
+                    description: Some("ETH TxLPI status (read-only). Only on STM32H543/H553."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
                 },
             ],
         },
@@ -715,7 +735,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "rsscmd",
                 description: Some(
-                    "RSS command\r The application can use this bitfield to pass on a command to the RSS, executed at the next reset.\r When RSSCMD ≠ 0 and PRODUCT_STATE is in Open, then the system always boots on RSS whatever is the boot pin value.",
+                    "RSS command The application can use this bitfield to pass on a command to the RSS, executed at the next reset. When RSSCMD ≠ 0 and PRODUCT_STATE is in Open, then the system always boots on RSS whatever is the boot pin value.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -737,7 +757,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sec"),
+                    enumm: None,
                 },
                 Field {
                     name: "classbsec",
@@ -745,22 +765,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sec"),
+                    enumm: None,
                 },
                 Field {
                     name: "fpusec",
                     description: Some(
-                        "FPU security enable\r Note: This bit can only be written through privilege transaction.",
+                        "FPU security enable Note: This bit can only be written through privilege transaction.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Sec"),
-                },
-                Field {
-                    name: "sdce_sec_en",
-                    description: Some("control accessibility of SMPS_DIV_CLOCK _EN in SBS_PMCR"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -776,12 +788,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Cell",
-                    description: Some("Code from the cell (available in the SBS_CCVR)"),
+                    description: Some("Code from the cell (available in SBS_CCVALR)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Software",
-                    description: Some("Code from SBS_CCCR"),
+                    description: Some("Code from SBS_CCSWCR"),
                     value: 1,
                 },
             ],
@@ -812,11 +824,20 @@ pub(crate) static REGISTERS: IR = IR {
             name: "DbgcfgLock",
             description: None,
             bit_size: 8,
-            variants: &[EnumVariant {
-                name: "Allowed",
-                description: Some("Writes to SBS_DBGCR allowed (default)"),
-                value: 180,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "Allowed",
+                    description: Some("Writes to SBS_DBGCR allowed (default)"),
+                    value: 180,
+                },
+                EnumVariant {
+                    name: "Locked",
+                    description: Some(
+                        "Recommended value to lock the debug configuration (any value other than 0xB4 locks it)",
+                    ),
+                    value: 195,
+                },
+            ],
         },
         Enum {
             name: "EpochSel",
@@ -825,20 +846,27 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "NsEpoch",
-                    description: Some("NS_EPOCH (non-secure) input selected"),
-                    value: 1,
+                    description: Some("NS_EPOCH (non-secure) counter input selected"),
+                    value: 0,
                 },
                 EnumVariant {
                     name: "SecEpoch",
                     description: Some("SEC_EPOCH counter input selected"),
-                    value: 0,
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Zero",
+                    description: Some(
+                        "EPOCH forced to zero, used to retrieve the PUF reference value at boot (value 3 also forces zero)",
+                    ),
+                    value: 2,
                 },
             ],
         },
         Enum {
             name: "EthSelPhy",
             description: None,
-            bit_size: 3,
+            bit_size: 4,
             variants: &[
                 EnumVariant {
                     name: "MiiGmii",
@@ -846,14 +874,26 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "ReservedRgmii",
-                    description: Some("reserved (RGMII)"),
-                    value: 1,
-                },
-                EnumVariant {
                     name: "Rmii",
                     description: Some("RMII"),
                     value: 4,
+                },
+            ],
+        },
+        Enum {
+            name: "Ethintpol",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "ActiveHigh",
+                    description: Some("active high."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ActiveLow",
+                    description: Some("active low."),
+                    value: 1,
                 },
             ],
         },
@@ -898,23 +938,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "NoIncrement",
                     description: Some("no increment"),
                     value: 180,
-                },
-            ],
-        },
-        Enum {
-            name: "Sec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Any",
-                    description: Some("SBS_CFGR2 register accessible through secure or non-secure transaction"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("SBS_CFGR2 register only accessible through secure transaction"),
-                    value: 1,
                 },
             ],
         },

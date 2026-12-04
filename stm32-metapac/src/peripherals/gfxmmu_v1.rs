@@ -39,19 +39,19 @@ impl Gfxmmu {
     pub const fn dvr(self) -> crate::common::Reg<regs::Dvr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "GFXMMU buffer 0 configuration register."]
+    #[doc = "GFXMMU buffer x configuration register."]
     #[inline(always)]
     pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
-    #[doc = "GFXMMU LUT entry 0 low."]
+    #[doc = "GFXMMU LUT entry x low."]
     #[inline(always)]
     pub const fn lutl(self, n: usize) -> crate::common::Reg<regs::Lutl, crate::common::RW> {
         assert!(n < 1024usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1000usize + n * 8usize) as _) }
     }
-    #[doc = "GFXMMU LUT entry 0 high."]
+    #[doc = "GFXMMU LUT entry x high."]
     #[inline(always)]
     pub const fn luth(self, n: usize) -> crate::common::Reg<regs::Luth, crate::common::RW> {
         assert!(n < 1024usize);
@@ -115,7 +115,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer 0 overflow interrupt."]
+        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer x overflow interrupt."]
         #[must_use]
         #[inline(always)]
         pub const fn boie(&self, n: usize) -> bool {
@@ -124,7 +124,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer 0 overflow interrupt."]
+        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer x overflow interrupt."]
         #[inline(always)]
         pub const fn set_boie(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -146,18 +146,14 @@ pub mod regs {
         #[doc = "192 Block mode. This bit defines the number of blocks per line."]
         #[must_use]
         #[inline(always)]
-        pub const fn bm(&self, n: usize) -> super::vals::Bm192 {
-            assert!(n < 1usize);
-            let offs = 6usize + n * 0usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn bm(&self) -> super::vals::Bm192 {
+            let val = (self.0 >> 6usize) & 0x01;
             super::vals::Bm192::from_bits(val as u8)
         }
         #[doc = "192 Block mode. This bit defines the number of blocks per line."]
         #[inline(always)]
-        pub const fn set_bm(&mut self, n: usize, val: super::vals::Bm192) {
-            assert!(n < 1usize);
-            let offs = 6usize + n * 0usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        pub const fn set_bm(&mut self, val: super::vals::Bm192) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Cr {
@@ -175,7 +171,7 @@ pub mod regs {
                 .field("boie[2]", &self.boie(2usize))
                 .field("boie[3]", &self.boie(3usize))
                 .field("ameie", &self.ameie())
-                .field("bm[0]", &self.bm(0usize))
+                .field("bm", &self.bm())
                 .finish()
         }
     }
@@ -184,13 +180,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ boie[0]: {=bool:?}, boie[1]: {=bool:?}, boie[2]: {=bool:?}, boie[3]: {=bool:?}, ameie: {=bool:?}, bm[0]: {:?} }}",
+                "Cr {{ boie[0]: {=bool:?}, boie[1]: {=bool:?}, boie[2]: {=bool:?}, boie[3]: {=bool:?}, ameie: {=bool:?}, bm: {:?} }}",
                 self.boie(0usize),
                 self.boie(1usize),
                 self.boie(2usize),
                 self.boie(3usize),
                 self.ameie(),
-                self.bm(0usize)
+                self.bm()
             )
         }
     }
@@ -235,7 +231,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fcr(pub u32);
     impl Fcr {
-        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer 0 overflow flag in the GFXMMU_SR register."]
+        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer x overflow flag in the GFXMMU_SR register."]
         #[must_use]
         #[inline(always)]
         pub const fn cbof(&self, n: usize) -> bool {
@@ -244,7 +240,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer 0 overflow flag in the GFXMMU_SR register."]
+        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer x overflow flag in the GFXMMU_SR register."]
         #[inline(always)]
         pub const fn set_cbof(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -407,7 +403,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of the buffer 0. It is cleared by writing 1 to CB0OF."]
+        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of buffer x. It is cleared by writing 1 to CBOF."]
         #[must_use]
         #[inline(always)]
         pub const fn bof(&self, n: usize) -> bool {
@@ -416,7 +412,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of the buffer 0. It is cleared by writing 1 to CB0OF."]
+        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of buffer x. It is cleared by writing 1 to CBOF."]
         #[inline(always)]
         pub const fn set_bof(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -476,9 +472,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Bm192 {
         #[doc = "256 blocks per line."]
-        _256blocksPerLine = 0x0,
+        Blocks256 = 0x0,
         #[doc = "192 blocks per line."]
-        _192blocksPerLine = 0x01,
+        Blocks192 = 0x01,
     }
     impl Bm192 {
         #[inline(always)]

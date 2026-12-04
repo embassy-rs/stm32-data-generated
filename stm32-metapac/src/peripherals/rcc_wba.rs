@@ -66,12 +66,12 @@ impl Rcc {
     }
     #[doc = "RCC clock interrupt flag register"]
     #[inline(always)]
-    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::RW> {
+    pub const fn cifr(self) -> crate::common::Reg<regs::Cifr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
     }
     #[doc = "RCC clock interrupt clear register"]
     #[inline(always)]
-    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::RW> {
+    pub const fn cicr(self) -> crate::common::Reg<regs::Cicr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
     }
     #[doc = "RCC AHB1 peripheral reset register"]
@@ -269,7 +269,7 @@ impl Rcc {
     pub const fn ascor(self) -> crate::common::Reg<regs::Ascor, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01d8usize) as _) }
     }
-    #[doc = "RCC clock configuration register 2"]
+    #[doc = "RCC clock configuration register 4"]
     #[inline(always)]
     pub const fn cfgr4(self) -> crate::common::Reg<regs::Cfgr4, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
@@ -3782,37 +3782,37 @@ is the value to be compared to the audio synchronization counter to generate an 
         #[doc = "I2C1 kernel clock source selection These bits are used to select the I2C1 kernel clock source. Access can be secured by GTZC_TZSC I2C1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The I2C1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c1sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c1sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 10usize) & 0x03;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "I2C1 kernel clock source selection These bits are used to select the I2C1 kernel clock source. Access can be secured by GTZC_TZSC I2C1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The I2C1 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
         #[inline(always)]
-        pub const fn set_i2c1sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c1sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
         #[doc = "I2C2 kernel clock source selection These bits are used to select the I2C2 kernel clock source. Access can be secured by GTZC_TZSC I2C2SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The I2C2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c2sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c2sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 12usize) & 0x03;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "I2C2 kernel clock source selection These bits are used to select the I2C2 kernel clock source. Access can be secured by GTZC_TZSC I2C2SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The I2C2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
         #[inline(always)]
-        pub const fn set_i2c2sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c2sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
         }
         #[doc = "I2C4 kernel clock source selection These bits are used to select the I2C4 kernel clock source. Access can be secured by GTZC_TZSC I2C4SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The I2C4 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c4sel(&self) -> super::vals::I2c1sel {
+        pub const fn i2c4sel(&self) -> super::vals::I2csel {
             let val = (self.0 >> 14usize) & 0x03;
-            super::vals::I2c1sel::from_bits(val as u8)
+            super::vals::I2csel::from_bits(val as u8)
         }
         #[doc = "I2C4 kernel clock source selection These bits are used to select the I2C4 kernel clock source. Access can be secured by GTZC_TZSC I2C4SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The I2C4 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
         #[inline(always)]
-        pub const fn set_i2c4sel(&mut self, val: super::vals::I2c1sel) {
+        pub const fn set_i2c4sel(&mut self, val: super::vals::I2csel) {
             self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
         #[doc = "SPI2 kernel clock source selection These bits are used to select the SPI2 kernel clock source. Access can be secured by GTZC_TZSC SPI2SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The SPI2 is functional in Stop 0 and Stop 1 mode only when the kernel clock is HSI."]
@@ -4048,13 +4048,13 @@ is the value to be compared to the audio synchronization counter to generate an 
         #[doc = "LPTIM1 kernel clock source selection These bits are used to select the LPTIM1 kernel clock source. Access can be secured by GTZC_TZSC LPTIM1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The LPTIM1 is functional in Stop modes only when the kernel clock is LSI, LSE, HSI with HSIKERON = 1."]
         #[must_use]
         #[inline(always)]
-        pub const fn lptim1sel(&self) -> super::vals::Lptim1sel {
+        pub const fn lptim1sel(&self) -> super::vals::Lptimsel {
             let val = (self.0 >> 10usize) & 0x03;
-            super::vals::Lptim1sel::from_bits(val as u8)
+            super::vals::Lptimsel::from_bits(val as u8)
         }
         #[doc = "LPTIM1 kernel clock source selection These bits are used to select the LPTIM1 kernel clock source. Access can be secured by GTZC_TZSC LPTIM1SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. Note: The LPTIM1 is functional in Stop modes only when the kernel clock is LSI, LSE, HSI with HSIKERON = 1."]
         #[inline(always)]
-        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptim1sel) {
+        pub const fn set_lptim1sel(&mut self, val: super::vals::Lptimsel) {
             self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
         #[doc = "ADC4 kernel clock source selection These bits are used to select the ADC4 kernel clock source. Access can be secured by GTZC_TZSC ADC4SEC. When secure, a non-secure read/write access is RAZ/WI. It does not generate an illegal access interrupt. This bit can be protected against unprivileged access when secure with RCC SPRIV or when non-secure with RCC NSPRIV. others: reserved Note: The ADC4 is functional in Stop modes only when the kernel clock is HSI."]
@@ -4292,7 +4292,7 @@ is the value to be compared to the audio synchronization counter to generate an 
             defmt::write!(f, "Cfgr3 {{ ppre7: {:?} }}", self.ppre7())
         }
     }
-    #[doc = "RCC clock configuration register 2"]
+    #[doc = "RCC clock configuration register 4"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr4(pub u32);
@@ -5662,7 +5662,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Adcsel {
-        #[doc = "hclk4 clock selected"]
+        #[doc = "hclk1 clock selected (AHB4 is clocked by hclk1)"]
         Hclk4 = 0x0,
         #[doc = "SYSCLK selected"]
         Sys = 0x01,
@@ -5767,7 +5767,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Hpre {
-        #[doc = "DCLK not divided"]
+        #[doc = "hclk1 = SYSCLK not divided"]
         Div1 = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
@@ -5808,7 +5808,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Hpre5 {
-        #[doc = "DCLK not divided"]
+        #[doc = "hclk5 = SYSCLK not divided"]
         Div1 = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
@@ -5880,41 +5880,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum I2c1sel {
-        #[doc = "pclk1 selected"]
-        Pclk1 = 0x0,
-        #[doc = "SYSCLK selected"]
-        Sys = 0x01,
-        #[doc = "HSI selected"]
-        Hsi = 0x02,
-        _RESERVED_3 = 0x03,
-    }
-    impl I2c1sel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> I2c1sel {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for I2c1sel {
-        #[inline(always)]
-        fn from(val: u8) -> I2c1sel {
-            I2c1sel::from_bits(val)
-        }
-    }
-    impl From<I2c1sel> for u8 {
-        #[inline(always)]
-        fn from(val: I2c1sel) -> u8 {
-            I2c1sel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum I2c3sel {
         #[doc = "pclk7 selected"]
         Pclk7 = 0x0,
@@ -5950,19 +5915,18 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lptim1sel {
-        #[doc = "pclk7 selected."]
-        Pclk7 = 0x0,
-        #[doc = "LSI selected"]
-        Lsi = 0x01,
+    pub enum I2csel {
+        #[doc = "pclk1 selected"]
+        Pclk1 = 0x0,
+        #[doc = "SYSCLK selected"]
+        Sys = 0x01,
         #[doc = "HSI selected"]
         Hsi = 0x02,
-        #[doc = "LSE selected"]
-        Lse = 0x03,
+        _RESERVED_3 = 0x03,
     }
-    impl Lptim1sel {
+    impl I2csel {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lptim1sel {
+        pub const fn from_bits(val: u8) -> I2csel {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -5970,16 +5934,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Lptim1sel {
+    impl From<u8> for I2csel {
         #[inline(always)]
-        fn from(val: u8) -> Lptim1sel {
-            Lptim1sel::from_bits(val)
+        fn from(val: u8) -> I2csel {
+            I2csel::from_bits(val)
         }
     }
-    impl From<Lptim1sel> for u8 {
+    impl From<I2csel> for u8 {
         #[inline(always)]
-        fn from(val: Lptim1sel) -> u8 {
-            Lptim1sel::to_bits(val)
+        fn from(val: I2csel) -> u8 {
+            I2csel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -5987,7 +5951,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lptim2sel {
-        #[doc = "pclk7 selected."]
+        #[doc = "pclk1 selected"]
         Pclk1 = 0x0,
         #[doc = "LSI selected"]
         Lsi = 0x01,
@@ -6016,6 +5980,42 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Lptim2sel) -> u8 {
             Lptim2sel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Lptimsel {
+        #[doc = "pclk7 selected."]
+        Pclk7 = 0x0,
+        #[doc = "LSI selected"]
+        Lsi = 0x01,
+        #[doc = "HSI selected"]
+        Hsi = 0x02,
+        #[doc = "LSE selected"]
+        Lse = 0x03,
+    }
+    impl Lptimsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Lptimsel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Lptimsel {
+        #[inline(always)]
+        fn from(val: u8) -> Lptimsel {
+            Lptimsel::from_bits(val)
+        }
+    }
+    impl From<Lptimsel> for u8 {
+        #[inline(always)]
+        fn from(val: Lptimsel) -> u8 {
+            Lptimsel::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -6091,7 +6091,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lsedrv {
-        #[doc = "Low driving capability"]
+        #[doc = "Reserved: LSEDRV must be programmed to a value different from 0 before enabling the LSE oscillator in Xtal mode"]
         Low = 0x0,
         #[doc = "Medium low driving capability"]
         MediumLow = 0x01,
@@ -6323,9 +6323,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mcosel {
         #[doc = "MCO output disabled, no clock on MCO"]
-        Disabled = 0x0,
-        #[doc = "sysclkpre system clock after PLL1RCLKPRE division selected"]
-        Sysclkpre = 0x01,
+        Disable = 0x0,
+        #[doc = "sysclkpre (system clock after PLL1RCLKPRE division) selected"]
+        Sys = 0x01,
         _RESERVED_2 = 0x02,
         #[doc = "HSI clock selected"]
         Hsi = 0x03,
@@ -7208,11 +7208,11 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pllrge {
-        #[doc = "PLL2 input (ref2_ck) clock range frequency between 4 and 8 MHz"]
+        #[doc = "PLL1 input (ref_ck) clock range frequency between 4 and 8 MHz"]
         Freq4to8mhz = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
-        #[doc = "PLL2 input (ref2_ck) clock range frequency between 8 and 16 MHz"]
+        #[doc = "PLL1 input (ref_ck) clock range frequency between 8 and 16 MHz"]
         Freq8to16mhz = 0x03,
     }
     impl Pllrge {
@@ -7324,8 +7324,8 @@ pub mod vals {
         Lse = 0x01,
         #[doc = "LSI oscillator clock selected"]
         Lsi = 0x02,
-        #[doc = "HSE oscillator clock divided by 1000 selected"]
-        Hse = 0x03,
+        #[doc = "HSE32 oscillator clock divided by 1000 selected"]
+        HseDiv1000 = 0x03,
     }
     impl Radiostsel {
         #[inline(always)]
@@ -7360,8 +7360,8 @@ pub mod vals {
         Lsi = 0x01,
         #[doc = "HSI selected"]
         Hsi = 0x02,
-        #[doc = "pll1qclk divide by 2 selected"]
-        Pll1Q = 0x03,
+        #[doc = "pll1qclk divided by 2 selected"]
+        Pll1QDiv2 = 0x03,
     }
     impl Rngsel {
         #[inline(always)]
@@ -7396,8 +7396,8 @@ pub mod vals {
         Lse = 0x01,
         #[doc = "LSI oscillator clock selected, and enabled"]
         Lsi = 0x02,
-        #[doc = "HSE oscillator clock divided by 32 selected, and enabled"]
-        Hse = 0x03,
+        #[doc = "HSE32 oscillator clock divided by 32 selected, and enabled"]
+        HseDiv32 = 0x03,
     }
     impl Rtcsel {
         #[inline(always)]
@@ -7613,7 +7613,8 @@ pub mod vals {
         Lsi = 0x01,
         #[doc = "LSE selected"]
         Lse = 0x02,
-        _RESERVED_3 = 0x03,
+        #[doc = "HSI16 divided by 4 selected (not available on STM32WBA5)"]
+        HsiDiv4 = 0x03,
     }
     impl Systicksel {
         #[inline(always)]
@@ -7642,9 +7643,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Timicsel {
-        #[doc = "HSI divider disabled"]
-        Hsi = 0x0,
-        #[doc = "HSI/256 generated and can be selected by TIM16, TIM17 and LPTIM2 as internal input capture"]
+        #[doc = "HSI16 divider disabled"]
+        Disable = 0x0,
+        #[doc = "HSI16/256 generated and can be selected by TIM16, TIM17 and LPTIM2 as internal input capture"]
         HsiDiv256 = 0x01,
     }
     impl Timicsel {

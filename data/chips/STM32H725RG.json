@@ -1683,6 +1683,22 @@
             "version": "h7_b",
             "block": "COMP"
           },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PB0",
@@ -1720,6 +1736,22 @@
             "kind": "comp",
             "version": "h7_b",
             "block": "COMP"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "COMP12EN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "COMP12RST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "COMP12LPEN"
+            }
           },
           "interrupts": [
             {
@@ -1941,7 +1973,7 @@
           "address": 1208090624,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -3237,6 +3269,11 @@
         {
           "name": "HSEM",
           "address": 1476551680,
+          "registers": {
+            "kind": "hsem",
+            "version": "v2",
+            "block": "HSEM"
+          },
           "rcc": {
             "bus_clock": "HCLK4",
             "kernel_clock": "HCLK4",
@@ -4337,6 +4374,22 @@
             "version": "v1",
             "block": "OCTOSPIM"
           },
+          "rcc": {
+            "bus_clock": "HCLK3",
+            "kernel_clock": "HCLK3",
+            "enable": {
+              "register": "AHB3ENR",
+              "field": "OCTOSPIMEN"
+            },
+            "reset": {
+              "register": "AHB3RSTR",
+              "field": "OCTOSPIMRST"
+            },
+            "stop_enable": {
+              "register": "AHB3LPENR",
+              "field": "OCTOSPIMLPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PA1",
@@ -4815,7 +4868,7 @@
           "address": 1476416512,
           "registers": {
             "kind": "sai",
-            "version": "v4_4pdm",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -8298,8 +8351,24 @@
           "address": 1476410368,
           "registers": {
             "kind": "vrefbuf",
-            "version": "v2a1",
+            "version": "v2a3",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK4",
+            "kernel_clock": "PCLK4",
+            "enable": {
+              "register": "APB4ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB4RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB4LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {

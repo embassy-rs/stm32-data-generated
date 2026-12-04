@@ -63,8 +63,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "reg_cfgr",
-                description: Some("RISAF region configuration register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 64 })),
+                description: Some("RISAF region configuration register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -74,8 +74,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "reg_startr",
-                description: Some("RISAF region start address register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 64 })),
+                description: Some("RISAF region start address register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -85,8 +85,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "reg_endr",
-                description: Some("RISAF region end address register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 64 })),
+                description: Some("RISAF region end address register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -96,13 +96,101 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "reg_cidcfgr",
-                description: Some("RISAF region CID configuration register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 64 })),
+                description: Some("RISAF region CID configuration register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("RegCidcfgr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_acfgr",
+                description: Some("RISAF region subregion A configuration register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x50,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregCfgr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_astartr",
+                description: Some("RISAF region subregion A start address register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x54,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregStartr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_aendr",
+                description: Some("RISAF region subregion A end address register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x58,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregEndr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_anestr",
+                description: Some("RISAF region subregion A nested mode register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x5c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregNestr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_bcfgr",
+                description: Some("RISAF region subregion B configuration register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x60,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregCfgr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_bstartr",
+                description: Some("RISAF region subregion B start address register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x64,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregStartr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_bendr",
+                description: Some("RISAF region subregion B end address register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x68,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregEndr"),
+                }),
+            },
+            BlockItem {
+                name: "reg_bnestr",
+                description: Some("RISAF region subregion B nested mode register. Index n = RM base region n+1."),
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 64 })),
+                byte_offset: 0x6c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("SubregNestr"),
                 }),
             },
         ],
@@ -116,7 +204,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "glock",
                 description: Some(
-                    "Global lock. When set, writes to RISAF registers are ignored except for IACR and region configuration registers.",
+                    "Global lock. When set, writes to RISAF registers are ignored except for IACR and the subregion REG_zCFGR/REG_zSTARTR/REG_zENDR registers.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -155,7 +243,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "iadd",
-                description: Some("Illegal access address."),
+                description: Some(
+                    "Illegal access address (byte offset relative to the base address of the protected address space).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -291,7 +381,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "baddend",
-                description: Some("Base region end address."),
+                description: Some(
+                    "Base region end address (byte offset relative to the base address of the protected address space).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -305,7 +397,129 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "baddstart",
-                description: Some("Base region start address."),
+                description: Some(
+                    "Base region start address (byte offset relative to the base address of the protected address space).",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "SubregCfgr",
+            extends: None,
+            description: Some("RISAF region subregion configuration register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sren",
+                    description: Some("Subregion enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rlock",
+                    description: Some("Resource lock."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "srcid",
+                    description: Some("Subregion CID."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sec",
+                    description: Some("Secure subregion."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "priv_",
+                    description: Some("Privileged subregion."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rden",
+                    description: Some("Read enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "wren",
+                    description: Some("Write enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "SubregEndr",
+            extends: None,
+            description: Some("RISAF region subregion end address register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "saddend",
+                description: Some(
+                    "Subregion end address (byte offset relative to the base address of the protected address space).",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "SubregNestr",
+            extends: None,
+            description: Some("RISAF region subregion nested mode register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "dcen",
+                    description: Some("Delegated configuration enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dccid",
+                    description: Some("Delegated configuration CID."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "SubregStartr",
+            extends: None,
+            description: Some("RISAF region subregion start address register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "saddstart",
+                description: Some(
+                    "Subregion start address (byte offset relative to the base address of the protected address space).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,

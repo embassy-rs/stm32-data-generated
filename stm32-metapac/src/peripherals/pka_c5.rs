@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "PKA register blank and RAM."]
+#[doc = "Public key accelerator."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Pka {
     ptr: *mut u8,
@@ -95,14 +95,14 @@ pub mod regs {
         pub const fn set_operrfc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Clear chaining mode flag."]
+        #[doc = "Clear chaining mode flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn cmfc(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Clear chaining mode flag."]
+        #[doc = "Clear chaining mode flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_cmfc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
@@ -157,14 +157,14 @@ pub mod regs {
         pub const fn set_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "start the operation."]
+        #[doc = "Start the operation."]
         #[must_use]
         #[inline(always)]
         pub const fn start(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "start the operation."]
+        #[doc = "Start the operation."]
         #[inline(always)]
         pub const fn set_start(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -172,14 +172,14 @@ pub mod regs {
         #[doc = "PKA operation code."]
         #[must_use]
         #[inline(always)]
-        pub const fn mode(&self) -> u8 {
+        pub const fn mode(&self) -> super::vals::Mode {
             let val = (self.0 >> 8usize) & 0x3f;
-            val as u8
+            super::vals::Mode::from_bits(val as u8)
         }
         #[doc = "PKA operation code."]
         #[inline(always)]
-        pub const fn set_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
+        pub const fn set_mode(&mut self, val: super::vals::Mode) {
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val.to_bits() as u32) & 0x3f) << 8usize);
         }
         #[doc = "End of operation interrupt enable."]
         #[must_use]
@@ -229,14 +229,14 @@ pub mod regs {
         pub const fn set_operrie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Chaining mode flags interrupt enable."]
+        #[doc = "Chaining mode flags interrupt enable (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn cmfie(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Chaining mode flags interrupt enable."]
+        #[doc = "Chaining mode flags interrupt enable (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_cmfie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
@@ -268,7 +268,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, start: {=bool:?}, mode: {=u8:?}, procendie: {=bool:?}, ramerrie: {=bool:?}, addrerrie: {=bool:?}, operrie: {=bool:?}, cmfie: {=bool:?} }}",
+                "Cr {{ en: {=bool:?}, start: {=bool:?}, mode: {:?}, procendie: {=bool:?}, ramerrie: {=bool:?}, addrerrie: {=bool:?}, operrie: {=bool:?}, cmfie: {=bool:?} }}",
                 self.en(),
                 self.start(),
                 self.mode(),
@@ -309,98 +309,98 @@ pub mod regs {
         pub const fn set_lmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Coupling and chaining mode enable."]
+        #[doc = "Coupling and chaining mode enable (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn ccen(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Coupling and chaining mode enable."]
+        #[doc = "Coupling and chaining mode enable (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_ccen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "RNG OK flag."]
+        #[doc = "RNG OK flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn rngokf(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "RNG OK flag."]
+        #[doc = "RNG OK flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_rngokf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Data OK flag."]
+        #[doc = "Data OK flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn dataokf(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Data OK flag."]
+        #[doc = "Data OK flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_dataokf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "Increment error flag."]
+        #[doc = "Increment error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn increrrf(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Increment error flag."]
+        #[doc = "Increment error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_increrrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Data 0-ed error flag."]
+        #[doc = "Data 0-ed error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn datazf(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Data 0-ed error flag."]
+        #[doc = "Data 0-ed error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_datazf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Trailing 0s error flag."]
+        #[doc = "Trailing 0s error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn trzerrf(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Trailing 0s error flag."]
+        #[doc = "Trailing 0s error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_trzerrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Mode error flag."]
+        #[doc = "Mode error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn mderrf(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Mode error flag."]
+        #[doc = "Mode error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_mderrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "RNG error flag."]
+        #[doc = "RNG error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn rngerrf(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "RNG error flag."]
+        #[doc = "RNG error flag (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_rngerrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -465,14 +465,14 @@ pub mod regs {
         pub const fn set_operrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Chaining mode flags."]
+        #[doc = "Chaining mode flags (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[must_use]
         #[inline(always)]
         pub const fn cmf(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Chaining mode flags."]
+        #[doc = "Chaining mode flags (coupling and chaining bridge; not present on STM32G534/G544)."]
         #[inline(always)]
         pub const fn set_cmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
@@ -530,6 +530,121 @@ pub mod regs {
                 self.operrf(),
                 self.cmf()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Mode {
+        #[doc = "Montgomery parameter computation then modular exponentiation."]
+        MontgomeryParamModularExp = 0x0,
+        #[doc = "Montgomery parameter computation only."]
+        MontgomeryParam = 0x01,
+        #[doc = "Modular exponentiation only (Montgomery parameter must be loaded first)."]
+        ModularExpFast = 0x02,
+        #[doc = "Modular exponentiation (protected, used when manipulating secrets)."]
+        ModularExpProtect = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        #[doc = "RSA CRT exponentiation."]
+        RsaCrtExp = 0x07,
+        #[doc = "Modular inversion."]
+        ModularInv = 0x08,
+        #[doc = "Arithmetic addition."]
+        ArithmeticAdd = 0x09,
+        #[doc = "Arithmetic subtraction."]
+        ArithmeticSub = 0x0a,
+        #[doc = "Arithmetic multiplication."]
+        ArithmeticMul = 0x0b,
+        #[doc = "Arithmetic comparison."]
+        Comparison = 0x0c,
+        #[doc = "Modular reduction."]
+        ModularRed = 0x0d,
+        #[doc = "Modular addition."]
+        ModularAdd = 0x0e,
+        #[doc = "Modular subtraction."]
+        ModularSub = 0x0f,
+        #[doc = "Montgomery multiplication."]
+        MontgomeryMul = 0x10,
+        _RESERVED_11 = 0x11,
+        _RESERVED_12 = 0x12,
+        _RESERVED_13 = 0x13,
+        _RESERVED_14 = 0x14,
+        _RESERVED_15 = 0x15,
+        _RESERVED_16 = 0x16,
+        _RESERVED_17 = 0x17,
+        _RESERVED_18 = 0x18,
+        _RESERVED_19 = 0x19,
+        _RESERVED_1a = 0x1a,
+        _RESERVED_1b = 0x1b,
+        _RESERVED_1c = 0x1c,
+        _RESERVED_1d = 0x1d,
+        _RESERVED_1e = 0x1e,
+        _RESERVED_1f = 0x1f,
+        #[doc = "Montgomery parameter computation then ECC scalar multiplication."]
+        EccMul = 0x20,
+        _RESERVED_21 = 0x21,
+        _RESERVED_22 = 0x22,
+        #[doc = "ECC complete addition."]
+        EccCompleteAdd = 0x23,
+        #[doc = "ECDSA sign."]
+        EcdsaSign = 0x24,
+        _RESERVED_25 = 0x25,
+        #[doc = "ECDSA verification."]
+        EcdsaVerification = 0x26,
+        #[doc = "ECC double base ladder."]
+        EccDoubleBaseLadder = 0x27,
+        #[doc = "Point on elliptic curve Fp check."]
+        PointCheck = 0x28,
+        _RESERVED_29 = 0x29,
+        _RESERVED_2a = 0x2a,
+        _RESERVED_2b = 0x2b,
+        _RESERVED_2c = 0x2c,
+        _RESERVED_2d = 0x2d,
+        _RESERVED_2e = 0x2e,
+        #[doc = "ECC projective to affine."]
+        EccProjectiveToAffine = 0x2f,
+        _RESERVED_30 = 0x30,
+        _RESERVED_31 = 0x31,
+        _RESERVED_32 = 0x32,
+        _RESERVED_33 = 0x33,
+        _RESERVED_34 = 0x34,
+        _RESERVED_35 = 0x35,
+        _RESERVED_36 = 0x36,
+        _RESERVED_37 = 0x37,
+        _RESERVED_38 = 0x38,
+        _RESERVED_39 = 0x39,
+        _RESERVED_3a = 0x3a,
+        _RESERVED_3b = 0x3b,
+        _RESERVED_3c = 0x3c,
+        _RESERVED_3d = 0x3d,
+        _RESERVED_3e = 0x3e,
+        _RESERVED_3f = 0x3f,
+    }
+    impl Mode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Mode {
+            unsafe { core::mem::transmute(val & 0x3f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Mode {
+        #[inline(always)]
+        fn from(val: u8) -> Mode {
+            Mode::from_bits(val)
+        }
+    }
+    impl From<Mode> for u8 {
+        #[inline(always)]
+        fn from(val: Mode) -> u8 {
+            Mode::to_bits(val)
         }
     }
 }

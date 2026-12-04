@@ -213,7 +213,7 @@ pub mod regs {
             let offs = 2usize + n * 16usize;
             self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
         }
-        #[doc = "channel noise/triangle wave generation enable"]
+        #[doc = "channel noise/triangle/sawtooth wave generation enable"]
         #[must_use]
         #[inline(always)]
         pub const fn wave(&self, n: usize) -> super::vals::Wave {
@@ -222,7 +222,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x03;
             super::vals::Wave::from_bits(val as u8)
         }
-        #[doc = "channel noise/triangle wave generation enable"]
+        #[doc = "channel noise/triangle/sawtooth wave generation enable"]
         #[inline(always)]
         pub const fn set_wave(&mut self, n: usize, val: super::vals::Wave) {
             assert!(n < 2usize);
@@ -752,14 +752,14 @@ pub mod regs {
         #[doc = "high frequency interface mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn hfsel(&self) -> u8 {
+        pub const fn hfsel(&self) -> super::vals::Hfsel {
             let val = (self.0 >> 14usize) & 0x03;
-            val as u8
+            super::vals::Hfsel::from_bits(val as u8)
         }
         #[doc = "high frequency interface mode selection"]
         #[inline(always)]
-        pub const fn set_hfsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 14usize)) | (((val as u32) & 0x03) << 14usize);
+        pub const fn set_hfsel(&mut self, val: super::vals::Hfsel) {
+            self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
     }
     impl Default for Mcr {
@@ -787,7 +787,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mcr {{ mode[0]: {:?}, mode[1]: {:?}, dmadouble[0]: {=bool:?}, dmadouble[1]: {=bool:?}, sinformat[0]: {=bool:?}, sinformat[1]: {=bool:?}, hfsel: {=u8:?} }}",
+                "Mcr {{ mode[0]: {:?}, mode[1]: {:?}, dmadouble[0]: {=bool:?}, dmadouble[1]: {=bool:?}, sinformat[0]: {=bool:?}, sinformat[1]: {=bool:?}, hfsel: {:?} }}",
                 self.mode(0usize),
                 self.mode(1usize),
                 self.dmadouble(0usize),
@@ -1131,14 +1131,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Str(pub u32);
     impl Str {
-        #[doc = "channel sawtooth reset value."]
+        #[doc = "channel sawtooth reset value"]
         #[must_use]
         #[inline(always)]
         pub const fn rstdata(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "channel sawtooth reset value."]
+        #[doc = "channel sawtooth reset value"]
         #[inline(always)]
         pub const fn set_rstdata(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
@@ -1266,6 +1266,41 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Hfsel {
+        #[doc = "High frequency interface mode disabled"]
+        Disable = 0x0,
+        #[doc = "High frequency interface mode enabled for AHB clock frequency > 80 MHz"]
+        More80mhz = 0x01,
+        #[doc = "High frequency interface mode enabled for AHB clock frequency > 160 MHz"]
+        More160mhz = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Hfsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Hfsel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Hfsel {
+        #[inline(always)]
+        fn from(val: u8) -> Hfsel {
+            Hfsel::from_bits(val)
+        }
+    }
+    impl From<Hfsel> for u8 {
+        #[inline(always)]
+        fn from(val: Hfsel) -> u8 {
+            Hfsel::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

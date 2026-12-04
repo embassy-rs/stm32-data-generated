@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Fcr"),
                 }),
@@ -56,7 +56,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -67,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Rmmonr"),
                 }),
@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: None,
                 }),
@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Wmmonr"),
                 }),
@@ -127,7 +127,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "cmdendaddr",
                 description: Some(
-                    "end address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written.",
+                    "end address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written. Bit 4 is reserved on STM32U59x/5Ax/5Fx/5Gx (32-byte cache lines).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                 bit_size: 28,
@@ -143,7 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "cmdstartaddr",
                 description: Some(
-                    "start address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written..",
+                    "start address of range to which the cache maintenance command specified in DCACHE_CR.CACHECMD field applies This register must be set before DCACHE_CR.CACHECMD is written. Bit 4 is reserved on STM32U59x/5Ax/5Fx/5Gx (32-byte cache lines).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                 bit_size: 28,
@@ -176,14 +176,22 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "eccen",
+                    description: Some("ECC enable (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "cachecmd",
                     description: Some(
-                        "cache command maintenance operation (cleans and/or invalidates an address range) Can be set and cleared by software, only when no maintenance command is ongoing (BUSYCMDF = 0). others: reserved.",
+                        "cache command maintenance operation (cleans and/or invalidates an address range) Can be set and cleared by software, only when no maintenance command is ongoing (BUSYCMDF = 0).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cachecmd"),
                 },
                 Field {
                     name: "startcmd",
@@ -267,7 +275,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Hburst"),
                 },
             ],
         },
@@ -297,6 +305,22 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "ccmdendf",
                     description: Some("clear command end flag Set by software."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cserrf",
+                    description: Some("clear ECC single-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cderrf",
+                    description: Some("clear ECC double-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -335,6 +359,22 @@ pub(crate) static REGISTERS: IR = IR {
                         "interrupt enable on command end Set by software to enable an interrupt generation at the end of a cache command (clean and/or invalidate an address range).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "serrie",
+                    description: Some("interrupt enable on ECC single-bit error detection (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "derrie",
+                    description: Some("interrupt enable on ECC double-bit error detection (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -401,6 +441,22 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "serrf",
+                    description: Some("ECC single-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "derrf",
+                    description: Some("ECC double-bit error flag (only on STM32G5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -418,5 +474,50 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Cachecmd",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "CleanAndInvalidateRange",
+                    description: None,
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "CleanRange",
+                    description: None,
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "InvalidateRange",
+                    description: None,
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "NoOperation",
+                    description: None,
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Hburst",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Increment",
+                    description: None,
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Wrap",
+                    description: None,
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

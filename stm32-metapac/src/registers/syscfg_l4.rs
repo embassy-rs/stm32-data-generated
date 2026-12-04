@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("external interrupt configuration register 1"),
+                description: Some("external interrupt configuration register"),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "scsr",
-                description: Some("SCSR"),
+                description: Some("SRAM2 control and status register"),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfgr2",
-                description: Some("CFGR2"),
+                description: Some("configuration register 2"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -63,24 +63,35 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "swpr",
-                description: Some("SWPR"),
+                description: Some("SRAM2 write protection register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Swpr"),
                 }),
             },
             BlockItem {
                 name: "skr",
-                description: Some("SKR"),
+                description: Some("SRAM2 key register"),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Skr"),
+                }),
+            },
+            BlockItem {
+                name: "swpr2",
+                description: Some("SRAM2 write protection register 2 (only on STM32L49x/L4Ax and STM32L4+)"),
+                array: None,
+                byte_offset: 0x28,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Swpr2"),
                 }),
             },
         ],
@@ -104,6 +115,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "boosten",
                     description: Some("I/O analog switch voltage booster enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "anaswvdd",
+                    description: Some("GPIO analog switch control voltage selection (only on STM32L4+)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -165,6 +184,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "i2c4_fmp",
+                    description: Some("I2C4 Fast-mode Plus driving capability activation (only on devices with I2C4)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "fpu_ie",
                     description: Some("Floating Point Unit interrupts enable bits"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
@@ -177,7 +204,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfgr2",
             extends: None,
-            description: Some("CFGR2"),
+            description: Some("configuration register 2"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -225,11 +252,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 4"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI12 configuration bits"),
+                description: Some("EXTI x configuration"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -248,15 +275,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "qfs",
-                    description: Some("QUADSPI memory mapping swap"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
+                    enumm: Some("MemMode"),
                 },
                 Field {
                     name: "fb_mode",
@@ -271,7 +290,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Scsr",
             extends: None,
-            description: Some("SCSR"),
+            description: Some("SRAM2 control and status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -295,7 +314,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Skr",
             extends: None,
-            description: Some("SKR"),
+            description: Some("SRAM2 key register"),
             bit_size: 32,
             fields: &[Field {
                 name: "key",
@@ -309,11 +328,25 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Swpr",
             extends: None,
-            description: Some("SWPR"),
+            description: Some("SRAM2 write protection register"),
             bit_size: 32,
             fields: &[Field {
                 name: "pwp",
-                description: Some("SRAWM2 write protection."),
+                description: Some("SRAM2 1 Kbyte page x write protection (x = 0 to 31)"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Swpr2",
+            extends: None,
+            description: Some("SRAM2 write protection register 2"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "pwp",
+                description: Some("SRAM2 1 Kbyte page x write protection (x = 32 to 63)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -321,5 +354,46 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "MemMode",
+        description: None,
+        bit_size: 3,
+        variants: &[
+            EnumVariant {
+                name: "Fmc",
+                description: Some("FMC bank 1 (NOR/PSRAM 1 and 2) mapped at 0x0000 0000 (only on devices with FMC)"),
+                value: 2,
+            },
+            EnumVariant {
+                name: "MainFlash",
+                description: Some("Main Flash memory mapped at 0x0000 0000"),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Octospi1",
+                description: Some("OCTOSPI1 memory mapped at 0x0000 0000 (only on STM32L4+)"),
+                value: 4,
+            },
+            EnumVariant {
+                name: "Octospi2",
+                description: Some("OCTOSPI2 memory mapped at 0x0000 0000 (only on STM32L4+)"),
+                value: 5,
+            },
+            EnumVariant {
+                name: "Quadspi",
+                description: Some("QUADSPI memory mapped at 0x0000 0000 (only on devices with QUADSPI)"),
+                value: 6,
+            },
+            EnumVariant {
+                name: "Sram1",
+                description: Some("SRAM1 mapped at 0x0000 0000"),
+                value: 3,
+            },
+            EnumVariant {
+                name: "SystemFlash",
+                description: Some("System Flash memory mapped at 0x0000 0000"),
+                value: 1,
+            },
+        ],
+    }],
 };

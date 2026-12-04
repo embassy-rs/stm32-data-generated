@@ -97,14 +97,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "key",
-                    description: Some("Cluster KEY%s, containing K?LR, K?RR."),
+                    description: Some("Key registers (KxLR/KxRR)."),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
                     byte_offset: 0x20,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Key" }),
                 },
                 BlockItem {
                     name: "init",
-                    description: Some("Cluster INIT%s, containing IV?LR, IV?RR."),
+                    description: Some("Initialization vector registers (IVxLR/IVxRR)."),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 8 })),
                     byte_offset: 0x40,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Init" }),
@@ -136,7 +136,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Init",
             extends: None,
-            description: Some("Cluster INIT%s, containing IV?LR, IV?RR."),
+            description: Some("Initialization vector registers (IVxLR/IVxRR)."),
             items: &[
                 BlockItem {
                     name: "ivlr",
@@ -165,7 +165,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Key",
             extends: None,
-            description: Some("Cluster KEY%s, containing K?LR, K?RR."),
+            description: Some("Key registers (KxLR/KxRR)."),
             items: &[
                 BlockItem {
                     name: "klr",
@@ -205,15 +205,17 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Algodir"),
                 },
                 Field {
-                    name: "algomode0",
-                    description: Some("Algorithm mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 3,
+                    name: "algomode",
+                    description: Some("Algorithm mode (ALGOMODE[2:0] in bits 5:3, ALGOMODE[3] in bit 19)."),
+                    bit_offset: BitOffset::Cursed(CursedBitOffset {
+                        ranges: &[3..=5, 19..=19],
+                    }),
+                    bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Algomode"),
                 },
                 Field {
                     name: "datatype",
@@ -221,7 +223,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Datatype"),
                 },
                 Field {
                     name: "keysize",
@@ -229,7 +231,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Keysize"),
                 },
                 Field {
                     name: "fflush",
@@ -249,19 +251,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "gcm_ccmph",
-                    description: Some("GCM_CCMPH."),
+                    description: Some("GCM or CCM phase selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "algomode3",
-                    description: Some("ALGOMODE."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
+                    enumm: Some("GcmCcmph"),
                 },
                 Field {
                     name: "npblb",
@@ -438,7 +432,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "kerf",
                     description: Some(
-                        "Key error flag This read-only bit is set by hardware when key information failed to load into key registers. KERF is triggered upon any of the following errors: CRYP_KxR/LR register write does not respect the correct order (refer to Section 60.4.16: CRYP key registers for details). CRYP fails to load the key shared by SAES peripheral (KMOD = 0x2). KERF must be cleared by the application software, otherwise KEYVALID cannot be set. It can be done through IPRST bit of CRYP_CR, or when a correct key writing sequence starts.",
+                        "Key error flag This read-only bit is set by hardware when key information failed to load into key registers. KERF is triggered upon any of the following errors: CRYP_KxR/LR register write does not respect the correct order (refer to the CRYP key registers section for details). CRYP fails to load the key shared by SAES peripheral (KMOD = 0x2). KERF must be cleared by the application software, otherwise KEYVALID cannot be set. It can be done through IPRST bit of CRYP_CR, or when a correct key writing sequence starts.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -448,7 +442,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "keyvalid",
                     description: Some(
-                        "Key valid flag This read-only bit is set by hardware when the key of size defined by KEYSIZE is loaded in CRYP_KxR/LR key registers. The CRYPEN bit can only be set when KEYVALID is set. In normal mode when KMOD[1:0] is at zero, the key must be written in the key registers in the correct sequence, otherwise the KERF flag is set and KEYVALID remains cleared. When KMOD[1:0] is different from zero, the BUSY flag is automatically set by CRYP. When the key is loaded successfully, BUSY is cleared and KEYVALID set. Upon an error, KERF is set, BUSY cleared and KEYVALID remains cleared. If set, KERF must be cleared, otherwise KEYVALID cannot be set. For further information on key loading, refer to Section 60.4.16: CRYP key registers.",
+                        "Key valid flag This read-only bit is set by hardware when the key of size defined by KEYSIZE is loaded in CRYP_KxR/LR key registers. The CRYPEN bit can only be set when KEYVALID is set. In normal mode when KMOD[1:0] is at zero, the key must be written in the key registers in the correct sequence, otherwise the KERF flag is set and KEYVALID remains cleared. When KMOD[1:0] is different from zero, the BUSY flag is automatically set by CRYP. When the key is loaded successfully, BUSY is cleared and KEYVALID set. Upon an error, KERF is set, BUSY cleared and KEYVALID remains cleared. If set, KERF must be cleared, otherwise KEYVALID cannot be set. For further information on key loading, refer to the CRYP key registers section.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -458,23 +452,155 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Kmod",
-        description: None,
-        bit_size: 2,
-        variants: &[
-            EnumVariant {
-                name: "Normal",
-                description: Some("Normal-key mode. Key registers are freely usable."),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Shared",
-                description: Some(
-                    "Shared-key mode. If shared-key mode is properly initialized in SAES peripheral, the CRYP peripheral automatically loads its key registers with the data stored in the SAES key registers. The key value is available in CRYP key registers when BUSY bit is cleared and KEYVALID is set in the CRYP_SR register. Key error flag KERF is set otherwise in the CRYP_SR register.",
-                ),
-                value: 2,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Algodir",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Decryption",
+                    description: Some("Decryption."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Encryption",
+                    description: Some("Encryption."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Algomode",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "AesCbc",
+                    description: Some("AES cipher block chaining."),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "AesCcm",
+                    description: Some("AES counter with CBC-MAC (CCM)."),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "AesCtr",
+                    description: Some("AES counter mode."),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "AesEcb",
+                    description: Some("AES electronic codebook."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "AesGcm",
+                    description: Some("AES Galois counter mode (GCM) and Galois message authentication code (GMAC)."),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "AesKey",
+                    description: Some("AES key preparation for ECB or CBC decryption."),
+                    value: 7,
+                },
+            ],
+        },
+        Enum {
+            name: "Datatype",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bit",
+                    description: Some("Bit-level swapping."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Byte",
+                    description: Some("Byte swapping (8-bit data)."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "HalfWord",
+                    description: Some("Half-word swapping (16-bit data)."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No swapping (32-bit data)."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "GcmCcmph",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "FinalPhase",
+                    description: Some("Final phase."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "HeaderPhase",
+                    description: Some("Header phase."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "InitPhase",
+                    description: Some("Initialization phase."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "PayloadPhase",
+                    description: Some("Payload phase."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Keysize",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bits128",
+                    description: Some("128-bit key."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Bits192",
+                    description: Some("192-bit key."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Bits256",
+                    description: Some("256-bit key."),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Kmod",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Normal",
+                    description: Some("Normal-key mode. Key registers are freely usable."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Shared",
+                    description: Some(
+                        "Shared-key mode. If shared-key mode is properly initialized in SAES peripheral, the CRYP peripheral automatically loads its key registers with the data stored in the SAES key registers. The key value is available in CRYP key registers when BUSY bit is cleared and KEYVALID is set in the CRYP_SR register. Key error flag KERF is set otherwise in the CRYP_SR register.",
+                    ),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

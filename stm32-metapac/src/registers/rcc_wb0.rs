@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Rcc",
         extends: None,
-        description: None,
+        description: Some("Reset and clock control (STM32WB05/WB09)"),
         items: &[
             BlockItem {
                 name: "cr",
-                description: Some("CR register."),
+                description: Some("Clock sources control register"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cfgr",
-                description: Some("CFGR register."),
+                description: Some("Clock configuration register"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "csswcr",
-                description: Some("CSSWCR register."),
+                description: Some("Clock sources software calibration register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cier",
-                description: Some("CIER register."),
+                description: Some("Clock interrupt enable register"),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cifr",
-                description: Some("CIFR register."),
+                description: Some("Clock interrupt flag register"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cscmdr",
-                description: Some("CSCMDR register."),
+                description: Some("Clock switch command register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahbrstr",
-                description: Some("AHBRSTR register."),
+                description: Some("AHB0 macrocell reset register"),
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb0rstr",
-                description: Some("APB0RSTR register."),
+                description: Some("APB0 macrocell reset register"),
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
@@ -96,7 +96,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1rstr",
-                description: Some("APB1RSTR register."),
+                description: Some("APB1 macrocell reset register"),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -107,7 +107,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2rstr",
-                description: Some("APB2RSTR register."),
+                description: Some("APB2 macrocell reset register"),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
@@ -118,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahbenr",
-                description: Some("AHBENR register."),
+                description: Some("AHB0 macrocell clock enable register"),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb0enr",
-                description: Some("APB0ENR register."),
+                description: Some("APB0 macrocell clock enable register"),
                 array: None,
                 byte_offset: 0x54,
                 inner: BlockItemInner::Register(Register {
@@ -140,7 +140,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1enr",
-                description: Some("APB1ENR register."),
+                description: Some("APB1 macrocell clock enable register"),
                 array: None,
                 byte_offset: 0x58,
                 inner: BlockItemInner::Register(Register {
@@ -151,7 +151,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2enr",
-                description: Some("APB2ENR register."),
+                description: Some("APB2 macrocell clock enable register"),
                 array: None,
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -162,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "csr",
-                description: Some("CSR register."),
+                description: Some("Clock control and reset status register"),
                 array: None,
                 byte_offset: 0x94,
                 inner: BlockItemInner::Register(Register {
@@ -173,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rfswhsecr",
-                description: Some("RFSWHSECR register."),
+                description: Some("RF software high speed external register"),
                 array: None,
                 byte_offset: 0x98,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rfhsecr",
-                description: Some("RFHSECR register."),
+                description: Some("RF high speed external register"),
                 array: None,
                 byte_offset: 0x9c,
                 inner: BlockItemInner::Register(Register {
@@ -199,7 +199,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahbenr",
             extends: None,
-            description: Some("AHBENR register."),
+            description: Some("AHB0 macrocell clock enable register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -255,7 +255,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahbrstr",
             extends: None,
-            description: Some("AHBRSTR register."),
+            description: Some("AHB0 macrocell reset register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -311,20 +311,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb0enr",
             extends: None,
-            description: Some("APB0ENR register."),
+            description: Some("APB0 macrocell clock enable register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "tim1en",
-                    description: Some("TIM1 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "tim2en",
-                    description: Some("TIM2: Advanced Timer clock enable Set and enable by software."),
+                    description: Some("TIM2 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -377,12 +369,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb0rstr",
             extends: None,
-            description: Some("APB0RSTR register."),
+            description: Some("APB0 macrocell reset register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "tim1rst",
-                    description: Some("TIM1: Advanced Timer reset Set and reset by software."),
+                    name: "tim2rst",
+                    description: Some("TIM2 reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -428,30 +420,14 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "wdrst",
-                    description: Some("WATCHDOG reset Set and reset by software."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb1enr",
             extends: None,
-            description: Some("APB1ENR register."),
+            description: Some("APB1 macrocell clock enable register"),
             bit_size: 32,
             fields: &[
-                Field {
-                    name: "spi1en",
-                    description: Some("SPI1 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
                 Field {
                     name: "adcdigen",
                     description: Some("AUXADC clock enable for Aux-ADC digital clock Set and enable by software."),
@@ -478,16 +454,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart1en",
-                    description: Some("USART clock enable Set and enable by software."),
+                    description: Some("USART clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "spi2en",
-                    description: Some("SPI2 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -508,41 +476,17 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "i2c2en",
-                    description: Some("I2C2 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb1rstr",
             extends: None,
-            description: Some("APB1RSTR register."),
+            description: Some("APB1 macrocell reset register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "spi1rst",
-                    description: Some("SPI1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "adcrst",
-                    description: Some("ADC reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "auxadcrst",
-                    description: Some("AUXADC reset for Aux-ADC digital clock Set and reset by software."),
+                    description: Some("ADC reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -558,16 +502,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usartrst",
-                    description: Some("USART reset Set and reset by software."),
+                    description: Some("USART reset"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "spi2rst",
-                    description: Some("SPI2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -588,28 +524,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "i2c21rst",
-                    description: Some("I2C1 reset Set and reset by software."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "i2c2rst",
-                    description: Some("2C2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb2enr",
             extends: None,
-            description: Some("APB2ENR register."),
+            description: Some("APB2 macrocell clock enable register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -622,7 +542,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "clkblediv",
-                    description: Some("MR_BLE clock frequency selection when RCC_APB2ENR.MRBLEEN=1."),
+                    description: Some(
+                        "MR_BLE clock frequency selection when RCC_APB2ENR.MRBLEEN=1. MR_BLE frequency must be equal or less than the system clock.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -633,7 +555,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2rstr",
             extends: None,
-            description: Some("APB2RSTR register."),
+            description: Some("APB2 macrocell reset register"),
             bit_size: 32,
             fields: &[Field {
                 name: "mrblerst",
@@ -647,17 +569,9 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cfgr",
             extends: None,
-            description: Some("CFGR register."),
+            description: Some("Clock configuration register"),
             bit_size: 32,
             fields: &[
-                Field {
-                    name: "smpsinv",
-                    description: Some("bit to control inversion of the SMPS clock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
                 Field {
                     name: "hsesel",
                     description: Some("Clock source selection request:."),
@@ -685,26 +599,26 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clksysdiv",
                     description: Some(
-                        "CLKSYSDIV: system clock divided factor from HSI_64M. 000: system clock frequency is 64 MHz (not available when HSESEL=1) 001: system clock frequency is 32 MHz 010: system clock frequency is 16 MHz 011: system clock frequency is 8 MHz * 100: system clock frequency is 4 MHz * 101: system clock frequency is 2 MHz * 110: system clock frequency is 1 MHz * 111: not used. *: If RCC_APB2ENR.MRBLEEN bit is set, writing in CLKSYSDIV one of those values is replaced by a 010b = 16 MHz writing at hardware level. Warning: if the software programs the 64 MHz frequency target while the RCC_CFGR.HSESEL=1, the hardware will switch the system clock tree on HSI64MPLL again (and restart HSIPLL64M analog block if RCC_CFGR.STOPHSI=1) To switch the system frequency between 64 / 32 / 16 MHz without risk when the MR_BLE is used, prefer the RCC_CSCMDR register to change the system frequency. the MR_BLE frequency must always be equal or less than the CPU/system clock to have functional radio.",
+                        "System clock division factor from HSI_64M. If RCC_APB2ENR.MRBLEEN is set, writing a value below 16 MHz is replaced by 16 MHz by hardware. To switch between 64/32/16 MHz while MR_BLE is used, prefer RCC_CSCMDR.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Clksysdiv"),
                 },
                 Field {
                     name: "clksysdiv_status",
                     description: Some(
-                        "CLKSYSDIV_STATUS: system clock frequency status Set and cleared by hardware to indicate the actual system clock frequency. This register must be read to be sure that the new frequency, selected by CLKSYSDIV, has been applied. 000: system clock frequency is 64 MHz 001: system clock frequency is 32 MHz 010: system clock frequency is 16 MHz 011: system clock frequency is 8 MHz 100: system clock frequency is 4 MHz 101: system clock frequency is 2 MHz 110: system clock frequency is 1 MHz 111: not used. The actual clock frequency switching can be delayed of up to 128 system clock cycles, depending on the RCC internal counter status at the moment the new CLKSYSDIV is applied.",
+                        "System clock frequency status. Set and cleared by hardware to indicate the actual system clock frequency.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Clksysdiv"),
                 },
                 Field {
                     name: "smpsdiv",
-                    description: Some("SMPS clock prescaling factor to generate 4MHz or 8MHz."),
+                    description: Some("SMPS clock prescaling factor"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -737,8 +651,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ioboostclkexten",
-                    description: Some("IO BOOSTER clock enable as external clock Set and reset by software."),
+                    name: "ioboostcken",
+                    description: Some("IO BOOSTER clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -746,7 +660,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lcoen",
-                    description: Some("LCO output enable."),
+                    description: Some("RCC_LCO output enable on PA10, also in Deepstop"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -754,19 +668,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi3i2sclksel",
-                    description: Some("Selection of I2S1 clock: 1x:64MHz peripheral clock."),
+                    description: Some(
+                        "Selection of I2S clock for SPI3. The I2S clock frequency must be higher or equal to the system clock.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Spiisclksel"),
-                },
-                Field {
-                    name: "spi2i2sclksel",
-                    description: Some("Selection of I2S clock: 1x:64MHz peripheral clock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
+                    enumm: Some("Spi3i2sclksel"),
                 },
                 Field {
                     name: "lcosel",
@@ -803,7 +711,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cier",
             extends: None,
-            description: Some("CIER register."),
+            description: Some("Clock interrupt enable register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -899,11 +807,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cifr",
             extends: None,
-            description: Some("CIFR register."),
+            description: Some("Clock interrupt flag register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lsirdyif",
+                    name: "lsirdyf",
                     description: Some("LSI Ready Interrupt flag Set by hardware when LSI clock becomes stable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -911,7 +819,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "lserdyif",
+                    name: "lserdyf",
                     description: Some("LSE Ready Interrupt Flag. Set by hardware when LSE clock becomes stable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -919,7 +827,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsirdyif",
+                    name: "hsirdyf",
                     description: Some("HSI Ready Interrupt Flag. Set by hardware when HSI becomes stable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -927,7 +835,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hserdyif",
+                    name: "hserdyf",
                     description: Some("HSE Ready Interrupt Flag. Set by hardware when HSE becomes stable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -935,7 +843,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsipllrdyif",
+                    name: "hsipllrdyf",
                     description: Some(
                         "HSI PLL Ready Interrupt Flag. Set by hardware when HSI PLL 64MHz becomes stable.",
                     ),
@@ -945,7 +853,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsipllunlockdetif",
+                    name: "hsipllunlockdetf",
                     description: Some("HSIPLLUNLOCKDETIF: HSI PLL unlock detection Interrupt Flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -953,7 +861,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rtcrstif",
+                    name: "rtcrstf",
                     description: Some("RTC reset end Interrupt Flag. Raised when reset is released on 32kHz clock."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -961,7 +869,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "wdgrstif",
+                    name: "wdgrstf",
                     description: Some("WDG reset end Interrupt Flag. Raised when reset is released on 32kHz clock."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -981,7 +889,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("CR register."),
+            description: Some("Clock sources control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1082,7 +990,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmrat",
-                    description: Some("Force MR_BLE active transmission status (for debug purpose)."),
+                    description: Some(
+                        "Force MR_BLE active transmission status (for debug purpose). Not documented in the reference manual (bit 15 reserved), only in the CMSIS header.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -1113,7 +1023,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cscmdr",
             extends: None,
-            description: Some("CSCMDR register."),
+            description: Some("Clock switch command register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1129,12 +1039,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clksysdiv_req",
                     description: Some(
-                        "system clock dividing factor from HSI_64M requested Note: behavior depends on BLEEN in APB2ENR register.",
+                        "System clock requested division factor from HSI_64M (same format as RCC_CFGR.CLKSYSDIV)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("ClksysdivReq"),
+                    enumm: Some("Clksysdiv"),
                 },
                 Field {
                     name: "status",
@@ -1167,7 +1077,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Csr",
             extends: None,
-            description: Some("CSR register."),
+            description: Some("Clock control and reset status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1235,7 +1145,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Csswcr",
             extends: None,
-            description: Some("CSSWCR register."),
+            description: Some("Clock sources software calibration register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1249,7 +1159,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsiswbw",
                     description: Some(
-                        "This value is taken into account instead of the trimming value loaded by HW at reset if LSISWTRIMEN bit is set.",
+                        "Low speed internal RC trimming value set by software. Used instead of the trimming value loaded by hardware at reset if LSISWTRIMEN is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 4,
@@ -1273,9 +1183,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsiswbw",
+                    name: "hsitrimsw",
                     description: Some(
-                        "This value is taken into account instead of the trimming value loaded by HW at reset if HSISWTRIMEN bit is set.",
+                        "High speed clock trimming set by software. Used instead of the trimming value loaded by hardware at reset if HSISWTRIMEN is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 6,
@@ -1287,7 +1197,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rfhsecr",
             extends: None,
-            description: Some("RFHSECR register."),
+            description: Some("RF high speed external register"),
             bit_size: 32,
             fields: &[Field {
                 name: "xotune",
@@ -1301,7 +1211,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rfswhsecr",
             extends: None,
-            description: Some("RFSWHSECR register."),
+            description: Some("RF software high speed external register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1361,6 +1271,11 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
+                    name: "Div32",
+                    description: Some("CCO clock is divided by 32."),
+                    value: 5,
+                },
+                EnumVariant {
                     name: "Div4",
                     description: Some("CCO clock is divided by 4."),
                     value: 2,
@@ -1378,13 +1293,13 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "_16mHz",
-                    description: Some("BLE Radio clock set to 16MHz."),
+                    name: "MHz16",
+                    description: Some("MR_BLE clock is 16 MHz"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "_32mHz",
-                    description: Some("BLE Radio clock set to 32MHz."),
+                    name: "MHz32",
+                    description: Some("MR_BLE clock is 32 MHz"),
                     value: 0,
                 },
             ],
@@ -1396,64 +1311,59 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "HsiDiv2048",
-                    description: Some("HSI_64M divided by 2048 used as slow clock."),
+                    description: Some("16 MHz divided by 512 used as slow clock"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Lse",
-                    description: Some("LSE oscillator clock used as slow clock."),
+                    description: Some("LSE oscillator clock used as slow clock"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Lsi",
-                    description: Some("LSI oscillator clock used as slow clock."),
+                    description: Some("LSI oscillator clock used as slow clock"),
                     value: 2,
-                },
-                EnumVariant {
-                    name: "Lsilmpu",
-                    description: Some("LSILMPU oscillator clock (default)."),
-                    value: 0,
                 },
             ],
         },
         Enum {
-            name: "ClksysdivReq",
+            name: "Clksysdiv",
             description: None,
             bit_size: 3,
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("div 1 (sys clock 64M)."),
+                    description: Some("System clock frequency is 64 MHz (not available when HSESEL=1)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Div16",
-                    description: Some("div 16 (sys clock 4M)."),
+                    description: Some("System clock frequency is 4 MHz"),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("div 2 (sys clock 32M)."),
+                    description: Some("System clock frequency is 32 MHz"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Div32",
-                    description: Some("div 32 (sys clock 2M)."),
+                    description: Some("System clock frequency is 2 MHz"),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("div 4 (sys clock 16M)."),
+                    description: Some("System clock frequency is 16 MHz"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div64",
-                    description: Some("div 64 (sys clock 1M)."),
+                    description: Some("System clock frequency is 1 MHz"),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Div8",
-                    description: Some("div 8 (sys clock 8M)."),
+                    description: Some("System clock frequency is 8 MHz"),
                     value: 3,
                 },
             ],
@@ -1464,43 +1374,43 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "_0_18mAPerVolt",
-                    description: Some("max 0.18 mA/V."),
+                    name: "Gm0_18",
+                    description: Some("Max 0.18 mA/V"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "_0_57mAPerVolt",
-                    description: Some("max 0.57 mA/V."),
+                    name: "Gm0_57",
+                    description: Some("Max 0.57 mA/V"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "_0_78mAPerVolt",
-                    description: Some("max 0.78 mA/V."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "_1_13mAPerVolt",
-                    description: Some("max 1.13 mA/V (Default)."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "_1_61mAPerVolt",
-                    description: Some("max 1.61 mA/V."),
+                    name: "Gm0_61",
+                    description: Some("Max 0.61 mA/V"),
                     value: 4,
                 },
                 EnumVariant {
-                    name: "_1_65mAPerVolt",
-                    description: Some("max 1.65 mA/V."),
+                    name: "Gm0_78",
+                    description: Some("Max 0.78 mA/V"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Gm1_13",
+                    description: Some("Max 1.13 mA/V (default)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Gm1_65",
+                    description: Some("Max 1.65 mA/V"),
                     value: 5,
                 },
                 EnumVariant {
-                    name: "_2_12mAPerVolt",
-                    description: Some("max 2.12 mA/V."),
+                    name: "Gm2_12",
+                    description: Some("Max 2.12 mA/V"),
                     value: 6,
                 },
                 EnumVariant {
-                    name: "_2_84mAPerVolt",
-                    description: Some("max 2.84 mA/V."),
+                    name: "Gm2_84",
+                    description: Some("Max 2.84 mA/V"),
                     value: 7,
                 },
             ],
@@ -1511,24 +1421,19 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
-                    description: Some("LCO output disabled, no clock on LCO."),
+                    name: "Disable",
+                    description: Some("LCO output disabled, no clock on LCO"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Lse",
-                    description: Some("external 32 KHz (LSE) oscillator clock selected."),
+                    description: Some("LSE oscillator clock selected"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Lsi",
-                    description: Some("internal 32 KHz (LSI) oscillator clock selected."),
+                    description: Some("LSI oscillator clock selected"),
                     value: 2,
-                },
-                EnumVariant {
-                    name: "Lsilmpu",
-                    description: Some("internal 32 KHz (LSI_LPMU) oscillator clock selected."),
-                    value: 1,
                 },
             ],
         },
@@ -1583,39 +1488,37 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Adc",
-                    description: Some("AUX ADC ANA clock selected."),
+                    description: Some("ADC clock selected"),
                     value: 7,
                 },
                 EnumVariant {
-                    name: "Disabled",
-                    description: Some("MCO output disabled, no clock on MCO."),
+                    name: "Disable",
+                    description: Some("MCO output disabled, no clock on MCO"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse32mHz",
-                    description: Some("external oscillator (HSE) clock selected."),
+                    name: "Hse",
+                    description: Some("HSE (external 32 MHz oscillator) selected"),
                     value: 4,
                 },
                 EnumVariant {
-                    name: "Hsi64mHz",
-                    description: Some("internal RC 64 MHz (HSI) oscillator clock selected."),
+                    name: "Hsi",
+                    description: Some("HSI_64M (RC64MPLL block output clock) selected"),
                     value: 3,
                 },
                 EnumVariant {
-                    name: "Hsi64mHzDiv2048",
-                    description: Some(
-                        "internal RC 64 MHz (HSI) oscillator divided by 2048 and used as slow clock selected.",
-                    ),
+                    name: "HsiDiv2048",
+                    description: Some("HSI_64M divided by 2048 (16 MHz divided by 512) selected"),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Smps",
-                    description: Some("SMPS clock selected."),
+                    description: Some("SMPS clock selected"),
                     value: 6,
                 },
                 EnumVariant {
-                    name: "SysClk",
-                    description: Some("system clock selected."),
+                    name: "Sys",
+                    description: Some("System clock selected"),
                     value: 1,
                 },
             ],
@@ -1643,31 +1546,36 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Div2",
-                    description: Some("div 2 when ANADIV=2 or 4 (default )."),
-                    value: 0,
+                    name: "MHz4",
+                    description: Some("SMPS clock is 4 MHz"),
+                    value: 1,
                 },
                 EnumVariant {
-                    name: "Div4",
-                    description: Some("div 4 when ANADIV=1 or 2."),
-                    value: 1,
+                    name: "MHz8",
+                    description: Some("SMPS clock is 8 MHz"),
+                    value: 0,
                 },
             ],
         },
         Enum {
-            name: "Spiisclksel",
+            name: "Spi3i2sclksel",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "_16mHz",
-                    description: Some("16MHz peripheral clock (default)."),
+                    name: "MHz16",
+                    description: Some("16 MHz peripheral clock (default)"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "_32mHz",
-                    description: Some("32MHz peripheral clock."),
+                    name: "MHz32",
+                    description: Some("32 MHz peripheral clock"),
                     value: 1,
+                },
+                EnumVariant {
+                    name: "MHz64",
+                    description: Some("64 MHz peripheral clock (only when HSESEL=0). Value 3 also selects 64 MHz."),
+                    value: 2,
                 },
             ],
         },

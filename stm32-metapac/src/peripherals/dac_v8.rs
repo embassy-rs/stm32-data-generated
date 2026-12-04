@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Digital-to-analog converter"]
+#[doc = "Digital-to-analog converter (channel 2 and the dual-channel registers are not available on single-channel STM32C55x/C562/C59x/C5A3)"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Dac {
     ptr: *mut u8,
@@ -741,14 +741,14 @@ pub mod regs {
         #[doc = "high frequency interface mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn hfsel(&self) -> u8 {
+        pub const fn hfsel(&self) -> super::vals::Hfsel {
             let val = (self.0 >> 13usize) & 0x07;
-            val as u8
+            super::vals::Hfsel::from_bits(val as u8)
         }
         #[doc = "high frequency interface mode selection"]
         #[inline(always)]
-        pub const fn set_hfsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 13usize)) | (((val as u32) & 0x07) << 13usize);
+        pub const fn set_hfsel(&mut self, val: super::vals::Hfsel) {
+            self.0 = (self.0 & !(0x07 << 13usize)) | (((val.to_bits() as u32) & 0x07) << 13usize);
         }
     }
     impl Default for Mcr {
@@ -776,7 +776,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mcr {{ mode[0]: {:?}, mode[1]: {:?}, dmadouble[0]: {=bool:?}, dmadouble[1]: {=bool:?}, sinformat[0]: {=bool:?}, sinformat[1]: {=bool:?}, hfsel: {=u8:?} }}",
+                "Mcr {{ mode[0]: {:?}, mode[1]: {:?}, dmadouble[0]: {=bool:?}, dmadouble[1]: {=bool:?}, sinformat[0]: {=bool:?}, sinformat[1]: {=bool:?}, hfsel: {:?} }}",
                 self.mode(0usize),
                 self.mode(1usize),
                 self.dmadouble(0usize),
@@ -1097,6 +1097,44 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Hfsel {
+        #[doc = "High frequency interface mode disabled"]
+        Disable = 0x0,
+        #[doc = "High frequency interface mode enabled for 80 MHz <= dac_ker_ck <= 160 MHz"]
+        More80mhz = 0x01,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Hfsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Hfsel {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Hfsel {
+        #[inline(always)]
+        fn from(val: u8) -> Hfsel {
+            Hfsel::from_bits(val)
+        }
+    }
+    impl From<Hfsel> for u8 {
+        #[inline(always)]
+        fn from(val: Hfsel) -> u8 {
+            Hfsel::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

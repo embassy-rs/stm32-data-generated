@@ -2510,7 +2510,7 @@
           "address": 1174555648,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -2535,7 +2535,7 @@
           "address": 1140983808,
           "registers": {
             "kind": "cryp",
-            "version": "v2",
+            "version": "v4",
             "block": "CRYP"
           },
           "rcc": {
@@ -2628,7 +2628,7 @@
           "address": 1208124416,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -3230,7 +3230,7 @@
           "address": 1208094720,
           "registers": {
             "kind": "dma2d",
-            "version": "v1",
+            "version": "v2",
             "block": "DMA2D"
           },
           "rcc": {
@@ -3259,11 +3259,6 @@
         {
           "name": "DTS",
           "address": 1174446080,
-          "registers": {
-            "kind": "dts",
-            "version": "v1",
-            "block": "DTS"
-          },
           "rcc": {
             "bus_clock": "PCLK4",
             "kernel_clock": "PCLK4",
@@ -3455,7 +3450,7 @@
           "address": 1174556672,
           "registers": {
             "kind": "exti",
-            "version": "n6",
+            "version": "h5",
             "block": "EXTI"
           },
           "interrupts": [
@@ -5625,7 +5620,7 @@
           "address": 1174423552,
           "registers": {
             "kind": "iwdg",
-            "version": "v3",
+            "version": "c5",
             "block": "IWDG"
           },
           "interrupts": [
@@ -5693,7 +5688,7 @@
           "address": 1174414336,
           "registers": {
             "kind": "lptim",
-            "version": "n6",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -5812,7 +5807,7 @@
           "address": 1174416384,
           "registers": {
             "kind": "lptim",
-            "version": "n6",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -6343,10 +6338,6 @@
               "register": "AHB5ENR",
               "field": "MCE4EN"
             },
-            "reset": {
-              "register": "AHB5RSTR",
-              "field": "MCE4RST"
-            },
             "stop_enable": {
               "register": "AHB5LPENR",
               "field": "MCE4LPEN"
@@ -6364,7 +6355,7 @@
           "address": 1107447808,
           "registers": {
             "kind": "mdf",
-            "version": "n6",
+            "version": "u5",
             "block": "MDF"
           },
           "rcc": {
@@ -6675,7 +6666,7 @@
           "address": 1140989952,
           "registers": {
             "kind": "pka",
-            "version": "n6",
+            "version": "v1a",
             "block": "PKA"
           },
           "rcc": {
@@ -6706,7 +6697,7 @@
           "address": 1208116224,
           "registers": {
             "kind": "pssi",
-            "version": "v1",
+            "version": "v2",
             "block": "PSSI"
           },
           "rcc": {
@@ -7066,7 +7057,7 @@
           "address": 1107439616,
           "registers": {
             "kind": "ramcfg",
-            "version": "h5",
+            "version": "n6",
             "block": "RAMCFG"
           },
           "rcc": {
@@ -7582,7 +7573,7 @@
             },
             "enable": {
               "register": "APB4LENR",
-              "field": "RTCEN"
+              "field": "RTCAPBEN"
             },
             "reset": {
               "register": "APB4LRSTR",
@@ -7695,7 +7686,7 @@
           "address": 1107318784,
           "registers": {
             "kind": "sai",
-            "version": "n6",
+            "version": "v4_2pdm",
             "block": "SAI"
           },
           "rcc": {
@@ -8044,7 +8035,7 @@
           "address": 1107308544,
           "registers": {
             "kind": "spi",
-            "version": "v5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -8202,7 +8193,7 @@
           "address": 1073756160,
           "registers": {
             "kind": "spi",
-            "version": "v5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -8340,7 +8331,7 @@
           "address": 1073757184,
           "registers": {
             "kind": "spi",
-            "version": "v5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -8498,7 +8489,7 @@
           "address": 1107309568,
           "registers": {
             "kind": "spi",
-            "version": "v5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -8596,7 +8587,7 @@
           "address": 1107316736,
           "registers": {
             "kind": "spi",
-            "version": "v5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -8699,7 +8690,7 @@
           "address": 1174410240,
           "registers": {
             "kind": "spi",
-            "version": "v5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -11849,7 +11840,7 @@
           "address": 1174420480,
           "registers": {
             "kind": "vrefbuf",
-            "version": "v1",
+            "version": "v2a4",
             "block": "VREFBUF"
           },
           "rcc": {

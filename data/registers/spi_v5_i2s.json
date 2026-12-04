@@ -96,12 +96,14 @@
         "name": "TXCRC",
         "description": "Transmitter CRC Register",
         "byte_offset": 68,
+        "access": "Read",
         "fieldset": "TXCRC"
       },
       {
         "name": "RXCRC",
         "description": "Receiver CRC Register",
         "byte_offset": 72,
+        "access": "Read",
         "fieldset": "RXCRC"
       },
       {
@@ -138,7 +140,7 @@
         "name": "UDRCFG",
         "description": "Behavior of slave transmitter at underrun condition",
         "bit_offset": 9,
-        "bit_size": 2,
+        "bit_size": 1,
         "enum": "UDRCFG"
       },
       {
@@ -163,6 +165,12 @@
         "name": "CRCEN",
         "description": "Hardware CRC computation enable",
         "bit_offset": 22,
+        "bit_size": 1
+      },
+      {
+        "name": "DRDS",
+        "description": "Data sampling delay on master input (MISO) (not available on STM32H503/H523/H533/H562/H563/H573, STM32H7Rx/7Sx and STM32N6)",
+        "bit_offset": 24,
         "bit_size": 1
       },
       {
@@ -637,7 +645,7 @@
       },
       {
         "name": "UDR",
-        "description": "Underrun at slave transmission mode",
+        "description": "Underrun",
         "bit_offset": 5,
         "bit_size": 1
       },
@@ -846,7 +854,7 @@
     "variants": [
       {
         "name": "NotFixed",
-        "description": "The channel length in slave mode is different from 16 or 32 bits (CHLEN not taken into account)",
+        "description": "The channel length in slave mode is different from 16 or 32 bits (CHLEN must be set)",
         "value": 0
       },
       {
@@ -1196,12 +1204,12 @@
     "variants": [
       {
         "name": "LessThan32",
-        "description": "Less than 32-bit data frame received",
+        "description": "Less than four bytes of RxFIFO space is occupied by data",
         "value": 0
       },
       {
         "name": "AtLeast32",
-        "description": "At least 32-bit data frame received",
+        "description": "At least four bytes of RxFIFO space is occupied by data",
         "value": 1
       }
     ]
@@ -1267,7 +1275,7 @@
     ]
   },
   "enum/UDRCFG": {
-    "bit_size": 2,
+    "bit_size": 1,
     "variants": [
       {
         "name": "Constant",
@@ -1278,11 +1286,6 @@
         "name": "RepeatReceived",
         "description": "Slave repeats last received data frame from master",
         "value": 1
-      },
-      {
-        "name": "RepeatTransmitted",
-        "description": "Slave repeats last transmitted data frame",
-        "value": 2
       }
     ]
   }

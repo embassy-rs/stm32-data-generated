@@ -261,14 +261,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1fzr2(pub u32);
     impl Apb1fzr2 {
-        #[doc = "I2C4 counter stopped when core is halted"]
+        #[doc = "I2C4 SMBUS timeout counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn i2c4(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C4 counter stopped when core is halted"]
+        #[doc = "I2C4 SMBUS timeout counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_i2c4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -453,14 +453,14 @@ pub mod regs {
         pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Trace pin assignment control"]
+        #[doc = "Trace pin enable"]
         #[must_use]
         #[inline(always)]
         pub const fn trace_ioen(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Trace pin assignment control"]
+        #[doc = "Trace pin enable"]
         #[inline(always)]
         pub const fn set_trace_ioen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -480,14 +480,14 @@ pub mod regs {
         #[doc = "Trace pin assignment control"]
         #[must_use]
         #[inline(always)]
-        pub const fn trace_mode(&self) -> u8 {
+        pub const fn trace_mode(&self) -> super::vals::TraceMode {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::TraceMode::from_bits(val as u8)
         }
         #[doc = "Trace pin assignment control"]
         #[inline(always)]
-        pub const fn set_trace_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_trace_mode(&mut self, val: super::vals::TraceMode) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
     }
     impl Default for Cr {
@@ -513,7 +513,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_en: {=bool:?}, trace_mode: {=u8:?} }}",
+                "Cr {{ dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_en: {=bool:?}, trace_mode: {:?} }}",
                 self.dbg_stop(),
                 self.dbg_standby(),
                 self.trace_ioen(),
@@ -539,14 +539,14 @@ pub mod regs {
         pub const fn set_dev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "Revision identifie"]
+        #[doc = "Revision identifier"]
         #[must_use]
         #[inline(always)]
         pub const fn rev_id(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Revision identifie"]
+        #[doc = "Revision identifier"]
         #[inline(always)]
         pub const fn set_rev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -576,6 +576,44 @@ pub mod regs {
                 self.dev_id(),
                 self.rev_id()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum TraceMode {
+        #[doc = "Trace pins assigned for asynchronous mode (TRACESWO)."]
+        Async = 0x0,
+        #[doc = "Trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0)."]
+        Sync1 = 0x01,
+        #[doc = "Trace pins assigned for synchronous mode with a port width of 2 (TRACECK, TRACED0-1)."]
+        Sync2 = 0x02,
+        #[doc = "Trace pins assigned for synchronous mode with a port width of 4 (TRACECK, TRACED0-3)."]
+        Sync4 = 0x03,
+    }
+    impl TraceMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> TraceMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for TraceMode {
+        #[inline(always)]
+        fn from(val: u8) -> TraceMode {
+            TraceMode::from_bits(val)
+        }
+    }
+    impl From<TraceMode> for u8 {
+        #[inline(always)]
+        fn from(val: TraceMode) -> u8 {
+            TraceMode::to_bits(val)
         }
     }
 }

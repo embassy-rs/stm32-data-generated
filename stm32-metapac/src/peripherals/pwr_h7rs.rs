@@ -99,11 +99,6 @@ impl Pwr {
     pub const fn pdcrp(self) -> crate::common::Reg<regs::Pdcrp, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
-    #[doc = "PWR debug register 1."]
-    #[inline(always)]
-    pub const fn pdr1(self) -> crate::common::Reg<regs::Pdr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
-    }
 }
 pub mod regs {
     #[doc = "PWR apply pull configuration register."]
@@ -273,41 +268,29 @@ pub mod regs {
         pub const fn set_pls(&mut self, val: super::vals::Pls) {
             self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
         }
-        #[doc = "Disable backup domain write protection In reset state, the RCC_BDCR register, the RTC registers (including the backup registers), BREN and MOEN bits in the PWR_CSR1 register, are protected against parasitic write access. This bit must be set to enable write access to these registers."]
+        #[doc = "Disable backup domain write protection In reset state, the RCC_BDCR register, the RTC registers (including the backup registers), BREN and MONEN bits in the PWR_CSR1 register, are protected against parasitic write access. This bit must be set to enable write access to these registers."]
         #[must_use]
         #[inline(always)]
         pub const fn dbp(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Disable backup domain write protection In reset state, the RCC_BDCR register, the RTC registers (including the backup registers), BREN and MOEN bits in the PWR_CSR1 register, are protected against parasitic write access. This bit must be set to enable write access to these registers."]
+        #[doc = "Disable backup domain write protection In reset state, the RCC_BDCR register, the RTC registers (including the backup registers), BREN and MONEN bits in the PWR_CSR1 register, are protected against parasitic write access. This bit must be set to enable write access to these registers."]
         #[inline(always)]
         pub const fn set_dbp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Flash low-power mode in Stop mode This bit allows to obtain the best trade-off between low-power consumption and restart time when exiting from Stop mode. When it is set, the Flash memory enters low-power mode when device is in Stop mode. consumption)."]
+        #[doc = "Flash low-power mode in Stop mode This bit allows to obtain the best trade-off between low-power consumption and restart time when exiting from Stop mode. When it is set, the Flash memory enters low-power mode when device is in Stop mode."]
         #[must_use]
         #[inline(always)]
         pub const fn flps(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash low-power mode in Stop mode This bit allows to obtain the best trade-off between low-power consumption and restart time when exiting from Stop mode. When it is set, the Flash memory enters low-power mode when device is in Stop mode. consumption)."]
+        #[doc = "Flash low-power mode in Stop mode This bit allows to obtain the best trade-off between low-power consumption and restart time when exiting from Stop mode. When it is set, the Flash memory enters low-power mode when device is in Stop mode."]
         #[inline(always)]
         pub const fn set_flps(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "RAM low power mode disable in STOP. When set the RAMs will not enter to low power mode when the system enters to STOP."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rlpsn(&self) -> super::vals::Rlpsn {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Rlpsn::from_bits(val as u8)
-        }
-        #[doc = "RAM low power mode disable in STOP. When set the RAMs will not enter to low power mode when the system enters to STOP."]
-        #[inline(always)]
-        pub const fn set_rlpsn(&mut self, val: super::vals::Rlpsn) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
         }
         #[doc = "analog switch VBoost control This bit enables the booster to guarantee the analog switch AC performance when the VDD supply voltage is below 2.7 V (reduction of the total harmonic distortion to have the same switch performance over the full supply voltage range) The VDD supply voltage can be monitored through the PVD and the PLS bits."]
         #[must_use]
@@ -373,7 +356,6 @@ pub mod regs {
                 .field("pls", &self.pls())
                 .field("dbp", &self.dbp())
                 .field("flps", &self.flps())
-                .field("rlpsn", &self.rlpsn())
                 .field("booste", &self.booste())
                 .field("avdready", &self.avdready())
                 .field("avden", &self.avden())
@@ -386,13 +368,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ svos: {:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, flps: {=bool:?}, rlpsn: {:?}, booste: {=bool:?}, avdready: {=bool:?}, avden: {=bool:?}, als: {:?} }}",
+                "Cr1 {{ svos: {:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, flps: {=bool:?}, booste: {=bool:?}, avdready: {=bool:?}, avden: {=bool:?}, als: {:?} }}",
                 self.svos(),
                 self.pvde(),
                 self.pls(),
                 self.dbp(),
                 self.flps(),
-                self.rlpsn(),
                 self.booste(),
                 self.avdready(),
                 self.avden(),
@@ -567,26 +548,26 @@ pub mod regs {
         pub const fn set_sden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "SMPS external power delivery selection Note: Illegal combinations of SDHILEVEL, SMPSEXTHP, SDEN, LDOEN and BYPASS are described in Table 41."]
+        #[doc = "SMPS external power delivery selection (SMPSEXTHP in the reference manual). Note: Illegal combinations of SDHILEVEL, SMPSEXTHP, SDEN, LDOEN and BYPASS are described in Table 41."]
         #[must_use]
         #[inline(always)]
         pub const fn sdexthp(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "SMPS external power delivery selection Note: Illegal combinations of SDHILEVEL, SMPSEXTHP, SDEN, LDOEN and BYPASS are described in Table 41."]
+        #[doc = "SMPS external power delivery selection (SMPSEXTHP in the reference manual). Note: Illegal combinations of SDHILEVEL, SMPSEXTHP, SDEN, LDOEN and BYPASS are described in Table 41."]
         #[inline(always)]
         pub const fn set_sdexthp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "SMPS step-down converter voltage output for LDO or external supply This bit is used when both the LDO and SMPS step-down converter are enabled with SDEN and LDOEN enabled or when SMPSEXTHP is enabled. In this case SDHILEVEL has to be set to 1 to confirm the regulator settings."]
+        #[doc = "SMPS step-down converter voltage output for LDO or external supply (SDHILEVEL in the reference manual). This bit is used when both the LDO and SMPS step-down converter are enabled with SDEN and LDOEN enabled or when SMPSEXTHP is enabled. In this case SDHILEVEL has to be set to 1 to confirm the regulator settings."]
         #[must_use]
         #[inline(always)]
         pub const fn sdlevel(&self) -> super::vals::Sdlevel {
             let val = (self.0 >> 4usize) & 0x01;
             super::vals::Sdlevel::from_bits(val as u8)
         }
-        #[doc = "SMPS step-down converter voltage output for LDO or external supply This bit is used when both the LDO and SMPS step-down converter are enabled with SDEN and LDOEN enabled or when SMPSEXTHP is enabled. In this case SDHILEVEL has to be set to 1 to confirm the regulator settings."]
+        #[doc = "SMPS step-down converter voltage output for LDO or external supply (SDHILEVEL in the reference manual). This bit is used when both the LDO and SMPS step-down converter are enabled with SDEN and LDOEN enabled or when SMPSEXTHP is enabled. In this case SDHILEVEL has to be set to 1 to confirm the regulator settings."]
         #[inline(always)]
         pub const fn set_sdlevel(&mut self, val: super::vals::Sdlevel) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
@@ -615,26 +596,26 @@ pub mod regs {
         pub const fn set_vbrs(&mut self, val: super::vals::Vbrs) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "XSPI port 1 capacitor control bits see the product datasheet for more details."]
+        #[doc = "XSPI port 1 capacitor control bits (not documented in RM0477, where bits 13:10 are reserved; defined in the CMSIS header)."]
         #[must_use]
         #[inline(always)]
         pub const fn xspicap1(&self) -> super::vals::Xspicap {
             let val = (self.0 >> 10usize) & 0x03;
             super::vals::Xspicap::from_bits(val as u8)
         }
-        #[doc = "XSPI port 1 capacitor control bits see the product datasheet for more details."]
+        #[doc = "XSPI port 1 capacitor control bits (not documented in RM0477, where bits 13:10 are reserved; defined in the CMSIS header)."]
         #[inline(always)]
         pub const fn set_xspicap1(&mut self, val: super::vals::Xspicap) {
             self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
-        #[doc = "XSPI port 2 capacitor control bits see the product datasheet for more details."]
+        #[doc = "XSPI port 2 capacitor control bits (not documented in RM0477, where bits 13:10 are reserved; defined in the CMSIS header)."]
         #[must_use]
         #[inline(always)]
         pub const fn xspicap2(&self) -> super::vals::Xspicap {
             let val = (self.0 >> 12usize) & 0x03;
             super::vals::Xspicap::from_bits(val as u8)
         }
-        #[doc = "XSPI port 2 capacitor control bits see the product datasheet for more details."]
+        #[doc = "XSPI port 2 capacitor control bits (not documented in RM0477, where bits 13:10 are reserved; defined in the CMSIS header)."]
         #[inline(always)]
         pub const fn set_xspicap2(&mut self, val: super::vals::Xspicap) {
             self.0 = (self.0 & !(0x03 << 12usize)) | (((val.to_bits() as u32) & 0x03) << 12usize);
@@ -1164,14 +1145,14 @@ pub mod regs {
         pub const fn set_pdp8p11(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Port P12-P15 pull-down activation When set, four pull-down resistors are activated on P8 to P11 when the APC bit is set in PWR_APCR."]
+        #[doc = "Port P12-P15 pull-down activation When set, four pull-down resistors are activated on P12 to P15 when the APC bit is set in PWR_APCR."]
         #[must_use]
         #[inline(always)]
         pub const fn pdp12p15(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Port P12-P15 pull-down activation When set, four pull-down resistors are activated on P8 to P11 when the APC bit is set in PWR_APCR."]
+        #[doc = "Port P12-P15 pull-down activation When set, four pull-down resistors are activated on P12 to P15 when the APC bit is set in PWR_APCR."]
         #[inline(always)]
         pub const fn set_pdp12p15(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
@@ -1204,76 +1185,6 @@ pub mod regs {
                 self.pdp4p7(),
                 self.pdp8p11(),
                 self.pdp12p15()
-            )
-        }
-    }
-    #[doc = "PWR debug register 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdr1(pub u32);
-    impl Pdr1 {
-        #[doc = "Debug Register Unlocked."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn unlocked(&self) -> super::vals::Unlocked {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Unlocked::from_bits(val as u8)
-        }
-        #[doc = "Debug Register Unlocked."]
-        #[inline(always)]
-        pub const fn set_unlocked(&mut self, val: super::vals::Unlocked) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Step down converter force PWM mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sdfpwmen(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Step down converter force PWM mode."]
-        #[inline(always)]
-        pub const fn set_sdfpwmen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "(Non-User bit)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sync_adc(&self) -> super::vals::SyncAdc {
-            let val = (self.0 >> 16usize) & 0x01;
-            super::vals::SyncAdc::from_bits(val as u8)
-        }
-        #[doc = "(Non-User bit)."]
-        #[inline(always)]
-        pub const fn set_sync_adc(&mut self, val: super::vals::SyncAdc) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
-        }
-    }
-    impl Default for Pdr1 {
-        #[inline(always)]
-        fn default() -> Pdr1 {
-            Pdr1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdr1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdr1")
-                .field("unlocked", &self.unlocked())
-                .field("sdfpwmen", &self.sdfpwmen())
-                .field("sync_adc", &self.sync_adc())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdr1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdr1 {{ unlocked: {:?}, sdfpwmen: {=bool:?}, sync_adc: {:?} }}",
-                self.unlocked(),
-                self.sdfpwmen(),
-                self.sync_adc()
             )
         }
     }
@@ -1422,17 +1333,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr1(pub u32);
     impl Sr1 {
-        #[doc = "VOS currently applied for V<sub>CORE</sub> voltage scaling selection. These bit reflect the last VOS value applied to the PMU."]
+        #[doc = "VOS currently applied for V_CORE voltage scaling selection. These bit reflect the last VOS value applied to the PMU."]
         #[must_use]
         #[inline(always)]
-        pub const fn actvos(&self) -> bool {
+        pub const fn actvos(&self) -> super::vals::Vos {
             let val = (self.0 >> 0usize) & 0x01;
-            val != 0
+            super::vals::Vos::from_bits(val as u8)
         }
-        #[doc = "VOS currently applied for V<sub>CORE</sub> voltage scaling selection. These bit reflect the last VOS value applied to the PMU."]
+        #[doc = "VOS currently applied for V_CORE voltage scaling selection. These bit reflect the last VOS value applied to the PMU."]
         #[inline(always)]
-        pub const fn set_actvos(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_actvos(&mut self, val: super::vals::Vos) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
         }
         #[doc = "Voltage levels ready bit for currently used ACTVOS and SDHILEVEL This bit is set to 1 by hardware when the voltage regulator and the SMPS step-down converter are both disabled and Bypass mode is selected in PWR control register 2 (PWR_CSR2)."]
         #[must_use]
@@ -1446,31 +1357,33 @@ pub mod regs {
         pub const fn set_actvosrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Programmable voltage detect output This bit is set and cleared by hardware. It is valid only if the PVD has been enabled by the PVDE bit. PLS\\[2:0\\]
-bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the PVDE bit is set."]
+        #[doc = "Programmable voltage detect output This bit is set and cleared by hardware. It is valid only if the PVD has been enabled by the PVDE bit. 0 = VDD or PVD_IN voltage is equal or higher than the PVD threshold selected through the PLS\\[2:0\\]
+bits, 1 = lower. Note: Since the PVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the PVDE bit is set."]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdo(&self) -> super::vals::Pvdo {
+        pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Pvdo::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Programmable voltage detect output This bit is set and cleared by hardware. It is valid only if the PVD has been enabled by the PVDE bit. PLS\\[2:0\\]
-bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the PVDE bit is set."]
+        #[doc = "Programmable voltage detect output This bit is set and cleared by hardware. It is valid only if the PVD has been enabled by the PVDE bit. 0 = VDD or PVD_IN voltage is equal or higher than the PVD threshold selected through the PLS\\[2:0\\]
+bits, 1 = lower. Note: Since the PVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the PVDE bit is set."]
         #[inline(always)]
-        pub const fn set_pvdo(&mut self, val: super::vals::Pvdo) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_pvdo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Analog voltage detector output on VDDA This bit is set and cleared by hardware. It is valid only if AVD on VDDA is enabled by the AVDEN bit. Note: Since the AVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the AVDEN bit is set."]
+        #[doc = "Analog voltage detector output on VDDA This bit is set and cleared by hardware. It is valid only if AVD on VDDA is enabled by the AVDEN bit. 0 = VDDA is equal or higher than the AVD threshold selected with the ALS\\[1:0\\]
+bits, 1 = lower. Note: Since the AVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the AVDEN bit is set."]
         #[must_use]
         #[inline(always)]
-        pub const fn avdo(&self) -> super::vals::Avdo {
+        pub const fn avdo(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Avdo::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Analog voltage detector output on VDDA This bit is set and cleared by hardware. It is valid only if AVD on VDDA is enabled by the AVDEN bit. Note: Since the AVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the AVDEN bit is set."]
+        #[doc = "Analog voltage detector output on VDDA This bit is set and cleared by hardware. It is valid only if AVD on VDDA is enabled by the AVDEN bit. 0 = VDDA is equal or higher than the AVD threshold selected with the ALS\\[1:0\\]
+bits, 1 = lower. Note: Since the AVD is disabled in Standby mode, this bit is equal to 0 after Standby or reset until the AVDEN bit is set."]
         #[inline(always)]
-        pub const fn set_avdo(&mut self, val: super::vals::Avdo) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
+        pub const fn set_avdo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
     impl Default for Sr1 {
@@ -1495,7 +1408,7 @@ bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal t
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr1 {{ actvos: {=bool:?}, actvosrdy: {=bool:?}, pvdo: {:?}, avdo: {:?} }}",
+                "Sr1 {{ actvos: {:?}, actvosrdy: {=bool:?}, pvdo: {=bool:?}, avdo: {=bool:?} }}",
                 self.actvos(),
                 self.actvosrdy(),
                 self.pvdo(),
@@ -1564,7 +1477,7 @@ bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal t
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wkupcr(pub u32);
     impl Wkupcr {
-        #[doc = "Clear Wakeup pin flag for WKUP1 These bits are always read as 0."]
+        #[doc = "Clear Wakeup pin flag for WKUPn These bits are always read as 0."]
         #[must_use]
         #[inline(always)]
         pub const fn wkupc(&self, n: usize) -> bool {
@@ -1573,7 +1486,7 @@ bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal t
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear Wakeup pin flag for WKUP1 These bits are always read as 0."]
+        #[doc = "Clear Wakeup pin flag for WKUPn These bits are always read as 0."]
         #[inline(always)]
         pub const fn set_wkupc(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -1716,7 +1629,7 @@ bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal t
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wkupfr(pub u32);
     impl Wkupfr {
-        #[doc = "Wakeup pin WKUP flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPC1 bit in the PWR wakeup clear register (PWR_WKUPCR)."]
+        #[doc = "Wakeup pin WKUPn flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPCn bit in the PWR wakeup clear register (PWR_WKUPCR)."]
         #[must_use]
         #[inline(always)]
         pub const fn wkupf(&self, n: usize) -> bool {
@@ -1725,7 +1638,7 @@ bits. bits. Note: Since the PVD is disabled in Standby mode, this bit is equal t
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup pin WKUP flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPC1 bit in the PWR wakeup clear register (PWR_WKUPCR)."]
+        #[doc = "Wakeup pin WKUPn flag. This bit is set by hardware and cleared only by a Reset pin or by setting the WKUPCn bit in the PWR wakeup clear register (PWR_WKUPCR)."]
         #[inline(always)]
         pub const fn set_wkupf(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -1805,45 +1718,11 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Avdo {
-        #[doc = "VDDA is equal or higher than the AVD threshold selected with the ALS\\[1:0\\]
-bits."]
-        AboveOrEqual = 0x0,
-        #[doc = "VDDA is lower than the AVD threshold selected with the ALS\\[1:0\\]
-bits."]
-        Below = 0x01,
-    }
-    impl Avdo {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Avdo {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Avdo {
-        #[inline(always)]
-        fn from(val: u8) -> Avdo {
-            Avdo::from_bits(val)
-        }
-    }
-    impl From<Avdo> for u8 {
-        #[inline(always)]
-        fn from(val: Avdo) -> u8 {
-            Avdo::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pdds {
         #[doc = "Stop mode when device enters Deepsleep."]
-        Stop = 0x0,
+        StopMode = 0x0,
         #[doc = "Standby mode when device enters Deepsleep."]
-        Standby = 0x01,
+        StandbyMode = 0x01,
     }
     impl Pdds {
         #[inline(always)]
@@ -1915,72 +1794,10 @@ bits."]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pvdo {
-        #[doc = "VDD or PVD_IN voltage is equal or higher than the PVD threshold selected through the."]
-        AboveOrEqual = 0x0,
-        #[doc = "VDD or PVD_IN voltage is lower than the PVD threshold selected through the PLS\\[2:0\\]."]
-        Below = 0x01,
-    }
-    impl Pvdo {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pvdo {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pvdo {
-        #[inline(always)]
-        fn from(val: u8) -> Pvdo {
-            Pvdo::from_bits(val)
-        }
-    }
-    impl From<Pvdo> for u8 {
-        #[inline(always)]
-        fn from(val: Pvdo) -> u8 {
-            Pvdo::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rlpsn {
-        #[doc = "RAM enters to low power mode when system enters to STOP."]
-        LowPower = 0x0,
-        #[doc = "RAM remains in normal mode when system enters to STOP."]
-        Normal = 0x01,
-    }
-    impl Rlpsn {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rlpsn {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rlpsn {
-        #[inline(always)]
-        fn from(val: u8) -> Rlpsn {
-            Rlpsn::from_bits(val)
-        }
-    }
-    impl From<Rlpsn> for u8 {
-        #[inline(always)]
-        fn from(val: Rlpsn) -> u8 {
-            Rlpsn::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Sdlevel {
+        #[doc = "Reset value."]
         Reset = 0x0,
+        #[doc = "1.8 V."]
         V1_8 = 0x01,
     }
     impl Sdlevel {
@@ -2041,75 +1858,11 @@ bits."]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum SyncAdc {
-        #[doc = "SD_Converter clock free running."]
-        FreeRunning = 0x0,
-        #[doc = "SD_Converter clock synchronised to ADC."]
-        Synchronized = 0x01,
-    }
-    impl SyncAdc {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> SyncAdc {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for SyncAdc {
-        #[inline(always)]
-        fn from(val: u8) -> SyncAdc {
-            SyncAdc::from_bits(val)
-        }
-    }
-    impl From<SyncAdc> for u8 {
-        #[inline(always)]
-        fn from(val: SyncAdc) -> u8 {
-            SyncAdc::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Unlocked {
-        #[doc = "accessed locked: key was not written and after each register write access."]
-        Locked = 0x0,
-        #[doc = "after key 0xCAFECAFE was written in this register."]
-        Unlocked = 0x01,
-    }
-    impl Unlocked {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Unlocked {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Unlocked {
-        #[inline(always)]
-        fn from(val: u8) -> Unlocked {
-            Unlocked::from_bits(val)
-        }
-    }
-    impl From<Unlocked> for u8 {
-        #[inline(always)]
-        fn from(val: Unlocked) -> u8 {
-            Unlocked::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vbrs {
-        #[doc = "Charge VBAT through a 5 k resistor."]
-        Ohm5k = 0x0,
-        #[doc = "Charge VBAT through a 1.5 k resistor."]
-        Ohm1_5k = 0x01,
+        #[doc = "Charge VBAT through a 5 kOhm resistor."]
+        R5kOhm = 0x0,
+        #[doc = "Charge VBAT through a 1.5 kOhm resistor."]
+        R1_5kOhm = 0x01,
     }
     impl Vbrs {
         #[inline(always)]
@@ -2237,7 +1990,7 @@ bits."]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Xspicap {
-        #[doc = "XSPI Capacitor OFF (default) note: to confirm with analog design."]
+        #[doc = "XSPI Capacitor OFF (default)."]
         Disabled = 0x0,
         #[doc = "XSPI Capacitor set to 1/3."]
         OneThird = 0x01,

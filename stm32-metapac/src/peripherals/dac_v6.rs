@@ -99,8 +99,49 @@ impl Dac {
     pub const fn shrr(self) -> crate::common::Reg<regs::Shrr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
+    #[doc = "autonomous mode control register (only on STM32U5/U3, reserved on STM32H5)"]
+    #[inline(always)]
+    pub const fn autocr(self) -> crate::common::Reg<regs::Autocr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
+    }
 }
 pub mod regs {
+    #[doc = "autonomous mode control register (only on STM32U5/U3, reserved on STM32H5)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Autocr(pub u32);
+    impl Autocr {
+        #[doc = "DAC autonomous mode (only in sample and hold mode)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn automode(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DAC autonomous mode (only in sample and hold mode)"]
+        #[inline(always)]
+        pub const fn set_automode(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+    }
+    impl Default for Autocr {
+        #[inline(always)]
+        fn default() -> Autocr {
+            Autocr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Autocr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Autocr").field("automode", &self.automode()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Autocr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Autocr {{ automode: {=bool:?} }}", self.automode())
+        }
+    }
     #[doc = "calibration control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -741,14 +782,14 @@ pub mod regs {
         #[doc = "high frequency interface mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn hfsel(&self) -> u8 {
+        pub const fn hfsel(&self) -> super::vals::Hfsel {
             let val = (self.0 >> 14usize) & 0x03;
-            val as u8
+            super::vals::Hfsel::from_bits(val as u8)
         }
         #[doc = "high frequency interface mode selection"]
         #[inline(always)]
-        pub const fn set_hfsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 14usize)) | (((val as u32) & 0x03) << 14usize);
+        pub const fn set_hfsel(&mut self, val: super::vals::Hfsel) {
+            self.0 = (self.0 & !(0x03 << 14usize)) | (((val.to_bits() as u32) & 0x03) << 14usize);
         }
     }
     impl Default for Mcr {
@@ -776,7 +817,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mcr {{ mode[0]: {:?}, mode[1]: {:?}, dmadouble[0]: {=bool:?}, dmadouble[1]: {=bool:?}, sinformat[0]: {=bool:?}, sinformat[1]: {=bool:?}, hfsel: {=u8:?} }}",
+                "Mcr {{ mode[0]: {:?}, mode[1]: {:?}, dmadouble[0]: {=bool:?}, dmadouble[1]: {=bool:?}, sinformat[0]: {=bool:?}, sinformat[1]: {=bool:?}, hfsel: {:?} }}",
                 self.mode(0usize),
                 self.mode(1usize),
                 self.dmadouble(0usize),
@@ -1068,22 +1109,6 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "channel software trigger B"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn swtrigb(&self, n: usize) -> bool {
-            assert!(n < 2usize);
-            let offs = 16usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "channel software trigger B"]
-        #[inline(always)]
-        pub const fn set_swtrigb(&mut self, n: usize, val: bool) {
-            assert!(n < 2usize);
-            let offs = 16usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
     }
     impl Default for Swtrigr {
         #[inline(always)]
@@ -1097,8 +1122,6 @@ pub mod regs {
             f.debug_struct("Swtrigr")
                 .field("swtrig[0]", &self.swtrig(0usize))
                 .field("swtrig[1]", &self.swtrig(1usize))
-                .field("swtrigb[0]", &self.swtrigb(0usize))
-                .field("swtrigb[1]", &self.swtrigb(1usize))
                 .finish()
         }
     }
@@ -1107,16 +1130,49 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Swtrigr {{ swtrig[0]: {=bool:?}, swtrig[1]: {=bool:?}, swtrigb[0]: {=bool:?}, swtrigb[1]: {=bool:?} }}",
+                "Swtrigr {{ swtrig[0]: {=bool:?}, swtrig[1]: {=bool:?} }}",
                 self.swtrig(0usize),
-                self.swtrig(1usize),
-                self.swtrigb(0usize),
-                self.swtrigb(1usize)
+                self.swtrig(1usize)
             )
         }
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Hfsel {
+        #[doc = "High frequency interface mode disabled"]
+        Disable = 0x0,
+        #[doc = "High frequency interface mode enabled for AHB clock frequency > 80 MHz"]
+        More80mhz = 0x01,
+        #[doc = "High frequency interface mode enabled for AHB clock frequency > 160 MHz"]
+        More160mhz = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Hfsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Hfsel {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Hfsel {
+        #[inline(always)]
+        fn from(val: u8) -> Hfsel {
+            Hfsel::from_bits(val)
+        }
+    }
+    impl From<Hfsel> for u8 {
+        #[inline(always)]
+        fn from(val: Hfsel) -> u8 {
+            Hfsel::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

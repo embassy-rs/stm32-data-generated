@@ -20,12 +20,12 @@ pub(crate) static REGISTERS: IR = IR {
     fieldsets: &[FieldSet {
         name: "Csr",
         extends: None,
-        description: Some("control and status register."),
+        description: Some("Comparator control and status register."),
         bit_size: 32,
         fields: &[
             Field {
                 name: "en",
-                description: Some("Enable"),
+                description: Some("Comparator enable."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -33,7 +33,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "inmsel",
-                description: Some("Input minus selection bits."),
+                description: Some("Comparator signal selector for inverting input INM."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                 bit_size: 4,
                 array: None,
@@ -41,15 +41,15 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "inpsel",
-                description: Some("Input plus selection bits."),
+                description: Some("Comparator signal selector for non-inverting input INP."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                bit_size: 3,
+                bit_size: 2,
                 array: None,
                 enumm: None,
             },
             Field {
                 name: "winmode",
-                description: Some("Comparator noninverting input selector for window mode."),
+                description: Some("Comparator non-inverting input selector for window mode."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                 bit_size: 1,
                 array: None,
@@ -57,7 +57,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "winout",
-                description: Some("Comparator 1 output selector."),
+                description: Some("Comparator output selector."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                 bit_size: 1,
                 array: None,
@@ -65,7 +65,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "polarity",
-                description: Some("Polarity selection bit."),
+                description: Some("Comparator polarity selector."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                 bit_size: 1,
                 array: None,
@@ -73,7 +73,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "hyst",
-                description: Some("Hysteresis selection bits."),
+                description: Some("Comparator hysteresis selector."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                 bit_size: 2,
                 array: None,
@@ -81,7 +81,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "pwrmode",
-                description: Some("Power Mode."),
+                description: Some("Comparator power mode selector."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                 bit_size: 2,
                 array: None,
@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "blanksel",
-                description: Some("Blanking source selection bits."),
+                description: Some("Comparator blanking source selector."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                 bit_size: 5,
                 array: None,
@@ -97,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "value",
-                description: Some("Output status bit."),
+                description: Some("Comparator output status."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                 bit_size: 1,
                 array: None,
@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "lock",
-                description: Some("Register lock bit."),
+                description: Some("CSR register lock (set only, cleared by system reset)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                 bit_size: 1,
                 array: None,
@@ -121,17 +121,17 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Blank1",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1: TIM1_OC5. COMP2: TIM3_OC4."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Blank2",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1: TIM2_OC3. COMP2: TIM8_OC5 (STM32U3B5/U3C5 only)."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Blank3",
-                    description: Some("Check data sheet for blanking options"),
+                    description: Some("COMP1: TIM3_OC3. COMP2: TIM15_OC1."),
                     value: 4,
                 },
                 EnumVariant {
@@ -148,22 +148,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "High",
-                    description: None,
+                    description: Some("High hysteresis."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Low",
-                    description: None,
+                    description: Some("Low hysteresis."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Medium",
-                    description: None,
+                    description: Some("Medium hysteresis."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "None",
-                    description: None,
+                    description: Some("No hysteresis."),
                     value: 0,
                 },
             ],
@@ -175,42 +175,42 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Dac1",
-                    description: Some("Inverting input set to DAC1 output"),
+                    description: Some("DAC channel 1."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Dac2",
-                    description: Some("Inverting input set to DAC2 output"),
+                    description: Some("DAC channel 2."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "HalfVRef",
-                    description: Some("Inverting input set to 1/2 VRef"),
+                    description: Some("1/2 VREFINT."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Inm1",
-                    description: Some("Inverting input set to IO1 (PB7)"),
+                    description: Some("COMPx_INM1 GPIO."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Inm2",
-                    description: Some("Inverting input set to IO2 (PB3)"),
+                    description: Some("COMPx_INM2 GPIO."),
                     value: 7,
                 },
                 EnumVariant {
                     name: "QuarterVRef",
-                    description: Some("Inverting input set to 1/4 VRef"),
+                    description: Some("1/4 VREFINT."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "ThreeQuarterVRef",
-                    description: Some("Inverting input set to 3/4 VRef"),
+                    description: Some("3/4 VREFINT."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "VRef",
-                    description: Some("Inverting input set to VRef"),
+                    description: Some("VREFINT."),
                     value: 3,
                 },
             ],
@@ -239,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "HighSpeed",
-                    description: Some("High speed / full power."),
+                    description: Some("High speed."),
                     value: 0,
                 },
                 EnumVariant {
@@ -249,12 +249,12 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "MediumSpeed",
-                    description: Some("Medium speed / medium power."),
+                    description: Some("Medium speed and power."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "UltraLow",
-                    description: Some("Very-low speed / ultra-low power."),
+                    description: Some("Ultra-low power."),
                     value: 3,
                 },
             ],
@@ -266,14 +266,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "OtherInpsel",
-                    description: Some(
-                        "Signal selected with INPSEL[2:0] bitfield of the other register (required for window mode).",
-                    ),
+                    description: Some("INP signal of the other comparator of the pair (required for window mode)."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ThisInpsel",
-                    description: Some("Signal selected with INPSEL[2:0] bitfield of this register."),
+                    description: Some("Signal selected with the INPSEL bitfield of this register."),
                     value: 0,
                 },
             ],
@@ -284,13 +282,13 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Comp1Value",
-                    description: Some("Comparator 1 value."),
+                    name: "OwnValue",
+                    description: Some("This comparator's VALUE."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Comp1ValueXorComp2Value",
-                    description: Some("Comparator 1 value XOR comparator 2 value (required for window mode)."),
+                    name: "XorValue",
+                    description: Some("COMP1_VALUE XOR COMP2_VALUE (required for window mode)."),
                     value: 1,
                 },
             ],

@@ -109,7 +109,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "rev_in",
-                description: Some("Reverse input data"),
+                description: Some("Reverse input data (meaning depends on RTYPE_IN)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                 bit_size: 2,
                 array: None,
@@ -117,15 +117,17 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "rev_out",
-                description: Some("Reverse output data"),
+                description: Some("Reverse output data (meaning depends on RTYPE_OUT)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                 bit_size: 2,
                 array: None,
-                enumm: None,
+                enumm: Some("RevOut"),
             },
             Field {
                 name: "rtype_in",
-                description: Some("Reverse type input."),
+                description: Some(
+                    "Reverse type input: 0 = bit level, 1 = byte or half-word level (non-word CRC_DR writes are ignored)",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                 bit_size: 1,
                 array: None,
@@ -133,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             Field {
                 name: "rtype_out",
-                description: Some("Reverse type output."),
+                description: Some("Reverse type output: 0 = bit level, 1 = byte or half-word level"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                 bit_size: 1,
                 array: None,
@@ -176,12 +178,16 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Byte",
-                    description: Some("Bit reversal done by byte"),
+                    description: Some(
+                        "Bit reversal done by byte (RTYPE_IN=0) or half-word reversal done by word (RTYPE_IN=1)",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "HalfWord",
-                    description: Some("Bit reversal done by half-word"),
+                    description: Some(
+                        "Bit reversal done by half-word (RTYPE_IN=0) or byte reversal done by word (RTYPE_IN=1)",
+                    ),
                     value: 2,
                 },
                 EnumVariant {
@@ -191,8 +197,34 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Word",
-                    description: Some("Bit reversal done by word"),
+                    description: Some("Bit reversal done by word (RTYPE_IN=0) or bit order not affected (RTYPE_IN=1)"),
                     value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "RevOut",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "ByteSwap",
+                    description: Some(
+                        "Bit order not affected (RTYPE_OUT=0) or byte reversal done by word (RTYPE_OUT=1)",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Normal",
+                    description: Some("Bit order not affected"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Reversed",
+                    description: Some(
+                        "Bit-reversed output (RTYPE_OUT=0) or half-word reversal done by word (RTYPE_OUT=1)",
+                    ),
+                    value: 1,
                 },
             ],
         },

@@ -784,7 +784,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0xe0042000,
         registers: Some(PeripheralRegisters {
             kind: "dbgmcu",
-            version: "f2",
+            version: "f4",
             block: "DBGMCU",
             ir: &dbgmcu::REGISTERS,
         }),
@@ -1464,7 +1464,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHB2ENR",
                 field: "HASHEN",
             }),
-            reset: None,
+            reset: Some(PeripheralRccRegister {
+                register: "AHB2RSTR",
+                field: "HASHRST",
+            }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2LPENR",
                 field: "HASHLPEN",
@@ -1996,7 +1999,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK2",
-            kernel_clock: Clock("HCLK2"),
+            kernel_clock: Clock("PLL1_Q"),
             enable: Some(PeripheralRccRegister {
                 register: "AHB2ENR",
                 field: "RNGEN",
@@ -2088,7 +2091,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK2",
-            kernel_clock: Clock("PCLK2"),
+            kernel_clock: Clock("PLL1_Q"),
             enable: Some(PeripheralRccRegister {
                 register: "APB2ENR",
                 field: "SDIOEN",
@@ -4480,7 +4483,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "UART4",
         address: 0x40004c00,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "usart",
+            version: "v2",
+            block: "USART",
+            ir: &usart::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
             kernel_clock: Clock("PCLK1"),
@@ -4560,7 +4568,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "UART5",
         address: 0x40005000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "usart",
+            version: "v2",
+            block: "USART",
+            ir: &usart::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
             kernel_clock: Clock("PCLK1"),
@@ -4768,7 +4781,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1ENR",
                 field: "USART2EN",
             }),
-            reset: None,
+            reset: Some(PeripheralRccRegister {
+                register: "APB1RSTR",
+                field: "USART2RST",
+            }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "USART2LPEN",
@@ -4855,7 +4871,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APB1ENR",
                 field: "USART3EN",
             }),
-            reset: None,
+            reset: Some(PeripheralRccRegister {
+                register: "APB1RSTR",
+                field: "USART3RST",
+            }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
                 field: "USART3LPEN",
@@ -5840,7 +5859,7 @@ pub mod crc;
 pub mod cryp;
 #[path = "../registers/dac_v2.rs"]
 pub mod dac;
-#[path = "../registers/dbgmcu_f2.rs"]
+#[path = "../registers/dbgmcu_f4.rs"]
 pub mod dbgmcu;
 #[path = "../registers/dma_v2.rs"]
 pub mod dma;

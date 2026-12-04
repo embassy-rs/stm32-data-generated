@@ -1034,15 +1034,15 @@
             "kernel_clock": "PCLK2",
             "enable": {
               "register": "APB2ENR",
-              "field": "DFSDMEN"
+              "field": "DFSDM1EN"
             },
             "reset": {
               "register": "APB2RSTR",
-              "field": "DFSDMRST"
+              "field": "DFSDM1RST"
             },
             "stop_enable": {
               "register": "APB2LPENR",
-              "field": "DFSDMLPEN"
+              "field": "DFSDM1LPEN"
             }
           },
           "pins": [
@@ -1954,7 +1954,7 @@
           "address": 1073887232,
           "registers": {
             "kind": "rcc",
-            "version": "f4",
+            "version": "f4_f413",
             "block": "RCC"
           },
           "pins": [
@@ -1998,7 +1998,7 @@
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": {
-              "register": "DCKCFGR",
+              "register": "DCKCFGR2",
               "field": "CLK48SEL"
             },
             "enable": {
@@ -2093,7 +2093,7 @@
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": {
-              "register": "DCKCFGR",
+              "register": "DCKCFGR2",
               "field": "SDIOSEL"
             },
             "enable": {
@@ -4544,7 +4544,7 @@
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": {
-              "register": "DCKCFGR",
+              "register": "DCKCFGR2",
               "field": "CLK48SEL"
             },
             "enable": {

@@ -916,7 +916,7 @@ pub const SYSCFG: syscfg::Syscfg = unsafe { syscfg::Syscfg::from_ptr(0x4600_8000
 pub const BSEC: bsec::Bsec = unsafe { bsec::Bsec::from_ptr(0x4600_9000usize as _) };
 pub const UID: uid::Uid = unsafe { uid::Uid::from_ptr(0x4600_9014usize as _) };
 pub const VREFINTCAL: vrefintcal::Vrefintcal = unsafe { vrefintcal::Vrefintcal::from_ptr(0x4600_91b8usize as _) };
-pub const DTS: dts::Dts = unsafe { dts::Dts::from_ptr(0x4600_a000usize as _) };
+pub const DTS: *mut () = 0x4600_a000usize as _;
 pub const GPIOA: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4602_0000usize as _) };
 pub const GPIOB: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4602_0400usize as _) };
 pub const GPIOC: gpio::Gpio = unsafe { gpio::Gpio::from_ptr(0x4602_0800usize as _) };
@@ -980,27 +980,25 @@ pub mod adf;
 pub mod bsec;
 #[path = "../../peripherals/can_fdcan_v2.rs"]
 pub mod can;
-#[path = "../../peripherals/crc_v3.rs"]
+#[path = "../../peripherals/crc_v3_h5_ef.rs"]
 pub mod crc;
-#[path = "../../peripherals/cryp_v2.rs"]
+#[path = "../../peripherals/cryp_v4.rs"]
 pub mod cryp;
 #[path = "../../peripherals/csi_v1.rs"]
 pub mod csi;
 #[path = "../../peripherals/dbgmcu_n6.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dcmipp_v2.rs"]
 pub mod dcmipp;
 #[path = "../../peripherals/dlybsd_v1.rs"]
 pub mod dlybsd;
-#[path = "../../peripherals/dma2d_v1.rs"]
+#[path = "../../peripherals/dma2d_v2.rs"]
 pub mod dma2d;
-#[path = "../../peripherals/dts_v1.rs"]
-pub mod dts;
 #[path = "../../peripherals/eth_v2a.rs"]
 pub mod eth;
-#[path = "../../peripherals/exti_n6.rs"]
+#[path = "../../peripherals/exti_h5.rs"]
 pub mod exti;
 #[path = "../../peripherals/fdcanram_v2.rs"]
 pub mod fdcanram;
@@ -1024,29 +1022,29 @@ pub mod i2c;
 pub mod i3c;
 #[path = "../../peripherals/icache_v1_0crr.rs"]
 pub mod icache;
-#[path = "../../peripherals/iwdg_v3.rs"]
+#[path = "../../peripherals/iwdg_c5.rs"]
 pub mod iwdg;
 #[path = "../../peripherals/jpeg_v1.rs"]
 pub mod jpeg;
-#[path = "../../peripherals/lptim_n6.rs"]
+#[path = "../../peripherals/lptim_v2a.rs"]
 pub mod lptim;
 #[path = "../../peripherals/ltdc_v1_3.rs"]
 pub mod ltdc;
 #[path = "../../peripherals/mce_n6.rs"]
 pub mod mce;
-#[path = "../../peripherals/mdf_n6.rs"]
+#[path = "../../peripherals/mdf_u5.rs"]
 pub mod mdf;
 #[path = "../../peripherals/mdios_v1.rs"]
 pub mod mdios;
 #[path = "../../peripherals/otg_v1.rs"]
 pub mod otg;
-#[path = "../../peripherals/pka_n6.rs"]
+#[path = "../../peripherals/pka_v1a.rs"]
 pub mod pka;
-#[path = "../../peripherals/pssi_v1.rs"]
+#[path = "../../peripherals/pssi_v2.rs"]
 pub mod pssi;
 #[path = "../../peripherals/pwr_n6.rs"]
 pub mod pwr;
-#[path = "../../peripherals/ramcfg_h5.rs"]
+#[path = "../../peripherals/ramcfg_n6.rs"]
 pub mod ramcfg;
 #[path = "../../peripherals/rcc_n6.rs"]
 pub mod rcc;
@@ -1060,11 +1058,11 @@ pub mod rng;
 pub mod rtc;
 #[path = "../../peripherals/saes_n6.rs"]
 pub mod saes;
-#[path = "../../peripherals/sai_n6.rs"]
+#[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
 #[path = "../../peripherals/sdmmc_v3.rs"]
 pub mod sdmmc;
-#[path = "../../peripherals/spi_v5.rs"]
+#[path = "../../peripherals/spi_v5_i2s.rs"]
 pub mod spi;
 #[path = "../../peripherals/syscfg_n6.rs"]
 pub mod syscfg;
@@ -1082,7 +1080,7 @@ pub mod usart;
 pub mod usbphyc;
 #[path = "../../peripherals/venc_v1.rs"]
 pub mod venc;
-#[path = "../../peripherals/vrefbuf_v1.rs"]
+#[path = "../../peripherals/vrefbuf_v2a4.rs"]
 pub mod vrefbuf;
 #[path = "../../peripherals/vrefintcal_v1.rs"]
 pub mod vrefintcal;

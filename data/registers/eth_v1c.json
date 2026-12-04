@@ -16,7 +16,7 @@
       },
       {
         "name": "ETHERNET_DMA",
-        "description": "Ethernet: DMA mode register (DMA)",
+        "description": "Ethernet: DMA controller",
         "byte_offset": 4096,
         "block": "ETHERNET_DMA"
       }
@@ -39,7 +39,7 @@
       },
       {
         "name": "DMARPDR",
-        "description": "EHERNET DMA receive poll demand register",
+        "description": "Ethernet DMA receive poll demand register",
         "byte_offset": 8,
         "fieldset": "DMARPDR"
       },
@@ -210,7 +210,7 @@
       },
       {
         "name": "MACAHR",
-        "description": "Ethernet MAC address 1/2/3 high register",
+        "description": "Ethernet MAC address 1/2/3 high register (index 0 = ETH_MACA1HR)",
         "array": {
           "len": 3,
           "stride": 8
@@ -220,7 +220,7 @@
       },
       {
         "name": "MACALR",
-        "description": "Ethernet MAC address 1/2/3 low register",
+        "description": "Ethernet MAC address 1/2/3 low register (index 0 = ETH_MACA1LR)",
         "array": {
           "len": 3,
           "stride": 8
@@ -238,6 +238,7 @@
         "name": "MMCRIR",
         "description": "Ethernet MMC receive interrupt register",
         "byte_offset": 260,
+        "access": "Read",
         "fieldset": "MMCRIR"
       },
       {
@@ -373,7 +374,6 @@
         "name": "PTPPPSCR",
         "description": "Ethernet PTP PPS control register",
         "byte_offset": 44,
-        "access": "Read",
         "fieldset": "PTPPPSCR"
       }
     ]
@@ -418,7 +418,7 @@
         "description": "Rx-Tx priority ratio",
         "bit_offset": 14,
         "bit_size": 2,
-        "enum": "PriorityRxOverTx"
+        "enum": "PM"
       },
       {
         "name": "FB",
@@ -638,8 +638,7 @@
         "name": "SR",
         "description": "Start/stop receive",
         "bit_offset": 1,
-        "bit_size": 1,
-        "enum": "DMAOMR_SR"
+        "bit_size": 1
       },
       {
         "name": "OSF",
@@ -658,22 +657,19 @@
         "name": "FUGF",
         "description": "Forward undersized good frames",
         "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "FUGF"
+        "bit_size": 1
       },
       {
         "name": "FEF",
         "description": "Forward error frames",
         "bit_offset": 7,
-        "bit_size": 1,
-        "enum": "FEF"
+        "bit_size": 1
       },
       {
         "name": "ST",
         "description": "Start/stop transmission",
         "bit_offset": 13,
-        "bit_size": 1,
-        "enum": "ST"
+        "bit_size": 1
       },
       {
         "name": "TTC",
@@ -686,8 +682,7 @@
         "name": "FTF",
         "description": "Flush transmit FIFO",
         "bit_offset": 20,
-        "bit_size": 1,
-        "enum": "FTF"
+        "bit_size": 1
       },
       {
         "name": "TSF",
@@ -735,8 +730,7 @@
         "name": "RPD",
         "description": "Receive poll demand",
         "bit_offset": 0,
-        "bit_size": 32,
-        "enum": "RPD"
+        "bit_size": 32
       }
     ]
   },
@@ -809,8 +803,8 @@
         "bit_size": 1
       },
       {
-        "name": "PWTS",
-        "description": "PWTS",
+        "name": "RWTS",
+        "description": "Receive watchdog timeout status",
         "bit_offset": 9,
         "bit_size": 1
       },
@@ -902,8 +896,7 @@
         "name": "TPD",
         "description": "Transmit poll demand",
         "bit_offset": 0,
-        "bit_size": 32,
-        "enum": "TPD"
+        "bit_size": 32
       }
     ]
   },
@@ -946,20 +939,20 @@
       },
       {
         "name": "MBC",
-        "description": "MBC",
+        "description": "Mask byte control",
         "bit_offset": 24,
         "bit_size": 6
       },
       {
         "name": "SA",
-        "description": "SA",
+        "description": "Source address",
         "bit_offset": 30,
         "bit_size": 1,
         "enum": "MACAHR_SA"
       },
       {
         "name": "AE",
-        "description": "AE",
+        "description": "Address enable",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -970,7 +963,7 @@
     "fields": [
       {
         "name": "MACAL",
-        "description": "thernet MAC address 1/2/3 low",
+        "description": "Ethernet MAC address 1/2/3 low",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1008,8 +1001,7 @@
         "name": "APCS",
         "description": "Automatic pad/CRC stripping",
         "bit_offset": 7,
-        "bit_size": 1,
-        "enum": "APCS"
+        "bit_size": 1
       },
       {
         "name": "RD",
@@ -1021,8 +1013,7 @@
         "name": "IPCO",
         "description": "IPv4 checksum offload",
         "bit_offset": 10,
-        "bit_size": 1,
-        "enum": "IPCO"
+        "bit_size": 1
       },
       {
         "name": "DM",
@@ -1035,8 +1026,7 @@
         "name": "LM",
         "description": "Loopback mode",
         "bit_offset": 12,
-        "bit_size": 1,
-        "enum": "LM"
+        "bit_size": 1
       },
       {
         "name": "ROD",
@@ -1109,13 +1099,15 @@
         "name": "RFRCS",
         "description": "Rx FIFO read controller status",
         "bit_offset": 5,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "RFRCS"
       },
       {
         "name": "RFFL",
         "description": "Rx FIFO fill level",
         "bit_offset": 8,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "RFFL"
       },
       {
         "name": "MMTEA",
@@ -1127,7 +1119,8 @@
         "name": "MTFCS",
         "description": "MAC transmit frame controller status",
         "bit_offset": 17,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "MTFCS"
       },
       {
         "name": "MTP",
@@ -1139,7 +1132,8 @@
         "name": "TFRS",
         "description": "Tx FIFO read status",
         "bit_offset": 20,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "TFRS"
       },
       {
         "name": "TFWA",
@@ -1168,8 +1162,7 @@
         "name": "FCB",
         "description": "Flow control busy/back pressure activate",
         "bit_offset": 0,
-        "bit_size": 1,
-        "enum": "FCB"
+        "bit_size": 1
       },
       {
         "name": "TFCE",
@@ -1237,8 +1230,7 @@
         "name": "DAIF",
         "description": "Destination address unique filtering",
         "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "DAIF"
+        "bit_size": 1
       },
       {
         "name": "PAM",
@@ -1262,20 +1254,19 @@
       {
         "name": "SAIF",
         "description": "Source address inverse filtering",
-        "bit_offset": 7,
-        "bit_size": 1,
-        "enum": "SAIF"
+        "bit_offset": 8,
+        "bit_size": 1
       },
       {
         "name": "SAF",
         "description": "Source address filter",
-        "bit_offset": 8,
+        "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "HPF",
         "description": "Hash or perfect filter",
-        "bit_offset": 9,
+        "bit_offset": 10,
         "bit_size": 1,
         "enum": "HPF"
       },
@@ -1316,15 +1307,13 @@
         "name": "PMTIM",
         "description": "PMT interrupt mask",
         "bit_offset": 3,
-        "bit_size": 1,
-        "enum": "PMTIM"
+        "bit_size": 1
       },
       {
         "name": "TSTIM",
         "description": "Time stamp trigger interrupt mask",
         "bit_offset": 9,
-        "bit_size": 1,
-        "enum": "TSTIM"
+        "bit_size": 1
       }
     ]
   },
@@ -1335,8 +1324,7 @@
         "name": "MB",
         "description": "MII busy",
         "bit_offset": 0,
-        "bit_size": 1,
-        "enum": "MB_progress"
+        "bit_size": 1
       },
       {
         "name": "MW",
@@ -1384,8 +1372,7 @@
         "name": "PD",
         "description": "Power down",
         "bit_offset": 0,
-        "bit_size": 1,
-        "enum": "PD"
+        "bit_size": 1
       },
       {
         "name": "MPE",
@@ -1421,8 +1408,7 @@
         "name": "WFFRPR",
         "description": "Wakeup frame filter register pointer reset",
         "bit_offset": 31,
-        "bit_size": 1,
-        "enum": "WFFRPR"
+        "bit_size": 1
       }
     ]
   },
@@ -1486,15 +1472,13 @@
         "name": "CR",
         "description": "Counter reset",
         "bit_offset": 0,
-        "bit_size": 1,
-        "enum": "CounterReset"
+        "bit_size": 1
       },
       {
         "name": "CSR",
         "description": "Counter stop rollover",
         "bit_offset": 1,
-        "bit_size": 1,
-        "enum": "CSR"
+        "bit_size": 1
       },
       {
         "name": "ROR",
@@ -1512,8 +1496,7 @@
         "name": "MCP",
         "description": "MMC counter preset",
         "bit_offset": 4,
-        "bit_size": 1,
-        "enum": "MCP"
+        "bit_size": 1
       },
       {
         "name": "MCFHP",
@@ -1529,7 +1512,7 @@
     "fields": [
       {
         "name": "RFAEC",
-        "description": "RFAEC",
+        "description": "Received frames alignment error counter",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1539,8 +1522,8 @@
     "description": "Ethernet MMC received frames with CRC error counter register",
     "fields": [
       {
-        "name": "RFCFC",
-        "description": "RFCFC",
+        "name": "RFCEC",
+        "description": "Received frames CRC error counter",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1551,7 +1534,7 @@
     "fields": [
       {
         "name": "RGUFC",
-        "description": "RGUFC",
+        "description": "Received good unicast frames counter",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1564,22 +1547,19 @@
         "name": "RFCEM",
         "description": "Received frame CRC error mask",
         "bit_offset": 5,
-        "bit_size": 1,
-        "enum": "RFCEM"
+        "bit_size": 1
       },
       {
         "name": "RFAEM",
         "description": "Received frames alignment error mask",
         "bit_offset": 6,
-        "bit_size": 1,
-        "enum": "RFAEM"
+        "bit_size": 1
       },
       {
         "name": "RGUFM",
         "description": "Received good Unicast frames mask",
         "bit_offset": 17,
-        "bit_size": 1,
-        "enum": "RGUFM"
+        "bit_size": 1
       }
     ]
   },
@@ -1611,7 +1591,7 @@
     "fields": [
       {
         "name": "TGFC",
-        "description": "HTL",
+        "description": "Transmitted good frames counter",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1622,7 +1602,7 @@
     "fields": [
       {
         "name": "TGFMSCC",
-        "description": "TGFMSCC",
+        "description": "Transmitted good frames more than single collision counter",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1646,22 +1626,19 @@
         "name": "TGFSCM",
         "description": "Transmitted good frames single collision mask",
         "bit_offset": 14,
-        "bit_size": 1,
-        "enum": "TGFSCM"
+        "bit_size": 1
       },
       {
         "name": "TGFMSCM",
         "description": "Transmitted good frames more than single collision mask",
         "bit_offset": 15,
-        "bit_size": 1,
-        "enum": "TGFMSCM"
+        "bit_size": 1
       },
       {
         "name": "TGFM",
         "description": "Transmitted good frames mask",
-        "bit_offset": 16,
-        "bit_size": 1,
-        "enum": "TGFM"
+        "bit_offset": 21,
+        "bit_size": 1
       }
     ]
   },
@@ -1692,16 +1669,10 @@
     "description": "Ethernet PTP PPS control register",
     "fields": [
       {
-        "name": "TSSO",
-        "description": "TSSO",
+        "name": "PPSFREQ",
+        "description": "PPS frequency selection. The PPS output frequency is set to 2^PPSFREQ Hz",
         "bit_offset": 0,
-        "bit_size": 1
-      },
-      {
-        "name": "TSTTR",
-        "description": "TSTTR",
-        "bit_offset": 1,
-        "bit_size": 1
+        "bit_size": 4
       }
     ]
   },
@@ -1710,7 +1681,7 @@
     "fields": [
       {
         "name": "STSSI",
-        "description": "STSSI",
+        "description": "System time subsecond increment",
         "bit_offset": 0,
         "bit_size": 8
       }
@@ -1721,7 +1692,7 @@
     "fields": [
       {
         "name": "TSA",
-        "description": "TSA",
+        "description": "Time stamp addend",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1732,97 +1703,98 @@
     "fields": [
       {
         "name": "TSE",
-        "description": "TSE",
+        "description": "Time stamp enable",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "TSFCU",
-        "description": "TSFCU",
+        "description": "Time stamp fine or coarse update",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "TSSTI",
-        "description": "TSSTI",
+        "description": "Time stamp system time initialize",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
         "name": "TSSTU",
-        "description": "TSSTU",
+        "description": "Time stamp system time update",
         "bit_offset": 3,
         "bit_size": 1
       },
       {
         "name": "TSITE",
-        "description": "TSITE",
+        "description": "Time stamp interrupt trigger enable",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "TTSARU",
-        "description": "TTSARU",
+        "description": "Time stamp addend register update",
         "bit_offset": 5,
         "bit_size": 1
       },
       {
         "name": "TSSARFE",
-        "description": "TSSARFE",
+        "description": "Time stamp snapshot for all received frames enable",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "TSSSR",
-        "description": "TSSSR",
+        "description": "Time stamp subsecond rollover: digital or binary rollover control",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "TSPTPPSV2E",
-        "description": "TSPTPPSV2E",
+        "description": "Time stamp PTP packet snooping for version2 format enable",
         "bit_offset": 10,
         "bit_size": 1
       },
       {
         "name": "TSSPTPOEFE",
-        "description": "TSSPTPOEFE",
+        "description": "Time stamp snapshot for PTP over ethernet frames enable",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "TSSIPV6FE",
-        "description": "TSSIPV6FE",
+        "description": "Time stamp snapshot for IPv6 frames enable",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "TSSIPV4FE",
-        "description": "TSSIPV4FE",
+        "description": "Time stamp snapshot for IPv4 frames enable",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "TSSEME",
-        "description": "TSSEME",
+        "description": "Time stamp snapshot for event message enable",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "TSSMRME",
-        "description": "TSSMRME",
+        "description": "Time stamp snapshot for message relevant to master enable",
         "bit_offset": 15,
         "bit_size": 1
       },
       {
         "name": "TSCNT",
-        "description": "TSCNT",
+        "description": "Time stamp clock node type",
         "bit_offset": 16,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "TSCNT"
       },
       {
         "name": "TSPFFMAE",
-        "description": "TSPFFMAE",
+        "description": "Time stamp PTP frame filtering MAC address enable",
         "bit_offset": 18,
         "bit_size": 1
       }
@@ -1833,7 +1805,7 @@
     "fields": [
       {
         "name": "STS",
-        "description": "STS",
+        "description": "System time second",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1844,7 +1816,7 @@
     "fields": [
       {
         "name": "TSUS",
-        "description": "TSUS",
+        "description": "Time stamp update second",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1855,13 +1827,13 @@
     "fields": [
       {
         "name": "STSS",
-        "description": "STSS",
+        "description": "System time subseconds",
         "bit_offset": 0,
         "bit_size": 31
       },
       {
         "name": "STPNS",
-        "description": "STPNS",
+        "description": "System time positive or negative sign",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -1872,13 +1844,13 @@
     "fields": [
       {
         "name": "TSUSS",
-        "description": "TSUSS",
+        "description": "Time stamp update subseconds",
         "bit_offset": 0,
         "bit_size": 31
       },
       {
         "name": "TSUPNS",
-        "description": "TSUPNS",
+        "description": "Time stamp update positive or negative sign",
         "bit_offset": 31,
         "bit_size": 1
       }
@@ -1889,13 +1861,13 @@
     "fields": [
       {
         "name": "TSSO",
-        "description": "TSSO",
+        "description": "Time stamp second overflow",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "TSTTR",
-        "description": "TSSO",
+        "description": "Time stamp target time reached",
         "bit_offset": 1,
         "bit_size": 1
       }
@@ -1906,7 +1878,7 @@
     "fields": [
       {
         "name": "TTSH",
-        "description": "0",
+        "description": "Target time stamp high",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -1917,24 +1889,9 @@
     "fields": [
       {
         "name": "TTSL",
-        "description": "TTSL",
+        "description": "Target time stamp low",
         "bit_offset": 0,
         "bit_size": 32
-      }
-    ]
-  },
-  "enum/APCS": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Disabled",
-        "description": "MAC passes all incoming frames unmodified",
-        "value": 0
-      },
-      {
-        "name": "Strip",
-        "description": "MAC strips the Pad/FCS field on incoming frames only for lengths less than or equal to 1500 bytes",
-        "value": 1
       }
     ]
   },
@@ -1968,7 +1925,7 @@
     "variants": [
       {
         "name": "Div42",
-        "description": "60-100MHz HCLK/42",
+        "description": "60-100 MHz HCLK/42",
         "value": 0
       },
       {
@@ -1978,43 +1935,18 @@
       },
       {
         "name": "Div16",
-        "description": "20-35MHz HCLK/16",
+        "description": "20-35 MHz HCLK/16",
         "value": 2
       },
       {
         "name": "Div26",
-        "description": "35-60MHz HCLK/26",
+        "description": "35-60 MHz HCLK/26",
         "value": 3
       },
       {
         "name": "Div102",
-        "description": "150-168MHz HCLK/102",
+        "description": "150-216 MHz HCLK/102",
         "value": 4
-      }
-    ]
-  },
-  "enum/CSR": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Rollover",
-        "description": "Counters roll over to zero after reaching the maximum value",
-        "value": 0
-      },
-      {
-        "name": "NotRollover",
-        "description": "Counters do not roll over to zero after reaching the maximum value",
-        "value": 1
-      }
-    ]
-  },
-  "enum/CounterReset": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Reset",
-        "description": "Reset all counters. Cleared automatically",
-        "value": 1
       }
     ]
   },
@@ -2029,21 +1961,6 @@
       {
         "name": "RxPriority",
         "description": "Rx has priority over Tx",
-        "value": 1
-      }
-    ]
-  },
-  "enum/DAIF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Normal",
-        "description": "Normal filtering of frames",
-        "value": 0
-      },
-      {
-        "name": "Invert",
-        "description": "Address check block operates in inverse filtering mode for the DA address comparison",
         "value": 1
       }
     ]
@@ -2063,21 +1980,6 @@
       }
     ]
   },
-  "enum/DMAOMR_SR": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Stopped",
-        "description": "Reception is stopped after transfer of the current frame",
-        "value": 0
-      },
-      {
-        "name": "Started",
-        "description": "Reception is placed in the Running state",
-        "value": 1
-      }
-    ]
-  },
   "enum/FB": {
     "bit_size": 1,
     "variants": [
@@ -2089,36 +1991,6 @@
       {
         "name": "Fixed",
         "description": "AHB uses only fixed burst transfers",
-        "value": 1
-      }
-    ]
-  },
-  "enum/FCB": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "DisableBackPressure",
-        "description": "In half duplex only, deasserts back pressure",
-        "value": 0
-      },
-      {
-        "name": "PauseOrBackPressure",
-        "description": "In full duplex, initiate a Pause control frame. In half duplex, assert back pressure",
-        "value": 1
-      }
-    ]
-  },
-  "enum/FEF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Drop",
-        "description": "Rx FIFO drops frames with error status",
-        "value": 0
-      },
-      {
-        "name": "Forward",
-        "description": "All frames except runt error frames are forwarded to the DMA",
         "value": 1
       }
     ]
@@ -2149,31 +2021,6 @@
       {
         "name": "x4",
         "description": "PBL values multiplied by 4",
-        "value": 1
-      }
-    ]
-  },
-  "enum/FTF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Flush",
-        "description": "Transmit FIFO controller logic is reset to its default values. Cleared automatically",
-        "value": 1
-      }
-    ]
-  },
-  "enum/FUGF": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Drop",
-        "description": "Rx FIFO drops all frames of less than 64 bytes",
-        "value": 0
-      },
-      {
-        "name": "Forward",
-        "description": "Rx FIFO forwards undersized frames",
         "value": 1
       }
     ]
@@ -2268,36 +2115,6 @@
       }
     ]
   },
-  "enum/IPCO": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Disabled",
-        "description": "IPv4 checksum offload disabled",
-        "value": 0
-      },
-      {
-        "name": "Offload",
-        "description": "IPv4 checksums are checked in received frames",
-        "value": 1
-      }
-    ]
-  },
-  "enum/LM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Normal",
-        "description": "Normal mode",
-        "value": 0
-      },
-      {
-        "name": "Loopback",
-        "description": "MAC operates in loopback mode at the MII",
-        "value": 1
-      }
-    ]
-  },
   "enum/MACAHR_SA": {
     "bit_size": 1,
     "variants": [
@@ -2328,16 +2145,6 @@
       }
     ]
   },
-  "enum/MB_progress": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Busy",
-        "description": "This bit is set to 1 by the application to indicate that a read or write access is in progress",
-        "value": 1
-      }
-    ]
-  },
   "enum/MCFHP": {
     "bit_size": 1,
     "variants": [
@@ -2353,13 +2160,28 @@
       }
     ]
   },
-  "enum/MCP": {
-    "bit_size": 1,
+  "enum/MTFCS": {
+    "bit_size": 2,
     "variants": [
       {
-        "name": "Preset",
-        "description": "MMC counters will be preset to almost full or almost half. Cleared automatically",
+        "name": "Idle",
+        "description": "Idle",
+        "value": 0
+      },
+      {
+        "name": "Waiting",
+        "description": "Waiting for Status of previous frame or IFG/backoff period to be over",
         "value": 1
+      },
+      {
+        "name": "GeneratingPause",
+        "description": "Generating and transmitting a Pause control frame (in full duplex mode)",
+        "value": 2
+      },
+      {
+        "name": "Transferring",
+        "description": "Transferring input frame for transmission",
+        "value": 3
       }
     ]
   },
@@ -2438,16 +2260,6 @@
       }
     ]
   },
-  "enum/PD": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Enabled",
-        "description": "All received frames will be dropped. Cleared automatically when a magic packet or wakeup frame is received",
-        "value": 1
-      }
-    ]
-  },
   "enum/PLT": {
     "bit_size": 2,
     "variants": [
@@ -2473,41 +2285,26 @@
       }
     ]
   },
-  "enum/PMTIM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Unmasked",
-        "description": "PMT Status interrupt generation enabled",
-        "value": 0
-      },
-      {
-        "name": "Masked",
-        "description": "PMT Status interrupt generation disabled",
-        "value": 1
-      }
-    ]
-  },
-  "enum/PriorityRxOverTx": {
+  "enum/PM": {
     "bit_size": 2,
     "variants": [
       {
-        "name": "OneToOne",
+        "name": "Ratio1_1",
         "description": "RxDMA priority over TxDMA is 1:1",
         "value": 0
       },
       {
-        "name": "TwoToOne",
+        "name": "Ratio2_1",
         "description": "RxDMA priority over TxDMA is 2:1",
         "value": 1
       },
       {
-        "name": "ThreeToOne",
+        "name": "Ratio3_1",
         "description": "RxDMA priority over TxDMA is 3:1",
         "value": 2
       },
       {
-        "name": "FourToOne",
+        "name": "Ratio4_1",
         "description": "RxDMA priority over TxDMA is 4:1",
         "value": 3
       }
@@ -2548,58 +2345,53 @@
       }
     ]
   },
-  "enum/RFAEM": {
-    "bit_size": 1,
+  "enum/RFFL": {
+    "bit_size": 2,
     "variants": [
       {
-        "name": "Unmasked",
-        "description": "Received-alignment-error counter half-full interrupt enabled",
+        "name": "Empty",
+        "description": "RxFIFO empty",
         "value": 0
       },
       {
-        "name": "Masked",
-        "description": "Received-alignment-error counter half-full interrupt disabled",
+        "name": "BelowThreshold",
+        "description": "RxFIFO fill-level below flow-control de-activate threshold",
         "value": 1
+      },
+      {
+        "name": "AboveThreshold",
+        "description": "RxFIFO fill-level above flow-control activate threshold",
+        "value": 2
+      },
+      {
+        "name": "Full",
+        "description": "RxFIFO full",
+        "value": 3
       }
     ]
   },
-  "enum/RFCEM": {
-    "bit_size": 1,
+  "enum/RFRCS": {
+    "bit_size": 2,
     "variants": [
       {
-        "name": "Unmasked",
-        "description": "Received-crc-error counter half-full interrupt enabled",
+        "name": "Idle",
+        "description": "IDLE state",
         "value": 0
       },
       {
-        "name": "Masked",
-        "description": "Received-crc-error counter half-full interrupt disabled",
+        "name": "ReadingData",
+        "description": "Reading frame data",
         "value": 1
-      }
-    ]
-  },
-  "enum/RGUFM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Unmasked",
-        "description": "Received-good-unicast counter half-full interrupt enabled",
-        "value": 0
       },
       {
-        "name": "Masked",
-        "description": "Received-good-unicast counter half-full interrupt disabled",
-        "value": 1
-      }
-    ]
-  },
-  "enum/RPD": {
-    "bit_size": 32,
-    "variants": [
+        "name": "ReadingStatus",
+        "description": "Reading frame status (or time-stamp)",
+        "value": 2
+      },
       {
-        "name": "Poll",
-        "description": "Poll the receive descriptor list",
-        "value": 0
+        "name": "Flushing",
+        "description": "Flushing the frame data and status",
+        "value": 3
       }
     ]
   },
@@ -2625,6 +2417,11 @@
         "name": "Suspended",
         "description": "Suspended, receive descriptor unavailable",
         "value": 4
+      },
+      {
+        "name": "RunningClosing",
+        "description": "Running: closing receive descriptor",
+        "value": 5
       },
       {
         "name": "RunningWriting",
@@ -2673,88 +2470,28 @@
       }
     ]
   },
-  "enum/SAIF": {
-    "bit_size": 1,
+  "enum/TFRS": {
+    "bit_size": 2,
     "variants": [
       {
-        "name": "Normal",
-        "description": "Source address filter operates normally",
+        "name": "Idle",
+        "description": "Idle state",
         "value": 0
       },
       {
-        "name": "Invert",
-        "description": "Source address filter operation inverted",
+        "name": "Read",
+        "description": "Read state (transferring data to the MAC transmitter)",
         "value": 1
-      }
-    ]
-  },
-  "enum/ST": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Stopped",
-        "description": "Transmission is placed in the Stopped state",
-        "value": 0
       },
       {
-        "name": "Started",
-        "description": "Transmission is placed in Running state",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TGFM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Unmasked",
-        "description": "Transmitted-good counter half-full interrupt enabled",
-        "value": 0
+        "name": "Waiting",
+        "description": "Waiting for TxStatus from MAC transmitter",
+        "value": 2
       },
       {
-        "name": "Masked",
-        "description": "Transmitted-good counter half-full interrupt disabled",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TGFMSCM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Unmasked",
-        "description": "Transmitted-good-multiple-collision half-full interrupt enabled",
-        "value": 0
-      },
-      {
-        "name": "Masked",
-        "description": "Transmitted-good-multiple-collision half-full interrupt disabled",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TGFSCM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Unmasked",
-        "description": "Transmitted-good-single-collision half-full interrupt enabled",
-        "value": 0
-      },
-      {
-        "name": "Masked",
-        "description": "Transmitted-good-single-collision half-full interrupt disabled",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TPD": {
-    "bit_size": 32,
-    "variants": [
-      {
-        "name": "Poll",
-        "description": "Poll the transmit descriptor list",
-        "value": 0
+        "name": "Flushing",
+        "description": "Writing the received TxStatus or flushing the Tx FIFO",
+        "value": 3
       }
     ]
   },
@@ -2787,9 +2524,34 @@
         "value": 6
       },
       {
-        "name": "Running",
+        "name": "RunningClosing",
         "description": "Running, closing transmit descriptor",
         "value": 7
+      }
+    ]
+  },
+  "enum/TSCNT": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "OrdinaryClock",
+        "description": "Ordinary clock",
+        "value": 0
+      },
+      {
+        "name": "BoundaryClock",
+        "description": "Boundary clock",
+        "value": 1
+      },
+      {
+        "name": "EndToEndTransparentClock",
+        "description": "End-to-end transparent clock",
+        "value": 2
+      },
+      {
+        "name": "PeerToPeerTransparentClock",
+        "description": "Peer-to-peer transparent clock",
+        "value": 3
       }
     ]
   },
@@ -2804,21 +2566,6 @@
       {
         "name": "StoreForward",
         "description": "Transmission starts when a full frame is in the Tx FIFO",
-        "value": 1
-      }
-    ]
-  },
-  "enum/TSTIM": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Unmasked",
-        "description": "Time stamp interrupt generation enabled",
-        "value": 0
-      },
-      {
-        "name": "Masked",
-        "description": "Time stamp interrupt generation disabled",
         "value": 1
       }
     ]
@@ -2894,16 +2641,6 @@
       {
         "name": "VLANTC12",
         "description": "12 bit VLAN identifies are used for comparison and filtering",
-        "value": 1
-      }
-    ]
-  },
-  "enum/WFFRPR": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Reset",
-        "description": "Reset wakeup frame filter register point to 0b000. Automatically cleared",
         "value": 1
       }
     ]

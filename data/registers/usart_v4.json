@@ -66,6 +66,12 @@
         "description": "Prescaler register",
         "byte_offset": 44,
         "fieldset": "PRESC"
+      },
+      {
+        "name": "AUTOCR",
+        "description": "Autonomous mode control register (only on STM32U3, U5, WBA)",
+        "byte_offset": 48,
+        "fieldset": "AUTOCR"
       }
     ]
   },
@@ -148,6 +154,48 @@
         "description": "Prescaler register",
         "byte_offset": 44,
         "fieldset": "PRESC"
+      },
+      {
+        "name": "AUTOCR",
+        "description": "Autonomous mode control register (only on STM32U3, U5, WBA)",
+        "byte_offset": 48,
+        "fieldset": "AUTOCR"
+      }
+    ]
+  },
+  "fieldset/AUTOCR": {
+    "description": "Autonomous mode control register (only on STM32U3, U5, WBA)",
+    "fields": [
+      {
+        "name": "TDN",
+        "description": "Transmission data number. Can be written only when UE = 0.",
+        "bit_offset": 0,
+        "bit_size": 16
+      },
+      {
+        "name": "TRIGPOL",
+        "description": "Trigger polarity. Can be written only when UE = 0.",
+        "bit_offset": 16,
+        "bit_size": 1,
+        "enum": "TRIGPOL"
+      },
+      {
+        "name": "TRIGEN",
+        "description": "Trigger enable. When a trigger is detected, TE is set in CR1 and the data transfer is launched. Can be written only when UE = 0.",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "IDLEDIS",
+        "description": "Idle frame transmission disable after enabling the transmitter. Can be written only when UE = 0.",
+        "bit_offset": 18,
+        "bit_size": 1
+      },
+      {
+        "name": "TRIGSEL",
+        "description": "Trigger selection (usart_trgN, see the USART/LPUART interconnection table). Can be written only when UE = 0.",
+        "bit_offset": 19,
+        "bit_size": 4
       }
     ]
   },
@@ -156,9 +204,9 @@
     "fields": [
       {
         "name": "BRR",
-        "description": "USARTDIV",
+        "description": "USARTDIV (USART, bits 15:0; with OVER8=1, BRR[3] must be kept cleared and BRR[2:0] = USARTDIV[3:0] >> 1) or LPUARTDIV (LPUART, bits 19:0). Bits 19:16 are reserved on USART.",
         "bit_offset": 0,
-        "bit_size": 16
+        "bit_size": 20
       }
     ]
   },
@@ -197,7 +245,7 @@
       },
       {
         "name": "RXNEIE",
-        "description": "RXNE interrupt enable",
+        "description": "RXNE interrupt enable (RXFNEIE, RXFIFO not empty interrupt enable, in FIFO mode)",
         "bit_offset": 5,
         "bit_size": 1
       },
@@ -209,7 +257,7 @@
       },
       {
         "name": "TXEIE",
-        "description": "TXE interrupt enable",
+        "description": "TXE interrupt enable (TXFNFIE, TXFIFO not full interrupt enable, in FIFO mode)",
         "bit_offset": 7,
         "bit_size": 1
       },
@@ -260,7 +308,7 @@
       },
       {
         "name": "OVER8",
-        "description": "Oversampling mode",
+        "description": "Oversampling mode (not available on LPUART)",
         "bit_offset": 15,
         "bit_size": 1,
         "enum": "OVER8"
@@ -279,13 +327,13 @@
       },
       {
         "name": "RTOIE",
-        "description": "Receiver timeout interrupt enable",
+        "description": "Receiver timeout interrupt enable (not available on LPUART)",
         "bit_offset": 26,
         "bit_size": 1
       },
       {
         "name": "EOBIE",
-        "description": "End of Block interrupt enable",
+        "description": "End of Block interrupt enable (not available on LPUART)",
         "bit_offset": 27,
         "bit_size": 1
       },
@@ -321,8 +369,14 @@
     "fields": [
       {
         "name": "SLVEN",
-        "description": "Synchronous slave mode enable",
+        "description": "Synchronous slave mode enable (not available on LPUART)",
         "bit_offset": 0,
+        "bit_size": 1
+      },
+      {
+        "name": "DIS_NSS",
+        "description": "NSS pin enable. When set, the NSS pin input is ignored and the SPI slave is always selected (not available on all chips/instances; not available on LPUART)",
+        "bit_offset": 3,
         "bit_size": 1
       },
       {
@@ -334,40 +388,40 @@
       },
       {
         "name": "LBDL",
-        "description": "Line break detection length",
+        "description": "Line break detection length (not available on LPUART)",
         "bit_offset": 5,
         "bit_size": 1,
         "enum": "LBDL"
       },
       {
         "name": "LBDIE",
-        "description": "LIN break detection interrupt enable",
+        "description": "LIN break detection interrupt enable (not available on LPUART)",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
         "name": "LBCL",
-        "description": "Last bit clock pulse",
+        "description": "Last bit clock pulse (not available on LPUART)",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "CPHA",
-        "description": "Clock phase",
+        "description": "Clock phase (not available on LPUART)",
         "bit_offset": 9,
         "bit_size": 1,
         "enum": "CPHA"
       },
       {
         "name": "CPOL",
-        "description": "Clock polarity",
+        "description": "Clock polarity (not available on LPUART)",
         "bit_offset": 10,
         "bit_size": 1,
         "enum": "CPOL"
       },
       {
         "name": "CLKEN",
-        "description": "Clock enable",
+        "description": "Clock enable (not available on LPUART)",
         "bit_offset": 11,
         "bit_size": 1
       },
@@ -380,7 +434,7 @@
       },
       {
         "name": "LINEN",
-        "description": "LIN mode enable",
+        "description": "LIN mode enable (not available on LPUART)",
         "bit_offset": 14,
         "bit_size": 1
       },
@@ -417,20 +471,20 @@
       },
       {
         "name": "ABREN",
-        "description": "Auto baud rate enable",
+        "description": "Auto baud rate enable (not available on LPUART)",
         "bit_offset": 20,
         "bit_size": 1
       },
       {
         "name": "ABRMOD",
-        "description": "Auto baud rate mode",
+        "description": "Auto baud rate mode (not available on LPUART)",
         "bit_offset": 21,
         "bit_size": 2,
         "enum": "ABRMOD"
       },
       {
         "name": "RTOEN",
-        "description": "Receiver timeout enable",
+        "description": "Receiver timeout enable (not available on LPUART)",
         "bit_offset": 23,
         "bit_size": 1
       },
@@ -453,13 +507,13 @@
       },
       {
         "name": "IREN",
-        "description": "IrDA mode enable",
+        "description": "IrDA mode enable (not available on LPUART)",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "IRLP",
-        "description": "IrDA low-power",
+        "description": "IrDA low-power (not available on LPUART)",
         "bit_offset": 2,
         "bit_size": 1,
         "enum": "IRLP"
@@ -472,13 +526,13 @@
       },
       {
         "name": "NACK",
-        "description": "Smartcard NACK enable",
+        "description": "Smartcard NACK enable (not available on LPUART)",
         "bit_offset": 4,
         "bit_size": 1
       },
       {
         "name": "SCEN",
-        "description": "Smartcard mode enable",
+        "description": "Smartcard mode enable (not available on LPUART)",
         "bit_offset": 5,
         "bit_size": 1
       },
@@ -514,7 +568,7 @@
       },
       {
         "name": "ONEBIT",
-        "description": "One sample bit method enable",
+        "description": "One sample bit method enable (not available on LPUART)",
         "bit_offset": 11,
         "bit_size": 1
       },
@@ -545,20 +599,20 @@
       },
       {
         "name": "SCARCNT",
-        "description": "Smartcard auto-retry count",
+        "description": "Smartcard auto-retry count (not available on LPUART)",
         "bit_offset": 17,
         "bit_size": 3
       },
       {
         "name": "WUS",
-        "description": "Wakeup from Stop mode interrupt flag selection",
+        "description": "Wakeup from Stop mode interrupt flag selection (not available on STM32U3, U5, WBA)",
         "bit_offset": 20,
         "bit_size": 2,
         "enum": "WUS"
       },
       {
         "name": "WUFIE",
-        "description": "Wakeup from Stop mode interrupt enable",
+        "description": "Wakeup from Stop mode interrupt enable (not available on STM32U3, U5, WBA)",
         "bit_offset": 22,
         "bit_size": 1
       },
@@ -569,10 +623,17 @@
         "bit_size": 1
       },
       {
+        "name": "TCBGTIE",
+        "description": "Transmission complete before guard time interrupt enable (not available on all chips/instances; not available on LPUART)",
+        "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
         "name": "RXFTCFG",
         "description": "Receive FIFO threshold configuration",
         "bit_offset": 25,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "RXFTCFG"
       },
       {
         "name": "RXFTIE",
@@ -584,7 +645,8 @@
         "name": "TXFTCFG",
         "description": "TXFIFO threshold configuration",
         "bit_offset": 29,
-        "bit_size": 3
+        "bit_size": 3,
+        "enum": "TXFTCFG"
       }
     ]
   },
@@ -650,14 +712,26 @@
         "bit_size": 1
       },
       {
+        "name": "TXFE",
+        "description": "TXFIFO empty clear flag",
+        "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
         "name": "TC",
         "description": "Transmission complete clear flag",
         "bit_offset": 6,
         "bit_size": 1
       },
       {
+        "name": "TCBGT",
+        "description": "Transmission complete before guard time clear flag (not available on all chips/instances; not available on LPUART)",
+        "bit_offset": 7,
+        "bit_size": 1
+      },
+      {
         "name": "LBD",
-        "description": "LIN break detection clear flag",
+        "description": "LIN break detection clear flag (not available on LPUART)",
         "bit_offset": 8,
         "bit_size": 1
       },
@@ -669,14 +743,20 @@
       },
       {
         "name": "RTOF",
-        "description": "Receiver timeout clear flag",
+        "description": "Receiver timeout clear flag (not available on LPUART)",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "EOBF",
-        "description": "End of block clear flag",
+        "description": "End of block clear flag (not available on LPUART)",
         "bit_offset": 12,
+        "bit_size": 1
+      },
+      {
+        "name": "UDR",
+        "description": "SPI slave underrun clear flag (not available on all chips/instances; not available on LPUART)",
+        "bit_offset": 13,
         "bit_size": 1
       },
       {
@@ -687,7 +767,7 @@
       },
       {
         "name": "WUF",
-        "description": "Wakeup from Stop mode clear flag",
+        "description": "Wakeup from Stop mode clear flag (not available on STM32U3, U5, WBA)",
         "bit_offset": 20,
         "bit_size": 1
       }
@@ -728,7 +808,7 @@
       },
       {
         "name": "RXNE",
-        "description": "Read data register not empty",
+        "description": "Read data register not empty (RXFNE, RXFIFO not empty, in FIFO mode)",
         "bit_offset": 5,
         "bit_size": 1
       },
@@ -740,13 +820,13 @@
       },
       {
         "name": "TXE",
-        "description": "Transmit data register empty",
+        "description": "Transmit data register empty (TXFNF, TXFIFO not full, in FIFO mode)",
         "bit_offset": 7,
         "bit_size": 1
       },
       {
         "name": "LBD",
-        "description": "LIN break detection flag",
+        "description": "LIN break detection flag (not available on LPUART)",
         "bit_offset": 8,
         "bit_size": 1
       },
@@ -764,25 +844,31 @@
       },
       {
         "name": "RTOF",
-        "description": "Receiver timeout",
+        "description": "Receiver timeout (not available on LPUART)",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "EOBF",
-        "description": "End of block flag",
+        "description": "End of block flag (not available on LPUART)",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
+        "name": "UDR",
+        "description": "SPI slave underrun error flag (not available on all chips/instances; not available on LPUART)",
+        "bit_offset": 13,
+        "bit_size": 1
+      },
+      {
         "name": "ABRE",
-        "description": "Auto baud rate error",
+        "description": "Auto baud rate error (not available on LPUART)",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "ABRF",
-        "description": "Auto baud rate flag",
+        "description": "Auto baud rate flag (not available on LPUART)",
         "bit_offset": 15,
         "bit_size": 1
       },
@@ -813,7 +899,7 @@
       },
       {
         "name": "WUF",
-        "description": "Wakeup from Stop mode flag",
+        "description": "Wakeup from Stop mode flag (not available on STM32U3, U5, WBA)",
         "bit_offset": 20,
         "bit_size": 1
       },
@@ -839,6 +925,12 @@
         "name": "RXFF",
         "description": "RXFIFO Full",
         "bit_offset": 24,
+        "bit_size": 1
+      },
+      {
+        "name": "TCBGT",
+        "description": "Transmission complete before guard time flag (not available on all chips/instances; not available on LPUART)",
+        "bit_offset": 25,
         "bit_size": 1
       },
       {
@@ -872,7 +964,7 @@
     "fields": [
       {
         "name": "ABRRQ",
-        "description": "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame.",
+        "description": "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame. (not available on LPUART)",
         "bit_offset": 0,
         "bit_size": 1
       },
@@ -1054,7 +1146,7 @@
     "variants": [
       {
         "name": "M0",
-        "description": "Use M0 to set the data bits",
+        "description": "Use M0 to set the data bits (M[1:0] = 0b00 8 data bits, 0b01 9 data bits)",
         "value": 0
       },
       {
@@ -1189,6 +1281,41 @@
       }
     ]
   },
+  "enum/RXFTCFG": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "Depth1_8",
+        "description": "Receive FIFO reaches 1/8 of its depth",
+        "value": 0
+      },
+      {
+        "name": "Depth1_4",
+        "description": "Receive FIFO reaches 1/4 of its depth",
+        "value": 1
+      },
+      {
+        "name": "Depth1_2",
+        "description": "Receive FIFO reaches 1/2 of its depth",
+        "value": 2
+      },
+      {
+        "name": "Depth3_4",
+        "description": "Receive FIFO reaches 3/4 of its depth",
+        "value": 3
+      },
+      {
+        "name": "Depth7_8",
+        "description": "Receive FIFO reaches 7/8 of its depth",
+        "value": 4
+      },
+      {
+        "name": "Full",
+        "description": "Receive FIFO becomes full",
+        "value": 5
+      }
+    ]
+  },
   "enum/STOP": {
     "bit_size": 2,
     "variants": [
@@ -1199,7 +1326,7 @@
       },
       {
         "name": "Stop0_5",
-        "description": "0.5 stop bits",
+        "description": "0.5 stop bits (reserved on LPUART)",
         "value": 1
       },
       {
@@ -1211,6 +1338,56 @@
         "name": "Stop1_5",
         "description": "1.5 stop bits",
         "value": 3
+      }
+    ]
+  },
+  "enum/TRIGPOL": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "RisingEdge",
+        "description": "Trigger active on rising edge",
+        "value": 0
+      },
+      {
+        "name": "FallingEdge",
+        "description": "Trigger active on falling edge",
+        "value": 1
+      }
+    ]
+  },
+  "enum/TXFTCFG": {
+    "bit_size": 3,
+    "variants": [
+      {
+        "name": "Depth1_8",
+        "description": "TXFIFO reaches 1/8 of its depth",
+        "value": 0
+      },
+      {
+        "name": "Depth1_4",
+        "description": "TXFIFO reaches 1/4 of its depth",
+        "value": 1
+      },
+      {
+        "name": "Depth1_2",
+        "description": "TXFIFO reaches 1/2 of its depth",
+        "value": 2
+      },
+      {
+        "name": "Depth3_4",
+        "description": "TXFIFO reaches 3/4 of its depth",
+        "value": 3
+      },
+      {
+        "name": "Depth7_8",
+        "description": "TXFIFO reaches 7/8 of its depth",
+        "value": 4
+      },
+      {
+        "name": "Empty",
+        "description": "TXFIFO becomes empty",
+        "value": 5
       }
     ]
   },
@@ -1239,7 +1416,7 @@
       },
       {
         "name": "Start",
-        "description": "WuF active on Start bit detection",
+        "description": "WUF active on Start bit detection",
         "value": 2
       },
       {

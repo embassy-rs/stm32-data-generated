@@ -486,7 +486,7 @@
           "address": 1090519040,
           "registers": {
             "kind": "i2c",
-            "version": "v1",
+            "version": "v2",
             "block": "I2C"
           },
           "rcc": {
@@ -562,6 +562,18 @@
             "kind": "iwdg",
             "version": "v2",
             "block": "IWDG"
+          },
+          "rcc": {
+            "bus_clock": "PCLK0",
+            "kernel_clock": "PCLK0",
+            "enable": {
+              "register": "APB0ENR",
+              "field": "WDGEN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "WDGRST"
+            }
           }
         },
         {
@@ -661,7 +673,7 @@
           "address": 1211105280,
           "registers": {
             "kind": "pka",
-            "version": "v1c",
+            "version": "wb09",
             "block": "PKA"
           },
           "rcc": {
@@ -688,7 +700,7 @@
           "address": 1213202432,
           "registers": {
             "kind": "pwr",
-            "version": "wb0",
+            "version": "wb09",
             "block": "PWR"
           },
           "pins": [
@@ -915,7 +927,7 @@
           "address": 1214251008,
           "registers": {
             "kind": "rng",
-            "version": "v1",
+            "version": "wb0",
             "block": "RNG"
           },
           "rcc": {
@@ -1010,7 +1022,7 @@
           "address": 1090547712,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -1325,7 +1337,7 @@
           "registers": {
             "kind": "timer",
             "version": "v3",
-            "block": "TIM_GP32"
+            "block": "TIM_GP16"
           },
           "rcc": {
             "bus_clock": "PCLK0",
@@ -1333,6 +1345,10 @@
             "enable": {
               "register": "APB0ENR",
               "field": "TIM2EN"
+            },
+            "reset": {
+              "register": "APB0RSTR",
+              "field": "TIM2RST"
             }
           },
           "pins": [

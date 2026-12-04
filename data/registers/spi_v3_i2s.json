@@ -305,7 +305,7 @@
       },
       {
         "name": "I2SE",
-        "description": "I2S Enabled",
+        "description": "I2S Enable",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -317,7 +317,7 @@
       },
       {
         "name": "ASTRTEN",
-        "description": "Asynchronous start enable",
+        "description": "Asynchronous start enable (not available on STM32F0/F3)",
         "bit_offset": 12,
         "bit_size": 1
       }
@@ -412,7 +412,7 @@
       },
       {
         "name": "FRE",
-        "description": "frame format error",
+        "description": "Frame format error",
         "bit_offset": 8,
         "bit_size": 1
       },

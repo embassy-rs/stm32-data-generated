@@ -26,7 +26,7 @@ impl Syscfg {
     }
     #[doc = "SBS temporal isolation status register"]
     #[inline(always)]
-    pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::RW> {
+    pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "SBS next HDPL control register"]
@@ -81,7 +81,7 @@ impl Syscfg {
     }
     #[doc = "SBS compensation cell for I/Os value register"]
     #[inline(always)]
-    pub const fn ccvalr(self) -> crate::common::Reg<regs::Ccvalr, crate::common::RW> {
+    pub const fn ccvalr(self) -> crate::common::Reg<regs::Ccvalr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0114usize) as _) }
     }
     #[doc = "SBS compensation cell for I/Os software code register"]
@@ -104,7 +104,7 @@ impl Syscfg {
     pub const fn cslckr(self) -> crate::common::Reg<regs::Cslckr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0148usize) as _) }
     }
-    #[doc = "SBS flift ECC NMI mask register"]
+    #[doc = "SBS flash ECC NMI mask register"]
     #[inline(always)]
     pub const fn eccnmir(self) -> crate::common::Reg<regs::Eccnmir, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x014cusize) as _) }
@@ -116,53 +116,77 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cccsr(pub u32);
     impl Cccsr {
-        #[doc = "enable compensation cell for VDDIO power rail This bit enables the I/O compensation cell."]
+        #[doc = "Enable compensation cell for VDD power rail."]
         #[must_use]
         #[inline(always)]
-        pub const fn en(&self, n: usize) -> bool {
-            assert!(n < 2usize);
-            let offs = 0usize + n * 2usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn en1(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "enable compensation cell for VDDIO power rail This bit enables the I/O compensation cell."]
+        #[doc = "Enable compensation cell for VDD power rail."]
         #[inline(always)]
-        pub const fn set_en(&mut self, n: usize, val: bool) {
-            assert!(n < 2usize);
-            let offs = 0usize + n * 2usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_en1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "code selection for VDDIO power rail (reset value set to 1) This bit selects the code to be applied for the I/O compensation cell."]
+        #[doc = "Code selection for VDD power rail (reset value set to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs(&self, n: usize) -> super::vals::Cs {
-            assert!(n < 2usize);
-            let offs = 1usize + n * 2usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn cs1(&self) -> super::vals::Cs {
+            let val = (self.0 >> 1usize) & 0x01;
             super::vals::Cs::from_bits(val as u8)
         }
-        #[doc = "code selection for VDDIO power rail (reset value set to 1) This bit selects the code to be applied for the I/O compensation cell."]
+        #[doc = "Code selection for VDD power rail (reset value set to 1)."]
         #[inline(always)]
-        pub const fn set_cs(&mut self, n: usize, val: super::vals::Cs) {
-            assert!(n < 2usize);
-            let offs = 1usize + n * 2usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        pub const fn set_cs1(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
-        #[doc = "VDDIO compensation cell ready flag This bit provides the status of the compensation cell."]
+        #[doc = "Enable compensation cell for VDDIO2 power rail."]
         #[must_use]
         #[inline(always)]
-        pub const fn rdy(&self, n: usize) -> bool {
-            assert!(n < 2usize);
-            let offs = 8usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn en2(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "VDDIO compensation cell ready flag This bit provides the status of the compensation cell."]
+        #[doc = "Enable compensation cell for VDDIO2 power rail."]
         #[inline(always)]
-        pub const fn set_rdy(&mut self, n: usize, val: bool) {
-            assert!(n < 2usize);
-            let offs = 8usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_en2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "Code selection for VDDIO2 power rail (reset value set to 1)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cs2(&self) -> super::vals::Cs {
+            let val = (self.0 >> 3usize) & 0x01;
+            super::vals::Cs::from_bits(val as u8)
+        }
+        #[doc = "Code selection for VDDIO2 power rail (reset value set to 1)."]
+        #[inline(always)]
+        pub const fn set_cs2(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        }
+        #[doc = "VDD compensation cell ready flag."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rdy1(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDD compensation cell ready flag."]
+        #[inline(always)]
+        pub const fn set_rdy1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "VDDIO2 compensation cell ready flag."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rdy2(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDDIO2 compensation cell ready flag."]
+        #[inline(always)]
+        pub const fn set_rdy2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
     }
     impl Default for Cccsr {
@@ -175,12 +199,12 @@ pub mod regs {
     impl core::fmt::Debug for Cccsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cccsr")
-                .field("en[0]", &self.en(0usize))
-                .field("en[1]", &self.en(1usize))
-                .field("cs[0]", &self.cs(0usize))
-                .field("cs[1]", &self.cs(1usize))
-                .field("rdy[0]", &self.rdy(0usize))
-                .field("rdy[1]", &self.rdy(1usize))
+                .field("en1", &self.en1())
+                .field("cs1", &self.cs1())
+                .field("en2", &self.en2())
+                .field("cs2", &self.cs2())
+                .field("rdy1", &self.rdy1())
+                .field("rdy2", &self.rdy2())
                 .finish()
         }
     }
@@ -189,13 +213,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cccsr {{ en[0]: {=bool:?}, en[1]: {=bool:?}, cs[0]: {:?}, cs[1]: {:?}, rdy[0]: {=bool:?}, rdy[1]: {=bool:?} }}",
-                self.en(0usize),
-                self.en(1usize),
-                self.cs(0usize),
-                self.cs(1usize),
-                self.rdy(0usize),
-                self.rdy(1usize)
+                "Cccsr {{ en1: {=bool:?}, cs1: {:?}, en2: {=bool:?}, cs2: {:?}, rdy1: {=bool:?}, rdy2: {=bool:?} }}",
+                self.en1(),
+                self.cs1(),
+                self.en2(),
+                self.cs2(),
+                self.rdy1(),
+                self.rdy2()
             )
         }
     }
@@ -204,50 +228,50 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccswcr(pub u32);
     impl Ccswcr {
-        #[doc = "NMOS compensation code for VDD power rails This bitfield is written by software to define an I/O compensation cell code for NMOS transistors of the VDD power rail. This code is applied to the I/O when CS1 is set in SBS_CCSR."]
+        #[doc = "NMOS compensation code for the VDD power rail. Applied to the I/Os when CS1 is set in SBS_CCCSR."]
         #[must_use]
         #[inline(always)]
         pub const fn sw_ansrc1(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation code for VDD power rails This bitfield is written by software to define an I/O compensation cell code for NMOS transistors of the VDD power rail. This code is applied to the I/O when CS1 is set in SBS_CCSR."]
+        #[doc = "NMOS compensation code for the VDD power rail. Applied to the I/Os when CS1 is set in SBS_CCCSR."]
         #[inline(always)]
         pub const fn set_sw_ansrc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
-        #[doc = "PMOS compensation code for the VDD power rails This bitfield is written by software to define an I/O compensation cell code for PMOS transistors of the VDDIO power rail. This code is applied to the I/O when CS1 is set in SBS_CCSR."]
+        #[doc = "PMOS compensation code for the VDD power rail. Applied to the I/Os when CS1 is set in SBS_CCCSR."]
         #[must_use]
         #[inline(always)]
         pub const fn sw_apsrc1(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation code for the VDD power rails This bitfield is written by software to define an I/O compensation cell code for PMOS transistors of the VDDIO power rail. This code is applied to the I/O when CS1 is set in SBS_CCSR."]
+        #[doc = "PMOS compensation code for the VDD power rail. Applied to the I/Os when CS1 is set in SBS_CCCSR."]
         #[inline(always)]
         pub const fn set_sw_apsrc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
-        #[doc = "NMOS compensation code for VDDIO power rails This bitfield is written by software to define an I/O compensation cell code for NMOS transistors of the VDD power rail. This code is applied to the I/O when CS2 is set in SBS_CCSR."]
+        #[doc = "NMOS compensation code for the VDDIO2 power rail. Applied to the I/Os when CS2 is set in SBS_CCCSR."]
         #[must_use]
         #[inline(always)]
         pub const fn sw_ansrc2(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "NMOS compensation code for VDDIO power rails This bitfield is written by software to define an I/O compensation cell code for NMOS transistors of the VDD power rail. This code is applied to the I/O when CS2 is set in SBS_CCSR."]
+        #[doc = "NMOS compensation code for the VDDIO2 power rail. Applied to the I/Os when CS2 is set in SBS_CCCSR."]
         #[inline(always)]
         pub const fn set_sw_ansrc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
         }
-        #[doc = "PMOS compensation code for the VDDIO power rails This bitfield is written by software to define an I/O compensation cell code for PMOS transistors of the VDDIO power rail. This code is applied to the I/O when CS2 is set in SBS_CCSR."]
+        #[doc = "PMOS compensation code for the VDDIO2 power rail. Applied to the I/Os when CS2 is set in SBS_CCCSR."]
         #[must_use]
         #[inline(always)]
         pub const fn sw_apsrc2(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x0f;
             val as u8
         }
-        #[doc = "PMOS compensation code for the VDDIO power rails This bitfield is written by software to define an I/O compensation cell code for PMOS transistors of the VDDIO power rail. This code is applied to the I/O when CS2 is set in SBS_CCSR."]
+        #[doc = "PMOS compensation code for the VDDIO2 power rail. Applied to the I/Os when CS2 is set in SBS_CCCSR."]
         #[inline(always)]
         pub const fn set_sw_apsrc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
@@ -288,50 +312,50 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccvalr(pub u32);
     impl Ccvalr {
-        #[doc = "compensation value for the NMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the NMOS transistor of the VDD power rail, provided by the cell."]
         #[must_use]
         #[inline(always)]
         pub const fn ansrc1(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "compensation value for the NMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the NMOS transistor of the VDD power rail, provided by the cell."]
         #[inline(always)]
         pub const fn set_ansrc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
         }
-        #[doc = "compensation value for the PMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the PMOS transistor of the VDD power rail, provided by the cell."]
         #[must_use]
         #[inline(always)]
         pub const fn apsrc1(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "compensation value for the PMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the PMOS transistor of the VDD power rail, provided by the cell."]
         #[inline(always)]
         pub const fn set_apsrc1(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
         }
-        #[doc = "Compensation value for the NMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the NMOS transistor of the VDDIO2 power rail, provided by the cell."]
         #[must_use]
         #[inline(always)]
         pub const fn ansrc2(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x0f;
             val as u8
         }
-        #[doc = "Compensation value for the NMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the NMOS transistor of the VDDIO2 power rail, provided by the cell."]
         #[inline(always)]
         pub const fn set_ansrc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
         }
-        #[doc = "compensation value for the PMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the PMOS transistor of the VDDIO2 power rail, provided by the cell."]
         #[must_use]
         #[inline(always)]
         pub const fn apsrc2(&self) -> u8 {
             let val = (self.0 >> 12usize) & 0x0f;
             val as u8
         }
-        #[doc = "compensation value for the PMOS transistor This value is provided by the cell and must be interpreted by the processor to compensate the slew rate in the functional range."]
+        #[doc = "Compensation value for the PMOS transistor of the VDDIO2 power rail, provided by the cell."]
         #[inline(always)]
         pub const fn set_apsrc2(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val as u32) & 0x0f) << 12usize);
@@ -699,19 +723,19 @@ pub mod regs {
             defmt::write!(f, "Dbglockr {{ dbgcfg_lock: {:?} }}", self.dbgcfg_lock())
         }
     }
-    #[doc = "SBS flift ECC NMI mask register"]
+    #[doc = "SBS flash ECC NMI mask register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Eccnmir(pub u32);
     impl Eccnmir {
-        #[doc = "NMI behavior setup when a double ECC error occurs on flitf data part"]
+        #[doc = "NMI behavior setup when a double ECC error occurs on flash data part"]
         #[must_use]
         #[inline(always)]
         pub const fn eccnmi_mask_en(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "NMI behavior setup when a double ECC error occurs on flitf data part"]
+        #[doc = "NMI behavior setup when a double ECC error occurs on flash data part"]
         #[inline(always)]
         pub const fn set_eccnmi_mask_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -742,14 +766,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Epochselcr(pub u32);
     impl Epochselcr {
-        #[doc = "select EPOCH value to be sent to the SAES 1x: EPOCH forced to zero (value used to retrieve PUF reference value at boot time)"]
+        #[doc = "Select EPOCH value to be sent to the SAES."]
         #[must_use]
         #[inline(always)]
         pub const fn epoch_sel(&self) -> super::vals::EpochSel {
             let val = (self.0 >> 0usize) & 0x03;
             super::vals::EpochSel::from_bits(val as u8)
         }
-        #[doc = "select EPOCH value to be sent to the SAES 1x: EPOCH forced to zero (value used to retrieve PUF reference value at boot time)"]
+        #[doc = "Select EPOCH value to be sent to the SAES."]
         #[inline(always)]
         pub const fn set_epoch_sel(&mut self, val: super::vals::EpochSel) {
             self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
@@ -888,26 +912,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Mesr(pub u32);
     impl Mesr {
-        #[doc = "erase after reset status This bit shows the status of the protection for SRAM2, BKPRAM, ICACHE, DCACHE, ICACHE and PKA. It is set by hardware and reset by software"]
+        #[doc = "Device memories erase status. Set by hardware when SRAM2, BKPSRAM, ICACHE, DCACHE and PKA RAM erase is completed after power-on reset, tamper detection or product state regression. Cleared by writing 1."]
         #[must_use]
         #[inline(always)]
         pub const fn mclr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "erase after reset status This bit shows the status of the protection for SRAM2, BKPRAM, ICACHE, DCACHE, ICACHE and PKA. It is set by hardware and reset by software"]
+        #[doc = "Device memories erase status. Set by hardware when SRAM2, BKPSRAM, ICACHE, DCACHE and PKA RAM erase is completed after power-on reset, tamper detection or product state regression. Cleared by writing 1."]
         #[inline(always)]
         pub const fn set_mclr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "end-of-erase status for ICACHE and PKA RAM This bit shows the status of the protection for ICACHE and PKA. It is set by hardware and reset by software."]
+        #[doc = "ICACHE and PKA RAM erase status. Set by hardware when ICACHE and PKA RAM erase is completed after tamper detection or product state regression. Cleared by writing 1."]
         #[must_use]
         #[inline(always)]
         pub const fn ipmee(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "end-of-erase status for ICACHE and PKA RAM This bit shows the status of the protection for ICACHE and PKA. It is set by hardware and reset by software."]
+        #[doc = "ICACHE and PKA RAM erase status. Set by hardware when ICACHE and PKA RAM erase is completed after tamper detection or product state regression. Cleared by writing 1."]
         #[inline(always)]
         pub const fn set_ipmee(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
@@ -982,89 +1006,101 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pmcr(pub u32);
     impl Pmcr {
-        #[doc = "booster enable Set this bit to reduce the total harmonic distortion of the analog switch when the processor supply is below 2.7 V. The booster can be activated to guaranty AC performance on analog switch when the supply is below 2.7 V. When the booster is activated, the analog switch performances are the same as with the full voltage range."]
+        #[doc = "Fast-mode Plus driving capability activation on PB6"]
         #[must_use]
         #[inline(always)]
-        pub const fn boosten(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "booster enable Set this bit to reduce the total harmonic distortion of the analog switch when the processor supply is below 2.7 V. The booster can be activated to guaranty AC performance on analog switch when the supply is below 2.7 V. When the booster is activated, the analog switch performances are the same as with the full voltage range."]
-        #[inline(always)]
-        pub const fn set_boosten(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "booster VDD selection Note: Booster must not be used when VDDA < 2.7 V, but VDD > 2.7 V (add current consumption). When both VDD < 2.7 V and VDDA < 2.7 V, booster is needed to get full AC performances from I/O analog switches."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn boostvddsel(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "booster VDD selection Note: Booster must not be used when VDDA < 2.7 V, but VDD > 2.7 V (add current consumption). When both VDD < 2.7 V and VDDA < 2.7 V, booster is needed to get full AC performances from I/O analog switches."]
-        #[inline(always)]
-        pub const fn set_boostvddsel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Fast-mode Plus command on PB(6)"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pb6_fmplus(&self) -> bool {
+        pub const fn pb6_fmp(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(6)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB6"]
         #[inline(always)]
-        pub const fn set_pb6_fmplus(&mut self, val: bool) {
+        pub const fn set_pb6_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Fast-mode Plus command on PB(7)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB7"]
         #[must_use]
         #[inline(always)]
-        pub const fn pb7_fmplus(&self) -> bool {
+        pub const fn pb7_fmp(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(7)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB7"]
         #[inline(always)]
-        pub const fn set_pb7_fmplus(&mut self, val: bool) {
+        pub const fn set_pb7_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Fast-mode Plus command on PB(8)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB8"]
         #[must_use]
         #[inline(always)]
-        pub const fn pb8_fmplus(&self) -> bool {
+        pub const fn pb8_fmp(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(8)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB8"]
         #[inline(always)]
-        pub const fn set_pb8_fmplus(&mut self, val: bool) {
+        pub const fn set_pb8_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Fast-mode Plus command on PB(9)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB9"]
         #[must_use]
         #[inline(always)]
-        pub const fn pb9_fmplus(&self) -> bool {
+        pub const fn pb9_fmp(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(9)"]
+        #[doc = "Fast-mode Plus driving capability activation on PB9"]
         #[inline(always)]
-        pub const fn set_pb9_fmplus(&mut self, val: bool) {
+        pub const fn set_pb9_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "Ethernet PHY interface selection Other: reserved"]
+        #[doc = "Ethernet PHY interface selection. Only on devices with Ethernet. Bit 24 only exists on STM32H543/H553."]
         #[must_use]
         #[inline(always)]
         pub const fn eth_sel_phy(&self) -> super::vals::EthSelPhy {
-            let val = (self.0 >> 21usize) & 0x07;
+            let val = (self.0 >> 21usize) & 0x0f;
             super::vals::EthSelPhy::from_bits(val as u8)
         }
-        #[doc = "Ethernet PHY interface selection Other: reserved"]
+        #[doc = "Ethernet PHY interface selection. Only on devices with Ethernet. Bit 24 only exists on STM32H543/H553."]
         #[inline(always)]
         pub const fn set_eth_sel_phy(&mut self, val: super::vals::EthSelPhy) {
-            self.0 = (self.0 & !(0x07 << 21usize)) | (((val.to_bits() as u32) & 0x07) << 21usize);
+            self.0 = (self.0 & !(0x0f << 21usize)) | (((val.to_bits() as u32) & 0x0f) << 21usize);
+        }
+        #[doc = "ETH external PHY interrupt polarity configuration. Only on STM32H543/H553."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ethintpol(&self) -> super::vals::Ethintpol {
+            let val = (self.0 >> 25usize) & 0x01;
+            super::vals::Ethintpol::from_bits(val as u8)
+        }
+        #[doc = "ETH external PHY interrupt polarity configuration. Only on STM32H543/H553."]
+        #[inline(always)]
+        pub const fn set_ethintpol(&mut self, val: super::vals::Ethintpol) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
+        }
+        #[doc = "ETH power-down acknowledge (read-only). Only on STM32H543/H553."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ethpdack(&self) -> bool {
+            let val = (self.0 >> 26usize) & 0x01;
+            val != 0
+        }
+        #[doc = "ETH power-down acknowledge (read-only). Only on STM32H543/H553."]
+        #[inline(always)]
+        pub const fn set_ethpdack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        }
+        #[doc = "ETH TxLPI status (read-only). Only on STM32H543/H553."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ethtxlpi(&self) -> bool {
+            let val = (self.0 >> 27usize) & 0x01;
+            val != 0
+        }
+        #[doc = "ETH TxLPI status (read-only). Only on STM32H543/H553."]
+        #[inline(always)]
+        pub const fn set_ethtxlpi(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
     }
     impl Default for Pmcr {
@@ -1077,13 +1113,14 @@ pub mod regs {
     impl core::fmt::Debug for Pmcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pmcr")
-                .field("boosten", &self.boosten())
-                .field("boostvddsel", &self.boostvddsel())
-                .field("pb6_fmplus", &self.pb6_fmplus())
-                .field("pb7_fmplus", &self.pb7_fmplus())
-                .field("pb8_fmplus", &self.pb8_fmplus())
-                .field("pb9_fmplus", &self.pb9_fmplus())
+                .field("pb6_fmp", &self.pb6_fmp())
+                .field("pb7_fmp", &self.pb7_fmp())
+                .field("pb8_fmp", &self.pb8_fmp())
+                .field("pb9_fmp", &self.pb9_fmp())
                 .field("eth_sel_phy", &self.eth_sel_phy())
+                .field("ethintpol", &self.ethintpol())
+                .field("ethpdack", &self.ethpdack())
+                .field("ethtxlpi", &self.ethtxlpi())
                 .finish()
         }
     }
@@ -1092,14 +1129,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pmcr {{ boosten: {=bool:?}, boostvddsel: {=bool:?}, pb6_fmplus: {=bool:?}, pb7_fmplus: {=bool:?}, pb8_fmplus: {=bool:?}, pb9_fmplus: {=bool:?}, eth_sel_phy: {:?} }}",
-                self.boosten(),
-                self.boostvddsel(),
-                self.pb6_fmplus(),
-                self.pb7_fmplus(),
-                self.pb8_fmplus(),
-                self.pb9_fmplus(),
-                self.eth_sel_phy()
+                "Pmcr {{ pb6_fmp: {=bool:?}, pb7_fmp: {=bool:?}, pb8_fmp: {=bool:?}, pb9_fmp: {=bool:?}, eth_sel_phy: {:?}, ethintpol: {:?}, ethpdack: {=bool:?}, ethtxlpi: {=bool:?} }}",
+                self.pb6_fmp(),
+                self.pb7_fmp(),
+                self.pb8_fmp(),
+                self.pb9_fmp(),
+                self.eth_sel_phy(),
+                self.ethintpol(),
+                self.ethpdack(),
+                self.ethtxlpi()
             )
         }
     }
@@ -1147,50 +1185,38 @@ pub mod regs {
         #[doc = "SBS clock control, memory-erase status register and compensation cell register security enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn sbssec(&self) -> super::vals::Sec {
+        pub const fn sbssec(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Sec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "SBS clock control, memory-erase status register and compensation cell register security enable"]
         #[inline(always)]
-        pub const fn set_sbssec(&mut self, val: super::vals::Sec) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_sbssec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "ClassB security enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn classbsec(&self) -> super::vals::Sec {
+        pub const fn classbsec(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Sec::from_bits(val as u8)
-        }
-        #[doc = "ClassB security enable"]
-        #[inline(always)]
-        pub const fn set_classbsec(&mut self, val: super::vals::Sec) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "FPU security enable Note: This bit can only be written through privilege transaction."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fpusec(&self) -> super::vals::Sec {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Sec::from_bits(val as u8)
-        }
-        #[doc = "FPU security enable Note: This bit can only be written through privilege transaction."]
-        #[inline(always)]
-        pub const fn set_fpusec(&mut self, val: super::vals::Sec) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "control accessibility of SMPS_DIV_CLOCK _EN in SBS_PMCR"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sdce_sec_en(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "control accessibility of SMPS_DIV_CLOCK _EN in SBS_PMCR"]
+        #[doc = "ClassB security enable"]
         #[inline(always)]
-        pub const fn set_sdce_sec_en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        pub const fn set_classbsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "FPU security enable Note: This bit can only be written through privilege transaction."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fpusec(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FPU security enable Note: This bit can only be written through privilege transaction."]
+        #[inline(always)]
+        pub const fn set_fpusec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
     impl Default for Seccfgr {
@@ -1206,7 +1232,6 @@ pub mod regs {
                 .field("sbssec", &self.sbssec())
                 .field("classbsec", &self.classbsec())
                 .field("fpusec", &self.fpusec())
-                .field("sdce_sec_en", &self.sdce_sec_en())
                 .finish()
         }
     }
@@ -1215,11 +1240,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr {{ sbssec: {:?}, classbsec: {:?}, fpusec: {:?}, sdce_sec_en: {=bool:?} }}",
+                "Seccfgr {{ sbssec: {=bool:?}, classbsec: {=bool:?}, fpusec: {=bool:?} }}",
                 self.sbssec(),
                 self.classbsec(),
-                self.fpusec(),
-                self.sdce_sec_en()
+                self.fpusec()
             )
         }
     }
@@ -1230,9 +1254,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Cs {
-        #[doc = "Code from the cell (available in the SBS_CCVR)"]
+        #[doc = "Code from the cell (available in SBS_CCVALR)"]
         Cell = 0x0,
-        #[doc = "Code from SBS_CCCR"]
+        #[doc = "Code from SBS_CCSWCR"]
         Software = 0x01,
     }
     impl Cs {
@@ -1316,6 +1340,8 @@ pub mod vals {
     impl DbgcfgLock {
         #[doc = "Writes to SBS_DBGCR allowed (default)"]
         pub const Allowed: Self = Self(0xb4);
+        #[doc = "Recommended value to lock the debug configuration (any value other than 0xB4 locks it)"]
+        pub const Locked: Self = Self(0xc3);
     }
     impl DbgcfgLock {
         pub const fn from_bits(val: u8) -> DbgcfgLock {
@@ -1330,6 +1356,7 @@ pub mod vals {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0xb4 => f.write_str("Allowed"),
+                0xc3 => f.write_str("Locked"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -1339,6 +1366,7 @@ pub mod vals {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0xb4 => defmt::write!(f, "Allowed"),
+                0xc3 => defmt::write!(f, "Locked"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -1360,11 +1388,12 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum EpochSel {
+        #[doc = "NS_EPOCH (non-secure) counter input selected"]
+        NsEpoch = 0x0,
         #[doc = "SEC_EPOCH counter input selected"]
-        SecEpoch = 0x0,
-        #[doc = "NS_EPOCH (non-secure) input selected"]
-        NsEpoch = 0x01,
-        _RESERVED_2 = 0x02,
+        SecEpoch = 0x01,
+        #[doc = "EPOCH forced to zero, used to retrieve the PUF reference value at boot (value 3 also forces zero)"]
+        Zero = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl EpochSel {
@@ -1396,8 +1425,7 @@ pub mod vals {
     pub enum EthSelPhy {
         #[doc = "GMII or MII"]
         MiiGmii = 0x0,
-        #[doc = "reserved (RGMII)"]
-        ReservedRgmii = 0x01,
+        _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
         #[doc = "RMII"]
@@ -1405,11 +1433,19 @@ pub mod vals {
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
     }
     impl EthSelPhy {
         #[inline(always)]
         pub const fn from_bits(val: u8) -> EthSelPhy {
-            unsafe { core::mem::transmute(val & 0x07) }
+            unsafe { core::mem::transmute(val & 0x0f) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
@@ -1426,6 +1462,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: EthSelPhy) -> u8 {
             EthSelPhy::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ethintpol {
+        #[doc = "active high."]
+        ActiveHigh = 0x0,
+        #[doc = "active low."]
+        ActiveLow = 0x01,
+    }
+    impl Ethintpol {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ethintpol {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ethintpol {
+        #[inline(always)]
+        fn from(val: u8) -> Ethintpol {
+            Ethintpol::from_bits(val)
+        }
+    }
+    impl From<Ethintpol> for u8 {
+        #[inline(always)]
+        fn from(val: Ethintpol) -> u8 {
+            Ethintpol::to_bits(val)
         }
     }
     #[repr(transparent)]
@@ -1532,38 +1600,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: IncrHdpl) -> u8 {
             IncrHdpl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec {
-        #[doc = "SBS_CFGR2 register accessible through secure or non-secure transaction"]
-        Any = 0x0,
-        #[doc = "SBS_CFGR2 register only accessible through secure transaction"]
-        Secure = 0x01,
-    }
-    impl Sec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec {
-        #[inline(always)]
-        fn from(val: u8) -> Sec {
-            Sec::from_bits(val)
-        }
-    }
-    impl From<Sec> for u8 {
-        #[inline(always)]
-        fn from(val: Sec) -> u8 {
-            Sec::to_bits(val)
         }
     }
 }

@@ -19,7 +19,10 @@ impl Bkp {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Data register"]
+    #[doc = "Backup data register (DR\\[n\\]
+is BKP_DR(n+1)). Only DR\\[0..10\\]
+exist on low/medium-density devices and DR\\[0..20\\]
+on STM32F100 high-density; all 42 on F101/F103 high/XL-density and F105/F107."]
     #[inline(always)]
     pub const fn dr(self, n: usize) -> crate::common::Reg<regs::Dr, crate::common::RW> {
         assert!(n < 42usize);

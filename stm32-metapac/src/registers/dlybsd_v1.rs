@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Dlybsd",
         extends: None,
-        description: Some("DLYBSD address block description."),
+        description: Some("Delay block for SDMMC (DLL)"),
         items: &[
             BlockItem {
                 name: "cfg",
@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Status"),
                 }),
@@ -39,7 +39,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "sdmmc_dll_en",
-                    description: Some("DLL enable."),
+                    description: Some("DLL enable, used when configured in lock mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -47,7 +47,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc_rx_tap_sel",
-                    description: Some("selection of RX delay."),
+                    description: Some(
+                        "Selection of RX delay, in 1/32 of the clock period (values >= 32 select 32 taps).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 6,
                     array: None,
@@ -55,7 +57,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc_dll_byp_en",
-                    description: Some("DLL configuration."),
+                    description: Some("DLL bypass enable (0 = lock mode, 1 = pure delay mode)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -63,7 +65,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc_dll_byp_cmd",
-                    description: Some("Bypass command."),
+                    description: Some(
+                        "Bypass command, number of delay cells activated on the RX path when SDMMC_DLL_BYP_EN = 1 (value 0 is reserved).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 5,
                     array: None,

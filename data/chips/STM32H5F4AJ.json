@@ -3044,6 +3044,11 @@
         {
           "name": "ADF1",
           "address": 1107478528,
+          "registers": {
+            "kind": "adf",
+            "version": "v1",
+            "block": "ADF"
+          },
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": {
@@ -3199,6 +3204,11 @@
         {
           "name": "CCB",
           "address": 1108114432,
+          "registers": {
+            "kind": "ccb",
+            "version": "v1",
+            "block": "CCB"
+          },
           "rcc": {
             "bus_clock": "HCLK2",
             "kernel_clock": "HCLK2",
@@ -3635,7 +3645,7 @@
           "address": 1140998144,
           "registers": {
             "kind": "dbgmcu",
-            "version": "h5_ef",
+            "version": "h5",
             "block": "DBGMCU"
           }
         },
@@ -3671,7 +3681,7 @@
           "address": 1107476480,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -4156,7 +4166,7 @@
           "address": 1073905664,
           "registers": {
             "kind": "eth",
-            "version": "v2",
+            "version": "v2b",
             "block": "ETH"
           },
           "rcc": {
@@ -4467,7 +4477,7 @@
           "address": 1140989952,
           "registers": {
             "kind": "exti",
-            "version": "h5_ef",
+            "version": "h5",
             "block": "EXTI"
           },
           "interrupts": [
@@ -4811,6 +4821,18 @@
             "kind": "flash",
             "version": "v5_h5_ef",
             "block": "FLASH"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "FLASHEN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "FLASHLPEN"
+            }
           },
           "interrupts": [
             {
@@ -5703,7 +5725,7 @@
           "address": 1073872896,
           "registers": {
             "kind": "gpdma",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "GPDMA"
           },
           "rcc": {
@@ -5778,7 +5800,7 @@
           "address": 1073876992,
           "registers": {
             "kind": "gpdma",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "GPDMA"
           },
           "rcc": {
@@ -6194,8 +6216,20 @@
           "address": 1073947648,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
-            "block": "GTZC1_TZSC"
+            "version": "v1",
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "TZSC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1LPENR",
+              "field": "TZSC1LPEN"
+            }
           }
         },
         {
@@ -6203,7 +6237,7 @@
           "address": 1073949696,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "MPCBB"
           }
         },
@@ -6212,7 +6246,7 @@
           "address": 1073950720,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "MPCBB"
           }
         },
@@ -6221,7 +6255,7 @@
           "address": 1073951744,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "MPCBB"
           }
         },
@@ -6230,7 +6264,7 @@
           "address": 1073952768,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "MPCBB"
           }
         },
@@ -6239,7 +6273,7 @@
           "address": 1073953792,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "MPCBB"
           }
         },
@@ -6248,7 +6282,7 @@
           "address": 1073948672,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
+            "version": "v1",
             "block": "TZIC"
           },
           "interrupts": [
@@ -6271,8 +6305,8 @@
           "address": 1073947648,
           "registers": {
             "kind": "gtzc",
-            "version": "v1_h5_ef",
-            "block": "GTZC1_TZSC"
+            "version": "v1",
+            "block": "TZSC"
           }
         },
         {
@@ -6323,7 +6357,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -6415,7 +6449,7 @@
           "address": 1073764352,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -6537,7 +6571,7 @@
           "address": 1140860928,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -6644,7 +6678,7 @@
           "address": 1140861952,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -8502,6 +8536,11 @@
         {
           "name": "MDF1",
           "address": 1073893376,
+          "registers": {
+            "kind": "mdf",
+            "version": "u5",
+            "block": "MDF"
+          },
           "rcc": {
             "bus_clock": "HCLK1",
             "kernel_clock": {
@@ -8869,7 +8908,7 @@
           "address": 1191195648,
           "registers": {
             "kind": "octospim",
-            "version": "v1",
+            "version": "v2",
             "block": "OCTOSPIM"
           },
           "rcc": {
@@ -9545,7 +9584,7 @@
           "address": 1108090880,
           "registers": {
             "kind": "pka",
-            "version": "v1a",
+            "version": "c5",
             "block": "PKA"
           },
           "rcc": {
@@ -9574,6 +9613,11 @@
         {
           "name": "PLAY1",
           "address": 1140883456,
+          "registers": {
+            "kind": "play",
+            "version": "v1",
+            "block": "PLAY"
+          },
           "rcc": {
             "bus_clock": "PCLK3",
             "kernel_clock": {
@@ -10381,7 +10425,7 @@
           "address": 1108084736,
           "registers": {
             "kind": "rng",
-            "version": "v3_h5_ef",
+            "version": "v4",
             "block": "RNG"
           },
           "rcc": {
@@ -10973,7 +11017,7 @@
           "address": 1174437888,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -11164,7 +11208,7 @@
           "address": 1174440960,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -11390,7 +11434,7 @@
           "address": 1073819648,
           "registers": {
             "kind": "spi",
-            "version": "v5_i2s_h5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -11608,7 +11652,7 @@
           "address": 1073756160,
           "registers": {
             "kind": "spi",
-            "version": "v5_i2s_h5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -11896,7 +11940,7 @@
           "address": 1073757184,
           "registers": {
             "kind": "spi",
-            "version": "v5_i2s_h5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -12084,7 +12128,7 @@
           "address": 1073826816,
           "registers": {
             "kind": "spi",
-            "version": "v5_i2s_h5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -12197,7 +12241,7 @@
           "address": 1140858880,
           "registers": {
             "kind": "spi",
-            "version": "v5_i2s_h5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -12315,7 +12359,7 @@
           "address": 1073827840,
           "registers": {
             "kind": "spi",
-            "version": "v5_i2s_h5",
+            "version": "v5_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -12485,7 +12529,7 @@
           "address": 1140882432,
           "registers": {
             "kind": "tamp",
-            "version": "h5_ef",
+            "version": "h5",
             "block": "TAMP"
           },
           "pins": [
@@ -15556,15 +15600,15 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1HENR",
-              "field": "UCPDEN"
+              "field": "UCPD1EN"
             },
             "reset": {
               "register": "APB1HRSTR",
-              "field": "UCPDRST"
+              "field": "UCPD1RST"
             },
             "stop_enable": {
               "register": "APB1HLPENR",
-              "field": "UCPDLPEN"
+              "field": "UCPD1LPEN"
             }
           },
           "pins": [
@@ -16462,15 +16506,15 @@
             },
             "enable": {
               "register": "AHB2ENR",
-              "field": "OTGFSEN"
+              "field": "USB_OTG_FSEN"
             },
             "reset": {
               "register": "AHB2RSTR",
-              "field": "OTGFSRST"
+              "field": "USB_OTG_FSRST"
             },
             "stop_enable": {
               "register": "AHB2LPENR",
-              "field": "OTGFSLPEN"
+              "field": "USB_OTG_FSLPEN"
             },
             "low_power": {
               "modes": {
@@ -16519,6 +16563,22 @@
             "kind": "vrefbuf",
             "version": "v2a2",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK3",
+            "kernel_clock": "PCLK3",
+            "enable": {
+              "register": "APB3ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB3RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB3LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {

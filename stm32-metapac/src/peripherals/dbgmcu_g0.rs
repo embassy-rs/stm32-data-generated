@@ -46,14 +46,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1fzr(pub u32);
     impl Apb1fzr {
-        #[doc = "Debug Timer 2 stopped when Core is halted"]
+        #[doc = "TIM2 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Timer 2 stopped when Core is halted"]
+        #[doc = "TIM2 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -70,14 +70,26 @@ pub mod regs {
         pub const fn set_tim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Debug Timer 6 stopped when Core is halted"]
+        #[doc = "TIM4 counter stopped when core is halted (only on devices with TIM4)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tim4(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "TIM4 counter stopped when core is halted (only on devices with TIM4)"]
+        #[inline(always)]
+        pub const fn set_tim4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "TIM6 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim6(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Timer 6 stopped when Core is halted"]
+        #[doc = "TIM6 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim6(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -94,38 +106,38 @@ pub mod regs {
         pub const fn set_tim7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Debug RTC stopped when Core is halted"]
+        #[doc = "RTC counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug RTC stopped when Core is halted"]
+        #[doc = "RTC counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Debug Window Wachdog stopped when Core is halted"]
+        #[doc = "Window watchdog counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn wwdg(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Window Wachdog stopped when Core is halted"]
+        #[doc = "Window watchdog counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_wwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Debug Independent Wachdog stopped when Core is halted"]
+        #[doc = "Independent watchdog counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Independent Wachdog stopped when Core is halted"]
+        #[doc = "Independent watchdog counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
@@ -142,26 +154,38 @@ pub mod regs {
         pub const fn set_i2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Clocking of LPTIMER2 counter when the core is halted"]
+        #[doc = "I2C2 SMBUS timeout mode stopped when core is halted (only on devices with I2C2)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c2(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C2 SMBUS timeout mode stopped when core is halted (only on devices with I2C2)"]
+        #[inline(always)]
+        pub const fn set_i2c2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+        #[doc = "LPTIM2 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn lptim2(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Clocking of LPTIMER2 counter when the core is halted"]
+        #[doc = "LPTIM2 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_lptim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "Clocking of LPTIMER1 counter when the core is halted"]
+        #[doc = "LPTIM1 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn lptim1(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Clocking of LPTIMER1 counter when the core is halted"]
+        #[doc = "LPTIM1 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_lptim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -179,12 +203,14 @@ pub mod regs {
             f.debug_struct("Apb1fzr")
                 .field("tim2", &self.tim2())
                 .field("tim3", &self.tim3())
+                .field("tim4", &self.tim4())
                 .field("tim6", &self.tim6())
                 .field("tim7", &self.tim7())
                 .field("rtc", &self.rtc())
                 .field("wwdg", &self.wwdg())
                 .field("iwdg", &self.iwdg())
                 .field("i2c1", &self.i2c1())
+                .field("i2c2", &self.i2c2())
                 .field("lptim2", &self.lptim2())
                 .field("lptim1", &self.lptim1())
                 .finish()
@@ -195,15 +221,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1fzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, lptim2: {=bool:?}, lptim1: {=bool:?} }}",
+                "Apb1fzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim4: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, lptim2: {=bool:?}, lptim1: {=bool:?} }}",
                 self.tim2(),
                 self.tim3(),
+                self.tim4(),
                 self.tim6(),
                 self.tim7(),
                 self.rtc(),
                 self.wwdg(),
                 self.iwdg(),
                 self.i2c1(),
+                self.i2c2(),
                 self.lptim2(),
                 self.lptim1()
             )
@@ -214,62 +242,62 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2fzr(pub u32);
     impl Apb2fzr {
-        #[doc = "TIM1"]
+        #[doc = "TIM1 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim1(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM1"]
+        #[doc = "TIM1 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "TIM14"]
+        #[doc = "TIM14 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim14(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM14"]
+        #[doc = "TIM14 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim14(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "TIM15"]
+        #[doc = "TIM15 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim15(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM15"]
+        #[doc = "TIM15 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim15(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "TIM16"]
+        #[doc = "TIM16 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim16(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM16"]
+        #[doc = "TIM16 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim16(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "TIM17"]
+        #[doc = "TIM17 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim17(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM17"]
+        #[doc = "TIM17 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim17(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
@@ -312,26 +340,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Debug Stop Mode"]
+        #[doc = "Debug Stop mode"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_stop(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Stop Mode"]
+        #[doc = "Debug Stop mode"]
         #[inline(always)]
         pub const fn set_dbg_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Debug Standby Mode"]
+        #[doc = "Debug Standby and Shutdown modes"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_standby(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Debug Standby Mode"]
+        #[doc = "Debug Standby and Shutdown modes"]
         #[inline(always)]
         pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -372,13 +400,13 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn dev_id(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
+            let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
         #[doc = "Device Identifier"]
         #[inline(always)]
         pub const fn set_dev_id(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+            self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
         #[doc = "Revision Identifier"]
         #[must_use]

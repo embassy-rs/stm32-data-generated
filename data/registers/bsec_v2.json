@@ -1,6 +1,6 @@
 {
   "block/BSEC": {
-    "description": "Boot and security and OTP control.",
+    "description": "Boot and security control.",
     "items": [
       {
         "name": "FVR",
@@ -20,7 +20,7 @@
           "stride": 4
         },
         "byte_offset": 2048,
-        "fieldset": "LOCKR"
+        "fieldset": "WORDLOCK"
       },
       {
         "name": "SWLOCK",
@@ -30,7 +30,7 @@
           "stride": 4
         },
         "byte_offset": 2112,
-        "fieldset": "LOCKR"
+        "fieldset": "WORDLOCK"
       },
       {
         "name": "SRLOCK",
@@ -40,7 +40,7 @@
           "stride": 4
         },
         "byte_offset": 2176,
-        "fieldset": "LOCKR"
+        "fieldset": "WORDLOCK"
       },
       {
         "name": "OTPVLDR",
@@ -51,7 +51,7 @@
         },
         "byte_offset": 2240,
         "access": "Read",
-        "fieldset": "VLDR"
+        "fieldset": "OTPVLDR"
       },
       {
         "name": "SFSR",
@@ -74,6 +74,7 @@
         "name": "WDR",
         "description": "BSEC OTP write data register.",
         "byte_offset": 3080,
+        "access": "Write",
         "fieldset": "WDR"
       },
       {
@@ -89,17 +90,19 @@
         "name": "LOCKR",
         "description": "BSEC global lock register.",
         "byte_offset": 3600,
-        "fieldset": "GLOCKR"
+        "fieldset": "LOCKR"
       },
       {
         "name": "JTAGINR",
         "description": "BSEC JTAG input register.",
-        "byte_offset": 3604
+        "byte_offset": 3604,
+        "access": "Read"
       },
       {
         "name": "JTAGOUTR",
         "description": "BSEC JTAG output register.",
-        "byte_offset": 3608
+        "byte_offset": 3608,
+        "access": "Write"
       },
       {
         "name": "UNMAPR",
@@ -118,6 +121,7 @@
         "name": "OTPSR",
         "description": "BSEC OTP status register.",
         "byte_offset": 3652,
+        "access": "Read",
         "fieldset": "OTPSR"
       },
       {
@@ -131,10 +135,10 @@
         "access": "Read"
       },
       {
-        "name": "EPOCH_SELR",
-        "description": "BSEC epoch select register.",
+        "name": "EPOCHSELCR",
+        "description": "BSEC epoch selection control register.",
         "byte_offset": 3720,
-        "fieldset": "EPOCH_SELR"
+        "fieldset": "EPOCHSELCR"
       },
       {
         "name": "DBGCR",
@@ -159,13 +163,14 @@
         "name": "HDPLCR",
         "description": "BSEC HDPL control register.",
         "byte_offset": 3736,
+        "access": "Write",
         "fieldset": "HDPLCR"
       },
       {
-        "name": "NEXTLR",
-        "description": "BSEC next HDPL register.",
+        "name": "NEXTHDPLCR",
+        "description": "BSEC next HDPL control register.",
         "byte_offset": 3740,
-        "fieldset": "NEXTLR"
+        "fieldset": "NEXTHDPLCR"
       },
       {
         "name": "WOSCR",
@@ -194,10 +199,11 @@
     "description": "BSEC AP unlock register.",
     "fields": [
       {
-        "name": "AP_UNLOCK",
-        "description": "Access port unlock key.",
+        "name": "UNLOCK",
+        "description": "Unlock debug access port when 0xB4.",
         "bit_offset": 0,
-        "bit_size": 32
+        "bit_size": 8,
+        "enum": "UNLOCK"
       }
     ]
   },
@@ -205,43 +211,34 @@
     "description": "BSEC debug control register.",
     "fields": [
       {
-        "name": "DBGEN",
-        "description": "Debug enable.",
-        "bit_offset": 0,
-        "bit_size": 1
+        "name": "UNLOCK",
+        "description": "Nonsecure debug authorized when 0xB4 and the level in BSEC_HDPLSR is greater than or equal to AUTH_HDPL.",
+        "bit_offset": 8,
+        "bit_size": 8,
+        "enum": "UNLOCK"
       },
       {
-        "name": "NIDEN",
-        "description": "Non-invasive debug enable.",
-        "bit_offset": 1,
-        "bit_size": 1
+        "name": "AUTH_HDPL",
+        "description": "Level at which debug may be opened.",
+        "bit_offset": 16,
+        "bit_size": 8,
+        "enum": "HDPL"
       },
       {
-        "name": "SPIDEN",
-        "description": "Secure privileged invasive debug enable.",
-        "bit_offset": 2,
-        "bit_size": 1
-      },
-      {
-        "name": "SPNIDEN",
-        "description": "Secure privileged non-invasive debug enable.",
-        "bit_offset": 3,
-        "bit_size": 1
-      },
-      {
-        "name": "DBGSWEN",
-        "description": "Debug software enable.",
-        "bit_offset": 4,
-        "bit_size": 1
+        "name": "AUTH_SEC",
+        "description": "Secure debug authorized when 0xB4, UNLOCK is 0xB4 and the level in BSEC_HDPLSR is greater than or equal to AUTH_HDPL.",
+        "bit_offset": 24,
+        "bit_size": 8,
+        "enum": "UNLOCK"
       }
     ]
   },
-  "fieldset/EPOCH_SELR": {
-    "description": "BSEC epoch select register.",
+  "fieldset/EPOCHSELCR": {
+    "description": "BSEC epoch selection control register.",
     "fields": [
       {
         "name": "EPOCH_SEL",
-        "description": "Epoch select.",
+        "description": "Selection of the epoch value sent to SAES. 0 = BSEC_EPOCHR0, 1 = BSEC_EPOCHR1.",
         "bit_offset": 0,
         "bit_size": 1
       }
@@ -258,25 +255,14 @@
       }
     ]
   },
-  "fieldset/GLOCKR": {
-    "description": "BSEC global lock register.",
-    "fields": [
-      {
-        "name": "GLOCK",
-        "description": "Global lock. When set, all writes to BSEC are ignored until next reset.",
-        "bit_offset": 0,
-        "bit_size": 1
-      }
-    ]
-  },
   "fieldset/HDPLCR": {
     "description": "BSEC HDPL control register.",
     "fields": [
       {
         "name": "INCR_HDPL",
-        "description": "Increment HDPL. Write HDPL_INCR_CODE to increment HDPL.",
+        "description": "Increment HDPL. When HDPL is less than 3, writing 0x60B166E7 increments HDPL by one. Other writes are ignored.",
         "bit_offset": 0,
-        "bit_size": 8
+        "bit_size": 32
       }
     ]
   },
@@ -287,7 +273,8 @@
         "name": "HDPL",
         "description": "Current hardware device protection level.",
         "bit_offset": 0,
-        "bit_size": 8
+        "bit_size": 8,
+        "enum": "HDPL"
       }
     ]
   },
@@ -295,23 +282,25 @@
     "description": "BSEC lock register.",
     "fields": [
       {
-        "name": "LOCK",
-        "description": "Lock bits for fuse words 0 to 31 of the corresponding group.",
+        "name": "GWLOCK",
+        "description": "Global write lock. When set, writes to BSEC registers are ignored (fuse programming and fuse reload disabled).",
         "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 32,
-          "stride": 1
-        }
+        "bit_size": 1
+      },
+      {
+        "name": "HKLOCK",
+        "description": "Hardware key lock. When set, the derived hardware unique key (DHUK) in SAES is not usable.",
+        "bit_offset": 2,
+        "bit_size": 1
       }
     ]
   },
-  "fieldset/NEXTLR": {
-    "description": "BSEC next HDPL register.",
+  "fieldset/NEXTHDPLCR": {
+    "description": "BSEC next HDPL control register.",
     "fields": [
       {
-        "name": "NEXTL",
-        "description": "Next HDPL level.",
+        "name": "INCR",
+        "description": "Amount to add to BSEC_HDPLSR to generate the obk_hdpl output to SAES (clamped at 3).",
         "bit_offset": 0,
         "bit_size": 2
       }
@@ -328,7 +317,7 @@
       },
       {
         "name": "PROG",
-        "description": "Fuse word programming.",
+        "description": "Fuse word programming. 0 = read operation, 1 = programming operation.",
         "bit_offset": 13,
         "bit_size": 1
       },
@@ -339,10 +328,10 @@
         "bit_size": 1
       },
       {
-        "name": "BKPSEC",
-        "description": "Backup registers security.",
-        "bit_offset": 16,
-        "bit_size": 1
+        "name": "LASTCID",
+        "description": "Last CID. Always reads 001.",
+        "bit_offset": 19,
+        "bit_size": 3
       }
     ]
   },
@@ -351,42 +340,105 @@
     "fields": [
       {
         "name": "BUSY",
-        "description": "OTP busy flag.",
+        "description": "Busy flag.",
         "bit_offset": 0,
         "bit_size": 1
       },
       {
-        "name": "HIDEUP",
-        "description": "Hide-up status.",
+        "name": "INIT_DONE",
+        "description": "Initialization done. Set when BSEC reset operations are completed.",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
-        "name": "PPLOCK",
-        "description": "Programming permanent lock status.",
+        "name": "HIDEUP",
+        "description": "Hide upper fuse words. Set when fuse words 256 to 383 are hidden.",
         "bit_offset": 2,
         "bit_size": 1
       },
       {
+        "name": "OTPNVIR",
+        "description": "OTP not virgin. Set when fuse word 0 is non-zero after BSEC reset operations.",
+        "bit_offset": 4,
+        "bit_size": 1
+      },
+      {
         "name": "OTPERR",
-        "description": "OTP error.",
-        "bit_offset": 3,
+        "description": "OTP with error. Set when at least one error is detected during BSEC reset operations.",
+        "bit_offset": 5,
         "bit_size": 1
       },
       {
         "name": "OTPSEC",
-        "description": "OTP security.",
-        "bit_offset": 4,
+        "description": "OTP with single error correction during BSEC reset operations.",
+        "bit_offset": 6,
+        "bit_size": 1
+      },
+      {
+        "name": "PROGFAIL",
+        "description": "Programming failed. Set when the last OTP programming by BSEC failed.",
+        "bit_offset": 16,
+        "bit_size": 1
+      },
+      {
+        "name": "DISTURBF",
+        "description": "Disturb flag.",
+        "bit_offset": 17,
+        "bit_size": 1
+      },
+      {
+        "name": "DEDF",
+        "description": "Double error detection flag.",
+        "bit_offset": 18,
+        "bit_size": 1
+      },
+      {
+        "name": "SECF",
+        "description": "Single error correction flag.",
+        "bit_offset": 19,
+        "bit_size": 1
+      },
+      {
+        "name": "PPLF",
+        "description": "Permanent programming lock flag. Set when the most recently read word is permanently locked.",
+        "bit_offset": 20,
+        "bit_size": 1
+      },
+      {
+        "name": "PPLMF",
+        "description": "Permanent programming lock mismatch flag.",
+        "bit_offset": 21,
+        "bit_size": 1
+      },
+      {
+        "name": "AMEF",
+        "description": "Addresses mismatch error flag.",
+        "bit_offset": 22,
         "bit_size": 1
       }
     ]
   },
-  "fieldset/SFSR": {
-    "description": "BSEC shadow fuse status register.",
+  "fieldset/OTPVLDR": {
+    "description": "BSEC OTP valid register.",
     "fields": [
       {
-        "name": "SFSR",
-        "description": "Shadow fuse status bits.",
+        "name": "VLDF",
+        "description": "Valid flag for shadow register i + 32 * x. 0 = an error occurred while the fuse word was last reloaded, 1 = last reload done without error.",
+        "bit_offset": 0,
+        "bit_size": 1,
+        "array": {
+          "len": 32,
+          "stride": 1
+        }
+      }
+    ]
+  },
+  "fieldset/SFSR": {
+    "description": "BSEC shadowed fuses status register.",
+    "fields": [
+      {
+        "name": "SFW",
+        "description": "Shadowed fuse word i + 32 * x. 1 = the fuse word is shadowed in BSEC_FVR.",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -415,7 +467,8 @@
         "name": "NVSTATE",
         "description": "Non-volatile state.",
         "bit_offset": 26,
-        "bit_size": 6
+        "bit_size": 6,
+        "enum": "NVSTATE"
       }
     ]
   },
@@ -424,18 +477,29 @@
     "fields": [
       {
         "name": "UNMAP",
-        "description": "Unmap OTP area.",
+        "description": "Unmap key. If equal to 0xA1C0DE0D the whole ROM is visible, else ROM is partially hidden.",
         "bit_offset": 0,
-        "bit_size": 1
+        "bit_size": 32
       }
     ]
   },
-  "fieldset/VLDR": {
-    "description": "BSEC OTP valid status register.",
+  "fieldset/WDR": {
+    "description": "BSEC write data register.",
     "fields": [
       {
-        "name": "OTPVLD",
-        "description": "OTP valid status bits.",
+        "name": "WRDATA",
+        "description": "OTP write data.",
+        "bit_offset": 0,
+        "bit_size": 32
+      }
+    ]
+  },
+  "fieldset/WORDLOCK": {
+    "description": "BSEC sticky lock register (SPLOCK, SWLOCK, SRLOCK).",
+    "fields": [
+      {
+        "name": "LOCK",
+        "description": "Sticky lock bit for fuse word i + 32 * x (programming lock in SPLOCK, shadow write lock in SWLOCK, reload lock in SRLOCK).",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -445,14 +509,68 @@
       }
     ]
   },
-  "fieldset/WDR": {
-    "description": "BSEC write data register.",
-    "fields": [
+  "enum/HDPL": {
+    "bit_size": 8,
+    "variants": [
       {
-        "name": "WDATA",
-        "description": "Write data value to program in OTP.",
-        "bit_offset": 0,
-        "bit_size": 32
+        "name": "LEVEL0",
+        "description": "Level 0.",
+        "value": 180
+      },
+      {
+        "name": "LEVEL1",
+        "description": "Level 1.",
+        "value": 81
+      },
+      {
+        "name": "LEVEL2",
+        "description": "Level 2.",
+        "value": 138
+      },
+      {
+        "name": "LEVEL3",
+        "description": "Level 3.",
+        "value": 111
+      }
+    ]
+  },
+  "enum/NVSTATE": {
+    "bit_size": 6,
+    "variants": [
+      {
+        "name": "INVALID",
+        "description": "BSEC-invalid state.",
+        "value": 7
+      },
+      {
+        "name": "CLOSED",
+        "description": "BSEC-closed state.",
+        "value": 13
+      },
+      {
+        "name": "OPEN",
+        "description": "BSEC-open state.",
+        "value": 22
+      },
+      {
+        "name": "INVALID_TAMPER",
+        "description": "BSEC-invalid state, with an active confirmed tamper.",
+        "value": 35
+      }
+    ]
+  },
+  "enum/UNLOCK": {
+    "bit_size": 8,
+    "variants": [
+      {
+        "name": "LOCKED",
+        "description": "Not authorized / not unlocked (any value other than 0xB4).",
+        "value": 0
+      },
+      {
+        "name": "UNLOCKED",
+        "description": "Authorized / unlocked.",
+        "value": 180
       }
     ]
   }

@@ -108,6 +108,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "brr",
+                description: Some("GPIO port bit reset register"),
+                array: None,
+                byte_offset: 0x28,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Write,
+                    bit_size: 32,
+                    fieldset: Some("Brr"),
+                }),
+            },
+            BlockItem {
                 name: "ascr",
                 description: Some("GPIO port analog switch control register"),
                 array: None,
@@ -154,6 +165,20 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Brr",
+            extends: None,
+            description: Some("GPIO port bit reset register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "br",
+                description: Some("Port x reset bit y (y= 0..15)"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Bsrr",
             extends: None,
             description: Some("GPIO port bit set/reset register"),
@@ -169,7 +194,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "br",
-                    description: Some("Port x set bit y (y= 0..15)"),
+                    description: Some("Port x reset bit y (y= 0..15)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),

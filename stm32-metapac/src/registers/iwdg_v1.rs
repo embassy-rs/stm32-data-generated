@@ -128,7 +128,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Enable",
-                    description: Some("Enable access to PR, RLR and WINR registers (0x5555)"),
+                    description: Some("Enable access to PR and RLR registers (0x5555)"),
                     value: 21845,
                 },
                 EnumVariant {

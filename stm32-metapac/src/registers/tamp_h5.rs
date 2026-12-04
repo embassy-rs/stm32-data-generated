@@ -67,9 +67,9 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Atseedr"),
                 }),
             },
             BlockItem {
@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Ator"),
                 }),
@@ -96,7 +96,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr",
-                description: Some("TAMP secure mode register."),
+                description: Some(
+                    "TAMP secure configuration register. On STM32H503 (no TrustZone) this is TAMP_CFGR, which only has BKPRW/BKPW (same positions as BKPRWSEC/BKPWSEC).",
+                ),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -133,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -144,18 +146,18 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Misr"),
                 }),
             },
             BlockItem {
                 name: "smisr",
-                description: Some("TAMP secure masked interrupt status register."),
+                description: Some("TAMP secure masked interrupt status register. Not available on STM32H503."),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Smisr"),
                 }),
@@ -166,20 +168,20 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Scr"),
                 }),
             },
             BlockItem {
-                name: "count1r",
+                name: "countr",
                 description: Some("TAMP monotonic counter 1 register."),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Countr"),
                 }),
             },
             BlockItem {
@@ -206,13 +208,13 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "bkpr",
-                description: Some("TAMP backup x register. (x=0-31)"),
+                description: Some("TAMP backup X register."),
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 4 })),
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Bkpr"),
                 }),
             },
         ],
@@ -226,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampam",
-                    description: Some("Tamper x active mode. (x=1-8)"),
+                    description: Some("Tamper X active mode. 0: passive, 1: active."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -235,7 +237,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "atosel",
                     description: Some(
-                        "Active tamper shared output x selection The selected output must be available in the package pinout. (x=1-4)",
+                        "Active tamper shared output X selection (0: TAMP_OUT1 ... 3: TAMP_OUT4). The selected output must be available in the package pinout.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
@@ -245,17 +247,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "atcksel",
                     description: Some(
-                        "Active tamper RTC asynchronous prescaler clock selection These bits selects the RTC asynchronous prescaler stage output.The selected clock is CK_ATPRE. fCK_ATPRE = fRTCCLK / 2ATCKSEL when (PREDIV_A+1) = 128. ... These bits can be written only when all active tampers are disabled. The write protection remains for up to 1.5 ck_atpre cycles after all the active tampers are disable.",
+                        "Active tamper RTC asynchronous prescaler clock selection. The selected clock is CK_ATPRE = RTCCLK / 2^ATCKSEL. In devices with limited active tamper prescaler, values 0x8 to 0xA and 0xC to 0xF are not supported, and 0xB selects RTCCLK/2048 only when (PREDIV_A+1) = 128 and (PREDIV_S+1) is a multiple of 16. These bits can be written only when all active tampers are disabled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 3,
+                    bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Atcksel"),
                 },
                 Field {
                     name: "atper",
                     description: Some(
-                        "Active tamper output change period The tamper output is changed every CK_ATPER = (2ATPER x CK_ATPRE) cycles. Refer to.",
+                        "Active tamper output change period. The tamper output is changed every CK_ATPER = (2^ATPER x CK_ATPRE) cycles.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
@@ -265,7 +267,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "atoshare",
                     description: Some(
-                        "Active tamper output sharing TAMP_IN1 is compared with TAMPOUTSEL1 TAMP_IN2 is compared with TAMPOUTSEL2 TAMP_IN3 is compared with TAMPOUTSEL3 TAMP_IN4 is compared with TAMPOUTSEL4 TAMP_IN5 is compared with TAMPOUTSEL5 TAMP_IN6 is compared with TAMPOUTSEL6 TAMP_IN7 is compared with TAMPOUTSEL7 TAMP_IN8 is compared with TAMPOUTSEL8.",
+                        "Active tamper output sharing. 0: each active tamper input TAMP_INx is compared with its dedicated output TAMP_OUTx. 1: each active tamper input TAMP_INx is compared with TAMPOUTSELx defined by the ATOSELx bits.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -274,7 +276,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "flten",
-                    description: Some("Active tamper filter enable."),
+                    description: Some(
+                        "Active tamper filter enable. When set, a tamper event is detected when 2 comparison mismatches occur out of 4 consecutive samples.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -290,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "atosel",
                 description: Some(
-                    "Active tamper shared output x selection The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSELx[1:0] in the TAMP_ATCR1, and so can also be read or written through TAMP_ATCR1. (x=1-8)",
+                    "Active tamper shared output X selection (0: TAMP_OUT1 ... 7: TAMP_OUT8). The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1[1:0] in ATCR1, and so can also be read or written through ATCR1.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                 bit_size: 3,
@@ -337,6 +341,54 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Atseedr",
+            extends: None,
+            description: Some("TAMP active tamper seed register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "seed",
+                description: Some(
+                    "Pseudo-random generator seed value. This register must be written four times with 32-bit values to provide the 128-bit seed to the PRNG. Writing to this register automatically sends the seed value to the PRNG.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Bkpr",
+            extends: None,
+            description: Some("TAMP backup X register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "bkp",
+                description: Some(
+                    "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Countr",
+            extends: None,
+            description: Some("TAMP monotonic counter 1 register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "count",
+                description: Some(
+                    "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Cr1",
             extends: None,
             description: Some("TAMP control register 1."),
@@ -344,114 +396,18 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampe",
-                    description: Some("Tamper detection on TAMP_INx enable. (x=1-8)"),
+                    description: Some("Tamper detection on TAMP_INx enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "itamp1e",
-                    description: Some("Internal tamper 1 enable."),
+                    name: "itampe",
+                    description: Some("Internal tamper X enable. ITAMP10 and ITAMP14 do not exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp2e",
-                    description: Some("Internal tamper 2 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp3e",
-                    description: Some("Internal tamper 3 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp4e",
-                    description: Some("Internal tamper 4 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp5e",
-                    description: Some("Internal tamper 5 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp6e",
-                    description: Some("Internal tamper 6 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp7e",
-                    description: Some("Internal tamper 7 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp8e",
-                    description: Some("Internal tamper 8 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp9e",
-                    description: Some("Internal tamper 9 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp11e",
-                    description: Some("Internal tamper 11 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp12e",
-                    description: Some("Internal tamper 12 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp13e",
-                    description: Some("Internal tamper 13 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp15e",
-                    description: Some("Internal tamper 15 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -464,7 +420,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tamppom",
-                    description: Some("Tamper x potential mode. (x=1-8)"),
+                    description: Some("Tamper X potential mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
@@ -473,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampmsk",
                     description: Some(
-                        "Tamper x mask. The tamper x interrupt must not be enabled when TAMPxMSK is set. (x=1-3)",
+                        "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -491,7 +447,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bkerase",
                     description: Some(
-                        "Backup registers and device secrets erase Writing ‘1’ to this bit reset the backup registers and device secrets(1). Writing 0 has no effect. This bit is always read as 0.",
+                        "Backup registers and device secrets erase. Writing 1 to this bit resets the backup registers and device secrets. Writing 0 has no effect. This bit is always read as 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -500,13 +456,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tamptrg",
-                    description: Some(
-                        "Active level for tamper x input If TAMPFLT = 00 Tamper x input rising edge triggers a tamper detection event. If TAMPFLT = 00 Tamper x input falling edge triggers a tamper detection event. (x=1-8)",
-                    ),
+                    description: Some("Active level for tamper X input."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
-                    enumm: None,
+                    enumm: Some("Tamptrg"),
                 },
             ],
         },
@@ -515,112 +469,14 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("TAMP control register 3."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "itamp1pom",
-                    description: Some("Internal tamper 1 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp2pom",
-                    description: Some("Internal tamper 2 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp3pom",
-                    description: Some("Internal tamper 3 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp4pom",
-                    description: Some("Internal tamper 4 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp5pom",
-                    description: Some("Internal tamper 5 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp6pom",
-                    description: Some("Internal tamper 6 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp7pom",
-                    description: Some("Internal tamper 7 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp8pom",
-                    description: Some("Internal tamper 8 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp9pom",
-                    description: Some("Internal tamper 9 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp11pom",
-                    description: Some("Internal tamper 11 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp12pom",
-                    description: Some("Internal tamper 12 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp13pom",
-                    description: Some("Internal tamper 13 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp15pom",
-                    description: Some("Internal tamper 15 potential mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "itamppom",
+                description: Some("Internal tamper X potential mode. ITAMP10 and ITAMP14 do not exist."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Fltcr",
@@ -631,37 +487,37 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampfreq",
                     description: Some(
-                        "Tamper sampling frequency Determines the frequency at which each of the TAMP_INx inputs are sampled.",
+                        "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tampfreq"),
                 },
                 Field {
                     name: "tampflt",
                     description: Some(
-                        "TAMP_INx filter count These bits determines the number of consecutive samples at the specified level (TAMP*TRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs.",
+                        "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tampflt"),
                 },
                 Field {
                     name: "tampprch",
                     description: Some(
-                        "TAMP_INx precharge duration These bit determines the duration of time during which the pull-up/is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs.",
+                        "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tampprch"),
                 },
                 Field {
                     name: "tamppudis",
                     description: Some(
-                        "TAMP_INx pull-up disable This bit determines if each of the TAMPx pins are precharged before each sample.",
+                        "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -678,114 +534,18 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampie",
-                    description: Some("Tamper x interrupt enable. (x=1-8)"),
+                    description: Some("Tamper X interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "itamp1ie",
-                    description: Some("Internal tamper 1 interrupt enable."),
+                    name: "itampie",
+                    description: Some("Internal tamper X interrupt enable. ITAMP10 and ITAMP14 do not exist."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp2ie",
-                    description: Some("Internal tamper 2 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp3ie",
-                    description: Some("Internal tamper 3 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp4ie",
-                    description: Some("Internal tamper 4 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp5ie",
-                    description: Some("Internal tamper 5 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp6ie",
-                    description: Some("Internal tamper 6 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp7ie",
-                    description: Some("Internal tamper 7 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp8ie",
-                    description: Some("Internal tamper 8 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp9ie",
-                    description: Some("Internal tamper 9 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp11ie",
-                    description: Some("Internal tamper 11 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp12ie",
-                    description: Some("Internal tamper 12 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp13ie",
-                    description: Some("Internal tamper 13 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp15ie",
-                    description: Some("Internal tamper 15 interrupt enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -799,7 +559,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampmf",
                     description: Some(
-                        "TAMP1 non-secure interrupt masked flag This flag is set by hardware when the tamper 1 non-secure interrupt is raised.",
+                        "TAMPx non-secure interrupt masked flag. This flag is set by hardware when the tamper X non-secure interrupt is raised.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -807,133 +567,13 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "itamp1mf",
+                    name: "itampmf",
                     description: Some(
-                        "Internal tamper 1 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 1 non-secure interrupt is raised.",
+                        "Internal tamper X non-secure interrupt masked flag. This flag is set by hardware when the internal tamper X non-secure interrupt is raised. ITAMP10 and ITAMP14 do not exist.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp2mf",
-                    description: Some(
-                        "Internal tamper 2 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 2 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp3mf",
-                    description: Some(
-                        "Internal tamper 3 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 3 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp4mf",
-                    description: Some(
-                        "Internal tamper 4 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 4 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp5mf",
-                    description: Some(
-                        "Internal tamper 5 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 5 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp6mf",
-                    description: Some(
-                        "Internal tamper 6 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 6 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp7mf",
-                    description: Some(
-                        "Internal tamper 7 tamper non-secure interrupt masked flag This flag is set by hardware when the internal tamper 7 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp8mf",
-                    description: Some(
-                        "Internal tamper 8 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 8 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp9mf",
-                    description: Some(
-                        "internal tamper 9 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 9 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp11mf",
-                    description: Some(
-                        "internal tamper 11 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 11 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp12mf",
-                    description: Some(
-                        "internal tamper 12 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 12 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp13mf",
-                    description: Some(
-                        "internal tamper 13 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 13 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp15mf",
-                    description: Some(
-                        "internal tamper 15 non-secure interrupt masked flag This flag is set by hardware when the internal tamper 15 non-secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -1019,7 +659,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tamppriv",
                     description: Some(
-                        "Tamper privilege protection (excluding backup registers) Note: Refer to for details on the read protection.",
+                        "Tamper privilege protection (excluding monotonic counters and backup registers).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1031,11 +671,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rpcfgr",
             extends: None,
-            description: Some("TAMP erase configuration register."),
+            description: Some("TAMP resources protection configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "rpcfg0",
-                description: Some("Configurable resource 0 protection."),
+                description: Some(
+                    "Configurable resource 0 protection. 0: resource 0 is not included in the device secrets protected by TAMP. 1: resource 0 is included in the device secrets protected by TAMP.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -1051,7 +693,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ctampf",
                     description: Some(
-                        "Clear TAMPx detection flag. Writing 1 in this bit clears the TAMPxF bit in the TAMP_SR register. (x=1-8)",
+                        "Clear TAMPx detection flag. Writing 1 in this bit clears the TAMPxF bit in the SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1059,133 +701,13 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "citamp1f",
+                    name: "citampf",
                     description: Some(
-                        "Clear ITAMP1 detection flag Writing 1 in this bit clears the ITAMP1F bit in the TAMP_SR register.",
+                        "Clear ITAMPx detection flag. Writing 1 in this bit clears the ITAMPxF bit in the SR register. ITAMP10 and ITAMP14 do not exist.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp2f",
-                    description: Some(
-                        "Clear ITAMP2 detection flag Writing 1 in this bit clears the ITAMP2F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp3f",
-                    description: Some(
-                        "Clear ITAMP3 detection flag Writing 1 in this bit clears the ITAMP3F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp4f",
-                    description: Some(
-                        "Clear ITAMP4 detection flag Writing 1 in this bit clears the ITAMP4F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp5f",
-                    description: Some(
-                        "Clear ITAMP5 detection flag Writing 1 in this bit clears the ITAMP5F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp6f",
-                    description: Some(
-                        "Clear ITAMP6 detection flag Writing 1 in this bit clears the ITAMP6F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp7f",
-                    description: Some(
-                        "Clear ITAMP7 detection flag Writing 1 in this bit clears the ITAMP7F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp8f",
-                    description: Some(
-                        "Clear ITAMP8 detection flag Writing 1 in this bit clears the ITAMP8F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp9f",
-                    description: Some(
-                        "Clear ITAMP9 detection flag Writing 1 in this bit clears the ITAMP9F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp11f",
-                    description: Some(
-                        "Clear ITAMP11 detection flag Writing 1 in this bit clears the ITAMP11F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp12f",
-                    description: Some(
-                        "Clear ITAMP12 detection flag Writing 1 in this bit clears the ITAMP12F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp13f",
-                    description: Some(
-                        "Clear ITAMP13 detection flag Writing 1 in this bit clears the ITAMP13F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "citamp15f",
-                    description: Some(
-                        "Clear ITAMP15 detection flag Writing 1 in this bit clears the ITAMP15F bit in the TAMP_SR register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -1193,13 +715,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Seccfgr",
             extends: None,
-            description: Some("TAMP secure mode register."),
+            description: Some("TAMP secure configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "bkprwsec",
                     description: Some(
-                        "Backup registers read/write protection offset Protection zone 1 is defined for backup registers from TAMP_BKP0R to TAMP_BKPxR (x = BKPRWSEC-1, from 0 to 128). if TZEN=1, these backup registers can be read and written only with secure access. If TZEN=0: the protection zone 1 can be read and written with non-secure access. If BKPRWSEC = 0: there is no protection zone 1. If BKPRWPRIV is set, BKPRWSEC[7:0] can be written only in privileged mode.",
+                        "Backup registers read/write protection offset. Protection zone 1 is defined for backup registers from BKP0R to BKPxR (x = BKPRWSEC-1). BKPRWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be read and written only with secure access. If TZEN=0, protection zone 1 can be read and written with non-secure access. If BKPRWSEC = 0, there is no protection zone 1. If BKPRWPRIV is set, BKPRWSEC can be written only in privileged mode. On STM32H503 this register is TAMP_CFGR with BKPRW/BKPW at the same positions.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
@@ -1208,7 +730,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cnt1sec",
-                    description: Some("Monotonic counter 1 secure protection."),
+                    description: Some("Monotonic counter 1 secure protection. Not available on STM32H503."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -1217,7 +739,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bkpwsec",
                     description: Some(
-                        "Backup registers write protection offset Protection zone 2 is defined for backup registers from TAMP_BKPyR (y = BKPRWSEC, from 0 to 128) to TAMP_BKPzR (z = BKPWSEC-1, from 0 to 128, BKPWSEC ≥ BKPRWSEC): if TZEN=1, these backup registers can be written only with secure access. They can be read with secure or non-secure access. Protection zone 3 defined for backup registers from TAMP_BKPtR (t = BKPWSEC, from 0 to 127). They can be read or written with secure or non-secure access. If TZEN=0: the protection zone 2 can be read and written with non-secure access. If BKPWSEC = 0 or if BKPWSEC ≤ BKPRWSEC: there is no protection zone 2. If BKPWPRIV is set, BKPRWSEC[7:0] can be written only in privileged mode.",
+                        "Backup registers write protection offset. Protection zone 2 is defined for backup registers from BKPyR (y = BKPRWSEC) to BKPzR (z = BKPWSEC-1, BKPWSEC >= BKPRWSEC). BKPWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be written only with secure access; they can be read with secure or non-secure access. Protection zone 3 is defined for backup registers from BKPtR (t = BKPWSEC); they can be read or written with secure or non-secure access. If TZEN=0, protection zone 2 can be read and written with non-secure access. If BKPWSEC = 0 or BKPWSEC <= BKPRWSEC, there is no protection zone 2. If BKPWPRIV is set, BKPWSEC can be written only in privileged mode. On STM32H503 this register is TAMP_CFGR with BKPRW/BKPW at the same positions.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
@@ -1227,7 +749,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bhklock",
                     description: Some(
-                        "Boot hardware key lock This bit can be read and can only be written to 1 by software. It is cleared by hardware together with the backup registers following a tamper detection event or when the readout protection (RDP) is disabled.",
+                        "Boot hardware key lock. This bit can be read and can only be written to 1 by software. It is cleared by hardware together with the backup registers following a tamper detection event or when the product state is opened (or the readout protection is disabled). Not available on STM32H503.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -1237,7 +759,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampsec",
                     description: Some(
-                        "Tamper protection (excluding monotonic counters and backup registers) Note: Refer to for details on the read protection.",
+                        "Tamper protection (excluding monotonic counters and backup registers). Not available on STM32H503.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -1255,7 +777,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampmf",
                     description: Some(
-                        "TAMPx secure interrupt masked flag. This flag is set by hardware when the tamper x secure interrupt is raised. (x=1-8)",
+                        "TAMPx secure interrupt masked flag. This flag is set by hardware when the tamper X secure interrupt is raised.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1263,133 +785,13 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "itamp1mf",
+                    name: "itampmf",
                     description: Some(
-                        "Internal tamper 1 secure interrupt masked flag This flag is set by hardware when the internal tamper 1 secure interrupt is raised.",
+                        "Internal tamper X secure interrupt masked flag. This flag is set by hardware when the internal tamper X secure interrupt is raised. ITAMP10 and ITAMP14 do not exist.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp2mf",
-                    description: Some(
-                        "Internal tamper 2 secure interrupt masked flag This flag is set by hardware when the internal tamper 2 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp3mf",
-                    description: Some(
-                        "Internal tamper 3 secure interrupt masked flag This flag is set by hardware when the internal tamper 3 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp4mf",
-                    description: Some(
-                        "Internal tamper 4 secure interrupt masked flag This flag is set by hardware when the internal tamper 4 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp5mf",
-                    description: Some(
-                        "Internal tamper 5 secure interrupt masked flag This flag is set by hardware when the internal tamper 5 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp6mf",
-                    description: Some(
-                        "Internal tamper 6 secure interrupt masked flag This flag is set by hardware when the internal tamper 6 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp7mf",
-                    description: Some(
-                        "Internal tamper 7 secure interrupt masked flag This flag is set by hardware when the internal tamper 7 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp8mf",
-                    description: Some(
-                        "Internal tamper 8 secure interrupt masked flag This flag is set by hardware when the internal tamper 8 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp9mf",
-                    description: Some(
-                        "internal tamper 9 secure interrupt masked flag This flag is set by hardware when the internal tamper 9 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp11mf",
-                    description: Some(
-                        "internal tamper 11 secure interrupt masked flag This flag is set by hardware when the internal tamper 11 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp12mf",
-                    description: Some(
-                        "internal tamper 12 secure interrupt masked flag This flag is set by hardware when the internal tamper 12 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp13mf",
-                    description: Some(
-                        "internal tamper 13 secure interrupt masked flag This flag is set by hardware when the internal tamper 13 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp15mf",
-                    description: Some(
-                        "internal tamper 15 secure interrupt masked flag This flag is set by hardware when the internal tamper 15 secure interrupt is raised.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -1403,7 +805,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampf",
                     description: Some(
-                        "TAMPx detection flag. This flag is set by hardware when a tamper detection event is detected on the TAMPx input. (x=1-8)",
+                        "TAMPx detection flag. This flag is set by hardware when a tamper detection event is detected on the TAMPx input.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1411,137 +813,229 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "itamp1f",
+                    name: "itampf",
                     description: Some(
-                        "Internal tamper 1 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 1.",
+                        "Internal tamper X detection flag. This flag is set by hardware when a tamper detection event is detected on the internal tamper X. ITAMP10 and ITAMP14 do not exist.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp2f",
-                    description: Some(
-                        "Internal tamper 2 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 2.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp3f",
-                    description: Some(
-                        "Internal tamper 3 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 3.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp4f",
-                    description: Some(
-                        "Internal tamper 4 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 4.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp5f",
-                    description: Some(
-                        "Internal tamper 5 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 5.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp6f",
-                    description: Some(
-                        "Internal tamper 6 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 6.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp7f",
-                    description: Some(
-                        "Internal tamper 7 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 7.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp8f",
-                    description: Some(
-                        "Internal tamper 8 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 8.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp9f",
-                    description: Some(
-                        "Internal tamper 9 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 9.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp11f",
-                    description: Some(
-                        "Internal tamper 11 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 11.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp12f",
-                    description: Some(
-                        "Internal tamper 12 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 12.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp13f",
-                    description: Some(
-                        "Internal tamper 13 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 13.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "itamp15f",
-                    description: Some(
-                        "Internal tamper 15 flag This flag is set by hardware when a tamper detection event is detected on the internal tamper 15.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 15, stride: 1 })),
                     enumm: None,
                 },
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Atcksel",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Div1",
+                    description: Some("RTCCLK is selected"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Div1024",
+                    description: Some("RTCCLK/1024 is selected"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Div128",
+                    description: Some("RTCCLK/128 is selected"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("RTCCLK/16 is selected"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div16384",
+                    description: Some("RTCCLK/16384 is selected"),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Div2",
+                    description: Some("RTCCLK/2 is selected"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div2048",
+                    description: Some("RTCCLK/2048 is selected"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Div256",
+                    description: Some("RTCCLK/256 is selected"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Div32",
+                    description: Some("RTCCLK/32 is selected"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div32768",
+                    description: Some("RTCCLK/32768 is selected"),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Div4",
+                    description: Some("RTCCLK/4 is selected"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div4096",
+                    description: Some("RTCCLK/4096 is selected"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Div512",
+                    description: Some("RTCCLK/512 is selected"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Div64",
+                    description: Some("RTCCLK/64 is selected"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("RTCCLK/8 is selected"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Div8192",
+                    description: Some("RTCCLK/8192 is selected"),
+                    value: 13,
+                },
+            ],
+        },
+        Enum {
+            name: "Tampflt",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Filter2",
+                    description: Some("Tamper event is activated after 2 consecutive samples at the active level."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Filter4",
+                    description: Some("Tamper event is activated after 4 consecutive samples at the active level."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Filter8",
+                    description: Some("Tamper event is activated after 8 consecutive samples at the active level."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "NoFilter",
+                    description: Some(
+                        "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input).",
+                    ),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Tampfreq",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Hz1",
+                    description: Some("RTCCLK / 32768 (1 Hz when RTCCLK = 32768 Hz)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Hz128",
+                    description: Some("RTCCLK / 256 (128 Hz when RTCCLK = 32768 Hz)"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Hz16",
+                    description: Some("RTCCLK / 2048 (16 Hz when RTCCLK = 32768 Hz)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Hz2",
+                    description: Some("RTCCLK / 16384 (2 Hz when RTCCLK = 32768 Hz)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Hz32",
+                    description: Some("RTCCLK / 1024 (32 Hz when RTCCLK = 32768 Hz)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Hz4",
+                    description: Some("RTCCLK / 8192 (4 Hz when RTCCLK = 32768 Hz)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Hz64",
+                    description: Some("RTCCLK / 512 (64 Hz when RTCCLK = 32768 Hz)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Hz8",
+                    description: Some("RTCCLK / 4096 (8 Hz when RTCCLK = 32768 Hz)"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Tampprch",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Cycles1",
+                    description: Some("1 RTCCLK cycle"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Cycles2",
+                    description: Some("2 RTCCLK cycles"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Cycles4",
+                    description: Some("4 RTCCLK cycles"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Cycles8",
+                    description: Some("8 RTCCLK cycles"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Tamptrg",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "FilteredHighOrUnfilteredLow",
+                    description: Some(
+                        "If TAMPFLT != 00, tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00, tamper x input falling edge triggers a tamper detection event.",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "FilteredLowOrUnfilteredHigh",
+                    description: Some(
+                        "If TAMPFLT != 00, tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00, tamper x input rising edge triggers a tamper detection event.",
+                    ),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

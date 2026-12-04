@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "rfr",
-                    description: Some("receive FIFO 0 register"),
+                    description: Some("receive FIFO x register"),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "fb",
-                    description: Some("CAN Filter Bank cluster"),
+                    description: Some("CAN Filter Bank cluster (only 14 filter banks on single-CAN devices)"),
                     array: Some(Array::Regular(RegularArray { len: 28, stride: 8 })),
                     byte_offset: 0x240,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Fb" }),
@@ -169,7 +169,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "fr1",
-                    description: Some("Filter bank 0 register 1"),
+                    description: Some("Filter bank x register 1"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -180,7 +180,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "fr2",
-                    description: Some("Filter bank 0 register 2"),
+                    description: Some("Filter bank x register 2"),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -209,7 +209,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "rdtr",
-                    description: Some("mailbox data high register"),
+                    description: Some("receive FIFO mailbox data length control and time stamp register"),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -220,7 +220,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "rdlr",
-                    description: Some("mailbox data high register"),
+                    description: Some("receive FIFO mailbox data low register"),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -310,11 +310,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ts",
-                    description: Some("TS1"),
+                    name: "ts1",
+                    description: Some("Time segment 1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ts2",
+                    description: Some("Time segment 2"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 3,
+                    array: None,
                     enumm: None,
                 },
                 Field {
@@ -346,7 +354,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Esr",
             extends: None,
-            description: Some("interrupt enable register"),
+            description: Some("error status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -406,7 +414,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "fact",
-                description: Some("Filter active"),
+                description: Some("Filter active (only filters 0..13 on single-CAN devices)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 28, stride: 1 })),
@@ -420,7 +428,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "ffa",
-                description: Some("Filter FIFO assignment for filter 0"),
+                description: Some("Filter FIFO assignment for filter x (only filters 0..13 on single-CAN devices)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 28, stride: 1 })),
@@ -434,7 +442,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "fbm",
-                description: Some("Filter mode"),
+                description: Some("Filter mode (only filters 0..13 on single-CAN devices)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 28, stride: 1 })),
@@ -457,7 +465,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "can2sb",
-                    description: Some("CAN2SB"),
+                    description: Some(
+                        "CAN2 start bank (CANSB in newer reference manuals). Only on dual-CAN devices, reserved on single-CAN devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
                     array: None,
@@ -500,7 +510,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "fsc",
-                description: Some("Filter scale configuration"),
+                description: Some("Filter scale configuration (only filters 0..13 on single-CAN devices)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 28, stride: 1 })),
@@ -523,7 +533,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fmpie",
-                    description: Some("FMPIE0"),
+                    description: Some("FIFO x message pending interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 3 })),
@@ -531,7 +541,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ffie",
-                    description: Some("FFIE0"),
+                    description: Some("FIFO x full interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 3 })),
@@ -539,7 +549,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fovie",
-                    description: Some("FOVIE0"),
+                    description: Some("FIFO x overrun interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 3 })),
@@ -778,7 +788,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "data",
-                description: Some("DATA4"),
+                description: Some("Data byte 4+x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
@@ -788,11 +798,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rdlr",
             extends: None,
-            description: Some("mailbox data high register"),
+            description: Some("receive FIFO mailbox data low register"),
             bit_size: 32,
             fields: &[Field {
                 name: "data",
-                description: Some("DATA0"),
+                description: Some("Data byte x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
@@ -802,7 +812,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rdtr",
             extends: None,
-            description: Some("mailbox data high register"),
+            description: Some("receive FIFO mailbox data length control and time stamp register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -918,7 +928,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "data",
-                description: Some("DATA4"),
+                description: Some("Data byte 4+x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
@@ -932,7 +942,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "data",
-                description: Some("DATA0"),
+                description: Some("Data byte x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
@@ -1027,7 +1037,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "rqcp",
-                    description: Some("RQCP0"),
+                    description: Some("Request completed mailbox x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
@@ -1035,7 +1045,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txok",
-                    description: Some("TXOK0"),
+                    description: Some("Transmission OK of mailbox x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
@@ -1043,7 +1053,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "alst",
-                    description: Some("ALST0"),
+                    description: Some("Arbitration lost for mailbox x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
@@ -1051,7 +1061,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "terr",
-                    description: Some("TERR0"),
+                    description: Some("Transmission error of mailbox x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
@@ -1059,7 +1069,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "abrq",
-                    description: Some("ABRQ0"),
+                    description: Some("Abort request for mailbox x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
@@ -1075,7 +1085,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tme",
-                    description: Some("Lowest priority flag for mailbox 0"),
+                    description: Some("Transmit mailbox x empty"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
@@ -1083,7 +1093,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "low",
-                    description: Some("Lowest priority flag for mailbox 0"),
+                    description: Some("Lowest priority flag for mailbox x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
@@ -1137,7 +1147,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Custom",
-                    description: Some("Set by software"),
+                    description: Some("Set by software (value 7 can be written by software to detect LEC updates)"),
                     value: 7,
                 },
                 EnumVariant {

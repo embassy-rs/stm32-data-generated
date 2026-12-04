@@ -89,14 +89,14 @@ pub mod regs {
         pub const fn set_pga_gain(&mut self, val: super::vals::PgaGain) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "Inverting input selection"]
+        #[doc = "Inverting input selection. On STM32U3 only bit 9 exists (bit 8 is reserved): use GPIO or NOT_CONNECTED"]
         #[must_use]
         #[inline(always)]
         pub const fn vm_sel(&self) -> super::vals::VmSel {
             let val = (self.0 >> 8usize) & 0x03;
             super::vals::VmSel::from_bits(val as u8)
         }
-        #[doc = "Inverting input selection"]
+        #[doc = "Inverting input selection. On STM32U3 only bit 9 exists (bit 8 is reserved): use GPIO or NOT_CONNECTED"]
         #[inline(always)]
         pub const fn set_vm_sel(&mut self, val: super::vals::VmSel) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
@@ -161,14 +161,26 @@ pub mod regs {
         pub const fn set_calout(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "Power supply range for stability"]
+        #[doc = "High-speed mode enable (only on STM32U5/U3)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn opahsm(&self) -> bool {
+            let val = (self.0 >> 30usize) & 0x01;
+            val != 0
+        }
+        #[doc = "High-speed mode enable (only on STM32U5/U3)"]
+        #[inline(always)]
+        pub const fn set_opahsm(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+        }
+        #[doc = "Power supply range for stability. Only in OPAMP1_CSR (reserved in OPAMP2), affects all OPAMP instances. On STM32U5/U3 this bit must be set to 1 before enabling the OPAMP"]
         #[must_use]
         #[inline(always)]
         pub const fn opa_range(&self) -> super::vals::OpaRange {
             let val = (self.0 >> 31usize) & 0x01;
             super::vals::OpaRange::from_bits(val as u8)
         }
-        #[doc = "Power supply range for stability"]
+        #[doc = "Power supply range for stability. Only in OPAMP1_CSR (reserved in OPAMP2), affects all OPAMP instances. On STM32U5/U3 this bit must be set to 1 before enabling the OPAMP"]
         #[inline(always)]
         pub const fn set_opa_range(&mut self, val: super::vals::OpaRange) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
@@ -194,6 +206,7 @@ pub mod regs {
                 .field("calsel", &self.calsel())
                 .field("usertrim", &self.usertrim())
                 .field("calout", &self.calout())
+                .field("opahsm", &self.opahsm())
                 .field("opa_range", &self.opa_range())
                 .finish()
         }
@@ -203,7 +216,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr {{ opampen: {=bool:?}, opalpm: {=bool:?}, opamode: {:?}, pga_gain: {:?}, vm_sel: {:?}, vp_sel: {:?}, calon: {=bool:?}, calsel: {:?}, usertrim: {=bool:?}, calout: {=bool:?}, opa_range: {:?} }}",
+                "Csr {{ opampen: {=bool:?}, opalpm: {=bool:?}, opamode: {:?}, pga_gain: {:?}, vm_sel: {:?}, vp_sel: {:?}, calon: {=bool:?}, calsel: {:?}, usertrim: {=bool:?}, calout: {=bool:?}, opahsm: {=bool:?}, opa_range: {:?} }}",
                 self.opampen(),
                 self.opalpm(),
                 self.opamode(),
@@ -214,6 +227,7 @@ pub mod regs {
                 self.calsel(),
                 self.usertrim(),
                 self.calout(),
+                self.opahsm(),
                 self.opa_range()
             )
         }
@@ -369,9 +383,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum OpaRange {
-        #[doc = "Low range (VDDA < 2.4 V)"]
+        #[doc = "Low range (VDDA < 2.4 V). Reserved on STM32U5/U3"]
         Low = 0x0,
-        #[doc = "High range (VDDA > 2.4 V)"]
+        #[doc = "High range (VDDA > 2.4 V). On STM32U5/U3 this value must always be used"]
         High = 0x01,
     }
     impl OpaRange {
@@ -401,12 +415,12 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Opamode {
-        #[doc = "Internal PGA disable"]
+        #[doc = "Internal PGA disabled (standalone mode)"]
         Disable = 0x0,
-        #[doc = "Internal PGA disable (duplicate)"]
+        #[doc = "Internal PGA disabled (standalone mode, same as value 0)"]
         Disable2 = 0x01,
-        #[doc = "Internal PGA enable, gain programmed in PGA_GAIN"]
-        Enable = 0x02,
+        #[doc = "Internal PGA enabled, gain programmed in PGA_GAIN"]
+        Pga = 0x02,
         #[doc = "Internal follower"]
         Follower = 0x03,
     }
@@ -475,9 +489,9 @@ pub mod vals {
     pub enum VmSel {
         #[doc = "GPIO connected to VINM (valid also in PGA mode for filtering)"]
         Gpio = 0x0,
-        #[doc = "Low leakage inputs connected (only available in certain packages)"]
+        #[doc = "Dedicated low-leakage input connected to VINM (valid also in PGA mode for filtering). Package-dependent on STM32L47x/L48x/L49x/L4Ax and (OPAMP2) STM32L4+/L5; available on STM32U5; reserved on STM32L41x-L46x, STM32U0 and STM32U3"]
         LowLeakage = 0x01,
-        #[doc = "VINM not externally connected, valid only in PGA mode"]
+        #[doc = "Inverting input not externally connected, valid only in PGA mode (1x, value 3 is equivalent)"]
         NotConnected = 0x02,
         _RESERVED_3 = 0x03,
     }

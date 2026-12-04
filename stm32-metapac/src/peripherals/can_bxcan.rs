@@ -34,7 +34,7 @@ impl Can {
     pub const fn tsr(self) -> crate::common::Reg<regs::Tsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "receive FIFO 0 register"]
+    #[doc = "receive FIFO x register"]
     #[inline(always)]
     pub const fn rfr(self, n: usize) -> crate::common::Reg<regs::Rfr, crate::common::RW> {
         assert!(n < 2usize);
@@ -92,7 +92,7 @@ impl Can {
     pub const fn fa1r(self) -> crate::common::Reg<regs::Fa1r, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x021cusize) as _) }
     }
-    #[doc = "CAN Filter Bank cluster"]
+    #[doc = "CAN Filter Bank cluster (only 14 filter banks on single-CAN devices)"]
     #[inline(always)]
     pub const fn fb(self, n: usize) -> Fb {
         assert!(n < 28usize);
@@ -115,12 +115,12 @@ impl Fb {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Filter bank 0 register 1"]
+    #[doc = "Filter bank x register 1"]
     #[inline(always)]
     pub const fn fr1(self) -> crate::common::Reg<regs::Fr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Filter bank 0 register 2"]
+    #[doc = "Filter bank x register 2"]
     #[inline(always)]
     pub const fn fr2(self) -> crate::common::Reg<regs::Fr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
@@ -147,12 +147,12 @@ impl Rx {
     pub const fn rir(self) -> crate::common::Reg<regs::Rir, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "mailbox data high register"]
+    #[doc = "receive FIFO mailbox data length control and time stamp register"]
     #[inline(always)]
     pub const fn rdtr(self) -> crate::common::Reg<regs::Rdtr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "mailbox data high register"]
+    #[doc = "receive FIFO mailbox data low register"]
     #[inline(always)]
     pub const fn rdlr(self) -> crate::common::Reg<regs::Rdlr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
@@ -218,21 +218,29 @@ pub mod regs {
         pub const fn set_brp(&mut self, val: u16) {
             self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
         }
-        #[doc = "TS1"]
+        #[doc = "Time segment 1"]
         #[must_use]
         #[inline(always)]
-        pub const fn ts(&self, n: usize) -> u8 {
-            assert!(n < 2usize);
-            let offs = 16usize + n * 4usize;
-            let val = (self.0 >> offs) & 0x0f;
+        pub const fn ts1(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0x0f;
             val as u8
         }
-        #[doc = "TS1"]
+        #[doc = "Time segment 1"]
         #[inline(always)]
-        pub const fn set_ts(&mut self, n: usize, val: u8) {
-            assert!(n < 2usize);
-            let offs = 16usize + n * 4usize;
-            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
+        pub const fn set_ts1(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+        }
+        #[doc = "Time segment 2"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ts2(&self) -> u8 {
+            let val = (self.0 >> 20usize) & 0x07;
+            val as u8
+        }
+        #[doc = "Time segment 2"]
+        #[inline(always)]
+        pub const fn set_ts2(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x07 << 20usize)) | (((val as u32) & 0x07) << 20usize);
         }
         #[doc = "SJW"]
         #[must_use]
@@ -282,8 +290,8 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Btr")
                 .field("brp", &self.brp())
-                .field("ts[0]", &self.ts(0usize))
-                .field("ts[1]", &self.ts(1usize))
+                .field("ts1", &self.ts1())
+                .field("ts2", &self.ts2())
                 .field("sjw", &self.sjw())
                 .field("lbkm", &self.lbkm())
                 .field("silm", &self.silm())
@@ -295,17 +303,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Btr {{ brp: {=u16:?}, ts[0]: {=u8:?}, ts[1]: {=u8:?}, sjw: {=u8:?}, lbkm: {=bool:?}, silm: {:?} }}",
+                "Btr {{ brp: {=u16:?}, ts1: {=u8:?}, ts2: {=u8:?}, sjw: {=u8:?}, lbkm: {=bool:?}, silm: {:?} }}",
                 self.brp(),
-                self.ts(0usize),
-                self.ts(1usize),
+                self.ts1(),
+                self.ts2(),
                 self.sjw(),
                 self.lbkm(),
                 self.silm()
             )
         }
     }
-    #[doc = "interrupt enable register"]
+    #[doc = "error status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Esr(pub u32);
@@ -422,7 +430,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fa1r(pub u32);
     impl Fa1r {
-        #[doc = "Filter active"]
+        #[doc = "Filter active (only filters 0..13 on single-CAN devices)"]
         #[must_use]
         #[inline(always)]
         pub const fn fact(&self, n: usize) -> bool {
@@ -431,7 +439,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Filter active"]
+        #[doc = "Filter active (only filters 0..13 on single-CAN devices)"]
         #[inline(always)]
         pub const fn set_fact(&mut self, n: usize, val: bool) {
             assert!(n < 28usize);
@@ -522,7 +530,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ffa1r(pub u32);
     impl Ffa1r {
-        #[doc = "Filter FIFO assignment for filter 0"]
+        #[doc = "Filter FIFO assignment for filter x (only filters 0..13 on single-CAN devices)"]
         #[must_use]
         #[inline(always)]
         pub const fn ffa(&self, n: usize) -> bool {
@@ -531,7 +539,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Filter FIFO assignment for filter 0"]
+        #[doc = "Filter FIFO assignment for filter x (only filters 0..13 on single-CAN devices)"]
         #[inline(always)]
         pub const fn set_ffa(&mut self, n: usize, val: bool) {
             assert!(n < 28usize);
@@ -622,7 +630,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fm1r(pub u32);
     impl Fm1r {
-        #[doc = "Filter mode"]
+        #[doc = "Filter mode (only filters 0..13 on single-CAN devices)"]
         #[must_use]
         #[inline(always)]
         pub const fn fbm(&self, n: usize) -> bool {
@@ -631,7 +639,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Filter mode"]
+        #[doc = "Filter mode (only filters 0..13 on single-CAN devices)"]
         #[inline(always)]
         pub const fn set_fbm(&mut self, n: usize, val: bool) {
             assert!(n < 28usize);
@@ -734,14 +742,14 @@ pub mod regs {
         pub const fn set_finit(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "CAN2SB"]
+        #[doc = "CAN2 start bank (CANSB in newer reference manuals). Only on dual-CAN devices, reserved on single-CAN devices."]
         #[must_use]
         #[inline(always)]
         pub const fn can2sb(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x3f;
             val as u8
         }
-        #[doc = "CAN2SB"]
+        #[doc = "CAN2 start bank (CANSB in newer reference manuals). Only on dual-CAN devices, reserved on single-CAN devices."]
         #[inline(always)]
         pub const fn set_can2sb(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
@@ -994,7 +1002,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fs1r(pub u32);
     impl Fs1r {
-        #[doc = "Filter scale configuration"]
+        #[doc = "Filter scale configuration (only filters 0..13 on single-CAN devices)"]
         #[must_use]
         #[inline(always)]
         pub const fn fsc(&self, n: usize) -> bool {
@@ -1003,7 +1011,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Filter scale configuration"]
+        #[doc = "Filter scale configuration (only filters 0..13 on single-CAN devices)"]
         #[inline(always)]
         pub const fn set_fsc(&mut self, n: usize, val: bool) {
             assert!(n < 28usize);
@@ -1106,7 +1114,7 @@ pub mod regs {
         pub const fn set_tmeie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "FMPIE0"]
+        #[doc = "FIFO x message pending interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn fmpie(&self, n: usize) -> bool {
@@ -1115,14 +1123,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "FMPIE0"]
+        #[doc = "FIFO x message pending interrupt enable"]
         #[inline(always)]
         pub const fn set_fmpie(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 1usize + n * 3usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "FFIE0"]
+        #[doc = "FIFO x full interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ffie(&self, n: usize) -> bool {
@@ -1131,14 +1139,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "FFIE0"]
+        #[doc = "FIFO x full interrupt enable"]
         #[inline(always)]
         pub const fn set_ffie(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 2usize + n * 3usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "FOVIE0"]
+        #[doc = "FIFO x overrun interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn fovie(&self, n: usize) -> bool {
@@ -1147,7 +1155,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "FOVIE0"]
+        #[doc = "FIFO x overrun interrupt enable"]
         #[inline(always)]
         pub const fn set_fovie(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
@@ -1616,7 +1624,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rdhr(pub u32);
     impl Rdhr {
-        #[doc = "DATA4"]
+        #[doc = "Data byte 4+x"]
         #[must_use]
         #[inline(always)]
         pub const fn data(&self, n: usize) -> u8 {
@@ -1625,7 +1633,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "DATA4"]
+        #[doc = "Data byte 4+x"]
         #[inline(always)]
         pub const fn set_data(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -1663,12 +1671,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "mailbox data high register"]
+    #[doc = "receive FIFO mailbox data low register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rdlr(pub u32);
     impl Rdlr {
-        #[doc = "DATA0"]
+        #[doc = "Data byte x"]
         #[must_use]
         #[inline(always)]
         pub const fn data(&self, n: usize) -> u8 {
@@ -1677,7 +1685,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "DATA0"]
+        #[doc = "Data byte x"]
         #[inline(always)]
         pub const fn set_data(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -1715,7 +1723,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "mailbox data high register"]
+    #[doc = "receive FIFO mailbox data length control and time stamp register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Rdtr(pub u32);
@@ -1958,7 +1966,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Tdhr(pub u32);
     impl Tdhr {
-        #[doc = "DATA4"]
+        #[doc = "Data byte 4+x"]
         #[must_use]
         #[inline(always)]
         pub const fn data(&self, n: usize) -> u8 {
@@ -1967,7 +1975,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "DATA4"]
+        #[doc = "Data byte 4+x"]
         #[inline(always)]
         pub const fn set_data(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -2010,7 +2018,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Tdlr(pub u32);
     impl Tdlr {
-        #[doc = "DATA0"]
+        #[doc = "Data byte x"]
         #[must_use]
         #[inline(always)]
         pub const fn data(&self, n: usize) -> u8 {
@@ -2019,7 +2027,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "DATA0"]
+        #[doc = "Data byte x"]
         #[inline(always)]
         pub const fn set_data(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -2230,7 +2238,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Tsr(pub u32);
     impl Tsr {
-        #[doc = "RQCP0"]
+        #[doc = "Request completed mailbox x"]
         #[must_use]
         #[inline(always)]
         pub const fn rqcp(&self, n: usize) -> bool {
@@ -2239,14 +2247,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "RQCP0"]
+        #[doc = "Request completed mailbox x"]
         #[inline(always)]
         pub const fn set_rqcp(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 0usize + n * 8usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "TXOK0"]
+        #[doc = "Transmission OK of mailbox x"]
         #[must_use]
         #[inline(always)]
         pub const fn txok(&self, n: usize) -> bool {
@@ -2255,14 +2263,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "TXOK0"]
+        #[doc = "Transmission OK of mailbox x"]
         #[inline(always)]
         pub const fn set_txok(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 1usize + n * 8usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ALST0"]
+        #[doc = "Arbitration lost for mailbox x"]
         #[must_use]
         #[inline(always)]
         pub const fn alst(&self, n: usize) -> bool {
@@ -2271,14 +2279,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ALST0"]
+        #[doc = "Arbitration lost for mailbox x"]
         #[inline(always)]
         pub const fn set_alst(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 2usize + n * 8usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "TERR0"]
+        #[doc = "Transmission error of mailbox x"]
         #[must_use]
         #[inline(always)]
         pub const fn terr(&self, n: usize) -> bool {
@@ -2287,14 +2295,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "TERR0"]
+        #[doc = "Transmission error of mailbox x"]
         #[inline(always)]
         pub const fn set_terr(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 3usize + n * 8usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "ABRQ0"]
+        #[doc = "Abort request for mailbox x"]
         #[must_use]
         #[inline(always)]
         pub const fn abrq(&self, n: usize) -> bool {
@@ -2303,7 +2311,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "ABRQ0"]
+        #[doc = "Abort request for mailbox x"]
         #[inline(always)]
         pub const fn set_abrq(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -2322,7 +2330,7 @@ pub mod regs {
         pub const fn set_code(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
         }
-        #[doc = "Lowest priority flag for mailbox 0"]
+        #[doc = "Transmit mailbox x empty"]
         #[must_use]
         #[inline(always)]
         pub const fn tme(&self, n: usize) -> bool {
@@ -2331,14 +2339,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Lowest priority flag for mailbox 0"]
+        #[doc = "Transmit mailbox x empty"]
         #[inline(always)]
         pub const fn set_tme(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 26usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Lowest priority flag for mailbox 0"]
+        #[doc = "Lowest priority flag for mailbox x"]
         #[must_use]
         #[inline(always)]
         pub const fn low(&self, n: usize) -> bool {
@@ -2347,7 +2355,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Lowest priority flag for mailbox 0"]
+        #[doc = "Lowest priority flag for mailbox x"]
         #[inline(always)]
         pub const fn set_low(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
@@ -2474,7 +2482,7 @@ pub mod vals {
         BitDominant = 0x05,
         #[doc = "CRC Error"]
         Crc = 0x06,
-        #[doc = "Set by software"]
+        #[doc = "Set by software (value 7 can be written by software to detect LEC updates)"]
         Custom = 0x07,
     }
     impl Lec {

@@ -34,6 +34,11 @@ impl Rng {
     pub const fn dr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
+    #[doc = "noise source control register"]
+    #[inline(always)]
+    pub const fn nscr(self) -> crate::common::Reg<regs::Nscr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
+    }
     #[doc = "health test control register"]
     #[inline(always)]
     pub const fn htcr(self) -> crate::common::Reg<regs::Htcr, crate::common::RW> {
@@ -106,14 +111,14 @@ pub mod regs {
         pub const fn set_rng_config3(&mut self, val: super::vals::RngConfig3) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
         }
-        #[doc = "Non NIST compliant"]
+        #[doc = "NIST custom"]
         #[must_use]
         #[inline(always)]
         pub const fn nistc(&self) -> super::vals::Nistc {
             let val = (self.0 >> 12usize) & 0x01;
             super::vals::Nistc::from_bits(val as u8)
         }
-        #[doc = "Non NIST compliant"]
+        #[doc = "NIST custom"]
         #[inline(always)]
         pub const fn set_nistc(&mut self, val: super::vals::Nistc) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
@@ -142,17 +147,17 @@ pub mod regs {
         pub const fn set_clkdiv(&mut self, val: super::vals::Clkdiv) {
             self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
         }
-        #[doc = "RNG configuration 1"]
+        #[doc = "RNG configuration 1 (bits 27:26 only on STM32H7RS and STM32N6, reserved on other chips)"]
         #[must_use]
         #[inline(always)]
         pub const fn rng_config1(&self) -> super::vals::RngConfig1 {
-            let val = (self.0 >> 20usize) & 0x3f;
+            let val = (self.0 >> 20usize) & 0xff;
             super::vals::RngConfig1::from_bits(val as u8)
         }
-        #[doc = "RNG configuration 1"]
+        #[doc = "RNG configuration 1 (bits 27:26 only on STM32H7RS and STM32N6, reserved on other chips)"]
         #[inline(always)]
         pub const fn set_rng_config1(&mut self, val: super::vals::RngConfig1) {
-            self.0 = (self.0 & !(0x3f << 20usize)) | (((val.to_bits() as u32) & 0x3f) << 20usize);
+            self.0 = (self.0 & !(0xff << 20usize)) | (((val.to_bits() as u32) & 0xff) << 20usize);
         }
         #[doc = "Conditioning soft reset"]
         #[must_use]
@@ -257,6 +262,64 @@ pub mod regs {
     impl defmt::Format for Htcr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Htcr {{ htcfg: {:?} }}", self.htcfg())
+        }
+    }
+    #[doc = "noise source control register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Nscr(pub u32);
+    impl Nscr {
+        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x (only EN_OSC\\[0..1\\]
+on STM32U0)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn en_osc(&self, n: usize) -> u8 {
+            assert!(n < 6usize);
+            let offs = 0usize + n * 3usize;
+            let val = (self.0 >> offs) & 0x07;
+            val as u8
+        }
+        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x (only EN_OSC\\[0..1\\]
+on STM32U0)"]
+        #[inline(always)]
+        pub const fn set_en_osc(&mut self, n: usize, val: u8) {
+            assert!(n < 6usize);
+            let offs = 0usize + n * 3usize;
+            self.0 = (self.0 & !(0x07 << offs)) | (((val as u32) & 0x07) << offs);
+        }
+    }
+    impl Default for Nscr {
+        #[inline(always)]
+        fn default() -> Nscr {
+            Nscr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Nscr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Nscr")
+                .field("en_osc[0]", &self.en_osc(0usize))
+                .field("en_osc[1]", &self.en_osc(1usize))
+                .field("en_osc[2]", &self.en_osc(2usize))
+                .field("en_osc[3]", &self.en_osc(3usize))
+                .field("en_osc[4]", &self.en_osc(4usize))
+                .field("en_osc[5]", &self.en_osc(5usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Nscr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Nscr {{ en_osc[0]: {=u8:?}, en_osc[1]: {=u8:?}, en_osc[2]: {=u8:?}, en_osc[3]: {=u8:?}, en_osc[4]: {=u8:?}, en_osc[5]: {=u8:?} }}",
+                self.en_osc(0usize),
+                self.en_osc(1usize),
+                self.en_osc(2usize),
+                self.en_osc(3usize),
+                self.en_osc(4usize),
+                self.en_osc(5usize)
+            )
         }
     }
     #[doc = "status register"]
@@ -423,10 +486,8 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Htcfg(u32);
     impl Htcfg {
-        #[doc = "Recommended value for RNG certification (0x0000_AA74)"]
-        pub const Recommended: Self = Self(0xaa74);
-        #[doc = "Magic number to be written before any write (0x1759_0ABC)"]
-        pub const Magic: Self = Self(0x1759_0abc);
+        #[doc = "Recommended value for configuration B (0x0000_AAC7). Configuration C keeps the reset value"]
+        pub const Recommended: Self = Self(0xaac7);
     }
     impl Htcfg {
         pub const fn from_bits(val: u32) -> Htcfg {
@@ -440,8 +501,7 @@ pub mod vals {
     impl core::fmt::Debug for Htcfg {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0xaa74 => f.write_str("Recommended"),
-                0x1759_0abc => f.write_str("Magic"),
+                0xaac7 => f.write_str("Recommended"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -450,8 +510,7 @@ pub mod vals {
     impl defmt::Format for Htcfg {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0xaa74 => defmt::write!(f, "Recommended"),
-                0x1759_0abc => defmt::write!(f, "Magic"),
+                0xaac7 => defmt::write!(f, "Recommended"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -500,86 +559,41 @@ pub mod vals {
             Nistc::to_bits(val)
         }
     }
-    #[repr(u8)]
+    #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum RngConfig1 {
-        _RESERVED_0 = 0x0,
-        _RESERVED_1 = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
-        _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        ConfigA = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
-        ConfigB = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-        _RESERVED_20 = 0x20,
-        _RESERVED_21 = 0x21,
-        _RESERVED_22 = 0x22,
-        _RESERVED_23 = 0x23,
-        _RESERVED_24 = 0x24,
-        _RESERVED_25 = 0x25,
-        _RESERVED_26 = 0x26,
-        _RESERVED_27 = 0x27,
-        _RESERVED_28 = 0x28,
-        _RESERVED_29 = 0x29,
-        _RESERVED_2a = 0x2a,
-        _RESERVED_2b = 0x2b,
-        _RESERVED_2c = 0x2c,
-        _RESERVED_2d = 0x2d,
-        _RESERVED_2e = 0x2e,
-        _RESERVED_2f = 0x2f,
-        _RESERVED_30 = 0x30,
-        _RESERVED_31 = 0x31,
-        _RESERVED_32 = 0x32,
-        _RESERVED_33 = 0x33,
-        _RESERVED_34 = 0x34,
-        _RESERVED_35 = 0x35,
-        _RESERVED_36 = 0x36,
-        _RESERVED_37 = 0x37,
-        _RESERVED_38 = 0x38,
-        _RESERVED_39 = 0x39,
-        _RESERVED_3a = 0x3a,
-        _RESERVED_3b = 0x3b,
-        _RESERVED_3c = 0x3c,
-        _RESERVED_3d = 0x3d,
-        _RESERVED_3e = 0x3e,
-        _RESERVED_3f = 0x3f,
+    pub struct RngConfig1(u8);
+    impl RngConfig1 {
+        #[doc = "Recommended value for configuration C (NISTC = 0, not NIST certifiable)"]
+        pub const ConfigC: Self = Self(0x0f);
+        #[doc = "Recommended value for configuration B (NISTC = 1, not NIST certifiable)"]
+        pub const ConfigB: Self = Self(0x18);
     }
     impl RngConfig1 {
-        #[inline(always)]
         pub const fn from_bits(val: u8) -> RngConfig1 {
-            unsafe { core::mem::transmute(val & 0x3f) }
+            Self(val & 0xff)
         }
-        #[inline(always)]
         pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for RngConfig1 {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0x0f => f.write_str("ConfigC"),
+                0x18 => f.write_str("ConfigB"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for RngConfig1 {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0x0f => defmt::write!(f, "ConfigC"),
+                0x18 => defmt::write!(f, "ConfigB"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
         }
     }
     impl From<u8> for RngConfig1 {
@@ -599,9 +613,10 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig2 {
-        #[doc = "Recommended value for config A and B"]
-        ConfigAB = 0x0,
-        _RESERVED_1 = 0x01,
+        #[doc = "Recommended value for configurations B and C"]
+        ConfigBC = 0x0,
+        #[doc = "Recommended instead of 0 when RNG power consumption is critical"]
+        LowPower = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
         _RESERVED_4 = 0x04,
@@ -636,7 +651,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig3 {
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
+        #[doc = "Recommended value for configuration B (not NIST certifiable)"]
         ConfigB = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
@@ -650,8 +665,8 @@ pub mod vals {
         _RESERVED_a = 0x0a,
         _RESERVED_b = 0x0b,
         _RESERVED_c = 0x0c,
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        ConfigA = 0x0d,
+        #[doc = "Recommended value for configuration C (not NIST certifiable). Ignored by the RNG since configuration C uses NISTC = 0"]
+        ConfigC = 0x0d,
         _RESERVED_e = 0x0e,
         _RESERVED_f = 0x0f,
     }

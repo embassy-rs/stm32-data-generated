@@ -372,22 +372,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "chside",
-                    description: Some("Channel side"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Chside"),
-                },
-                Field {
-                    name: "udr",
-                    description: Some("Underrun flag"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "crcerr",
                     description: Some("CRC error flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
@@ -421,7 +405,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fre",
-                    description: Some("frame format error"),
+                    description: Some("Frame format error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -539,23 +523,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Div8",
                     description: Some("f_PCLK / 8"),
                     value: 2,
-                },
-            ],
-        },
-        Enum {
-            name: "Chside",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Left",
-                    description: Some("Channel left has to be transmitted or has been received"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Right",
-                    description: Some("Channel right has to be transmitted or has been received"),
-                    value: 1,
                 },
             ],
         },

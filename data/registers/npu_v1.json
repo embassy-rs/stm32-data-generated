@@ -26,22 +26,20 @@
         "fieldset": "CLKCTRL_CTRL"
       },
       {
-        "name": "AGATES0",
-        "description": "Group-A infrastructure clock gates (lower 32).",
+        "name": "AGATES",
+        "description": "Group-A infrastructure clock gates (index 0: lower 32, index 1: upper 32).",
+        "array": {
+          "len": 2,
+          "stride": 4
+        },
         "byte_offset": 8,
-        "fieldset": "AGATES"
-      },
-      {
-        "name": "AGATES1",
-        "description": "Group-A infrastructure clock gates (upper 32).",
-        "byte_offset": 12,
-        "fieldset": "AGATES"
+        "fieldset": "GATES"
       },
       {
         "name": "BGATES",
         "description": "Group-B accelerator unit clock gates.",
         "byte_offset": 16,
-        "fieldset": "BGATES"
+        "fieldset": "GATES"
       }
     ]
   },
@@ -130,7 +128,7 @@
     ]
   },
   "block/NPU": {
-    "description": "ST Neural-ART accelerator (ATON) host interface.",
+    "description": "ST Neural-ART accelerator (ATON) host interface. Only the host-control units are modelled. Register offsets inside the units and bit positions are not documented in RM0486 or the SVDs (apparently taken from ST ll_aton ATON.h) and are unverified.",
     "items": [
       {
         "name": "CLKCTRL",
@@ -183,28 +181,6 @@
       }
     ]
   },
-  "fieldset/AGATES": {
-    "description": "Group-A clock gating register.",
-    "fields": [
-      {
-        "name": "GATES",
-        "description": "Clock enable mask.",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
-  "fieldset/BGATES": {
-    "description": "Group-B unit clock gating register.",
-    "fields": [
-      {
-        "name": "GATES",
-        "description": "Unit clock enable mask.",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
   "fieldset/BUSIF_CTRL": {
     "description": "Bus interface control register.",
     "fields": [
@@ -238,7 +214,7 @@
       },
       {
         "name": "CLR",
-        "description": "Clock controller synchronous clear.",
+        "description": "Global NPU synchronous reset (clear).",
         "bit_offset": 1,
         "bit_size": 1
       }
@@ -306,7 +282,7 @@
     "fields": [
       {
         "name": "IRQ",
-        "description": "IRQ flag (write back read value to ack).",
+        "description": "IRQ flags (write back read value to ack). Per RM0486 a dedicated bit of this register also triggers one microinstruction in step-by-step mode (bit position undocumented).",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -318,6 +294,17 @@
       {
         "name": "LABEL",
         "description": "Current blob section label.",
+        "bit_offset": 0,
+        "bit_size": 32
+      }
+    ]
+  },
+  "fieldset/GATES": {
+    "description": "Clock gating register.",
+    "fields": [
+      {
+        "name": "GATES",
+        "description": "Clock enable mask.",
         "bit_offset": 0,
         "bit_size": 32
       }
@@ -351,21 +338,33 @@
     "fields": [
       {
         "name": "STRENG_EVT",
-        "description": "Streaming engine completion events (engines 0..9).",
+        "description": "Streaming engine n completion event.",
         "bit_offset": 0,
-        "bit_size": 10
+        "bit_size": 1,
+        "array": {
+          "len": 10,
+          "stride": 1
+        }
       },
       {
         "name": "STRENG_ERR",
-        "description": "Streaming engine errors (engines 0..9).",
+        "description": "Streaming engine n error.",
         "bit_offset": 10,
-        "bit_size": 10
+        "bit_size": 1,
+        "array": {
+          "len": 10,
+          "stride": 1
+        }
       },
       {
         "name": "BUSIF_ERR",
-        "description": "Bus interface error flags (BUSIF 0..1).",
+        "description": "Bus interface n error.",
         "bit_offset": 25,
-        "bit_size": 2
+        "bit_size": 1,
+        "array": {
+          "len": 2,
+          "stride": 1
+        }
       },
       {
         "name": "ECTRL_EVT",

@@ -24,6 +24,12 @@ impl Desig {
     pub const fn pkgr(self) -> crate::common::Reg<regs::Pkgr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
+    #[doc = "96-bit unique device ID registers 1 to 3"]
+    #[inline(always)]
+    pub const fn uidr(self, n: usize) -> crate::common::Reg<regs::Uidr, crate::common::R> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize + n * 4usize) as _) }
+    }
     #[doc = "temperature calibration 1 register"]
     #[inline(always)]
     pub const fn tscal1r(self) -> crate::common::Reg<regs::Tscal1r, crate::common::R> {
@@ -39,17 +45,22 @@ impl Desig {
     pub const fn flashsizer(self) -> crate::common::Reg<regs::Flashsizer, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02a0usize) as _) }
     }
-    #[doc = "voltage reference buffer calibration register"]
+    #[doc = "internal voltage reference calibration register"]
+    #[inline(always)]
+    pub const fn vrefintcalr(self) -> crate::common::Reg<regs::Vrefintcalr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02a4usize) as _) }
+    }
+    #[doc = "voltage reference buffer calibration register (only on STM32WBA6)"]
     #[inline(always)]
     pub const fn vrefbufcalr(self) -> crate::common::Reg<regs::Vrefbufcalr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02a8usize) as _) }
     }
-    #[doc = "resistor calibration register"]
+    #[doc = "resistor calibration register (not on STM32WBA2)"]
     #[inline(always)]
     pub const fn rcalr(self) -> crate::common::Reg<regs::Rcalr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02f0usize) as _) }
     }
-    #[doc = "radio gain calibration register"]
+    #[doc = "radio gain calibration register (not on STM32WBA2)"]
     #[inline(always)]
     pub const fn rfgaincalr(self) -> crate::common::Reg<regs::Rfgaincalr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x02f4usize) as _) }
@@ -127,29 +138,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pkgr(pub u32);
     impl Pkgr {
-        #[doc = "Package type"]
+        #[doc = "Package type. Codes differ per line. STM32WBA2: 1 UFQFPN32, 2 UFQFPN48, 3 WLCSP37, 5 UFQFPN32 USB, 6 UFQFPN48 USB, 13 WLCSP37 SMPS USB, 14 UFQFPN48 SMPS USB. STM32WBA5: 0 UFQFPN32, 2 UFQFPN48, 9 WLCSP41 SMPS, 10 UFQFPN48 SMPS, 11 UFBGA59 SMPS. STM32WBA6: 3 UFQFPN48 USB, 5 WLCSP88 USB, 7 UFBGA121 USB, 10 UFQFPN48 SMPS, 11 UFQFPN48 SMPS USB, 12 VFQFPN68 SMPS USB, 13 WLCSP88 SMPS USB, 15 UFBGA121 SMPS USB."]
         #[must_use]
         #[inline(always)]
-        pub const fn pkg(&self) -> super::vals::Pkg {
+        pub const fn pkg(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x1f;
-            super::vals::Pkg::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "Package type"]
+        #[doc = "Package type. Codes differ per line. STM32WBA2: 1 UFQFPN32, 2 UFQFPN48, 3 WLCSP37, 5 UFQFPN32 USB, 6 UFQFPN48 USB, 13 WLCSP37 SMPS USB, 14 UFQFPN48 SMPS USB. STM32WBA5: 0 UFQFPN32, 2 UFQFPN48, 9 WLCSP41 SMPS, 10 UFQFPN48 SMPS, 11 UFBGA59 SMPS. STM32WBA6: 3 UFQFPN48 USB, 5 WLCSP88 USB, 7 UFBGA121 USB, 10 UFQFPN48 SMPS, 11 UFQFPN48 SMPS USB, 12 VFQFPN68 SMPS USB, 13 WLCSP88 SMPS USB, 15 UFBGA121 SMPS USB."]
         #[inline(always)]
-        pub const fn set_pkg(&mut self, val: super::vals::Pkg) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
-        }
-        #[doc = "Reserved, must be kept at reset value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn reserved(&self) -> u32 {
-            let val = (self.0 >> 5usize) & 0x07ff_ffff;
-            val as u32
-        }
-        #[doc = "Reserved, must be kept at reset value"]
-        #[inline(always)]
-        pub const fn set_reserved(&mut self, val: u32) {
-            self.0 = (self.0 & !(0x07ff_ffff << 5usize)) | (((val as u32) & 0x07ff_ffff) << 5usize);
+        pub const fn set_pkg(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
         }
     }
     impl Default for Pkgr {
@@ -161,21 +160,13 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Pkgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pkgr")
-                .field("pkg", &self.pkg())
-                .field("reserved", &self.reserved())
-                .finish()
+            f.debug_struct("Pkgr").field("pkg", &self.pkg()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Pkgr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pkgr {{ pkg: {:?}, reserved: {=u32:?} }}",
-                self.pkg(),
-                self.reserved()
-            )
+            defmt::write!(f, "Pkgr {{ pkg: {=u8:?} }}", self.pkg())
         }
     }
     #[doc = "resistor calibration register"]
@@ -457,57 +448,95 @@ pub mod regs {
             defmt::write!(f, "Uid64r2 {{ devid: {:?}, stid: {:?} }}", self.devid(), self.stid())
         }
     }
+    #[doc = "96-bit unique device ID register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Uidr(pub u32);
+    impl Uidr {
+        #[doc = "Unique ID bits. UIDR1: X and Y coordinates on the wafer (BCD). UIDR2: lot and wafer number. UIDR3: LOT_NUM\\[55:24\\]
+(ASCII)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn uid(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Unique ID bits. UIDR1: X and Y coordinates on the wafer (BCD). UIDR2: lot and wafer number. UIDR3: LOT_NUM\\[55:24\\]
+(ASCII)."]
+        #[inline(always)]
+        pub const fn set_uid(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for Uidr {
+        #[inline(always)]
+        fn default() -> Uidr {
+            Uidr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Uidr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Uidr").field("uid", &self.uid()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Uidr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Uidr {{ uid: {=u32:?} }}", self.uid())
+        }
+    }
     #[doc = "voltage reference buffer calibration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Vrefbufcalr(pub u32);
     impl Vrefbufcalr {
-        #[doc = "VREFBUF0 factory voltage reference buffer calibration value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrefbuf0_trim(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "VREFBUF0 factory voltage reference buffer calibration value"]
-        #[inline(always)]
-        pub const fn set_vrefbuf0_trim(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-        #[doc = "VREFBUF1 factory voltage reference buffer calibration value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrefbuf1_trim(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "VREFBUF1 factory voltage reference buffer calibration value"]
-        #[inline(always)]
-        pub const fn set_vrefbuf1_trim(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
-        }
-        #[doc = "VREFBUF2 factory voltage reference buffer calibration value"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrefbuf2_trim(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "VREFBUF2 factory voltage reference buffer calibration value"]
-        #[inline(always)]
-        pub const fn set_vrefbuf2_trim(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
-        }
         #[doc = "VREFBUF3 factory voltage reference buffer calibration value"]
         #[must_use]
         #[inline(always)]
         pub const fn vrefbuf3_trim(&self) -> u8 {
-            let val = (self.0 >> 24usize) & 0x3f;
+            let val = (self.0 >> 0usize) & 0x3f;
             val as u8
         }
         #[doc = "VREFBUF3 factory voltage reference buffer calibration value"]
         #[inline(always)]
         pub const fn set_vrefbuf3_trim(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
+        }
+        #[doc = "VREFBUF2 factory voltage reference buffer calibration value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn vrefbuf2_trim(&self) -> u8 {
+            let val = (self.0 >> 8usize) & 0x3f;
+            val as u8
+        }
+        #[doc = "VREFBUF2 factory voltage reference buffer calibration value"]
+        #[inline(always)]
+        pub const fn set_vrefbuf2_trim(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
+        }
+        #[doc = "VREFBUF1 factory voltage reference buffer calibration value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn vrefbuf1_trim(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0x3f;
+            val as u8
+        }
+        #[doc = "VREFBUF1 factory voltage reference buffer calibration value"]
+        #[inline(always)]
+        pub const fn set_vrefbuf1_trim(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x3f << 16usize)) | (((val as u32) & 0x3f) << 16usize);
+        }
+        #[doc = "VREFBUF0 factory voltage reference buffer calibration value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn vrefbuf0_trim(&self) -> u8 {
+            let val = (self.0 >> 24usize) & 0x3f;
+            val as u8
+        }
+        #[doc = "VREFBUF0 factory voltage reference buffer calibration value"]
+        #[inline(always)]
+        pub const fn set_vrefbuf0_trim(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 24usize)) | (((val as u32) & 0x3f) << 24usize);
         }
     }
@@ -521,10 +550,10 @@ pub mod regs {
     impl core::fmt::Debug for Vrefbufcalr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Vrefbufcalr")
-                .field("vrefbuf0_trim", &self.vrefbuf0_trim())
-                .field("vrefbuf1_trim", &self.vrefbuf1_trim())
-                .field("vrefbuf2_trim", &self.vrefbuf2_trim())
                 .field("vrefbuf3_trim", &self.vrefbuf3_trim())
+                .field("vrefbuf2_trim", &self.vrefbuf2_trim())
+                .field("vrefbuf1_trim", &self.vrefbuf1_trim())
+                .field("vrefbuf0_trim", &self.vrefbuf0_trim())
                 .finish()
         }
     }
@@ -533,12 +562,50 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Vrefbufcalr {{ vrefbuf0_trim: {=u8:?}, vrefbuf1_trim: {=u8:?}, vrefbuf2_trim: {=u8:?}, vrefbuf3_trim: {=u8:?} }}",
-                self.vrefbuf0_trim(),
-                self.vrefbuf1_trim(),
+                "Vrefbufcalr {{ vrefbuf3_trim: {=u8:?}, vrefbuf2_trim: {=u8:?}, vrefbuf1_trim: {=u8:?}, vrefbuf0_trim: {=u8:?} }}",
+                self.vrefbuf3_trim(),
                 self.vrefbuf2_trim(),
-                self.vrefbuf3_trim()
+                self.vrefbuf1_trim(),
+                self.vrefbuf0_trim()
             )
+        }
+    }
+    #[doc = "internal voltage reference calibration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Vrefintcalr(pub u32);
+    impl Vrefintcalr {
+        #[doc = "Factory internal voltage reference calibration value for ADC4"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn vrefint_cal(&self) -> u16 {
+            let val = (self.0 >> 8usize) & 0x0fff;
+            val as u16
+        }
+        #[doc = "Factory internal voltage reference calibration value for ADC4"]
+        #[inline(always)]
+        pub const fn set_vrefint_cal(&mut self, val: u16) {
+            self.0 = (self.0 & !(0x0fff << 8usize)) | (((val as u32) & 0x0fff) << 8usize);
+        }
+    }
+    impl Default for Vrefintcalr {
+        #[inline(always)]
+        fn default() -> Vrefintcalr {
+            Vrefintcalr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Vrefintcalr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Vrefintcalr")
+                .field("vrefint_cal", &self.vrefint_cal())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Vrefintcalr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Vrefintcalr {{ vrefint_cal: {=u16:?} }}", self.vrefint_cal())
         }
     }
 }
@@ -548,6 +615,8 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Devid(u8);
     impl Devid {
+        #[doc = "STM32WBA2xxx"]
+        pub const Stm32wba2: Self = Self(0x20);
         #[doc = "STM32WBA5xxx"]
         pub const Stm32wba5: Self = Self(0x2a);
         #[doc = "STM32WBA6xxx"]
@@ -565,6 +634,7 @@ pub mod vals {
     impl core::fmt::Debug for Devid {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
+                0x20 => f.write_str("Stm32wba2"),
                 0x2a => f.write_str("Stm32wba5"),
                 0x2c => f.write_str("Stm32wba6"),
                 other => core::write!(f, "0x{:02X}", other),
@@ -575,6 +645,7 @@ pub mod vals {
     impl defmt::Format for Devid {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
+                0x20 => defmt::write!(f, "Stm32wba2"),
                 0x2a => defmt::write!(f, "Stm32wba5"),
                 0x2c => defmt::write!(f, "Stm32wba6"),
                 other => defmt::write!(f, "0x{:02X}", other),
@@ -591,75 +662,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Devid) -> u8 {
             Devid::to_bits(val)
-        }
-    }
-    #[doc = "Package encoding for STM32WBA devices"]
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pkg {
-        _RESERVED_0 = 0x0,
-        _RESERVED_1 = 0x01,
-        _RESERVED_2 = 0x02,
-        #[doc = "UFQFPN48 USB"]
-        Ufqfpn48Usb = 0x03,
-        _RESERVED_4 = 0x04,
-        #[doc = "WLSCP88 USB"]
-        Wlscp88Usb = 0x05,
-        _RESERVED_6 = 0x06,
-        #[doc = "UFBGA121 USB"]
-        Ufbga121Usb = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        #[doc = "UFQFPN48 SMPS"]
-        Ufqfpn48Smps = 0x0a,
-        #[doc = "UFQFPN48 SMPS USB"]
-        Ufqfpn48SmpsUsb = 0x0b,
-        #[doc = "VFQFPN68 SMPS USB"]
-        Vfqfpn68SmpsUsb = 0x0c,
-        #[doc = "WLSCP88 SMPS USB"]
-        Wlscp88SmpsUsb = 0x0d,
-        _RESERVED_e = 0x0e,
-        #[doc = "UFBGA121 SMPS USB"]
-        Ufbga121SmpsUsb = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        _RESERVED_1f = 0x1f,
-    }
-    impl Pkg {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pkg {
-            unsafe { core::mem::transmute(val & 0x1f) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pkg {
-        #[inline(always)]
-        fn from(val: u8) -> Pkg {
-            Pkg::from_bits(val)
-        }
-    }
-    impl From<Pkg> for u8 {
-        #[inline(always)]
-        fn from(val: Pkg) -> u8 {
-            Pkg::to_bits(val)
         }
     }
     #[doc = "IEEE company ID assignment"]

@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "chselr",
-                description: Some("Channel selection register (CHSELRMOD = 0: one bit per channel)"),
+                description: Some("Channel selection register: one bit per channel"),
                 array: None,
                 byte_offset: 0x28,
                 inner: BlockItemInner::Register(Register {
@@ -143,7 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbaten",
-                    description: Some("VBAT enable"),
+                    description: Some("VBAT enable (not available on STM32F0x0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -298,11 +298,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Chselr",
             extends: None,
-            description: Some("Channel selection register (CHSELRMOD = 0)"),
+            description: Some("Channel selection register"),
             bit_size: 32,
             fields: &[Field {
                 name: "chsel",
-                description: Some("Channel-x selection"),
+                description: Some("Channel-x selection (channel 18 not available on STM32F0x0)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 19, stride: 1 })),
@@ -547,7 +547,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Asynchronous",
-                    description: Some("Asynchronous clock (adc_ker_ck)"),
+                    description: Some("Asynchronous clock (ADCCLK, HSI14)"),
                     value: 0,
                 },
                 EnumVariant {

@@ -89,7 +89,7 @@ impl Mdf {
         assert!(n < 6usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa4usize + n * 128usize) as _) }
     }
-    #[doc = "This register is used for the adjustment stream delays."]
+    #[doc = "This register is used to control the short-circuit detector x."]
     #[inline(always)]
     pub const fn scdcr(self, n: usize) -> crate::common::Reg<regs::Scdcr, crate::common::RW> {
         assert!(n < 6usize);
@@ -192,134 +192,134 @@ field. - 0: The BSMX is not active, and can be configured if needed - 1: The BSM
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ckgcr(pub u32);
     impl Ckgcr {
-        #[doc = "CKGDEN."]
+        #[doc = "CKGEN dividers enable."]
         #[must_use]
         #[inline(always)]
         pub const fn ckgden(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "CKGDEN."]
+        #[doc = "CKGEN dividers enable."]
         #[inline(always)]
         pub const fn set_ckgden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "CCK0EN."]
+        #[doc = "MDF_CCK0 clock enable."]
         #[must_use]
         #[inline(always)]
         pub const fn cck0en(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "CCK0EN."]
+        #[doc = "MDF_CCK0 clock enable."]
         #[inline(always)]
         pub const fn set_cck0en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "CCK1EN."]
+        #[doc = "MDF_CCK1 clock enable."]
         #[must_use]
         #[inline(always)]
         pub const fn cck1en(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "CCK1EN."]
+        #[doc = "MDF_CCK1 clock enable."]
         #[inline(always)]
         pub const fn set_cck1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "CKGMOD."]
+        #[doc = "Clock generator mode."]
         #[must_use]
         #[inline(always)]
         pub const fn ckgmod(&self) -> super::vals::Ckgmod {
             let val = (self.0 >> 4usize) & 0x01;
             super::vals::Ckgmod::from_bits(val as u8)
         }
-        #[doc = "CKGMOD."]
+        #[doc = "Clock generator mode."]
         #[inline(always)]
         pub const fn set_ckgmod(&mut self, val: super::vals::Ckgmod) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
-        #[doc = "CCK0DIR."]
+        #[doc = "MDF_CCK0 direction."]
         #[must_use]
         #[inline(always)]
         pub const fn cck0dir(&self) -> super::vals::Cckdir {
             let val = (self.0 >> 5usize) & 0x01;
             super::vals::Cckdir::from_bits(val as u8)
         }
-        #[doc = "CCK0DIR."]
+        #[doc = "MDF_CCK0 direction."]
         #[inline(always)]
         pub const fn set_cck0dir(&mut self, val: super::vals::Cckdir) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
         }
-        #[doc = "CCK1DIR."]
+        #[doc = "MDF_CCK1 direction."]
         #[must_use]
         #[inline(always)]
         pub const fn cck1dir(&self) -> super::vals::Cckdir {
             let val = (self.0 >> 6usize) & 0x01;
             super::vals::Cckdir::from_bits(val as u8)
         }
-        #[doc = "CCK1DIR."]
+        #[doc = "MDF_CCK1 direction."]
         #[inline(always)]
         pub const fn set_cck1dir(&mut self, val: super::vals::Cckdir) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
-        #[doc = "TRGSENS."]
+        #[doc = "CKGEN trigger sensitivity selection."]
         #[must_use]
         #[inline(always)]
         pub const fn trgsens(&self) -> super::vals::Trgsens {
             let val = (self.0 >> 8usize) & 0x01;
             super::vals::Trgsens::from_bits(val as u8)
         }
-        #[doc = "TRGSENS."]
+        #[doc = "CKGEN trigger sensitivity selection."]
         #[inline(always)]
         pub const fn set_trgsens(&mut self, val: super::vals::Trgsens) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
         }
-        #[doc = "TRGSRC."]
+        #[doc = "CKGEN trigger signal selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn trgsrc(&self) -> super::vals::Trgsrc {
+        pub const fn trgsrc(&self) -> super::vals::Ckgtrgsrc {
             let val = (self.0 >> 12usize) & 0x0f;
-            super::vals::Trgsrc::from_bits(val as u8)
+            super::vals::Ckgtrgsrc::from_bits(val as u8)
         }
-        #[doc = "TRGSRC."]
+        #[doc = "CKGEN trigger signal selection."]
         #[inline(always)]
-        pub const fn set_trgsrc(&mut self, val: super::vals::Trgsrc) {
+        pub const fn set_trgsrc(&mut self, val: super::vals::Ckgtrgsrc) {
             self.0 = (self.0 & !(0x0f << 12usize)) | (((val.to_bits() as u32) & 0x0f) << 12usize);
         }
-        #[doc = "CCKDIV."]
+        #[doc = "Divider to control the MDF_CCK clock."]
         #[must_use]
         #[inline(always)]
         pub const fn cckdiv(&self) -> super::vals::Cckdiv {
             let val = (self.0 >> 16usize) & 0x0f;
             super::vals::Cckdiv::from_bits(val as u8)
         }
-        #[doc = "CCKDIV."]
+        #[doc = "Divider to control the MDF_CCK clock."]
         #[inline(always)]
         pub const fn set_cckdiv(&mut self, val: super::vals::Cckdiv) {
             self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
         }
-        #[doc = "PROCDIV."]
+        #[doc = "Divider to control the serial interface clock."]
         #[must_use]
         #[inline(always)]
         pub const fn procdiv(&self) -> u8 {
             let val = (self.0 >> 24usize) & 0x7f;
             val as u8
         }
-        #[doc = "PROCDIV."]
+        #[doc = "Divider to control the serial interface clock."]
         #[inline(always)]
         pub const fn set_procdiv(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 24usize)) | (((val as u32) & 0x7f) << 24usize);
         }
-        #[doc = "CKGACTIVE."]
+        #[doc = "Clock generator active flag."]
         #[must_use]
         #[inline(always)]
         pub const fn ckgactive(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "CKGACTIVE."]
+        #[doc = "Clock generator active flag."]
         #[inline(always)]
         pub const fn set_ckgactive(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -882,14 +882,14 @@ of MDF_SNPSxDR register, leaving a data resolution of 16 bits. This field can be
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dfltisr(pub u32);
     impl Dfltisr {
-        #[doc = "FTHF."]
+        #[doc = "RXFIFO threshold flag."]
         #[must_use]
         #[inline(always)]
         pub const fn fthf(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "FTHF."]
+        #[doc = "RXFIFO threshold flag."]
         #[inline(always)]
         pub const fn set_fthf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -1220,26 +1220,26 @@ is still under precessing."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Gcr(pub u32);
     impl Gcr {
-        #[doc = "TRGO."]
+        #[doc = "Trigger output control."]
         #[must_use]
         #[inline(always)]
         pub const fn trgo(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "TRGO."]
+        #[doc = "Trigger output control."]
         #[inline(always)]
         pub const fn set_trgo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "ILVNB."]
+        #[doc = "Interleaved number."]
         #[must_use]
         #[inline(always)]
         pub const fn ilvnb(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "ILVNB."]
+        #[doc = "Interleaved number."]
         #[inline(always)]
         pub const fn set_ilvnb(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
@@ -1316,14 +1316,14 @@ represents the value to be subtracted to the signal before going to the SCALE."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Oldcr(pub u32);
     impl Oldcr {
-        #[doc = "Over-Current Detector Enable Set and cleared by software. - 0: The OLD is disabled (Default value) - 1: The OLD is enabled, including the ACIC filter working in continuous mode."]
+        #[doc = "OLDx enable. Set and cleared by software. - 0: The OLD is disabled (Default value) - 1: The OLD is enabled, including the ACIC filter working in continuous mode."]
         #[must_use]
         #[inline(always)]
         pub const fn olden(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Over-Current Detector Enable Set and cleared by software. - 0: The OLD is disabled (Default value) - 1: The OLD is enabled, including the ACIC filter working in continuous mode."]
+        #[doc = "OLDx enable. Set and cleared by software. - 0: The OLD is disabled (Default value) - 1: The OLD is enabled, including the ACIC filter working in continuous mode."]
         #[inline(always)]
         pub const fn set_olden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -1938,7 +1938,7 @@ pub mod vals {
             Bssel::to_bits(val)
         }
     }
-    #[doc = "CCK1 direction. This bit is set and reset by software. It is used to control the direction of the ADF_CCK1 pin."]
+    #[doc = "CCKx direction. It is used to control the direction of the MDF_CCKx pin."]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -1977,37 +1977,37 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Cckdiv {
-        #[doc = "The ADF_CCK clock is adf_proc_ck."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck."]
         Div1 = 0x0,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 2."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 2."]
         Div2 = 0x01,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 3."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 3."]
         Div3 = 0x02,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 4."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 4."]
         Div4 = 0x03,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 5."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 5."]
         Div5 = 0x04,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 6."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 6."]
         Div6 = 0x05,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 7."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 7."]
         Div7 = 0x06,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 8."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 8."]
         Div8 = 0x07,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 9."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 9."]
         Div9 = 0x08,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 10."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 10."]
         Div10 = 0x09,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 11."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 11."]
         Div11 = 0x0a,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 12."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 12."]
         Div12 = 0x0b,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 13."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 13."]
         Div13 = 0x0c,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 14."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 14."]
         Div14 = 0x0d,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 15."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 15."]
         Div15 = 0x0e,
-        #[doc = "The ADF_CCK clock is adf_proc_ck divided by 16."]
+        #[doc = "The MDF_CCK clock is mdf_proc_ck divided by 16."]
         Div16 = 0x0f,
     }
     impl Cckdiv {
@@ -2106,6 +2106,80 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Ckgmod) -> u8 {
             Ckgmod::to_bits(val)
+        }
+    }
+    #[doc = "CKGEN trigger signal selection."]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ckgtrgsrc {
+        #[doc = "TRGO is selected."]
+        Trgo = 0x0,
+        _RESERVED_1 = 0x01,
+        #[doc = "mdf_trg\\[0\\]
+is selected."]
+        MdfTrg0 = 0x02,
+        #[doc = "mdf_trg\\[1\\]
+is selected."]
+        MdfTrg1 = 0x03,
+        #[doc = "mdf_trg\\[2\\]
+is selected."]
+        MdfTrg2 = 0x04,
+        #[doc = "mdf_trg\\[3\\]
+is selected."]
+        MdfTrg3 = 0x05,
+        #[doc = "mdf_trg\\[4\\]
+is selected."]
+        MdfTrg4 = 0x06,
+        #[doc = "mdf_trg\\[5\\]
+is selected."]
+        MdfTrg5 = 0x07,
+        #[doc = "mdf_trg\\[6\\]
+is selected."]
+        MdfTrg6 = 0x08,
+        #[doc = "mdf_trg\\[7\\]
+is selected."]
+        MdfTrg7 = 0x09,
+        #[doc = "mdf_trg\\[8\\]
+is selected."]
+        MdfTrg8 = 0x0a,
+        #[doc = "mdf_trg\\[9\\]
+is selected."]
+        MdfTrg9 = 0x0b,
+        #[doc = "mdf_trg\\[10\\]
+is selected."]
+        MdfTrg10 = 0x0c,
+        #[doc = "mdf_trg\\[11\\]
+is selected."]
+        MdfTrg11 = 0x0d,
+        #[doc = "mdf_trg\\[12\\]
+is selected."]
+        MdfTrg12 = 0x0e,
+        #[doc = "mdf_trg\\[13\\]
+is selected."]
+        MdfTrg13 = 0x0f,
+    }
+    impl Ckgtrgsrc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ckgtrgsrc {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ckgtrgsrc {
+        #[inline(always)]
+        fn from(val: u8) -> Ckgtrgsrc {
+            Ckgtrgsrc::from_bits(val)
+        }
+    }
+    impl From<Ckgtrgsrc> for u8 {
+        #[inline(always)]
+        fn from(val: Ckgtrgsrc) -> u8 {
+            Ckgtrgsrc::to_bits(val)
         }
     }
     #[doc = "Source data for the digital filter."]
@@ -2290,14 +2364,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Scksrc {
-        #[doc = "Serial clock source is CCK0."]
+        #[doc = "Serial clock source is MDF_CCK0."]
         Cck0 = 0x0,
-        #[doc = "Serial clock source is CCK1."]
+        #[doc = "Serial clock source is MDF_CCK1."]
         Cck1 = 0x01,
-        #[doc = "Serial clock source is CCI0."]
-        Cki0 = 0x02,
-        #[doc = "Serial clock source is CCI1."]
-        Cki1 = 0x03,
+        #[doc = "Serial clock source is MDF_CKIx, the CKI pin of this SITF (not allowed in LF_MASTER SPI mode)."]
+        Cki = 0x02,
+        _RESERVED_3 = 0x03,
     }
     impl Scksrc {
         #[inline(always)]
@@ -2424,15 +2497,15 @@ pub mod vals {
             Thinb::to_bits(val)
         }
     }
-    #[doc = "CKGEN trigger sensitivity selection. This bit is set and cleared by software. It is used to select the trigger sensitivity of the trigger signals. This bit is not significant if the CKGMOD = 0."]
+    #[doc = "Trigger sensitivity selection."]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Trgsens {
-        #[doc = "A rising edge event triggers the activation of CKGEN dividers."]
+        #[doc = "A rising edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR)."]
         RisingEdge = 0x0,
-        #[doc = "A falling edge even triggers the activation of CKGEN dividers."]
+        #[doc = "A falling edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR)."]
         FallingEdge = 0x01,
     }
     impl Trgsens {

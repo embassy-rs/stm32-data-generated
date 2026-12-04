@@ -86,17 +86,17 @@ impl Pwr {
     }
     #[doc = "PWR supply voltage monitoring status register."]
     #[inline(always)]
-    pub const fn svmsr(self) -> crate::common::Reg<regs::Svmsr, crate::common::RW> {
+    pub const fn svmsr(self) -> crate::common::Reg<regs::Svmsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
     #[doc = "PWR wakeup status register."]
     #[inline(always)]
-    pub const fn wusr(self) -> crate::common::Reg<regs::Wusr, crate::common::RW> {
+    pub const fn wusr(self) -> crate::common::Reg<regs::Wusr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
     #[doc = "PWR wakeup status clear register."]
     #[inline(always)]
-    pub const fn wuscr(self) -> crate::common::Reg<regs::Wuscr, crate::common::RW> {
+    pub const fn wuscr(self) -> crate::common::Reg<regs::Wuscr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
     #[doc = "PWR apply pull configuration register."]
@@ -104,75 +104,17 @@ impl Pwr {
     pub const fn apcr(self) -> crate::common::Reg<regs::Apcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
     }
-    #[doc = "PWR port A pull-up control register."]
+    #[doc = "PWR port x pull-up control register (ports A..H). Port F only on STM32U3B5/3C5."]
     #[inline(always)]
-    pub const fn pucra(self) -> crate::common::Reg<regs::Pucra, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
+    pub const fn pucr(self, n: usize) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+        assert!(n < 8usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize + n * 8usize) as _) }
     }
-    #[doc = "PWR port A pull-down control register."]
+    #[doc = "PWR port x pull-down control register (ports A..H). Port F only on STM32U3B5/3C5."]
     #[inline(always)]
-    pub const fn pdcra(self) -> crate::common::Reg<regs::Pdcra, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize) as _) }
-    }
-    #[doc = "PWR port B pull-up control register."]
-    #[inline(always)]
-    pub const fn pucrb(self) -> crate::common::Reg<regs::Pucrb, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
-    }
-    #[doc = "PWR port B pull-down control register."]
-    #[inline(always)]
-    pub const fn pdcrb(self) -> crate::common::Reg<regs::Pdcrb, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
-    }
-    #[doc = "PWR port C pull-up control register."]
-    #[inline(always)]
-    pub const fn pucrc(self) -> crate::common::Reg<regs::Pucrc, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
-    }
-    #[doc = "PWR port C pull-down control register."]
-    #[inline(always)]
-    pub const fn pdcrc(self) -> crate::common::Reg<regs::Pdcrc, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
-    }
-    #[doc = "PWR port D pull-up control register."]
-    #[inline(always)]
-    pub const fn pucrd(self) -> crate::common::Reg<regs::Pucrd, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
-    }
-    #[doc = "PWR port D pull-down control register."]
-    #[inline(always)]
-    pub const fn pdcrd(self) -> crate::common::Reg<regs::Pdcrd, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
-    }
-    #[doc = "PWR port E pull-up control register."]
-    #[inline(always)]
-    pub const fn pucre(self) -> crate::common::Reg<regs::Pucre, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
-    }
-    #[doc = "PWR port E pull-down control register."]
-    #[inline(always)]
-    pub const fn pdcre(self) -> crate::common::Reg<regs::Pdcre, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
-    }
-    #[doc = "PWR port G pull-up control register."]
-    #[inline(always)]
-    pub const fn pucrg(self) -> crate::common::Reg<regs::Pucrg, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
-    }
-    #[doc = "PWR port G pull-down control register."]
-    #[inline(always)]
-    pub const fn pdcrg(self) -> crate::common::Reg<regs::Pdcrg, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
-    }
-    #[doc = "PWR port H pull-up control register."]
-    #[inline(always)]
-    pub const fn pucrh(self) -> crate::common::Reg<regs::Pucrh, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
-    }
-    #[doc = "PWR port H pull-down control register."]
-    #[inline(always)]
-    pub const fn pdcrh(self) -> crate::common::Reg<regs::Pdcrh, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
+    pub const fn pdcr(self, n: usize) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+        assert!(n < 8usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x54usize + n * 8usize) as _) }
     }
     #[doc = "PWR I3C pull-up control register 1."]
     #[inline(always)]
@@ -227,26 +169,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bdcr(pub u32);
     impl Bdcr {
-        #[doc = "None 0: VBAT battery charging disabled 1: VBAT battery charging enabled."]
+        #[doc = "VBAT charging enable. 0: VBAT battery charging disabled 1: VBAT battery charging enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn vbe(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VBAT battery charging disabled 1: VBAT battery charging enabled."]
+        #[doc = "VBAT charging enable. 0: VBAT battery charging disabled 1: VBAT battery charging enabled."]
         #[inline(always)]
         pub const fn set_vbe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "None 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor."]
+        #[doc = "VBAT charging resistor selection. 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor."]
         #[must_use]
         #[inline(always)]
         pub const fn vbrs(&self) -> super::vals::Vbrs {
             let val = (self.0 >> 1usize) & 0x01;
             super::vals::Vbrs::from_bits(val as u8)
         }
-        #[doc = "None 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor."]
+        #[doc = "VBAT charging resistor selection. 0: Charge VBAT through a 5 k ohm resistor 1: Charge VBAT through a 1.5 k ohm resistor."]
         #[inline(always)]
         pub const fn set_vbrs(&mut self, val: super::vals::Vbrs) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
@@ -362,6 +304,30 @@ pub mod regs {
         pub const fn set_sram2pd(&mut self, val: super::vals::Srampd) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
+        #[doc = "SRAM3 power down. 0: SRAM3 powered on 1: SRAM3 powered off. Only available on STM32U3B5/3C5."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sram3pd(&self) -> super::vals::Srampd {
+            let val = (self.0 >> 10usize) & 0x01;
+            super::vals::Srampd::from_bits(val as u8)
+        }
+        #[doc = "SRAM3 power down. 0: SRAM3 powered on 1: SRAM3 powered off. Only available on STM32U3B5/3C5."]
+        #[inline(always)]
+        pub const fn set_sram3pd(&mut self, val: super::vals::Srampd) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+        }
+        #[doc = "SRAM4 power down. 0: SRAM4 powered on 1: SRAM4 powered off. Only available on STM32U3B5/3C5."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sram4pd(&self) -> super::vals::Srampd {
+            let val = (self.0 >> 11usize) & 0x01;
+            super::vals::Srampd::from_bits(val as u8)
+        }
+        #[doc = "SRAM4 power down. 0: SRAM4 powered on 1: SRAM4 powered off. Only available on STM32U3B5/3C5."]
+        #[inline(always)]
+        pub const fn set_sram4pd(&mut self, val: super::vals::Srampd) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
+        }
     }
     impl Default for Cr1 {
         #[inline(always)]
@@ -380,6 +346,8 @@ pub mod regs {
                 .field("ulpmen", &self.ulpmen())
                 .field("sram1pd", &self.sram1pd())
                 .field("sram2pd", &self.sram2pd())
+                .field("sram3pd", &self.sram3pd())
+                .field("sram4pd", &self.sram4pd())
                 .finish()
         }
     }
@@ -388,14 +356,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpms: {:?}, rrsb1: {=bool:?}, rrsb2: {=bool:?}, rrsb3: {=bool:?}, ulpmen: {=bool:?}, sram1pd: {:?}, sram2pd: {:?} }}",
+                "Cr1 {{ lpms: {:?}, rrsb1: {=bool:?}, rrsb2: {=bool:?}, rrsb3: {=bool:?}, ulpmen: {=bool:?}, sram1pd: {:?}, sram2pd: {:?}, sram3pd: {:?}, sram4pd: {:?} }}",
                 self.lpms(),
                 self.rrsb1(),
                 self.rrsb2(),
                 self.rrsb3(),
                 self.ulpmen(),
                 self.sram1pd(),
-                self.sram2pd()
+                self.sram2pd(),
+                self.sram3pd(),
+                self.sram4pd()
             )
         }
     }
@@ -404,158 +374,118 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr2(pub u32);
     impl Cr2 {
-        #[doc = "None 0: SRAM1 page 1 content retained in Stop modes 1: SRAM1 page 1 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
+        #[doc = "SRAM1 page x power-down in Stop 1, Stop 2, and Stop 3 modes. Pages 1 to 2 are 16 Kbytes, pages 3 to 7 are 32 Kbytes. Pages 6 and 7 are not available on STM32U356/366."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram1pds1(&self) -> super::vals::Pds {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn sram1pds(&self, n: usize) -> super::vals::Pds {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: SRAM1 page 1 content retained in Stop modes 1: SRAM1 page 1 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
+        #[doc = "SRAM1 page x power-down in Stop 1, Stop 2, and Stop 3 modes. Pages 1 to 2 are 16 Kbytes, pages 3 to 7 are 32 Kbytes. Pages 6 and 7 are not available on STM32U356/366."]
         #[inline(always)]
-        pub const fn set_sram1pds1(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_sram1pds(&mut self, n: usize, val: super::vals::Pds) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
-        #[doc = "None 0: SRAM1 page 2 content retained in Stop modes 1: SRAM1 page 2 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
+        #[doc = "SRAM3 page x (64 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram1pds2(&self) -> super::vals::Pds {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn sram3pds(&self, n: usize) -> super::vals::Pds {
+            assert!(n < 5usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: SRAM1 page 2 content retained in Stop modes 1: SRAM1 page 2 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
+        #[doc = "SRAM3 page x (64 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5."]
         #[inline(always)]
-        pub const fn set_sram1pds2(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_sram3pds(&mut self, n: usize, val: super::vals::Pds) {
+            assert!(n < 5usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
-        #[doc = "None 0: SRAM1 page 3 content retained in Stop modes 1: SRAM1 page 3 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram1pds3(&self) -> super::vals::Pds {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Pds::from_bits(val as u8)
-        }
-        #[doc = "None 0: SRAM1 page 3 content retained in Stop modes 1: SRAM1 page 3 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[inline(always)]
-        pub const fn set_sram1pds3(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "None 0: SRAM1 page 4 content retained in Stop modes 1: SRAM1 page 4 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram1pds4(&self) -> super::vals::Pds {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Pds::from_bits(val as u8)
-        }
-        #[doc = "None 0: SRAM1 page 4 content retained in Stop modes 1: SRAM1 page 4 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[inline(always)]
-        pub const fn set_sram1pds4(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "None 0: SRAM1 page 5 content retained in Stop modes 1: SRAM1 page 5 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram1pds5(&self) -> super::vals::Pds {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Pds::from_bits(val as u8)
-        }
-        #[doc = "None 0: SRAM1 page 5 content retained in Stop modes 1: SRAM1 page 5 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[inline(always)]
-        pub const fn set_sram1pds5(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "None 0: SRAM1 page 6 content retained in Stop modes 1: SRAM1 page 6 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram1pds6(&self) -> super::vals::Pds {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Pds::from_bits(val as u8)
-        }
-        #[doc = "None 0: SRAM1 page 6 content retained in Stop modes 1: SRAM1 page 6 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[inline(always)]
-        pub const fn set_sram1pds6(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "None 0: SRAM1 page 7 content retained in Stop modes 1: SRAM1 page 7 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram1pds7(&self) -> super::vals::Pds {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Pds::from_bits(val as u8)
-        }
-        #[doc = "None 0: SRAM1 page 7 content retained in Stop modes 1: SRAM1 page 7 content lost in Stop modes Note: Page 1 to 2 size is 16 kBytes. Page 3 to 7 size is 32 kBytes."]
-        #[inline(always)]
-        pub const fn set_sram1pds7(&mut self, val: super::vals::Pds) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "None 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes."]
+        #[doc = "SRAM2 page 1 (32 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes."]
         #[must_use]
         #[inline(always)]
         pub const fn sram2pds1(&self) -> super::vals::Pds {
             let val = (self.0 >> 16usize) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes."]
+        #[doc = "SRAM2 page 1 (32 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 1 content retained in Stop modes 1: SRAM2 page 1 content lost in Stop modes."]
         #[inline(always)]
         pub const fn set_sram2pds1(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
-        #[doc = "None 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes."]
+        #[doc = "SRAM2 page 2 (24 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes."]
         #[must_use]
         #[inline(always)]
         pub const fn sram2pds2(&self) -> super::vals::Pds {
             let val = (self.0 >> 17usize) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes."]
+        #[doc = "SRAM2 page 2 (24 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 2 content retained in Stop modes 1: SRAM2 page 2 content lost in Stop modes."]
         #[inline(always)]
         pub const fn set_sram2pds2(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
         }
-        #[doc = "None 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes."]
+        #[doc = "SRAM2 page 3 (8 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes."]
         #[must_use]
         #[inline(always)]
         pub const fn sram2pds3(&self) -> super::vals::Pds {
             let val = (self.0 >> 18usize) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes."]
+        #[doc = "SRAM2 page 3 (8 Kbytes) power-down in Stop 1, Stop 2, and Stop 3 modes. 0: SRAM2 page 3 content retained in Stop modes 1: SRAM2 page 3 content lost in Stop modes."]
         #[inline(always)]
         pub const fn set_sram2pds3(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
         }
-        #[doc = "None 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes."]
+        #[doc = "SRAM4 power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sram4pds(&self) -> super::vals::Pds {
+            let val = (self.0 >> 20usize) & 0x01;
+            super::vals::Pds::from_bits(val as u8)
+        }
+        #[doc = "SRAM4 power-down in Stop 1, Stop 2, and Stop 3 modes. Only available on STM32U3B5/3C5."]
+        #[inline(always)]
+        pub const fn set_sram4pds(&mut self, val: super::vals::Pds) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val.to_bits() as u32) & 0x01) << 20usize);
+        }
+        #[doc = "ICACHE SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes."]
         #[must_use]
         #[inline(always)]
         pub const fn icrampds(&self) -> super::vals::Pds {
             let val = (self.0 >> 25usize) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes."]
+        #[doc = "ICACHE SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: ICACHE SRAM content retained in Stop modes 1: ICACHE SRAM content lost in Stop modes."]
         #[inline(always)]
         pub const fn set_icrampds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
-        #[doc = "None 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes."]
+        #[doc = "FDCAN and USB SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes."]
         #[must_use]
         #[inline(always)]
         pub const fn prampds(&self) -> super::vals::Pds {
             let val = (self.0 >> 26usize) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes."]
+        #[doc = "FDCAN and USB SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: FDCAN and USB peripherals SRAM content retained in Stop modes 1: FDCAN and USB peripherals SRAM content lost in Stop modes."]
         #[inline(always)]
         pub const fn set_prampds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val.to_bits() as u32) & 0x01) << 26usize);
         }
-        #[doc = "None 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes."]
+        #[doc = "PKA SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes."]
         #[must_use]
         #[inline(always)]
         pub const fn pkarampds(&self) -> super::vals::Pds {
             let val = (self.0 >> 27usize) & 0x01;
             super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "None 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes."]
+        #[doc = "PKA SRAM power-down in Stop 1, Stop 2, and Stop 3 modes. 0: PKA SRAM content retained in Stop modes 1: PKA SRAM content lost in Stop modes."]
         #[inline(always)]
         pub const fn set_pkarampds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val.to_bits() as u32) & 0x01) << 27usize);
@@ -595,16 +525,22 @@ pub mod regs {
     impl core::fmt::Debug for Cr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr2")
-                .field("sram1pds1", &self.sram1pds1())
-                .field("sram1pds2", &self.sram1pds2())
-                .field("sram1pds3", &self.sram1pds3())
-                .field("sram1pds4", &self.sram1pds4())
-                .field("sram1pds5", &self.sram1pds5())
-                .field("sram1pds6", &self.sram1pds6())
-                .field("sram1pds7", &self.sram1pds7())
+                .field("sram1pds[0]", &self.sram1pds(0usize))
+                .field("sram1pds[1]", &self.sram1pds(1usize))
+                .field("sram1pds[2]", &self.sram1pds(2usize))
+                .field("sram1pds[3]", &self.sram1pds(3usize))
+                .field("sram1pds[4]", &self.sram1pds(4usize))
+                .field("sram1pds[5]", &self.sram1pds(5usize))
+                .field("sram1pds[6]", &self.sram1pds(6usize))
+                .field("sram3pds[0]", &self.sram3pds(0usize))
+                .field("sram3pds[1]", &self.sram3pds(1usize))
+                .field("sram3pds[2]", &self.sram3pds(2usize))
+                .field("sram3pds[3]", &self.sram3pds(3usize))
+                .field("sram3pds[4]", &self.sram3pds(4usize))
                 .field("sram2pds1", &self.sram2pds1())
                 .field("sram2pds2", &self.sram2pds2())
                 .field("sram2pds3", &self.sram2pds3())
+                .field("sram4pds", &self.sram4pds())
                 .field("icrampds", &self.icrampds())
                 .field("prampds", &self.prampds())
                 .field("pkarampds", &self.pkarampds())
@@ -618,17 +554,23 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ sram1pds1: {:?}, sram1pds2: {:?}, sram1pds3: {:?}, sram1pds4: {:?}, sram1pds5: {:?}, sram1pds6: {:?}, sram1pds7: {:?}, sram2pds1: {:?}, sram2pds2: {:?}, sram2pds3: {:?}, icrampds: {:?}, prampds: {:?}, pkarampds: {:?}, sramfwu: {:?}, flashfwu: {:?} }}",
-                self.sram1pds1(),
-                self.sram1pds2(),
-                self.sram1pds3(),
-                self.sram1pds4(),
-                self.sram1pds5(),
-                self.sram1pds6(),
-                self.sram1pds7(),
+                "Cr2 {{ sram1pds[0]: {:?}, sram1pds[1]: {:?}, sram1pds[2]: {:?}, sram1pds[3]: {:?}, sram1pds[4]: {:?}, sram1pds[5]: {:?}, sram1pds[6]: {:?}, sram3pds[0]: {:?}, sram3pds[1]: {:?}, sram3pds[2]: {:?}, sram3pds[3]: {:?}, sram3pds[4]: {:?}, sram2pds1: {:?}, sram2pds2: {:?}, sram2pds3: {:?}, sram4pds: {:?}, icrampds: {:?}, prampds: {:?}, pkarampds: {:?}, sramfwu: {:?}, flashfwu: {:?} }}",
+                self.sram1pds(0usize),
+                self.sram1pds(1usize),
+                self.sram1pds(2usize),
+                self.sram1pds(3usize),
+                self.sram1pds(4usize),
+                self.sram1pds(5usize),
+                self.sram1pds(6usize),
+                self.sram3pds(0usize),
+                self.sram3pds(1usize),
+                self.sram3pds(2usize),
+                self.sram3pds(3usize),
+                self.sram3pds(4usize),
                 self.sram2pds1(),
                 self.sram2pds2(),
                 self.sram2pds3(),
+                self.sram4pds(),
                 self.icrampds(),
                 self.prampds(),
                 self.pkarampds(),
@@ -642,26 +584,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr3(pub u32);
     impl Cr3 {
-        #[doc = "None 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS."]
+        #[doc = "Regulator selection. 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS."]
         #[must_use]
         #[inline(always)]
         pub const fn regsel(&self) -> super::vals::Regsel {
             let val = (self.0 >> 1usize) & 0x01;
             super::vals::Regsel::from_bits(val as u8)
         }
-        #[doc = "None 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS."]
+        #[doc = "Regulator selection. 0: LDO selected 1: SMPS selected Note: REGSEL is reserved and must be kept at reset value in packages without SMPS."]
         #[inline(always)]
         pub const fn set_regsel(&mut self, val: super::vals::Regsel) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
-        #[doc = "None 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled."]
+        #[doc = "Fast soft start. 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn fsten(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled."]
+        #[doc = "Fast soft start. 0: LDO/SMPS fast startup disabled (limited inrush current) 1: LDO/SMPS fast startup enabled."]
         #[inline(always)]
         pub const fn set_fsten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -866,6 +808,18 @@ pub mod regs {
         pub const fn set_pb14_i3cpu(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
+        #[doc = "Port B pin 7 I3C pull-up. Not available on STM32U375/385."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pb7_i3cpu(&self) -> bool {
+            let val = (self.0 >> 12usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Port B pin 7 I3C pull-up. Not available on STM32U375/385."]
+        #[inline(always)]
+        pub const fn set_pb7_i3cpu(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+        }
     }
     impl Default for I3cpucr1 {
         #[inline(always)]
@@ -888,6 +842,7 @@ pub mod regs {
                 .field("pb12_i3cpu", &self.pb12_i3cpu())
                 .field("pb13_i3cpu", &self.pb13_i3cpu())
                 .field("pb14_i3cpu", &self.pb14_i3cpu())
+                .field("pb7_i3cpu", &self.pb7_i3cpu())
                 .finish()
         }
     }
@@ -896,7 +851,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "I3cpucr1 {{ pa1_i3cpu: {=bool:?}, pa6_i3cpu: {=bool:?}, pa7_i3cpu: {=bool:?}, pb2_i3cpu: {=bool:?}, pb6_i3cpu: {=bool:?}, pb8_i3cpu: {=bool:?}, pb9_i3cpu: {=bool:?}, pb10_i3cpu: {=bool:?}, pb12_i3cpu: {=bool:?}, pb13_i3cpu: {=bool:?}, pb14_i3cpu: {=bool:?} }}",
+                "I3cpucr1 {{ pa1_i3cpu: {=bool:?}, pa6_i3cpu: {=bool:?}, pa7_i3cpu: {=bool:?}, pb2_i3cpu: {=bool:?}, pb6_i3cpu: {=bool:?}, pb8_i3cpu: {=bool:?}, pb9_i3cpu: {=bool:?}, pb10_i3cpu: {=bool:?}, pb12_i3cpu: {=bool:?}, pb13_i3cpu: {=bool:?}, pb14_i3cpu: {=bool:?}, pb7_i3cpu: {=bool:?} }}",
                 self.pa1_i3cpu(),
                 self.pa6_i3cpu(),
                 self.pa7_i3cpu(),
@@ -907,7 +862,8 @@ pub mod regs {
                 self.pb10_i3cpu(),
                 self.pb12_i3cpu(),
                 self.pb13_i3cpu(),
-                self.pb14_i3cpu()
+                self.pb14_i3cpu(),
+                self.pb7_i3cpu()
             )
         }
     }
@@ -1065,1515 +1021,79 @@ pub mod regs {
             )
         }
     }
-    #[doc = "PWR port A pull-down control register."]
+    #[doc = "PWR port pull control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcra(pub u32);
-    impl Pdcra {
-        #[doc = "When set, each bit activates the pull-down on PA0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
+    pub struct Pcr(pub u32);
+    impl Pcr {
+        #[doc = "Port pull bit y (y=0..15). Activates the pull-up/pull-down on Pxy when APC is set in PWR_APCR. Reserved bits: PA14 pull-up, PA13/PA15 pull-down, PB4 pull-down, PH2 and PH4..15; PG0/PG1 only on STM32U3B5/3C5."]
         #[must_use]
         #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn p(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "When set, each bit activates the pull-down on PA0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
+        #[doc = "Port pull bit y (y=0..15). Activates the pull-up/pull-down on Pxy when APC is set in PWR_APCR. Reserved bits: PA14 pull-up, PA13/PA15 pull-down, PB4 pull-down, PH2 and PH4..15; PG0/PG1 only on STM32U3B5/3C5."]
         #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PA14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PA14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+        pub const fn set_p(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for Pdcra {
+    impl Default for Pcr {
         #[inline(always)]
-        fn default() -> Pdcra {
-            Pdcra(0)
+        fn default() -> Pcr {
+            Pcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcra {
+    impl core::fmt::Debug for Pcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcra")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd14", &self.pd14())
+            f.debug_struct("Pcr")
+                .field("p[0]", &self.p(0usize))
+                .field("p[1]", &self.p(1usize))
+                .field("p[2]", &self.p(2usize))
+                .field("p[3]", &self.p(3usize))
+                .field("p[4]", &self.p(4usize))
+                .field("p[5]", &self.p(5usize))
+                .field("p[6]", &self.p(6usize))
+                .field("p[7]", &self.p(7usize))
+                .field("p[8]", &self.p(8usize))
+                .field("p[9]", &self.p(9usize))
+                .field("p[10]", &self.p(10usize))
+                .field("p[11]", &self.p(11usize))
+                .field("p[12]", &self.p(12usize))
+                .field("p[13]", &self.p(13usize))
+                .field("p[14]", &self.p(14usize))
+                .field("p[15]", &self.p(15usize))
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcra {
+    impl defmt::Format for Pcr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pdcra {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd14: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd14()
-            )
-        }
-    }
-    #[doc = "PWR port B pull-down control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrb(pub u32);
-    impl Pdcrb {
-        #[doc = "When set, each bit activates the pull-down on PB0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PB15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PB15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcrb {
-        #[inline(always)]
-        fn default() -> Pdcrb {
-            Pdcrb(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrb {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrb")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrb {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrb {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "PWR port C pull-down control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrc(pub u32);
-    impl Pdcrc {
-        #[doc = "When set, each bit activates the pull-down on PC0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PC15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PC15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcrc {
-        #[inline(always)]
-        fn default() -> Pdcrc {
-            Pdcrc(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrc {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrc")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrc {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrc {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "PWR port D pull-down control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrd(pub u32);
-    impl Pdcrd {
-        #[doc = "When set, each bit activates the pull-down on PD0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PD15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PD15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcrd {
-        #[inline(always)]
-        fn default() -> Pdcrd {
-            Pdcrd(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrd {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrd")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrd {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrd {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "PWR port E pull-down control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcre(pub u32);
-    impl Pdcre {
-        #[doc = "When set, each bit activates the pull-down on PE0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PE15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PE15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcre {
-        #[inline(always)]
-        fn default() -> Pdcre {
-            Pdcre(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcre {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcre")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcre {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcre {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "PWR port G pull-down control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrg(pub u32);
-    impl Pdcrg {
-        #[doc = "When set, each bit activates the pull-down on PG2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG2 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG4 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG5 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG6 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG7 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG8 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG9 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG10 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG11 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG12 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG13 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG14 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PG15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PG15 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcrg {
-        #[inline(always)]
-        fn default() -> Pdcrg {
-            Pdcrg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrg")
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrg {{ pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "PWR port H pull-down control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrh(pub u32);
-    impl Pdcrh {
-        #[doc = "When set, each bit activates the pull-down on PH0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PH0 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PH1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PH1 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-down on PH3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-down on PH3 when the APC bit is set in APCR. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for Pdcrh {
-        #[inline(always)]
-        fn default() -> Pdcrh {
-            Pdcrh(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrh {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrh")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd3", &self.pd3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrh {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrh {{ pd0: {=bool:?}, pd1: {=bool:?}, pd3: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd3()
+                "Pcr {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?} }}",
+                self.p(0usize),
+                self.p(1usize),
+                self.p(2usize),
+                self.p(3usize),
+                self.p(4usize),
+                self.p(5usize),
+                self.p(6usize),
+                self.p(7usize),
+                self.p(8usize),
+                self.p(9usize),
+                self.p(10usize),
+                self.p(11usize),
+                self.p(12usize),
+                self.p(13usize),
+                self.p(14usize),
+                self.p(15usize)
             )
         }
     }
@@ -2633,1715 +1153,71 @@ pub mod regs {
             )
         }
     }
-    #[doc = "PWR port A pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucra(pub u32);
-    impl Pucra {
-        #[doc = "When set, each bit activates the pull-up on PA0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PA15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PA15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucra {
-        #[inline(always)]
-        fn default() -> Pucra {
-            Pucra(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucra {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucra")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucra {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucra {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "PWR port B pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrb(pub u32);
-    impl Pucrb {
-        #[doc = "When set, each bit activates the pull-up on PB0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PB15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PB15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucrb {
-        #[inline(always)]
-        fn default() -> Pucrb {
-            Pucrb(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrb {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrb")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrb {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrb {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "PWR port C pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrc(pub u32);
-    impl Pucrc {
-        #[doc = "When set, each bit activates the pull-up on PC0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PC15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PC15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucrc {
-        #[inline(always)]
-        fn default() -> Pucrc {
-            Pucrc(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrc {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrc")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrc {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrc {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "PWR port D pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrd(pub u32);
-    impl Pucrd {
-        #[doc = "When set, each bit activates the pull-up on PD0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PD15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PD15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucrd {
-        #[inline(always)]
-        fn default() -> Pucrd {
-            Pucrd(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrd {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrd")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrd {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrd {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "PWR port E pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucre(pub u32);
-    impl Pucre {
-        #[doc = "When set, each bit activates the pull-up on PE0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PE15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PE15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucre {
-        #[inline(always)]
-        fn default() -> Pucre {
-            Pucre(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucre {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucre")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucre {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucre {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "PWR port G pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrg(pub u32);
-    impl Pucrg {
-        #[doc = "When set, each bit activates the pull-up on PG2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG2 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD2 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG4 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD4 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG5 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD5 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG6 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD6 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG7 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD7 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG8 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD8 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG9 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD9 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG10 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD10 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG11 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD11 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG12 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD12 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG13 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD13 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG14 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD14 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PG15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PG15 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD15 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucrg {
-        #[inline(always)]
-        fn default() -> Pucrg {
-            Pucrg(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrg {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrg")
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrg {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrg {{ pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "PWR port H pull-up control register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrh(pub u32);
-    impl Pucrh {
-        #[doc = "When set, each bit activates the pull-up on PH0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PH0 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD0 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PH1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PH1 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD1 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "When set, each bit activates the pull-up on PH3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "When set, each bit activates the pull-up on PH3 when the APC bit is set in APCR. The pull-up is not activated if the corresponding PD3 bit is also set. Note: The bit is reserved and must be kept to reset value when the corresponding I/O is not available on the selected package."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for Pucrh {
-        #[inline(always)]
-        fn default() -> Pucrh {
-            Pucrh(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrh {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrh")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu3", &self.pu3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrh {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrh {{ pu0: {=bool:?}, pu1: {=bool:?}, pu3: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu3()
-            )
-        }
-    }
     #[doc = "PWR security configuration register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "None 0: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
+        #[doc = "WKUPx secure protection. 0: bits related to the WKUPx line in WUCR1, WUCR2, WUCR3 and WUSCR can be accessed with secure or nonsecure access. 1: secure access only."]
         #[must_use]
         #[inline(always)]
-        pub const fn wup1sec(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wupsec(&self, n: usize) -> bool {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "None 0: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP1 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
+        #[doc = "WKUPx secure protection. 0: bits related to the WKUPx line in WUCR1, WUCR2, WUCR3 and WUSCR can be accessed with secure or nonsecure access. 1: secure access only."]
         #[inline(always)]
-        pub const fn set_wup1sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_wupsec(&mut self, n: usize, val: bool) {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "None 0: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup2sec(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP2 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup2sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup3sec(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP3 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup3sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup4sec(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP4 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup4sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup5sec(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP5 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup5sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup6sec(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP6 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup6sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup7sec(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP7 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup7sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup8sec(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP8 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup8sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup9sec(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP9 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup9sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "None 0: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wup10sec(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written with secure or non-secure access. 1: Bits related to the WKUP10 line in WUCR1, WUCR2, WUCR3 and WUSCR can be read and written only with secure access."]
-        #[inline(always)]
-        pub const fn set_wup10sec(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "None 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access."]
+        #[doc = "Low-power mode secure protection. 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access."]
         #[must_use]
         #[inline(always)]
         pub const fn lpmsec(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access."]
+        #[doc = "Low-power mode secure protection. 0: CR1, CR2 and CSSF in the SR can be read and written with secure or non-secure access. 1: CR1, CR2, and CSSF in the SR can be read and written only with secure access."]
         #[inline(always)]
         pub const fn set_lpmsec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "None 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access."]
+        #[doc = "Voltage detection and monitoring secure protection. 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access."]
         #[must_use]
         #[inline(always)]
         pub const fn vdmsec(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access."]
+        #[doc = "Voltage detection and monitoring secure protection. 0: SVMCR and CR3 can be read and written with secure or non-secure access. 1: SVMCR and CR3 can be read and written only with secure access."]
         #[inline(always)]
         pub const fn set_vdmsec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "None 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access."]
+        #[doc = "Backup domain secure protection. 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access."]
         #[must_use]
         #[inline(always)]
         pub const fn vbsec(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access."]
+        #[doc = "Backup domain secure protection. 0: BDCR and DBPR can be read and written with secure or non-secure access. 1: BDCR and DBPR can be read and written only with secure access."]
         #[inline(always)]
         pub const fn set_vbsec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "None 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access."]
+        #[doc = "Pull-up/pull-down secure protection. 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access."]
         #[must_use]
         #[inline(always)]
         pub const fn apcsec(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access."]
+        #[doc = "Pull-up/pull-down secure protection. 0: APCR can be read and written with secure or non-secure access. 1: APCR can be read and written only with secure access."]
         #[inline(always)]
         pub const fn set_apcsec(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -4357,16 +1233,16 @@ pub mod regs {
     impl core::fmt::Debug for Seccfgr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Seccfgr")
-                .field("wup1sec", &self.wup1sec())
-                .field("wup2sec", &self.wup2sec())
-                .field("wup3sec", &self.wup3sec())
-                .field("wup4sec", &self.wup4sec())
-                .field("wup5sec", &self.wup5sec())
-                .field("wup6sec", &self.wup6sec())
-                .field("wup7sec", &self.wup7sec())
-                .field("wup8sec", &self.wup8sec())
-                .field("wup9sec", &self.wup9sec())
-                .field("wup10sec", &self.wup10sec())
+                .field("wupsec[0]", &self.wupsec(0usize))
+                .field("wupsec[1]", &self.wupsec(1usize))
+                .field("wupsec[2]", &self.wupsec(2usize))
+                .field("wupsec[3]", &self.wupsec(3usize))
+                .field("wupsec[4]", &self.wupsec(4usize))
+                .field("wupsec[5]", &self.wupsec(5usize))
+                .field("wupsec[6]", &self.wupsec(6usize))
+                .field("wupsec[7]", &self.wupsec(7usize))
+                .field("wupsec[8]", &self.wupsec(8usize))
+                .field("wupsec[9]", &self.wupsec(9usize))
                 .field("lpmsec", &self.lpmsec())
                 .field("vdmsec", &self.vdmsec())
                 .field("vbsec", &self.vbsec())
@@ -4379,17 +1255,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr {{ wup1sec: {=bool:?}, wup2sec: {=bool:?}, wup3sec: {=bool:?}, wup4sec: {=bool:?}, wup5sec: {=bool:?}, wup6sec: {=bool:?}, wup7sec: {=bool:?}, wup8sec: {=bool:?}, wup9sec: {=bool:?}, wup10sec: {=bool:?}, lpmsec: {=bool:?}, vdmsec: {=bool:?}, vbsec: {=bool:?}, apcsec: {=bool:?} }}",
-                self.wup1sec(),
-                self.wup2sec(),
-                self.wup3sec(),
-                self.wup4sec(),
-                self.wup5sec(),
-                self.wup6sec(),
-                self.wup7sec(),
-                self.wup8sec(),
-                self.wup9sec(),
-                self.wup10sec(),
+                "Seccfgr {{ wupsec[0]: {=bool:?}, wupsec[1]: {=bool:?}, wupsec[2]: {=bool:?}, wupsec[3]: {=bool:?}, wupsec[4]: {=bool:?}, wupsec[5]: {=bool:?}, wupsec[6]: {=bool:?}, wupsec[7]: {=bool:?}, wupsec[8]: {=bool:?}, wupsec[9]: {=bool:?}, lpmsec: {=bool:?}, vdmsec: {=bool:?}, vbsec: {=bool:?}, apcsec: {=bool:?} }}",
+                self.wupsec(0usize),
+                self.wupsec(1usize),
+                self.wupsec(2usize),
+                self.wupsec(3usize),
+                self.wupsec(4usize),
+                self.wupsec(5usize),
+                self.wupsec(6usize),
+                self.wupsec(7usize),
+                self.wupsec(8usize),
+                self.wupsec(9usize),
                 self.lpmsec(),
                 self.vdmsec(),
                 self.vbsec(),
@@ -4472,14 +1348,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Svmcr(pub u32);
     impl Svmcr {
-        #[doc = "None 0: PVD disabled 1: PVD enabled."]
+        #[doc = "Programmable voltage detector enable. 0: PVD disabled 1: PVD enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn pvde(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: PVD disabled 1: PVD enabled."]
+        #[doc = "Programmable voltage detector enable. 0: PVD disabled 1: PVD enabled."]
         #[inline(always)]
         pub const fn set_pvde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -4496,50 +1372,50 @@ pub mod regs {
         pub const fn set_pvdls(&mut self, val: super::vals::Pvdls) {
             self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
         }
-        #[doc = "None 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled."]
+        #[doc = "VDDUSB independent USB voltage monitor enable. 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn uvmen(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled."]
+        #[doc = "VDDUSB independent USB voltage monitor enable. 0: VDDUSB voltage monitor disabled 1: VDDUSB voltage monitor enabled."]
         #[inline(always)]
         pub const fn set_uvmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "None 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled."]
+        #[doc = "VDDIO2 independent I/O voltage monitor enable. 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn io2vmen(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled."]
+        #[doc = "VDDIO2 independent I/O voltage monitor enable. 0: VDDIO2 voltage monitor disabled 1: VDDIO2 voltage monitor enabled."]
         #[inline(always)]
         pub const fn set_io2vmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "None 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled."]
+        #[doc = "VDDA independent analog supply voltage monitor 1 enable (1.6 V threshold). 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn avm1en(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled."]
+        #[doc = "VDDA independent analog supply voltage monitor 1 enable (1.6 V threshold). 0: VDDA voltage monitor 1 disabled 1: VDDA voltage monitor 1 enabled."]
         #[inline(always)]
         pub const fn set_avm1en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "None 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled."]
+        #[doc = "VDDA independent analog supply voltage monitor 2 enable (1.8 V threshold). 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn avm2en(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled."]
+        #[doc = "VDDA independent analog supply voltage monitor 2 enable (1.8 V threshold). 0: VDDA voltage monitor 2 disabled 1: VDDA voltage monitor 2 enabled."]
         #[inline(always)]
         pub const fn set_avm2en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
@@ -4626,74 +1502,74 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Svmsr(pub u32);
     impl Svmsr {
-        #[doc = "None 0: LDO selected 1: SMPS selected."]
+        #[doc = "Regulator selection. 0: LDO selected 1: SMPS selected."]
         #[must_use]
         #[inline(always)]
         pub const fn regs(&self) -> super::vals::Regsel {
             let val = (self.0 >> 1usize) & 0x01;
             super::vals::Regsel::from_bits(val as u8)
         }
-        #[doc = "None 0: LDO selected 1: SMPS selected."]
+        #[doc = "Regulator selection. 0: LDO selected 1: SMPS selected."]
         #[inline(always)]
         pub const fn set_regs(&mut self, val: super::vals::Regsel) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
-        #[doc = "None 0: VDD is equal or above the PVD threshold selected by PVDLS\\[2:0\\]. 1: VDD is below the PVD threshold selected by PVDLS\\[2:0\\]."]
+        #[doc = "Programmable voltage detector output. 0: VDD is equal or above the PVD threshold selected by PVDLS\\[2:0\\]. 1: VDD is below the PVD threshold selected by PVDLS\\[2:0\\]."]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdo(&self) -> super::vals::Pvdo {
+        pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Pvdo::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "None 0: VDD is equal or above the PVD threshold selected by PVDLS\\[2:0\\]. 1: VDD is below the PVD threshold selected by PVDLS\\[2:0\\]."]
+        #[doc = "Programmable voltage detector output. 0: VDD is equal or above the PVD threshold selected by PVDLS\\[2:0\\]. 1: VDD is below the PVD threshold selected by PVDLS\\[2:0\\]."]
         #[inline(always)]
-        pub const fn set_pvdo(&mut self, val: super::vals::Pvdo) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_pvdo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "None 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor."]
+        #[doc = "VDDUSB ready. 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor."]
         #[must_use]
         #[inline(always)]
         pub const fn vddusbrdy(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor."]
+        #[doc = "VDDUSB ready. 0: VDDUSB is below the threshold of the VDDUSB voltage monitor. 1: VDDUSB is equal or above the threshold of the VDDUSB voltage monitor."]
         #[inline(always)]
         pub const fn set_vddusbrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "None 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor."]
+        #[doc = "VDDIO2 ready. 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor."]
         #[must_use]
         #[inline(always)]
         pub const fn vddio2rdy(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor."]
+        #[doc = "VDDIO2 ready. 0: VDDIO2 is below the threshold of the VDDIO2 voltage monitor. 1: VDDIO2 is equal or above the threshold of the VDDIO2 voltage monitor."]
         #[inline(always)]
         pub const fn set_vddio2rdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "None 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V)."]
+        #[doc = "VDDA ready versus 1.6 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V)."]
         #[must_use]
         #[inline(always)]
         pub const fn vdda1rdy(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V)."]
+        #[doc = "VDDA ready versus 1.6 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 1 (around 1.6V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 1 (around 1.6V)."]
         #[inline(always)]
         pub const fn set_vdda1rdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "None 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V)."]
+        #[doc = "VDDA ready versus 1.8 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V)."]
         #[must_use]
         #[inline(always)]
         pub const fn vdda2rdy(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V)."]
+        #[doc = "VDDA ready versus 1.8 V voltage monitor. 0: VDDA is below the threshold of the VDDA voltage monitor 2 (around 1.8V). 1: VDDA is equal or above the threshold of the VDDA voltage monitor 2 (around 1.8V)."]
         #[inline(always)]
         pub const fn set_vdda2rdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
@@ -4723,7 +1599,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Svmsr {{ regs: {:?}, pvdo: {:?}, vddusbrdy: {=bool:?}, vddio2rdy: {=bool:?}, vdda1rdy: {=bool:?}, vdda2rdy: {=bool:?} }}",
+                "Svmsr {{ regs: {:?}, pvdo: {=bool:?}, vddusbrdy: {=bool:?}, vddio2rdy: {=bool:?}, vdda1rdy: {=bool:?}, vdda2rdy: {=bool:?} }}",
                 self.regs(),
                 self.pvdo(),
                 self.vddusbrdy(),
@@ -4774,26 +1650,26 @@ pub mod regs {
         pub const fn set_boosten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "None 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time."]
+        #[doc = "Ready bit for VCORE voltage range 1 selection. 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time."]
         #[must_use]
         #[inline(always)]
         pub const fn r1rdy(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time."]
+        #[doc = "Ready bit for VCORE voltage range 1 selection. 0: Range 1 not ready: voltage level less than VOS range 1 level 1: Range 1 ready: voltage level greater or equal VOS range 1 level Note: R1RDY and R2RDY cannot be set at the same time."]
         #[inline(always)]
         pub const fn set_r1rdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "None 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time."]
+        #[doc = "Ready bit for VCORE voltage range 2 selection. 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time."]
         #[must_use]
         #[inline(always)]
         pub const fn r2rdy(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "None 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time."]
+        #[doc = "Ready bit for VCORE voltage range 2 selection. 0: Range 2 not ready: voltage level less than VOS range 2 level 1: Range 2 ready: voltage level greater or equal VOS range 2 level Note: R1RDY and R2RDY cannot be set at the same time."]
         #[inline(always)]
         pub const fn set_r2rdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
@@ -4850,125 +1726,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wucr1(pub u32);
     impl Wucr1 {
-        #[doc = "None 0: Wakeup line WKUP1 disabled 1: Wakeup line WKUP1 enabled."]
+        #[doc = "Wake-up line WKUPx enable. 0: disabled 1: enabled. WKUP10 only on STM32U356/366."]
         #[must_use]
         #[inline(always)]
-        pub const fn wupen1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wupen(&self, n: usize) -> bool {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "None 0: Wakeup line WKUP1 disabled 1: Wakeup line WKUP1 enabled."]
+        #[doc = "Wake-up line WKUPx enable. 0: disabled 1: enabled. WKUP10 only on STM32U356/366."]
         #[inline(always)]
-        pub const fn set_wupen1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP2 disabled 1: Wakeup line WKUP2 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP2 disabled 1: Wakeup line WKUP2 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP3 disabled 1: Wakeup line WKUP3 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP3 disabled 1: Wakeup line WKUP3 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP4 disabled 1: Wakeup line WKUP4 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP4 disabled 1: Wakeup line WKUP4 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP5 disabled 1: Wakeup line WKUP5 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP5 disabled 1: Wakeup line WKUP5 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP6 disabled 1: Wakeup line WKUP6 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen6(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP6 disabled 1: Wakeup line WKUP6 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP7 disabled 1: Wakeup line WKUP7 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP7 disabled 1: Wakeup line WKUP7 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP8 disabled 1: Wakeup line WKUP8 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen8(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP8 disabled 1: Wakeup line WKUP8 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP9 disabled 1: Wakeup line WKUP9 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen9(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP9 disabled 1: Wakeup line WKUP9 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "None 0: Wakeup line WKUP10 disabled 1: Wakeup line WKUP10 enabled."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen10(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "None 0: Wakeup line WKUP10 disabled 1: Wakeup line WKUP10 enabled."]
-        #[inline(always)]
-        pub const fn set_wupen10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_wupen(&mut self, n: usize, val: bool) {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wucr1 {
@@ -4981,16 +1753,16 @@ pub mod regs {
     impl core::fmt::Debug for Wucr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wucr1")
-                .field("wupen1", &self.wupen1())
-                .field("wupen2", &self.wupen2())
-                .field("wupen3", &self.wupen3())
-                .field("wupen4", &self.wupen4())
-                .field("wupen5", &self.wupen5())
-                .field("wupen6", &self.wupen6())
-                .field("wupen7", &self.wupen7())
-                .field("wupen8", &self.wupen8())
-                .field("wupen9", &self.wupen9())
-                .field("wupen10", &self.wupen10())
+                .field("wupen[0]", &self.wupen(0usize))
+                .field("wupen[1]", &self.wupen(1usize))
+                .field("wupen[2]", &self.wupen(2usize))
+                .field("wupen[3]", &self.wupen(3usize))
+                .field("wupen[4]", &self.wupen(4usize))
+                .field("wupen[5]", &self.wupen(5usize))
+                .field("wupen[6]", &self.wupen(6usize))
+                .field("wupen[7]", &self.wupen(7usize))
+                .field("wupen[8]", &self.wupen(8usize))
+                .field("wupen[9]", &self.wupen(9usize))
                 .finish()
         }
     }
@@ -4999,17 +1771,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wucr1 {{ wupen1: {=bool:?}, wupen2: {=bool:?}, wupen3: {=bool:?}, wupen4: {=bool:?}, wupen5: {=bool:?}, wupen6: {=bool:?}, wupen7: {=bool:?}, wupen8: {=bool:?}, wupen9: {=bool:?}, wupen10: {=bool:?} }}",
-                self.wupen1(),
-                self.wupen2(),
-                self.wupen3(),
-                self.wupen4(),
-                self.wupen5(),
-                self.wupen6(),
-                self.wupen7(),
-                self.wupen8(),
-                self.wupen9(),
-                self.wupen10()
+                "Wucr1 {{ wupen[0]: {=bool:?}, wupen[1]: {=bool:?}, wupen[2]: {=bool:?}, wupen[3]: {=bool:?}, wupen[4]: {=bool:?}, wupen[5]: {=bool:?}, wupen[6]: {=bool:?}, wupen[7]: {=bool:?}, wupen[8]: {=bool:?}, wupen[9]: {=bool:?} }}",
+                self.wupen(0usize),
+                self.wupen(1usize),
+                self.wupen(2usize),
+                self.wupen(3usize),
+                self.wupen(4usize),
+                self.wupen(5usize),
+                self.wupen(6usize),
+                self.wupen(7usize),
+                self.wupen(8usize),
+                self.wupen(9usize)
             )
         }
     }
@@ -5018,19 +1790,19 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wucr2(pub u32);
     impl Wucr2 {
-        #[doc = "This bit must be configured when WUPEN1 = 0. It has no effect when WUSEL1 = 11. 0: Detection on high level (rising edge) 1: Detection on low level (falling edge)."]
+        #[doc = "Wake-up pin WKUPx polarity. Must be configured when WUPENx = 0. Index 8 (WKUP9) is reserved; WKUP10 only on STM32U356/366."]
         #[must_use]
         #[inline(always)]
         pub const fn wupp(&self, n: usize) -> super::vals::Wupp {
-            assert!(n < 8usize);
+            assert!(n < 10usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             super::vals::Wupp::from_bits(val as u8)
         }
-        #[doc = "This bit must be configured when WUPEN1 = 0. It has no effect when WUSEL1 = 11. 0: Detection on high level (rising edge) 1: Detection on low level (falling edge)."]
+        #[doc = "Wake-up pin WKUPx polarity. Must be configured when WUPENx = 0. Index 8 (WKUP9) is reserved; WKUP10 only on STM32U356/366."]
         #[inline(always)]
         pub const fn set_wupp(&mut self, n: usize, val: super::vals::Wupp) {
-            assert!(n < 8usize);
+            assert!(n < 10usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
@@ -5053,6 +1825,8 @@ pub mod regs {
                 .field("wupp[5]", &self.wupp(5usize))
                 .field("wupp[6]", &self.wupp(6usize))
                 .field("wupp[7]", &self.wupp(7usize))
+                .field("wupp[8]", &self.wupp(8usize))
+                .field("wupp[9]", &self.wupp(9usize))
                 .finish()
         }
     }
@@ -5061,7 +1835,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wucr2 {{ wupp[0]: {:?}, wupp[1]: {:?}, wupp[2]: {:?}, wupp[3]: {:?}, wupp[4]: {:?}, wupp[5]: {:?}, wupp[6]: {:?}, wupp[7]: {:?} }}",
+                "Wucr2 {{ wupp[0]: {:?}, wupp[1]: {:?}, wupp[2]: {:?}, wupp[3]: {:?}, wupp[4]: {:?}, wupp[5]: {:?}, wupp[6]: {:?}, wupp[7]: {:?}, wupp[8]: {:?}, wupp[9]: {:?} }}",
                 self.wupp(0usize),
                 self.wupp(1usize),
                 self.wupp(2usize),
@@ -5069,7 +1843,9 @@ pub mod regs {
                 self.wupp(4usize),
                 self.wupp(5usize),
                 self.wupp(6usize),
-                self.wupp(7usize)
+                self.wupp(7usize),
+                self.wupp(8usize),
+                self.wupp(9usize)
             )
         }
     }
@@ -5218,125 +1994,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wuscr(pub u32);
     impl Wuscr {
-        #[doc = "Writing 1 to this bit clears the WUF1 flag in WUSR."]
+        #[doc = "Wake-up flag x clear. Writing 1 clears WUFx in PWR_WUSR."]
         #[must_use]
         #[inline(always)]
-        pub const fn cwuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cwuf(&self, n: usize) -> bool {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Writing 1 to this bit clears the WUF1 flag in WUSR."]
+        #[doc = "Wake-up flag x clear. Writing 1 clears WUFx in PWR_WUSR."]
         #[inline(always)]
-        pub const fn set_cwuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF2 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF2 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF3 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF3 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF4 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF4 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF5 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF5 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF6 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf6(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF6 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF7 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF7 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF8 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf8(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF8 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF9 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf9(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF9 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Writing 1 to this bit clears the WUF10 flag in WUSR."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf10(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Writing 1 to this bit clears the WUF10 flag in WUSR."]
-        #[inline(always)]
-        pub const fn set_cwuf10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_cwuf(&mut self, n: usize, val: bool) {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wuscr {
@@ -5349,16 +2021,16 @@ pub mod regs {
     impl core::fmt::Debug for Wuscr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wuscr")
-                .field("cwuf1", &self.cwuf1())
-                .field("cwuf2", &self.cwuf2())
-                .field("cwuf3", &self.cwuf3())
-                .field("cwuf4", &self.cwuf4())
-                .field("cwuf5", &self.cwuf5())
-                .field("cwuf6", &self.cwuf6())
-                .field("cwuf7", &self.cwuf7())
-                .field("cwuf8", &self.cwuf8())
-                .field("cwuf9", &self.cwuf9())
-                .field("cwuf10", &self.cwuf10())
+                .field("cwuf[0]", &self.cwuf(0usize))
+                .field("cwuf[1]", &self.cwuf(1usize))
+                .field("cwuf[2]", &self.cwuf(2usize))
+                .field("cwuf[3]", &self.cwuf(3usize))
+                .field("cwuf[4]", &self.cwuf(4usize))
+                .field("cwuf[5]", &self.cwuf(5usize))
+                .field("cwuf[6]", &self.cwuf(6usize))
+                .field("cwuf[7]", &self.cwuf(7usize))
+                .field("cwuf[8]", &self.cwuf(8usize))
+                .field("cwuf[9]", &self.cwuf(9usize))
                 .finish()
         }
     }
@@ -5367,17 +2039,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wuscr {{ cwuf1: {=bool:?}, cwuf2: {=bool:?}, cwuf3: {=bool:?}, cwuf4: {=bool:?}, cwuf5: {=bool:?}, cwuf6: {=bool:?}, cwuf7: {=bool:?}, cwuf8: {=bool:?}, cwuf9: {=bool:?}, cwuf10: {=bool:?} }}",
-                self.cwuf1(),
-                self.cwuf2(),
-                self.cwuf3(),
-                self.cwuf4(),
-                self.cwuf5(),
-                self.cwuf6(),
-                self.cwuf7(),
-                self.cwuf8(),
-                self.cwuf9(),
-                self.cwuf10()
+                "Wuscr {{ cwuf[0]: {=bool:?}, cwuf[1]: {=bool:?}, cwuf[2]: {=bool:?}, cwuf[3]: {=bool:?}, cwuf[4]: {=bool:?}, cwuf[5]: {=bool:?}, cwuf[6]: {=bool:?}, cwuf[7]: {=bool:?}, cwuf[8]: {=bool:?}, cwuf[9]: {=bool:?} }}",
+                self.cwuf(0usize),
+                self.cwuf(1usize),
+                self.cwuf(2usize),
+                self.cwuf(3usize),
+                self.cwuf(4usize),
+                self.cwuf(5usize),
+                self.cwuf(6usize),
+                self.cwuf(7usize),
+                self.cwuf(8usize),
+                self.cwuf(9usize)
             )
         }
     }
@@ -5386,125 +2058,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wusr(pub u32);
     impl Wusr {
-        #[doc = "This bit is set when a wakeup event is detected on WKUP1 line. This bit is cleared by writing 1 in the CWUF1 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN1=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
+        #[doc = "Wake-up flag x. Set when a wake-up event is detected on WKUPx; cleared by writing 1 in CWUFx."]
         #[must_use]
         #[inline(always)]
-        pub const fn wuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wuf(&self, n: usize) -> bool {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP1 line. This bit is cleared by writing 1 in the CWUF1 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN1=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
+        #[doc = "Wake-up flag x. Set when a wake-up event is detected on WKUPx; cleared by writing 1 in CWUFx."]
         #[inline(always)]
-        pub const fn set_wuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP2 line. This bit is cleared by writing 1 in the CWUF2 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN2=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP2 line. This bit is cleared by writing 1 in the CWUF2 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN2=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP3 line. This bit is cleared by writing 1 in the CWUF3 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN3=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP3 line. This bit is cleared by writing 1 in the CWUF3 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN3=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP4 line. This bit is cleared by writing 1 in the CWUF4 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN4=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP4 line. This bit is cleared by writing 1 in the CWUF4 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN4=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP5 line. This bit is cleared by writing 1 in the CWUF5 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN5=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP5 line. This bit is cleared by writing 1 in the CWUF5 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN5=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP6 line. This bit is cleared by writing 1 in the CWUF6 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN6=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf6(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP6 line. This bit is cleared by writing 1 in the CWUF6 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN6=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP7 line. This bit is cleared by writing 1 in the CWUF7 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN7=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP7 line. This bit is cleared by writing 1 in the CWUF7 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN7=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP8 line. This bit is cleared by writing 1 in the CWUF8 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN8=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf8(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP8 line. This bit is cleared by writing 1 in the CWUF8 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN8=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP9 line. This bit is cleared by writing 1 in the CWUF9 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN9=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf9(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP9 line. This bit is cleared by writing 1 in the CWUF9 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN9=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP10 line. This bit is cleared by writing 1 in the CWUF10 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN10=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf10(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "This bit is set when a wakeup event is detected on WKUP10 line. This bit is cleared by writing 1 in the CWUF10 bit of WUSCR when WUSEL different 11, or by hardware when WUPEN10=0. If WUSEL = 11, this bit is cleared by hardware when all internal wakeup source are cleared."]
-        #[inline(always)]
-        pub const fn set_wuf10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_wuf(&mut self, n: usize, val: bool) {
+            assert!(n < 10usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wusr {
@@ -5517,16 +2085,16 @@ pub mod regs {
     impl core::fmt::Debug for Wusr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wusr")
-                .field("wuf1", &self.wuf1())
-                .field("wuf2", &self.wuf2())
-                .field("wuf3", &self.wuf3())
-                .field("wuf4", &self.wuf4())
-                .field("wuf5", &self.wuf5())
-                .field("wuf6", &self.wuf6())
-                .field("wuf7", &self.wuf7())
-                .field("wuf8", &self.wuf8())
-                .field("wuf9", &self.wuf9())
-                .field("wuf10", &self.wuf10())
+                .field("wuf[0]", &self.wuf(0usize))
+                .field("wuf[1]", &self.wuf(1usize))
+                .field("wuf[2]", &self.wuf(2usize))
+                .field("wuf[3]", &self.wuf(3usize))
+                .field("wuf[4]", &self.wuf(4usize))
+                .field("wuf[5]", &self.wuf(5usize))
+                .field("wuf[6]", &self.wuf(6usize))
+                .field("wuf[7]", &self.wuf(7usize))
+                .field("wuf[8]", &self.wuf(8usize))
+                .field("wuf[9]", &self.wuf(9usize))
                 .finish()
         }
     }
@@ -5535,17 +2103,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wusr {{ wuf1: {=bool:?}, wuf2: {=bool:?}, wuf3: {=bool:?}, wuf4: {=bool:?}, wuf5: {=bool:?}, wuf6: {=bool:?}, wuf7: {=bool:?}, wuf8: {=bool:?}, wuf9: {=bool:?}, wuf10: {=bool:?} }}",
-                self.wuf1(),
-                self.wuf2(),
-                self.wuf3(),
-                self.wuf4(),
-                self.wuf5(),
-                self.wuf6(),
-                self.wuf7(),
-                self.wuf8(),
-                self.wuf9(),
-                self.wuf10()
+                "Wusr {{ wuf[0]: {=bool:?}, wuf[1]: {=bool:?}, wuf[2]: {=bool:?}, wuf[3]: {=bool:?}, wuf[4]: {=bool:?}, wuf[5]: {=bool:?}, wuf[6]: {=bool:?}, wuf[7]: {=bool:?}, wuf[8]: {=bool:?}, wuf[9]: {=bool:?} }}",
+                self.wuf(0usize),
+                self.wuf(1usize),
+                self.wuf(2usize),
+                self.wuf(3usize),
+                self.wuf(4usize),
+                self.wuf(5usize),
+                self.wuf(6usize),
+                self.wuf(7usize),
+                self.wuf(8usize),
+                self.wuf(9usize)
             )
         }
     }
@@ -5596,14 +2164,12 @@ pub mod vals {
         Stop2 = 0x02,
         #[doc = "Stop 3 mode."]
         Stop3 = 0x03,
-        #[doc = "Standby mode."]
-        Stop4 = 0x04,
-        #[doc = "Standby mode."]
-        Stop5 = 0x05,
-        #[doc = "Shutdown mode."]
-        Stop6 = 0x06,
-        #[doc = "Shutdown mode."]
-        Stop7 = 0x07,
+        #[doc = "Standby mode"]
+        Standby = 0x04,
+        _RESERVED_5 = 0x05,
+        #[doc = "Shutdown mode"]
+        Shutdown = 0x06,
+        _RESERVED_7 = 0x07,
     }
     impl Lpms {
         #[inline(always)]
@@ -5679,7 +2245,7 @@ pub mod vals {
         #[doc = "VPVD6 around 2.9V."]
         V2_9 = 0x06,
         #[doc = "External input analog voltage PVD_IN (compared internally to VREFINT)."]
-        PvdIn = 0x07,
+        External = 0x07,
     }
     impl Pvdls {
         #[inline(always)]
@@ -5701,38 +2267,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Pvdls) -> u8 {
             Pvdls::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pvdo {
-        #[doc = "VDD is equal or above the PVD threshold selected by PVDLS\\[2:0\\]."]
-        AboveOrEqual = 0x0,
-        #[doc = "VDD is below the PVD threshold selected by PVDLS\\[2:0\\]."]
-        Below = 0x01,
-    }
-    impl Pvdo {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pvdo {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pvdo {
-        #[inline(always)]
-        fn from(val: u8) -> Pvdo {
-            Pvdo::from_bits(val)
-        }
-    }
-    impl From<Pvdo> for u8 {
-        #[inline(always)]
-        fn from(val: Pvdo) -> u8 {
-            Pvdo::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -5837,9 +2371,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vbrs {
         #[doc = "Charge VBAT through a 5 k ohm resistor."]
-        Charge5k = 0x0,
+        R5kOhm = 0x0,
         #[doc = "Charge VBAT through a 1.5 k ohm resistor."]
-        Charge1_5k = 0x01,
+        R1_5kOhm = 0x01,
     }
     impl Vbrs {
         #[inline(always)]

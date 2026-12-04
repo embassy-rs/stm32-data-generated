@@ -245,7 +245,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Enable",
-                    description: Some("Enable access to PR, RLR and WINR registers (0x5555)"),
+                    description: Some("Enable access to PR, RLR, WINR and EWCR registers (0x5555)"),
                     value: 21845,
                 },
                 EnumVariant {
@@ -267,7 +267,7 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "DivideBy1024",
-                    description: Some("Divider /1024"),
+                    description: Some("Divider /1024 (values 9-15 also select /1024)"),
                     value: 8,
                 },
                 EnumVariant {

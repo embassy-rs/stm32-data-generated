@@ -416,7 +416,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Hfsel"),
                 },
             ],
         },
@@ -531,7 +531,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "stextmin",
+                    name: "min",
                     description: Some("channel extended sawtooth minimum value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 12,
@@ -539,7 +539,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "stextmax",
+                    name: "max",
                     description: Some("channel extended sawtooth maximum value"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 12,
@@ -554,7 +554,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("extended sawtooth reset control register"),
             bit_size: 32,
             fields: &[Field {
-                name: "stextrstdata",
+                name: "rstdata",
                 description: Some("channel extended sawtooth reset value"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -652,6 +652,28 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Hfsel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("High frequency interface mode disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "More160mhz",
+                    description: Some("High frequency interface mode enabled for dac_ker_ck >= 160 MHz"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "More80mhz",
+                    description: Some("High frequency interface mode enabled for 80 MHz <= dac_ker_ck <= 160 MHz"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "Mode",
             description: None,

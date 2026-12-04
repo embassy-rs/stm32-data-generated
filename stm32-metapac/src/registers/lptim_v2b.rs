@@ -4,7 +4,9 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Lptim",
         extends: None,
-        description: Some("Low power timer with Output Compare"),
+        description: Some(
+            "Low-power timer. LPTIM2 implements only 2 channels; channel 3/4 registers and bits (CCR[2..3], CCMR[1], CCxIF/CCxIE/... index 2..3) are only on LPTIM1 and LPTIM3.",
+        ),
         items: &[
             BlockItem {
                 name: "isr",
@@ -12,7 +14,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Isr"),
                 }),
@@ -23,7 +25,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Icr"),
                 }),
@@ -63,7 +65,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccr",
-                description: Some("LPTIM compare register 1."),
+                description: Some("LPTIM capture/compare register (CCR1..CCR4). CCR3/CCR4 are not on LPTIM2."),
                 array: Some(Array::Cursed(CursedArray {
                     offsets: &[0, 32, 36, 40],
                 })),
@@ -120,8 +122,10 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccmr",
-                description: Some("LPTIM capture/compare mode register."),
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
+                description: Some(
+                    "LPTIM capture/compare mode register (CCMR1, CCMR2). CCMR2 (channels 3/4) is not on LPTIM2.",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x2c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -167,7 +171,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cce",
                     description: Some(
-                        "Capture/compare output enable. This bit determines if a capture of the counter value can actually be done into the input capture/compare register 1 (LPTIM_CCR1) or not.",
+                        "Capture/compare x enable. Output mode - OCx signal is output on the corresponding pin. Input mode - capture of the counter value into LPTIM_CCRx is enabled.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -177,7 +181,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ccp_input",
                     description: Some(
-                        "Capture/compare output polarity. Only bit2 is used to set polarity when output mode is enabled, bit3 is don't care. This field is used to select the IC1 polarity for capture operations.",
+                        "Capture/compare x input polarity (CCxP, channel configured as input). Selects the ICx edge(s) used for capture.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
@@ -187,7 +191,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ccp_output",
                     description: Some(
-                        "Capture/compare output polarity. Only bit2 is used to set polarity when output mode is enabled, bit3 is don't care. This field is used to select the IC1 polarity for capture operations.",
+                        "Capture/compare x output polarity (CCxP, channel configured as output). Only bit 2 is used, bit 3 is don't care.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
@@ -197,12 +201,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "icpsc",
                     description: Some(
-                        "Input capture prescaler This bitfield defines the ratio of the prescaler acting on the CC1 input (IC1).",
+                        "Input capture prescaler This bitfield defines the ratio of the prescaler acting on the CCx input (ICx).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
-                    enumm: Some("Filter"),
+                    enumm: Some("Icpsc"),
                 },
                 Field {
                     name: "icf",
@@ -219,12 +223,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("LPTIM compare register 1."),
+            description: Some("LPTIM capture/compare register."),
             bit_size: 32,
             fields: &[Field {
                 name: "ccr",
                 description: Some(
-                    "Capture/compare 1 value If channel CC1 is configured as output: CCR1 is the value to be loaded in the capture/compare 1 register. Depending on the PRELOAD option, the CCR1 register is immediately updated if the PRELOAD bit is reset and updated at next LPTIM update event if PREOAD bit is reset. The capture/compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on OC1 output. If channel CC1 is configured as input: CCR1 contains the counter value transferred by the last input capture 1 event. The LPTIM_CCR1 register is read-only and cannot be programmed. If LPTIM does not implement any channel: The compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on LPTIM output.",
+                    "Capture/compare x value. If channel CCx is configured as output: value to be compared to the counter LPTIM_CNT and signaled on OCx output; depending on the PRELOAD option, it is updated immediately (PRELOAD = 0) or at the next LPTIM update event (PRELOAD = 1). If channel CCx is configured as input: counter value transferred by the last input capture x event (read-only). If the LPTIM does not implement any channel: value compared to LPTIM_CNT and signaled on the LPTIM output.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -289,7 +293,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "trigsel",
                     description: Some(
-                        "Trigger selector The TRIGSEL bits select the trigger source that serves as a trigger event for the LPTIM among the below 8 available sources: See for details.",
+                        "Trigger selector. Selects which of the 8 lptim_ext_trigN sources serves as a trigger event for the LPTIM. The mapping of lptim_ext_trigN to signals is device-specific.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
@@ -363,7 +367,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "insel",
                     description: Some(
-                        "LPTIM input 1 selection The IN1SEL bits control the LPTIM input 1 multiplexer, which connects LPTIM input 1 to one of the available inputs. For connection details refer to.",
+                        "LPTIM input x selection (INxSEL). Controls the LPTIM input x multiplexer, which connects LPTIM input x to one of the available inputs. The connections are device- and instance-specific.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -373,7 +377,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "icsel",
                     description: Some(
-                        "LPTIM input capture 1 selection The IC1SEL bits control the LPTIM Input capture 1 multiplexer, which connects LPTIM Input capture 1 to one of the available inputs. For connection details refer to.",
+                        "LPTIM input capture x selection (ICxSEL). Controls the LPTIM input capture x multiplexer, which connects LPTIM input capture x to one of the available inputs. The connections are device- and instance-specific.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
@@ -960,6 +964,35 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Count8",
                     description: None,
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Icpsc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Div1",
+                    description: Some(
+                        "no prescaler, capture is done each time an edge is detected on the capture input",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Div2",
+                    description: Some("capture is done once every 2 events"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Div4",
+                    description: Some("capture is done once every 4 events"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("capture is done once every 8 events"),
                     value: 3,
                 },
             ],

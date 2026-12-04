@@ -119,7 +119,7 @@ impl Rtc {
     }
 }
 pub mod regs {
-    #[doc = "RTC alarm A binary mode register"]
+    #[doc = "Alarm binary mode register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Alrbinr(pub u32);
@@ -184,14 +184,14 @@ pub mod regs {
         pub const fn set_st(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
         }
-        #[doc = "Alarm A seconds mask"]
+        #[doc = "Alarm seconds mask"]
         #[must_use]
         #[inline(always)]
         pub const fn msk1(&self) -> super::vals::AlrmrMsk {
             let val = (self.0 >> 7usize) & 0x01;
             super::vals::AlrmrMsk::from_bits(val as u8)
         }
-        #[doc = "Alarm A seconds mask"]
+        #[doc = "Alarm seconds mask"]
         #[inline(always)]
         pub const fn set_msk1(&mut self, val: super::vals::AlrmrMsk) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
@@ -220,14 +220,14 @@ pub mod regs {
         pub const fn set_mnt(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 12usize)) | (((val as u32) & 0x07) << 12usize);
         }
-        #[doc = "Alarm A minutes mask"]
+        #[doc = "Alarm minutes mask"]
         #[must_use]
         #[inline(always)]
         pub const fn msk2(&self) -> super::vals::AlrmrMsk {
             let val = (self.0 >> 15usize) & 0x01;
             super::vals::AlrmrMsk::from_bits(val as u8)
         }
-        #[doc = "Alarm A minutes mask"]
+        #[doc = "Alarm minutes mask"]
         #[inline(always)]
         pub const fn set_msk2(&mut self, val: super::vals::AlrmrMsk) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
@@ -259,23 +259,23 @@ pub mod regs {
         #[doc = "AM/PM notation"]
         #[must_use]
         #[inline(always)]
-        pub const fn pm(&self) -> super::vals::AlrmrPm {
+        pub const fn pm(&self) -> super::vals::Ampm {
             let val = (self.0 >> 22usize) & 0x01;
-            super::vals::AlrmrPm::from_bits(val as u8)
+            super::vals::Ampm::from_bits(val as u8)
         }
         #[doc = "AM/PM notation"]
         #[inline(always)]
-        pub const fn set_pm(&mut self, val: super::vals::AlrmrPm) {
+        pub const fn set_pm(&mut self, val: super::vals::Ampm) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val.to_bits() as u32) & 0x01) << 22usize);
         }
-        #[doc = "Alarm A hours mask"]
+        #[doc = "Alarm hours mask"]
         #[must_use]
         #[inline(always)]
         pub const fn msk3(&self) -> super::vals::AlrmrMsk {
             let val = (self.0 >> 23usize) & 0x01;
             super::vals::AlrmrMsk::from_bits(val as u8)
         }
-        #[doc = "Alarm A hours mask"]
+        #[doc = "Alarm hours mask"]
         #[inline(always)]
         pub const fn set_msk3(&mut self, val: super::vals::AlrmrMsk) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
@@ -316,14 +316,14 @@ pub mod regs {
         pub const fn set_wdsel(&mut self, val: super::vals::AlrmrWdsel) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val.to_bits() as u32) & 0x01) << 30usize);
         }
-        #[doc = "Alarm A date mask"]
+        #[doc = "Alarm date mask"]
         #[must_use]
         #[inline(always)]
         pub const fn msk4(&self) -> super::vals::AlrmrMsk {
             let val = (self.0 >> 31usize) & 0x01;
             super::vals::AlrmrMsk::from_bits(val as u8)
         }
-        #[doc = "Alarm A date mask"]
+        #[doc = "Alarm date mask"]
         #[inline(always)]
         pub const fn set_msk4(&mut self, val: super::vals::AlrmrMsk) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
@@ -478,41 +478,41 @@ pub mod regs {
         pub const fn set_lpcal(&mut self, val: super::vals::Lpcal) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
         }
-        #[doc = "Use a 16-second calibration cycle period"]
+        #[doc = "Use a 16-second calibration cycle period (must not be set if CALW8 = 1)"]
         #[must_use]
         #[inline(always)]
-        pub const fn calw16(&self) -> super::vals::Calw16 {
+        pub const fn calw16(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Calw16::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Use a 16-second calibration cycle period"]
+        #[doc = "Use a 16-second calibration cycle period (must not be set if CALW8 = 1)"]
         #[inline(always)]
-        pub const fn set_calw16(&mut self, val: super::vals::Calw16) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
+        pub const fn set_calw16(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
         #[doc = "Use an 8-second calibration cycle period"]
         #[must_use]
         #[inline(always)]
-        pub const fn calw8(&self) -> super::vals::Calw8 {
+        pub const fn calw8(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Calw8::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Use an 8-second calibration cycle period"]
         #[inline(always)]
-        pub const fn set_calw8(&mut self, val: super::vals::Calw8) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
+        pub const fn set_calw8(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
         #[doc = "Increase frequency of RTC by 488.5 ppm"]
         #[must_use]
         #[inline(always)]
-        pub const fn calp(&self) -> super::vals::Calp {
+        pub const fn calp(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
-            super::vals::Calp::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Increase frequency of RTC by 488.5 ppm"]
         #[inline(always)]
-        pub const fn set_calp(&mut self, val: super::vals::Calp) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
+        pub const fn set_calp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
     }
     impl Default for Calr {
@@ -538,7 +538,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Calr {{ calm: {=u16:?}, lpcal: {:?}, calw16: {:?}, calw8: {:?}, calp: {:?} }}",
+                "Calr {{ calm: {=u16:?}, lpcal: {:?}, calw16: {=bool:?}, calw8: {=bool:?}, calp: {=bool:?} }}",
                 self.calm(),
                 self.lpcal(),
                 self.calw16(),
@@ -824,21 +824,21 @@ pub mod regs {
         pub const fn set_tampoe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "Alarm flag automatic clear"]
+        #[doc = "Alarm x flag automatic clear"]
         #[must_use]
         #[inline(always)]
-        pub const fn alrfclr(&self, n: usize) -> super::vals::Alrfclr {
+        pub const fn alrfclr(&self, n: usize) -> bool {
             assert!(n < 2usize);
             let offs = 27usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Alrfclr::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Alarm flag automatic clear"]
+        #[doc = "Alarm x flag automatic clear"]
         #[inline(always)]
-        pub const fn set_alrfclr(&mut self, n: usize, val: super::vals::Alrfclr) {
+        pub const fn set_alrfclr(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 27usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "TAMPALRM pull-up enable"]
         #[must_use]
@@ -924,7 +924,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ wucksel: {:?}, tsedge: {:?}, refckon: {=bool:?}, bypshad: {=bool:?}, fmt: {:?}, ssruie: {=bool:?}, alre[0]: {=bool:?}, alre[1]: {=bool:?}, wute: {=bool:?}, tse: {=bool:?}, alrie[0]: {=bool:?}, alrie[1]: {=bool:?}, wutie: {=bool:?}, tsie: {=bool:?}, add1h: {=bool:?}, sub1h: {=bool:?}, bkp: {=bool:?}, cosel: {:?}, pol: {:?}, osel: {:?}, coe: {=bool:?}, itse: {=bool:?}, tampts: {=bool:?}, tampoe: {=bool:?}, alrfclr[0]: {:?}, alrfclr[1]: {:?}, tampalrm_pu: {=bool:?}, tampalrm_type: {:?}, out2en: {=bool:?} }}",
+                "Cr {{ wucksel: {:?}, tsedge: {:?}, refckon: {=bool:?}, bypshad: {=bool:?}, fmt: {:?}, ssruie: {=bool:?}, alre[0]: {=bool:?}, alre[1]: {=bool:?}, wute: {=bool:?}, tse: {=bool:?}, alrie[0]: {=bool:?}, alrie[1]: {=bool:?}, wutie: {=bool:?}, tsie: {=bool:?}, add1h: {=bool:?}, sub1h: {=bool:?}, bkp: {=bool:?}, cosel: {:?}, pol: {:?}, osel: {:?}, coe: {=bool:?}, itse: {=bool:?}, tampts: {=bool:?}, tampoe: {=bool:?}, alrfclr[0]: {=bool:?}, alrfclr[1]: {=bool:?}, tampalrm_pu: {=bool:?}, tampalrm_type: {:?}, out2en: {=bool:?} }}",
                 self.wucksel(),
                 self.tsedge(),
                 self.refckon(),
@@ -1088,14 +1088,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Icsr(pub u32);
     impl Icsr {
-        #[doc = "Wakeup timer write enabled"]
+        #[doc = "Wakeup timer write flag"]
         #[must_use]
         #[inline(always)]
         pub const fn wutwf(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup timer write enabled"]
+        #[doc = "Wakeup timer write flag"]
         #[inline(always)]
         pub const fn set_wutwf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -1148,14 +1148,14 @@ pub mod regs {
         pub const fn set_initf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Enter Initialization mode"]
+        #[doc = "Initialization mode"]
         #[must_use]
         #[inline(always)]
         pub const fn init(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Enter Initialization mode"]
+        #[doc = "Initialization mode"]
         #[inline(always)]
         pub const fn set_init(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
@@ -1187,14 +1187,14 @@ pub mod regs {
         #[doc = "Recalibration pending Flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn recalpf(&self) -> super::vals::Recalpf {
+        pub const fn recalpf(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Recalpf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Recalibration pending Flag"]
         #[inline(always)]
-        pub const fn set_recalpf(&mut self, val: super::vals::Recalpf) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_recalpf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
     }
     impl Default for Icsr {
@@ -1224,7 +1224,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icsr {{ wutwf: {=bool:?}, shpf: {=bool:?}, inits: {=bool:?}, rsf: {=bool:?}, initf: {=bool:?}, init: {=bool:?}, bin: {:?}, bcdu: {:?}, recalpf: {:?} }}",
+                "Icsr {{ wutwf: {=bool:?}, shpf: {=bool:?}, inits: {=bool:?}, rsf: {=bool:?}, initf: {=bool:?}, init: {=bool:?}, bin: {:?}, bcdu: {:?}, recalpf: {=bool:?} }}",
                 self.wutwf(),
                 self.shpf(),
                 self.inits(),
@@ -1242,81 +1242,81 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misr(pub u32);
     impl Misr {
-        #[doc = "Alarm masked flag"]
+        #[doc = "Alarm x masked flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn alrmf(&self, n: usize) -> super::vals::Alrmf {
+        pub const fn alrmf(&self, n: usize) -> bool {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Alrmf::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Alarm masked flag"]
+        #[doc = "Alarm x masked flag"]
         #[inline(always)]
-        pub const fn set_alrmf(&mut self, n: usize, val: super::vals::Alrmf) {
+        pub const fn set_alrmf(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Wakeup timer masked flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn wutmf(&self) -> super::vals::Wutmf {
+        pub const fn wutmf(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Wutmf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Wakeup timer masked flag"]
         #[inline(always)]
-        pub const fn set_wutmf(&mut self, val: super::vals::Wutmf) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_wutmf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Timestamp masked flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn tsmf(&self) -> super::vals::Tsmf {
+        pub const fn tsmf(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Tsmf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Timestamp masked flag"]
         #[inline(always)]
-        pub const fn set_tsmf(&mut self, val: super::vals::Tsmf) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_tsmf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Timestamp overflow masked flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn tsovmf(&self) -> super::vals::Tsovmf {
+        pub const fn tsovmf(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Tsovmf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Timestamp overflow masked flag"]
         #[inline(always)]
-        pub const fn set_tsovmf(&mut self, val: super::vals::Tsovmf) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_tsovmf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Internal timestamp masked flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn itsmf(&self) -> super::vals::Itsmf {
+        pub const fn itsmf(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Itsmf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Internal timestamp masked flag"]
         #[inline(always)]
-        pub const fn set_itsmf(&mut self, val: super::vals::Itsmf) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_itsmf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "SSR underflow masked flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ssrumf(&self) -> super::vals::Ssrumf {
+        pub const fn ssrumf(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Ssrumf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "SSR underflow masked flag"]
         #[inline(always)]
-        pub const fn set_ssrumf(&mut self, val: super::vals::Ssrumf) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_ssrumf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Misr {
@@ -1344,7 +1344,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Misr {{ alrmf[0]: {:?}, alrmf[1]: {:?}, wutmf: {:?}, tsmf: {:?}, tsovmf: {:?}, itsmf: {:?}, ssrumf: {:?} }}",
+                "Misr {{ alrmf[0]: {=bool:?}, alrmf[1]: {=bool:?}, wutmf: {=bool:?}, tsmf: {=bool:?}, tsovmf: {=bool:?}, itsmf: {=bool:?}, ssrumf: {=bool:?} }}",
                 self.alrmf(0usize),
                 self.alrmf(1usize),
                 self.wutmf(),
@@ -1416,81 +1416,81 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scr(pub u32);
     impl Scr {
-        #[doc = "Clear alarm A flag"]
+        #[doc = "Clear alarm x flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn calrf(&self, n: usize) -> super::vals::Calrf {
+        pub const fn calrf(&self, n: usize) -> bool {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Calrf::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Clear alarm A flag"]
+        #[doc = "Clear alarm x flag"]
         #[inline(always)]
-        pub const fn set_calrf(&mut self, n: usize, val: super::vals::Calrf) {
+        pub const fn set_calrf(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Clear wakeup timer flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cwutf(&self) -> super::vals::Calrf {
+        pub const fn cwutf(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Calrf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear wakeup timer flag"]
         #[inline(always)]
-        pub const fn set_cwutf(&mut self, val: super::vals::Calrf) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_cwutf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Clear timestamp flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ctsf(&self) -> super::vals::Calrf {
+        pub const fn ctsf(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Calrf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear timestamp flag"]
         #[inline(always)]
-        pub const fn set_ctsf(&mut self, val: super::vals::Calrf) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_ctsf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Clear timestamp overflow flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ctsovf(&self) -> super::vals::Calrf {
+        pub const fn ctsovf(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Calrf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear timestamp overflow flag"]
         #[inline(always)]
-        pub const fn set_ctsovf(&mut self, val: super::vals::Calrf) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_ctsovf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Clear internal timestamp flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn citsf(&self) -> super::vals::Calrf {
+        pub const fn citsf(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Calrf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear internal timestamp flag"]
         #[inline(always)]
-        pub const fn set_citsf(&mut self, val: super::vals::Calrf) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_citsf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Clear SSR underflow flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn cssruf(&self) -> super::vals::Calrf {
+        pub const fn cssruf(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Calrf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear SSR underflow flag"]
         #[inline(always)]
-        pub const fn set_cssruf(&mut self, val: super::vals::Calrf) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_cssruf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Scr {
@@ -1518,7 +1518,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Scr {{ calrf[0]: {:?}, calrf[1]: {:?}, cwutf: {:?}, ctsf: {:?}, ctsovf: {:?}, citsf: {:?}, cssruf: {:?} }}",
+                "Scr {{ calrf[0]: {=bool:?}, calrf[1]: {=bool:?}, cwutf: {=bool:?}, ctsf: {=bool:?}, ctsovf: {=bool:?}, citsf: {=bool:?}, cssruf: {=bool:?} }}",
                 self.calrf(0usize),
                 self.calrf(1usize),
                 self.cwutf(),
@@ -1593,78 +1593,78 @@ pub mod regs {
         #[doc = "Alarm flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn alrf(&self, n: usize) -> super::vals::Alrf {
+        pub const fn alrf(&self, n: usize) -> bool {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Alrf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Alarm flag"]
         #[inline(always)]
-        pub const fn set_alrf(&mut self, n: usize, val: super::vals::Alrf) {
+        pub const fn set_alrf(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Wakeup timer flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn wutf(&self) -> super::vals::Wutf {
+        pub const fn wutf(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Wutf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Wakeup timer flag"]
         #[inline(always)]
-        pub const fn set_wutf(&mut self, val: super::vals::Wutf) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_wutf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "Timestamp flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn tsf(&self) -> super::vals::Tsf {
+        pub const fn tsf(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Tsf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Timestamp flag"]
         #[inline(always)]
-        pub const fn set_tsf(&mut self, val: super::vals::Tsf) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_tsf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "Timestamp overflow flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn tsovf(&self) -> super::vals::Tsovf {
+        pub const fn tsovf(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Tsovf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Timestamp overflow flag"]
         #[inline(always)]
-        pub const fn set_tsovf(&mut self, val: super::vals::Tsovf) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_tsovf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Internal timestamp flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn itsf(&self) -> super::vals::Itsf {
+        pub const fn itsf(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Itsf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Internal timestamp flag"]
         #[inline(always)]
-        pub const fn set_itsf(&mut self, val: super::vals::Itsf) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_itsf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "SSR underflow flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ssruf(&self) -> super::vals::Ssruf {
+        pub const fn ssruf(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Ssruf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "SSR underflow flag"]
         #[inline(always)]
-        pub const fn set_ssruf(&mut self, val: super::vals::Ssruf) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_ssruf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
     impl Default for Sr {
@@ -1692,7 +1692,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ alrf[0]: {:?}, alrf[1]: {:?}, wutf: {:?}, tsf: {:?}, tsovf: {:?}, itsf: {:?}, ssruf: {:?} }}",
+                "Sr {{ alrf[0]: {=bool:?}, alrf[1]: {=bool:?}, wutf: {=bool:?}, tsf: {=bool:?}, tsovf: {=bool:?}, itsf: {=bool:?}, ssruf: {=bool:?} }}",
                 self.alrf(0usize),
                 self.alrf(1usize),
                 self.wutf(),
@@ -2079,14 +2079,14 @@ pub mod regs {
         #[doc = "AM/PM notation"]
         #[must_use]
         #[inline(always)]
-        pub const fn pm(&self) -> bool {
+        pub const fn pm(&self) -> super::vals::Ampm {
             let val = (self.0 >> 22usize) & 0x01;
-            val != 0
+            super::vals::Ampm::from_bits(val as u8)
         }
         #[doc = "AM/PM notation"]
         #[inline(always)]
-        pub const fn set_pm(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        pub const fn set_pm(&mut self, val: super::vals::Ampm) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val.to_bits() as u32) & 0x01) << 22usize);
         }
     }
     impl Default for Tstr {
@@ -2114,7 +2114,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Tstr {{ su: {=u8:?}, st: {=u8:?}, mnu: {=u8:?}, mnt: {=u8:?}, hu: {=u8:?}, ht: {=u8:?}, pm: {=bool:?} }}",
+                "Tstr {{ su: {=u8:?}, st: {=u8:?}, mnu: {=u8:?}, mnt: {=u8:?}, hu: {=u8:?}, ht: {=u8:?}, pm: {:?} }}",
                 self.su(),
                 self.st(),
                 self.mnu(),
@@ -2223,104 +2223,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Alrf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm A register (RTC_ALRMAR)"]
-        Match = 0x01,
-    }
-    impl Alrf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Alrf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Alrf {
-        #[inline(always)]
-        fn from(val: u8) -> Alrf {
-            Alrf::from_bits(val)
-        }
-    }
-    impl From<Alrf> for u8 {
-        #[inline(always)]
-        fn from(val: Alrf) -> u8 {
-            Alrf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Alrfclr {
-        #[doc = "Alarm x event generates a trigger event and ALRxF must be cleared by software to allow next alarm event."]
-        Manual = 0x0,
-        #[doc = "Alarm x event generates a trigger event. ALRxF is automatically cleared by hardware after 1 ck_apre cycle."]
-        Automatic = 0x01,
-    }
-    impl Alrfclr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Alrfclr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Alrfclr {
-        #[inline(always)]
-        fn from(val: u8) -> Alrfclr {
-            Alrfclr::from_bits(val)
-        }
-    }
-    impl From<Alrfclr> for u8 {
-        #[inline(always)]
-        fn from(val: Alrfclr) -> u8 {
-            Alrfclr::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Alrmf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when the time/date registers (RTC_TR and RTC_DR) match the Alarm A register (RTC_ALRMAR)"]
-        Match = 0x01,
-    }
-    impl Alrmf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Alrmf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Alrmf {
-        #[inline(always)]
-        fn from(val: u8) -> Alrmf {
-            Alrmf::from_bits(val)
-        }
-    }
-    impl From<Alrmf> for u8 {
-        #[inline(always)]
-        fn from(val: Alrmf) -> u8 {
-            Alrmf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum AlrmrMsk {
-        #[doc = "Alarm set if the date/day match"]
+        #[doc = "Alarm is set only if this field matches"]
         ToMatch = 0x0,
-        #[doc = "Date/day don’t care in Alarm comparison"]
+        #[doc = "This field is don't care in the alarm comparison"]
         NotMatch = 0x01,
     }
     impl AlrmrMsk {
@@ -2343,38 +2249,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: AlrmrMsk) -> u8 {
             AlrmrMsk::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AlrmrPm {
-        #[doc = "AM or 24-hour format"]
-        Am = 0x0,
-        #[doc = "PM"]
-        Pm = 0x01,
-    }
-    impl AlrmrPm {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AlrmrPm {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AlrmrPm {
-        #[inline(always)]
-        fn from(val: u8) -> AlrmrPm {
-            AlrmrPm::from_bits(val)
-        }
-    }
-    impl From<AlrmrPm> for u8 {
-        #[inline(always)]
-        fn from(val: AlrmrPm) -> u8 {
-            AlrmrPm::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2421,8 +2295,8 @@ is don’t care."]
 in RTC_SSR) is free-running"]
         FreeRunning = 0x0,
         #[doc = "The synchronous binary counter (SS\\[31:0\\]
-in RTC_SSR) is running from 0xFFFF FFFF to RTC_ALRMABINR → SS\\[31:0\\]
-value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR → SS\\[31:0\\]"]
+in RTC_SSR) is running from 0xFFFF FFFF to the RTC_ALRxBINR.SS\\[31:0\\]
+value and is automatically reloaded with 0xFFFF FFFF when reaching it"]
         Alrmbinr = 0x01,
     }
     impl AlrmssrSsclr {
@@ -2534,7 +2408,7 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
         Binary = 0x01,
         #[doc = "Free running BCD calendar and Binary modes"]
         BinBcd = 0x02,
-        #[doc = "Free running BCD calendar and Binary modes"]
+        #[doc = "Free running BCD calendar and Binary modes (same as BinBCD)"]
         BinBcd2 = 0x03,
     }
     impl Bin {
@@ -2557,131 +2431,6 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
         #[inline(always)]
         fn from(val: Bin) -> u8 {
             Bin::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Calp {
-        #[doc = "No RTCCLK pulses are added"]
-        NoChange = 0x0,
-        #[doc = "One RTCCLK pulse is effectively inserted every 2^11 pulses (frequency increased by 488.5 ppm)"]
-        IncreaseFreq = 0x01,
-    }
-    impl Calp {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Calp {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Calp {
-        #[inline(always)]
-        fn from(val: u8) -> Calp {
-            Calp::from_bits(val)
-        }
-    }
-    impl From<Calp> for u8 {
-        #[inline(always)]
-        fn from(val: Calp) -> u8 {
-            Calp::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Calrf {
-        _RESERVED_0 = 0x0,
-        #[doc = "Clear interrupt flag by writing 1"]
-        Clear = 0x01,
-    }
-    impl Calrf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Calrf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Calrf {
-        #[inline(always)]
-        fn from(val: u8) -> Calrf {
-            Calrf::from_bits(val)
-        }
-    }
-    impl From<Calrf> for u8 {
-        #[inline(always)]
-        fn from(val: Calrf) -> u8 {
-            Calrf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Calw16 {
-        _RESERVED_0 = 0x0,
-        #[doc = "When CALW16 is set to ‘1’, the 16-second calibration cycle period is selected.This bit must not be set to ‘1’ if CALW8=1"]
-        SixteenSeconds = 0x01,
-    }
-    impl Calw16 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Calw16 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Calw16 {
-        #[inline(always)]
-        fn from(val: u8) -> Calw16 {
-            Calw16::from_bits(val)
-        }
-    }
-    impl From<Calw16> for u8 {
-        #[inline(always)]
-        fn from(val: Calw16) -> u8 {
-            Calw16::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Calw8 {
-        _RESERVED_0 = 0x0,
-        #[doc = "When CALW8 is set to ‘1’, the 8-second calibration cycle period is selected"]
-        EightSeconds = 0x01,
-    }
-    impl Calw8 {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Calw8 {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Calw8 {
-        #[inline(always)]
-        fn from(val: u8) -> Calw8 {
-            Calw8::from_bits(val)
-        }
-    }
-    impl From<Calw8> for u8 {
-        #[inline(always)]
-        fn from(val: Calw8) -> u8 {
-            Calw8::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -2748,68 +2497,6 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
             Fmt::to_bits(val)
         }
     }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Itsf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when a timestamp on the internal event occurs"]
-        TimestampEvent = 0x01,
-    }
-    impl Itsf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Itsf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Itsf {
-        #[inline(always)]
-        fn from(val: u8) -> Itsf {
-            Itsf::from_bits(val)
-        }
-    }
-    impl From<Itsf> for u8 {
-        #[inline(always)]
-        fn from(val: Itsf) -> u8 {
-            Itsf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Itsmf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when a timestamp on the internal event occurs"]
-        TimestampEvent = 0x01,
-    }
-    impl Itsmf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Itsmf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Itsmf {
-        #[inline(always)]
-        fn from(val: u8) -> Itsmf {
-            Itsmf::from_bits(val)
-        }
-    }
-    impl From<Itsmf> for u8 {
-        #[inline(always)]
-        fn from(val: Itsmf) -> u8 {
-            Itsmf::to_bits(val)
-        }
-    }
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Key(u8);
@@ -2868,9 +2555,9 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lpcal {
-        #[doc = "Calibration window is 220 RTCCLK, which is a high-consumption mode. This mode should be set only when less than 32s calibration window is required"]
+        #[doc = "Calibration window is 2^20 RTCCLK, which is a high-consumption mode. This mode should be set only when less than 32s calibration window is required"]
         Rtcclk = 0x0,
-        #[doc = "Calibration window is 220 ck_apre, which is the required configuration for ultra-low consumption mode"]
+        #[doc = "Calibration window is 2^20 ck_apre, which is the required configuration for ultra-low consumption mode"]
         CkApre = 0x01,
     }
     impl Lpcal {
@@ -2936,9 +2623,9 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pol {
-        #[doc = "The pin is high when ALRAF/ALRBF/WUTF is asserted (depending on OSEL\\[1:0\\])"]
+        #[doc = "The pin is high when ALRAF/ALRBF/WUTF is asserted (depending on OSEL\\[1:0\\]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1)"]
         High = 0x0,
-        #[doc = "The pin is low when ALRAF/ALRBF/WUTF is asserted (depending on OSEL\\[1:0\\])"]
+        #[doc = "The pin is low when ALRAF/ALRBF/WUTF is asserted (depending on OSEL\\[1:0\\]), or when a TAMPxF/ITAMPxF is asserted (if TAMPOE = 1)"]
         Low = 0x01,
     }
     impl Pol {
@@ -2961,99 +2648,6 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
         #[inline(always)]
         fn from(val: Pol) -> u8 {
             Pol::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Recalpf {
-        _RESERVED_0 = 0x0,
-        #[doc = "The RECALPF status flag is automatically set to 1 when software writes to the RTC_CALR register, indicating that the RTC_CALR register is blocked. When the new calibration settings are taken into account, this bit returns to 0"]
-        Pending = 0x01,
-    }
-    impl Recalpf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Recalpf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Recalpf {
-        #[inline(always)]
-        fn from(val: u8) -> Recalpf {
-            Recalpf::from_bits(val)
-        }
-    }
-    impl From<Recalpf> for u8 {
-        #[inline(always)]
-        fn from(val: Recalpf) -> u8 {
-            Recalpf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ssruf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when the SSR rolls under 0. SSRUF is not set when SSCLR=1"]
-        Underflow = 0x01,
-    }
-    impl Ssruf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ssruf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ssruf {
-        #[inline(always)]
-        fn from(val: u8) -> Ssruf {
-            Ssruf::from_bits(val)
-        }
-    }
-    impl From<Ssruf> for u8 {
-        #[inline(always)]
-        fn from(val: Ssruf) -> u8 {
-            Ssruf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ssrumf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when the SSR rolls under 0. SSRUF is not set when SSCLR=1"]
-        Underflow = 0x01,
-    }
-    impl Ssrumf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ssrumf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ssrumf {
-        #[inline(always)]
-        fn from(val: u8) -> Ssrumf {
-            Ssrumf::from_bits(val)
-        }
-    }
-    impl From<Ssrumf> for u8 {
-        #[inline(always)]
-        fn from(val: Ssrumf) -> u8 {
-            Ssrumf::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3124,130 +2718,6 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Tsf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when a time-stamp event occurs"]
-        TimestampEvent = 0x01,
-    }
-    impl Tsf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Tsf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Tsf {
-        #[inline(always)]
-        fn from(val: u8) -> Tsf {
-            Tsf::from_bits(val)
-        }
-    }
-    impl From<Tsf> for u8 {
-        #[inline(always)]
-        fn from(val: Tsf) -> u8 {
-            Tsf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Tsmf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when a time-stamp event occurs"]
-        TimestampEvent = 0x01,
-    }
-    impl Tsmf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Tsmf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Tsmf {
-        #[inline(always)]
-        fn from(val: u8) -> Tsmf {
-            Tsmf::from_bits(val)
-        }
-    }
-    impl From<Tsmf> for u8 {
-        #[inline(always)]
-        fn from(val: Tsmf) -> u8 {
-            Tsmf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Tsovf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when a time-stamp event occurs while TSF is already set"]
-        Overflow = 0x01,
-    }
-    impl Tsovf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Tsovf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Tsovf {
-        #[inline(always)]
-        fn from(val: u8) -> Tsovf {
-            Tsovf::from_bits(val)
-        }
-    }
-    impl From<Tsovf> for u8 {
-        #[inline(always)]
-        fn from(val: Tsovf) -> u8 {
-            Tsovf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Tsovmf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when a time-stamp event occurs while TSF is already set"]
-        Overflow = 0x01,
-    }
-    impl Tsovmf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Tsovmf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Tsovmf {
-        #[inline(always)]
-        fn from(val: u8) -> Tsovmf {
-            Tsovmf::from_bits(val)
-        }
-    }
-    impl From<Tsovmf> for u8 {
-        #[inline(always)]
-        fn from(val: Tsovmf) -> u8 {
-            Tsovmf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wucksel {
         #[doc = "RTC/16 clock is selected"]
         Div16 = 0x0,
@@ -3259,10 +2729,12 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
         Div2 = 0x03,
         #[doc = "ck_spre (usually 1 Hz) clock is selected"]
         ClockSpare = 0x04,
-        _RESERVED_5 = 0x05,
+        #[doc = "ck_spre (usually 1 Hz) clock is selected (same as ClockSpare)"]
+        ClockSpareAlt = 0x05,
         #[doc = "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value"]
         ClockSpareWithOffset = 0x06,
-        _RESERVED_7 = 0x07,
+        #[doc = "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value (same as ClockSpareWithOffset)"]
+        ClockSpareWithOffsetAlt = 0x07,
     }
     impl Wucksel {
         #[inline(always)]
@@ -3284,68 +2756,6 @@ value and is automatically reloaded with 0xFFFF FFFF when reaching RTC_ALRMABINR
         #[inline(always)]
         fn from(val: Wucksel) -> u8 {
             Wucksel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wutf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when the wakeup auto-reload counter reaches 0"]
-        Zero = 0x01,
-    }
-    impl Wutf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wutf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wutf {
-        #[inline(always)]
-        fn from(val: u8) -> Wutf {
-            Wutf::from_bits(val)
-        }
-    }
-    impl From<Wutf> for u8 {
-        #[inline(always)]
-        fn from(val: Wutf) -> u8 {
-            Wutf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wutmf {
-        _RESERVED_0 = 0x0,
-        #[doc = "This flag is set by hardware when the wakeup auto-reload counter reaches 0"]
-        Zero = 0x01,
-    }
-    impl Wutmf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wutmf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Wutmf {
-        #[inline(always)]
-        fn from(val: u8) -> Wutmf {
-            Wutmf::from_bits(val)
-        }
-    }
-    impl From<Wutmf> for u8 {
-        #[inline(always)]
-        fn from(val: Wutmf) -> u8 {
-            Wutmf::to_bits(val)
         }
     }
 }

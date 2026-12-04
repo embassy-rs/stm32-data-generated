@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hsotr",
-                description: Some("Offset trimming register in low-power mode"),
+                description: Some("Offset trimming register in high-speed mode"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tstref",
-                    description: Some("Output the internal reference voltage"),
+                    description: Some("OPAMP calibration reference voltage output control (reserved for test)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
@@ -141,20 +141,20 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Hsotr",
             extends: None,
-            description: Some("Offset trimming register in low-power mode"),
+            description: Some("Offset trimming register in high-speed mode"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "trimlpoffsetn",
-                    description: Some("Offset trimming value (NMOS)"),
+                    name: "trimhsoffsetn",
+                    description: Some("High-speed mode offset trimming value (NMOS)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 5,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "trimlpoffsetp",
-                    description: Some("Offset trimming value (PMOS)"),
+                    name: "trimhsoffsetp",
+                    description: Some("High-speed mode offset trimming value (PMOS)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 5,
                     array: None,
@@ -227,18 +227,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Gain16FilteringVinm0",
-                    description: Some("Non-inverting internal gain 8 with filtering on INM0, VREF- referenced"),
+                    description: Some("Non-inverting internal gain 16 with filtering on INM0, VREF- referenced"),
                     value: 7,
                 },
                 EnumVariant {
-                    name: "Gain16invGainNeg15InputVinm0",
-                    description: Some("Inverting gain=-15/ Non-inverting gain =16 with INM0 node for input or bias"),
+                    name: "Gain16InputVinm0",
+                    description: Some("Inverting gain -15 / non-inverting gain 16 with INM0 node for input or bias"),
                     value: 11,
                 },
                 EnumVariant {
-                    name: "Gain16invGainNeg15InputVinm0filteringVinm1",
+                    name: "Gain16InputVinm0filteringVinm1",
                     description: Some(
-                        "Inverting gain=-15/ Non-inverting gain =16 with INM0 node for input or bias, INM1 node for filtering",
+                        "Inverting gain -15 / non-inverting gain 16 with INM0 node for input or bias, INM1 node for filtering",
                     ),
                     value: 15,
                 },
@@ -253,14 +253,14 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
-                    name: "Gain2invGainNeg1InputVinm0",
-                    description: Some("Inverting gain=-1/ Non-inverting gain =2 with INM0 node for input or bias"),
+                    name: "Gain2InputVinm0",
+                    description: Some("Inverting gain -1 / non-inverting gain 2 with INM0 node for input or bias"),
                     value: 8,
                 },
                 EnumVariant {
-                    name: "Gain2invGainNeg1InputVinm0filteringVinm1",
+                    name: "Gain2InputVinm0filteringVinm1",
                     description: Some(
-                        "Inverting gain=-1/ Non-inverting gain =2 with INM0 node for input or bias, INM1 node for filtering",
+                        "Inverting gain -1 / non-inverting gain 2 with INM0 node for input or bias, INM1 node for filtering",
                     ),
                     value: 12,
                 },
@@ -275,14 +275,14 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 5,
                 },
                 EnumVariant {
-                    name: "Gain4invGainNeg3InputVinm0",
-                    description: Some("Inverting gain=-3/ Non-inverting gain =4 with INM0 node for input or bias"),
+                    name: "Gain4InputVinm0",
+                    description: Some("Inverting gain -3 / non-inverting gain 4 with INM0 node for input or bias"),
                     value: 9,
                 },
                 EnumVariant {
-                    name: "Gain4invGainNeg3InputVinm0filteringVinm1",
+                    name: "Gain4InputVinm0filteringVinm1",
                     description: Some(
-                        "Inverting gain=-3/ Non-inverting gain =4 with INM0 node for input or bias, INM1 node for filtering",
+                        "Inverting gain -3 / non-inverting gain 4 with INM0 node for input or bias, INM1 node for filtering",
                     ),
                     value: 13,
                 },
@@ -297,14 +297,14 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 6,
                 },
                 EnumVariant {
-                    name: "Gain8invGainNeg7InputVinm0",
-                    description: Some("Inverting gain=-7/ Non-inverting gain =8 with INM0 node for input or bias"),
+                    name: "Gain8InputVinm0",
+                    description: Some("Inverting gain -7 / non-inverting gain 8 with INM0 node for input or bias"),
                     value: 10,
                 },
                 EnumVariant {
-                    name: "Gain8invGainNeg7InputVinm0filteringVinm1",
+                    name: "Gain8InputVinm0filteringVinm1",
                     description: Some(
-                        "Inverting gain=-7/ Non-inverting gain =8 with INM0 node for input or bias, INM1 node for filtering",
+                        "Inverting gain -7 / non-inverting gain 8 with INM0 node for input or bias, INM1 node for filtering",
                     ),
                     value: 14,
                 },
@@ -317,25 +317,25 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Follower",
-                    description: Some("opamp_out connected to OPAMP_VINM input (Follower mode)"),
+                    description: Some("opamp_out connected to OPAMP_VINM input (follower mode)"),
                     value: 3,
-                },
-                EnumVariant {
-                    name: "Inm0",
-                    description: Some("INM0 connected to OPAMP_VINM input"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Inm1",
-                    description: Some("INM1 connected to OPAMP_VINM input"),
-                    value: 1,
                 },
                 EnumVariant {
                     name: "Pga",
                     description: Some(
-                        "Feedback resistor connected to the OPAMP_VINM input (PGA mode), Inverting input selection depends on the PGA_GAIN setting",
+                        "Feedback resistor connected to OPAMP_VINM input (PGA mode), inverting input selection depends on the PGA_GAIN setting",
                     ),
                     value: 2,
+                },
+                EnumVariant {
+                    name: "Vinm0",
+                    description: Some("INM0 connected to OPAMP_VINM input"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Vinm1",
+                    description: Some("INM1 connected to OPAMP_VINM input"),
+                    value: 1,
                 },
             ],
         },
@@ -345,18 +345,18 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "DacOut",
-                    description: Some("DAC connected to VINP"),
+                    name: "Dac",
+                    description: Some("dac_out connected to OPAMP_VINP"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "GpioInp0",
-                    description: Some("GPIO INP0 connected to VINP"),
+                    name: "Vinp0",
+                    description: Some("GPIO INP0 connected to OPAMP_VINP"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "GpioInp2",
-                    description: Some("GPIO INP2 connected to OPAMP_VINP (not available on all chips)"),
+                    name: "Vinp2",
+                    description: Some("GPIO INP2 connected to OPAMP_VINP (only on STM32H5, reserved on STM32H7)"),
                     value: 2,
                 },
             ],

@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "optcr2",
-                description: Some("Flash option control register"),
+                description: Some("Flash option control register 2"),
                 array: None,
                 byte_offset: 0x1c,
                 inner: BlockItemInner::Register(Register {
@@ -257,15 +257,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bor_lev",
-                    description: Some("BOR reset Level"),
+                    description: Some("BOR reset level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("BorLev"),
                 },
                 Field {
                     name: "wwdg_sw",
-                    description: Some("User option bytes"),
+                    description: Some("Window watchdog selection (0: hardware, 1: software)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -273,7 +273,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iwdg_sw",
-                    description: Some("WDG_SW User option bytes"),
+                    description: Some("Independent watchdog selection (0: hardware, 1: software)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -281,7 +281,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP User option bytes"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -289,7 +289,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY User option bytes"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -297,11 +297,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rdp",
-                    description: Some("Read protect"),
+                    description: Some("Read protection level"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rdp"),
                 },
                 Field {
                     name: "n_wrp",
@@ -376,8 +376,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "pcro_pi",
-                    description: Some("PCROP option byte"),
+                    name: "pcrop",
+                    description: Some("PCROP protection active, one bit per sector"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -385,7 +385,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcrop_rdp",
-                    description: Some("PCROP zone preserved when RDP level decreased"),
+                    description: Some(
+                        "PCROP zone erase when RDP level decreased (0: kept, partial mass erase; 1: erased, full mass erase)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -449,7 +451,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rderr",
-                    description: Some("RDERR"),
+                    description: Some("PCROP protection error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -467,6 +469,33 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "BorLev",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("BOR off, POR/PDR reset threshold level is applied"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1 (VBOR1)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2 (VBOR2)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3 (VBOR3)"),
+                    value: 0,
+                },
+            ],
+        },
         Enum {
             name: "Latency",
             description: None,
@@ -578,6 +607,28 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Psize8",
                     description: Some("Program x8"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Rdp",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("Level 0, no protection"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("Level 1, read protection (any value other than 0xAA and 0xCC)"),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("Level 2, chip protection"),
+                    value: 204,
                 },
             ],
         },

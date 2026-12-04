@@ -81,6 +81,39 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
+                    name: "d3pmr",
+                    description: Some("D3 pending mask register"),
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 32 })),
+                    byte_offset: 0xc,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Lines"),
+                    }),
+                },
+                BlockItem {
+                    name: "d3pcrl",
+                    description: Some("D3 pending clear selection register low, lines 0-15 of the bank"),
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 32 })),
+                    byte_offset: 0x10,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("D3pcr"),
+                    }),
+                },
+                BlockItem {
+                    name: "d3pcrh",
+                    description: Some("D3 pending clear selection register high, lines 16-31 of the bank"),
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 32 })),
+                    byte_offset: 0x14,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("D3pcr"),
+                    }),
+                },
+                BlockItem {
                     name: "cpu",
                     description: Some("CPU-specific registers"),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 64 })),
@@ -90,19 +123,37 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    fieldsets: &[FieldSet {
-        name: "Lines",
-        extends: None,
-        description: Some("EXTI lines register, 1 bit per line"),
-        bit_size: 32,
-        fields: &[Field {
-            name: "line",
-            description: Some("EXTI line"),
-            bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-            bit_size: 1,
-            array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
-            enumm: None,
-        }],
-    }],
+    fieldsets: &[
+        FieldSet {
+            name: "D3pcr",
+            extends: None,
+            description: Some("D3 pending clear selection register, 2 bits per line"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "pcs",
+                description: Some(
+                    "D3 pending request clear input signal selection. 0: DMA ch6 event, 1: DMA ch7 event, 2: LPTIM4 out, 3: LPTIM5 out.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 2,
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 2 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Lines",
+            extends: None,
+            description: Some("EXTI lines register, 1 bit per line"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "line",
+                description: Some("EXTI line"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
+                enumm: None,
+            }],
+        },
+    ],
     enums: &[],
 };

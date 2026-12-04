@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Lptim",
         extends: None,
-        description: Some("Low power timer with Output Compare"),
+        description: Some("Low-power timer."),
         items: &[
             BlockItem {
                 name: "isr",
@@ -12,7 +12,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Isr"),
                 }),
@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Icr"),
                 }),
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cmp",
-                description: Some("LPTIM compare register 1."),
+                description: Some("LPTIM compare register."),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -96,13 +96,24 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "or",
-                description: Some("LPTIM option register."),
+                description: Some("LPTIM option register. Not on STM32G0, STM32WB50/WB30 and STM32WB10."),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Or"),
+                }),
+            },
+            BlockItem {
+                name: "cfgr2",
+                description: Some("LPTIM configuration register 2. Only on STM32G0."),
+                array: None,
+                byte_offset: 0x24,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cfgr2"),
                 }),
             },
         ],
@@ -116,7 +127,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "arr",
                 description: Some(
-                    "Auto reload value ARR is the autoreload value for the LPTIM. This value must be strictly greater than the CCRx[15:0] value.",
+                    "Auto reload value ARR is the autoreload value for the LPTIM. This value must be strictly greater than the CMP[15:0] value.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
@@ -181,7 +192,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "trigsel",
                     description: Some(
-                        "Trigger selector The TRIGSEL bits select the trigger source that serves as a trigger event for the LPTIM among the below 8 available sources: See for details.",
+                        "Trigger selector. Selects which of the 8 lptim_ext_trigN sources serves as a trigger event for the LPTIM. The mapping of lptim_ext_trigN to signals is device-specific.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 3,
@@ -216,9 +227,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wavpol",
-                    description: Some(
-                        "Waveform shape polarity The WAVEPOL bit controls the output polarity Note: If the LPTIM implements at least one capture/compare channel, this bit is reserved. Please refer to.",
-                    ),
+                    description: Some("Waveform shape polarity The WAVPOL bit controls the output polarity."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -227,7 +236,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "preload",
                     description: Some(
-                        "Registers update mode The PRELOAD bit controls the LPTIM_ARR, LPTIM_RCR and the LPTIM_CCRx registers update modality.",
+                        "Registers update mode The PRELOAD bit controls the LPTIM_ARR and the LPTIM_CMP registers update modality.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -257,15 +266,29 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Cfgr2",
+            extends: None,
+            description: Some("LPTIM configuration register 2."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "insel",
+                description: Some(
+                    "LPTIM input x selection (INxSEL). Controls the LPTIM input x multiplexer, which connects LPTIM input x to one of the available inputs. The connections are device- and instance-specific.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 2,
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Cmp",
             extends: None,
-            description: Some("LPTIM compare register 1."),
+            description: Some("LPTIM compare register."),
             bit_size: 32,
             fields: &[Field {
                 name: "cmp",
-                description: Some(
-                    "Capture/compare 1 value If channel CC1 is configured as output: CCR1 is the value to be loaded in the capture/compare 1 register. Depending on the PRELOAD option, the CCR1 register is immediately updated if the PRELOAD bit is reset and updated at next LPTIM update event if PREOAD bit is reset. The capture/compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on OC1 output. If channel CC1 is configured as input: CCR1 contains the counter value transferred by the last input capture 1 event. The LPTIM_CCR1 register is read-only and cannot be programmed. If LPTIM does not implement any channel: The compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on LPTIM output.",
-                ),
+                description: Some("Compare value. CMP is the compare value used by the LPTIM."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
@@ -353,7 +376,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cccf",
                     description: Some(
-                        "Capture/compare 1 clear flag Writing 1 to this bit clears the CC1IF flag in the LPTIM_ISR register.",
+                        "Compare match clear flag (CMPMCF). Writing 1 to this bit clears the CCIF (CMPM) flag in the LPTIM_ISR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -383,7 +406,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cmpokcf",
                     description: Some(
-                        "Compare register 1 update OK clear flag Writing 1 to this bit clears the CMP1OK flag in the LPTIM_ISR register.",
+                        "Compare register update OK clear flag. Writing 1 to this bit clears the CMPOK flag in the LPTIM_ISR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -430,7 +453,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ccie",
-                    description: Some("Capture/compare 1 interrupt enable."),
+                    description: Some("Compare match interrupt enable (CMPMIE)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 9 })),
@@ -454,7 +477,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cmpokie",
-                    description: Some("Compare register 1 update OK interrupt enable."),
+                    description: Some("Compare register update OK interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 1, stride: 16 })),
@@ -499,7 +522,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ccif",
                     description: Some(
-                        "Compare 1 interrupt flag The CC1IF flag is set by hardware to inform application that LPTIM_CNT register value matches the compare register's value. The CC1IF flag can be cleared by writing 1 to the CC1CF bit in the LPTIM_ICR register.",
+                        "Compare match (CMPM). Set by hardware to inform application that LPTIM_CNT register value reached the LPTIM_CMP register's value. Cleared by writing 1 to the CCCF (CMPMCF) bit in the LPTIM_ICR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -529,7 +552,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cmpok",
                     description: Some(
-                        "Compare register 1 update OK CMP1OK is set by hardware to inform application that the APB bus write operation to the LPTIM_CCR1 register has been successfully completed. CMP1OK flag can be cleared by writing 1 to the CMP1OKCF bit in the LPTIM_ICR register.",
+                        "Compare register update OK. CMPOK is set by hardware to inform application that the APB bus write operation to the LPTIM_CMP register has been successfully completed. CMPOK flag can be cleared by writing 1 to the CMPOKCF bit in the LPTIM_ICR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -567,6 +590,22 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Or",
+            extends: None,
+            description: Some("LPTIM option register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "or",
+                description: Some(
+                    "Option register bit x (OR_x). LPTIM1 OR_0/OR_1 connect input 1/input 2 to COMP1_OUT/COMP2_OUT instead of the I/O. LPTIM2 OR_0/OR_1 connect input 1 to COMP1_OUT/COMP2_OUT (both set: COMP1_OUT OR COMP2_OUT). STM32WB15 has only OR_0.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
+                enumm: None,
+            }],
         },
     ],
     enums: &[
@@ -726,14 +765,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Negative",
                     description: Some(
-                        "The LPTIM output reflects the inverse of the compare results between LPTIM_ARR and LPTIM_CMP registers.",
+                        "The LPTIM output reflects the inverse of the compare results between LPTIM_CNT and LPTIM_CMP registers.",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Positive",
                     description: Some(
-                        "The LPTIM output reflects the compare results between LPTIM_ARR and LPTIM_CMP registers.",
+                        "The LPTIM output reflects the compare results between LPTIM_CNT and LPTIM_CMP registers.",
                     ),
                     value: 0,
                 },

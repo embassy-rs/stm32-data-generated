@@ -127,7 +127,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ncc1",
-                    description: Some("NMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>."),
+                    description: Some("NMOS compensation code of the I/Os supplied by VDD."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -135,7 +135,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcc1",
-                    description: Some("PMOS compensation code of the I/Os supplied by Vless thansub>DDless than/sub>."),
+                    description: Some("PMOS compensation code of the I/Os supplied by VDD."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -143,9 +143,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ncc2",
-                    description: Some(
-                        "NMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
-                    ),
+                    description: Some("NMOS compensation code of the I/Os supplied by VDDIO2."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -153,9 +151,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcc2",
-                    description: Some(
-                        "PMOS compensation code of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
-                    ),
+                    description: Some("PMOS compensation code of the I/Os supplied by VDDIO2."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
                     array: None,
@@ -183,7 +179,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "en2",
@@ -199,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "rdy1",
@@ -227,9 +223,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ncv1",
-                    description: Some(
-                        "NMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>.",
-                    ),
+                    description: Some("NMOS compensation value of the I/Os supplied by VDD."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -237,9 +231,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcv1",
-                    description: Some(
-                        "PMOS compensation value of the I/Os supplied by Vless thansub>DDless than/sub>.",
-                    ),
+                    description: Some("PMOS compensation value of the I/Os supplied by VDD."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -247,9 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ncv2",
-                    description: Some(
-                        "NMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
-                    ),
+                    description: Some("NMOS compensation value of the I/Os supplied by VDDIO2."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -257,9 +247,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pcv2",
-                    description: Some(
-                        "PMOS compensation value of the I/Os supplied by Vless thansub>DDIO2less than/sub>.",
-                    ),
+                    description: Some("PMOS compensation value of the I/Os supplied by VDDIO2."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
                     array: None,
@@ -307,7 +295,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb6_fmp",
-                    description: Some("Fast-mode Plus driving capability activation on PBi."),
+                    description: Some("Fast-mode Plus driving capability activation on PB6."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -315,7 +303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb7_fmp",
-                    description: Some("Fast-mode Plus driving capability activation on PBi."),
+                    description: Some("Fast-mode Plus driving capability activation on PB7."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -323,7 +311,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb8_fmp",
-                    description: Some("Fast-mode Plus driving capability activation on PBi."),
+                    description: Some("Fast-mode Plus driving capability activation on PB8."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -331,8 +319,24 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pb9_fmp",
-                    description: Some("Fast-mode Plus driving capability activation on PBi."),
+                    description: Some("Fast-mode Plus driving capability activation on PB9."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tsc_g2_io1_comp",
+                    description: Some("Comparator mode for TSC G2_IO1 on PB4 (only on STM32U3B5/3C5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tsc_g2_io3_comp",
+                    description: Some("Comparator mode for TSC G2_IO3 on PB6 (only on STM32U3B5/3C5)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -440,56 +444,16 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("SYSCFG FPU interrupt mask register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "fpu_ioie",
-                    description: Some("Floating point unit interrupt enable bit-invalid operation."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpu_dzie",
-                    description: Some("Floating point unit interrupt enable bit-divide-by-zero."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpu_ufie",
-                    description: Some("Floating point unit interrupt enable bit-underflow."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpu_ofie",
-                    description: Some("Floating point unit interrupt enable bit-overflow."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpu_idie",
-                    description: Some("Floating point unit interrupt enable bit-input denormal."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "fpu_ix_ie",
-                    description: Some("Floating point unit interrupt enable bit-inexact."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "fpu_ie",
+                description: Some(
+                    "Floating point unit interrupts enable bits (bit 0: invalid operation, 1: divide-by-zero, 2: underflow, 3: overflow, 4: input denormal, 5: inexact).",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 6,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Rsscmdr",
@@ -540,26 +504,45 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "IrMod",
-        description: None,
-        bit_size: 2,
-        variants: &[
-            EnumVariant {
-                name: "Tim16",
-                description: Some("TIM16."),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Uart4",
-                description: Some("UART4."),
-                value: 2,
-            },
-            EnumVariant {
-                name: "Usart1",
-                description: Some("USART1."),
-                value: 1,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Cs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Cell",
+                    description: Some("I/O code from the cell (available in SYSCFG_CCVR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("I/O code from SYSCFG_CCCR"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "IrMod",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Tim16",
+                    description: Some("TIM16."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Uart4",
+                    description: Some("UART4."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Usart1",
+                    description: Some("USART1."),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

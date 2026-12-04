@@ -12,7 +12,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Idcode"),
                 }),
@@ -56,31 +56,42 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
             },
             BlockItem {
-                name: "dbg_auth_host",
+                name: "auth_host",
                 description: Some("DBGMCU debug authentication mailbox host register."),
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("DbgAuthHost"),
+                    fieldset: Some("AuthHost"),
                 }),
             },
             BlockItem {
-                name: "dbg_auth_device",
+                name: "auth_device",
                 description: Some("DBGMCU debug authentication mailbox device register."),
                 array: None,
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("DbgAuthDevice"),
+                    fieldset: Some("AuthDevice"),
+                }),
+            },
+            BlockItem {
+                name: "auth_ack",
+                description: Some("DBGMCU debug authentication mailbox acknowledge register."),
+                array: None,
+                byte_offset: 0x108,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("AuthAck"),
                 }),
             },
             BlockItem {
@@ -89,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfd0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr4"),
                 }),
@@ -100,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfe0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr0"),
                 }),
@@ -111,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfe4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr1"),
                 }),
@@ -122,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfe8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr2"),
                 }),
@@ -133,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfec,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr3"),
                 }),
@@ -144,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xff0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr0"),
                 }),
@@ -155,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xff4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr1"),
                 }),
@@ -166,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xff8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr2"),
                 }),
@@ -177,7 +188,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xffc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr3"),
                 }),
@@ -192,7 +203,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim2_stop",
+                    name: "tim2",
                     description: Some("TIM2 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -200,7 +211,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim3_stop",
+                    name: "tim3",
                     description: Some("TIM3 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -208,7 +219,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim6_stop",
+                    name: "tim6",
                     description: Some("TIM6 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -216,7 +227,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim7_stop",
+                    name: "tim7",
                     description: Some("TIM7 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -224,7 +235,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_rtc_stop",
+                    name: "rtc",
                     description: Some("RTC stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -232,7 +243,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_wwdg_stop",
+                    name: "wwdg",
                     description: Some("WWDG stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -240,7 +251,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_iwdg_stop",
+                    name: "iwdg",
                     description: Some("IWDG stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -248,7 +259,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim2_stop",
+                    name: "lptim2",
                     description: Some("LPTIM2 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -256,7 +267,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim1_stop",
+                    name: "lptim1",
                     description: Some("LPTIM1 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -272,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim1_stop",
+                    name: "tim1",
                     description: Some("TIM1 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -280,7 +291,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim15_stop",
+                    name: "tim15",
                     description: Some("TIM15 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -288,7 +299,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim16_stop",
+                    name: "tim16",
                     description: Some("TIM16 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -296,7 +307,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim3_stop",
+                    name: "lptim3",
                     description: Some("LPTIM3 stop in debug."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -304,6 +315,62 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "AuthAck",
+            extends: None,
+            description: Some("DBGMCU debug authentication mailbox acknowledge register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "host_ack",
+                    description: Some("Access status to DBG_AUTH_HOST register."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dev_ack",
+                    description: Some("Access status to DBG_AUTH_DEVICE register."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "AuthDevice",
+            extends: None,
+            description: Some("DBGMCU debug authentication mailbox device register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "message",
+                description: Some(
+                    "Device to debug host mailbox message. During debug authentication the device communicates with the debug host via this register.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "AuthHost",
+            extends: None,
+            description: Some("DBGMCU debug authentication mailbox host register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "message",
+                description: Some(
+                    "Debug host to device mailbox message. During debug authentication the debug host communicates with the device via this register.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Cidr0",
@@ -394,38 +461,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "DbgAuthDevice",
-            extends: None,
-            description: Some("DBGMCU debug authentication mailbox device register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "message",
-                description: Some(
-                    "Device to debug host mailbox message. During debug authentication the device communicates with the debug host via this register.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "DbgAuthHost",
-            extends: None,
-            description: Some("DBGMCU debug authentication mailbox host register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "message",
-                description: Some(
-                    "Debug host to device mailbox message. During debug authentication the debug host communicates with the device via this register.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Idcode",
@@ -594,7 +629,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ap1_enabled",
                     description: Some(
-                        "Identifies whether access port AP0 is open (can be accessed via the debug port) or locked (debug access to the AP is blocked).",
+                        "Identifies whether access port AP1 is open (can be accessed via the debug port) or locked (debug access to the AP is blocked).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,

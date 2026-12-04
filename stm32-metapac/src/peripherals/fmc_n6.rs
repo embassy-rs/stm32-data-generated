@@ -3,137 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "BCH error correction code."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Bch {
-    ptr: *mut u8,
-}
-unsafe impl Send for Bch {}
-unsafe impl Sync for Bch {}
-impl Bch {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "BCH interrupt enable register."]
-    #[inline(always)]
-    pub const fn ier(self) -> crate::common::Reg<regs::Bchier, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "BCH interrupt status register."]
-    #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Bchisr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "BCH interrupt clear register."]
-    #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Bchicr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "BCH parity bits registers."]
-    #[inline(always)]
-    pub const fn pbr(self, n: usize) -> crate::common::Reg<regs::Bchpbr, crate::common::RW> {
-        assert!(n < 4usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
-    }
-    #[doc = "BCH decoder status register 0."]
-    #[inline(always)]
-    pub const fn dsr0(self) -> crate::common::Reg<regs::Bchdsr0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
-    }
-    #[doc = "BCH decoder status register 1."]
-    #[inline(always)]
-    pub const fn dsr1(self) -> crate::common::Reg<regs::Bchdsr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "BCH decoder status register 2."]
-    #[inline(always)]
-    pub const fn dsr2(self) -> crate::common::Reg<regs::Bchdsr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "BCH decoder status register 3."]
-    #[inline(always)]
-    pub const fn dsr3(self) -> crate::common::Reg<regs::Bchdsr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "BCH decoder status register 4."]
-    #[inline(always)]
-    pub const fn dsr4(self) -> crate::common::Reg<regs::Bchdsr4, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
-    }
-}
-#[doc = "NAND Command Sequencer."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Csq {
-    ptr: *mut u8,
-}
-unsafe impl Send for Csq {}
-unsafe impl Sync for Csq {}
-impl Csq {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "Command Sequencer control register."]
-    #[inline(always)]
-    pub const fn cr(self) -> crate::common::Reg<regs::Csqcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "Command Sequencer configuration register 1."]
-    #[inline(always)]
-    pub const fn cfgr1(self) -> crate::common::Reg<regs::Csqcfgr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "Command Sequencer configuration register 2."]
-    #[inline(always)]
-    pub const fn cfgr2(self) -> crate::common::Reg<regs::Csqcfgr2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Command Sequencer configuration register 3."]
-    #[inline(always)]
-    pub const fn cfgr3(self) -> crate::common::Reg<regs::Csqcfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "Command Sequencer address register 1."]
-    #[inline(always)]
-    pub const fn ar1(self) -> crate::common::Reg<regs::Csqar1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
-    }
-    #[doc = "Command Sequencer address register 2."]
-    #[inline(always)]
-    pub const fn ar2(self) -> crate::common::Reg<regs::Csqar2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-    #[doc = "Command Sequencer interrupt enable register."]
-    #[inline(always)]
-    pub const fn ier(self) -> crate::common::Reg<regs::Csqier, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
-    }
-    #[doc = "Command Sequencer interrupt status register."]
-    #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Csqisr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "Command Sequencer interrupt clear register."]
-    #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Csqicr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
-    }
-    #[doc = "Command Sequencer error mapping status register."]
-    #[inline(always)]
-    pub const fn emsr(self) -> crate::common::Reg<regs::Csqemsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-}
-#[doc = "Flexible memory controller (N6 with BCH ECC and Command Sequencer)."]
+#[doc = "Flexible memory controller"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Fmc {
     ptr: *mut u8,
@@ -149,189 +19,200 @@ impl Fmc {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
+    #[doc = "SRAM/NOR-Flash chip-select control register 1"]
     #[inline(always)]
-    pub const fn nor_psram(self) -> NorPsram {
-        unsafe { NorPsram::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn nand(self) -> Nand {
-        unsafe { Nand::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn sdram(self) -> Sdram {
-        unsafe { Sdram::from_ptr(self.ptr.wrapping_add(0x0140usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn nand_ext(self) -> NandExt {
-        unsafe { NandExt::from_ptr(self.ptr.wrapping_add(0x0180usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn csq(self) -> Csq {
-        unsafe { Csq::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
-    }
-    #[inline(always)]
-    pub const fn bch(self) -> Bch {
-        unsafe { Bch::from_ptr(self.ptr.wrapping_add(0x0250usize) as _) }
-    }
-}
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Nand {
-    ptr: *mut u8,
-}
-unsafe impl Send for Nand {}
-unsafe impl Sync for Nand {}
-impl Nand {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "NAND Flash control registers."]
-    #[inline(always)]
-    pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+    pub const fn bcr1(self) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "FIFO status and interrupt register."]
-    #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "Common memory space timing register."]
-    #[inline(always)]
-    pub const fn pmem(self) -> crate::common::Reg<regs::Pmem, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-    #[doc = "Attribute memory space timing register."]
-    #[inline(always)]
-    pub const fn patt(self) -> crate::common::Reg<regs::Patt, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
-    }
-    #[doc = "ECC result registers."]
-    #[inline(always)]
-    pub const fn eccr(self) -> crate::common::Reg<u32, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
-    }
-}
-#[doc = "NAND extended interrupt registers."]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct NandExt {
-    ptr: *mut u8,
-}
-unsafe impl Send for NandExt {}
-unsafe impl Sync for NandExt {}
-impl NandExt {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "NAND interrupt enable register."]
-    #[inline(always)]
-    pub const fn ier(self) -> crate::common::Reg<regs::NandIer, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "NAND interrupt status register."]
-    #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::NandIsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
-    }
-    #[doc = "NAND interrupt clear register."]
-    #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::NandIcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
-}
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct NorPsram {
-    ptr: *mut u8,
-}
-unsafe impl Send for NorPsram {}
-unsafe impl Sync for NorPsram {}
-impl NorPsram {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "SRAM/NOR-Flash chip-select control register for bank 1."]
-    #[inline(always)]
-    pub const fn bcr1(self) -> crate::common::Reg<regs::Bcr1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
-    }
-    #[doc = "SRAM/NOR-Flash chip-select timing register for bank 1."]
+    #[doc = "SRAM/NOR-Flash chip-select timing registers 1-4"]
     #[inline(always)]
     pub const fn btr(self, n: usize) -> crate::common::Reg<regs::Btr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 8usize) as _) }
     }
-    #[doc = "SRAM/NOR-Flash chip-select control register for bank 2."]
+    #[doc = "SRAM/NOR-Flash chip-select control registers 2-4"]
     #[inline(always)]
     pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
         assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
     }
-    #[doc = "PSRAM chip select counter register."]
+    #[doc = "FMC common configuration register"]
     #[inline(always)]
-    pub const fn pcscntr(self) -> crate::common::Reg<regs::Pcscntr, crate::common::RW> {
+    pub const fn cfgr(self) -> crate::common::Reg<regs::Cfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "SRAM/NOR-Flash write timing registers 1."]
+    #[doc = "NAND Flash control register"]
+    #[inline(always)]
+    pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
+    }
+    #[doc = "FMC status register"]
+    #[inline(always)]
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
+    }
+    #[doc = "Common memory space timing register."]
+    #[inline(always)]
+    pub const fn pmem(self) -> crate::common::Reg<regs::Pmem, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x88usize) as _) }
+    }
+    #[doc = "Attribute memory space timing register."]
+    #[inline(always)]
+    pub const fn patt(self) -> crate::common::Reg<regs::Patt, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
+    }
+    #[doc = "Hamming parity result register"]
+    #[inline(always)]
+    pub const fn hpr(self) -> crate::common::Reg<regs::Hpr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
+    }
+    #[doc = "Hamming ECC result register (HECCR in the reference manual)"]
+    #[inline(always)]
+    pub const fn eccr(self) -> crate::common::Reg<regs::Eccr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
+    }
+    #[doc = "SRAM/NOR-Flash write timing registers 1-4"]
     #[inline(always)]
     pub const fn bwtr(self, n: usize) -> crate::common::Reg<regs::Bwtr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0104usize + n * 8usize) as _) }
     }
-}
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct Sdram {
-    ptr: *mut u8,
-}
-unsafe impl Send for Sdram {}
-unsafe impl Sync for Sdram {}
-impl Sdram {
-    #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
-    }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
-    }
-    #[doc = "SDRAM control registers 1."]
+    #[doc = "SDRAM control registers 1-2"]
     #[inline(always)]
     pub const fn sdcr(self, n: usize) -> crate::common::Reg<regs::Sdcr, crate::common::RW> {
         assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 4usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0140usize + n * 4usize) as _) }
     }
-    #[doc = "SDRAM timing registers 1."]
+    #[doc = "SDRAM timing register (common to both SDRAM devices)"]
     #[inline(always)]
-    pub const fn sdtr(self, n: usize) -> crate::common::Reg<regs::Sdtr, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 4usize) as _) }
+    pub const fn sdtr(self) -> crate::common::Reg<regs::Sdtr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0148usize) as _) }
     }
     #[doc = "SDRAM Command Mode register."]
     #[inline(always)]
     pub const fn sdcmr(self) -> crate::common::Reg<regs::Sdcmr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0150usize) as _) }
     }
     #[doc = "SDRAM refresh timer register."]
     #[inline(always)]
     pub const fn sdrtr(self) -> crate::common::Reg<regs::Sdrtr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0154usize) as _) }
     }
     #[doc = "SDRAM status register."]
     #[inline(always)]
-    pub const fn sdsr(self) -> crate::common::Reg<regs::Sdsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
+    pub const fn sdsr(self) -> crate::common::Reg<regs::Sdsr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0158usize) as _) }
+    }
+    #[doc = "NAND interrupt enable register"]
+    #[inline(always)]
+    pub const fn ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0180usize) as _) }
+    }
+    #[doc = "NAND interrupt status register"]
+    #[inline(always)]
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0184usize) as _) }
+    }
+    #[doc = "NAND interrupt clear register"]
+    #[inline(always)]
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0188usize) as _) }
+    }
+    #[doc = "Command Sequencer control register."]
+    #[inline(always)]
+    pub const fn csqcr(self) -> crate::common::Reg<regs::Csqcr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
+    }
+    #[doc = "Command Sequencer configuration register 1."]
+    #[inline(always)]
+    pub const fn csqcfgr1(self) -> crate::common::Reg<regs::Csqcfgr1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
+    }
+    #[doc = "Command Sequencer configuration register 2."]
+    #[inline(always)]
+    pub const fn csqcfgr2(self) -> crate::common::Reg<regs::Csqcfgr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
+    }
+    #[doc = "Command Sequencer configuration register 3."]
+    #[inline(always)]
+    pub const fn csqcfgr3(self) -> crate::common::Reg<regs::Csqcfgr3, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x020cusize) as _) }
+    }
+    #[doc = "Command Sequencer address register 1."]
+    #[inline(always)]
+    pub const fn csqar1(self) -> crate::common::Reg<regs::Csqar1, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0210usize) as _) }
+    }
+    #[doc = "Command Sequencer address register 2."]
+    #[inline(always)]
+    pub const fn csqar2(self) -> crate::common::Reg<regs::Csqar2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0214usize) as _) }
+    }
+    #[doc = "Command Sequencer interrupt enable register."]
+    #[inline(always)]
+    pub const fn csqier(self) -> crate::common::Reg<regs::Csqier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0220usize) as _) }
+    }
+    #[doc = "Command Sequencer interrupt status register."]
+    #[inline(always)]
+    pub const fn csqisr(self) -> crate::common::Reg<regs::Csqisr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0224usize) as _) }
+    }
+    #[doc = "Command Sequencer interrupt clear register."]
+    #[inline(always)]
+    pub const fn csqicr(self) -> crate::common::Reg<regs::Csqicr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0228usize) as _) }
+    }
+    #[doc = "Command Sequencer error mapping status register."]
+    #[inline(always)]
+    pub const fn csqemsr(self) -> crate::common::Reg<regs::Csqemsr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0230usize) as _) }
+    }
+    #[doc = "BCH interrupt enable register."]
+    #[inline(always)]
+    pub const fn bchier(self) -> crate::common::Reg<regs::Bchier, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0250usize) as _) }
+    }
+    #[doc = "BCH interrupt status register."]
+    #[inline(always)]
+    pub const fn bchisr(self) -> crate::common::Reg<regs::Bchisr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0254usize) as _) }
+    }
+    #[doc = "BCH interrupt clear register."]
+    #[inline(always)]
+    pub const fn bchicr(self) -> crate::common::Reg<regs::Bchicr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0258usize) as _) }
+    }
+    #[doc = "BCH parity bits registers 1-4 (only bits 7:0 of BCHPBR4 are valid, BCHPB\\[103:96\\])"]
+    #[inline(always)]
+    pub const fn bchpbr(self, n: usize) -> crate::common::Reg<regs::Bchpbr, crate::common::R> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0260usize + n * 4usize) as _) }
+    }
+    #[doc = "BCH decoder status register 0."]
+    #[inline(always)]
+    pub const fn bchdsr0(self) -> crate::common::Reg<regs::Bchdsr0, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x027cusize) as _) }
+    }
+    #[doc = "BCH decoder status register 1."]
+    #[inline(always)]
+    pub const fn bchdsr1(self) -> crate::common::Reg<regs::Bchdsr1, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0280usize) as _) }
+    }
+    #[doc = "BCH decoder status register 2."]
+    #[inline(always)]
+    pub const fn bchdsr2(self) -> crate::common::Reg<regs::Bchdsr2, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0284usize) as _) }
+    }
+    #[doc = "BCH decoder status register 3."]
+    #[inline(always)]
+    pub const fn bchdsr3(self) -> crate::common::Reg<regs::Bchdsr3, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0288usize) as _) }
+    }
+    #[doc = "BCH decoder status register 4."]
+    #[inline(always)]
+    pub const fn bchdsr4(self) -> crate::common::Reg<regs::Bchdsr4, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x028cusize) as _) }
     }
 }
 pub mod regs {
@@ -959,7 +840,7 @@ pub mod regs {
             defmt::write!(f, "Bchpbr {{ bchpb: {=u32:?} }}", self.bchpb())
         }
     }
-    #[doc = "SRAM/NOR-Flash chip-select control register for bank 4."]
+    #[doc = "SRAM/NOR-Flash chip-select control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bcr(pub u32);
@@ -1012,18 +893,6 @@ pub mod regs {
         pub const fn set_mwid(&mut self, val: super::vals::Mwid) {
             self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
-        #[doc = "Flash access enable Enables NOR Flash memory access operations."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn faccen(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Flash access enable Enables NOR Flash memory access operations."]
-        #[inline(always)]
-        pub const fn set_faccen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
         #[doc = "Burst enable bit This bit enables/disables synchronous accesses during read operations. It is valid only for synchronous memories operating in Burst mode."]
         #[must_use]
         #[inline(always)]
@@ -1123,38 +992,26 @@ pub mod regs {
         #[doc = "Write burst enable For PSRAM (CRAM) operating in Burst mode, the bit enables synchronous accesses during write operations. The enable bit for synchronous read accesses is the BURSTEN bit in the FMC_BCRx register."]
         #[must_use]
         #[inline(always)]
-        pub const fn cburstrw(&self) -> super::vals::Cburstrw {
+        pub const fn cburstrw(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Cburstrw::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Write burst enable For PSRAM (CRAM) operating in Burst mode, the bit enables synchronous accesses during write operations. The enable bit for synchronous read accesses is the BURSTEN bit in the FMC_BCRx register."]
         #[inline(always)]
-        pub const fn set_cburstrw(&mut self, val: super::vals::Cburstrw) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
+        pub const fn set_cburstrw(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "Continuous clock enable This bit enables the FMC_CLK clock output to external memory devices. Note: The CCLKEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register. Bank 1 must be configured in Synchronous mode to generate the FMC_CLK continuous clock. Note: If CCLKEN bit is set, the FMC_CLK clock ratio is specified by CLKDIV value in the FMC_BTR1 register. CLKDIV in FMC_BWTR1 is don’t care. Note: If the Synchronous mode is used and CCLKEN bit is set, the synchronous memories connected to other banks than Bank 1 are clocked by the same clock (the CLKDIV value in the FMC_BTR2..4 and FMC_BWTR2..4 registers for other banks has no effect.)."]
+        #[doc = "Chip select counter. Maximum NEx low duration for PSRAM synchronous mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn cclken(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
+        pub const fn cscount(&self) -> super::vals::Cscount {
+            let val = (self.0 >> 20usize) & 0x03;
+            super::vals::Cscount::from_bits(val as u8)
         }
-        #[doc = "Continuous clock enable This bit enables the FMC_CLK clock output to external memory devices. Note: The CCLKEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register. Bank 1 must be configured in Synchronous mode to generate the FMC_CLK continuous clock. Note: If CCLKEN bit is set, the FMC_CLK clock ratio is specified by CLKDIV value in the FMC_BTR1 register. CLKDIV in FMC_BWTR1 is don’t care. Note: If the Synchronous mode is used and CCLKEN bit is set, the synchronous memories connected to other banks than Bank 1 are clocked by the same clock (the CLKDIV value in the FMC_BTR2..4 and FMC_BWTR2..4 registers for other banks has no effect.)."]
+        #[doc = "Chip select counter. Maximum NEx low duration for PSRAM synchronous mode"]
         #[inline(always)]
-        pub const fn set_cclken(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Write FIFO disable This bit disables the Write FIFO used by the FMC controller. Note: The WFDIS bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wfdis(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Write FIFO disable This bit disables the Write FIFO used by the FMC controller. Note: The WFDIS bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[inline(always)]
-        pub const fn set_wfdis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        pub const fn set_cscount(&mut self, val: super::vals::Cscount) {
+            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
         #[doc = "Byte lane (NBL) setup These bits configure the NBL setup timing from NBLx low to chip select NEx low."]
         #[must_use]
@@ -1167,18 +1024,6 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_nblset(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
-        }
-        #[doc = "FMC controller enable This bit enables or disables the FMC controller. Note: The FMCEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmcen(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FMC controller enable This bit enables or disables the FMC controller. Note: The FMCEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[inline(always)]
-        pub const fn set_fmcen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Bcr {
@@ -1195,7 +1040,6 @@ pub mod regs {
                 .field("muxen", &self.muxen())
                 .field("mtyp", &self.mtyp())
                 .field("mwid", &self.mwid())
-                .field("faccen", &self.faccen())
                 .field("bursten", &self.bursten())
                 .field("waitpol", &self.waitpol())
                 .field("waitcfg", &self.waitcfg())
@@ -1205,10 +1049,8 @@ pub mod regs {
                 .field("asyncwait", &self.asyncwait())
                 .field("cpsize", &self.cpsize())
                 .field("cburstrw", &self.cburstrw())
-                .field("cclken", &self.cclken())
-                .field("wfdis", &self.wfdis())
+                .field("cscount", &self.cscount())
                 .field("nblset", &self.nblset())
-                .field("fmcen", &self.fmcen())
                 .finish()
         }
     }
@@ -1217,12 +1059,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bcr {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {:?}, cclken: {=bool:?}, wfdis: {=bool:?}, nblset: {=u8:?}, fmcen: {=bool:?} }}",
+                "Bcr {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, cscount: {:?}, nblset: {=u8:?} }}",
                 self.mbken(),
                 self.muxen(),
                 self.mtyp(),
                 self.mwid(),
-                self.faccen(),
                 self.bursten(),
                 self.waitpol(),
                 self.waitcfg(),
@@ -1232,294 +1073,12 @@ pub mod regs {
                 self.asyncwait(),
                 self.cpsize(),
                 self.cburstrw(),
-                self.cclken(),
-                self.wfdis(),
-                self.nblset(),
-                self.fmcen()
+                self.cscount(),
+                self.nblset()
             )
         }
     }
-    #[doc = "SRAM/NOR-Flash chip-select control register for bank 1."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Bcr1(pub u32);
-    impl Bcr1 {
-        #[doc = "Memory bank enable bit Enables the memory bank. After reset Bank1 is enabled, all others are disabled. Accessing a disabled bank causes an ERROR on AHB bus."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mbken(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Memory bank enable bit Enables the memory bank. After reset Bank1 is enabled, all others are disabled. Accessing a disabled bank causes an ERROR on AHB bus."]
-        #[inline(always)]
-        pub const fn set_mbken(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Address/data multiplexing enable bit When this bit is set, the address and data values are multiplexed on the data bus, valid only with NOR and PSRAM memories:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn muxen(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Address/data multiplexing enable bit When this bit is set, the address and data values are multiplexed on the data bus, valid only with NOR and PSRAM memories:."]
-        #[inline(always)]
-        pub const fn set_muxen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Memory type Defines the type of external memory attached to the corresponding memory bank."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mtyp(&self) -> super::vals::Mtyp {
-            let val = (self.0 >> 2usize) & 0x03;
-            super::vals::Mtyp::from_bits(val as u8)
-        }
-        #[doc = "Memory type Defines the type of external memory attached to the corresponding memory bank."]
-        #[inline(always)]
-        pub const fn set_mtyp(&mut self, val: super::vals::Mtyp) {
-            self.0 = (self.0 & !(0x03 << 2usize)) | (((val.to_bits() as u32) & 0x03) << 2usize);
-        }
-        #[doc = "Memory data bus width Defines the external memory device width, valid for all type of memories."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn mwid(&self) -> super::vals::Mwid {
-            let val = (self.0 >> 4usize) & 0x03;
-            super::vals::Mwid::from_bits(val as u8)
-        }
-        #[doc = "Memory data bus width Defines the external memory device width, valid for all type of memories."]
-        #[inline(always)]
-        pub const fn set_mwid(&mut self, val: super::vals::Mwid) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
-        }
-        #[doc = "Flash access enable Enables NOR Flash memory access operations."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn faccen(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Flash access enable Enables NOR Flash memory access operations."]
-        #[inline(always)]
-        pub const fn set_faccen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Burst enable bit This bit enables/disables synchronous accesses during read operations. It is valid only for synchronous memories operating in Burst mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn bursten(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Burst enable bit This bit enables/disables synchronous accesses during read operations. It is valid only for synchronous memories operating in Burst mode."]
-        #[inline(always)]
-        pub const fn set_bursten(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Wait signal polarity bit Defines the polarity of the wait signal from memory used for either in Synchronous or Asynchronous mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn waitpol(&self) -> super::vals::Waitpol {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Waitpol::from_bits(val as u8)
-        }
-        #[doc = "Wait signal polarity bit Defines the polarity of the wait signal from memory used for either in Synchronous or Asynchronous mode."]
-        #[inline(always)]
-        pub const fn set_waitpol(&mut self, val: super::vals::Waitpol) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Wait timing configuration The NWAIT signal indicates whether the data from the memory are valid or if a wait state must be inserted when accessing the memory in Synchronous mode. This configuration bit determines if NWAIT is asserted by the memory one clock cycle before the wait state or during the wait state:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn waitcfg(&self) -> super::vals::Waitcfg {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Waitcfg::from_bits(val as u8)
-        }
-        #[doc = "Wait timing configuration The NWAIT signal indicates whether the data from the memory are valid or if a wait state must be inserted when accessing the memory in Synchronous mode. This configuration bit determines if NWAIT is asserted by the memory one clock cycle before the wait state or during the wait state:."]
-        #[inline(always)]
-        pub const fn set_waitcfg(&mut self, val: super::vals::Waitcfg) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Write enable bit This bit indicates whether write operations are enabled/disabled in the bank by the FMC."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wren(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Write enable bit This bit indicates whether write operations are enabled/disabled in the bank by the FMC."]
-        #[inline(always)]
-        pub const fn set_wren(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Wait enable bit This bit enables/disables wait-state insertion via the NWAIT signal when accessing the memory in Synchronous mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn waiten(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wait enable bit This bit enables/disables wait-state insertion via the NWAIT signal when accessing the memory in Synchronous mode."]
-        #[inline(always)]
-        pub const fn set_waiten(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Extended mode enable This bit enables the FMC to program the write timings for non multiplexed asynchronous accesses inside the FMC_BWTR register, thus resulting in different timings for read and write operations. Note: When the Extended mode is disabled, the FMC can operate in mode 1 or mode 2 as follows: Mode 1 is the default mode when the SRAM/PSRAM memory type is selected (MTYP = 0x0 or 0x01) Mode 2 is the default mode when the NOR memory type is selected (MTYP = 0x10)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn extmod(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Extended mode enable This bit enables the FMC to program the write timings for non multiplexed asynchronous accesses inside the FMC_BWTR register, thus resulting in different timings for read and write operations. Note: When the Extended mode is disabled, the FMC can operate in mode 1 or mode 2 as follows: Mode 1 is the default mode when the SRAM/PSRAM memory type is selected (MTYP = 0x0 or 0x01) Mode 2 is the default mode when the NOR memory type is selected (MTYP = 0x10)."]
-        #[inline(always)]
-        pub const fn set_extmod(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Wait signal during asynchronous transfers This bit enables/disables the FMC to use the wait signal even during an asynchronous protocol."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn asyncwait(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wait signal during asynchronous transfers This bit enables/disables the FMC to use the wait signal even during an asynchronous protocol."]
-        #[inline(always)]
-        pub const fn set_asyncwait(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "CRAM page size These are used for CellularRAM™ 1.5 which does not allow burst access to cross the address boundaries between pages. When these bits are configured, the FMC controller splits automatically the burst access when the memory page size is reached (refer to memory datasheet for page size). Others: reserved."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cpsize(&self) -> super::vals::Cpsize {
-            let val = (self.0 >> 16usize) & 0x07;
-            super::vals::Cpsize::from_bits(val as u8)
-        }
-        #[doc = "CRAM page size These are used for CellularRAM™ 1.5 which does not allow burst access to cross the address boundaries between pages. When these bits are configured, the FMC controller splits automatically the burst access when the memory page size is reached (refer to memory datasheet for page size). Others: reserved."]
-        #[inline(always)]
-        pub const fn set_cpsize(&mut self, val: super::vals::Cpsize) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
-        }
-        #[doc = "Write burst enable For PSRAM (CRAM) operating in Burst mode, the bit enables synchronous accesses during write operations. The enable bit for synchronous read accesses is the BURSTEN bit in the FMC_BCRx register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cburstrw(&self) -> super::vals::Cburstrw {
-            let val = (self.0 >> 19usize) & 0x01;
-            super::vals::Cburstrw::from_bits(val as u8)
-        }
-        #[doc = "Write burst enable For PSRAM (CRAM) operating in Burst mode, the bit enables synchronous accesses during write operations. The enable bit for synchronous read accesses is the BURSTEN bit in the FMC_BCRx register."]
-        #[inline(always)]
-        pub const fn set_cburstrw(&mut self, val: super::vals::Cburstrw) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val.to_bits() as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Continuous clock enable This bit enables the FMC_CLK clock output to external memory devices. Note: The CCLKEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register. Bank 1 must be configured in Synchronous mode to generate the FMC_CLK continuous clock. Note: If CCLKEN bit is set, the FMC_CLK clock ratio is specified by CLKDIV value in the FMC_BTR1 register. CLKDIV in FMC_BWTR1 is don’t care. Note: If the Synchronous mode is used and CCLKEN bit is set, the synchronous memories connected to other banks than Bank 1 are clocked by the same clock (the CLKDIV value in the FMC_BTR2..4 and FMC_BWTR2..4 registers for other banks has no effect.)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cclken(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Continuous clock enable This bit enables the FMC_CLK clock output to external memory devices. Note: The CCLKEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register. Bank 1 must be configured in Synchronous mode to generate the FMC_CLK continuous clock. Note: If CCLKEN bit is set, the FMC_CLK clock ratio is specified by CLKDIV value in the FMC_BTR1 register. CLKDIV in FMC_BWTR1 is don’t care. Note: If the Synchronous mode is used and CCLKEN bit is set, the synchronous memories connected to other banks than Bank 1 are clocked by the same clock (the CLKDIV value in the FMC_BTR2..4 and FMC_BWTR2..4 registers for other banks has no effect.)."]
-        #[inline(always)]
-        pub const fn set_cclken(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Write FIFO disable This bit disables the Write FIFO used by the FMC controller. Note: The WFDIS bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wfdis(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Write FIFO disable This bit disables the Write FIFO used by the FMC controller. Note: The WFDIS bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[inline(always)]
-        pub const fn set_wfdis(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "Byte lane (NBL) setup These bits configure the NBL setup timing from NBLx low to chip select NEx low."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn nblset(&self) -> u8 {
-            let val = (self.0 >> 22usize) & 0x03;
-            val as u8
-        }
-        #[doc = "Byte lane (NBL) setup These bits configure the NBL setup timing from NBLx low to chip select NEx low."]
-        #[inline(always)]
-        pub const fn set_nblset(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
-        }
-        #[doc = "FMC controller enable This bit enables or disables the FMC controller. Note: The FMCEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fmcen(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FMC controller enable This bit enables or disables the FMC controller. Note: The FMCEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register."]
-        #[inline(always)]
-        pub const fn set_fmcen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
-        }
-    }
-    impl Default for Bcr1 {
-        #[inline(always)]
-        fn default() -> Bcr1 {
-            Bcr1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Bcr1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Bcr1")
-                .field("mbken", &self.mbken())
-                .field("muxen", &self.muxen())
-                .field("mtyp", &self.mtyp())
-                .field("mwid", &self.mwid())
-                .field("faccen", &self.faccen())
-                .field("bursten", &self.bursten())
-                .field("waitpol", &self.waitpol())
-                .field("waitcfg", &self.waitcfg())
-                .field("wren", &self.wren())
-                .field("waiten", &self.waiten())
-                .field("extmod", &self.extmod())
-                .field("asyncwait", &self.asyncwait())
-                .field("cpsize", &self.cpsize())
-                .field("cburstrw", &self.cburstrw())
-                .field("cclken", &self.cclken())
-                .field("wfdis", &self.wfdis())
-                .field("nblset", &self.nblset())
-                .field("fmcen", &self.fmcen())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Bcr1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {:?}, cclken: {=bool:?}, wfdis: {=bool:?}, nblset: {=u8:?}, fmcen: {=bool:?} }}",
-                self.mbken(),
-                self.muxen(),
-                self.mtyp(),
-                self.mwid(),
-                self.faccen(),
-                self.bursten(),
-                self.waitpol(),
-                self.waitcfg(),
-                self.wren(),
-                self.waiten(),
-                self.extmod(),
-                self.asyncwait(),
-                self.cpsize(),
-                self.cburstrw(),
-                self.cclken(),
-                self.wfdis(),
-                self.nblset(),
-                self.fmcen()
-            )
-        }
-    }
-    #[doc = "SRAM/NOR-Flash chip-select timing register for bank 1."]
+    #[doc = "SRAM/NOR-Flash chip-select timing register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Btr(pub u32);
@@ -1659,7 +1218,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SRAM/NOR-Flash write timing registers 1."]
+    #[doc = "SRAM/NOR-Flash write timing register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bwtr(pub u32);
@@ -1768,6 +1327,90 @@ pub mod regs {
                 self.busturn(),
                 self.accmod(),
                 self.datahld()
+            )
+        }
+    }
+    #[doc = "FMC common configuration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Cfgr(pub u32);
+    impl Cfgr {
+        #[doc = "Clock divide ratio for the continuous FMC_CLK output (used when CCLKEN = 1), FMC_CLK period = (CLKDIV + 1) x fmc_ker_ck period"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn clkdiv(&self) -> u8 {
+            let val = (self.0 >> 16usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Clock divide ratio for the continuous FMC_CLK output (used when CCLKEN = 1), FMC_CLK period = (CLKDIV + 1) x fmc_ker_ck period"]
+        #[inline(always)]
+        pub const fn set_clkdiv(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+        }
+        #[doc = "Continuous clock enable. FMC_CLK is generated continuously during asynchronous and synchronous accesses, with the ratio set by CFGR.CLKDIV"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cclken(&self) -> bool {
+            let val = (self.0 >> 20usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Continuous clock enable. FMC_CLK is generated continuously during asynchronous and synchronous accesses, with the ratio set by CFGR.CLKDIV"]
+        #[inline(always)]
+        pub const fn set_cclken(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        }
+        #[doc = "FMC memory region mapping. Allows remapping SDRAM device 2 or swapping the NOR/PSRAM and SDRAM memory regions"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bmap(&self) -> super::vals::Bmap {
+            let val = (self.0 >> 24usize) & 0x03;
+            super::vals::Bmap::from_bits(val as u8)
+        }
+        #[doc = "FMC memory region mapping. Allows remapping SDRAM device 2 or swapping the NOR/PSRAM and SDRAM memory regions"]
+        #[inline(always)]
+        pub const fn set_bmap(&mut self, val: super::vals::Bmap) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
+        }
+        #[doc = "FMC enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fmcen(&self) -> bool {
+            let val = (self.0 >> 31usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FMC enable"]
+        #[inline(always)]
+        pub const fn set_fmcen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        }
+    }
+    impl Default for Cfgr {
+        #[inline(always)]
+        fn default() -> Cfgr {
+            Cfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Cfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Cfgr")
+                .field("clkdiv", &self.clkdiv())
+                .field("cclken", &self.cclken())
+                .field("bmap", &self.bmap())
+                .field("fmcen", &self.fmcen())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Cfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Cfgr {{ clkdiv: {=u8:?}, cclken: {=bool:?}, bmap: {:?}, fmcen: {=bool:?} }}",
+                self.clkdiv(),
+                self.cclken(),
+                self.bmap(),
+                self.fmcen()
             )
         }
     }
@@ -2114,6 +1757,18 @@ pub mod regs {
         pub const fn set_rcmd1t(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
+        #[doc = "Random command 2 timing."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rcmd2t(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Random command 2 timing."]
+        #[inline(always)]
+        pub const fn set_rcmd2t(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        }
     }
     impl Default for Csqcfgr2 {
         #[inline(always)]
@@ -2131,6 +1786,7 @@ pub mod regs {
                 .field("rcmd1", &self.rcmd1())
                 .field("rcmd2", &self.rcmd2())
                 .field("rcmd1t", &self.rcmd1t())
+                .field("rcmd2t", &self.rcmd2t())
                 .finish()
         }
     }
@@ -2139,13 +1795,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csqcfgr2 {{ sqsdten: {=bool:?}, rcmd2en: {=bool:?}, dmasen: {=bool:?}, rcmd1: {=u8:?}, rcmd2: {=u8:?}, rcmd1t: {=bool:?} }}",
+                "Csqcfgr2 {{ sqsdten: {=bool:?}, rcmd2en: {=bool:?}, dmasen: {=bool:?}, rcmd1: {=u8:?}, rcmd2: {=u8:?}, rcmd1t: {=bool:?}, rcmd2t: {=bool:?} }}",
                 self.sqsdten(),
                 self.rcmd2en(),
                 self.dmasen(),
                 self.rcmd1(),
                 self.rcmd2(),
-                self.rcmd1t()
+                self.rcmd1t(),
+                self.rcmd2t()
             )
         }
     }
@@ -2158,109 +1815,109 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn snbr(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
+            let val = (self.0 >> 8usize) & 0x3f;
             val as u8
         }
         #[doc = "Number of sectors to read/write."]
         #[inline(always)]
         pub const fn set_snbr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
+            self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
         }
         #[doc = "Address cycle 1 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn ac1t(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+            let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
         #[doc = "Address cycle 1 timing."]
         #[inline(always)]
         pub const fn set_ac1t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "Address cycle 2 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn ac2t(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
+            let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
         #[doc = "Address cycle 2 timing."]
         #[inline(always)]
         pub const fn set_ac2t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
         #[doc = "Address cycle 3 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn ac3t(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
+            let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
         #[doc = "Address cycle 3 timing."]
         #[inline(always)]
         pub const fn set_ac3t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
         #[doc = "Address cycle 4 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn ac4t(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
+            let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
         #[doc = "Address cycle 4 timing."]
         #[inline(always)]
         pub const fn set_ac4t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
         #[doc = "Address cycle 5 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn ac5t(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
+            let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
         #[doc = "Address cycle 5 timing."]
         #[inline(always)]
         pub const fn set_ac5t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
         #[doc = "Spare data transfer timing."]
         #[must_use]
         #[inline(always)]
         pub const fn sdt(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
+            let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
         #[doc = "Spare data transfer timing."]
         #[inline(always)]
         pub const fn set_sdt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
         #[doc = "Random address cycle 1 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn rac1t(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
+            let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
         #[doc = "Random address cycle 1 timing."]
         #[inline(always)]
         pub const fn set_rac1t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
         #[doc = "Random address cycle 2 timing."]
         #[must_use]
         #[inline(always)]
         pub const fn rac2t(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
+            let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
         #[doc = "Random address cycle 2 timing."]
         #[inline(always)]
         pub const fn set_rac2t(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
     }
     impl Default for Csqcfgr3 {
@@ -2669,227 +2326,285 @@ pub mod regs {
             )
         }
     }
-    #[doc = "NAND interrupt clear register."]
+    #[doc = "Hamming ECC result register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct NandIcr(pub u32);
-    impl NandIcr {
-        #[doc = "Clear interrupt rising edge."]
+    pub struct Eccr(pub u32);
+    impl Eccr {
+        #[doc = "Hamming ECC result (HECC in the reference manual)"]
         #[must_use]
         #[inline(always)]
-        pub const fn circ(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
+        pub const fn ecc(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
         }
-        #[doc = "Clear interrupt rising edge."]
+        #[doc = "Hamming ECC result (HECC in the reference manual)"]
         #[inline(always)]
-        pub const fn set_circ(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Clear interrupt high-level."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cilc(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear interrupt high-level."]
-        #[inline(always)]
-        pub const fn set_cilc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Clear interrupt falling edge."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cifc(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear interrupt falling edge."]
-        #[inline(always)]
-        pub const fn set_cifc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_ecc(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for NandIcr {
+    impl Default for Eccr {
         #[inline(always)]
-        fn default() -> NandIcr {
-            NandIcr(0)
+        fn default() -> Eccr {
+            Eccr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for NandIcr {
+    impl core::fmt::Debug for Eccr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("NandIcr")
-                .field("circ", &self.circ())
-                .field("cilc", &self.cilc())
-                .field("cifc", &self.cifc())
+            f.debug_struct("Eccr").field("ecc", &self.ecc()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Eccr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Eccr {{ ecc: {=u32:?} }}", self.ecc())
+        }
+    }
+    #[doc = "Hamming parity result register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Hpr(pub u32);
+    impl Hpr {
+        #[doc = "Hamming parity result value"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hpr(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0xffff_ffff;
+            val as u32
+        }
+        #[doc = "Hamming parity result value"]
+        #[inline(always)]
+        pub const fn set_hpr(&mut self, val: u32) {
+            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
+        }
+    }
+    impl Default for Hpr {
+        #[inline(always)]
+        fn default() -> Hpr {
+            Hpr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Hpr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Hpr").field("hpr", &self.hpr()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Hpr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Hpr {{ hpr: {=u32:?} }}", self.hpr())
+        }
+    }
+    #[doc = "NAND interrupt clear register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Icr(pub u32);
+    impl Icr {
+        #[doc = "Clear interrupt rising edge flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ciref(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear interrupt rising edge flag"]
+        #[inline(always)]
+        pub const fn set_ciref(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Clear interrupt high-level flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cihlf(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear interrupt high-level flag"]
+        #[inline(always)]
+        pub const fn set_cihlf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "Clear interrupt falling edge flag"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cifef(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear interrupt falling edge flag"]
+        #[inline(always)]
+        pub const fn set_cifef(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+    }
+    impl Default for Icr {
+        #[inline(always)]
+        fn default() -> Icr {
+            Icr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Icr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Icr")
+                .field("ciref", &self.ciref())
+                .field("cihlf", &self.cihlf())
+                .field("cifef", &self.cifef())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for NandIcr {
+    impl defmt::Format for Icr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "NandIcr {{ circ: {=bool:?}, cilc: {=bool:?}, cifc: {=bool:?} }}",
-                self.circ(),
-                self.cilc(),
-                self.cifc()
+                "Icr {{ ciref: {=bool:?}, cihlf: {=bool:?}, cifef: {=bool:?} }}",
+                self.ciref(),
+                self.cihlf(),
+                self.cifef()
             )
         }
     }
-    #[doc = "NAND interrupt enable register."]
+    #[doc = "NAND interrupt enable register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct NandIer(pub u32);
-    impl NandIer {
-        #[doc = "Interrupt rising edge enable."]
+    pub struct Ier(pub u32);
+    impl Ier {
+        #[doc = "Interrupt rising edge detection enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn irsen(&self) -> bool {
+        pub const fn iree(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt rising edge enable."]
+        #[doc = "Interrupt rising edge detection enable"]
         #[inline(always)]
-        pub const fn set_irsen(&mut self, val: bool) {
+        pub const fn set_iree(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Interrupt high-level enable."]
+        #[doc = "Interrupt high-level detection enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn ilsen(&self) -> bool {
+        pub const fn ihle(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt high-level enable."]
+        #[doc = "Interrupt high-level detection enable"]
         #[inline(always)]
-        pub const fn set_ilsen(&mut self, val: bool) {
+        pub const fn set_ihle(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Interrupt falling edge enable."]
+        #[doc = "Interrupt falling edge detection enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn ifsen(&self) -> bool {
+        pub const fn ifee(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt falling edge enable."]
+        #[doc = "Interrupt falling edge detection enable"]
         #[inline(always)]
-        pub const fn set_ifsen(&mut self, val: bool) {
+        pub const fn set_ifee(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
     }
-    impl Default for NandIer {
+    impl Default for Ier {
         #[inline(always)]
-        fn default() -> NandIer {
-            NandIer(0)
+        fn default() -> Ier {
+            Ier(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for NandIer {
+    impl core::fmt::Debug for Ier {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("NandIer")
-                .field("irsen", &self.irsen())
-                .field("ilsen", &self.ilsen())
-                .field("ifsen", &self.ifsen())
+            f.debug_struct("Ier")
+                .field("iree", &self.iree())
+                .field("ihle", &self.ihle())
+                .field("ifee", &self.ifee())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for NandIer {
+    impl defmt::Format for Ier {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "NandIer {{ irsen: {=bool:?}, ilsen: {=bool:?}, ifsen: {=bool:?} }}",
-                self.irsen(),
-                self.ilsen(),
-                self.ifsen()
+                "Ier {{ iree: {=bool:?}, ihle: {=bool:?}, ifee: {=bool:?} }}",
+                self.iree(),
+                self.ihle(),
+                self.ifee()
             )
         }
     }
-    #[doc = "NAND interrupt status register."]
+    #[doc = "NAND interrupt status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct NandIsr(pub u32);
-    impl NandIsr {
-        #[doc = "Interrupt rising edge status."]
+    pub struct Isr(pub u32);
+    impl Isr {
+        #[doc = "Interrupt rising edge flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn irs(&self) -> bool {
+        pub const fn iref(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt rising edge status."]
+        #[doc = "Interrupt rising edge flag"]
         #[inline(always)]
-        pub const fn set_irs(&mut self, val: bool) {
+        pub const fn set_iref(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Interrupt high-level status."]
+        #[doc = "Interrupt high-level flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ils(&self) -> bool {
+        pub const fn ihlf(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt high-level status."]
+        #[doc = "Interrupt high-level flag"]
         #[inline(always)]
-        pub const fn set_ils(&mut self, val: bool) {
+        pub const fn set_ihlf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Interrupt falling edge status."]
+        #[doc = "Interrupt falling edge flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ifs(&self) -> bool {
+        pub const fn ifef(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt falling edge status."]
+        #[doc = "Interrupt falling edge flag"]
         #[inline(always)]
-        pub const fn set_ifs(&mut self, val: bool) {
+        pub const fn set_ifef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "FIFO empty."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fempt(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FIFO empty."]
-        #[inline(always)]
-        pub const fn set_fempt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
     }
-    impl Default for NandIsr {
+    impl Default for Isr {
         #[inline(always)]
-        fn default() -> NandIsr {
-            NandIsr(0)
+        fn default() -> Isr {
+            Isr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for NandIsr {
+    impl core::fmt::Debug for Isr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("NandIsr")
-                .field("irs", &self.irs())
-                .field("ils", &self.ils())
-                .field("ifs", &self.ifs())
-                .field("fempt", &self.fempt())
+            f.debug_struct("Isr")
+                .field("iref", &self.iref())
+                .field("ihlf", &self.ihlf())
+                .field("ifef", &self.ifef())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for NandIsr {
+    impl defmt::Format for Isr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "NandIsr {{ irs: {=bool:?}, ils: {=bool:?}, ifs: {=bool:?}, fempt: {=bool:?} }}",
-                self.irs(),
-                self.ils(),
-                self.ifs(),
-                self.fempt()
+                "Isr {{ iref: {=bool:?}, ihlf: {=bool:?}, ifef: {=bool:?} }}",
+                self.iref(),
+                self.ihlf(),
+                self.ifef()
             )
         }
     }
@@ -2977,7 +2692,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "NAND Flash control registers."]
+    #[doc = "NAND Flash control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pcr(pub u32);
@@ -3006,18 +2721,6 @@ pub mod regs {
         pub const fn set_pbken(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Memory type Defines the type of device attached to the corresponding memory bank:."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ptyp(&self) -> super::vals::Ptyp {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Ptyp::from_bits(val as u8)
-        }
-        #[doc = "Memory type Defines the type of device attached to the corresponding memory bank:."]
-        #[inline(always)]
-        pub const fn set_ptyp(&mut self, val: super::vals::Ptyp) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
         #[doc = "Data bus width Defines the external memory device width."]
         #[must_use]
         #[inline(always)]
@@ -3042,53 +2745,77 @@ pub mod regs {
         pub const fn set_eccen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "CLE to RE delay Sets time from CLE low to RE low in number of AHB clock cycles (HCLK). Time is t_clr = (TCLR + SET + 2) � THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space."]
+        #[doc = "ECC algorithm"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn eccalg(&self) -> super::vals::Eccalg {
+            let val = (self.0 >> 8usize) & 0x01;
+            super::vals::Eccalg::from_bits(val as u8)
+        }
+        #[doc = "ECC algorithm"]
+        #[inline(always)]
+        pub const fn set_eccalg(&mut self, val: super::vals::Eccalg) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        }
+        #[doc = "CLE to RE delay. t_clr <= (TCLR + 1) x t_fmc_ker_ck"]
         #[must_use]
         #[inline(always)]
         pub const fn tclr(&self) -> u8 {
             let val = (self.0 >> 9usize) & 0x0f;
             val as u8
         }
-        #[doc = "CLE to RE delay Sets time from CLE low to RE low in number of AHB clock cycles (HCLK). Time is t_clr = (TCLR + SET + 2) � THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space."]
+        #[doc = "CLE to RE delay. t_clr <= (TCLR + 1) x t_fmc_ker_ck"]
         #[inline(always)]
         pub const fn set_tclr(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 9usize)) | (((val as u32) & 0x0f) << 9usize);
         }
-        #[doc = "ALE to RE delay Sets time from ALE low to RE low in number of AHB clock cycles (HCLK). Time is: t_ar = (TAR + SET + 2) � THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space."]
+        #[doc = "ALE to RE delay. t_ar <= (TAR + 1) x t_fmc_ker_ck"]
         #[must_use]
         #[inline(always)]
         pub const fn tar(&self) -> u8 {
             let val = (self.0 >> 13usize) & 0x0f;
             val as u8
         }
-        #[doc = "ALE to RE delay Sets time from ALE low to RE low in number of AHB clock cycles (HCLK). Time is: t_ar = (TAR + SET + 2) � THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space."]
+        #[doc = "ALE to RE delay. t_ar <= (TAR + 1) x t_fmc_ker_ck"]
         #[inline(always)]
         pub const fn set_tar(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 13usize)) | (((val as u32) & 0x0f) << 13usize);
         }
-        #[doc = "ECC page size Defines the page size for the extended ECC:."]
+        #[doc = "ECC sector size (ECCSS in the reference manual)"]
         #[must_use]
         #[inline(always)]
         pub const fn eccps(&self) -> super::vals::Eccps {
             let val = (self.0 >> 17usize) & 0x07;
             super::vals::Eccps::from_bits(val as u8)
         }
-        #[doc = "ECC page size Defines the page size for the extended ECC:."]
+        #[doc = "ECC sector size (ECCSS in the reference manual)"]
         #[inline(always)]
         pub const fn set_eccps(&mut self, val: super::vals::Eccps) {
             self.0 = (self.0 & !(0x07 << 17usize)) | (((val.to_bits() as u32) & 0x07) << 17usize);
         }
-        #[doc = "BCH error correction capability enable. Enables the BCH error correction engine."]
+        #[doc = "BCH error correction capability"]
         #[must_use]
         #[inline(always)]
-        pub const fn bchecc(&self) -> bool {
+        pub const fn bchecc(&self) -> super::vals::Bchecc {
             let val = (self.0 >> 24usize) & 0x01;
-            val != 0
+            super::vals::Bchecc::from_bits(val as u8)
         }
-        #[doc = "BCH error correction capability enable. Enables the BCH error correction engine."]
+        #[doc = "BCH error correction capability"]
         #[inline(always)]
-        pub const fn set_bchecc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        pub const fn set_bchecc(&mut self, val: super::vals::Bchecc) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        }
+        #[doc = "Write enable. Selects read or write access for the command sequencer / BCH ECC. Only modifiable when ECCEN is 0."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn wen(&self) -> super::vals::Wen {
+            let val = (self.0 >> 25usize) & 0x01;
+            super::vals::Wen::from_bits(val as u8)
+        }
+        #[doc = "Write enable. Selects read or write access for the command sequencer / BCH ECC. Only modifiable when ECCEN is 0."]
+        #[inline(always)]
+        pub const fn set_wen(&mut self, val: super::vals::Wen) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
     }
     impl Default for Pcr {
@@ -3103,13 +2830,14 @@ pub mod regs {
             f.debug_struct("Pcr")
                 .field("pwaiten", &self.pwaiten())
                 .field("pbken", &self.pbken())
-                .field("ptyp", &self.ptyp())
                 .field("pwid", &self.pwid())
                 .field("eccen", &self.eccen())
+                .field("eccalg", &self.eccalg())
                 .field("tclr", &self.tclr())
                 .field("tar", &self.tar())
                 .field("eccps", &self.eccps())
                 .field("bchecc", &self.bchecc())
+                .field("wen", &self.wen())
                 .finish()
         }
     }
@@ -3118,82 +2846,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pcr {{ pwaiten: {=bool:?}, pbken: {=bool:?}, ptyp: {:?}, pwid: {:?}, eccen: {=bool:?}, tclr: {=u8:?}, tar: {=u8:?}, eccps: {:?}, bchecc: {=bool:?} }}",
+                "Pcr {{ pwaiten: {=bool:?}, pbken: {=bool:?}, pwid: {:?}, eccen: {=bool:?}, eccalg: {:?}, tclr: {=u8:?}, tar: {=u8:?}, eccps: {:?}, bchecc: {:?}, wen: {:?} }}",
                 self.pwaiten(),
                 self.pbken(),
-                self.ptyp(),
                 self.pwid(),
                 self.eccen(),
+                self.eccalg(),
                 self.tclr(),
                 self.tar(),
                 self.eccps(),
-                self.bchecc()
-            )
-        }
-    }
-    #[doc = "PSRAM chip select counter register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pcscntr(pub u32);
-    impl Pcscntr {
-        #[doc = "Chip select counter. These bits are written by software to define the maximum chip select low pulse duration. It is expressed in FMC_CLK cycles for synchronous accesses and in HCLK cycles for asynchronous accesses. The counter is disabled if the programmed value is 0."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cscount(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
-        }
-        #[doc = "Chip select counter. These bits are written by software to define the maximum chip select low pulse duration. It is expressed in FMC_CLK cycles for synchronous accesses and in HCLK cycles for asynchronous accesses. The counter is disabled if the programmed value is 0."]
-        #[inline(always)]
-        pub const fn set_cscount(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
-        }
-        #[doc = "Counter Bank 1 enable This bit enables the chip select counter for PSRAM/NOR Bank 1."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cntben(&self, n: usize) -> bool {
-            assert!(n < 4usize);
-            let offs = 16usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Counter Bank 1 enable This bit enables the chip select counter for PSRAM/NOR Bank 1."]
-        #[inline(always)]
-        pub const fn set_cntben(&mut self, n: usize, val: bool) {
-            assert!(n < 4usize);
-            let offs = 16usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for Pcscntr {
-        #[inline(always)]
-        fn default() -> Pcscntr {
-            Pcscntr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pcscntr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pcscntr")
-                .field("cscount", &self.cscount())
-                .field("cntben[0]", &self.cntben(0usize))
-                .field("cntben[1]", &self.cntben(1usize))
-                .field("cntben[2]", &self.cntben(2usize))
-                .field("cntben[3]", &self.cntben(3usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pcscntr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pcscntr {{ cscount: {=u16:?}, cntben[0]: {=bool:?}, cntben[1]: {=bool:?}, cntben[2]: {=bool:?}, cntben[3]: {=bool:?} }}",
-                self.cscount(),
-                self.cntben(0usize),
-                self.cntben(1usize),
-                self.cntben(2usize),
-                self.cntben(3usize)
+                self.bchecc(),
+                self.wen()
             )
         }
     }
@@ -3298,21 +2961,29 @@ pub mod regs {
         pub const fn set_mode(&mut self, val: super::vals::Mode) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "Command Target Bank 2 This bit indicates whether the command will be issued to SDRAM Bank 2 or not."]
+        #[doc = "Command target bank 2 (DS2 in the reference manual)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ctb(&self, n: usize) -> bool {
-            assert!(n < 2usize);
-            let offs = 3usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn ctb2(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Command Target Bank 2 This bit indicates whether the command will be issued to SDRAM Bank 2 or not."]
+        #[doc = "Command target bank 2 (DS2 in the reference manual)"]
         #[inline(always)]
-        pub const fn set_ctb(&mut self, n: usize, val: bool) {
-            assert!(n < 2usize);
-            let offs = 3usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_ctb2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "Command target bank 1 (DS1 in the reference manual)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ctb1(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Command target bank 1 (DS1 in the reference manual)"]
+        #[inline(always)]
+        pub const fn set_ctb1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Number of Auto-refresh These bits define the number of consecutive Auto-refresh commands issued when MODE = ‘011’. ...."]
         #[must_use]
@@ -3326,17 +2997,17 @@ pub mod regs {
         pub const fn set_nrfs(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 5usize)) | (((val as u32) & 0x0f) << 5usize);
         }
-        #[doc = "Mode Register definition This 13-bit field defines the SDRAM Mode Register content. The Mode Register is programmed using the Load Mode Register command."]
+        #[doc = "Mode register definition. Bits 13:12 are applied to BA\\[1:0\\], bits 11:0 to A\\[11:0\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn mrd(&self) -> u16 {
-            let val = (self.0 >> 9usize) & 0x1fff;
+            let val = (self.0 >> 9usize) & 0x3fff;
             val as u16
         }
-        #[doc = "Mode Register definition This 13-bit field defines the SDRAM Mode Register content. The Mode Register is programmed using the Load Mode Register command."]
+        #[doc = "Mode register definition. Bits 13:12 are applied to BA\\[1:0\\], bits 11:0 to A\\[11:0\\]"]
         #[inline(always)]
         pub const fn set_mrd(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x1fff << 9usize)) | (((val as u32) & 0x1fff) << 9usize);
+            self.0 = (self.0 & !(0x3fff << 9usize)) | (((val as u32) & 0x3fff) << 9usize);
         }
     }
     impl Default for Sdcmr {
@@ -3350,8 +3021,8 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sdcmr")
                 .field("mode", &self.mode())
-                .field("ctb[0]", &self.ctb(0usize))
-                .field("ctb[1]", &self.ctb(1usize))
+                .field("ctb2", &self.ctb2())
+                .field("ctb1", &self.ctb1())
                 .field("nrfs", &self.nrfs())
                 .field("mrd", &self.mrd())
                 .finish()
@@ -3362,16 +3033,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sdcmr {{ mode: {:?}, ctb[0]: {=bool:?}, ctb[1]: {=bool:?}, nrfs: {=u8:?}, mrd: {=u16:?} }}",
+                "Sdcmr {{ mode: {:?}, ctb2: {=bool:?}, ctb1: {=bool:?}, nrfs: {=u8:?}, mrd: {=u16:?} }}",
                 self.mode(),
-                self.ctb(0usize),
-                self.ctb(1usize),
+                self.ctb2(),
+                self.ctb1(),
                 self.nrfs(),
                 self.mrd()
             )
         }
     }
-    #[doc = "SDRAM control registers 1."]
+    #[doc = "SDRAM control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sdcr(pub u32);
@@ -3460,18 +3131,6 @@ pub mod regs {
         pub const fn set_sdclk(&mut self, val: super::vals::Sdclk) {
             self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
-        #[doc = "Burst read This bit enables Burst read mode. The SDRAM controller anticipates the next read commands during the CAS latency and stores data in the Read FIFO. Note: The corresponding bit in the FMC_SDCR2 register is don’t care."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn rburst(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Burst read This bit enables Burst read mode. The SDRAM controller anticipates the next read commands during the CAS latency and stores data in the Read FIFO. Note: The corresponding bit in the FMC_SDCR2 register is don’t care."]
-        #[inline(always)]
-        pub const fn set_rburst(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
         #[doc = "Read pipe These bits define the delay, in clock cycles, for reading data after CAS latency. Note: The corresponding bits in the FMC_SDCR2 register is read only."]
         #[must_use]
         #[inline(always)]
@@ -3483,6 +3142,30 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_rpipe(&mut self, val: super::vals::Rpipe) {
             self.0 = (self.0 & !(0x03 << 13usize)) | (((val.to_bits() as u32) & 0x03) << 13usize);
+        }
+        #[doc = "SDRAM device enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sden(&self) -> bool {
+            let val = (self.0 >> 16usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SDRAM device enable"]
+        #[inline(always)]
+        pub const fn set_sden(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        }
+        #[doc = "SDRAM device initialization. 1: initialization is complete and the device is ready to be accessed; 0: AXI accesses are rejected with a slave error"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sdinit(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SDRAM device initialization. 1: initialization is complete and the device is ready to be accessed; 0: AXI accesses are rejected with a slave error"]
+        #[inline(always)]
+        pub const fn set_sdinit(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
     }
     impl Default for Sdcr {
@@ -3502,8 +3185,9 @@ pub mod regs {
                 .field("cas", &self.cas())
                 .field("wp", &self.wp())
                 .field("sdclk", &self.sdclk())
-                .field("rburst", &self.rburst())
                 .field("rpipe", &self.rpipe())
+                .field("sden", &self.sden())
+                .field("sdinit", &self.sdinit())
                 .finish()
         }
     }
@@ -3512,7 +3196,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sdcr {{ nc: {:?}, nr: {:?}, mwid: {:?}, nb: {:?}, cas: {:?}, wp: {=bool:?}, sdclk: {:?}, rburst: {=bool:?}, rpipe: {:?} }}",
+                "Sdcr {{ nc: {:?}, nr: {:?}, mwid: {:?}, nb: {:?}, cas: {:?}, wp: {=bool:?}, sdclk: {:?}, rpipe: {:?}, sden: {=bool:?}, sdinit: {=bool:?} }}",
                 self.nc(),
                 self.nr(),
                 self.mwid(),
@@ -3520,8 +3204,9 @@ pub mod regs {
                 self.cas(),
                 self.wp(),
                 self.sdclk(),
-                self.rburst(),
-                self.rpipe()
+                self.rpipe(),
+                self.sden(),
+                self.sdinit()
             )
         }
     }
@@ -3612,33 +3297,41 @@ pub mod regs {
         pub const fn set_re(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Status Mode for Bank 1 This bit defines the Status Mode of SDRAM Bank 1."]
+        #[doc = "Status mode for bank 1"]
         #[must_use]
         #[inline(always)]
-        pub const fn modes(&self, n: usize) -> super::vals::Modes {
-            assert!(n < 2usize);
-            let offs = 1usize + n * 2usize;
-            let val = (self.0 >> offs) & 0x03;
+        pub const fn modes1(&self) -> super::vals::Modes {
+            let val = (self.0 >> 1usize) & 0x03;
             super::vals::Modes::from_bits(val as u8)
         }
-        #[doc = "Status Mode for Bank 1 This bit defines the Status Mode of SDRAM Bank 1."]
+        #[doc = "Status mode for bank 1"]
         #[inline(always)]
-        pub const fn set_modes(&mut self, n: usize, val: super::vals::Modes) {
-            assert!(n < 2usize);
-            let offs = 1usize + n * 2usize;
-            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
+        pub const fn set_modes1(&mut self, val: super::vals::Modes) {
+            self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
-        #[doc = "Busy status This bit defines the status of the SDRAM controller after a Command Mode request 1; SDRAM Controller is not ready to accept a new request."]
+        #[doc = "Status mode for bank 2"]
         #[must_use]
         #[inline(always)]
-        pub const fn busy(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
+        pub const fn modes2(&self) -> super::vals::Modes {
+            let val = (self.0 >> 3usize) & 0x03;
+            super::vals::Modes::from_bits(val as u8)
+        }
+        #[doc = "Status mode for bank 2"]
+        #[inline(always)]
+        pub const fn set_modes2(&mut self, val: super::vals::Modes) {
+            self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
+        }
+        #[doc = "Previous command status. 1: command complete in the SDRAM clock domain"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cmdok(&self) -> bool {
+            let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Busy status This bit defines the status of the SDRAM controller after a Command Mode request 1; SDRAM Controller is not ready to accept a new request."]
+        #[doc = "Previous command status. 1: command complete in the SDRAM clock domain"]
         #[inline(always)]
-        pub const fn set_busy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_cmdok(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
     }
     impl Default for Sdsr {
@@ -3652,9 +3345,9 @@ pub mod regs {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sdsr")
                 .field("re", &self.re())
-                .field("modes[0]", &self.modes(0usize))
-                .field("modes[1]", &self.modes(1usize))
-                .field("busy", &self.busy())
+                .field("modes1", &self.modes1())
+                .field("modes2", &self.modes2())
+                .field("cmdok", &self.cmdok())
                 .finish()
         }
     }
@@ -3663,15 +3356,15 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sdsr {{ re: {=bool:?}, modes[0]: {:?}, modes[1]: {:?}, busy: {=bool:?} }}",
+                "Sdsr {{ re: {=bool:?}, modes1: {:?}, modes2: {:?}, cmdok: {=bool:?} }}",
                 self.re(),
-                self.modes(0usize),
-                self.modes(1usize),
-                self.busy()
+                self.modes1(),
+                self.modes2(),
+                self.cmdok()
             )
         }
     }
-    #[doc = "SDRAM timing registers 1."]
+    #[doc = "SDRAM timing register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sdtr(pub u32);
@@ -3797,93 +3490,45 @@ pub mod regs {
             )
         }
     }
-    #[doc = "FIFO status and interrupt register."]
+    #[doc = "FMC status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "Interrupt rising edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it is set."]
+        #[doc = "FMC isolation state with respect to the AXI interface"]
         #[must_use]
         #[inline(always)]
-        pub const fn irs(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
+        pub const fn isost(&self) -> super::vals::Isost {
+            let val = (self.0 >> 0usize) & 0x03;
+            super::vals::Isost::from_bits(val as u8)
         }
-        #[doc = "Interrupt rising edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it is set."]
+        #[doc = "FMC isolation state with respect to the AXI interface"]
         #[inline(always)]
-        pub const fn set_irs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_isost(&mut self, val: super::vals::Isost) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
-        #[doc = "Interrupt high-level status The flag is set by hardware and reset by software."]
+        #[doc = "Pipe empty flag"]
         #[must_use]
         #[inline(always)]
-        pub const fn ils(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Interrupt high-level status The flag is set by hardware and reset by software."]
-        #[inline(always)]
-        pub const fn set_ils(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Interrupt falling edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it is set."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ifs(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Interrupt falling edge status The flag is set by hardware and reset by software. Note: If this bit is written by software to 1 it is set."]
-        #[inline(always)]
-        pub const fn set_ifs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Interrupt rising edge detection enable bit."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn iren(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Interrupt rising edge detection enable bit."]
-        #[inline(always)]
-        pub const fn set_iren(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Interrupt high-level detection enable bit."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ilen(&self) -> bool {
+        pub const fn pef(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Interrupt high-level detection enable bit."]
+        #[doc = "Pipe empty flag"]
         #[inline(always)]
-        pub const fn set_ilen(&mut self, val: bool) {
+        pub const fn set_pef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Interrupt falling edge detection enable bit."]
+        #[doc = "NAND write request flag (1: no NAND flash write requests pending)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ifen(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Interrupt falling edge detection enable bit."]
-        #[inline(always)]
-        pub const fn set_ifen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "FIFO empty Read-only bit that provides the status of the FIFO."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn fempt(&self) -> bool {
+        pub const fn nwrf(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "FIFO empty Read-only bit that provides the status of the FIFO."]
+        #[doc = "NAND write request flag (1: no NAND flash write requests pending)"]
         #[inline(always)]
-        pub const fn set_fempt(&mut self, val: bool) {
+        pub const fn set_nwrf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
@@ -3897,13 +3542,9 @@ pub mod regs {
     impl core::fmt::Debug for Sr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sr")
-                .field("irs", &self.irs())
-                .field("ils", &self.ils())
-                .field("ifs", &self.ifs())
-                .field("iren", &self.iren())
-                .field("ilen", &self.ilen())
-                .field("ifen", &self.ifen())
-                .field("fempt", &self.fempt())
+                .field("isost", &self.isost())
+                .field("pef", &self.pef())
+                .field("nwrf", &self.nwrf())
                 .finish()
         }
     }
@@ -3912,14 +3553,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ irs: {=bool:?}, ils: {=bool:?}, ifs: {=bool:?}, iren: {=bool:?}, ilen: {=bool:?}, ifen: {=bool:?}, fempt: {=bool:?} }}",
-                self.irs(),
-                self.ils(),
-                self.ifs(),
-                self.iren(),
-                self.ilen(),
-                self.ifen(),
-                self.fempt()
+                "Sr {{ isost: {:?}, pef: {=bool:?}, nwrf: {=bool:?} }}",
+                self.isost(),
+                self.pef(),
+                self.nwrf()
             )
         }
     }
@@ -3965,6 +3602,74 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bchecc {
+        #[doc = "4-bit BCH (4-bit error correction and 8-bit error detection per 512 bytes)"]
+        Bch4 = 0x0,
+        #[doc = "8-bit BCH (8-bit error correction and 16-bit error detection per 512 bytes)"]
+        Bch8 = 0x01,
+    }
+    impl Bchecc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bchecc {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bchecc {
+        #[inline(always)]
+        fn from(val: u8) -> Bchecc {
+            Bchecc::from_bits(val)
+        }
+    }
+    impl From<Bchecc> for u8 {
+        #[inline(always)]
+        fn from(val: Bchecc) -> u8 {
+            Bchecc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bmap {
+        #[doc = "Default mapping"]
+        Default = 0x0,
+        #[doc = "Devices are remapped (NOR/PSRAM and SDRAM device 1 regions swapped)"]
+        SwapNorSdram = 0x01,
+        #[doc = "Devices are remapped"]
+        RemapSdramBank2 = 0x02,
+        #[doc = "All memory region accesses are ignored, a bus error is generated"]
+        Disable = 0x03,
+    }
+    impl Bmap {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bmap {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bmap {
+        #[inline(always)]
+        fn from(val: u8) -> Bmap {
+            Bmap::from_bits(val)
+        }
+    }
+    impl From<Bmap> for u8 {
+        #[inline(always)]
+        fn from(val: Bmap) -> u8 {
+            Bmap::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Cas {
         _RESERVED_0 = 0x0,
         #[doc = "1 cycle"]
@@ -3994,38 +3699,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Cas) -> u8 {
             Cas::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cburstrw {
-        #[doc = "Write operations are always performed in Asynchronous mode."]
-        Asynchronous = 0x0,
-        #[doc = "Write operations are performed in Synchronous mode."]
-        Synchronous = 0x01,
-    }
-    impl Cburstrw {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cburstrw {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cburstrw {
-        #[inline(always)]
-        fn from(val: u8) -> Cburstrw {
-            Cburstrw::from_bits(val)
-        }
-    }
-    impl From<Cburstrw> for u8 {
-        #[inline(always)]
-        fn from(val: Cburstrw) -> u8 {
-            Cburstrw::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -4073,19 +3746,86 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cscount {
+        #[doc = "Counter disabled"]
+        Disable = 0x0,
+        #[doc = "NEx deasserted after 1 fmc_ker_ck clock cycle"]
+        Cycles1 = 0x01,
+        #[doc = "NEx deasserted after 64 fmc_ker_ck clock cycles"]
+        Cycles64 = 0x02,
+        #[doc = "NEx deasserted after 256 fmc_ker_ck clock cycles"]
+        Cycles256 = 0x03,
+    }
+    impl Cscount {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cscount {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cscount {
+        #[inline(always)]
+        fn from(val: u8) -> Cscount {
+            Cscount::from_bits(val)
+        }
+    }
+    impl From<Cscount> for u8 {
+        #[inline(always)]
+        fn from(val: Cscount) -> u8 {
+            Cscount::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Eccalg {
+        #[doc = "Hamming algorithm"]
+        Hamming = 0x0,
+        #[doc = "BCH algorithm"]
+        Bch = 0x01,
+    }
+    impl Eccalg {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Eccalg {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Eccalg {
+        #[inline(always)]
+        fn from(val: u8) -> Eccalg {
+            Eccalg::from_bits(val)
+        }
+    }
+    impl From<Eccalg> for u8 {
+        #[inline(always)]
+        fn from(val: Eccalg) -> u8 {
+            Eccalg::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Eccps {
-        #[doc = "ECC page size 256 bytes"]
+        #[doc = "ECC sector size 256 bytes"]
         Bytes256 = 0x0,
-        #[doc = "ECC page size 512 bytes"]
+        #[doc = "ECC sector size 512 bytes"]
         Bytes512 = 0x01,
-        #[doc = "ECC page size 1024 bytes"]
+        #[doc = "ECC sector size 1024 bytes"]
         Bytes1024 = 0x02,
-        #[doc = "ECC page size 2048 bytes"]
+        #[doc = "ECC sector size 2048 bytes"]
         Bytes2048 = 0x03,
-        #[doc = "ECC page size 4096 bytes"]
+        #[doc = "ECC sector size 4096 bytes"]
         Bytes4096 = 0x04,
-        #[doc = "ECC page size 8192 bytes"]
-        Bytes8192 = 0x05,
+        _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
     }
@@ -4115,16 +3855,51 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Isost {
+        #[doc = "FMC is not isolated, AXI transactions are handled"]
+        NotIsolated = 0x0,
+        #[doc = "FMC has been enabled (FMCEN = 1) and waits for the end of pending AXI transactions before going to non-isolated state"]
+        Enabling = 0x01,
+        #[doc = "FMC has been disabled (FMCEN = 0) and waits for the end of pending AXI transactions before going to isolated state"]
+        Disabling = 0x02,
+        #[doc = "FMC is isolated from its AXI interface, all AXI requests lead to error responses"]
+        Isolated = 0x03,
+    }
+    impl Isost {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Isost {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Isost {
+        #[inline(always)]
+        fn from(val: u8) -> Isost {
+            Isost::from_bits(val)
+        }
+    }
+    impl From<Isost> for u8 {
+        #[inline(always)]
+        fn from(val: Isost) -> u8 {
+            Isost::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mode {
         #[doc = "Normal Mode"]
         Normal = 0x0,
-        #[doc = "Clock Configuration Enable"]
-        ClockConfigurationEnable = 0x01,
+        _RESERVED_1 = 0x01,
         #[doc = "PALL (All Bank Precharge) command"]
         Pall = 0x02,
         #[doc = "Auto-refresh command"]
         AutoRefreshCommand = 0x03,
-        #[doc = "Load Mode Resgier"]
+        #[doc = "Load Mode Register"]
         LoadModeRegister = 0x04,
         #[doc = "Self-refresh command"]
         SelfRefreshCommand = 0x05,
@@ -4366,37 +4141,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ptyp {
-        _RESERVED_0 = 0x0,
-        #[doc = "NAND flash"]
-        Nand = 0x01,
-    }
-    impl Ptyp {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ptyp {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ptyp {
-        #[inline(always)]
-        fn from(val: u8) -> Ptyp {
-            Ptyp::from_bits(val)
-        }
-    }
-    impl From<Ptyp> for u8 {
-        #[inline(always)]
-        fn from(val: Ptyp) -> u8 {
-            Ptyp::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pwid {
         #[doc = "External memory device width 8 bits"]
         Bits8 = 0x0,
@@ -4468,11 +4212,12 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Sdclk {
         #[doc = "SDCLK clock disabled"]
-        Disabled = 0x0,
-        _RESERVED_1 = 0x01,
-        #[doc = "SDCLK period = 2 x HCLK period"]
+        Disable = 0x0,
+        #[doc = "SDCLK period = 1 x fmc_ker_ck period"]
+        Div1 = 0x01,
+        #[doc = "SDCLK period = 2 x fmc_ker_ck period"]
         Div2 = 0x02,
-        #[doc = "SDCLK period = 3 x HCLK period"]
+        #[doc = "SDCLK period = 3 x fmc_ker_ck period"]
         Div3 = 0x03,
     }
     impl Sdclk {
@@ -4559,6 +4304,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Waitpol) -> u8 {
             Waitpol::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Wen {
+        #[doc = "Read access enabled"]
+        Read = 0x0,
+        #[doc = "Write access enabled"]
+        Write = 0x01,
+    }
+    impl Wen {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Wen {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Wen {
+        #[inline(always)]
+        fn from(val: u8) -> Wen {
+            Wen::from_bits(val)
+        }
+    }
+    impl From<Wen> for u8 {
+        #[inline(always)]
+        fn from(val: Wen) -> u8 {
+            Wen::to_bits(val)
         }
     }
 }

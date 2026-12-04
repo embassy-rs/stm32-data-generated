@@ -1,227 +1,183 @@
 
 use crate::metadata::ir::*;
 pub(crate) static REGISTERS: IR = IR {
-    blocks: &[
-        Block {
-            name: "Fmc",
-            extends: None,
-            description: Some("Flexible memory controller."),
-            items: &[
-                BlockItem {
-                    name: "nor_psram",
-                    description: None,
-                    array: None,
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "NorPsram" }),
-                },
-                BlockItem {
-                    name: "nand",
-                    description: None,
-                    array: None,
-                    byte_offset: 0x80,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "Nand" }),
-                },
-                BlockItem {
-                    name: "sdram",
-                    description: None,
-                    array: None,
-                    byte_offset: 0x140,
-                    inner: BlockItemInner::Block(BlockItemBlock { block: "Sdram" }),
-                },
-            ],
-        },
-        Block {
-            name: "Nand",
-            extends: None,
-            description: None,
-            items: &[
-                BlockItem {
-                    name: "pcr",
-                    description: Some("NAND Flash control registers."),
-                    array: None,
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Pcr"),
-                    }),
-                },
-                BlockItem {
-                    name: "sr",
-                    description: Some("FIFO status and interrupt register."),
-                    array: None,
-                    byte_offset: 0x4,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sr"),
-                    }),
-                },
-                BlockItem {
-                    name: "pmem",
-                    description: Some("Common memory space timing register."),
-                    array: None,
-                    byte_offset: 0x8,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Pmem"),
-                    }),
-                },
-                BlockItem {
-                    name: "patt",
-                    description: Some("Attribute memory space timing register."),
-                    array: None,
-                    byte_offset: 0xc,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Patt"),
-                    }),
-                },
-                BlockItem {
-                    name: "eccr",
-                    description: Some("ECC result registers."),
-                    array: None,
-                    byte_offset: 0x14,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: None,
-                    }),
-                },
-            ],
-        },
-        Block {
-            name: "NorPsram",
-            extends: None,
-            description: None,
-            items: &[
-                BlockItem {
-                    name: "bcr1",
-                    description: Some("SRAM/NOR-Flash chip-select control register for bank 1."),
-                    array: None,
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Bcr1"),
-                    }),
-                },
-                BlockItem {
-                    name: "btr",
-                    description: Some("SRAM/NOR-Flash chip-select timing register for bank 1."),
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
-                    byte_offset: 0x4,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Btr"),
-                    }),
-                },
-                BlockItem {
-                    name: "bcr",
-                    description: Some("SRAM/NOR-Flash chip-select control register for bank 2."),
-                    array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
-                    byte_offset: 0x8,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Bcr"),
-                    }),
-                },
-                BlockItem {
-                    name: "pcscntr",
-                    description: Some("PSRAM chip select counter register."),
-                    array: None,
-                    byte_offset: 0x20,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Pcscntr"),
-                    }),
-                },
-                BlockItem {
-                    name: "bwtr",
-                    description: Some("SRAM/NOR-Flash write timing registers 1."),
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
-                    byte_offset: 0x104,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Bwtr"),
-                    }),
-                },
-            ],
-        },
-        Block {
-            name: "Sdram",
-            extends: None,
-            description: None,
-            items: &[
-                BlockItem {
-                    name: "sdcr",
-                    description: Some("SDRAM control registers 1."),
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sdcr"),
-                    }),
-                },
-                BlockItem {
-                    name: "sdtr",
-                    description: Some("SDRAM timing registers 1."),
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
-                    byte_offset: 0x8,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sdtr"),
-                    }),
-                },
-                BlockItem {
-                    name: "sdcmr",
-                    description: Some("SDRAM Command Mode register."),
-                    array: None,
-                    byte_offset: 0x10,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sdcmr"),
-                    }),
-                },
-                BlockItem {
-                    name: "sdrtr",
-                    description: Some("SDRAM refresh timer register."),
-                    array: None,
-                    byte_offset: 0x14,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sdrtr"),
-                    }),
-                },
-                BlockItem {
-                    name: "sdsr",
-                    description: Some("SDRAM status register."),
-                    array: None,
-                    byte_offset: 0x18,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("Sdsr"),
-                    }),
-                },
-            ],
-        },
-    ],
+    blocks: &[Block {
+        name: "Fmc",
+        extends: None,
+        description: Some("Flexible memory controller"),
+        items: &[
+            BlockItem {
+                name: "bcr1",
+                description: Some("SRAM/NOR-Flash chip-select control register 1"),
+                array: None,
+                byte_offset: 0x0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Bcr1"),
+                }),
+            },
+            BlockItem {
+                name: "btr",
+                description: Some("SRAM/NOR-Flash chip-select timing registers 1-4"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
+                byte_offset: 0x4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Btr"),
+                }),
+            },
+            BlockItem {
+                name: "bcr",
+                description: Some("SRAM/NOR-Flash chip-select control registers 2-4"),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 8 })),
+                byte_offset: 0x8,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Bcr"),
+                }),
+            },
+            BlockItem {
+                name: "pcscntr",
+                description: Some("PSRAM chip select counter register."),
+                array: None,
+                byte_offset: 0x20,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Pcscntr"),
+                }),
+            },
+            BlockItem {
+                name: "pcr",
+                description: Some("NAND Flash control registers."),
+                array: None,
+                byte_offset: 0x80,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Pcr"),
+                }),
+            },
+            BlockItem {
+                name: "sr",
+                description: Some("FIFO status and interrupt register."),
+                array: None,
+                byte_offset: 0x84,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Sr"),
+                }),
+            },
+            BlockItem {
+                name: "pmem",
+                description: Some("Common memory space timing register."),
+                array: None,
+                byte_offset: 0x88,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Pmem"),
+                }),
+            },
+            BlockItem {
+                name: "patt",
+                description: Some("Attribute memory space timing register."),
+                array: None,
+                byte_offset: 0x8c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Patt"),
+                }),
+            },
+            BlockItem {
+                name: "eccr",
+                description: Some("ECC result register"),
+                array: None,
+                byte_offset: 0x94,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Eccr"),
+                }),
+            },
+            BlockItem {
+                name: "bwtr",
+                description: Some("SRAM/NOR-Flash write timing registers 1-4"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 8 })),
+                byte_offset: 0x104,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Bwtr"),
+                }),
+            },
+            BlockItem {
+                name: "sdcr",
+                description: Some("SDRAM control registers 1-2 (not available on STM32H523/H533)"),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                byte_offset: 0x140,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Sdcr"),
+                }),
+            },
+            BlockItem {
+                name: "sdtr",
+                description: Some("SDRAM timing registers 1-2 (not available on STM32H523/H533)"),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                byte_offset: 0x148,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Sdtr"),
+                }),
+            },
+            BlockItem {
+                name: "sdcmr",
+                description: Some("SDRAM Command Mode register (not available on STM32H523/H533)"),
+                array: None,
+                byte_offset: 0x150,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Sdcmr"),
+                }),
+            },
+            BlockItem {
+                name: "sdrtr",
+                description: Some("SDRAM refresh timer register (not available on STM32H523/H533)"),
+                array: None,
+                byte_offset: 0x154,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Sdrtr"),
+                }),
+            },
+            BlockItem {
+                name: "sdsr",
+                description: Some("SDRAM status register (not available on STM32H523/H533)"),
+                array: None,
+                byte_offset: 0x158,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Sdsr"),
+                }),
+            },
+        ],
+    }],
     fieldsets: &[
         FieldSet {
             name: "Bcr",
             extends: None,
-            description: Some("SRAM/NOR-Flash chip-select control register for bank 4."),
+            description: Some("SRAM/NOR-Flash chip-select control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -358,26 +314,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "Write burst enable For PSRAM (CRAM) operating in Burst mode, the bit enables synchronous accesses during write operations. The enable bit for synchronous read accesses is the BURSTEN bit in the FMC_BCRx register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Cburstrw"),
-                },
-                Field {
-                    name: "cclken",
-                    description: Some(
-                        "Continuous clock enable This bit enables the FMC_CLK clock output to external memory devices. Note: The CCLKEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register. Bank 1 must be configured in Synchronous mode to generate the FMC_CLK continuous clock. Note: If CCLKEN bit is set, the FMC_CLK clock ratio is specified by CLKDIV value in the FMC_BTR1 register. CLKDIV in FMC_BWTR1 is don’t care. Note: If the Synchronous mode is used and CCLKEN bit is set, the synchronous memories connected to other banks than Bank 1 are clocked by the same clock (the CLKDIV value in the FMC_BTR2..4 and FMC_BWTR2..4 registers for other banks has no effect.).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wfdis",
-                    description: Some(
-                        "Write FIFO disable This bit disables the Write FIFO used by the FMC controller. Note: The WFDIS bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -392,22 +328,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "fmcen",
-                    description: Some(
-                        "FMC controller enable This bit enables or disables the FMC controller. Note: The FMCEN bit of the FMC_BCR2..4 registers is don’t care. It is only enabled through the FMC_BCR1 register.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Bcr1",
             extends: Some("BCR"),
-            description: Some("SRAM/NOR-Flash chip-select control register for bank 1."),
+            description: Some("SRAM/NOR-Flash chip-select control register 1"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -546,7 +472,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cburstrw"),
+                    enumm: None,
                 },
                 Field {
                     name: "cclken",
@@ -593,7 +519,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Btr",
             extends: Some("BWTR"),
-            description: Some("SRAM/NOR-Flash chip-select timing register for bank 1."),
+            description: Some("SRAM/NOR-Flash chip-select timing register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -681,7 +607,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bwtr",
             extends: None,
-            description: Some("SRAM/NOR-Flash write timing registers 1."),
+            description: Some("SRAM/NOR-Flash write timing register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -745,6 +671,20 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Eccr",
+            extends: None,
+            description: Some("ECC result register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "ecc",
+                description: Some("ECC result"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Patt",
@@ -849,7 +789,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tclr",
                     description: Some(
-                        "CLE to RE delay Sets time from CLE low to RE low in number of AHB clock cycles (HCLK). Time is t_clr = (TCLR + SET + 2) � THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space.",
+                        "CLE to RE delay Sets time from CLE low to RE low in number of AHB clock cycles (HCLK). Time is t_clr = (TCLR + SET + 2) × THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 4,
@@ -859,7 +799,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tar",
                     description: Some(
-                        "ALE to RE delay Sets time from ALE low to RE low in number of AHB clock cycles (HCLK). Time is: t_ar = (TAR + SET + 2) � THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space.",
+                        "ALE to RE delay Sets time from ALE low to RE low in number of AHB clock cycles (HCLK). Time is: t_ar = (TAR + SET + 2) × THCLK where THCLK is the HCLK clock period Note: SET is MEMSET or ATTSET according to the addressed space.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 4,
@@ -895,7 +835,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cntben",
                     description: Some(
-                        "Counter Bank 1 enable This bit enables the chip select counter for PSRAM/NOR Bank 1.",
+                        "Counter bank enable. Enables the chip select counter for PSRAM/NOR bank n+1 (index 0 = bank 1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -969,13 +909,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Mode"),
                 },
                 Field {
-                    name: "ctb",
-                    description: Some(
-                        "Command Target Bank 2 This bit indicates whether the command will be issued to SDRAM Bank 2 or not.",
-                    ),
+                    name: "ctb2",
+                    description: Some("Command target bank 2"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ctb1",
+                    description: Some("Command target bank 1"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
                     enumm: None,
                 },
                 Field {
@@ -1003,7 +949,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sdcr",
             extends: None,
-            description: Some("SDRAM control registers 1."),
+            description: Some("SDRAM control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1143,11 +1089,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "modes",
-                    description: Some("Status Mode for Bank 1 This bit defines the Status Mode of SDRAM Bank 1."),
+                    name: "modes1",
+                    description: Some("Status mode for bank 1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 2 })),
+                    array: None,
+                    enumm: Some("Modes"),
+                },
+                Field {
+                    name: "modes2",
+                    description: Some("Status mode for bank 2"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 2,
+                    array: None,
                     enumm: Some("Modes"),
                 },
                 Field {
@@ -1165,7 +1119,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sdtr",
             extends: None,
-            description: Some("SDRAM timing registers 1."),
+            description: Some("SDRAM timing register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1211,7 +1165,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "twr",
                     description: Some(
-                        "Recovery delay These bits define the delay between a Write and a Precharge command in number of memory clock cycles. .... Note: TWR must be programmed to match the write recovery time (t<sub>WR</sub>) defined in the SDRAM datasheet, and to guarantee that: Note: TWR ≥ TRAS - TRCD and TWR ≥TRC - TRCD - TRP Note: Example: TRAS= 4 cycles, TRCD= 2 cycles. So, TWR >= 2 cycles. TWR must be programmed to 0x1. Note: If two SDRAM devices are used, the FMC_SDTR1 and FMC_SDTR2 must be programmed with the same TWR timing corresponding to the slowest SDRAM device. Note: If only one SDRAM device is used, the TWR timing must be kept at reset value (0xF) for the not used bank.",
+                        "Recovery delay These bits define the delay between a Write and a Precharge command in number of memory clock cycles. .... Note: TWR must be programmed to match the write recovery time (t<sub>WR</sub>) defined in the SDRAM datasheet, and to guarantee that: Note: TWR ≥ TRAS - TRCD and TWR ≥TRC - TRCD - TRP Note: Example: TRAS= 4 cycles, TRCD= 2 cycles. So, TWR >= 2 cycles. TWR must be programmed to 0x0. Note: If two SDRAM devices are used, the FMC_SDTR1 and FMC_SDTR2 must be programmed with the same TWR timing corresponding to the slowest SDRAM device. Note: If only one SDRAM device is used, the TWR timing must be kept at reset value (0xF) for the not used bank.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 4,
@@ -1360,23 +1314,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Cburstrw",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Asynchronous",
-                    description: Some("Write operations are always performed in Asynchronous mode."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Synchronous",
-                    description: Some("Write operations are performed in Synchronous mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Cpsize",
             description: None,
             bit_size: 3,
@@ -1462,7 +1399,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "LoadModeRegister",
-                    description: Some("Load Mode Resgier"),
+                    description: Some("Load Mode Register"),
                     value: 4,
                 },
                 EnumVariant {
@@ -1543,7 +1480,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Bits32",
-                    description: Some("Memory data bus width 32 bits"),
+                    description: Some("Memory data bus width 32 bits (only on STM32H5E/H5F)"),
                     value: 2,
                 },
                 EnumVariant {
@@ -1624,7 +1561,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 1,
             variants: &[EnumVariant {
-                name: "Nand",
+                name: "NandFlash",
                 description: Some("NAND flash"),
                 value: 1,
             }],
@@ -1674,9 +1611,14 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
+                    name: "Disable",
                     description: Some("SDCLK clock disabled"),
                     value: 0,
+                },
+                EnumVariant {
+                    name: "Div1",
+                    description: Some("SDCLK period = 1 x HCLK period (not documented for STM32H5E/H5F)"),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "Div2",

@@ -55,7 +55,7 @@ impl Adc {
         assert!(n < 1usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
-    #[doc = "Channel selection register (CHSELRMOD = 0: one bit per channel)"]
+    #[doc = "Channel selection register: one bit per channel"]
     #[inline(always)]
     pub const fn chselr(self) -> crate::common::Reg<regs::Chselr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
@@ -101,14 +101,14 @@ pub mod regs {
         pub const fn set_tsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (not available on STM32F0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn vbaten(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (not available on STM32F0x0)"]
         #[inline(always)]
         pub const fn set_vbaten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
@@ -416,12 +416,12 @@ pub mod regs {
             defmt::write!(f, "Cfgr2 {{ ckmode: {:?} }}", self.ckmode())
         }
     }
-    #[doc = "Channel selection register (CHSELRMOD = 0)"]
+    #[doc = "Channel selection register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Chselr(pub u32);
     impl Chselr {
-        #[doc = "Channel-x selection"]
+        #[doc = "Channel-x selection (channel 18 not available on STM32F0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn chsel(&self, n: usize) -> bool {
@@ -430,7 +430,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel-x selection"]
+        #[doc = "Channel-x selection (channel 18 not available on STM32F0x0)"]
         #[inline(always)]
         pub const fn set_chsel(&mut self, n: usize, val: bool) {
             assert!(n < 19usize);
@@ -994,7 +994,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ckmode {
-        #[doc = "Asynchronous clock (adc_ker_ck)"]
+        #[doc = "Asynchronous clock (ADCCLK, HSI14)"]
         Asynchronous = 0x0,
         #[doc = "Synchronous clock (PCLK/2)"]
         SyncDiv2 = 0x01,

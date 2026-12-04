@@ -9,7 +9,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "cr",
-                    description: Some("DMA channel configuration register (DMA_CCR)"),
+                    description: Some("DMA channel x configuration register (DMA_CCR)"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -20,7 +20,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "ndtr",
-                    description: Some("DMA channel 1 number of data register"),
+                    description: Some("DMA channel x number of data register"),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -31,7 +31,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "par",
-                    description: Some("DMA channel 1 peripheral address register"),
+                    description: Some("DMA channel x peripheral address register"),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "mar",
-                    description: Some("DMA channel 1 memory address register"),
+                    description: Some("DMA channel x memory address register"),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("DMA channel configuration register (DMA_CCR)"),
+            description: Some("DMA channel x configuration register (DMA_CCR)"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -213,22 +213,22 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "cs",
-                description: Some("DMA channel selection"),
+                description: Some("DMA channel x selection (C6S/C7S, i.e. CS[5..6], not available on STM32F030xC)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
+                array: Some(Array::Regular(RegularArray { len: 7, stride: 4 })),
                 enumm: None,
             }],
         },
         FieldSet {
             name: "Isr",
             extends: None,
-            description: Some("DMA interrupt status register (DMA_ISR)"),
+            description: Some("DMA interrupt status register (DMA_ISR) / interrupt flag clear register (DMA_IFCR)"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "gif",
-                    description: Some("Channel 1 Global interrupt flag"),
+                    description: Some("Channel x global interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -236,7 +236,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tcif",
-                    description: Some("Channel 1 Transfer Complete flag"),
+                    description: Some("Channel x transfer complete flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -244,7 +244,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "htif",
-                    description: Some("Channel 1 Half Transfer Complete flag"),
+                    description: Some("Channel x half transfer flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -252,7 +252,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "teif",
-                    description: Some("Channel 1 Transfer Error flag"),
+                    description: Some("Channel x transfer error flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
@@ -263,7 +263,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ndtr",
             extends: None,
-            description: Some("DMA channel 1 number of data register"),
+            description: Some("DMA channel x number of data register"),
             bit_size: 32,
             fields: &[Field {
                 name: "ndt",

@@ -106,13 +106,13 @@ pub mod regs {
         #[doc = "Non-inverting input secondary selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn vps_sel(&self) -> super::vals::VpsSel {
+        pub const fn vps_sel(&self) -> super::vals::VpSel {
             let val = (self.0 >> 9usize) & 0x03;
-            super::vals::VpsSel::from_bits(val as u8)
+            super::vals::VpSel::from_bits(val as u8)
         }
         #[doc = "Non-inverting input secondary selection"]
         #[inline(always)]
-        pub const fn set_vps_sel(&mut self, val: super::vals::VpsSel) {
+        pub const fn set_vps_sel(&mut self, val: super::vals::VpSel) {
             self.0 = (self.0 & !(0x03 << 9usize)) | (((val.to_bits() as u32) & 0x03) << 9usize);
         }
         #[doc = "Calibration mode enable"]
@@ -187,14 +187,14 @@ pub mod regs {
         pub const fn set_trimoffsetn(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
         }
-        #[doc = "Output the internal reference voltage"]
+        #[doc = "OPAMP calibration reference voltage output control (reserved for test). Note: the F3 RMs describe the polarity inverted (0: VREFOPAMPx is output)"]
         #[must_use]
         #[inline(always)]
         pub const fn tstref(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "Output the internal reference voltage"]
+        #[doc = "OPAMP calibration reference voltage output control (reserved for test). Note: the F3 RMs describe the polarity inverted (0: VREFOPAMPx is output)"]
         #[inline(always)]
         pub const fn set_tstref(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
@@ -211,14 +211,14 @@ pub mod regs {
         pub const fn set_calout(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "OPAMP lock"]
+        #[doc = "CSR lock (write-once, makes CSR read-only until system reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "OPAMP lock"]
+        #[doc = "CSR lock (write-once, makes CSR read-only until system reset)"]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -327,28 +327,28 @@ pub mod vals {
         Gain4 = 0x01,
         #[doc = "Gain 8"]
         Gain8 = 0x02,
-        _RESERVED_3 = 0x03,
         #[doc = "Gain 16"]
-        Gain16 = 0x04,
+        Gain16 = 0x03,
+        _RESERVED_4 = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
-        #[doc = "Gain 2, feedback connected to VM0"]
-        Gain2Vm0 = 0x08,
-        #[doc = "Gain 4, feedback connected to VM0"]
-        Gain4Vm0 = 0x09,
-        #[doc = "Gain 8, feedback connected to VM0"]
-        Gain8Vm0 = 0x0a,
-        #[doc = "Gain 16, feedback connected to VM0"]
-        Gain16Vm0 = 0x0b,
-        #[doc = "Gain 2, feedback connected to VM1"]
-        Gain2Vm1 = 0x0c,
-        #[doc = "Gain 4, feedback connected to VM1"]
-        Gain4Vm1 = 0x0d,
-        #[doc = "Gain 8, feedback connected to VM1"]
-        Gain8Vm1 = 0x0e,
-        #[doc = "Gain 16, feedback connected to VM1"]
-        Gain16Vm1 = 0x0f,
+        #[doc = "Gain 2, internal feedback (filtering) connected to VM0"]
+        Gain2FilteringVinm0 = 0x08,
+        #[doc = "Gain 4, internal feedback (filtering) connected to VM0"]
+        Gain4FilteringVinm0 = 0x09,
+        #[doc = "Gain 8, internal feedback (filtering) connected to VM0"]
+        Gain8FilteringVinm0 = 0x0a,
+        #[doc = "Gain 16, internal feedback (filtering) connected to VM0"]
+        Gain16FilteringVinm0 = 0x0b,
+        #[doc = "Gain 2, internal feedback (filtering) connected to VM1"]
+        Gain2FilteringVinm1 = 0x0c,
+        #[doc = "Gain 4, internal feedback (filtering) connected to VM1"]
+        Gain4FilteringVinm1 = 0x0d,
+        #[doc = "Gain 8, internal feedback (filtering) connected to VM1"]
+        Gain8FilteringVinm1 = 0x0e,
+        #[doc = "Gain 16, internal feedback (filtering) connected to VM1"]
+        Gain16FilteringVinm1 = 0x0f,
     }
     impl PgaGain {
         #[inline(always)]
@@ -377,13 +377,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum VmSel {
-        #[doc = "PC5 (VM0) used as OPAMP2 inverting input"]
-        Pc5 = 0x0,
-        #[doc = "PA5 (VM1) used as OPAMP2 inverting input"]
-        Pa5 = 0x01,
-        #[doc = "Resistor feedback output (PGA mode)"]
+        #[doc = "VM0 (OPAMP1 PC5, OPAMP2 PC5, OPAMP3 PB10, OPAMP4 PB10)"]
+        Vinm0 = 0x0,
+        #[doc = "VM1 (OPAMP1 PA3, OPAMP2 PA5, OPAMP3 PB2, OPAMP4 PD8)"]
+        Vinm1 = 0x01,
+        #[doc = "Feedback resistor connected to VINM (PGA mode)"]
         Pga = 0x02,
-        #[doc = "Follower mode"]
+        #[doc = "Opamp output connected to VINM (follower mode)"]
         Follower = 0x03,
     }
     impl VmSel {
@@ -413,10 +413,10 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum VmsSel {
-        #[doc = "PC5 (VM0) used as OPAMP2 inverting input when TCM_EN = 1"]
-        Pc5 = 0x0,
-        #[doc = "PA5 (VM1) used as OPAMP2 inverting input when TCM_EN = 1"]
-        Pa5 = 0x01,
+        #[doc = "VM0 used as inverting input when TCM_EN = 1 (OPAMP1 PC5, OPAMP2 PC5, OPAMP3 PB10, OPAMP4 PB10)"]
+        Vinm0 = 0x0,
+        #[doc = "VM1 used as inverting input when TCM_EN = 1 (OPAMP1 PA3, OPAMP2 PA5, OPAMP3 PB2, OPAMP4 PD8)"]
+        Vinm1 = 0x01,
     }
     impl VmsSel {
         #[inline(always)]
@@ -445,13 +445,14 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum VpSel {
-        _RESERVED_0 = 0x0,
-        #[doc = "PB14 used as OPAMP2 non-inverting input"]
-        Pb14 = 0x01,
-        #[doc = "PB0 used as OPAMP2 non-inverting input"]
-        Pb0 = 0x02,
-        #[doc = "PA7 used as OPAMP2 non-inverting input"]
-        Pa7 = 0x03,
+        #[doc = "VINP0 (OPAMP1 PA7, OPAMP2 PD14 (STM32F303xB/C/D/E/F358/F398 only), OPAMP3 PB13, OPAMP4 PD11; reserved on STM32F334)"]
+        Vinp0 = 0x0,
+        #[doc = "VINP1 (OPAMP1 PA5, OPAMP2 PB14, OPAMP3 PA5, OPAMP4 PB11)"]
+        Vinp1 = 0x01,
+        #[doc = "VINP2 (OPAMP1 PA3, OPAMP2 PB0, OPAMP3 PA1, OPAMP4 PA4)"]
+        Vinp2 = 0x02,
+        #[doc = "VINP3 (OPAMP1 PA1, OPAMP2 PA7, OPAMP3 PB0, OPAMP4 PB13)"]
+        Vinp3 = 0x03,
     }
     impl VpSel {
         #[inline(always)]
@@ -473,41 +474,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: VpSel) -> u8 {
             VpSel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum VpsSel {
-        _RESERVED_0 = 0x0,
-        #[doc = "PB14 used as OPAMP2 non-inverting input when TCM_EN=1"]
-        Pb14 = 0x01,
-        #[doc = "PB0 used as OPAMP2 non-inverting input when TCM_EN=1"]
-        Pb0 = 0x02,
-        #[doc = "PA7 used as OPAMP2 non-inverting input when TCM_EN=1"]
-        Pa7 = 0x03,
-    }
-    impl VpsSel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> VpsSel {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for VpsSel {
-        #[inline(always)]
-        fn from(val: u8) -> VpsSel {
-            VpsSel::from_bits(val)
-        }
-    }
-    impl From<VpsSel> for u8 {
-        #[inline(always)]
-        fn from(val: VpsSel) -> u8 {
-            VpsSel::to_bits(val)
         }
     }
 }

@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pmsr"),
                 }),
@@ -45,7 +45,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vossr"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Vmsr"),
                 }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Wuscr"),
                 }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Wusr"),
                 }),
@@ -380,7 +380,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("ShutOff"),
+                    enumm: Some("Pds"),
                 },
                 Field {
                     name: "sram1so",
@@ -388,7 +388,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("ShutOff"),
+                    enumm: Some("Pds"),
                 },
             ],
         },
@@ -707,10 +707,32 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Pds",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Lost",
+                    description: Some("Content is lost."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Retained",
+                    description: Some("Content is retained."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
             name: "Pls",
             description: None,
             bit_size: 3,
             variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("External input analog voltage on PVD_IN pin (compared internally to VREFINT)."),
+                    value: 7,
+                },
                 EnumVariant {
                     name: "Level0",
                     description: Some("PVD level0 (VPVD0 ~ 1.95 V)"),
@@ -746,11 +768,6 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("PVD level6 (VPVD6 ~ 2.85 V)"),
                     value: 6,
                 },
-                EnumVariant {
-                    name: "PvdInPin",
-                    description: Some("PVD_IN pin"),
-                    value: 7,
-                },
             ],
         },
         Enum {
@@ -785,23 +802,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Preserved",
                     description: Some("Content is preserved."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "ShutOff",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Kept",
-                    description: Some("Content is kept."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Lost",
-                    description: Some("Content is lost."),
                     value: 1,
                 },
             ],
@@ -852,22 +852,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Scale0",
-                    description: None,
+                    description: Some("Scale 0 (highest frequency)."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Scale1",
-                    description: None,
+                    description: Some("Scale 1."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Scale2",
-                    description: None,
+                    description: Some("Scale 2."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Scale3",
-                    description: None,
+                    description: Some("Scale 3 (lowest power, default)."),
                     value: 0,
                 },
             ],
@@ -895,18 +895,18 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "NoPullUp",
-                    description: None,
+                    name: "NoPull",
+                    description: Some("No pull-up or pull-down."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "PullDown",
-                    description: None,
+                    description: Some("Pull-down."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "PullUp",
-                    description: None,
+                    description: Some("Pull-up."),
                     value: 1,
                 },
             ],

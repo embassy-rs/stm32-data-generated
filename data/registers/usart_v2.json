@@ -1,6 +1,6 @@
 {
-  "block/UART": {
-    "description": "Universal asynchronous receiver transmitter",
+  "block/USART": {
+    "description": "Universal synchronous asynchronous receiver transmitter",
     "items": [
       {
         "name": "SR",
@@ -37,28 +37,10 @@
         "description": "Control register 3",
         "byte_offset": 20,
         "fieldset": "CR3"
-      }
-    ]
-  },
-  "block/USART": {
-    "extends": "UART",
-    "description": "Universal synchronous asynchronous receiver transmitter",
-    "items": [
-      {
-        "name": "CR2",
-        "description": "Control register 2",
-        "byte_offset": 16,
-        "fieldset": "CR2_USART"
-      },
-      {
-        "name": "CR3",
-        "description": "Control register 3",
-        "byte_offset": 20,
-        "fieldset": "CR3_USART"
       },
       {
         "name": "GTPR",
-        "description": "Guard time and prescaler register",
+        "description": "Guard time and prescaler register (not available on UART4/UART5)",
         "byte_offset": 24,
         "fieldset": "GTPR"
       }
@@ -69,7 +51,7 @@
     "fields": [
       {
         "name": "BRR",
-        "description": "USARTDIV",
+        "description": "USARTDIV. Bits 15:4 are DIV_Mantissa[11:0], bits 3:0 are DIV_Fraction[3:0] (with OVER8=1, DIV_Fraction[3] must be kept cleared)",
         "bit_offset": 0,
         "bit_size": 16
       }
@@ -155,7 +137,7 @@
       },
       {
         "name": "M0",
-        "description": "Word length",
+        "description": "Word length (M in the reference manual)",
         "bit_offset": 12,
         "bit_size": 1,
         "enum": "M0"
@@ -198,8 +180,34 @@
         "bit_size": 1
       },
       {
+        "name": "LBCL",
+        "description": "Last bit clock pulse (not available on UART4/UART5)",
+        "bit_offset": 8,
+        "bit_size": 1
+      },
+      {
+        "name": "CPHA",
+        "description": "Clock phase (not available on UART4/UART5)",
+        "bit_offset": 9,
+        "bit_size": 1,
+        "enum": "CPHA"
+      },
+      {
+        "name": "CPOL",
+        "description": "Clock polarity (not available on UART4/UART5)",
+        "bit_offset": 10,
+        "bit_size": 1,
+        "enum": "CPOL"
+      },
+      {
+        "name": "CLKEN",
+        "description": "Clock enable (not available on UART4/UART5)",
+        "bit_offset": 11,
+        "bit_size": 1
+      },
+      {
         "name": "STOP",
-        "description": "STOP bits",
+        "description": "STOP bits. 0.5 and 1.5 stop bits are not available on UART4/UART5",
         "bit_offset": 12,
         "bit_size": 2,
         "enum": "STOP"
@@ -208,38 +216,6 @@
         "name": "LINEN",
         "description": "LIN mode enable",
         "bit_offset": 14,
-        "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/CR2_USART": {
-    "extends": "CR2",
-    "description": "Control register 2",
-    "fields": [
-      {
-        "name": "LBCL",
-        "description": "Last bit clock pulse",
-        "bit_offset": 8,
-        "bit_size": 1
-      },
-      {
-        "name": "CPHA",
-        "description": "Clock phase",
-        "bit_offset": 9,
-        "bit_size": 1,
-        "enum": "CPHA"
-      },
-      {
-        "name": "CPOL",
-        "description": "Clock polarity",
-        "bit_offset": 10,
-        "bit_size": 1,
-        "enum": "CPOL"
-      },
-      {
-        "name": "CLKEN",
-        "description": "Clock enable",
-        "bit_offset": 11,
         "bit_size": 1
       }
     ]
@@ -273,6 +249,18 @@
         "bit_size": 1
       },
       {
+        "name": "NACK",
+        "description": "Smartcard NACK enable (not available on UART4/UART5)",
+        "bit_offset": 4,
+        "bit_size": 1
+      },
+      {
+        "name": "SCEN",
+        "description": "Smartcard mode enable (not available on UART4/UART5)",
+        "bit_offset": 5,
+        "bit_size": 1
+      },
+      {
         "name": "DMAR",
         "description": "DMA enable receiver",
         "bit_offset": 6,
@@ -283,40 +271,22 @@
         "description": "DMA enable transmitter",
         "bit_offset": 7,
         "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/CR3_USART": {
-    "extends": "CR3",
-    "description": "Control register 3",
-    "fields": [
-      {
-        "name": "NACK",
-        "description": "Smartcard NACK enable",
-        "bit_offset": 4,
-        "bit_size": 1
-      },
-      {
-        "name": "SCEN",
-        "description": "Smartcard mode enable",
-        "bit_offset": 5,
-        "bit_size": 1
       },
       {
         "name": "RTSE",
-        "description": "RTS enable",
+        "description": "RTS enable (not available on UART4/UART5)",
         "bit_offset": 8,
         "bit_size": 1
       },
       {
         "name": "CTSE",
-        "description": "CTS enable",
+        "description": "CTS enable (not available on UART4/UART5)",
         "bit_offset": 9,
         "bit_size": 1
       },
       {
         "name": "CTSIE",
-        "description": "CTS interrupt enable",
+        "description": "CTS interrupt enable (not available on UART4/UART5)",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -340,7 +310,7 @@
     ]
   },
   "fieldset/GTPR": {
-    "description": "Guard time and prescaler register",
+    "description": "Guard time and prescaler register (not available on UART4/UART5)",
     "fields": [
       {
         "name": "PSC",
@@ -373,7 +343,7 @@
       },
       {
         "name": "NE",
-        "description": "Noise error flag",
+        "description": "Noise error flag (NF in the reference manual)",
         "bit_offset": 2,
         "bit_size": 1
       },
@@ -415,7 +385,7 @@
       },
       {
         "name": "CTS",
-        "description": "CTS flag",
+        "description": "CTS flag (not available on UART4/UART5)",
         "bit_offset": 9,
         "bit_size": 1
       }

@@ -19,245 +19,257 @@ impl Dbgmcu {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "IDCODE"]
+    #[doc = "MCU device ID code"]
     #[inline(always)]
     pub const fn idcode(self) -> crate::common::Reg<regs::Idcode, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Control Register"]
+    #[doc = "Debug MCU configuration register"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "Debug MCU APB1 Freeze registe"]
+    #[doc = "Debug MCU APB1 freeze register"]
     #[inline(always)]
     pub const fn apb1fzr(self) -> crate::common::Reg<regs::Apb1fzr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "Debug MCU APB2 Freeze registe"]
+    #[doc = "Debug MCU APB2 freeze register"]
     #[inline(always)]
     pub const fn apb2fzr(self) -> crate::common::Reg<regs::Apb2fzr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "Debug MCU APB1 Freeze registe"]
+    #[doc = "Debug MCU APB1 freeze register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb1fzr(pub u32);
     impl Apb1fzr {
-        #[doc = "TIM2"]
+        #[doc = "TIM2 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM2"]
+        #[doc = "TIM2 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "TIM3"]
+        #[doc = "TIM3 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim3(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM3"]
+        #[doc = "TIM3 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "TIM4"]
+        #[doc = "TIM4 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim4(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM4"]
+        #[doc = "TIM4 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "TIM5"]
+        #[doc = "TIM5 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim5(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM5"]
+        #[doc = "TIM5 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim5(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "TIM6"]
+        #[doc = "TIM6 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim6(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM6"]
+        #[doc = "TIM6 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim6(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "TIM7"]
+        #[doc = "TIM7 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim7(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM7"]
+        #[doc = "TIM7 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "TIM12"]
+        #[doc = "TIM12 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim12(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM12"]
+        #[doc = "TIM12 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim12(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "TIM13"]
+        #[doc = "TIM13 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim13(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM13"]
+        #[doc = "TIM13 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim13(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "TIM14"]
+        #[doc = "TIM14 counter stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn tim14(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "TIM14"]
+        #[doc = "TIM14 counter stopped when core is halted"]
         #[inline(always)]
         pub const fn set_tim14(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "RTC stopped when Core is halted"]
+        #[doc = "LPTIM1 counter stopped when core is halted (only on STM32F410/F413/F423)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lptim1(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "LPTIM1 counter stopped when core is halted (only on STM32F410/F413/F423)"]
+        #[inline(always)]
+        pub const fn set_lptim1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
+        #[doc = "RTC stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn rtc(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "RTC stopped when Core is halted"]
+        #[doc = "RTC stopped when core is halted"]
         #[inline(always)]
         pub const fn set_rtc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "WWDG"]
+        #[doc = "Window watchdog stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn wwdg(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "WWDG"]
+        #[doc = "Window watchdog stopped when core is halted"]
         #[inline(always)]
         pub const fn set_wwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "IWDEG"]
+        #[doc = "Independent watchdog stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn iwdg(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "IWDEG"]
+        #[doc = "Independent watchdog stopped when core is halted"]
         #[inline(always)]
         pub const fn set_iwdg(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "I2C1_SMBUS_TIMEOUT"]
+        #[doc = "I2C1 SMBUS timeout mode stopped when core is halted"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c1_smbus_timeout(&self) -> bool {
+        pub const fn i2c1(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C1_SMBUS_TIMEOUT"]
+        #[doc = "I2C1 SMBUS timeout mode stopped when core is halted"]
         #[inline(always)]
-        pub const fn set_i2c1_smbus_timeout(&mut self, val: bool) {
+        pub const fn set_i2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "I2C2_SMBUS_TIMEOUT"]
+        #[doc = "I2C2 SMBUS timeout mode stopped when core is halted"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c2_smbus_timeout(&self) -> bool {
+        pub const fn i2c2(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C2_SMBUS_TIMEOUT"]
+        #[doc = "I2C2 SMBUS timeout mode stopped when core is halted"]
         #[inline(always)]
-        pub const fn set_i2c2_smbus_timeout(&mut self, val: bool) {
+        pub const fn set_i2c2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "I2C3SMBUS_TIMEOUT"]
+        #[doc = "I2C3 SMBUS timeout mode stopped when core is halted"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c3_smbus_timeout(&self) -> bool {
+        pub const fn i2c3(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "I2C3SMBUS_TIMEOUT"]
+        #[doc = "I2C3 SMBUS timeout mode stopped when core is halted"]
         #[inline(always)]
-        pub const fn set_i2c3_smbus_timeout(&mut self, val: bool) {
+        pub const fn set_i2c3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "SMBUS timeout mode stopped when Core is halted"]
+        #[doc = "FMPI2C1 SMBUS timeout mode stopped when core is halted (only on STM32F410/F412/F413/F423/F446/F469/F479)"]
         #[must_use]
         #[inline(always)]
-        pub const fn i2cfmp_smbus_timeout(&self) -> bool {
+        pub const fn fmpi2c1(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "SMBUS timeout mode stopped when Core is halted"]
+        #[doc = "FMPI2C1 SMBUS timeout mode stopped when core is halted (only on STM32F410/F412/F413/F423/F446/F469/F479)"]
         #[inline(always)]
-        pub const fn set_i2cfmp_smbus_timeout(&mut self, val: bool) {
+        pub const fn set_fmpi2c1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "CAN1"]
+        #[doc = "CAN1 stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn can1(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "CAN1"]
+        #[doc = "CAN1 stopped when core is halted"]
         #[inline(always)]
         pub const fn set_can1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "CAN2"]
+        #[doc = "CAN2 stopped when core is halted"]
         #[must_use]
         #[inline(always)]
         pub const fn can2(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "CAN2"]
+        #[doc = "CAN2 stopped when core is halted"]
         #[inline(always)]
         pub const fn set_can2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
@@ -282,13 +294,14 @@ pub mod regs {
                 .field("tim12", &self.tim12())
                 .field("tim13", &self.tim13())
                 .field("tim14", &self.tim14())
+                .field("lptim1", &self.lptim1())
                 .field("rtc", &self.rtc())
                 .field("wwdg", &self.wwdg())
                 .field("iwdg", &self.iwdg())
-                .field("i2c1_smbus_timeout", &self.i2c1_smbus_timeout())
-                .field("i2c2_smbus_timeout", &self.i2c2_smbus_timeout())
-                .field("i2c3_smbus_timeout", &self.i2c3_smbus_timeout())
-                .field("i2cfmp_smbus_timeout", &self.i2cfmp_smbus_timeout())
+                .field("i2c1", &self.i2c1())
+                .field("i2c2", &self.i2c2())
+                .field("i2c3", &self.i2c3())
+                .field("fmpi2c1", &self.fmpi2c1())
                 .field("can1", &self.can1())
                 .field("can2", &self.can2())
                 .finish()
@@ -299,7 +312,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Apb1fzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim4: {=bool:?}, tim5: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, tim12: {=bool:?}, tim13: {=bool:?}, tim14: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1_smbus_timeout: {=bool:?}, i2c2_smbus_timeout: {=bool:?}, i2c3_smbus_timeout: {=bool:?}, i2cfmp_smbus_timeout: {=bool:?}, can1: {=bool:?}, can2: {=bool:?} }}",
+                "Apb1fzr {{ tim2: {=bool:?}, tim3: {=bool:?}, tim4: {=bool:?}, tim5: {=bool:?}, tim6: {=bool:?}, tim7: {=bool:?}, tim12: {=bool:?}, tim13: {=bool:?}, tim14: {=bool:?}, lptim1: {=bool:?}, rtc: {=bool:?}, wwdg: {=bool:?}, iwdg: {=bool:?}, i2c1: {=bool:?}, i2c2: {=bool:?}, i2c3: {=bool:?}, fmpi2c1: {=bool:?}, can1: {=bool:?}, can2: {=bool:?} }}",
                 self.tim2(),
                 self.tim3(),
                 self.tim4(),
@@ -309,19 +322,20 @@ pub mod regs {
                 self.tim12(),
                 self.tim13(),
                 self.tim14(),
+                self.lptim1(),
                 self.rtc(),
                 self.wwdg(),
                 self.iwdg(),
-                self.i2c1_smbus_timeout(),
-                self.i2c2_smbus_timeout(),
-                self.i2c3_smbus_timeout(),
-                self.i2cfmp_smbus_timeout(),
+                self.i2c1(),
+                self.i2c2(),
+                self.i2c3(),
+                self.fmpi2c1(),
                 self.can1(),
                 self.can2()
             )
         }
     }
-    #[doc = "Debug MCU APB2 Freeze registe"]
+    #[doc = "Debug MCU APB2 freeze register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Apb2fzr(pub u32);
@@ -419,70 +433,70 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Control Register"]
+    #[doc = "Debug MCU configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "DBG_SLEEP"]
+        #[doc = "Debug Sleep mode"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_sleep(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "DBG_SLEEP"]
+        #[doc = "Debug Sleep mode"]
         #[inline(always)]
         pub const fn set_dbg_sleep(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "DBG_STOP"]
+        #[doc = "Debug Stop mode"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_stop(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "DBG_STOP"]
+        #[doc = "Debug Stop mode"]
         #[inline(always)]
         pub const fn set_dbg_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "DBG_STANDBY"]
+        #[doc = "Debug Standby mode"]
         #[must_use]
         #[inline(always)]
         pub const fn dbg_standby(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "DBG_STANDBY"]
+        #[doc = "Debug Standby mode"]
         #[inline(always)]
         pub const fn set_dbg_standby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "TRACE_IOEN"]
+        #[doc = "Trace pin assignment enable"]
         #[must_use]
         #[inline(always)]
         pub const fn trace_ioen(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "TRACE_IOEN"]
+        #[doc = "Trace pin assignment enable"]
         #[inline(always)]
         pub const fn set_trace_ioen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "TRACE_MODE"]
+        #[doc = "Trace pin assignment mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn trace_mode(&self) -> u8 {
+        pub const fn trace_mode(&self) -> super::vals::TraceMode {
             let val = (self.0 >> 6usize) & 0x03;
-            val as u8
+            super::vals::TraceMode::from_bits(val as u8)
         }
-        #[doc = "TRACE_MODE"]
+        #[doc = "Trace pin assignment mode"]
         #[inline(always)]
-        pub const fn set_trace_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
+        pub const fn set_trace_mode(&mut self, val: super::vals::TraceMode) {
+            self.0 = (self.0 & !(0x03 << 6usize)) | (((val.to_bits() as u32) & 0x03) << 6usize);
         }
     }
     impl Default for Cr {
@@ -508,7 +522,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ dbg_sleep: {=bool:?}, dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_mode: {=u8:?} }}",
+                "Cr {{ dbg_sleep: {=bool:?}, dbg_stop: {=bool:?}, dbg_standby: {=bool:?}, trace_ioen: {=bool:?}, trace_mode: {:?} }}",
                 self.dbg_sleep(),
                 self.dbg_stop(),
                 self.dbg_standby(),
@@ -517,31 +531,31 @@ pub mod regs {
             )
         }
     }
-    #[doc = "IDCODE"]
+    #[doc = "MCU device ID code"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Idcode(pub u32);
     impl Idcode {
-        #[doc = "DEV_ID"]
+        #[doc = "Device identifier"]
         #[must_use]
         #[inline(always)]
         pub const fn dev_id(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "DEV_ID"]
+        #[doc = "Device identifier"]
         #[inline(always)]
         pub const fn set_dev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "REV_ID"]
+        #[doc = "Revision identifier"]
         #[must_use]
         #[inline(always)]
         pub const fn rev_id(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "REV_ID"]
+        #[doc = "Revision identifier"]
         #[inline(always)]
         pub const fn set_rev_id(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -571,6 +585,44 @@ pub mod regs {
                 self.dev_id(),
                 self.rev_id()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum TraceMode {
+        #[doc = "TRACE pin assignment for asynchronous mode."]
+        Async = 0x0,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 1."]
+        Sync1 = 0x01,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 2."]
+        Sync2 = 0x02,
+        #[doc = "TRACE pin assignment for synchronous mode with a TRACEDATA size of 4."]
+        Sync4 = 0x03,
+    }
+    impl TraceMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> TraceMode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for TraceMode {
+        #[inline(always)]
+        fn from(val: u8) -> TraceMode {
+            TraceMode::from_bits(val)
+        }
+    }
+    impl From<TraceMode> for u8 {
+        #[inline(always)]
+        fn from(val: TraceMode) -> u8 {
+            TraceMode::to_bits(val)
         }
     }
 }

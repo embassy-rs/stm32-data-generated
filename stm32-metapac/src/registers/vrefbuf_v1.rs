@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "csr",
-                description: Some("control and status register."),
+                description: Some("VREFBUF control and status register."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccr",
-                description: Some("calibration control register."),
+                description: Some("VREFBUF calibration control register."),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -34,7 +34,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("calibration control register."),
+            description: Some("VREFBUF calibration control register."),
             bit_size: 32,
             fields: &[Field {
                 name: "trim",
@@ -48,7 +48,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Csr",
             extends: None,
-            description: Some("control and status register."),
+            description: Some("VREFBUF control and status register."),
             bit_size: 32,
             fields: &[
                 Field {

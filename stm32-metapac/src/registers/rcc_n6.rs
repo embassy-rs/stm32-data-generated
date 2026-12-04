@@ -23,7 +23,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -59,17 +59,6 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Cfgr2"),
-                }),
-            },
-            BlockItem {
-                name: "ckprotr",
-                description: Some("RCC clock protection register."),
-                array: None,
-                byte_offset: 0x28,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Ckprotr"),
                 }),
             },
             BlockItem {
@@ -155,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Hsimsr"),
                 }),
@@ -173,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pllcfgr1",
-                description: Some("RCC PLL1 configuration register 1."),
+                description: Some("RCC PLLx configuration register 1."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -184,7 +173,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pllcfgr2",
-                description: Some("RCC PLL1 configuration register 2."),
+                description: Some("RCC PLLx configuration register 2."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
@@ -195,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pllcfgr3",
-                description: Some("RCC PLL1 configuration register 3."),
+                description: Some("RCC PLLx configuration register 3."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
                 byte_offset: 0x88,
                 inner: BlockItemInner::Register(Register {
@@ -232,18 +221,18 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x128,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cifr"),
                 }),
             },
             BlockItem {
                 name: "cicr",
-                description: Some("RCC clock-source interrupt Clear register."),
+                description: Some("RCC clock-source interrupt clear register."),
                 array: None,
                 byte_offset: 0x12c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Cicr"),
                 }),
@@ -294,7 +283,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ccipr5",
-                description: Some("RCC lock configuration for independent peripheral register 5."),
+                description: Some("RCC clock configuration for independent peripheral register 5."),
                 array: None,
                 byte_offset: 0x154,
                 inner: BlockItemInner::Register(Register {
@@ -381,17 +370,6 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "busrstr",
-                description: Some("RCC SoC buses reset register."),
-                array: None,
-                byte_offset: 0x204,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Busrstr"),
-                }),
-            },
-            BlockItem {
                 name: "miscrstr",
                 description: Some("RCC miscellaneous configurations reset register."),
                 array: None,
@@ -404,7 +382,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "memrstr",
-                description: Some("RCC memories reset register."),
+                description: Some("RCC embedded memories reset register."),
                 array: None,
                 byte_offset: 0x20c,
                 inner: BlockItemInner::Register(Register {
@@ -415,7 +393,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahb1rstr",
-                description: Some("RCC AHB1 Reset register."),
+                description: Some("RCC AHB1 reset register."),
                 array: None,
                 byte_offset: 0x210,
                 inner: BlockItemInner::Register(Register {
@@ -547,7 +525,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "busenr",
-                description: Some("RCC SoC buses enable register."),
+                description: Some("RCC embedded buses enable register."),
                 array: None,
                 byte_offset: 0x244,
                 inner: BlockItemInner::Register(Register {
@@ -558,7 +536,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "miscenr",
-                description: Some("RCC miscellaneous configuration enable register."),
+                description: Some("RCC miscellaneous configurations enable register."),
                 array: None,
                 byte_offset: 0x248,
                 inner: BlockItemInner::Register(Register {
@@ -569,7 +547,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "memenr",
-                description: Some("RCC memory enable register."),
+                description: Some("RCC embedded memories enable register."),
                 array: None,
                 byte_offset: 0x24c,
                 inner: BlockItemInner::Register(Register {
@@ -711,19 +689,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "divlpenr",
-                description: Some("RCC dividers Sleep enable register."),
-                array: None,
-                byte_offset: 0x280,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Divlpenr"),
-                }),
-            },
-            BlockItem {
                 name: "buslpenr",
-                description: Some("RCC SoC buses Sleep enable register."),
+                description: Some("RCC embedded buses sleep enable register."),
                 array: None,
                 byte_offset: 0x284,
                 inner: BlockItemInner::Register(Register {
@@ -734,7 +701,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "misclpenr",
-                description: Some("RCC miscellaneous configurations Sleep enable register."),
+                description: Some("RCC miscellaneous configurations sleep enable register."),
                 array: None,
                 byte_offset: 0x288,
                 inner: BlockItemInner::Register(Register {
@@ -745,7 +712,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "memlpenr",
-                description: Some("RCC memory Sleep enable register."),
+                description: Some("RCC embedded memories sleep enable register."),
                 array: None,
                 byte_offset: 0x28c,
                 inner: BlockItemInner::Register(Register {
@@ -756,7 +723,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahb1lpenr",
-                description: Some("RCC AHB1 Sleep enable register."),
+                description: Some("RCC AHB1 sleep enable register."),
                 array: None,
                 byte_offset: 0x290,
                 inner: BlockItemInner::Register(Register {
@@ -767,7 +734,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahb2lpenr",
-                description: Some("RCC AHB2 Sleep enable register."),
+                description: Some("RCC AHB2 sleep enable register."),
                 array: None,
                 byte_offset: 0x294,
                 inner: BlockItemInner::Register(Register {
@@ -778,7 +745,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahb3lpenr",
-                description: Some("RCC AHB3 Sleep enable register."),
+                description: Some("RCC AHB3 sleep enable register."),
                 array: None,
                 byte_offset: 0x298,
                 inner: BlockItemInner::Register(Register {
@@ -789,7 +756,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahb4lpenr",
-                description: Some("RCC AHB4 Sleep enable register."),
+                description: Some("RCC AHB4 sleep enable register."),
                 array: None,
                 byte_offset: 0x29c,
                 inner: BlockItemInner::Register(Register {
@@ -800,7 +767,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ahb5lpenr",
-                description: Some("RCC AHB5 Sleep enable register."),
+                description: Some("RCC AHB5 sleep enable register."),
                 array: None,
                 byte_offset: 0x2a0,
                 inner: BlockItemInner::Register(Register {
@@ -811,7 +778,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1llpenr",
-                description: Some("RCC APB1L Sleep enable register."),
+                description: Some("RCC APB1L sleep enable register."),
                 array: None,
                 byte_offset: 0x2a4,
                 inner: BlockItemInner::Register(Register {
@@ -822,7 +789,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb1hlpenr",
-                description: Some("RCC APB1H Sleep enable register."),
+                description: Some("RCC APB1H sleep enable register."),
                 array: None,
                 byte_offset: 0x2a8,
                 inner: BlockItemInner::Register(Register {
@@ -833,7 +800,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb2lpenr",
-                description: Some("RCC APB2 Sleep enable register."),
+                description: Some("RCC APB2 sleep enable register."),
                 array: None,
                 byte_offset: 0x2ac,
                 inner: BlockItemInner::Register(Register {
@@ -844,7 +811,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb3lpenr",
-                description: Some("RCC APB3 Sleep enable register."),
+                description: Some("RCC APB3 sleep enable register."),
                 array: None,
                 byte_offset: 0x2b0,
                 inner: BlockItemInner::Register(Register {
@@ -855,7 +822,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb4llpenr",
-                description: Some("RCC APB4L Sleep enable register."),
+                description: Some("RCC APB4L sleep enable register."),
                 array: None,
                 byte_offset: 0x2b4,
                 inner: BlockItemInner::Register(Register {
@@ -866,7 +833,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb4hlpenr",
-                description: Some("RCC APB4H Sleep enable register."),
+                description: Some("RCC APB4H sleep enable register."),
                 array: None,
                 byte_offset: 0x2b8,
                 inner: BlockItemInner::Register(Register {
@@ -877,7 +844,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "apb5lpenr",
-                description: Some("RCC APB5 Sleep enable register."),
+                description: Some("RCC APB5 sleep enable register."),
                 array: None,
                 byte_offset: 0x2bc,
                 inner: BlockItemInner::Register(Register {
@@ -888,7 +855,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "rdcr",
-                description: Some("RCC APB5 Sleep enable register."),
+                description: Some("RCC reset duration control register."),
                 array: None,
                 byte_offset: 0x44c,
                 inner: BlockItemInner::Register(Register {
@@ -899,7 +866,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr0",
-                description: Some("RCC oscillator secure configuration register0."),
+                description: Some("RCC oscillator secure configuration register 0."),
                 array: None,
                 byte_offset: 0x780,
                 inner: BlockItemInner::Register(Register {
@@ -910,7 +877,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr0",
-                description: Some("RCC oscillator privilege configuration register0."),
+                description: Some("RCC oscillator privilege configuration register 0."),
                 array: None,
                 byte_offset: 0x784,
                 inner: BlockItemInner::Register(Register {
@@ -921,7 +888,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lockcfgr0",
-                description: Some("RCC oscillator lock configuration register0."),
+                description: Some("RCC oscillator lock configuration register 0."),
                 array: None,
                 byte_offset: 0x788,
                 inner: BlockItemInner::Register(Register {
@@ -932,7 +899,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pubcfgr0",
-                description: Some("RCC oscillator public configuration register0."),
+                description: Some("RCC oscillator public configuration register 0."),
                 array: None,
                 byte_offset: 0x78c,
                 inner: BlockItemInner::Register(Register {
@@ -943,7 +910,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr1",
-                description: Some("RCC PLL secure configuration register1."),
+                description: Some("RCC PLL secure configuration register 1."),
                 array: None,
                 byte_offset: 0x790,
                 inner: BlockItemInner::Register(Register {
@@ -954,7 +921,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr1",
-                description: Some("RCC PLL privilege configuration register1."),
+                description: Some("RCC PLL privilege configuration register 1."),
                 array: None,
                 byte_offset: 0x794,
                 inner: BlockItemInner::Register(Register {
@@ -965,7 +932,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lockcfgr1",
-                description: Some("RCC PLL lock configuration register1."),
+                description: Some("RCC PLL lock configuration register 1."),
                 array: None,
                 byte_offset: 0x798,
                 inner: BlockItemInner::Register(Register {
@@ -976,7 +943,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pubcfgr1",
-                description: Some("RCC PLL public configuration register1."),
+                description: Some("RCC PLL public configuration register 1."),
                 array: None,
                 byte_offset: 0x79c,
                 inner: BlockItemInner::Register(Register {
@@ -987,7 +954,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr2",
-                description: Some("RCC divider secure configuration register2."),
+                description: Some("RCC divider secure configuration register 2."),
                 array: None,
                 byte_offset: 0x7a0,
                 inner: BlockItemInner::Register(Register {
@@ -998,7 +965,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr2",
-                description: Some("RCC divider privilege configuration register2."),
+                description: Some("RCC divider privilege configuration register 2."),
                 array: None,
                 byte_offset: 0x7a4,
                 inner: BlockItemInner::Register(Register {
@@ -1009,7 +976,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lockcfgr2",
-                description: Some("RCC divider lock configuration register2."),
+                description: Some("RCC divider lock configuration register 2."),
                 array: None,
                 byte_offset: 0x7a8,
                 inner: BlockItemInner::Register(Register {
@@ -1020,7 +987,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pubcfgr2",
-                description: Some("RCC divider public configuration register2."),
+                description: Some("RCC divider public configuration register 2."),
                 array: None,
                 byte_offset: 0x7ac,
                 inner: BlockItemInner::Register(Register {
@@ -1031,7 +998,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr3",
-                description: Some("RCC system secure configuration register3."),
+                description: Some("RCC system secure configuration register 3."),
                 array: None,
                 byte_offset: 0x7b0,
                 inner: BlockItemInner::Register(Register {
@@ -1042,7 +1009,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr3",
-                description: Some("RCC system privilege configuration register3."),
+                description: Some("RCC system privilege configuration register 3."),
                 array: None,
                 byte_offset: 0x7b4,
                 inner: BlockItemInner::Register(Register {
@@ -1053,7 +1020,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lockcfgr3",
-                description: Some("RCC system lock configuration register3."),
+                description: Some("RCC system lock configuration register 3."),
                 array: None,
                 byte_offset: 0x7b8,
                 inner: BlockItemInner::Register(Register {
@@ -1064,7 +1031,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pubcfgr3",
-                description: Some("RCC system public configuration register3."),
+                description: Some("RCC system public configuration register 3."),
                 array: None,
                 byte_offset: 0x7bc,
                 inner: BlockItemInner::Register(Register {
@@ -1075,7 +1042,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "seccfgr4",
-                description: Some("RCC bus secure configuration register4."),
+                description: Some("RCC bus secure configuration register 4."),
                 array: None,
                 byte_offset: 0x7c0,
                 inner: BlockItemInner::Register(Register {
@@ -1086,7 +1053,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "privcfgr4",
-                description: Some("RCC bus privilege configuration register4."),
+                description: Some("RCC bus privilege configuration register 4."),
                 array: None,
                 byte_offset: 0x7c4,
                 inner: BlockItemInner::Register(Register {
@@ -1097,7 +1064,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lockcfgr4",
-                description: Some("RCC bus lock configuration register4."),
+                description: Some("RCC bus lock configuration register 4."),
                 array: None,
                 byte_offset: 0x7c8,
                 inner: BlockItemInner::Register(Register {
@@ -1108,7 +1075,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pubcfgr4",
-                description: Some("RCC bus public configuration register4."),
+                description: Some("RCC bus public configuration register 4."),
                 array: None,
                 byte_offset: 0x7cc,
                 inner: BlockItemInner::Register(Register {
@@ -1119,7 +1086,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pubcfgr5",
-                description: Some("RCC bus public configuration register4."),
+                description: Some("RCC bus public configuration register 5."),
                 array: None,
                 byte_offset: 0x7d0,
                 inner: BlockItemInner::Register(Register {
@@ -1134,1316 +1101,1250 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x800,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Csr"),
                 }),
             },
             BlockItem {
                 name: "stopcsr",
-                description: Some("RCC Stop configuration register."),
+                description: Some("RCC Stop mode control set register."),
                 array: None,
                 byte_offset: 0x808,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Stopcsr"),
                 }),
             },
             BlockItem {
-                name: "busrstsr",
-                description: Some("RCC bus reset set register."),
-                array: None,
-                byte_offset: 0xa04,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Busrstsr"),
-                }),
-            },
-            BlockItem {
                 name: "miscrstsr",
-                description: Some("RCC miscellaneous reset register."),
+                description: Some("RCC miscellaneous configurations reset set register."),
                 array: None,
                 byte_offset: 0xa08,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Miscrstsr"),
                 }),
             },
             BlockItem {
                 name: "memrstsr",
-                description: Some("RCC memory reset register."),
+                description: Some("RCC embedded memories reset set register."),
                 array: None,
                 byte_offset: 0xa0c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Memrstsr"),
                 }),
             },
             BlockItem {
                 name: "ahb1rstsr",
-                description: Some("RCC AHB1 reset register."),
+                description: Some("RCC AHB1 reset set register."),
                 array: None,
                 byte_offset: 0xa10,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb1rstsr"),
                 }),
             },
             BlockItem {
                 name: "ahb2rstsr",
-                description: Some("RCC AHB2 reset register."),
+                description: Some("RCC AHB2 reset set register."),
                 array: None,
                 byte_offset: 0xa14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb2rstsr"),
                 }),
             },
             BlockItem {
                 name: "ahb3rstsr",
-                description: Some("RCC AHB3 reset register."),
+                description: Some("RCC AHB3 reset set register."),
                 array: None,
                 byte_offset: 0xa18,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb3rstsr"),
                 }),
             },
             BlockItem {
                 name: "ahb4rstsr",
-                description: Some("RCC AHB4 reset register."),
+                description: Some("RCC AHB4 reset set register."),
                 array: None,
                 byte_offset: 0xa1c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb4rstsr"),
                 }),
             },
             BlockItem {
                 name: "ahb5rstsr",
-                description: Some("RCC AHB5 reset register."),
+                description: Some("RCC AHB5 reset set register."),
                 array: None,
                 byte_offset: 0xa20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb5rstsr"),
                 }),
             },
             BlockItem {
                 name: "apb1lrstsr",
-                description: Some("RCC APB1L reset register."),
+                description: Some("RCC APB1L reset set register."),
                 array: None,
                 byte_offset: 0xa24,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1lrstsr"),
                 }),
             },
             BlockItem {
                 name: "apb1hrstsr",
-                description: Some("RCC APB1H reset register."),
+                description: Some("RCC APB1H reset set register."),
                 array: None,
                 byte_offset: 0xa28,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1hrstsr"),
                 }),
             },
             BlockItem {
                 name: "apb2rstsr",
-                description: Some("RCC APB2 reset register."),
+                description: Some("RCC APB2 reset set register."),
                 array: None,
                 byte_offset: 0xa2c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb2rstsr"),
                 }),
             },
             BlockItem {
                 name: "apb4lrstsr",
-                description: Some("RCC APB4L reset register."),
+                description: Some("RCC APB4L reset set register."),
                 array: None,
                 byte_offset: 0xa34,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4lrstsr"),
                 }),
             },
             BlockItem {
                 name: "apb4hrstsr",
-                description: Some("RCC APB4H reset register."),
+                description: Some("RCC APB4H reset set register."),
                 array: None,
                 byte_offset: 0xa38,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4hrstsr"),
                 }),
             },
             BlockItem {
                 name: "apb5rstsr",
-                description: Some("RCC APB5 reset register."),
+                description: Some("RCC APB5 reset set register."),
                 array: None,
                 byte_offset: 0xa3c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb5rstsr"),
                 }),
             },
             BlockItem {
                 name: "divensr",
-                description: Some("RCC Divider enable register."),
+                description: Some("RCC IC dividers enable set register."),
                 array: None,
                 byte_offset: 0xa40,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Divensr"),
                 }),
             },
             BlockItem {
                 name: "busensr",
-                description: Some("RCC bus enable register."),
+                description: Some("RCC embedded buses enable set register."),
                 array: None,
                 byte_offset: 0xa44,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Busensr"),
                 }),
             },
             BlockItem {
                 name: "miscensr",
-                description: Some("RCC miscellaneous enable register."),
+                description: Some("RCC miscellaneous configurations enable set register."),
                 array: None,
                 byte_offset: 0xa48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Miscensr"),
                 }),
             },
             BlockItem {
                 name: "memensr",
-                description: Some("RCC memory enable register."),
+                description: Some("RCC embedded memories enable set register."),
                 array: None,
                 byte_offset: 0xa4c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Memensr"),
                 }),
             },
             BlockItem {
                 name: "ahb1ensr",
-                description: Some("RCC AHB1 enable register."),
+                description: Some("RCC AHB1 enable set register."),
                 array: None,
                 byte_offset: 0xa50,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb1ensr"),
                 }),
             },
             BlockItem {
                 name: "ahb2ensr",
-                description: Some("RCC AHB2 enable register."),
+                description: Some("RCC AHB2 enable set register."),
                 array: None,
                 byte_offset: 0xa54,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb2ensr"),
                 }),
             },
             BlockItem {
                 name: "ahb3ensr",
-                description: Some("RCC AHB3 enable register."),
+                description: Some("RCC AHB3 enable set register."),
                 array: None,
                 byte_offset: 0xa58,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb3ensr"),
                 }),
             },
             BlockItem {
                 name: "ahb4ensr",
-                description: Some("RCC AHB4 enable register."),
+                description: Some("RCC AHB4 enable set register."),
                 array: None,
                 byte_offset: 0xa5c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb4ensr"),
                 }),
             },
             BlockItem {
                 name: "ahb5ensr",
-                description: Some("RCC AHB5 enable register."),
+                description: Some("RCC AHB5 enable set register."),
                 array: None,
                 byte_offset: 0xa60,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb5ensr"),
                 }),
             },
             BlockItem {
                 name: "apb1lensr",
-                description: Some("RCC APB1L enable register."),
+                description: Some("RCC APB1L enable set register."),
                 array: None,
                 byte_offset: 0xa64,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1lensr"),
                 }),
             },
             BlockItem {
                 name: "apb1hensr",
-                description: Some("RCC APB1H enable register."),
+                description: Some("RCC APB1H enable set register."),
                 array: None,
                 byte_offset: 0xa68,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1hensr"),
                 }),
             },
             BlockItem {
                 name: "apb2ensr",
-                description: Some("RCC APB2 enable register."),
+                description: Some("RCC APB2 enable set register."),
                 array: None,
                 byte_offset: 0xa6c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb2ensr"),
                 }),
             },
             BlockItem {
                 name: "apb3ensr",
-                description: Some("RCC APB3 enable register."),
+                description: Some("RCC APB3 enable set register."),
                 array: None,
                 byte_offset: 0xa70,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb3ensr"),
                 }),
             },
             BlockItem {
                 name: "apb4lensr",
-                description: Some("RCC APB4L enable register."),
+                description: Some("RCC APB4L enable set register."),
                 array: None,
                 byte_offset: 0xa74,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4lensr"),
                 }),
             },
             BlockItem {
                 name: "apb4hensr",
-                description: Some("RCC APB4H enable register."),
+                description: Some("RCC APB4H enable set register."),
                 array: None,
                 byte_offset: 0xa78,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4hensr"),
                 }),
             },
             BlockItem {
                 name: "apb5ensr",
-                description: Some("RCC APB5 enable register."),
+                description: Some("RCC APB5 enable set register."),
                 array: None,
                 byte_offset: 0xa7c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb5ensr"),
                 }),
             },
             BlockItem {
-                name: "divlpensr",
-                description: Some("RCC divider Sleep enable register."),
-                array: None,
-                byte_offset: 0xa80,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Divlpensr"),
-                }),
-            },
-            BlockItem {
                 name: "buslpensr",
-                description: Some("RCC bus Sleep enable register."),
+                description: Some("RCC embedded buses sleep enable set register."),
                 array: None,
                 byte_offset: 0xa84,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Buslpensr"),
                 }),
             },
             BlockItem {
                 name: "misclpensr",
-                description: Some("RCC miscellaneous Sleep enable register."),
+                description: Some("RCC miscellaneous configurations sleep enable set register."),
                 array: None,
                 byte_offset: 0xa88,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Misclpensr"),
                 }),
             },
             BlockItem {
                 name: "memlpensr",
-                description: Some("RCC memory sleep enable register."),
+                description: Some("RCC embedded memories sleep enable set register."),
                 array: None,
                 byte_offset: 0xa8c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Memlpensr"),
                 }),
             },
             BlockItem {
                 name: "ahb1lpensr",
-                description: Some("RCC AHB1 Sleep enable register."),
+                description: Some("RCC AHB1 sleep enable set register."),
                 array: None,
                 byte_offset: 0xa90,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb1lpensr"),
                 }),
             },
             BlockItem {
                 name: "ahb2lpensr",
-                description: Some("RCC AHB2 Sleep enable register."),
+                description: Some("RCC AHB2 sleep enable set register."),
                 array: None,
                 byte_offset: 0xa94,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb2lpensr"),
                 }),
             },
             BlockItem {
                 name: "ahb3lpensr",
-                description: Some("RCC AHB3 Sleep enable register."),
+                description: Some("RCC AHB3 sleep enable set register."),
                 array: None,
                 byte_offset: 0xa98,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb3lpensr"),
                 }),
             },
             BlockItem {
                 name: "ahb4lpensr",
-                description: Some("RCC AHB4 Sleep enable register."),
+                description: Some("RCC AHB4 sleep enable set register."),
                 array: None,
                 byte_offset: 0xa9c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb4lpensr"),
                 }),
             },
             BlockItem {
                 name: "ahb5lpensr",
-                description: Some("RCC AHB5 Sleep enable register."),
+                description: Some("RCC AHB5 sleep enable set register."),
                 array: None,
                 byte_offset: 0xaa0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb5lpensr"),
                 }),
             },
             BlockItem {
                 name: "apb1llpensr",
-                description: Some("RCC APB1L Sleep enable register."),
+                description: Some("RCC APB1L sleep enable set register."),
                 array: None,
                 byte_offset: 0xaa4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1llpensr"),
                 }),
             },
             BlockItem {
                 name: "apb1hlpensr",
-                description: Some("RCC APB1H Sleep enable register."),
+                description: Some("RCC APB1H sleep enable set register."),
                 array: None,
                 byte_offset: 0xaa8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1hlpensr"),
                 }),
             },
             BlockItem {
                 name: "apb2lpensr",
-                description: Some("RCC APB2 Sleep enable register."),
+                description: Some("RCC APB2 sleep enable set register."),
                 array: None,
                 byte_offset: 0xaac,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb2lpensr"),
                 }),
             },
             BlockItem {
                 name: "apb3lpensr",
-                description: Some("RCC APB3 Sleep enable register."),
+                description: Some("RCC APB3 sleep enable set register."),
                 array: None,
                 byte_offset: 0xab0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb3lpensr"),
                 }),
             },
             BlockItem {
                 name: "apb4llpensr",
-                description: Some("RCC APB4L Sleep enable register."),
+                description: Some("RCC APB4L sleep enable set register."),
                 array: None,
                 byte_offset: 0xab4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4llpensr"),
                 }),
             },
             BlockItem {
                 name: "apb4hlpensr",
-                description: Some("RCC APB4H Sleep enable register."),
+                description: Some("RCC APB4H sleep enable set register."),
                 array: None,
                 byte_offset: 0xab8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4hlpensr"),
                 }),
             },
             BlockItem {
                 name: "apb5lpensr",
-                description: Some("RCC APB5 Sleep enable register."),
+                description: Some("RCC APB5 sleep enable set register."),
                 array: None,
                 byte_offset: 0xabc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb5lpensr"),
                 }),
             },
             BlockItem {
                 name: "privcfgsr0",
-                description: Some("RCC oscillator privilege configuration register0."),
+                description: Some("RCC oscillator privilege configuration set register 0."),
                 array: None,
                 byte_offset: 0xf84,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgsr0"),
                 }),
             },
             BlockItem {
                 name: "pubcfgsr0",
-                description: Some("RCC oscillator public configuration register0."),
+                description: Some("RCC oscillator public configuration set register 0."),
                 array: None,
                 byte_offset: 0xf8c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgsr0"),
                 }),
             },
             BlockItem {
                 name: "privcfgsr1",
-                description: Some("RCC PLL privilege configuration register1."),
+                description: Some("RCC PLL privilege configuration set register 1."),
                 array: None,
                 byte_offset: 0xf94,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgsr1"),
                 }),
             },
             BlockItem {
                 name: "pubcfgsr1",
-                description: Some("RCC PLL public configuration register1."),
+                description: Some("RCC PLL public configuration set register 1."),
                 array: None,
                 byte_offset: 0xf9c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgsr1"),
                 }),
             },
             BlockItem {
                 name: "privcfgsr2",
-                description: Some("RCC divider privilege configuration register2."),
+                description: Some("RCC divider privilege configuration set register 2."),
                 array: None,
                 byte_offset: 0xfa4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgsr2"),
                 }),
             },
             BlockItem {
                 name: "pubcfgsr2",
-                description: Some("RCC divider public configuration register2."),
+                description: Some("RCC divider public configuration set register 2."),
                 array: None,
                 byte_offset: 0xfac,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgsr2"),
                 }),
             },
             BlockItem {
-                name: "seccfgsr3",
-                description: Some("RCC system secure configuration register3."),
-                array: None,
-                byte_offset: 0xfb0,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Seccfgsr3"),
-                }),
-            },
-            BlockItem {
                 name: "privcfgsr3",
-                description: Some("RCC system privilege configuration register3."),
+                description: Some("RCC system privilege configuration set register 3."),
                 array: None,
                 byte_offset: 0xfb4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgsr3"),
                 }),
             },
             BlockItem {
-                name: "lockcfgsr3",
-                description: Some("RCC system lock configuration register3."),
-                array: None,
-                byte_offset: 0xfb8,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Lockcfgsr3"),
-                }),
-            },
-            BlockItem {
                 name: "pubcfgsr3",
-                description: Some("RCC system public configuration register3."),
+                description: Some("RCC system public configuration set register 3."),
                 array: None,
                 byte_offset: 0xfbc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgsr3"),
                 }),
             },
             BlockItem {
                 name: "privcfgsr4",
-                description: Some("RCC privilege configuration register4."),
+                description: Some("RCC bus privilege configuration set register 4."),
                 array: None,
                 byte_offset: 0xfc4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgsr4"),
                 }),
             },
             BlockItem {
                 name: "pubcfgsr4",
-                description: Some("RCC public configuration register4."),
+                description: Some("RCC bus public configuration set register 4."),
                 array: None,
                 byte_offset: 0xfcc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgsr4"),
                 }),
             },
             BlockItem {
                 name: "pubcfgsr5",
-                description: Some("RCC public configuration register4."),
+                description: Some("RCC bus public configuration set register 5."),
                 array: None,
                 byte_offset: 0xfd0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgsr5"),
                 }),
             },
             BlockItem {
                 name: "ccr",
-                description: Some("RCC control Clear register."),
+                description: Some("RCC control clear register."),
                 array: None,
                 byte_offset: 0x1000,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ccr"),
                 }),
             },
             BlockItem {
                 name: "stopccr",
-                description: Some("RCC StopCCR configuration register."),
+                description: Some("RCC Stop mode control clear register."),
                 array: None,
                 byte_offset: 0x1008,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Stopccr"),
                 }),
             },
             BlockItem {
-                name: "busrstcr",
-                description: Some("RCC bus reset register."),
-                array: None,
-                byte_offset: 0x1204,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Busrstcr"),
-                }),
-            },
-            BlockItem {
                 name: "miscrstcr",
-                description: Some("RCC miscellaneous reset register."),
+                description: Some("RCC miscellaneous configurations reset clear register."),
                 array: None,
                 byte_offset: 0x1208,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Miscrstcr"),
                 }),
             },
             BlockItem {
                 name: "memrstcr",
-                description: Some("RCC memory reset register."),
+                description: Some("RCC embedded memories reset clear register."),
                 array: None,
                 byte_offset: 0x120c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Memrstcr"),
                 }),
             },
             BlockItem {
                 name: "ahb1rstcr",
-                description: Some("RCC AHB1 reset register."),
+                description: Some("RCC AHB1 reset clear register."),
                 array: None,
                 byte_offset: 0x1210,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb1rstcr"),
                 }),
             },
             BlockItem {
                 name: "ahb2rstcr",
-                description: Some("RCC AHB2 Reset register."),
+                description: Some("RCC AHB2 reset clear register."),
                 array: None,
                 byte_offset: 0x1214,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb2rstcr"),
                 }),
             },
             BlockItem {
                 name: "ahb3rstcr",
-                description: Some("RCC AHB3 reset register."),
+                description: Some("RCC AHB3 reset clear register."),
                 array: None,
                 byte_offset: 0x1218,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb3rstcr"),
                 }),
             },
             BlockItem {
                 name: "ahb4rstcr",
-                description: Some("RCC AHB4 reset register."),
+                description: Some("RCC AHB4 reset clear register."),
                 array: None,
                 byte_offset: 0x121c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb4rstcr"),
                 }),
             },
             BlockItem {
                 name: "ahb5rstcr",
-                description: Some("RCC AHB5 reset register."),
+                description: Some("RCC AHB5 reset clear register."),
                 array: None,
                 byte_offset: 0x1220,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb5rstcr"),
                 }),
             },
             BlockItem {
                 name: "apb1lrstcr",
-                description: Some("RCC APB1L reset register."),
+                description: Some("RCC APB1L reset clear register."),
                 array: None,
                 byte_offset: 0x1224,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1lrstcr"),
                 }),
             },
             BlockItem {
                 name: "apb1hrstcr",
-                description: Some("RCC APB1H reset register."),
+                description: Some("RCC APB1H reset clear register."),
                 array: None,
                 byte_offset: 0x1228,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1hrstcr"),
                 }),
             },
             BlockItem {
                 name: "apb2rstcr",
-                description: Some("RCC APB2 reset register."),
+                description: Some("RCC APB2 reset clear register."),
                 array: None,
                 byte_offset: 0x122c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb2rstcr"),
                 }),
             },
             BlockItem {
                 name: "apb4lrstcr",
-                description: Some("RCC APB4L reset register."),
+                description: Some("RCC APB4L reset clear register."),
                 array: None,
                 byte_offset: 0x1234,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4lrstcr"),
                 }),
             },
             BlockItem {
                 name: "apb4hrstcr",
-                description: Some("RCC APB4H reset register."),
+                description: Some("RCC APB4H reset clear register."),
                 array: None,
                 byte_offset: 0x1238,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4hrstcr"),
                 }),
             },
             BlockItem {
                 name: "apb5rstcr",
-                description: Some("RCC APB5 reset register."),
+                description: Some("RCC APB5 reset clear register."),
                 array: None,
                 byte_offset: 0x123c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb5rstcr"),
                 }),
             },
             BlockItem {
                 name: "divencr",
-                description: Some("RCC divider enable register."),
+                description: Some("RCC IC dividers enable clear register."),
                 array: None,
                 byte_offset: 0x1240,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Divencr"),
                 }),
             },
             BlockItem {
                 name: "busencr",
-                description: Some("RCC bus enable register."),
+                description: Some("RCC embedded buses enable clear register."),
                 array: None,
                 byte_offset: 0x1244,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Busencr"),
                 }),
             },
             BlockItem {
                 name: "miscencr",
-                description: Some("RCC miscellaneous enable register."),
+                description: Some("RCC miscellaneous configurations enable clear register."),
                 array: None,
                 byte_offset: 0x1248,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Miscencr"),
                 }),
             },
             BlockItem {
                 name: "memencr",
-                description: Some("RCC memory enable register."),
+                description: Some("RCC embedded memories enable clear register."),
                 array: None,
                 byte_offset: 0x124c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Memencr"),
                 }),
             },
             BlockItem {
                 name: "ahb1encr",
-                description: Some("RCC AHB1 enable register."),
+                description: Some("RCC AHB1 enable clear register."),
                 array: None,
                 byte_offset: 0x1250,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb1encr"),
                 }),
             },
             BlockItem {
                 name: "ahb2encr",
-                description: Some("RCC AHB2 enable register."),
+                description: Some("RCC AHB2 enable clear register."),
                 array: None,
                 byte_offset: 0x1254,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb2encr"),
                 }),
             },
             BlockItem {
                 name: "ahb3encr",
-                description: Some("RCC AHB3 enable register."),
+                description: Some("RCC AHB3 enable clear register."),
                 array: None,
                 byte_offset: 0x1258,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb3encr"),
                 }),
             },
             BlockItem {
                 name: "ahb4encr",
-                description: Some("RCC AHB4 enable register."),
+                description: Some("RCC AHB4 enable clear register."),
                 array: None,
                 byte_offset: 0x125c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb4encr"),
                 }),
             },
             BlockItem {
                 name: "ahb5encr",
-                description: Some("RCC AHB5 enable register."),
+                description: Some("RCC AHB5 enable clear register."),
                 array: None,
                 byte_offset: 0x1260,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb5encr"),
                 }),
             },
             BlockItem {
                 name: "apb1lencr",
-                description: Some("RCC APB1L enable register."),
+                description: Some("RCC APB1L enable clear register."),
                 array: None,
                 byte_offset: 0x1264,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1lencr"),
                 }),
             },
             BlockItem {
                 name: "apb1hencr",
-                description: Some("RCC APB1H enable register."),
+                description: Some("RCC APB1H enable clear register."),
                 array: None,
                 byte_offset: 0x1268,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1hencr"),
                 }),
             },
             BlockItem {
                 name: "apb2encr",
-                description: Some("RCC APB2 enable register."),
+                description: Some("RCC APB2 enable clear register."),
                 array: None,
                 byte_offset: 0x126c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb2encr"),
                 }),
             },
             BlockItem {
                 name: "apb3encr",
-                description: Some("RCC APB3 enable register."),
+                description: Some("RCC APB3 enable clear register."),
                 array: None,
                 byte_offset: 0x1270,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb3encr"),
                 }),
             },
             BlockItem {
                 name: "apb4lencr",
-                description: Some("RCC APB4L enable register."),
+                description: Some("RCC APB4L enable clear register."),
                 array: None,
                 byte_offset: 0x1274,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4lencr"),
                 }),
             },
             BlockItem {
                 name: "apb4hencr",
-                description: Some("RCC APB4H enable register."),
+                description: Some("RCC APB4H enable clear register."),
                 array: None,
                 byte_offset: 0x1278,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4hencr"),
                 }),
             },
             BlockItem {
                 name: "apb5encr",
-                description: Some("RCC APB5 enable register."),
+                description: Some("RCC APB5 enable clear register."),
                 array: None,
                 byte_offset: 0x127c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb5encr"),
                 }),
             },
             BlockItem {
-                name: "divlpencr",
-                description: Some("RCC divider Sleep enable register."),
-                array: None,
-                byte_offset: 0x1280,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Divlpencr"),
-                }),
-            },
-            BlockItem {
                 name: "buslpencr",
-                description: Some("RCC bus Sleep enable register."),
+                description: Some("RCC embedded buses sleep enable clear register."),
                 array: None,
                 byte_offset: 0x1284,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Buslpencr"),
                 }),
             },
             BlockItem {
                 name: "misclpencr",
-                description: Some("RCC miscellaneous Sleep enable register."),
+                description: Some("RCC miscellaneous configurations sleep enable clear register."),
                 array: None,
                 byte_offset: 0x1288,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Misclpencr"),
                 }),
             },
             BlockItem {
                 name: "memlpencr",
-                description: Some("RCC memory Sleep enable register."),
+                description: Some("RCC embedded memories sleep enable clear register."),
                 array: None,
                 byte_offset: 0x128c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Memlpencr"),
                 }),
             },
             BlockItem {
                 name: "ahb1lpencr",
-                description: Some("RCC AHB1 Sleep enable register."),
+                description: Some("RCC AHB1 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x1290,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb1lpencr"),
                 }),
             },
             BlockItem {
                 name: "ahb2lpencr",
-                description: Some("RCC AHB2 Sleep enable register."),
+                description: Some("RCC AHB2 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x1294,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb2lpencr"),
                 }),
             },
             BlockItem {
                 name: "ahb3lpencr",
-                description: Some("RCC AHB3 Sleep enable register."),
+                description: Some("RCC AHB3 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x1298,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb3lpencr"),
                 }),
             },
             BlockItem {
                 name: "ahb4lpencr",
-                description: Some("RCC AHB4 Sleep enable register."),
+                description: Some("RCC AHB4 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x129c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb4lpencr"),
                 }),
             },
             BlockItem {
                 name: "ahb5lpencr",
-                description: Some("RCC AHB5 Sleep enable register."),
+                description: Some("RCC AHB5 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12a0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Ahb5lpencr"),
                 }),
             },
             BlockItem {
                 name: "apb1llpencr",
-                description: Some("RCC APB1L Sleep enable register."),
+                description: Some("RCC APB1L sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12a4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1llpencr"),
                 }),
             },
             BlockItem {
                 name: "apb1hlpencr",
-                description: Some("RCC APB1H Sleep enable register."),
+                description: Some("RCC APB1H sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12a8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb1hlpencr"),
                 }),
             },
             BlockItem {
                 name: "apb2lpencr",
-                description: Some("RCC APB2 Sleep enable register."),
+                description: Some("RCC APB2 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12ac,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb2lpencr"),
                 }),
             },
             BlockItem {
                 name: "apb3lpencr",
-                description: Some("RCC APB3 Sleep enable register."),
+                description: Some("RCC APB3 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12b0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb3lpencr"),
                 }),
             },
             BlockItem {
                 name: "apb4llpencr",
-                description: Some("RCC APB4L Sleep enable register."),
+                description: Some("RCC APB4L sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12b4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4llpencr"),
                 }),
             },
             BlockItem {
                 name: "apb4hlpencr",
-                description: Some("RCC APB4H Sleep enable register."),
+                description: Some("RCC APB4H sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12b8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb4hlpencr"),
                 }),
             },
             BlockItem {
                 name: "apb5lpencr",
-                description: Some("RCC APB5 Sleep enable register."),
+                description: Some("RCC APB5 sleep enable clear register."),
                 array: None,
                 byte_offset: 0x12bc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Apb5lpencr"),
                 }),
             },
             BlockItem {
                 name: "privcfgcr0",
-                description: Some("RCC oscillator privilege configuration register0."),
+                description: Some("RCC oscillator privilege configuration clear register 0."),
                 array: None,
                 byte_offset: 0x1784,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgcr0"),
                 }),
             },
             BlockItem {
                 name: "pubcfgcr0",
-                description: Some("RCC oscillator public configuration register0."),
+                description: Some("RCC oscillator public configuration clear register 0."),
                 array: None,
                 byte_offset: 0x178c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgcr0"),
                 }),
             },
             BlockItem {
                 name: "privcfgcr1",
-                description: Some("RCC PLL privilege configuration register1."),
+                description: Some("RCC PLL privilege configuration clear register 1."),
                 array: None,
                 byte_offset: 0x1794,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgcr1"),
                 }),
             },
             BlockItem {
                 name: "pubcfgcr1",
-                description: Some("RCC PLL public configuration register1."),
+                description: Some("RCC PLL public configuration clear register 1."),
                 array: None,
                 byte_offset: 0x179c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgcr1"),
                 }),
             },
             BlockItem {
                 name: "privcfgcr2",
-                description: Some("RCC divider privilege configuration register2."),
+                description: Some("RCC divider privilege configuration clear register 2."),
                 array: None,
                 byte_offset: 0x17a4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgcr2"),
                 }),
             },
             BlockItem {
                 name: "pubcfgcr2",
-                description: Some("RCC divider public configuration register2."),
+                description: Some("RCC divider public configuration clear register 2."),
                 array: None,
                 byte_offset: 0x17ac,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgcr2"),
                 }),
             },
             BlockItem {
                 name: "privcfgcr3",
-                description: Some("RCC system privilege configuration register3."),
+                description: Some("RCC system privilege configuration clear register 3."),
                 array: None,
                 byte_offset: 0x17b4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgcr3"),
                 }),
             },
             BlockItem {
                 name: "pubcfgcr3",
-                description: Some("RCC system public configuration register3."),
+                description: Some("RCC system public configuration clear register 3."),
                 array: None,
                 byte_offset: 0x17bc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgcr3"),
                 }),
             },
             BlockItem {
                 name: "privcfgcr4",
-                description: Some("RCC privilege configuration register4."),
+                description: Some("RCC bus privilege configuration clear register 4."),
                 array: None,
                 byte_offset: 0x17c4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Privcfgcr4"),
                 }),
             },
             BlockItem {
                 name: "pubcfgcr4",
-                description: Some("RCC public configuration register4."),
+                description: Some("RCC bus public configuration clear register 4."),
                 array: None,
                 byte_offset: 0x17cc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgcr4"),
                 }),
             },
             BlockItem {
                 name: "pubcfgcr5",
-                description: Some("RCC public configuration register4."),
+                description: Some("RCC bus public configuration clear register 5."),
                 array: None,
                 byte_offset: 0x17d0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Pubcfgcr5"),
                 }),
@@ -2454,7 +2355,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1encr",
             extends: None,
-            description: Some("RCC AHB1 enable register."),
+            description: Some("RCC AHB1 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2502,7 +2403,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1ensr",
             extends: None,
-            description: Some("RCC AHB1 enable register."),
+            description: Some("RCC AHB1 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2526,7 +2427,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1lpencr",
             extends: None,
-            description: Some("RCC AHB1 Sleep enable register."),
+            description: Some("RCC AHB1 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2550,7 +2451,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1lpenr",
             extends: None,
-            description: Some("RCC AHB1 Sleep enable register."),
+            description: Some("RCC AHB1 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2574,7 +2475,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1lpensr",
             extends: None,
-            description: Some("RCC AHB1 Sleep enable register."),
+            description: Some("RCC AHB1 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2598,7 +2499,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1rstcr",
             extends: None,
-            description: Some("RCC AHB1 reset register."),
+            description: Some("RCC AHB1 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2622,7 +2523,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1rstr",
             extends: None,
-            description: Some("RCC AHB1 Reset register."),
+            description: Some("RCC AHB1 reset register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2646,7 +2547,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb1rstsr",
             extends: None,
-            description: Some("RCC AHB1 reset register."),
+            description: Some("RCC AHB1 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2670,7 +2571,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2encr",
             extends: None,
-            description: Some("RCC AHB2 enable register."),
+            description: Some("RCC AHB2 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2734,7 +2635,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2ensr",
             extends: None,
-            description: Some("RCC AHB2 enable register."),
+            description: Some("RCC AHB2 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2766,7 +2667,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2lpencr",
             extends: None,
-            description: Some("RCC AHB2 Sleep enable register."),
+            description: Some("RCC AHB2 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2798,7 +2699,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2lpenr",
             extends: None,
-            description: Some("RCC AHB2 Sleep enable register."),
+            description: Some("RCC AHB2 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2830,7 +2731,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2lpensr",
             extends: None,
-            description: Some("RCC AHB2 Sleep enable register."),
+            description: Some("RCC AHB2 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2862,7 +2763,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2rstcr",
             extends: None,
-            description: Some("RCC AHB2 Reset register."),
+            description: Some("RCC AHB2 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2926,7 +2827,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb2rstsr",
             extends: None,
-            description: Some("RCC AHB2 reset register."),
+            description: Some("RCC AHB2 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -2958,7 +2859,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3encr",
             extends: None,
-            description: Some("RCC AHB3 enable register."),
+            description: Some("RCC AHB3 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3102,7 +3003,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3ensr",
             extends: None,
-            description: Some("RCC AHB3 enable register."),
+            description: Some("RCC AHB3 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3174,7 +3075,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3lpencr",
             extends: None,
-            description: Some("RCC AHB3 Sleep enable register."),
+            description: Some("RCC AHB3 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3246,7 +3147,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3lpenr",
             extends: None,
-            description: Some("RCC AHB3 Sleep enable register."),
+            description: Some("RCC AHB3 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3318,7 +3219,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3lpensr",
             extends: None,
-            description: Some("RCC AHB3 Sleep enable register."),
+            description: Some("RCC AHB3 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3390,7 +3291,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3rstcr",
             extends: None,
-            description: Some("RCC AHB3 reset register."),
+            description: Some("RCC AHB3 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3502,7 +3403,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb3rstsr",
             extends: None,
-            description: Some("RCC AHB3 reset register."),
+            description: Some("RCC AHB3 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3558,7 +3459,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4encr",
             extends: None,
-            description: Some("RCC AHB4 enable register."),
+            description: Some("RCC AHB4 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3798,7 +3699,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4ensr",
             extends: None,
-            description: Some("RCC AHB4 enable register."),
+            description: Some("RCC AHB4 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -3918,7 +3819,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4lpencr",
             extends: None,
-            description: Some("RCC AHB4 Sleep enable register."),
+            description: Some("RCC AHB4 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4038,7 +3939,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4lpenr",
             extends: None,
-            description: Some("RCC AHB4 Sleep enable register."),
+            description: Some("RCC AHB4 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4158,7 +4059,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4lpensr",
             extends: None,
-            description: Some("RCC AHB4 Sleep enable register."),
+            description: Some("RCC AHB4 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4278,7 +4179,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4rstcr",
             extends: None,
-            description: Some("RCC AHB4 reset register."),
+            description: Some("RCC AHB4 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4518,7 +4419,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb4rstsr",
             extends: None,
-            description: Some("RCC AHB4 reset register."),
+            description: Some("RCC AHB4 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4638,7 +4539,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5encr",
             extends: None,
-            description: Some("RCC AHB5 enable register."),
+            description: Some("RCC AHB5 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -4842,8 +4743,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheenc",
-                    description: Some("NPUCACHE enable."),
+                    name: "cacheaxienc",
+                    description: Some("CACHEAXI enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -5066,8 +4967,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheen",
-                    description: Some("NPUCACHE enable."),
+                    name: "cacheaxien",
+                    description: Some("CACHEAXI enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -5086,7 +4987,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5ensr",
             extends: None,
-            description: Some("RCC AHB5 enable register."),
+            description: Some("RCC AHB5 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -5290,8 +5191,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheens",
-                    description: Some("NPUCACHE enable."),
+                    name: "cacheaxiens",
+                    description: Some("CACHEAXI enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -5310,7 +5211,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5lpencr",
             extends: None,
-            description: Some("RCC AHB5 Sleep enable register."),
+            description: Some("RCC AHB5 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -5514,8 +5415,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucachelpenc",
-                    description: Some("NPUCACHE sleep enable."),
+                    name: "cacheaxilpenc",
+                    description: Some("CACHEAXI sleep enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -5534,7 +5435,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5lpenr",
             extends: None,
-            description: Some("RCC AHB5 Sleep enable register."),
+            description: Some("RCC AHB5 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -5738,8 +5639,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucachelpen",
-                    description: Some("NPUCACHE sleep enable."),
+                    name: "cacheaxilpen",
+                    description: Some("CACHEAXI sleep enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -5758,7 +5659,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5lpensr",
             extends: None,
-            description: Some("RCC AHB5 Sleep enable register."),
+            description: Some("RCC AHB5 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -5962,8 +5863,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucachelpens",
-                    description: Some("NPUCACHE sleep enable."),
+                    name: "cacheaxilpens",
+                    description: Some("CACHEAXI sleep enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -5982,7 +5883,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5rstcr",
             extends: None,
-            description: Some("RCC AHB5 reset register."),
+            description: Some("RCC AHB5 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6074,14 +5975,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "mce4rstc",
-                    description: Some("MCE4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "gfxmmurstc",
                     description: Some("GFXMMU reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
@@ -6098,16 +5991,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "syscfgotghsphy1rstc",
-                    description: Some("SYSCFGOTGHSPHY1 reset."),
+                    name: "otg1phyctlrstc",
+                    description: Some("OTG1PHYCTL reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "syscfgotghsphy2rstc",
-                    description: Some("SYSCFGOTGHSPHY2 reset."),
+                    name: "otg2phyctlrstc",
+                    description: Some("OTG2PHYCTL reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -6154,8 +6047,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacherstc",
-                    description: Some("NPUCACHE reset."),
+                    name: "cacheaxirstc",
+                    description: Some("CACHEAXI reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -6266,14 +6159,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "mce4rst",
-                    description: Some("MCE4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "gfxmmurst",
                     description: Some("GFXMMU reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
@@ -6290,16 +6175,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "syscfgotghsphy1rst",
-                    description: Some("SYSCFGOTGHSPHY1 reset."),
+                    name: "otg1phyctlrst",
+                    description: Some("OTG1PHYCTL reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "syscfgotghsphy2rst",
-                    description: Some("SYSCFGOTGHSPHY2 reset."),
+                    name: "otg2phyctlrst",
+                    description: Some("OTG2PHYCTL reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -6346,8 +6231,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacherst",
-                    description: Some("NPUCACHE reset."),
+                    name: "cacheaxirst",
+                    description: Some("CACHEAXI reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -6366,7 +6251,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ahb5rstsr",
             extends: None,
-            description: Some("RCC AHB5 reset register."),
+            description: Some("RCC AHB5 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6458,14 +6343,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "mce4rsts",
-                    description: Some("MCE4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "gfxmmursts",
                     description: Some("GFXMMU reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
@@ -6482,16 +6359,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "syscfgotghsphy1rsts",
-                    description: Some("SYSCFGOTGHSPHY1 reset."),
+                    name: "otg1phyctlrsts",
+                    description: Some("OTG1PHYCTL reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "syscfgotghsphy2rsts",
-                    description: Some("SYSCFGOTGHSPHY2 reset."),
+                    name: "otg2phyctlrsts",
+                    description: Some("OTG2PHYCTL reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -6538,8 +6415,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucachersts",
-                    description: Some("NPUCACHE reset."),
+                    name: "cacheaxirsts",
+                    description: Some("CACHEAXI reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -6558,7 +6435,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hencr",
             extends: None,
-            description: Some("RCC APB1H enable register."),
+            description: Some("RCC APB1H enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6622,7 +6499,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hensr",
             extends: None,
-            description: Some("RCC APB1H enable register."),
+            description: Some("RCC APB1H enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6654,7 +6531,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hlpencr",
             extends: None,
-            description: Some("RCC APB1H Sleep enable register."),
+            description: Some("RCC APB1H sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6686,7 +6563,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hlpenr",
             extends: None,
-            description: Some("RCC APB1H Sleep enable register."),
+            description: Some("RCC APB1H sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6718,7 +6595,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hlpensr",
             extends: None,
-            description: Some("RCC APB1H Sleep enable register."),
+            description: Some("RCC APB1H sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6750,7 +6627,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hrstcr",
             extends: None,
-            description: Some("RCC APB1H reset register."),
+            description: Some("RCC APB1H reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6814,7 +6691,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1hrstsr",
             extends: None,
-            description: Some("RCC APB1H reset register."),
+            description: Some("RCC APB1H reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -6846,7 +6723,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1lencr",
             extends: None,
-            description: Some("RCC APB1L enable register."),
+            description: Some("RCC APB1L enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -7286,7 +7163,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1lensr",
             extends: None,
-            description: Some("RCC APB1L enable register."),
+            description: Some("RCC APB1L enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -7510,7 +7387,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1llpencr",
             extends: None,
-            description: Some("RCC APB1L Sleep enable register."),
+            description: Some("RCC APB1L sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -7734,7 +7611,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1llpenr",
             extends: None,
-            description: Some("RCC APB1L Sleep enable register."),
+            description: Some("RCC APB1L sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -7958,7 +7835,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1llpensr",
             extends: None,
-            description: Some("RCC APB1L Sleep enable register."),
+            description: Some("RCC APB1L sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -8182,7 +8059,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1lrstcr",
             extends: None,
-            description: Some("RCC APB1L reset register."),
+            description: Some("RCC APB1L reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -8630,7 +8507,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb1lrstsr",
             extends: None,
-            description: Some("RCC APB1L reset register."),
+            description: Some("RCC APB1L reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -8854,7 +8731,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2encr",
             extends: None,
-            description: Some("RCC APB2 enable register."),
+            description: Some("RCC APB2 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -9126,7 +9003,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2ensr",
             extends: None,
-            description: Some("RCC APB2 enable register."),
+            description: Some("RCC APB2 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -9262,7 +9139,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2lpencr",
             extends: None,
-            description: Some("RCC APB2 Sleep enable register."),
+            description: Some("RCC APB2 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -9398,7 +9275,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2lpenr",
             extends: None,
-            description: Some("RCC APB2 Sleep enable register."),
+            description: Some("RCC APB2 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -9534,7 +9411,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2lpensr",
             extends: None,
-            description: Some("RCC APB2 Sleep enable register."),
+            description: Some("RCC APB2 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -9670,7 +9547,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2rstcr",
             extends: None,
-            description: Some("RCC APB2 reset register."),
+            description: Some("RCC APB2 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -9942,7 +9819,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb2rstsr",
             extends: None,
-            description: Some("RCC APB2 reset register."),
+            description: Some("RCC APB2 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10078,7 +9955,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb3encr",
             extends: None,
-            description: Some("RCC APB3 enable register."),
+            description: Some("RCC APB3 enable clear register."),
             bit_size: 32,
             fields: &[Field {
                 name: "dftenc",
@@ -10106,7 +9983,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb3ensr",
             extends: None,
-            description: Some("RCC APB3 enable register."),
+            description: Some("RCC APB3 enable set register."),
             bit_size: 32,
             fields: &[Field {
                 name: "dftens",
@@ -10120,7 +9997,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb3lpencr",
             extends: None,
-            description: Some("RCC APB3 Sleep enable register."),
+            description: Some("RCC APB3 sleep enable clear register."),
             bit_size: 32,
             fields: &[Field {
                 name: "dftlpenc",
@@ -10134,7 +10011,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb3lpenr",
             extends: None,
-            description: Some("RCC APB3 Sleep enable register."),
+            description: Some("RCC APB3 sleep enable register."),
             bit_size: 32,
             fields: &[Field {
                 name: "dftlpen",
@@ -10148,7 +10025,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb3lpensr",
             extends: None,
-            description: Some("RCC APB3 Sleep enable register."),
+            description: Some("RCC APB3 sleep enable set register."),
             bit_size: 32,
             fields: &[Field {
                 name: "dftlpens",
@@ -10162,7 +10039,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb4hencr",
             extends: None,
-            description: Some("RCC APB4H enable register."),
+            description: Some("RCC APB4H enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10185,14 +10062,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "dtsenc",
                     description: Some("DTS enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "busperfmenc",
-                    description: Some("BUSPERFM enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -10229,20 +10098,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmen",
-                    description: Some("BUSPERFM enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4hensr",
             extends: None,
-            description: Some("RCC APB4H enable register."),
+            description: Some("RCC APB4H enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10269,20 +10130,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmens",
-                    description: Some("BUSPERFM enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4hlpencr",
             extends: None,
-            description: Some("RCC APB4H Sleep enable register."),
+            description: Some("RCC APB4H sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10309,20 +10162,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmlpenc",
-                    description: Some("BUSPERFM sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4hlpenr",
             extends: None,
-            description: Some("RCC APB4H Sleep enable register."),
+            description: Some("RCC APB4H sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10349,20 +10194,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmlpen",
-                    description: Some("BUSPERFM sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4hlpensr",
             extends: None,
-            description: Some("RCC APB4H Sleep enable register."),
+            description: Some("RCC APB4H sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10389,20 +10226,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmlpens",
-                    description: Some("BUSPERFM sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4hrstcr",
             extends: None,
-            description: Some("RCC APB4H reset register."),
+            description: Some("RCC APB4H reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10417,14 +10246,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "dtsrstc",
                     description: Some("DTS reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "busperfmrstc",
-                    description: Some("BUSPERFM reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -10453,20 +10274,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmrst",
-                    description: Some("BUSPERFM reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4hrstsr",
             extends: None,
-            description: Some("RCC APB4H reset register."),
+            description: Some("RCC APB4H reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10485,20 +10298,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "busperfmrsts",
-                    description: Some("BUSPERFM reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4lencr",
             extends: None,
-            description: Some("RCC APB4L enable register."),
+            description: Some("RCC APB4L enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10582,25 +10387,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "r2gretenc",
-                    description: Some("R2GRET enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpuenc",
-                    description: Some("R2GNPU enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serfenc",
-                    description: Some("SERF enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    name: "rtcapbenc",
+                    description: Some("RTCAPB enable clear."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -10694,25 +10483,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "r2greten",
-                    description: Some("R2GRET enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpuen",
-                    description: Some("R2GNPU enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serfen",
-                    description: Some("SERF enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    name: "rtcapben",
+                    description: Some("RTCAPB enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -10722,7 +10495,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb4lensr",
             extends: None,
-            description: Some("RCC APB4L enable register."),
+            description: Some("RCC APB4L enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10806,25 +10579,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "r2gretens",
-                    description: Some("R2GRET enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpuens",
-                    description: Some("R2GNPU enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serfens",
-                    description: Some("SERF enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    name: "rtcapbens",
+                    description: Some("RTCAPB enable set."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -10834,7 +10591,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb4llpencr",
             extends: None,
-            description: Some("RCC APB4L Sleep enable register."),
+            description: Some("RCC APB4L sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -10925,36 +10682,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "r2gretlpenc",
-                    description: Some("R2GRET sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpulpenc",
-                    description: Some("R2GNPU sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serflpenc",
-                    description: Some("SERF sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4llpenr",
             extends: None,
-            description: Some("RCC APB4L Sleep enable register."),
+            description: Some("RCC APB4L sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11045,36 +10778,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "r2gretlpen",
-                    description: Some("R2GRET sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpulpen",
-                    description: Some("R2GNPU sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serflpen",
-                    description: Some("SERF sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4llpensr",
             extends: None,
-            description: Some("RCC APB4L Sleep enable register."),
+            description: Some("RCC APB4L sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11165,36 +10874,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "r2gretlpens",
-                    description: Some("R2GRET sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpulpens",
-                    description: Some("R2GNPU sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serflpens",
-                    description: Some("SERF sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4lrstcr",
             extends: None,
-            description: Some("RCC APB4L reset register."),
+            description: Some("RCC APB4L reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11273,30 +10958,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "rtcrstc",
                     description: Some("RTC reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gretrstc",
-                    description: Some("R2GRET reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpurstc",
-                    description: Some("R2GNPU reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serfrstc",
-                    description: Some("SERF reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -11389,36 +11050,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "r2gretrst",
-                    description: Some("R2GRET reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpurst",
-                    description: Some("R2GNPU reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serfrst",
-                    description: Some("SERF reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb4lrstsr",
             extends: None,
-            description: Some("RCC APB4L reset register."),
+            description: Some("RCC APB4L reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11501,36 +11138,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "r2gretrsts",
-                    description: Some("R2GRET reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "r2gnpursts",
-                    description: Some("R2GNPU reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "serfrsts",
-                    description: Some("SERF reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Apb5encr",
             extends: None,
-            description: Some("RCC APB5 enable register."),
+            description: Some("RCC APB5 enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11626,7 +11239,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5ensr",
             extends: None,
-            description: Some("RCC APB5 enable register."),
+            description: Some("RCC APB5 enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11674,7 +11287,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5lpencr",
             extends: None,
-            description: Some("RCC APB5 Sleep enable register."),
+            description: Some("RCC APB5 sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11722,7 +11335,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5lpenr",
             extends: None,
-            description: Some("RCC APB5 Sleep enable register."),
+            description: Some("RCC APB5 sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11770,7 +11383,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5lpensr",
             extends: None,
-            description: Some("RCC APB5 Sleep enable register."),
+            description: Some("RCC APB5 sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11818,7 +11431,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5rstcr",
             extends: None,
-            description: Some("RCC APB5 reset register."),
+            description: Some("RCC APB5 reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11914,7 +11527,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Apb5rstsr",
             extends: None,
-            description: Some("RCC APB5 reset register."),
+            description: Some("RCC APB5 reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -11976,7 +11589,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Busencr",
             extends: None,
-            description: Some("RCC bus enable register."),
+            description: Some("RCC embedded buses enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -12088,7 +11701,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Busenr",
             extends: None,
-            description: Some("RCC SoC buses enable register."),
+            description: Some("RCC embedded buses enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -12200,7 +11813,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Busensr",
             extends: None,
-            description: Some("RCC bus enable register."),
+            description: Some("RCC embedded buses enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -12312,7 +11925,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Buslpencr",
             extends: None,
-            description: Some("RCC bus Sleep enable register."),
+            description: Some("RCC embedded buses sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -12424,7 +12037,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Buslpenr",
             extends: None,
-            description: Some("RCC SoC buses Sleep enable register."),
+            description: Some("RCC embedded buses sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -12536,7 +12149,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Buslpensr",
             extends: None,
-            description: Some("RCC bus Sleep enable register."),
+            description: Some("RCC embedded buses sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -12646,345 +12259,9 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Busrstcr",
-            extends: None,
-            description: Some("RCC bus reset register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "aclknrstc",
-                    description: Some("ACLKN reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahbmrstc",
-                    description: Some("AHBM reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb1rstc",
-                    description: Some("AHB1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb2rstc",
-                    description: Some("AHB2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb3rstc",
-                    description: Some("AHB3 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb4rstc",
-                    description: Some("AHB4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb5rstc",
-                    description: Some("AHB5 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb1rstc",
-                    description: Some("APB1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb2rstc",
-                    description: Some("APB2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb3rstc",
-                    description: Some("APB3 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb4rstc",
-                    description: Some("APB4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb5rstc",
-                    description: Some("APB5 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "nocrstc",
-                    description: Some("NOC reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Busrstr",
-            extends: None,
-            description: Some("RCC SoC buses reset register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "aclknrst",
-                    description: Some("ACLKN reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahbmrst",
-                    description: Some("AHBM reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb1rst",
-                    description: Some("AHB1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb2rst",
-                    description: Some("AHB2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb3rst",
-                    description: Some("AHB3 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb4rst",
-                    description: Some("AHB4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb5rst",
-                    description: Some("AHB5 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb1rst",
-                    description: Some("APB1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb2rst",
-                    description: Some("APB2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb3rst",
-                    description: Some("APB3 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb4rst",
-                    description: Some("APB4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb5rst",
-                    description: Some("APB5 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "nocrst",
-                    description: Some("NOC reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Busrstsr",
-            extends: None,
-            description: Some("RCC bus reset set register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "aclknrsts",
-                    description: Some("ACLKN reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahbmrsts",
-                    description: Some("AHBM reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb1rsts",
-                    description: Some("AHB1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb2rsts",
-                    description: Some("AHB2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb3rsts",
-                    description: Some("AHB3 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb4rsts",
-                    description: Some("AHB4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ahb5rsts",
-                    description: Some("AHB5 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb1rsts",
-                    description: Some("APB1 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb2rsts",
-                    description: Some("APB2 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb3rsts",
-                    description: Some("APB3 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb4rsts",
-                    description: Some("APB4 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apb5rsts",
-                    description: Some("APB5 reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "nocrsts",
-                    description: Some("NOC reset."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Ccipr1",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register1."),
+            description: Some("RCC clock configuration for independent peripheral register 1."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13005,7 +12282,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adcpre",
-                    description: Some("ADC12 Prog clock divider selection (for clock ck_icn_p_adf1)."),
+                    description: Some("ADC12 kernel clock divider selection (for clock ck_ker_adc12)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
@@ -13024,7 +12301,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr12",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register12."),
+            description: Some("RCC clock configuration for independent peripheral register 12."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13033,7 +12310,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Lptim1sel"),
+                    enumm: Some("Lptimsel"),
                 },
                 Field {
                     name: "lptim2sel",
@@ -13072,7 +12349,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr13",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register13."),
+            description: Some("RCC clock configuration for independent peripheral register 13."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13144,7 +12421,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr14",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register14."),
+            description: Some("RCC clock configuration for independent peripheral register 14."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13181,7 +12458,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "eth1ptpsel",
-                    description: Some("Source selection for the ETH1 kernel clock."),
+                    description: Some("Source selection for the ETH1 PTP kernel clock."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -13197,11 +12474,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eth1pwrdownack",
-                    description: Some("Set and reset by software."),
+                    description: Some(
+                        "Ethernet 1 power-down status. 0: power-down sequence start not yet acknowledged, 1: acknowledged.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ethpwrdownack"),
+                    enumm: None,
                 },
                 Field {
                     name: "eth1clksel",
@@ -13213,7 +12492,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eth1sel",
-                    description: Some("Set and reset by software."),
+                    description: Some(
+                        "Ethernet 1 PHY interface selection. 000: MII, 001: RGMII, 100: RMII, others: reserved. Apply this configuration while the ETH1 is under reset, before enabling the ETH1 clocks.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
@@ -13221,7 +12502,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eth1refclksel",
-                    description: Some("Set and reset by software."),
+                    description: Some(
+                        "Ethernet 1 reference Rx clock selection. 0: external clock (ETH_RX/REF_CLK) is used, 1: internal clock (ck_ker_eth1 from RCC) is used.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -13229,18 +12512,20 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eth1gtxclksel",
-                    description: Some("Set and reset by software."),
+                    description: Some(
+                        "Ethernet 1 reference Tx RGMII 125 MHz clock selection. 0: external clock (ETH1_CLK125) is used, 1: internal clock from the RCC is used.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ethgtxclksel"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Ccipr3",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register3."),
+            description: Some("RCC clock configuration for independent peripheral register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13261,7 +12546,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dftsel",
-                    description: Some("Source selection for the DFT kernel clock."),
+                    description: Some(
+                        "Source selection for the DFT kernel clock. Not documented in RM0486 (bit 8 reserved there), present in the SVD and CMSIS header.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -13272,7 +12559,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr4",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register4."),
+            description: Some("RCC clock configuration for independent peripheral register 4."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13281,7 +12568,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("I2c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i2c2sel",
@@ -13289,7 +12576,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("I2c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i2c3sel",
@@ -13297,7 +12584,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("I2c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i2c4sel",
@@ -13305,7 +12592,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("I2c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i3c1sel",
@@ -13313,7 +12600,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("I2c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "i3c2sel",
@@ -13321,7 +12608,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("I2c1sel"),
+                    enumm: Some("I2csel"),
                 },
                 Field {
                     name: "ltdcsel",
@@ -13336,7 +12623,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr5",
             extends: None,
-            description: Some("RCC lock configuration for independent peripheral register5."),
+            description: Some("RCC clock configuration for independent peripheral register 5."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13349,7 +12636,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mco1pre",
-                    description: Some("MCO1 Prog clock divider selection (for clock ck_icn_p_mce3)."),
+                    description: Some("MCO1 kernel clock divider selection (for clock MCO1)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -13365,7 +12652,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mco2pre",
-                    description: Some("MCO2 Prog clock divider selection (for clock ck_icn_p_mce4)."),
+                    description: Some("MCO2 kernel clock divider selection (for clock MCO2)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
                     array: None,
@@ -13384,7 +12671,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr6",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register6."),
+            description: Some("RCC clock configuration for independent peripheral register 6."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13393,7 +12680,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Fmcsel"),
+                    enumm: Some("Xspisel"),
                 },
                 Field {
                     name: "xspi2sel",
@@ -13401,7 +12688,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Fmcsel"),
+                    enumm: Some("Xspisel"),
                 },
                 Field {
                     name: "xspi3sel",
@@ -13409,7 +12696,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("Fmcsel"),
+                    enumm: Some("Xspisel"),
                 },
                 Field {
                     name: "otgphy1sel",
@@ -13421,7 +12708,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otgphy1ckrefsel",
-                    description: Some("Set and reset by software."),
+                    description: Some(
+                        "OTGPHY1 reference clock selection. 0: otgphy1_ker_ck selected, 1: hse_div2_osc_ck selected.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -13437,7 +12726,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otgphy2ckrefsel",
-                    description: Some("Set and reset by software."),
+                    description: Some(
+                        "OTGPHY2 reference clock selection. 0: otgphy2_ker_ck selected, 1: hse_div2_osc_ck selected.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -13448,7 +12739,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr7",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register7."),
+            description: Some("RCC clock configuration for independent peripheral register 7."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13477,11 +12768,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtcpre",
-                    description: Some("RTC Prog clock divider selection (for clock ck_icn_p_risaf)."),
+                    description: Some(
+                        "RTC HSE clock divider selection (for clock hse_ck to the RTC). The division ratio is nonlinear: v: hse_ck / (v+1)^2 (0: /1, 1: /4, 2: /9, 3: /16, ..., 63: /4096).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 6,
                     array: None,
-                    enumm: Some("Rtcpre"),
+                    enumm: None,
                 },
                 Field {
                     name: "sai1sel",
@@ -13504,7 +12797,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr8",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register8."),
+            description: Some("RCC clock configuration for independent peripheral register 8."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13528,7 +12821,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccipr9",
             extends: None,
-            description: Some("RCC clock configuration for independent peripheral register9."),
+            description: Some("RCC clock configuration for independent peripheral register 9."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13545,7 +12838,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Spisel1"),
+                    enumm: Some("Spi1sel"),
                 },
                 Field {
                     name: "spi2sel",
@@ -13553,7 +12846,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Spisel23"),
+                    enumm: Some("Spi23sel"),
                 },
                 Field {
                     name: "spi3sel",
@@ -13561,7 +12854,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Spisel23"),
+                    enumm: Some("Spi23sel"),
                 },
                 Field {
                     name: "spi4sel",
@@ -13569,7 +12862,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Spisel45"),
+                    enumm: Some("Spi45sel"),
                 },
                 Field {
                     name: "spi5sel",
@@ -13577,7 +12870,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Spisel45"),
+                    enumm: Some("Spi45sel"),
                 },
                 Field {
                     name: "spi6sel",
@@ -13585,14 +12878,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: Some("Spisel6"),
+                    enumm: Some("Spi6sel"),
                 },
             ],
         },
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("RCC control Clear register."),
+            description: Some("RCC control clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13637,7 +12930,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllonc",
-                    description: Some("PLL1 oscillator enable in Run/Sleep mode."),
+                    description: Some("PLLx oscillator enable in Run/Sleep mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -13752,7 +13045,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cicr",
             extends: None,
-            description: Some("RCC clock-source interrupt Clear register."),
+            description: Some("RCC clock-source interrupt clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -13769,7 +13062,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lserdyc"),
+                    enumm: None,
                 },
                 Field {
                     name: "msirdyc",
@@ -13777,7 +13070,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msirdyc"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsirdyc",
@@ -13785,7 +13078,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsirdyc"),
+                    enumm: None,
                 },
                 Field {
                     name: "hserdyc",
@@ -13793,31 +13086,31 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hserdyc"),
+                    enumm: None,
                 },
                 Field {
                     name: "pllrdyc",
-                    description: Some("PLL1 ready interrupt clear."),
+                    description: Some("PLLx ready interrupt clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                    enumm: Some("Pllrdyc"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsecssc",
-                    description: Some("LSE ready interrupt clear."),
+                    description: Some("LSE clock security system (CSS) interrupt clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsecssc"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsecssc",
-                    description: Some("HSE ready interrupt clear."),
+                    description: Some("HSE clock security system (CSS) interrupt clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsecssc"),
+                    enumm: None,
                 },
                 Field {
                     name: "wkupfc",
@@ -13825,7 +13118,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Wkupfc"),
+                    enumm: None,
                 },
             ],
         },
@@ -13849,7 +13142,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lserdyie"),
+                    enumm: None,
                 },
                 Field {
                     name: "msirdyie",
@@ -13857,7 +13150,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msirdyie"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsirdyie",
@@ -13865,7 +13158,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsirdyie"),
+                    enumm: None,
                 },
                 Field {
                     name: "hserdyie",
@@ -13873,15 +13166,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hserdyie"),
+                    enumm: None,
                 },
                 Field {
                     name: "pllrdyie",
-                    description: Some("PLL1 ready interrupt enable."),
+                    description: Some("PLLx ready interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                    enumm: Some("Pllrdyie"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsecssie",
@@ -13889,7 +13182,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsecssie"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsecssie",
@@ -13897,7 +13190,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsecssie"),
+                    enumm: None,
                 },
                 Field {
                     name: "wkupie",
@@ -13905,7 +13198,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Wkupie"),
+                    enumm: None,
                 },
             ],
         },
@@ -13929,7 +13222,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsecssf"),
+                    enumm: None,
                 },
                 Field {
                     name: "msirdyf",
@@ -13937,7 +13230,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msirdyf"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsirdyf",
@@ -13945,7 +13238,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsirdyf"),
+                    enumm: None,
                 },
                 Field {
                     name: "hserdyf",
@@ -13953,31 +13246,31 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsecssf"),
+                    enumm: None,
                 },
                 Field {
                     name: "pllrdyf",
-                    description: Some("PLL1 ready interrupt flag."),
+                    description: Some("PLLx ready interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                    enumm: Some("Pllrdyf"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsecssf",
-                    description: Some("LSE ready interrupt flag."),
+                    description: Some("LSE clock security system (CSS) interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsecssf"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsecssf",
-                    description: Some("HSE ready interrupt flag."),
+                    description: Some("HSE clock security system (CSS) interrupt flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsecssf"),
+                    enumm: None,
                 },
                 Field {
                     name: "wkupf",
@@ -13985,47 +13278,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Wkupf"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Ckprotr",
-            extends: None,
-            description: Some("RCC clock protection register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "xspi3sels",
-                    description: Some("XSPI3 clock selection current status."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Xspisels"),
-                },
-                Field {
-                    name: "xspi2sels",
-                    description: Some("XSPI2 clock selection current status."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Xspisels"),
-                },
-                Field {
-                    name: "xspi1sels",
-                    description: Some("XSPI1 clock selection current status."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Xspisels"),
-                },
-                Field {
-                    name: "fmcsels",
-                    description: Some("FMC clock selection current status."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Fmcsels"),
+                    enumm: None,
                 },
             ],
         },
@@ -14077,7 +13330,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllon",
-                    description: Some("PLL1 enable in Run/Sleep mode."),
+                    description: Some("PLLx enable in Run/Sleep mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -14133,7 +13386,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllons",
-                    description: Some("PLL1 oscillator enable in Run/Sleep mode."),
+                    description: Some("PLLx oscillator enable in Run/Sleep mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -14144,1010 +13397,44 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Divencr",
             extends: None,
-            description: Some("RCC divider enable register."),
+            description: Some("RCC IC dividers enable clear register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1enc",
-                    description: Some("IC1 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2enc",
-                    description: Some("IC2 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3enc",
-                    description: Some("IC3 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4enc",
-                    description: Some("IC4 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5enc",
-                    description: Some("IC5 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6enc",
-                    description: Some("IC6 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7enc",
-                    description: Some("IC7 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8enc",
-                    description: Some("IC8 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9enc",
-                    description: Some("IC9 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10enc",
-                    description: Some("IC10 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11enc",
-                    description: Some("IC11 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12enc",
-                    description: Some("IC12 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13enc",
-                    description: Some("IC13 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14enc",
-                    description: Some("IC14 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15enc",
-                    description: Some("IC15 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16enc",
-                    description: Some("IC16 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17enc",
-                    description: Some("IC17 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18enc",
-                    description: Some("IC18 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19enc",
-                    description: Some("IC19 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20enc",
-                    description: Some("IC20 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icenc",
+                description: Some("ICx divider enable clear."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Divenr",
             extends: None,
             description: Some("RCC IC dividers enable register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1en",
-                    description: Some("IC1 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2en",
-                    description: Some("IC2 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3en",
-                    description: Some("IC3 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4en",
-                    description: Some("IC4 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5en",
-                    description: Some("IC5 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6en",
-                    description: Some("IC6 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7en",
-                    description: Some("IC7 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8en",
-                    description: Some("IC8 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9en",
-                    description: Some("IC9 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10en",
-                    description: Some("IC10 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11en",
-                    description: Some("IC11 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12en",
-                    description: Some("IC12 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13en",
-                    description: Some("IC13 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14en",
-                    description: Some("IC14 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15en",
-                    description: Some("IC15 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16en",
-                    description: Some("IC16 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17en",
-                    description: Some("IC17 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18en",
-                    description: Some("IC18 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19en",
-                    description: Some("IC19 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20en",
-                    description: Some("IC20 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icen",
+                description: Some("ICx divider enable."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Divensr",
             extends: None,
-            description: Some("RCC Divider enable register."),
+            description: Some("RCC IC dividers enable set register."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1ens",
-                    description: Some("IC1 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2ens",
-                    description: Some("IC2 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3ens",
-                    description: Some("IC3 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4ens",
-                    description: Some("IC4 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5ens",
-                    description: Some("IC5 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6ens",
-                    description: Some("IC6 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7ens",
-                    description: Some("IC7 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8ens",
-                    description: Some("IC8 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9ens",
-                    description: Some("IC9 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10ens",
-                    description: Some("IC10 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11ens",
-                    description: Some("IC11 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12ens",
-                    description: Some("IC12 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13ens",
-                    description: Some("IC13 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14ens",
-                    description: Some("IC14 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15ens",
-                    description: Some("IC15 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16ens",
-                    description: Some("IC16 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17ens",
-                    description: Some("IC17 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18ens",
-                    description: Some("IC18 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19ens",
-                    description: Some("IC19 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20ens",
-                    description: Some("IC20 enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Divlpencr",
-            extends: None,
-            description: Some("RCC divider Sleep enable register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1lpenc",
-                    description: Some("IC1 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2lpenc",
-                    description: Some("IC2 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3lpenc",
-                    description: Some("IC3 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4lpenc",
-                    description: Some("IC4 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5lpenc",
-                    description: Some("IC5 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6lpenc",
-                    description: Some("IC6 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7lpenc",
-                    description: Some("IC7 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8lpenc",
-                    description: Some("IC8 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9lpenc",
-                    description: Some("IC9 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10lpenc",
-                    description: Some("IC10 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11lpenc",
-                    description: Some("IC11 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12lpenc",
-                    description: Some("IC12 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13lpenc",
-                    description: Some("IC13 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14lpenc",
-                    description: Some("IC14 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15lpenc",
-                    description: Some("IC15 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16lpenc",
-                    description: Some("IC16 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17lpenc",
-                    description: Some("IC17 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18lpenc",
-                    description: Some("IC18 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19lpenc",
-                    description: Some("IC19 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20lpenc",
-                    description: Some("IC20 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Divlpenr",
-            extends: None,
-            description: Some("RCC dividers Sleep enable register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1lpen",
-                    description: Some("IC1 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2lpen",
-                    description: Some("IC2 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3lpen",
-                    description: Some("IC3 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4lpen",
-                    description: Some("IC4 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5lpen",
-                    description: Some("IC5 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6lpen",
-                    description: Some("IC6 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7lpen",
-                    description: Some("IC7 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8lpen",
-                    description: Some("IC8 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9lpen",
-                    description: Some("IC9 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10lpen",
-                    description: Some("IC10 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11lpen",
-                    description: Some("IC11 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12lpen",
-                    description: Some("IC12 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13lpen",
-                    description: Some("IC13 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14lpen",
-                    description: Some("IC14 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15lpen",
-                    description: Some("IC15 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16lpen",
-                    description: Some("IC16 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17lpen",
-                    description: Some("IC17 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18lpen",
-                    description: Some("IC18 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19lpen",
-                    description: Some("IC19 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20lpen",
-                    description: Some("IC20 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Divlpensr",
-            extends: None,
-            description: Some("RCC divider Sleep enable register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1lpens",
-                    description: Some("IC1 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2lpens",
-                    description: Some("IC2 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3lpens",
-                    description: Some("IC3 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4lpens",
-                    description: Some("IC4 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5lpens",
-                    description: Some("IC5 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6lpens",
-                    description: Some("IC6 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7lpens",
-                    description: Some("IC7 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8lpens",
-                    description: Some("IC8 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9lpens",
-                    description: Some("IC9 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10lpens",
-                    description: Some("IC10 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11lpens",
-                    description: Some("IC11 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12lpens",
-                    description: Some("IC12 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13lpens",
-                    description: Some("IC13 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14lpens",
-                    description: Some("IC14 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15lpens",
-                    description: Some("IC15 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16lpens",
-                    description: Some("IC16 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17lpens",
-                    description: Some("IC17 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18lpens",
-                    description: Some("IC18 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19lpens",
-                    description: Some("IC19 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20lpens",
-                    description: Some("IC20 sleep enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icens",
+                description: Some("ICx divider enable set."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Hsecfgr",
@@ -15172,20 +13459,12 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsecssra",
-                    description: Some("HSE clock security system (CSS) re-arm function."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Hsecssra"),
-                },
-                Field {
                     name: "hsecssd",
                     description: Some("HSE clock security system (CSS) failure detection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsecssd"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsecssbyp",
@@ -15193,7 +13472,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsecssbyp"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsecssbpre",
@@ -15219,22 +13498,6 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: Some("Hseext"),
                 },
-                Field {
-                    name: "hsegfon",
-                    description: Some("HSE clock glitch filter enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "hsedrv",
-                    description: Some("HSE oscillator driving capability."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Hsedrv"),
-                },
             ],
         },
         FieldSet {
@@ -15257,7 +13520,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 7,
                     array: None,
-                    enumm: Some("Hsitrim"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsical",
@@ -15422,7 +13685,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Lockcfgr0",
             extends: None,
-            description: Some("RCC oscillator lock configuration register0."),
+            description: Some("RCC oscillator lock configuration register 0."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -15431,7 +13694,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsilock"),
+                    enumm: None,
                 },
                 Field {
                     name: "lselock",
@@ -15439,7 +13702,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lselock"),
+                    enumm: None,
                 },
                 Field {
                     name: "msilock",
@@ -15447,7 +13710,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msilock"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsilock",
@@ -15455,7 +13718,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsilock"),
+                    enumm: None,
                 },
                 Field {
                     name: "hselock",
@@ -15463,196 +13726,42 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hselock"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Lockcfgr1",
             extends: None,
-            description: Some("RCC PLL lock configuration register1."),
+            description: Some("RCC PLL lock configuration register 1."),
             bit_size: 32,
             fields: &[Field {
                 name: "plllock",
-                description: Some("Defines the lock protection of the PLL1 PLL configuration bits."),
+                description: Some("Defines the lock protection of the PLLx PLL configuration bits."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                enumm: Some("Plllock"),
+                enumm: None,
             }],
         },
         FieldSet {
             name: "Lockcfgr2",
             extends: None,
-            description: Some("RCC divider lock configuration register2."),
+            description: Some("RCC divider lock configuration register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1lock",
-                    description: Some("Defines the lock protection of the IC1 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic2lock",
-                    description: Some("Defines the lock protection of the IC2 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic3lock",
-                    description: Some("Defines the lock protection of the IC3 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic4lock",
-                    description: Some("Defines the lock protection of the IC4 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic5lock",
-                    description: Some("Defines the lock protection of the IC5 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic6lock",
-                    description: Some("Defines the lock protection of the IC6 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic7lock",
-                    description: Some("Defines the lock protection of the IC7 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic8lock",
-                    description: Some("Defines the lock protection of the IC8 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic9lock",
-                    description: Some("Defines the lock protection of the IC9 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic10lock",
-                    description: Some("Defines the lock protection of the IC10 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic11lock",
-                    description: Some("Defines the lock protection of the IC11 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic12lock",
-                    description: Some("Defines the lock protection of the IC12 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic13lock",
-                    description: Some("Defines the lock protection of the IC13 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic14lock",
-                    description: Some("Defines the lock protection of the IC14 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic15lock",
-                    description: Some("Defines the lock protection of the IC15 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic16lock",
-                    description: Some("Defines the lock protection of the IC16 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic17lock",
-                    description: Some("Defines the lock protection of the IC17 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic18lock",
-                    description: Some("Defines the lock protection of the IC18 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic19lock",
-                    description: Some("Defines the lock protection of the IC19 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-                Field {
-                    name: "ic20lock",
-                    description: Some("Defines the lock protection of the IC20 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Iclock"),
-                },
-            ],
+            fields: &[Field {
+                name: "iclock",
+                description: Some("ICx divider configuration lock."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Lockcfgr3",
             extends: None,
-            description: Some("RCC system lock configuration register3."),
+            description: Some("RCC system lock configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -15661,7 +13770,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Modlock"),
+                    enumm: None,
                 },
                 Field {
                     name: "syslock",
@@ -15669,7 +13778,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Syslock"),
+                    enumm: None,
                 },
                 Field {
                     name: "buslock",
@@ -15677,7 +13786,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Buslock"),
+                    enumm: None,
                 },
                 Field {
                     name: "perlock",
@@ -15685,7 +13794,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Perlock"),
+                    enumm: None,
                 },
                 Field {
                     name: "intlock",
@@ -15693,7 +13802,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Intlock"),
+                    enumm: None,
                 },
                 Field {
                     name: "rstlock",
@@ -15701,7 +13810,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rstlock"),
+                    enumm: None,
                 },
                 Field {
                     name: "dftlock",
@@ -15709,14 +13818,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Dftlock"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Lockcfgr4",
             extends: None,
-            description: Some("RCC bus lock configuration register4."),
+            description: Some("RCC bus lock configuration register 4."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -15725,7 +13834,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclknlock"),
+                    enumm: None,
                 },
                 Field {
                     name: "aclknclock",
@@ -15733,7 +13842,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclknclock"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahbmlock",
@@ -15741,7 +13850,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbmlock"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb1lock",
@@ -15749,7 +13858,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb2lock",
@@ -15757,7 +13866,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb3lock",
@@ -15765,7 +13874,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb4lock",
@@ -15773,7 +13882,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb5lock",
@@ -15781,7 +13890,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb1lock",
@@ -15789,7 +13898,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb2lock",
@@ -15797,7 +13906,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb3lock",
@@ -15805,7 +13914,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb4lock",
@@ -15813,7 +13922,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb5lock",
@@ -15821,90 +13930,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apblock"),
+                    enumm: None,
                 },
                 Field {
                     name: "noclock",
                     description: Some("Defines the lock protection of the NOC bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Noclock"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Lockcfgsr3",
-            extends: None,
-            description: Some("RCC system lock configuration register3."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "modlocks",
-                    description: Some(
-                        "Defines the lock protection of the MOD configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "syslocks",
-                    description: Some(
-                        "Defines the lock protection of the SYS configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "buslocks",
-                    description: Some(
-                        "Defines the lock protection of the BUS configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "perlocks",
-                    description: Some(
-                        "Defines the lock protection of the PER configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "intlocks",
-                    description: Some(
-                        "Defines the lock protection of the INT configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rstlocks",
-                    description: Some(
-                        "Defines the lock protection of the RST configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dftlocks",
-                    description: Some(
-                        "Defines the lock protection of the DFT configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -15931,7 +13962,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsecssra"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsecssd",
@@ -15939,7 +13970,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsecssd"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsebyp",
@@ -15978,7 +14009,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memencr",
             extends: None,
-            description: Some("RCC memory enable register."),
+            description: Some("RCC embedded memories enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16062,8 +14093,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramenc",
-                    description: Some("NPUCACHERAM enable."),
+                    name: "cacheaxiramenc",
+                    description: Some("CACHEAXIRAM enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16090,7 +14121,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memenr",
             extends: None,
-            description: Some("RCC memory enable register."),
+            description: Some("RCC embedded memories enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16174,8 +14205,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramen",
-                    description: Some("NPUCACHERAM enable."),
+                    name: "cacheaxiramen",
+                    description: Some("CACHEAXIRAM enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16202,7 +14233,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memensr",
             extends: None,
-            description: Some("RCC memory enable register."),
+            description: Some("RCC embedded memories enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16286,8 +14317,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramens",
-                    description: Some("NPUCACHERAM enable."),
+                    name: "cacheaxiramens",
+                    description: Some("CACHEAXIRAM enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16314,7 +14345,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memlpencr",
             extends: None,
-            description: Some("RCC memory Sleep enable register."),
+            description: Some("RCC embedded memories sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16398,8 +14429,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramlpenc",
-                    description: Some("NPUCACHERAM sleep enable."),
+                    name: "cacheaxiramlpenc",
+                    description: Some("CACHEAXIRAM sleep enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16426,7 +14457,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memlpenr",
             extends: None,
-            description: Some("RCC memory Sleep enable register."),
+            description: Some("RCC embedded memories sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16510,8 +14541,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramlpen",
-                    description: Some("NPUCACHERAM sleep enable."),
+                    name: "cacheaxiramlpen",
+                    description: Some("CACHEAXIRAM sleep enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16538,7 +14569,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memlpensr",
             extends: None,
-            description: Some("RCC memory sleep enable register."),
+            description: Some("RCC embedded memories sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16622,8 +14653,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramlpens",
-                    description: Some("NPUCACHERAM sleep enable."),
+                    name: "cacheaxiramlpens",
+                    description: Some("CACHEAXIRAM sleep enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16650,7 +14681,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memrstcr",
             extends: None,
-            description: Some("RCC memory reset register."),
+            description: Some("RCC embedded memories reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16726,8 +14757,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramrstc",
-                    description: Some("NPUCACHERAM reset."),
+                    name: "cacheaxiramrstc",
+                    description: Some("CACHEAXIRAM reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16754,7 +14785,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memrstr",
             extends: None,
-            description: Some("RCC memories reset register."),
+            description: Some("RCC embedded memories reset register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16830,8 +14861,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramrst",
-                    description: Some("NPUCACHERAM reset."),
+                    name: "cacheaxiramrst",
+                    description: Some("CACHEAXIRAM reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16858,7 +14889,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Memrstsr",
             extends: None,
-            description: Some("RCC memory reset register."),
+            description: Some("RCC embedded memories reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -16934,8 +14965,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacheramrsts",
-                    description: Some("NPUCACHERAM reset."),
+                    name: "cacheaxiramrsts",
+                    description: Some("CACHEAXIRAM reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -16962,7 +14993,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Miscencr",
             extends: None,
-            description: Some("RCC miscellaneous enable register."),
+            description: Some("RCC miscellaneous configurations enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17010,7 +15041,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Miscenr",
             extends: None,
-            description: Some("RCC miscellaneous configuration enable register."),
+            description: Some("RCC miscellaneous configurations enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17058,7 +15089,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Miscensr",
             extends: None,
-            description: Some("RCC miscellaneous enable register."),
+            description: Some("RCC miscellaneous configurations enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17106,7 +15137,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Misclpencr",
             extends: None,
-            description: Some("RCC miscellaneous Sleep enable register."),
+            description: Some("RCC miscellaneous configurations sleep enable clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17138,7 +15169,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Misclpenr",
             extends: None,
-            description: Some("RCC miscellaneous configurations Sleep enable register."),
+            description: Some("RCC miscellaneous configurations sleep enable register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17170,7 +15201,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Misclpensr",
             extends: None,
-            description: Some("RCC miscellaneous Sleep enable register."),
+            description: Some("RCC miscellaneous configurations sleep enable set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17202,7 +15233,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Miscrstcr",
             extends: None,
-            description: Some("RCC miscellaneous reset register."),
+            description: Some("RCC miscellaneous configurations reset clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17298,7 +15329,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Miscrstsr",
             extends: None,
-            description: Some("RCC miscellaneous reset register."),
+            description: Some("RCC miscellaneous configurations reset set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17378,7 +15409,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pllcfgr1",
             extends: None,
-            description: Some("RCC PLL configuration register 1."),
+            description: Some("RCC PLLx configuration register 1."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17418,7 +15449,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pllcfgr2",
             extends: None,
-            description: Some("RCC PLL configuration register 2."),
+            description: Some("RCC PLLx configuration register 2."),
             bit_size: 32,
             fields: &[Field {
                 name: "plldivnfrac",
@@ -17432,7 +15463,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pllcfgr3",
             extends: None,
-            description: Some("RCC PLL configuration register 3."),
+            description: Some("RCC PLLx configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -17520,11 +15551,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgcr0",
             extends: None,
-            description: Some("RCC oscillator privilege configuration register0."),
+            description: Some("RCC oscillator privilege configuration clear register 0."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lsipvc",
+                    name: "lsiprivc",
                     description: Some(
                         "Defines the privilege protection of the LSI configuration bits (enable, ready, divider).",
                     ),
@@ -17534,7 +15565,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "lsepvc",
+                    name: "lseprivc",
                     description: Some(
                         "Defines the privilege protection of the LSE configuration bits (enable, ready, divider).",
                     ),
@@ -17544,7 +15575,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "msipvc",
+                    name: "msiprivc",
                     description: Some(
                         "Defines the privilege protection of the MSI configuration bits (enable, ready, divider).",
                     ),
@@ -17554,7 +15585,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsipvc",
+                    name: "hsiprivc",
                     description: Some(
                         "Defines the privilege protection of the HSI configuration bits (enable, ready, divider).",
                     ),
@@ -17564,7 +15595,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsepvc",
+                    name: "hseprivc",
                     description: Some(
                         "Defines the privilege protection of the HSE configuration bits (enable, ready, divider).",
                     ),
@@ -17578,12 +15609,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgcr1",
             extends: None,
-            description: Some("RCC PLL privilege configuration register1."),
+            description: Some("RCC PLL privilege configuration clear register 1."),
             bit_size: 32,
             fields: &[Field {
-                name: "pllpvc",
+                name: "pllprivc",
                 description: Some(
-                    "Defines the privilege protection of the PLL1 configuration bits (enable, ready, divider).",
+                    "Defines the privilege protection of the PLLx configuration bits (enable, ready, divider).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -17594,219 +15625,25 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgcr2",
             extends: None,
-            description: Some("RCC divider privilege configuration register2."),
+            description: Some("RCC divider privilege configuration clear register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC1 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC2 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC3 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC4 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC5 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC6 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC7 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC8 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC9 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC10 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC11 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC12 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC13 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC14 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC15 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC16 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC17 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC18 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC19 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20pvc",
-                    description: Some(
-                        "Defines the privilege protection of the IC20 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icprivc",
+                description: Some("ICx divider privilege protection clear."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Privcfgcr3",
             extends: None,
-            description: Some("RCC system privilege configuration register3."),
+            description: Some("RCC system privilege configuration clear register 3."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "modpvc",
+                    name: "modprivc",
                     description: Some(
                         "Defines the privilege protection of the MOD configuration bits (enable, ready, divider).",
                     ),
@@ -17816,7 +15653,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "syspvc",
+                    name: "sysprivc",
                     description: Some(
                         "Defines the privilege protection of the SYS configuration bits (enable, ready, divider).",
                     ),
@@ -17826,7 +15663,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "buspvc",
+                    name: "busprivc",
                     description: Some(
                         "Defines the privilege protection of the BUS configuration bits (enable, ready, divider).",
                     ),
@@ -17836,7 +15673,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "perpvc",
+                    name: "perprivc",
                     description: Some(
                         "Defines the privilege protection of the PER configuration bits (enable, ready, divider).",
                     ),
@@ -17846,7 +15683,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "intpvc",
+                    name: "intprivc",
                     description: Some(
                         "Defines the privilege protection of the INT configuration bits (enable, ready, divider).",
                     ),
@@ -17856,7 +15693,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rstpvc",
+                    name: "rstprivc",
                     description: Some(
                         "Defines the privilege protection of the RST configuration bits (enable, ready, divider).",
                     ),
@@ -17866,7 +15703,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dftpvc",
+                    name: "dftprivc",
                     description: Some(
                         "Defines the privilege protection of the DFT configuration bits (enable, ready, divider).",
                     ),
@@ -17880,11 +15717,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgcr4",
             extends: None,
-            description: Some("RCC privilege configuration register4."),
+            description: Some("RCC bus privilege configuration clear register 4."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "aclknpvc",
+                    name: "aclknprivc",
                     description: Some(
                         "Defines the privilege protection of the ACLKN configuration bits (enable, ready, divider).",
                     ),
@@ -17894,7 +15731,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "aclkncpvc",
+                    name: "aclkncprivc",
                     description: Some(
                         "Defines the privilege protection of the ACLKNC configuration bits (enable, ready, divider).",
                     ),
@@ -17904,7 +15741,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahbmpvc",
+                    name: "ahbmprivc",
                     description: Some(
                         "Defines the privilege protection of the AHBM configuration bits (enable, ready, divider).",
                     ),
@@ -17914,7 +15751,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb1pvc",
+                    name: "ahb1privc",
                     description: Some(
                         "Defines the privilege protection of the AHB1 configuration bits (enable, ready, divider).",
                     ),
@@ -17924,7 +15761,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb2pvc",
+                    name: "ahb2privc",
                     description: Some(
                         "Defines the privilege protection of the AHB2 configuration bits (enable, ready, divider).",
                     ),
@@ -17934,7 +15771,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb3pvc",
+                    name: "ahb3privc",
                     description: Some(
                         "Defines the privilege protection of the AHB3 configuration bits (enable, ready, divider).",
                     ),
@@ -17944,7 +15781,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb4pvc",
+                    name: "ahb4privc",
                     description: Some(
                         "Defines the privilege protection of the AHB4 configuration bits (enable, ready, divider).",
                     ),
@@ -17954,7 +15791,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb5pvc",
+                    name: "ahb5privc",
                     description: Some(
                         "Defines the privilege protection of the AHB5 configuration bits (enable, ready, divider).",
                     ),
@@ -17964,7 +15801,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb1pvc",
+                    name: "apb1privc",
                     description: Some(
                         "Defines the privilege protection of the APB1 configuration bits (enable, ready, divider).",
                     ),
@@ -17974,7 +15811,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb2pvc",
+                    name: "apb2privc",
                     description: Some(
                         "Defines the privilege protection of the APB2 configuration bits (enable, ready, divider).",
                     ),
@@ -17984,7 +15821,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb3pvc",
+                    name: "apb3privc",
                     description: Some(
                         "Defines the privilege protection of the APB3 configuration bits (enable, ready, divider).",
                     ),
@@ -17994,7 +15831,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb4pvc",
+                    name: "apb4privc",
                     description: Some(
                         "Defines the privilege protection of the APB4 configuration bits (enable, ready, divider).",
                     ),
@@ -18004,7 +15841,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb5pvc",
+                    name: "apb5privc",
                     description: Some(
                         "Defines the privilege protection of the APB5 configuration bits (enable, ready, divider).",
                     ),
@@ -18014,7 +15851,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "nocpvc",
+                    name: "nocprivc",
                     description: Some(
                         "Defines the privilege protection of the NOC configuration bits (enable, ready, divider).",
                     ),
@@ -18028,425 +15865,271 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgr0",
             extends: None,
-            description: Some("RCC oscillator privilege configuration register0."),
+            description: Some("RCC oscillator privilege configuration register 0."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lsipv",
+                    name: "lsipriv",
                     description: Some("Defines the privilege protection of the LSI oscillator configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsipv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "lsepv",
+                    name: "lsepriv",
                     description: Some("Defines the privilege protection of the LSE oscillator configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsepv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "msipv",
+                    name: "msipriv",
                     description: Some("Defines the privilege protection of the MSI oscillator configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msipv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "hsipv",
+                    name: "hsipriv",
                     description: Some("Defines the privilege protection of the HSI oscillator configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsipv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "hsepv",
+                    name: "hsepriv",
                     description: Some("Defines the privilege protection of the HSE oscillator configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsepv"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Privcfgr1",
             extends: None,
-            description: Some("RCC PLL privilege configuration register1."),
+            description: Some("RCC PLL privilege configuration register 1."),
             bit_size: 32,
             fields: &[Field {
-                name: "pllpv",
-                description: Some("Defines the privilege protection of the PLL1 PLL configuration bits."),
+                name: "pllpriv",
+                description: Some("Defines the privilege protection of the PLLx PLL configuration bits."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                enumm: Some("Pllpv"),
+                enumm: None,
             }],
         },
         FieldSet {
             name: "Privcfgr2",
             extends: None,
-            description: Some("RCC divider privilege configuration register2."),
+            description: Some("RCC divider privilege configuration register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1pv",
-                    description: Some("Defines the privilege protection of the IC1 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic2pv",
-                    description: Some("Defines the privilege protection of the IC2 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic3pv",
-                    description: Some("Defines the privilege protection of the IC3 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic4pv",
-                    description: Some("Defines the privilege protection of the IC4 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic5pv",
-                    description: Some("Defines the privilege protection of the IC5 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic6pv",
-                    description: Some("Defines the privilege protection of the IC6 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic7pv",
-                    description: Some("Defines the privilege protection of the IC7 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic8pv",
-                    description: Some("Defines the privilege protection of the IC8 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic9pv",
-                    description: Some("Defines the privilege protection of the IC9 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic10pv",
-                    description: Some("Defines the privilege protection of the IC10 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic11pv",
-                    description: Some("Defines the privilege protection of the IC11 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic12pv",
-                    description: Some("Defines the privilege protection of the IC12 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic13pv",
-                    description: Some("Defines the privilege protection of the IC13 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic14pv",
-                    description: Some("Defines the privilege protection of the IC14 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic15pv",
-                    description: Some("Defines the privilege protection of the IC15 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic16pv",
-                    description: Some("Defines the privilege protection of the IC16 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic17pv",
-                    description: Some("Defines the privilege protection of the IC17 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic18pv",
-                    description: Some("Defines the privilege protection of the IC18 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic19pv",
-                    description: Some("Defines the privilege protection of the IC19 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-                Field {
-                    name: "ic20pv",
-                    description: Some("Defines the privilege protection of the IC20 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpv"),
-                },
-            ],
+            fields: &[Field {
+                name: "icpriv",
+                description: Some("ICx divider privilege protection."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Privcfgr3",
             extends: None,
-            description: Some("RCC system privilege configuration register3."),
+            description: Some("RCC system privilege configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "modpv",
+                    name: "modpriv",
                     description: Some("Defines the privilege protection of the MOD system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Modpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "syspv",
+                    name: "syspriv",
                     description: Some("Defines the privilege protection of the SYS system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Syspv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "buspv",
+                    name: "buspriv",
                     description: Some("Defines the privilege protection of the BUS system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Buspv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "perpv",
+                    name: "perpriv",
                     description: Some("Defines the privilege protection of the PER system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Perpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "intpv",
+                    name: "intpriv",
                     description: Some("Defines the privilege protection of the INT system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Intpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "rstpv",
+                    name: "rstpriv",
                     description: Some("Defines the privilege protection of the RST system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rstpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "dftpv",
+                    name: "dftpriv",
                     description: Some("Defines the privilege protection of the DFT system configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Dftpv"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Privcfgr4",
             extends: None,
-            description: Some("RCC bus privilege configuration register4."),
+            description: Some("RCC bus privilege configuration register 4."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "aclknpv",
+                    name: "aclknpriv",
                     description: Some("Defines the privilege protection of the ACLKN bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclknpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "aclkncpv",
+                    name: "aclkncpriv",
                     description: Some("Defines the privilege protection of the ACLKNC bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclkncpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ahbmpv",
+                    name: "ahbmpriv",
                     description: Some("Defines the privilege protection of the AHBM bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbmpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ahb1pv",
+                    name: "ahb1priv",
                     description: Some("Defines the privilege protection of the AHB1 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ahb2pv",
+                    name: "ahb2priv",
                     description: Some("Defines the privilege protection of the AHB2 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ahb3pv",
+                    name: "ahb3priv",
                     description: Some("Defines the privilege protection of the AHB3 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ahb4pv",
+                    name: "ahb4priv",
                     description: Some("Defines the privilege protection of the AHB4 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "ahb5pv",
+                    name: "ahb5priv",
                     description: Some("Defines the privilege protection of the AHB5 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "apb1pv",
+                    name: "apb1priv",
                     description: Some("Defines the privilege protection of the APB1 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "apb2pv",
+                    name: "apb2priv",
                     description: Some("Defines the privilege protection of the APB2 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "apb3pv",
+                    name: "apb3priv",
                     description: Some("Defines the privilege protection of the APB3 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "apb4pv",
+                    name: "apb4priv",
                     description: Some("Defines the privilege protection of the APB4 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "apb5pv",
+                    name: "apb5priv",
                     description: Some("Defines the privilege protection of the APB5 bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpv"),
+                    enumm: None,
                 },
                 Field {
-                    name: "nocpv",
+                    name: "nocpriv",
                     description: Some("Defines the privilege protection of the NOC bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Nocpv"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Privcfgsr0",
             extends: None,
-            description: Some("RCC oscillator privilege configuration register0."),
+            description: Some("RCC oscillator privilege configuration set register 0."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lsipvs",
+                    name: "lsiprivs",
                     description: Some(
                         "Defines the privilege protection of the LSI configuration bits (enable, ready, divider).",
                     ),
@@ -18456,7 +16139,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "lsepvs",
+                    name: "lseprivs",
                     description: Some(
                         "Defines the privilege protection of the LSE configuration bits (enable, ready, divider).",
                     ),
@@ -18466,7 +16149,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "msipvs",
+                    name: "msiprivs",
                     description: Some(
                         "Defines the privilege protection of the MSI configuration bits (enable, ready, divider).",
                     ),
@@ -18476,7 +16159,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsipvs",
+                    name: "hsiprivs",
                     description: Some(
                         "Defines the privilege protection of the HSI configuration bits (enable, ready, divider).",
                     ),
@@ -18486,7 +16169,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "hsepvs",
+                    name: "hseprivs",
                     description: Some(
                         "Defines the privilege protection of the HSE configuration bits (enable, ready, divider).",
                     ),
@@ -18500,12 +16183,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgsr1",
             extends: None,
-            description: Some("RCC PLL privilege configuration register1."),
+            description: Some("RCC PLL privilege configuration set register 1."),
             bit_size: 32,
             fields: &[Field {
-                name: "pllpvs",
+                name: "pllprivs",
                 description: Some(
-                    "Defines the privilege protection of the PLL1 configuration bits (enable, ready, divider).",
+                    "Defines the privilege protection of the PLLx configuration bits (enable, ready, divider).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -18516,219 +16199,25 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgsr2",
             extends: None,
-            description: Some("RCC divider privilege configuration register2."),
+            description: Some("RCC divider privilege configuration set register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC1 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC2 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC3 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC4 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC5 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC6 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC7 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC8 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC9 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC10 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC11 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC12 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC13 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC14 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC15 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC16 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC17 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC18 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC19 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20pvs",
-                    description: Some(
-                        "Defines the privilege protection of the IC20 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icprivs",
+                description: Some("ICx divider privilege protection set."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Privcfgsr3",
             extends: None,
-            description: Some("RCC system privilege configuration register3."),
+            description: Some("RCC system privilege configuration set register 3."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "modpvs",
+                    name: "modprivs",
                     description: Some(
                         "Defines the privilege protection of the MOD configuration bits (enable, ready, divider).",
                     ),
@@ -18738,7 +16227,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "syspvs",
+                    name: "sysprivs",
                     description: Some(
                         "Defines the privilege protection of the SYS configuration bits (enable, ready, divider).",
                     ),
@@ -18748,7 +16237,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "buspvs",
+                    name: "busprivs",
                     description: Some(
                         "Defines the privilege protection of the BUS configuration bits (enable, ready, divider).",
                     ),
@@ -18758,7 +16247,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "perpvs",
+                    name: "perprivs",
                     description: Some(
                         "Defines the privilege protection of the PER configuration bits (enable, ready, divider).",
                     ),
@@ -18768,7 +16257,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "intpvs",
+                    name: "intprivs",
                     description: Some(
                         "Defines the privilege protection of the INT configuration bits (enable, ready, divider).",
                     ),
@@ -18778,7 +16267,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rstpvs",
+                    name: "rstprivs",
                     description: Some(
                         "Defines the privilege protection of the RST configuration bits (enable, ready, divider).",
                     ),
@@ -18788,7 +16277,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dftpvs",
+                    name: "dftprivs",
                     description: Some(
                         "Defines the privilege protection of the DFT configuration bits (enable, ready, divider).",
                     ),
@@ -18802,11 +16291,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgsr4",
             extends: None,
-            description: Some("RCC privilege configuration register4."),
+            description: Some("RCC bus privilege configuration set register 4."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "aclknpvs",
+                    name: "aclknprivs",
                     description: Some(
                         "Defines the privilege protection of the ACLKN configuration bits (enable, ready, divider).",
                     ),
@@ -18816,7 +16305,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "aclkncpvs",
+                    name: "aclkncprivs",
                     description: Some(
                         "Defines the privilege protection of the ACLKNC configuration bits (enable, ready, divider).",
                     ),
@@ -18826,7 +16315,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahbmpvs",
+                    name: "ahbmprivs",
                     description: Some(
                         "Defines the privilege protection of the AHBM configuration bits (enable, ready, divider).",
                     ),
@@ -18836,7 +16325,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb1pvs",
+                    name: "ahb1privs",
                     description: Some(
                         "Defines the privilege protection of the AHB1 configuration bits (enable, ready, divider).",
                     ),
@@ -18846,7 +16335,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb2pvs",
+                    name: "ahb2privs",
                     description: Some(
                         "Defines the privilege protection of the AHB2 configuration bits (enable, ready, divider).",
                     ),
@@ -18856,7 +16345,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb3pvs",
+                    name: "ahb3privs",
                     description: Some(
                         "Defines the privilege protection of the AHB3 configuration bits (enable, ready, divider).",
                     ),
@@ -18866,7 +16355,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb4pvs",
+                    name: "ahb4privs",
                     description: Some(
                         "Defines the privilege protection of the AHB4 configuration bits (enable, ready, divider).",
                     ),
@@ -18876,7 +16365,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ahb5pvs",
+                    name: "ahb5privs",
                     description: Some(
                         "Defines the privilege protection of the AHB5 configuration bits (enable, ready, divider).",
                     ),
@@ -18886,7 +16375,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb1pvs",
+                    name: "apb1privs",
                     description: Some(
                         "Defines the privilege protection of the APB1 configuration bits (enable, ready, divider).",
                     ),
@@ -18896,7 +16385,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb2pvs",
+                    name: "apb2privs",
                     description: Some(
                         "Defines the privilege protection of the APB2 configuration bits (enable, ready, divider).",
                     ),
@@ -18906,7 +16395,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb3pvs",
+                    name: "apb3privs",
                     description: Some(
                         "Defines the privilege protection of the APB3 configuration bits (enable, ready, divider).",
                     ),
@@ -18916,7 +16405,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb4pvs",
+                    name: "apb4privs",
                     description: Some(
                         "Defines the privilege protection of the APB4 configuration bits (enable, ready, divider).",
                     ),
@@ -18926,7 +16415,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "apb5pvs",
+                    name: "apb5privs",
                     description: Some(
                         "Defines the privilege protection of the APB5 configuration bits (enable, ready, divider).",
                     ),
@@ -18936,7 +16425,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "nocpvs",
+                    name: "nocprivs",
                     description: Some(
                         "Defines the privilege protection of the NOC configuration bits (enable, ready, divider).",
                     ),
@@ -18950,7 +16439,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgcr0",
             extends: None,
-            description: Some("RCC oscillator public configuration register0."),
+            description: Some("RCC oscillator public configuration clear register 0."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19008,12 +16497,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgcr1",
             extends: None,
-            description: Some("RCC PLL public configuration register1."),
+            description: Some("RCC PLL public configuration clear register 1."),
             bit_size: 32,
             fields: &[Field {
                 name: "pllpubc",
                 description: Some(
-                    "Defines the public protection of the PLL1 configuration bits (enable, ready, divider).",
+                    "Defines the public protection of the PLLx configuration bits (enable, ready, divider).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -19024,215 +16513,21 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgcr2",
             extends: None,
-            description: Some("RCC divider public configuration register2."),
+            description: Some("RCC divider public configuration clear register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1pubc",
-                    description: Some(
-                        "Defines the public protection of the IC1 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2pubc",
-                    description: Some(
-                        "Defines the public protection of the IC2 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3pubc",
-                    description: Some(
-                        "Defines the public protection of the IC3 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4pubc",
-                    description: Some(
-                        "Defines the public protection of the IC4 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5pubc",
-                    description: Some(
-                        "Defines the public protection of the IC5 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6pubc",
-                    description: Some(
-                        "Defines the public protection of the IC6 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7pubc",
-                    description: Some(
-                        "Defines the public protection of the IC7 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8pubc",
-                    description: Some(
-                        "Defines the public protection of the IC8 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9pubc",
-                    description: Some(
-                        "Defines the public protection of the IC9 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10pubc",
-                    description: Some(
-                        "Defines the public protection of the IC10 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11pubc",
-                    description: Some(
-                        "Defines the public protection of the IC11 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12pubc",
-                    description: Some(
-                        "Defines the public protection of the IC12 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13pubc",
-                    description: Some(
-                        "Defines the public protection of the IC13 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14pubc",
-                    description: Some(
-                        "Defines the public protection of the IC14 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15pubc",
-                    description: Some(
-                        "Defines the public protection of the IC15 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16pubc",
-                    description: Some(
-                        "Defines the public protection of the IC16 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17pubc",
-                    description: Some(
-                        "Defines the public protection of the IC17 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18pubc",
-                    description: Some(
-                        "Defines the public protection of the IC18 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19pubc",
-                    description: Some(
-                        "Defines the public protection of the IC19 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20pubc",
-                    description: Some(
-                        "Defines the public protection of the IC20 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icpubc",
+                description: Some("ICx divider public protection clear."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Pubcfgcr3",
             extends: None,
-            description: Some("RCC system public configuration register3."),
+            description: Some("RCC system public configuration clear register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19310,7 +16605,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgcr4",
             extends: None,
-            description: Some("RCC public configuration register4."),
+            description: Some("RCC bus public configuration clear register 4."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19458,7 +16753,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgcr5",
             extends: None,
-            description: Some("RCC public configuration register4."),
+            description: Some("RCC bus public configuration clear register 5."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19586,7 +16881,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgr0",
             extends: None,
-            description: Some("RCC oscillator public configuration register0."),
+            description: Some("RCC oscillator public configuration register 0."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19595,7 +16890,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsipub"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsepub",
@@ -19603,7 +16898,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsepub"),
+                    enumm: None,
                 },
                 Field {
                     name: "msipub",
@@ -19611,7 +16906,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msipub"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsipub",
@@ -19619,7 +16914,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsipub"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsepub",
@@ -19627,196 +16922,42 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsepub"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Pubcfgr1",
             extends: None,
-            description: Some("RCC PLL public configuration register1."),
+            description: Some("RCC PLL public configuration register 1."),
             bit_size: 32,
             fields: &[Field {
                 name: "pllpub",
-                description: Some("Defines the public protection of the PLL1 PLL configuration bits."),
+                description: Some("Defines the public protection of the PLLx PLL configuration bits."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                enumm: Some("Pllpub"),
+                enumm: None,
             }],
         },
         FieldSet {
             name: "Pubcfgr2",
             extends: None,
-            description: Some("RCC divider public configuration register2."),
+            description: Some("RCC divider public configuration register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1pub",
-                    description: Some("Defines the public protection of the IC1 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic2pub",
-                    description: Some("Defines the public protection of the IC2 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic3pub",
-                    description: Some("Defines the public protection of the IC3 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic4pub",
-                    description: Some("Defines the public protection of the IC4 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic5pub",
-                    description: Some("Defines the public protection of the IC5 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic6pub",
-                    description: Some("Defines the public protection of the IC6 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic7pub",
-                    description: Some("Defines the public protection of the IC7 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic8pub",
-                    description: Some("Defines the public protection of the IC8 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic9pub",
-                    description: Some("Defines the public protection of the IC9 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic10pub",
-                    description: Some("Defines the public protection of the IC10 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic11pub",
-                    description: Some("Defines the public protection of the IC11 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic12pub",
-                    description: Some("Defines the public protection of the IC12 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic13pub",
-                    description: Some("Defines the public protection of the IC13 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic14pub",
-                    description: Some("Defines the public protection of the IC14 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic15pub",
-                    description: Some("Defines the public protection of the IC15 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic16pub",
-                    description: Some("Defines the public protection of the IC16 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic17pub",
-                    description: Some("Defines the public protection of the IC17 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic18pub",
-                    description: Some("Defines the public protection of the IC18 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic19pub",
-                    description: Some("Defines the public protection of the IC19 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-                Field {
-                    name: "ic20pub",
-                    description: Some("Defines the public protection of the IC20 divider configuration bits."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Icpub"),
-                },
-            ],
+            fields: &[Field {
+                name: "icpub",
+                description: Some("ICx divider public protection."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Pubcfgr3",
             extends: None,
-            description: Some("RCC system public configuration register3."),
+            description: Some("RCC system public configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19825,7 +16966,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Modpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "syspub",
@@ -19833,7 +16974,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Syspub"),
+                    enumm: None,
                 },
                 Field {
                     name: "buspub",
@@ -19841,7 +16982,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Buspub"),
+                    enumm: None,
                 },
                 Field {
                     name: "perpub",
@@ -19849,7 +16990,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Perpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "intpub",
@@ -19857,7 +16998,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Intpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "rstpub",
@@ -19865,7 +17006,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rstpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "dftpub",
@@ -19873,14 +17014,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Dftpub"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Pubcfgr4",
             extends: None,
-            description: Some("RCC bus public configuration register4."),
+            description: Some("RCC bus public configuration register 4."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -19889,7 +17030,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclknpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "aclkncpub",
@@ -19897,7 +17038,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclkncpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahbmpub",
@@ -19905,7 +17046,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbmpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb1pub",
@@ -19913,7 +17054,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb2pub",
@@ -19921,7 +17062,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb3pub",
@@ -19929,7 +17070,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb4pub",
@@ -19937,7 +17078,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb5pub",
@@ -19945,7 +17086,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb1pub",
@@ -19953,7 +17094,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb2pub",
@@ -19961,7 +17102,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb3pub",
@@ -19969,7 +17110,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb4pub",
@@ -19977,7 +17118,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb5pub",
@@ -19985,7 +17126,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbpub"),
+                    enumm: None,
                 },
                 Field {
                     name: "nocpub",
@@ -19993,14 +17134,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Nocpub"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Pubcfgr5",
             extends: None,
-            description: Some("RCC bus public configuration register4."),
+            description: Some("RCC bus public configuration register 5."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20009,7 +17150,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Axisrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "axisram4pub",
@@ -20017,7 +17158,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Axisrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "axisram5pub",
@@ -20025,7 +17166,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Axisrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "axisram6pub",
@@ -20033,7 +17174,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Axisrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahbsram1pub",
@@ -20041,7 +17182,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahbsram2pub",
@@ -20049,7 +17190,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "bkpsrampub",
@@ -20057,7 +17198,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Bkpsrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "axisram1pub",
@@ -20065,7 +17206,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Axisrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "axisram2pub",
@@ -20073,7 +17214,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Axisrampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "flexrampub",
@@ -20081,15 +17222,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Flexrampub"),
+                    enumm: None,
                 },
                 Field {
-                    name: "npucacherampub",
-                    description: Some("Defines the public protection of the NPUCACHERAM bus configuration bits."),
+                    name: "cacheaxirampub",
+                    description: Some("Defines the public protection of the CACHEAXIRAM bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Npucacherampub"),
+                    enumm: None,
                 },
                 Field {
                     name: "vencrampub",
@@ -20097,14 +17238,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Vencrampub"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Pubcfgsr0",
             extends: None,
-            description: Some("RCC oscillator public configuration register0."),
+            description: Some("RCC oscillator public configuration set register 0."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20162,12 +17303,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgsr1",
             extends: None,
-            description: Some("RCC PLL public configuration register1."),
+            description: Some("RCC PLL public configuration set register 1."),
             bit_size: 32,
             fields: &[Field {
                 name: "pllpubs",
                 description: Some(
-                    "Defines the public protection of the PLL1 configuration bits (enable, ready, divider).",
+                    "Defines the public protection of the PLLx configuration bits (enable, ready, divider).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -20178,215 +17319,21 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgsr2",
             extends: None,
-            description: Some("RCC divider public configuration register2."),
+            description: Some("RCC divider public configuration set register 2."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ic1pubs",
-                    description: Some(
-                        "Defines the public protection of the IC1 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic2pubs",
-                    description: Some(
-                        "Defines the public protection of the IC2 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic3pubs",
-                    description: Some(
-                        "Defines the public protection of the IC3 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic4pubs",
-                    description: Some(
-                        "Defines the public protection of the IC4 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic5pubs",
-                    description: Some(
-                        "Defines the public protection of the IC5 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic6pubs",
-                    description: Some(
-                        "Defines the public protection of the IC6 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic7pubs",
-                    description: Some(
-                        "Defines the public protection of the IC7 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic8pubs",
-                    description: Some(
-                        "Defines the public protection of the IC8 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic9pubs",
-                    description: Some(
-                        "Defines the public protection of the IC9 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic10pubs",
-                    description: Some(
-                        "Defines the public protection of the IC10 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic11pubs",
-                    description: Some(
-                        "Defines the public protection of the IC11 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic12pubs",
-                    description: Some(
-                        "Defines the public protection of the IC12 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic13pubs",
-                    description: Some(
-                        "Defines the public protection of the IC13 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic14pubs",
-                    description: Some(
-                        "Defines the public protection of the IC14 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic15pubs",
-                    description: Some(
-                        "Defines the public protection of the IC15 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic16pubs",
-                    description: Some(
-                        "Defines the public protection of the IC16 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic17pubs",
-                    description: Some(
-                        "Defines the public protection of the IC17 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic18pubs",
-                    description: Some(
-                        "Defines the public protection of the IC18 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic19pubs",
-                    description: Some(
-                        "Defines the public protection of the IC19 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ic20pubs",
-                    description: Some(
-                        "Defines the public protection of the IC20 configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "icpubs",
+                description: Some("ICx divider public protection set."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 20, stride: 1 })),
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Pubcfgsr3",
             extends: None,
-            description: Some("RCC system public configuration register3."),
+            description: Some("RCC system public configuration set register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20464,7 +17411,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgsr4",
             extends: None,
-            description: Some("RCC public configuration register4."),
+            description: Some("RCC bus public configuration set register 4."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20612,7 +17559,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pubcfgsr5",
             extends: None,
-            description: Some("RCC public configuration register4."),
+            description: Some("RCC bus public configuration set register 5."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20716,9 +17663,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "npucacherampubs",
+                    name: "cacheaxirampubs",
                     description: Some(
-                        "Defines the public protection of the NPUCACHERAM configuration bits (enable, ready, divider).",
+                        "Defines the public protection of the CACHEAXIRAM configuration bits (enable, ready, divider).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -20740,20 +17687,24 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Rdcr",
             extends: None,
-            description: Some("RCC APB5 Sleep enable register."),
+            description: Some("RCC reset duration control register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "mrd",
-                    description: Some("BOOTROM sleep enable."),
+                    description: Some(
+                        "Minimum reset duration. 0: NRST duration is guaranteed by the pulse stretcher of the PAD, the RPCTL is bypassed (default after reset). v (1..31): guaranteed NRST duration is about v ms (v x 32 lsi_ck cycles).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 5,
                     array: None,
-                    enumm: Some("Mrd"),
+                    enumm: None,
                 },
                 Field {
                     name: "eadly",
-                    description: Some("BOOTROM sleep enable."),
+                    description: Some(
+                        "External access delay. Time to wait before the BOOTROM performs any external device access.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 4,
                     array: None,
@@ -20844,7 +17795,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Seccfgr0",
             extends: None,
-            description: Some("RCC oscillator secure configuration register0."),
+            description: Some("RCC oscillator secure configuration register 0."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20853,7 +17804,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsisec"),
+                    enumm: None,
                 },
                 Field {
                     name: "lsesec",
@@ -20861,7 +17812,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lsesec"),
+                    enumm: None,
                 },
                 Field {
                     name: "msisec",
@@ -20869,7 +17820,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Msisec"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsisec",
@@ -20877,7 +17828,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsisec"),
+                    enumm: None,
                 },
                 Field {
                     name: "hsesec",
@@ -20885,28 +17836,28 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Hsesec"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Seccfgr1",
             extends: None,
-            description: Some("RCC PLL secure configuration register1."),
+            description: Some("RCC PLL secure configuration register 1."),
             bit_size: 32,
             fields: &[Field {
                 name: "pllsec",
-                description: Some("Defines the secure protection of the PLL1 PLL configuration bits."),
+                description: Some("Defines the secure protection of the PLLx PLL configuration bits."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
-                enumm: Some("Pllsec"),
+                enumm: None,
             }],
         },
         FieldSet {
             name: "Seccfgr2",
             extends: None,
-            description: Some("RCC divider secure configuration register2."),
+            description: Some("RCC divider secure configuration register 2."),
             bit_size: 32,
             fields: &[Field {
                 name: "icsec",
@@ -20920,7 +17871,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Seccfgr3",
             extends: None,
-            description: Some("RCC system secure configuration register3."),
+            description: Some("RCC system secure configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20929,7 +17880,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Modsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "syssec",
@@ -20937,7 +17888,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Syssec"),
+                    enumm: None,
                 },
                 Field {
                     name: "bussec",
@@ -20945,7 +17896,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Bussec"),
+                    enumm: None,
                 },
                 Field {
                     name: "persec",
@@ -20953,7 +17904,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Persec"),
+                    enumm: None,
                 },
                 Field {
                     name: "intsec",
@@ -20961,7 +17912,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Intsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "rstsec",
@@ -20969,7 +17920,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Rstsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "dftsec",
@@ -20977,14 +17928,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Dftsec"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
             name: "Seccfgr4",
             extends: None,
-            description: Some("RCC bus secure configuration register4."),
+            description: Some("RCC bus secure configuration register 4."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -20993,7 +17944,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclknsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "aclkncsec",
@@ -21001,7 +17952,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Aclkncsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahbmsec",
@@ -21009,7 +17960,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbmsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb1sec",
@@ -21017,7 +17968,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb2sec",
@@ -21025,7 +17976,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb3sec",
@@ -21033,7 +17984,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb4sec",
@@ -21041,7 +17992,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "ahb5sec",
@@ -21049,7 +18000,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ahbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb1sec",
@@ -21057,7 +18008,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb2sec",
@@ -21065,7 +18016,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb3sec",
@@ -21073,7 +18024,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb4sec",
@@ -21081,7 +18032,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "apb5sec",
@@ -21089,90 +18040,12 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Apbsec"),
+                    enumm: None,
                 },
                 Field {
                     name: "nocsec",
                     description: Some("Defines the secure protection of the NOC bus configuration bits."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Nocsec"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Seccfgsr3",
-            extends: None,
-            description: Some("RCC system secure configuration register3."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "modsecs",
-                    description: Some(
-                        "Defines the secure protection of the MOD configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "syssecs",
-                    description: Some(
-                        "Defines the secure protection of the SYS configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "bussecs",
-                    description: Some(
-                        "Defines the secure protection of the BUS configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "persecs",
-                    description: Some(
-                        "Defines the secure protection of the PER configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "intsecs",
-                    description: Some(
-                        "Defines the secure protection of the INT configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rstsecs",
-                    description: Some(
-                        "Defines the secure protection of the RST configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dftsecs",
-                    description: Some(
-                        "Defines the secure protection of the DFT configuration bits (enable, ready, divider).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -21227,7 +18100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllrdy",
-                    description: Some("PLL1 clock ready flag."),
+                    description: Some("PLLx clock ready flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
@@ -21238,37 +18111,21 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Stopccr",
             extends: None,
-            description: Some("RCC StopCCR configuration register."),
+            description: Some("RCC Stop mode control clear register."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lsistopenc",
-                    description: Some("LSI oscillator enable in Run/Sleep mode."),
+                    name: "msistopenc",
+                    description: Some("MSI oscillator enable in Stop mode clear."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "lsestopenc",
-                    description: Some("LSE oscillator enable in Run/Sleep mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "msistopenc",
-                    description: Some("MSI oscillator enable in Run/Sleep mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "hsistopenc",
-                    description: Some("HSI oscillator enable in Run/Sleep mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    description: Some("HSI oscillator enable in Stop mode clear."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -21282,25 +18139,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "lsistopen",
-                    description: Some("LSI oscillator enable in Stop mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "lsestopen",
-                    description: Some("LSE oscillator enable in Stop mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "msistopen",
                     description: Some("MSI oscillator enable in Stop mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -21308,7 +18149,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "hsistopen",
                     description: Some("HSI oscillator enable in Stop mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -21318,7 +18159,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Stopcsr",
             extends: None,
-            description: Some("RCC Stop configuration register."),
+            description: Some("RCC Stop mode control set register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -21342,181 +18183,1289 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "Aclknclock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("ACLKNC configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "ACLKNC configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclkncpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "ACLKNC configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("ACLKNC configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclkncpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "ACLKNC configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("ACLKNC configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclkncsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "ACLKNC configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("ACLKNC configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclknlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("ACLKN configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "ACLKN configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclknpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "ACLKN configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("ACLKN configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclknpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "ACLKN configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("ACLKN configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Aclknsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "ACLKN configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("ACLKN configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Adcpre",
             description: None,
             bit_size: 8,
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("ck_icn_p_adf1 is divided by 1."),
+                    description: Some("ck_ker_adc12 divided by 1"),
                     value: 0,
                 },
                 EnumVariant {
+                    name: "Div10",
+                    description: Some("ck_ker_adc12 divided by 10"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Div100",
+                    description: Some("ck_ker_adc12 divided by 100"),
+                    value: 99,
+                },
+                EnumVariant {
+                    name: "Div101",
+                    description: Some("ck_ker_adc12 divided by 101"),
+                    value: 100,
+                },
+                EnumVariant {
+                    name: "Div102",
+                    description: Some("ck_ker_adc12 divided by 102"),
+                    value: 101,
+                },
+                EnumVariant {
+                    name: "Div103",
+                    description: Some("ck_ker_adc12 divided by 103"),
+                    value: 102,
+                },
+                EnumVariant {
+                    name: "Div104",
+                    description: Some("ck_ker_adc12 divided by 104"),
+                    value: 103,
+                },
+                EnumVariant {
+                    name: "Div105",
+                    description: Some("ck_ker_adc12 divided by 105"),
+                    value: 104,
+                },
+                EnumVariant {
+                    name: "Div106",
+                    description: Some("ck_ker_adc12 divided by 106"),
+                    value: 105,
+                },
+                EnumVariant {
+                    name: "Div107",
+                    description: Some("ck_ker_adc12 divided by 107"),
+                    value: 106,
+                },
+                EnumVariant {
+                    name: "Div108",
+                    description: Some("ck_ker_adc12 divided by 108"),
+                    value: 107,
+                },
+                EnumVariant {
+                    name: "Div109",
+                    description: Some("ck_ker_adc12 divided by 109"),
+                    value: 108,
+                },
+                EnumVariant {
+                    name: "Div11",
+                    description: Some("ck_ker_adc12 divided by 11"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Div110",
+                    description: Some("ck_ker_adc12 divided by 110"),
+                    value: 109,
+                },
+                EnumVariant {
+                    name: "Div111",
+                    description: Some("ck_ker_adc12 divided by 111"),
+                    value: 110,
+                },
+                EnumVariant {
+                    name: "Div112",
+                    description: Some("ck_ker_adc12 divided by 112"),
+                    value: 111,
+                },
+                EnumVariant {
+                    name: "Div113",
+                    description: Some("ck_ker_adc12 divided by 113"),
+                    value: 112,
+                },
+                EnumVariant {
+                    name: "Div114",
+                    description: Some("ck_ker_adc12 divided by 114"),
+                    value: 113,
+                },
+                EnumVariant {
+                    name: "Div115",
+                    description: Some("ck_ker_adc12 divided by 115"),
+                    value: 114,
+                },
+                EnumVariant {
+                    name: "Div116",
+                    description: Some("ck_ker_adc12 divided by 116"),
+                    value: 115,
+                },
+                EnumVariant {
+                    name: "Div117",
+                    description: Some("ck_ker_adc12 divided by 117"),
+                    value: 116,
+                },
+                EnumVariant {
+                    name: "Div118",
+                    description: Some("ck_ker_adc12 divided by 118"),
+                    value: 117,
+                },
+                EnumVariant {
+                    name: "Div119",
+                    description: Some("ck_ker_adc12 divided by 119"),
+                    value: 118,
+                },
+                EnumVariant {
+                    name: "Div12",
+                    description: Some("ck_ker_adc12 divided by 12"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Div120",
+                    description: Some("ck_ker_adc12 divided by 120"),
+                    value: 119,
+                },
+                EnumVariant {
+                    name: "Div121",
+                    description: Some("ck_ker_adc12 divided by 121"),
+                    value: 120,
+                },
+                EnumVariant {
+                    name: "Div122",
+                    description: Some("ck_ker_adc12 divided by 122"),
+                    value: 121,
+                },
+                EnumVariant {
+                    name: "Div123",
+                    description: Some("ck_ker_adc12 divided by 123"),
+                    value: 122,
+                },
+                EnumVariant {
+                    name: "Div124",
+                    description: Some("ck_ker_adc12 divided by 124"),
+                    value: 123,
+                },
+                EnumVariant {
+                    name: "Div125",
+                    description: Some("ck_ker_adc12 divided by 125"),
+                    value: 124,
+                },
+                EnumVariant {
+                    name: "Div126",
+                    description: Some("ck_ker_adc12 divided by 126"),
+                    value: 125,
+                },
+                EnumVariant {
+                    name: "Div127",
+                    description: Some("ck_ker_adc12 divided by 127"),
+                    value: 126,
+                },
+                EnumVariant {
+                    name: "Div128",
+                    description: Some("ck_ker_adc12 divided by 128"),
+                    value: 127,
+                },
+                EnumVariant {
+                    name: "Div129",
+                    description: Some("ck_ker_adc12 divided by 129"),
+                    value: 128,
+                },
+                EnumVariant {
+                    name: "Div13",
+                    description: Some("ck_ker_adc12 divided by 13"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Div130",
+                    description: Some("ck_ker_adc12 divided by 130"),
+                    value: 129,
+                },
+                EnumVariant {
+                    name: "Div131",
+                    description: Some("ck_ker_adc12 divided by 131"),
+                    value: 130,
+                },
+                EnumVariant {
+                    name: "Div132",
+                    description: Some("ck_ker_adc12 divided by 132"),
+                    value: 131,
+                },
+                EnumVariant {
+                    name: "Div133",
+                    description: Some("ck_ker_adc12 divided by 133"),
+                    value: 132,
+                },
+                EnumVariant {
+                    name: "Div134",
+                    description: Some("ck_ker_adc12 divided by 134"),
+                    value: 133,
+                },
+                EnumVariant {
+                    name: "Div135",
+                    description: Some("ck_ker_adc12 divided by 135"),
+                    value: 134,
+                },
+                EnumVariant {
+                    name: "Div136",
+                    description: Some("ck_ker_adc12 divided by 136"),
+                    value: 135,
+                },
+                EnumVariant {
+                    name: "Div137",
+                    description: Some("ck_ker_adc12 divided by 137"),
+                    value: 136,
+                },
+                EnumVariant {
+                    name: "Div138",
+                    description: Some("ck_ker_adc12 divided by 138"),
+                    value: 137,
+                },
+                EnumVariant {
+                    name: "Div139",
+                    description: Some("ck_ker_adc12 divided by 139"),
+                    value: 138,
+                },
+                EnumVariant {
+                    name: "Div14",
+                    description: Some("ck_ker_adc12 divided by 14"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Div140",
+                    description: Some("ck_ker_adc12 divided by 140"),
+                    value: 139,
+                },
+                EnumVariant {
+                    name: "Div141",
+                    description: Some("ck_ker_adc12 divided by 141"),
+                    value: 140,
+                },
+                EnumVariant {
+                    name: "Div142",
+                    description: Some("ck_ker_adc12 divided by 142"),
+                    value: 141,
+                },
+                EnumVariant {
+                    name: "Div143",
+                    description: Some("ck_ker_adc12 divided by 143"),
+                    value: 142,
+                },
+                EnumVariant {
+                    name: "Div144",
+                    description: Some("ck_ker_adc12 divided by 144"),
+                    value: 143,
+                },
+                EnumVariant {
+                    name: "Div145",
+                    description: Some("ck_ker_adc12 divided by 145"),
+                    value: 144,
+                },
+                EnumVariant {
+                    name: "Div146",
+                    description: Some("ck_ker_adc12 divided by 146"),
+                    value: 145,
+                },
+                EnumVariant {
+                    name: "Div147",
+                    description: Some("ck_ker_adc12 divided by 147"),
+                    value: 146,
+                },
+                EnumVariant {
+                    name: "Div148",
+                    description: Some("ck_ker_adc12 divided by 148"),
+                    value: 147,
+                },
+                EnumVariant {
+                    name: "Div149",
+                    description: Some("ck_ker_adc12 divided by 149"),
+                    value: 148,
+                },
+                EnumVariant {
+                    name: "Div15",
+                    description: Some("ck_ker_adc12 divided by 15"),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Div150",
+                    description: Some("ck_ker_adc12 divided by 150"),
+                    value: 149,
+                },
+                EnumVariant {
+                    name: "Div151",
+                    description: Some("ck_ker_adc12 divided by 151"),
+                    value: 150,
+                },
+                EnumVariant {
+                    name: "Div152",
+                    description: Some("ck_ker_adc12 divided by 152"),
+                    value: 151,
+                },
+                EnumVariant {
+                    name: "Div153",
+                    description: Some("ck_ker_adc12 divided by 153"),
+                    value: 152,
+                },
+                EnumVariant {
+                    name: "Div154",
+                    description: Some("ck_ker_adc12 divided by 154"),
+                    value: 153,
+                },
+                EnumVariant {
+                    name: "Div155",
+                    description: Some("ck_ker_adc12 divided by 155"),
+                    value: 154,
+                },
+                EnumVariant {
+                    name: "Div156",
+                    description: Some("ck_ker_adc12 divided by 156"),
+                    value: 155,
+                },
+                EnumVariant {
+                    name: "Div157",
+                    description: Some("ck_ker_adc12 divided by 157"),
+                    value: 156,
+                },
+                EnumVariant {
+                    name: "Div158",
+                    description: Some("ck_ker_adc12 divided by 158"),
+                    value: 157,
+                },
+                EnumVariant {
+                    name: "Div159",
+                    description: Some("ck_ker_adc12 divided by 159"),
+                    value: 158,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("ck_ker_adc12 divided by 16"),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Div160",
+                    description: Some("ck_ker_adc12 divided by 160"),
+                    value: 159,
+                },
+                EnumVariant {
+                    name: "Div161",
+                    description: Some("ck_ker_adc12 divided by 161"),
+                    value: 160,
+                },
+                EnumVariant {
+                    name: "Div162",
+                    description: Some("ck_ker_adc12 divided by 162"),
+                    value: 161,
+                },
+                EnumVariant {
+                    name: "Div163",
+                    description: Some("ck_ker_adc12 divided by 163"),
+                    value: 162,
+                },
+                EnumVariant {
+                    name: "Div164",
+                    description: Some("ck_ker_adc12 divided by 164"),
+                    value: 163,
+                },
+                EnumVariant {
+                    name: "Div165",
+                    description: Some("ck_ker_adc12 divided by 165"),
+                    value: 164,
+                },
+                EnumVariant {
+                    name: "Div166",
+                    description: Some("ck_ker_adc12 divided by 166"),
+                    value: 165,
+                },
+                EnumVariant {
+                    name: "Div167",
+                    description: Some("ck_ker_adc12 divided by 167"),
+                    value: 166,
+                },
+                EnumVariant {
+                    name: "Div168",
+                    description: Some("ck_ker_adc12 divided by 168"),
+                    value: 167,
+                },
+                EnumVariant {
+                    name: "Div169",
+                    description: Some("ck_ker_adc12 divided by 169"),
+                    value: 168,
+                },
+                EnumVariant {
+                    name: "Div17",
+                    description: Some("ck_ker_adc12 divided by 17"),
+                    value: 16,
+                },
+                EnumVariant {
+                    name: "Div170",
+                    description: Some("ck_ker_adc12 divided by 170"),
+                    value: 169,
+                },
+                EnumVariant {
+                    name: "Div171",
+                    description: Some("ck_ker_adc12 divided by 171"),
+                    value: 170,
+                },
+                EnumVariant {
+                    name: "Div172",
+                    description: Some("ck_ker_adc12 divided by 172"),
+                    value: 171,
+                },
+                EnumVariant {
+                    name: "Div173",
+                    description: Some("ck_ker_adc12 divided by 173"),
+                    value: 172,
+                },
+                EnumVariant {
+                    name: "Div174",
+                    description: Some("ck_ker_adc12 divided by 174"),
+                    value: 173,
+                },
+                EnumVariant {
+                    name: "Div175",
+                    description: Some("ck_ker_adc12 divided by 175"),
+                    value: 174,
+                },
+                EnumVariant {
+                    name: "Div176",
+                    description: Some("ck_ker_adc12 divided by 176"),
+                    value: 175,
+                },
+                EnumVariant {
+                    name: "Div177",
+                    description: Some("ck_ker_adc12 divided by 177"),
+                    value: 176,
+                },
+                EnumVariant {
+                    name: "Div178",
+                    description: Some("ck_ker_adc12 divided by 178"),
+                    value: 177,
+                },
+                EnumVariant {
+                    name: "Div179",
+                    description: Some("ck_ker_adc12 divided by 179"),
+                    value: 178,
+                },
+                EnumVariant {
+                    name: "Div18",
+                    description: Some("ck_ker_adc12 divided by 18"),
+                    value: 17,
+                },
+                EnumVariant {
+                    name: "Div180",
+                    description: Some("ck_ker_adc12 divided by 180"),
+                    value: 179,
+                },
+                EnumVariant {
+                    name: "Div181",
+                    description: Some("ck_ker_adc12 divided by 181"),
+                    value: 180,
+                },
+                EnumVariant {
+                    name: "Div182",
+                    description: Some("ck_ker_adc12 divided by 182"),
+                    value: 181,
+                },
+                EnumVariant {
+                    name: "Div183",
+                    description: Some("ck_ker_adc12 divided by 183"),
+                    value: 182,
+                },
+                EnumVariant {
+                    name: "Div184",
+                    description: Some("ck_ker_adc12 divided by 184"),
+                    value: 183,
+                },
+                EnumVariant {
+                    name: "Div185",
+                    description: Some("ck_ker_adc12 divided by 185"),
+                    value: 184,
+                },
+                EnumVariant {
+                    name: "Div186",
+                    description: Some("ck_ker_adc12 divided by 186"),
+                    value: 185,
+                },
+                EnumVariant {
+                    name: "Div187",
+                    description: Some("ck_ker_adc12 divided by 187"),
+                    value: 186,
+                },
+                EnumVariant {
+                    name: "Div188",
+                    description: Some("ck_ker_adc12 divided by 188"),
+                    value: 187,
+                },
+                EnumVariant {
+                    name: "Div189",
+                    description: Some("ck_ker_adc12 divided by 189"),
+                    value: 188,
+                },
+                EnumVariant {
+                    name: "Div19",
+                    description: Some("ck_ker_adc12 divided by 19"),
+                    value: 18,
+                },
+                EnumVariant {
+                    name: "Div190",
+                    description: Some("ck_ker_adc12 divided by 190"),
+                    value: 189,
+                },
+                EnumVariant {
+                    name: "Div191",
+                    description: Some("ck_ker_adc12 divided by 191"),
+                    value: 190,
+                },
+                EnumVariant {
+                    name: "Div192",
+                    description: Some("ck_ker_adc12 divided by 192"),
+                    value: 191,
+                },
+                EnumVariant {
+                    name: "Div193",
+                    description: Some("ck_ker_adc12 divided by 193"),
+                    value: 192,
+                },
+                EnumVariant {
+                    name: "Div194",
+                    description: Some("ck_ker_adc12 divided by 194"),
+                    value: 193,
+                },
+                EnumVariant {
+                    name: "Div195",
+                    description: Some("ck_ker_adc12 divided by 195"),
+                    value: 194,
+                },
+                EnumVariant {
+                    name: "Div196",
+                    description: Some("ck_ker_adc12 divided by 196"),
+                    value: 195,
+                },
+                EnumVariant {
+                    name: "Div197",
+                    description: Some("ck_ker_adc12 divided by 197"),
+                    value: 196,
+                },
+                EnumVariant {
+                    name: "Div198",
+                    description: Some("ck_ker_adc12 divided by 198"),
+                    value: 197,
+                },
+                EnumVariant {
+                    name: "Div199",
+                    description: Some("ck_ker_adc12 divided by 199"),
+                    value: 198,
+                },
+                EnumVariant {
                     name: "Div2",
-                    description: Some("ck_icn_p_adf1 is divided by 2."),
+                    description: Some("ck_ker_adc12 divided by 2"),
                     value: 1,
                 },
                 EnumVariant {
+                    name: "Div20",
+                    description: Some("ck_ker_adc12 divided by 20"),
+                    value: 19,
+                },
+                EnumVariant {
+                    name: "Div200",
+                    description: Some("ck_ker_adc12 divided by 200"),
+                    value: 199,
+                },
+                EnumVariant {
+                    name: "Div201",
+                    description: Some("ck_ker_adc12 divided by 201"),
+                    value: 200,
+                },
+                EnumVariant {
+                    name: "Div202",
+                    description: Some("ck_ker_adc12 divided by 202"),
+                    value: 201,
+                },
+                EnumVariant {
+                    name: "Div203",
+                    description: Some("ck_ker_adc12 divided by 203"),
+                    value: 202,
+                },
+                EnumVariant {
+                    name: "Div204",
+                    description: Some("ck_ker_adc12 divided by 204"),
+                    value: 203,
+                },
+                EnumVariant {
+                    name: "Div205",
+                    description: Some("ck_ker_adc12 divided by 205"),
+                    value: 204,
+                },
+                EnumVariant {
+                    name: "Div206",
+                    description: Some("ck_ker_adc12 divided by 206"),
+                    value: 205,
+                },
+                EnumVariant {
+                    name: "Div207",
+                    description: Some("ck_ker_adc12 divided by 207"),
+                    value: 206,
+                },
+                EnumVariant {
+                    name: "Div208",
+                    description: Some("ck_ker_adc12 divided by 208"),
+                    value: 207,
+                },
+                EnumVariant {
+                    name: "Div209",
+                    description: Some("ck_ker_adc12 divided by 209"),
+                    value: 208,
+                },
+                EnumVariant {
+                    name: "Div21",
+                    description: Some("ck_ker_adc12 divided by 21"),
+                    value: 20,
+                },
+                EnumVariant {
+                    name: "Div210",
+                    description: Some("ck_ker_adc12 divided by 210"),
+                    value: 209,
+                },
+                EnumVariant {
+                    name: "Div211",
+                    description: Some("ck_ker_adc12 divided by 211"),
+                    value: 210,
+                },
+                EnumVariant {
+                    name: "Div212",
+                    description: Some("ck_ker_adc12 divided by 212"),
+                    value: 211,
+                },
+                EnumVariant {
+                    name: "Div213",
+                    description: Some("ck_ker_adc12 divided by 213"),
+                    value: 212,
+                },
+                EnumVariant {
+                    name: "Div214",
+                    description: Some("ck_ker_adc12 divided by 214"),
+                    value: 213,
+                },
+                EnumVariant {
+                    name: "Div215",
+                    description: Some("ck_ker_adc12 divided by 215"),
+                    value: 214,
+                },
+                EnumVariant {
+                    name: "Div216",
+                    description: Some("ck_ker_adc12 divided by 216"),
+                    value: 215,
+                },
+                EnumVariant {
+                    name: "Div217",
+                    description: Some("ck_ker_adc12 divided by 217"),
+                    value: 216,
+                },
+                EnumVariant {
+                    name: "Div218",
+                    description: Some("ck_ker_adc12 divided by 218"),
+                    value: 217,
+                },
+                EnumVariant {
+                    name: "Div219",
+                    description: Some("ck_ker_adc12 divided by 219"),
+                    value: 218,
+                },
+                EnumVariant {
+                    name: "Div22",
+                    description: Some("ck_ker_adc12 divided by 22"),
+                    value: 21,
+                },
+                EnumVariant {
+                    name: "Div220",
+                    description: Some("ck_ker_adc12 divided by 220"),
+                    value: 219,
+                },
+                EnumVariant {
+                    name: "Div221",
+                    description: Some("ck_ker_adc12 divided by 221"),
+                    value: 220,
+                },
+                EnumVariant {
+                    name: "Div222",
+                    description: Some("ck_ker_adc12 divided by 222"),
+                    value: 221,
+                },
+                EnumVariant {
+                    name: "Div223",
+                    description: Some("ck_ker_adc12 divided by 223"),
+                    value: 222,
+                },
+                EnumVariant {
+                    name: "Div224",
+                    description: Some("ck_ker_adc12 divided by 224"),
+                    value: 223,
+                },
+                EnumVariant {
+                    name: "Div225",
+                    description: Some("ck_ker_adc12 divided by 225"),
+                    value: 224,
+                },
+                EnumVariant {
+                    name: "Div226",
+                    description: Some("ck_ker_adc12 divided by 226"),
+                    value: 225,
+                },
+                EnumVariant {
+                    name: "Div227",
+                    description: Some("ck_ker_adc12 divided by 227"),
+                    value: 226,
+                },
+                EnumVariant {
+                    name: "Div228",
+                    description: Some("ck_ker_adc12 divided by 228"),
+                    value: 227,
+                },
+                EnumVariant {
+                    name: "Div229",
+                    description: Some("ck_ker_adc12 divided by 229"),
+                    value: 228,
+                },
+                EnumVariant {
+                    name: "Div23",
+                    description: Some("ck_ker_adc12 divided by 23"),
+                    value: 22,
+                },
+                EnumVariant {
+                    name: "Div230",
+                    description: Some("ck_ker_adc12 divided by 230"),
+                    value: 229,
+                },
+                EnumVariant {
+                    name: "Div231",
+                    description: Some("ck_ker_adc12 divided by 231"),
+                    value: 230,
+                },
+                EnumVariant {
+                    name: "Div232",
+                    description: Some("ck_ker_adc12 divided by 232"),
+                    value: 231,
+                },
+                EnumVariant {
+                    name: "Div233",
+                    description: Some("ck_ker_adc12 divided by 233"),
+                    value: 232,
+                },
+                EnumVariant {
+                    name: "Div234",
+                    description: Some("ck_ker_adc12 divided by 234"),
+                    value: 233,
+                },
+                EnumVariant {
+                    name: "Div235",
+                    description: Some("ck_ker_adc12 divided by 235"),
+                    value: 234,
+                },
+                EnumVariant {
+                    name: "Div236",
+                    description: Some("ck_ker_adc12 divided by 236"),
+                    value: 235,
+                },
+                EnumVariant {
+                    name: "Div237",
+                    description: Some("ck_ker_adc12 divided by 237"),
+                    value: 236,
+                },
+                EnumVariant {
+                    name: "Div238",
+                    description: Some("ck_ker_adc12 divided by 238"),
+                    value: 237,
+                },
+                EnumVariant {
+                    name: "Div239",
+                    description: Some("ck_ker_adc12 divided by 239"),
+                    value: 238,
+                },
+                EnumVariant {
+                    name: "Div24",
+                    description: Some("ck_ker_adc12 divided by 24"),
+                    value: 23,
+                },
+                EnumVariant {
+                    name: "Div240",
+                    description: Some("ck_ker_adc12 divided by 240"),
+                    value: 239,
+                },
+                EnumVariant {
+                    name: "Div241",
+                    description: Some("ck_ker_adc12 divided by 241"),
+                    value: 240,
+                },
+                EnumVariant {
+                    name: "Div242",
+                    description: Some("ck_ker_adc12 divided by 242"),
+                    value: 241,
+                },
+                EnumVariant {
+                    name: "Div243",
+                    description: Some("ck_ker_adc12 divided by 243"),
+                    value: 242,
+                },
+                EnumVariant {
+                    name: "Div244",
+                    description: Some("ck_ker_adc12 divided by 244"),
+                    value: 243,
+                },
+                EnumVariant {
+                    name: "Div245",
+                    description: Some("ck_ker_adc12 divided by 245"),
+                    value: 244,
+                },
+                EnumVariant {
+                    name: "Div246",
+                    description: Some("ck_ker_adc12 divided by 246"),
+                    value: 245,
+                },
+                EnumVariant {
+                    name: "Div247",
+                    description: Some("ck_ker_adc12 divided by 247"),
+                    value: 246,
+                },
+                EnumVariant {
+                    name: "Div248",
+                    description: Some("ck_ker_adc12 divided by 248"),
+                    value: 247,
+                },
+                EnumVariant {
+                    name: "Div249",
+                    description: Some("ck_ker_adc12 divided by 249"),
+                    value: 248,
+                },
+                EnumVariant {
+                    name: "Div25",
+                    description: Some("ck_ker_adc12 divided by 25"),
+                    value: 24,
+                },
+                EnumVariant {
+                    name: "Div250",
+                    description: Some("ck_ker_adc12 divided by 250"),
+                    value: 249,
+                },
+                EnumVariant {
+                    name: "Div251",
+                    description: Some("ck_ker_adc12 divided by 251"),
+                    value: 250,
+                },
+                EnumVariant {
+                    name: "Div252",
+                    description: Some("ck_ker_adc12 divided by 252"),
+                    value: 251,
+                },
+                EnumVariant {
+                    name: "Div253",
+                    description: Some("ck_ker_adc12 divided by 253"),
+                    value: 252,
+                },
+                EnumVariant {
+                    name: "Div254",
+                    description: Some("ck_ker_adc12 divided by 254"),
+                    value: 253,
+                },
+                EnumVariant {
+                    name: "Div255",
+                    description: Some("ck_ker_adc12 divided by 255"),
+                    value: 254,
+                },
+                EnumVariant {
+                    name: "Div256",
+                    description: Some("ck_ker_adc12 divided by 256"),
+                    value: 255,
+                },
+                EnumVariant {
+                    name: "Div26",
+                    description: Some("ck_ker_adc12 divided by 26"),
+                    value: 25,
+                },
+                EnumVariant {
+                    name: "Div27",
+                    description: Some("ck_ker_adc12 divided by 27"),
+                    value: 26,
+                },
+                EnumVariant {
+                    name: "Div28",
+                    description: Some("ck_ker_adc12 divided by 28"),
+                    value: 27,
+                },
+                EnumVariant {
+                    name: "Div29",
+                    description: Some("ck_ker_adc12 divided by 29"),
+                    value: 28,
+                },
+                EnumVariant {
                     name: "Div3",
-                    description: Some("ck_icn_p_adf1 is divided by 3."),
+                    description: Some("ck_ker_adc12 divided by 3"),
                     value: 2,
                 },
                 EnumVariant {
+                    name: "Div30",
+                    description: Some("ck_ker_adc12 divided by 30"),
+                    value: 29,
+                },
+                EnumVariant {
+                    name: "Div31",
+                    description: Some("ck_ker_adc12 divided by 31"),
+                    value: 30,
+                },
+                EnumVariant {
+                    name: "Div32",
+                    description: Some("ck_ker_adc12 divided by 32"),
+                    value: 31,
+                },
+                EnumVariant {
+                    name: "Div33",
+                    description: Some("ck_ker_adc12 divided by 33"),
+                    value: 32,
+                },
+                EnumVariant {
+                    name: "Div34",
+                    description: Some("ck_ker_adc12 divided by 34"),
+                    value: 33,
+                },
+                EnumVariant {
+                    name: "Div35",
+                    description: Some("ck_ker_adc12 divided by 35"),
+                    value: 34,
+                },
+                EnumVariant {
+                    name: "Div36",
+                    description: Some("ck_ker_adc12 divided by 36"),
+                    value: 35,
+                },
+                EnumVariant {
+                    name: "Div37",
+                    description: Some("ck_ker_adc12 divided by 37"),
+                    value: 36,
+                },
+                EnumVariant {
+                    name: "Div38",
+                    description: Some("ck_ker_adc12 divided by 38"),
+                    value: 37,
+                },
+                EnumVariant {
+                    name: "Div39",
+                    description: Some("ck_ker_adc12 divided by 39"),
+                    value: 38,
+                },
+                EnumVariant {
                     name: "Div4",
-                    description: Some("ck_icn_p_adf1 is divided by 4."),
+                    description: Some("ck_ker_adc12 divided by 4"),
                     value: 3,
+                },
+                EnumVariant {
+                    name: "Div40",
+                    description: Some("ck_ker_adc12 divided by 40"),
+                    value: 39,
+                },
+                EnumVariant {
+                    name: "Div41",
+                    description: Some("ck_ker_adc12 divided by 41"),
+                    value: 40,
+                },
+                EnumVariant {
+                    name: "Div42",
+                    description: Some("ck_ker_adc12 divided by 42"),
+                    value: 41,
+                },
+                EnumVariant {
+                    name: "Div43",
+                    description: Some("ck_ker_adc12 divided by 43"),
+                    value: 42,
+                },
+                EnumVariant {
+                    name: "Div44",
+                    description: Some("ck_ker_adc12 divided by 44"),
+                    value: 43,
+                },
+                EnumVariant {
+                    name: "Div45",
+                    description: Some("ck_ker_adc12 divided by 45"),
+                    value: 44,
+                },
+                EnumVariant {
+                    name: "Div46",
+                    description: Some("ck_ker_adc12 divided by 46"),
+                    value: 45,
+                },
+                EnumVariant {
+                    name: "Div47",
+                    description: Some("ck_ker_adc12 divided by 47"),
+                    value: 46,
+                },
+                EnumVariant {
+                    name: "Div48",
+                    description: Some("ck_ker_adc12 divided by 48"),
+                    value: 47,
+                },
+                EnumVariant {
+                    name: "Div49",
+                    description: Some("ck_ker_adc12 divided by 49"),
+                    value: 48,
+                },
+                EnumVariant {
+                    name: "Div5",
+                    description: Some("ck_ker_adc12 divided by 5"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div50",
+                    description: Some("ck_ker_adc12 divided by 50"),
+                    value: 49,
+                },
+                EnumVariant {
+                    name: "Div51",
+                    description: Some("ck_ker_adc12 divided by 51"),
+                    value: 50,
+                },
+                EnumVariant {
+                    name: "Div52",
+                    description: Some("ck_ker_adc12 divided by 52"),
+                    value: 51,
+                },
+                EnumVariant {
+                    name: "Div53",
+                    description: Some("ck_ker_adc12 divided by 53"),
+                    value: 52,
+                },
+                EnumVariant {
+                    name: "Div54",
+                    description: Some("ck_ker_adc12 divided by 54"),
+                    value: 53,
+                },
+                EnumVariant {
+                    name: "Div55",
+                    description: Some("ck_ker_adc12 divided by 55"),
+                    value: 54,
+                },
+                EnumVariant {
+                    name: "Div56",
+                    description: Some("ck_ker_adc12 divided by 56"),
+                    value: 55,
+                },
+                EnumVariant {
+                    name: "Div57",
+                    description: Some("ck_ker_adc12 divided by 57"),
+                    value: 56,
+                },
+                EnumVariant {
+                    name: "Div58",
+                    description: Some("ck_ker_adc12 divided by 58"),
+                    value: 57,
+                },
+                EnumVariant {
+                    name: "Div59",
+                    description: Some("ck_ker_adc12 divided by 59"),
+                    value: 58,
+                },
+                EnumVariant {
+                    name: "Div6",
+                    description: Some("ck_ker_adc12 divided by 6"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div60",
+                    description: Some("ck_ker_adc12 divided by 60"),
+                    value: 59,
+                },
+                EnumVariant {
+                    name: "Div61",
+                    description: Some("ck_ker_adc12 divided by 61"),
+                    value: 60,
+                },
+                EnumVariant {
+                    name: "Div62",
+                    description: Some("ck_ker_adc12 divided by 62"),
+                    value: 61,
+                },
+                EnumVariant {
+                    name: "Div63",
+                    description: Some("ck_ker_adc12 divided by 63"),
+                    value: 62,
+                },
+                EnumVariant {
+                    name: "Div64",
+                    description: Some("ck_ker_adc12 divided by 64"),
+                    value: 63,
+                },
+                EnumVariant {
+                    name: "Div65",
+                    description: Some("ck_ker_adc12 divided by 65"),
+                    value: 64,
+                },
+                EnumVariant {
+                    name: "Div66",
+                    description: Some("ck_ker_adc12 divided by 66"),
+                    value: 65,
+                },
+                EnumVariant {
+                    name: "Div67",
+                    description: Some("ck_ker_adc12 divided by 67"),
+                    value: 66,
+                },
+                EnumVariant {
+                    name: "Div68",
+                    description: Some("ck_ker_adc12 divided by 68"),
+                    value: 67,
+                },
+                EnumVariant {
+                    name: "Div69",
+                    description: Some("ck_ker_adc12 divided by 69"),
+                    value: 68,
+                },
+                EnumVariant {
+                    name: "Div7",
+                    description: Some("ck_ker_adc12 divided by 7"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div70",
+                    description: Some("ck_ker_adc12 divided by 70"),
+                    value: 69,
+                },
+                EnumVariant {
+                    name: "Div71",
+                    description: Some("ck_ker_adc12 divided by 71"),
+                    value: 70,
+                },
+                EnumVariant {
+                    name: "Div72",
+                    description: Some("ck_ker_adc12 divided by 72"),
+                    value: 71,
+                },
+                EnumVariant {
+                    name: "Div73",
+                    description: Some("ck_ker_adc12 divided by 73"),
+                    value: 72,
+                },
+                EnumVariant {
+                    name: "Div74",
+                    description: Some("ck_ker_adc12 divided by 74"),
+                    value: 73,
+                },
+                EnumVariant {
+                    name: "Div75",
+                    description: Some("ck_ker_adc12 divided by 75"),
+                    value: 74,
+                },
+                EnumVariant {
+                    name: "Div76",
+                    description: Some("ck_ker_adc12 divided by 76"),
+                    value: 75,
+                },
+                EnumVariant {
+                    name: "Div77",
+                    description: Some("ck_ker_adc12 divided by 77"),
+                    value: 76,
+                },
+                EnumVariant {
+                    name: "Div78",
+                    description: Some("ck_ker_adc12 divided by 78"),
+                    value: 77,
+                },
+                EnumVariant {
+                    name: "Div79",
+                    description: Some("ck_ker_adc12 divided by 79"),
+                    value: 78,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("ck_ker_adc12 divided by 8"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div80",
+                    description: Some("ck_ker_adc12 divided by 80"),
+                    value: 79,
+                },
+                EnumVariant {
+                    name: "Div81",
+                    description: Some("ck_ker_adc12 divided by 81"),
+                    value: 80,
+                },
+                EnumVariant {
+                    name: "Div82",
+                    description: Some("ck_ker_adc12 divided by 82"),
+                    value: 81,
+                },
+                EnumVariant {
+                    name: "Div83",
+                    description: Some("ck_ker_adc12 divided by 83"),
+                    value: 82,
+                },
+                EnumVariant {
+                    name: "Div84",
+                    description: Some("ck_ker_adc12 divided by 84"),
+                    value: 83,
+                },
+                EnumVariant {
+                    name: "Div85",
+                    description: Some("ck_ker_adc12 divided by 85"),
+                    value: 84,
+                },
+                EnumVariant {
+                    name: "Div86",
+                    description: Some("ck_ker_adc12 divided by 86"),
+                    value: 85,
+                },
+                EnumVariant {
+                    name: "Div87",
+                    description: Some("ck_ker_adc12 divided by 87"),
+                    value: 86,
+                },
+                EnumVariant {
+                    name: "Div88",
+                    description: Some("ck_ker_adc12 divided by 88"),
+                    value: 87,
+                },
+                EnumVariant {
+                    name: "Div89",
+                    description: Some("ck_ker_adc12 divided by 89"),
+                    value: 88,
+                },
+                EnumVariant {
+                    name: "Div9",
+                    description: Some("ck_ker_adc12 divided by 9"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Div90",
+                    description: Some("ck_ker_adc12 divided by 90"),
+                    value: 89,
+                },
+                EnumVariant {
+                    name: "Div91",
+                    description: Some("ck_ker_adc12 divided by 91"),
+                    value: 90,
+                },
+                EnumVariant {
+                    name: "Div92",
+                    description: Some("ck_ker_adc12 divided by 92"),
+                    value: 91,
+                },
+                EnumVariant {
+                    name: "Div93",
+                    description: Some("ck_ker_adc12 divided by 93"),
+                    value: 92,
+                },
+                EnumVariant {
+                    name: "Div94",
+                    description: Some("ck_ker_adc12 divided by 94"),
+                    value: 93,
+                },
+                EnumVariant {
+                    name: "Div95",
+                    description: Some("ck_ker_adc12 divided by 95"),
+                    value: 94,
+                },
+                EnumVariant {
+                    name: "Div96",
+                    description: Some("ck_ker_adc12 divided by 96"),
+                    value: 95,
+                },
+                EnumVariant {
+                    name: "Div97",
+                    description: Some("ck_ker_adc12 divided by 97"),
+                    value: 96,
+                },
+                EnumVariant {
+                    name: "Div98",
+                    description: Some("ck_ker_adc12 divided by 98"),
+                    value: 97,
+                },
+                EnumVariant {
+                    name: "Div99",
+                    description: Some("ck_ker_adc12 divided by 99"),
+                    value: 98,
                 },
             ],
         },
@@ -21615,367 +19564,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Ahblock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("AHB1 configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "AHB1 configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbmlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("AHBM configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "AHBM configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbmpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "AHBM configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("AHBM configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbmpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "AHBM configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("AHBM configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbmsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "AHBM configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("AHBM configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "AHB1 configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("AHB1 configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "AHB1 configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("AHB1 configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "AHB1 configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("AHB1 configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ahbsrampub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "AHBSRAM1 configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("AHBSRAM1 configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Apblock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("APB1 configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "APB1 configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Apbpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "APB1 configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("APB1 configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Apbpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "APB1 configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("APB1 configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Apbsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "APB1 configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("APB1 configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Axisrampub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "AXISRAM1 configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("AXISRAM1 configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Bkpsrampub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "BKPSRAM configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("BKPSRAM configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Buslock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("BUS configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "BUS configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Buspub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "BUS configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("BUS configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Buspv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "BUS configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("BUS configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Bussec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "BUS configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("BUS configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Cpusw",
             description: None,
             bit_size: 2,
@@ -22030,82 +19618,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Dftlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("DFT configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "DFT configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Dftpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "DFT configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("DFT configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Dftpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "DFT configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("DFT configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Dftsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "DFT configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("DFT configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Dftsel",
             description: None,
             bit_size: 1,
@@ -22128,25 +19640,84 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "Bypass",
-                    description: Some(
-                        "sysrstn low pulse duration is guaranteed by the pulse stretcher of the PAD. The RPCTL is bypassed (default after reset).",
-                    ),
+                    name: "Ms1",
+                    description: Some("1 ms"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Ms10",
+                    description: Some("10 ms"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Ms100",
+                    description: Some("100 ms"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Ms2",
+                    description: Some("2 ms"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Ms20",
+                    description: Some("20 ms"),
+                    value: 8,
+                },
+                EnumVariant {
+                    name: "Ms200",
+                    description: Some("200 ms"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Ms5",
+                    description: Some("5 ms (default after reset)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Ms50",
+                    description: Some("50 ms"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Ms500",
+                    description: Some("500 ms"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "NoDelay",
+                    description: Some("No extra delay added by the BOOTROM"),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "_1ms",
-                    description: Some(
-                        "The guaranteed sysrstn low pulse duration is about 1 ms (1 x 32 lsi_ck cycles).",
-                    ),
+                    name: "S1",
+                    description: Some("1 s"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "S2",
+                    description: Some("2 s"),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "S5",
+                    description: Some("5 s"),
+                    value: 15,
+                },
+                EnumVariant {
+                    name: "Us100",
+                    description: Some("100 us"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "_2ms",
-                    description: Some(
-                        "The guaranteed sysrstn low pulse duration is about 2 ms (2 x 32 lsi_ck cycles).",
-                    ),
+                    name: "Us200",
+                    description: Some("200 us"),
                     value: 2,
+                },
+                EnumVariant {
+                    name: "Us500",
+                    description: Some("500 us"),
+                    value: 3,
                 },
             ],
         },
@@ -22178,51 +19749,89 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Ethgtxclksel",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Mii",
-                    description: Some("MII."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Rgmii",
-                    description: Some("RGMII."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Ethptpdiv",
             description: None,
             bit_size: 4,
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("ck_ker_eth1ptp is divided by 1."),
+                    description: Some("ck_ker_eth1ptp divided by 1"),
                     value: 0,
                 },
                 EnumVariant {
+                    name: "Div10",
+                    description: Some("ck_ker_eth1ptp divided by 10"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Div11",
+                    description: Some("ck_ker_eth1ptp divided by 11"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Div12",
+                    description: Some("ck_ker_eth1ptp divided by 12"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Div13",
+                    description: Some("ck_ker_eth1ptp divided by 13"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Div14",
+                    description: Some("ck_ker_eth1ptp divided by 14"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Div15",
+                    description: Some("ck_ker_eth1ptp divided by 15"),
+                    value: 14,
+                },
+                EnumVariant {
                     name: "Div16",
-                    description: Some("ck_ker_eth1ptp is divided by 16."),
+                    description: Some("ck_ker_eth1ptp divided by 16"),
                     value: 15,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("ck_ker_eth1ptp is divided by 2."),
+                    description: Some("ck_ker_eth1ptp divided by 2"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Div3",
-                    description: Some("ck_ker_eth1ptp is divided by 3."),
+                    description: Some("ck_ker_eth1ptp divided by 3"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("ck_ker_eth1ptp is divided by 4."),
+                    description: Some("ck_ker_eth1ptp divided by 4"),
                     value: 3,
+                },
+                EnumVariant {
+                    name: "Div5",
+                    description: Some("ck_ker_eth1ptp divided by 5"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Div6",
+                    description: Some("ck_ker_eth1ptp divided by 6"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div7",
+                    description: Some("ck_ker_eth1ptp divided by 7"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("ck_ker_eth1ptp divided by 8"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div9",
+                    description: Some("ck_ker_eth1ptp divided by 9"),
+                    value: 8,
                 },
             ],
         },
@@ -22254,23 +19863,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Ethpwrdownack",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Ack",
-                    description: Some("Power-down sequence start acknowledged."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotAck",
-                    description: Some("Power-down sequence start not yet acknowledged."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Fdcansel",
             description: None,
             bit_size: 2,
@@ -22298,25 +19890,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Flexrampub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "FLEXRAM configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("FLEXRAM configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Fmcsel",
             description: None,
             bit_size: 2,
@@ -22339,33 +19912,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Per",
                     description: Some("per_ck selected as reference clock."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Fmcsels",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Hclk5",
-                    description: Some("hclk5 selected as FMC clock (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Ic3",
-                    description: Some("ic3_ck selected as FMC clock."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Ic4",
-                    description: Some("ic4_ck selected as FMC clock."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Per",
-                    description: Some("per_ck selected as FMC clock."),
                     value: 1,
                 },
             ],
@@ -22424,132 +19970,83 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("HSI clock is divided by 1."),
+                    description: Some("HSI clock divided by 1"),
                     value: 0,
                 },
                 EnumVariant {
+                    name: "Div10",
+                    description: Some("HSI clock divided by 10"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Div11",
+                    description: Some("HSI clock divided by 11"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Div12",
+                    description: Some("HSI clock divided by 12"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Div13",
+                    description: Some("HSI clock divided by 13"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Div14",
+                    description: Some("HSI clock divided by 14"),
+                    value: 13,
+                },
+                EnumVariant {
                     name: "Div15",
-                    description: Some("HSI clock is divided by 15."),
+                    description: Some("HSI clock divided by 15"),
+                    value: 14,
+                },
+                EnumVariant {
+                    name: "Div16",
+                    description: Some("HSI clock divided by 16"),
                     value: 15,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("HSI clock is divided by 2 (default after reset)."),
+                    description: Some("HSI clock divided by 2"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Div3",
-                    description: Some("HSI clock is divided by 3."),
+                    description: Some("HSI clock divided by 3"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("HSI clock is divided by 4."),
+                    description: Some("HSI clock divided by 4"),
                     value: 3,
                 },
-            ],
-        },
-        Enum {
-            name: "Hsecssbyp",
-            description: None,
-            bit_size: 1,
-            variants: &[
                 EnumVariant {
-                    name: "Bypass",
-                    description: Some("clock Security System Bypass on the HSE oscillator is ON."),
-                    value: 1,
+                    name: "Div5",
+                    description: Some("HSI clock divided by 5"),
+                    value: 4,
                 },
                 EnumVariant {
-                    name: "NoBypass",
-                    description: Some(
-                        "clock Security System Bypass of the HSE oscillator is OFF (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsecssc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("HSECSSF cleared."),
-                    value: 1,
+                    name: "Div6",
+                    description: Some("HSI clock divided by 6"),
+                    value: 5,
                 },
                 EnumVariant {
-                    name: "NotModified",
-                    description: Some("HSECSSF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsecssd",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Failure",
-                    description: Some("Failure detected on the oscillator."),
-                    value: 1,
+                    name: "Div7",
+                    description: Some("HSI clock divided by 7"),
+                    value: 6,
                 },
                 EnumVariant {
-                    name: "NoFailure",
-                    description: Some("No failure detected on the oscillator (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsecssf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "ClockReady",
-                    description: Some("clock ready interrupt caused by the HSE."),
-                    value: 1,
+                    name: "Div8",
+                    description: Some("HSI clock divided by 8"),
+                    value: 7,
                 },
                 EnumVariant {
-                    name: "NoClockReady",
-                    description: Some("no clock ready interrupt caused by the HSE (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsecssie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("HSE CSS interrupt disabled."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("HSE CSS interrupt enabled (default after reset)."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsecssra",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReArm",
-                    description: Some("Writing 0 has no effect (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "ReArm",
-                    description: Some("Writing 1 generates a re-arm pulse for the HSECSS function."),
-                    value: 1,
+                    name: "Div9",
+                    description: Some("HSI clock divided by 9"),
+                    value: 8,
                 },
             ],
         },
@@ -22571,33 +20068,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Hsedrv",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "High",
-                    description: Some("Medium high drive."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Highest",
-                    description: Some("Highest drive."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Low",
-                    description: Some("Medium low drive."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Lowest",
-                    description: Some("Lowest drive (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Hseext",
             description: None,
             bit_size: 1,
@@ -22610,116 +20080,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Digital",
                     description: Some("HSE in digital mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hselock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("HSE configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "HSE configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsepub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "HSE configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("HSE configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsepv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "HSE configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("HSE configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hserdyc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("HSERDYF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("HSERDYF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hserdyie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("HSE ready interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("HSE ready interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsesec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "HSE configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("HSE configuration bits are accessible by secure software only."),
                     value: 1,
                 },
             ],
@@ -22752,166 +20112,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Hsilock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("HSI configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "HSI configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsipub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "HSI configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("HSI configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsipv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPriv",
-                    description: Some(
-                        "HSI configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Priv",
-                    description: Some("HSI configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsirdyc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("HSIRDYF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("HSIRDYF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsirdyf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "ClockReady",
-                    description: Some("clock ready interrupt caused by the HSI."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoClockReady",
-                    description: Some("no clock ready interrupt caused by the HSI (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsirdyie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("HSI ready interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("HSI ready interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsisec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "HSI configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("HSI configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Hsitrim",
-            description: None,
-            bit_size: 7,
-            variants: &[
-                EnumVariant {
-                    name: "Minus63",
-                    description: Some("bsec_hsi_cal[8:0] - 63."),
-                    value: 65,
-                },
-                EnumVariant {
-                    name: "Minus64",
-                    description: Some("bsec_hsi_cal[8:0] - 64."),
-                    value: 64,
-                },
-                EnumVariant {
-                    name: "Plus62",
-                    description: Some("bsec_hsi_cal[8:0] + 62."),
-                    value: 62,
-                },
-                EnumVariant {
-                    name: "Plus63",
-                    description: Some("bsec_hsi_cal[8:0] + 63."),
-                    value: 63,
-                },
-                EnumVariant {
-                    name: "Zero",
-                    description: Some("bsec_hsi_cal[8:0] (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "I2c1sel",
+            name: "I2csel",
             description: None,
             bit_size: 3,
             variants: &[
@@ -24235,63 +21436,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Iclock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("IC10 configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "IC10 configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Icpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "IC10 configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("IC10 configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Icpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "IC10 configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("IC10 configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Icsel",
             description: None,
             bit_size: 2,
@@ -24319,119 +21463,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Intlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("INT configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "INT configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Intpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "INT configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("INT configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Intpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "INT configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("INT configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Intsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "INT configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("INT configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lptim1sel",
-            description: None,
-            bit_size: 3,
-            variants: &[
-                EnumVariant {
-                    name: "Ic15",
-                    description: Some("ic15_ck selected as reference clock."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Lse",
-                    description: Some("lse_ck selected as reference clock."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Lsi",
-                    description: Some("lsi_ck selected as reference clock."),
-                    value: 4,
-                },
-                EnumVariant {
-                    name: "Pclk1",
-                    description: Some("pclk1 selected as reference clock."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Per",
-                    description: Some("per_ck selected as reference clock."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Timg",
-                    description: Some("timg_ck selected as reference clock."),
-                    value: 5,
-                },
-            ],
-        },
-        Enum {
             name: "Lptim2345sel",
             description: None,
             bit_size: 3,
@@ -24453,6 +21484,43 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Pclk4",
+                    description: Some("pclk1 selected as reference clock."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Per",
+                    description: Some("per_ck selected as reference clock."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Timg",
+                    description: Some("timg_ck selected as reference clock."),
+                    value: 5,
+                },
+            ],
+        },
+        Enum {
+            name: "Lptimsel",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Ic15",
+                    description: Some("ic15_ck selected as reference clock."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Lse",
+                    description: Some("lse_ck selected as reference clock."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Lsi",
+                    description: Some("lsi_ck selected as reference clock."),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Pclk1",
                     description: Some("pclk1 selected as reference clock."),
                     value: 0,
                 },
@@ -24511,114 +21579,29 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Lsecssc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("LSECSSF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("LSECSSF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsecssd",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Detected",
-                    description: Some("Failure detected on the oscillator."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotDetected",
-                    description: Some("No failure detected on the oscillator (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsecssf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReady",
-                    description: Some("no clock ready interrupt caused by the LSE (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Ready",
-                    description: Some("clock ready interrupt caused by the LSE."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsecssie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("LSE CSS interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("LSE CSS interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsecssra",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoEffect",
-                    description: Some("Writing 0 has no effect (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "ReArm",
-                    description: Some("Writing 1 generates a re-arm pulse for the LSECSS function."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
             name: "Lsedrv",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "High",
-                    description: Some("Highest drive."),
+                    description: Some("Highest drive"),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Low",
-                    description: Some("Lowest drive (default after reset)."),
+                    description: Some("Lowest drive (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "MediumHigh",
-                    description: Some("Medium high drive."),
-                    value: 2,
+                    description: Some("Medium-high drive"),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "MediumLow",
-                    description: Some("Medium low drive."),
-                    value: 1,
+                    description: Some("Medium-low drive"),
+                    value: 2,
                 },
             ],
         },
@@ -24635,192 +21618,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Digital",
                     description: Some("LSE in digital mode."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lselock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("LSE configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "LSE configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsepub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "LSE configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("LSE configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsepv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "LSE configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilage",
-                    description: Some("LSE configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lserdyc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("LSERDYF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("LSERDYF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Lserdyie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("LSE ready interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("LSE ready interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsesec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "LSE configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("LSE configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsilock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("LSI configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "LSI configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsipub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "LSI configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("LSI configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsipv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "LSI configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("LSI configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Lsisec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "LSI configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("LSI configuration bits are accessible by secure software only."),
                     value: 1,
                 },
             ],
@@ -24863,8 +21660,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
-                    name: "Hsi",
-                    description: Some("hsi selected as reference clock (default after reset)."),
+                    name: "HsiDiv",
+                    description: Some("hsi_div_ck selected as reference clock (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {
@@ -24910,8 +21707,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
-                    name: "Hsi",
-                    description: Some("hsi selected as reference clock (default after reset)."),
+                    name: "HsiDiv",
+                    description: Some("hsi_div_ck selected as reference clock (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {
@@ -24953,191 +21750,83 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("ck_icn_p_mce3 is divided by 1."),
+                    description: Some("MCO divided by 1"),
                     value: 0,
                 },
                 EnumVariant {
+                    name: "Div10",
+                    description: Some("MCO divided by 10"),
+                    value: 9,
+                },
+                EnumVariant {
+                    name: "Div11",
+                    description: Some("MCO divided by 11"),
+                    value: 10,
+                },
+                EnumVariant {
+                    name: "Div12",
+                    description: Some("MCO divided by 12"),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Div13",
+                    description: Some("MCO divided by 13"),
+                    value: 12,
+                },
+                EnumVariant {
+                    name: "Div14",
+                    description: Some("MCO divided by 14"),
+                    value: 13,
+                },
+                EnumVariant {
+                    name: "Div15",
+                    description: Some("MCO divided by 15"),
+                    value: 14,
+                },
+                EnumVariant {
                     name: "Div16",
-                    description: Some("ck_icn_p_mce3 is divided by 16."),
+                    description: Some("MCO divided by 16"),
                     value: 15,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("ck_icn_p_mce3 is divided by 2."),
+                    description: Some("MCO divided by 2"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Div3",
-                    description: Some("ck_icn_p_mce3 is divided by 3."),
+                    description: Some("MCO divided by 3"),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("ck_icn_p_mce3 is divided by 4."),
+                    description: Some("MCO divided by 4"),
                     value: 3,
                 },
-            ],
-        },
-        Enum {
-            name: "Modlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
                 EnumVariant {
-                    name: "Lock",
-                    description: Some("MOD configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "MOD configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Modpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "MOD configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("MOD configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Modpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "MOD configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("MOD configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Modsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "MOD configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("MOD configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Mrd",
-            description: None,
-            bit_size: 5,
-            variants: &[
-                EnumVariant {
-                    name: "NoDelay",
-                    description: Some("No extra delay added by the BOOTROM."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "_100ms",
-                    description: Some("100 ms."),
-                    value: 10,
-                },
-                EnumVariant {
-                    name: "_100us",
-                    description: Some("100 us."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "_10ms",
-                    description: Some("10 ms."),
-                    value: 7,
-                },
-                EnumVariant {
-                    name: "_1ms",
-                    description: Some("1 ms."),
+                    name: "Div5",
+                    description: Some("MCO divided by 5"),
                     value: 4,
                 },
                 EnumVariant {
-                    name: "_1s",
-                    description: Some("1 s."),
-                    value: 13,
-                },
-                EnumVariant {
-                    name: "_200ms",
-                    description: Some("200 ms."),
-                    value: 11,
-                },
-                EnumVariant {
-                    name: "_200us",
-                    description: Some("200 us."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "_20ms",
-                    description: Some("20 ms."),
-                    value: 8,
-                },
-                EnumVariant {
-                    name: "_2ms",
-                    description: Some("2 ms."),
+                    name: "Div6",
+                    description: Some("MCO divided by 6"),
                     value: 5,
                 },
                 EnumVariant {
-                    name: "_2s",
-                    description: Some("2 s."),
-                    value: 14,
-                },
-                EnumVariant {
-                    name: "_3s",
-                    description: Some("5 s."),
-                    value: 15,
-                },
-                EnumVariant {
-                    name: "_500ms",
-                    description: Some("500 ms."),
-                    value: 12,
-                },
-                EnumVariant {
-                    name: "_500us",
-                    description: Some("500 us."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "_50ms",
-                    description: Some("50 ms."),
-                    value: 9,
-                },
-                EnumVariant {
-                    name: "_5ms",
-                    description: Some("5 ms (default after reset)."),
+                    name: "Div7",
+                    description: Some("MCO divided by 7"),
                     value: 6,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("MCO divided by 8"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Div9",
+                    description: Some("MCO divided by 9"),
+                    value: 8,
                 },
             ],
         },
@@ -25155,228 +21844,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "_4mhz",
                     description: Some("MSI oscillator frequency is 4 MHz (default after backup domain reset)."),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Msilock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("MSI configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "MSI configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Msipub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPub",
-                    description: Some(
-                        "MSI configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pub",
-                    description: Some("MSI configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Msipv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "MSI configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("MSI configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Msirdyc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("MSIRDYF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("MSIRDYF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Msirdyf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Interrupt",
-                    description: Some("clock ready interrupt caused by the MSI."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoInterrupt",
-                    description: Some("no clock ready interrupt caused by the MSI (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Msirdyie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("MSI ready interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("MSI ready interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Msisec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "MSI configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("MSI configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Noclock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("NOC configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "NOC configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Nocpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "NOC configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("NOC configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Nocpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "NOC configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("NOC configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Nocsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "NOC configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("NOC configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Npucacherampub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "NPUCACHERAM configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("NPUCACHERAM configuration bits are accessible by public software only."),
-                    value: 1,
                 },
             ],
         },
@@ -25403,82 +21870,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Per",
                     description: Some("per_ck selected as reference clock."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Perlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("PER configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "PER configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Perpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "PER configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("PER configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Perpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "PER configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("PER configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Persec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "PER configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("PER configuration bits are accessible by secure software only."),
                     value: 1,
                 },
             ],
@@ -25853,25 +22244,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Plllock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("PLL1 configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "PLL1 configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Pllmodsprdw",
             description: None,
             bit_size: 1,
@@ -25946,114 +22318,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Div7",
                     description: Some("VCO output is divided by 7."),
                     value: 7,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "PLL1 configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("PLL1 configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "PLL1 configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("PLL1 configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllrdyc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("PLL1RDYF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("PLL1RDYF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllrdyf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Interrupt",
-                    description: Some("clock ready interrupt caused by the PLL1."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoInterrupt",
-                    description: Some("no clock ready interrupt caused by the PLL1 (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllrdyie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("PLL1 lock interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("PLL1 lock interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Pllsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "PLL1 configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("PLL1 configuration bits are accessible by secure software only."),
-                    value: 1,
                 },
             ],
         },
@@ -26159,114 +22423,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Rstlock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Lock",
-                    description: Some("RST configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "RST configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Rstpub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "RST configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("RST configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Rstpv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "RST configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("RST configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Rstsec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "RST configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("RST configuration bits are accessible by secure software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Rtcpre",
-            description: None,
-            bit_size: 6,
-            variants: &[
-                EnumVariant {
-                    name: "Div1",
-                    description: Some("ck_icn_p_risaf is divided by 1."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Div2",
-                    description: Some("ck_icn_p_risaf is divided by 2."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Div3",
-                    description: Some("ck_icn_p_risaf is divided by 3."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Div4",
-                    description: Some("ck_icn_p_risaf is divided by 4."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Div64",
-                    description: Some("ck_icn_p_risaf is divided by 64."),
-                    value: 63,
-                },
-            ],
-        },
-        Enum {
             name: "Rtcsel",
             description: None,
             bit_size: 2,
@@ -26277,7 +22433,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "HseRtc",
+                    name: "HseDivRtcpre",
                     description: Some("hse_rtc_ck selected as reference clock."),
                     value: 3,
                 },
@@ -26410,7 +22566,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Spisel1",
+            name: "Spi1sel",
             description: None,
             bit_size: 3,
             variants: &[
@@ -26452,7 +22608,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Spisel23",
+            name: "Spi23sel",
             description: None,
             bit_size: 3,
             variants: &[
@@ -26494,19 +22650,19 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Spisel45",
+            name: "Spi45sel",
             description: None,
             bit_size: 3,
             variants: &[
                 EnumVariant {
+                    name: "Hse",
+                    description: Some("hse_ck selected as reference clock"),
+                    value: 6,
+                },
+                EnumVariant {
                     name: "HsiDiv",
                     description: Some("hsi_div_ck selected as reference clock."),
                     value: 5,
-                },
-                EnumVariant {
-                    name: "I2sCkin",
-                    description: Some("I2S_CKIN selected as reference clock."),
-                    value: 6,
                 },
                 EnumVariant {
                     name: "Ic14",
@@ -26536,7 +22692,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Spisel6",
+            name: "Spi6sel",
             description: None,
             bit_size: 3,
             variants: &[
@@ -26583,89 +22739,13 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Csi",
-                    description: Some("CSI selected as wake up clock from system Stop."),
-                    value: 1,
-                },
-                EnumVariant {
                     name: "Hsi",
                     description: Some("HSI selected as wake up clock from system Stop (default after reset)."),
                     value: 0,
                 },
-            ],
-        },
-        Enum {
-            name: "Syslock",
-            description: None,
-            bit_size: 1,
-            variants: &[
                 EnumVariant {
-                    name: "Lock",
-                    description: Some("SYS configuration bits are accessible by lock software only."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NonLock",
-                    description: Some(
-                        "SYS configuration bits are accessible by non-lock software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Syspub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "SYS configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("SYS configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Syspv",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPrivilege",
-                    description: Some(
-                        "SYS configuration bits are accessible by non-privilege software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Privilege",
-                    description: Some("SYS configuration bits are accessible by privilege software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Syssec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonSecure",
-                    description: Some(
-                        "SYS configuration bits are accessible by non-secure software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("SYS configuration bits are accessible by secure software only."),
+                    name: "Msi",
+                    description: Some("MSI selected as wake-up clock from system Stop"),
                     value: 1,
                 },
             ],
@@ -26704,18 +22784,23 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Div1",
-                    description: Some("timg_ck = sys_bus_ck (default after reset)."),
+                    description: Some("timg_ck = sys_bus_ck (default after reset)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Div2",
-                    description: Some("timg_ck = sys_bus_ck / 2."),
+                    description: Some("timg_ck = sys_bus_ck / 2"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Div4",
-                    description: Some("timg_ck = sys_bus_ck / 4."),
+                    description: Some("timg_ck = sys_bus_ck / 4"),
                     value: 2,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("timg_ck = sys_bus_ck / 8"),
+                    value: 3,
                 },
             ],
         },
@@ -26767,8 +22852,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 3,
             variants: &[
                 EnumVariant {
-                    name: "Hsi",
-                    description: Some("hsi_div_ck selected as reference clock."),
+                    name: "HsiDiv",
+                    description: Some("hsi_div_ck selected as reference clock"),
                     value: 6,
                 },
                 EnumVariant {
@@ -26804,98 +22889,28 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Vencrampub",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NonPublic",
-                    description: Some(
-                        "VENCRAM configuration bits are accessible by non-public software only (default after reset).",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Public",
-                    description: Some("VENCRAM configuration bits are accessible by public software only."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Wkupf",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Interrupt",
-                    description: Some("wakeup interrupt caused by the PWR."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoInterrupt",
-                    description: Some("no wakeup interrupt caused by the PWR (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Wkupfc",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cleared",
-                    description: Some("WKUPF cleared."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotModified",
-                    description: Some("WKUPF not modified (default after reset)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Wkupie",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Disabled",
-                    description: Some("Wakeup interrupt disabled (default after reset)."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Enabled",
-                    description: Some("Wakeup interrupt enabled."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Xspisels",
+            name: "Xspisel",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "Hclk5",
-                    description: Some("hclk5 selected as XSPI1 clock (default after reset)."),
+                    description: Some("hclk5 selected as reference clock."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Ic3",
-                    description: Some("ic3_ck selected as XSPI1 clock."),
+                    description: Some("ic3_ck selected as reference clock."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Ic4",
-                    description: Some("ic4_ck selected as XSPI1 clock."),
+                    description: Some("ic4_ck selected as reference clock."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Per",
-                    description: Some("per_ck selected as XSPI1 clock."),
+                    description: Some("per_ck selected as reference clock."),
                     value: 1,
                 },
             ],

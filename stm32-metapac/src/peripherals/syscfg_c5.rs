@@ -29,9 +29,9 @@ impl Syscfg {
     pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "SBS next TIL control register."]
+    #[doc = "SBS next HDPL control register. Only on STM32C59x/C5Ax."]
     #[inline(always)]
-    pub const fn nexttilcr(self) -> crate::common::Reg<regs::Nexttilcr, crate::common::RW> {
+    pub const fn nexthdplcr(self) -> crate::common::Reg<regs::Nexthdplcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "SBS product mode and configuration register."]
@@ -74,11 +74,6 @@ impl Syscfg {
     pub const fn clckr(self) -> crate::common::Reg<regs::Clckr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0144usize) as _) }
     }
-    #[doc = "SBS CPU lock register."]
-    #[inline(always)]
-    pub const fn cnslckr(self) -> crate::common::Reg<regs::Cnslckr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0144usize) as _) }
-    }
     #[doc = "SBS ECC NMI mask register."]
     #[inline(always)]
     pub const fn eccnmir(self) -> crate::common::Reg<regs::Eccnmir, crate::common::RW> {
@@ -106,13 +101,13 @@ pub mod regs {
         #[doc = "Code selection for VDDIO power rail (reset value set to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs1(&self) -> super::vals::Cs1 {
+        pub const fn cs1(&self) -> super::vals::Cs {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Cs1::from_bits(val as u8)
+            super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "Code selection for VDDIO power rail (reset value set to 1)."]
         #[inline(always)]
-        pub const fn set_cs1(&mut self, val: super::vals::Cs1) {
+        pub const fn set_cs1(&mut self, val: super::vals::Cs) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
         #[doc = "VDDIO compensation cell ready flag."]
@@ -288,38 +283,38 @@ pub mod regs {
         #[doc = "SRAM ECC error lock."]
         #[must_use]
         #[inline(always)]
-        pub const fn sel(&self) -> super::vals::Sel {
+        pub const fn sel(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Sel::from_bits(val as u8)
+            val != 0
         }
         #[doc = "SRAM ECC error lock."]
         #[inline(always)]
-        pub const fn set_sel(&mut self, val: super::vals::Sel) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_sel(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "PVD lock."]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdl(&self) -> super::vals::Pvdl {
+        pub const fn pvdl(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Pvdl::from_bits(val as u8)
+            val != 0
         }
         #[doc = "PVD lock."]
         #[inline(always)]
-        pub const fn set_pvdl(&mut self, val: super::vals::Pvdl) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_pvdl(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "ECC lock."]
         #[must_use]
         #[inline(always)]
-        pub const fn eccl(&self) -> super::vals::Eccl {
+        pub const fn eccl(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Eccl::from_bits(val as u8)
+            val != 0
         }
         #[doc = "ECC lock."]
         #[inline(always)]
-        pub const fn set_eccl(&mut self, val: super::vals::Eccl) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_eccl(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
     impl Default for Cfgr2 {
@@ -344,7 +339,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ cll: {=bool:?}, sel: {:?}, pvdl: {:?}, eccl: {:?} }}",
+                "Cfgr2 {{ cll: {=bool:?}, sel: {=bool:?}, pvdl: {=bool:?}, eccl: {=bool:?} }}",
                 self.cll(),
                 self.sel(),
                 self.pvdl(),
@@ -408,75 +403,19 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SBS CPU lock register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Cnslckr(pub u32);
-    impl Cnslckr {
-        #[doc = "VTOR_NS register lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn locknsvtor(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "VTOR_NS register lock."]
-        #[inline(always)]
-        pub const fn set_locknsvtor(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "MPU register lock."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn locknsmpu(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "MPU register lock."]
-        #[inline(always)]
-        pub const fn set_locknsmpu(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-    }
-    impl Default for Cnslckr {
-        #[inline(always)]
-        fn default() -> Cnslckr {
-            Cnslckr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cnslckr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cnslckr")
-                .field("locknsvtor", &self.locknsvtor())
-                .field("locknsmpu", &self.locknsmpu())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Cnslckr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Cnslckr {{ locknsvtor: {=bool:?}, locknsmpu: {=bool:?} }}",
-                self.locknsvtor(),
-                self.locknsmpu()
-            )
-        }
-    }
     #[doc = "SBS ECC NMI mask register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Eccnmir(pub u32);
     impl Eccnmir {
-        #[doc = "NMI behavior setup when a double ECC error occurs on FLITF data part."]
+        #[doc = "NMI behavior setup when a double ECC error occurs on flash data part."]
         #[must_use]
         #[inline(always)]
         pub const fn eccnmi_mask_en(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "NMI behavior setup when a double ECC error occurs on FLITF data part."]
+        #[doc = "NMI behavior setup when a double ECC error occurs on flash data part."]
         #[inline(always)]
         pub const fn set_eccnmi_mask_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -507,14 +446,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fpuimr(pub u32);
     impl Fpuimr {
-        #[doc = "FPU interrupt enable."]
+        #[doc = "FPU interrupt enable. Bit 5: inexact, bit 4: input abnormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation."]
         #[must_use]
         #[inline(always)]
         pub const fn fpu_ie(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x3f;
             val as u8
         }
-        #[doc = "FPU interrupt enable."]
+        #[doc = "FPU interrupt enable. Bit 5: inexact, bit 4: input abnormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation."]
         #[inline(always)]
         pub const fn set_fpu_ie(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
@@ -615,29 +554,29 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Mesr(pub u32);
     impl Mesr {
-        #[doc = "Device memories erase status."]
+        #[doc = "Device memories erase status. Set by hardware when SRAM2 and ICACHE erase is completed after power-on reset, tamper detection or product state regression. Cleared by writing 1."]
         #[must_use]
         #[inline(always)]
-        pub const fn mclr(&self) -> super::vals::Mclr {
+        pub const fn mclr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Mclr::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Device memories erase status."]
+        #[doc = "Device memories erase status. Set by hardware when SRAM2 and ICACHE erase is completed after power-on reset, tamper detection or product state regression. Cleared by writing 1."]
         #[inline(always)]
-        pub const fn set_mclr(&mut self, val: super::vals::Mclr) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_mclr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "ICACHE erase status."]
+        #[doc = "ICACHE erase status. Set by hardware when ICACHE erase is completed after tamper detection or product state regression. Cleared by writing 1."]
         #[must_use]
         #[inline(always)]
-        pub const fn ipmee(&self) -> super::vals::Ipmee {
+        pub const fn ipmee(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Ipmee::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "ICACHE erase status."]
+        #[doc = "ICACHE erase status. Set by hardware when ICACHE erase is completed after tamper detection or product state regression. Cleared by writing 1."]
         #[inline(always)]
-        pub const fn set_ipmee(&mut self, val: super::vals::Ipmee) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_ipmee(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
     }
     impl Default for Mesr {
@@ -658,43 +597,50 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Mesr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mesr {{ mclr: {:?}, ipmee: {:?} }}", self.mclr(), self.ipmee())
+            defmt::write!(
+                f,
+                "Mesr {{ mclr: {=bool:?}, ipmee: {=bool:?} }}",
+                self.mclr(),
+                self.ipmee()
+            )
         }
     }
-    #[doc = "SBS next TIL control register."]
+    #[doc = "SBS next HDPL control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Nexttilcr(pub u32);
-    impl Nexttilcr {
-        #[doc = "Next TIL control register."]
+    pub struct Nexthdplcr(pub u32);
+    impl Nexthdplcr {
+        #[doc = "Index to point to a higher HDPL than the current one (NEXT-HDPL = HDPL + NEXTHDPL)."]
         #[must_use]
         #[inline(always)]
-        pub const fn nexttil(&self) -> super::vals::Nexttil {
+        pub const fn nexthdpl(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x03;
-            super::vals::Nexttil::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "Next TIL control register."]
+        #[doc = "Index to point to a higher HDPL than the current one (NEXT-HDPL = HDPL + NEXTHDPL)."]
         #[inline(always)]
-        pub const fn set_nexttil(&mut self, val: super::vals::Nexttil) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        pub const fn set_nexthdpl(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
         }
     }
-    impl Default for Nexttilcr {
+    impl Default for Nexthdplcr {
         #[inline(always)]
-        fn default() -> Nexttilcr {
-            Nexttilcr(0)
+        fn default() -> Nexthdplcr {
+            Nexthdplcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Nexttilcr {
+    impl core::fmt::Debug for Nexthdplcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Nexttilcr").field("nexttil", &self.nexttil()).finish()
+            f.debug_struct("Nexthdplcr")
+                .field("nexthdpl", &self.nexthdpl())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Nexttilcr {
+    impl defmt::Format for Nexthdplcr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Nexttilcr {{ nexttil: {:?} }}", self.nexttil())
+            defmt::write!(f, "Nexthdplcr {{ nexthdpl: {=u8:?} }}", self.nexthdpl())
         }
     }
     #[doc = "SBS product mode and configuration register."]
@@ -702,146 +648,98 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pmcr(pub u32);
     impl Pmcr {
-        #[doc = "Fast-mode Plus command on PB(6)."]
+        #[doc = "ADC1 channel IN2 remap. 0: ADC1_IN2 mapped on PA2, 1: ADC1_IN2 mapped on PC4. Only on STM32C53x/C542."]
         #[must_use]
         #[inline(always)]
-        pub const fn pb6_fmplus(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
+        pub const fn adc1_in2_remap(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(6)."]
+        #[doc = "ADC1 channel IN2 remap. 0: ADC1_IN2 mapped on PA2, 1: ADC1_IN2 mapped on PC4. Only on STM32C53x/C542."]
         #[inline(always)]
-        pub const fn set_pb6_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        pub const fn set_adc1_in2_remap(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Fast-mode Plus command on PB(7)."]
+        #[doc = "ADC1 channel IN5 remap. 0: ADC1_IN5 mapped on PA5, 1: ADC1_IN5 mapped on PC5. Only on STM32C53x/C542."]
         #[must_use]
         #[inline(always)]
-        pub const fn pb7_fmplus(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
+        pub const fn adc1_in5_remap(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(7)."]
+        #[doc = "ADC1 channel IN5 remap. 0: ADC1_IN5 mapped on PA5, 1: ADC1_IN5 mapped on PC5. Only on STM32C53x/C542."]
         #[inline(always)]
-        pub const fn set_pb7_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        pub const fn set_adc1_in5_remap(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Fast-mode Plus command on PB(8)."]
+        #[doc = "ADC1 channel IN6 remap. 0: ADC1_IN6 mapped on PA6, 1: ADC1_IN6 mapped on PB0. Only on STM32C53x/C542."]
         #[must_use]
         #[inline(always)]
-        pub const fn pb8_fmplus(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
+        pub const fn adc1_in6_remap(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(8)."]
+        #[doc = "ADC1 channel IN6 remap. 0: ADC1_IN6 mapped on PA6, 1: ADC1_IN6 mapped on PB0. Only on STM32C53x/C542."]
         #[inline(always)]
-        pub const fn set_pb8_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        pub const fn set_adc1_in6_remap(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Fast-mode Plus command on PB(9)."]
+        #[doc = "ADC1 channel IN7 remap. 0: ADC1_IN7 mapped on PA7, 1: ADC1_IN7 mapped on PB1. Only on STM32C53x/C542."]
         #[must_use]
         #[inline(always)]
-        pub const fn pb9_fmplus(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
+        pub const fn adc1_in7_remap(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Fast-mode Plus command on PB(9)."]
+        #[doc = "ADC1 channel IN7 remap. 0: ADC1_IN7 mapped on PA7, 1: ADC1_IN7 mapped on PB1. Only on STM32C53x/C542."]
         #[inline(always)]
-        pub const fn set_pb9_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        pub const fn set_adc1_in7_remap(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Fast-mode Plus command on PA(11)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pa11_fmplus(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus command on PA(11)."]
-        #[inline(always)]
-        pub const fn set_pa11_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Fast-mode Plus command on PA(12)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pa12_fmplus(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus command on PA(12)."]
-        #[inline(always)]
-        pub const fn set_pa12_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "Fast-mode Plus command on PB(3)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pb3_fmplus(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus command on PB(3)."]
-        #[inline(always)]
-        pub const fn set_pb3_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "Fast-mode Plus command on PB(4)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pb4_fmplus(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Fast-mode Plus command on PB(4)."]
-        #[inline(always)]
-        pub const fn set_pb4_fmplus(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "Ethernet PHY interface selection."]
+        #[doc = "Ethernet PHY interface selection. Only on STM32C59x/C5A3."]
         #[must_use]
         #[inline(always)]
         pub const fn eth_sel_phy(&self) -> super::vals::EthSelPhy {
             let val = (self.0 >> 24usize) & 0x0f;
             super::vals::EthSelPhy::from_bits(val as u8)
         }
-        #[doc = "Ethernet PHY interface selection."]
+        #[doc = "Ethernet PHY interface selection. Only on STM32C59x/C5A3."]
         #[inline(always)]
         pub const fn set_eth_sel_phy(&mut self, val: super::vals::EthSelPhy) {
             self.0 = (self.0 & !(0x0f << 24usize)) | (((val.to_bits() as u32) & 0x0f) << 24usize);
         }
-        #[doc = "Ethernet external PHY interrupt polarity configuration."]
+        #[doc = "Ethernet external PHY interrupt polarity configuration. Only on STM32C59x/C5A3."]
         #[must_use]
         #[inline(always)]
         pub const fn ethintpol(&self) -> super::vals::Ethintpol {
             let val = (self.0 >> 28usize) & 0x01;
             super::vals::Ethintpol::from_bits(val as u8)
         }
-        #[doc = "Ethernet external PHY interrupt polarity configuration."]
+        #[doc = "Ethernet external PHY interrupt polarity configuration. Only on STM32C59x/C5A3."]
         #[inline(always)]
         pub const fn set_ethintpol(&mut self, val: super::vals::Ethintpol) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val.to_bits() as u32) & 0x01) << 28usize);
         }
-        #[doc = "Ethernet power-down acknowledge."]
+        #[doc = "Ethernet power-down acknowledge. Only on STM32C59x/C5A3."]
         #[must_use]
         #[inline(always)]
-        pub const fn ethpdack(&self) -> super::vals::Ethpdack {
+        pub const fn ethpdack(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
-            super::vals::Ethpdack::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Ethernet power-down acknowledge."]
+        #[doc = "Ethernet power-down acknowledge. Only on STM32C59x/C5A3."]
         #[inline(always)]
-        pub const fn set_ethpdack(&mut self, val: super::vals::Ethpdack) {
-            self.0 = (self.0 & !(0x01 << 29usize)) | (((val.to_bits() as u32) & 0x01) << 29usize);
+        pub const fn set_ethpdack(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "Ethernet TxLPI status."]
+        #[doc = "Ethernet TxLPI status. Only on STM32C59x/C5A3."]
         #[must_use]
         #[inline(always)]
         pub const fn ethtxlpi(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "Ethernet TxLPI status."]
+        #[doc = "Ethernet TxLPI status. Only on STM32C59x/C5A3."]
         #[inline(always)]
         pub const fn set_ethtxlpi(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
@@ -857,14 +755,10 @@ pub mod regs {
     impl core::fmt::Debug for Pmcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Pmcr")
-                .field("pb6_fmplus", &self.pb6_fmplus())
-                .field("pb7_fmplus", &self.pb7_fmplus())
-                .field("pb8_fmplus", &self.pb8_fmplus())
-                .field("pb9_fmplus", &self.pb9_fmplus())
-                .field("pa11_fmplus", &self.pa11_fmplus())
-                .field("pa12_fmplus", &self.pa12_fmplus())
-                .field("pb3_fmplus", &self.pb3_fmplus())
-                .field("pb4_fmplus", &self.pb4_fmplus())
+                .field("adc1_in2_remap", &self.adc1_in2_remap())
+                .field("adc1_in5_remap", &self.adc1_in5_remap())
+                .field("adc1_in6_remap", &self.adc1_in6_remap())
+                .field("adc1_in7_remap", &self.adc1_in7_remap())
                 .field("eth_sel_phy", &self.eth_sel_phy())
                 .field("ethintpol", &self.ethintpol())
                 .field("ethpdack", &self.ethpdack())
@@ -877,15 +771,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pmcr {{ pb6_fmplus: {=bool:?}, pb7_fmplus: {=bool:?}, pb8_fmplus: {=bool:?}, pb9_fmplus: {=bool:?}, pa11_fmplus: {=bool:?}, pa12_fmplus: {=bool:?}, pb3_fmplus: {=bool:?}, pb4_fmplus: {=bool:?}, eth_sel_phy: {:?}, ethintpol: {:?}, ethpdack: {:?}, ethtxlpi: {=bool:?} }}",
-                self.pb6_fmplus(),
-                self.pb7_fmplus(),
-                self.pb8_fmplus(),
-                self.pb9_fmplus(),
-                self.pa11_fmplus(),
-                self.pa12_fmplus(),
-                self.pb3_fmplus(),
-                self.pb4_fmplus(),
+                "Pmcr {{ adc1_in2_remap: {=bool:?}, adc1_in5_remap: {=bool:?}, adc1_in6_remap: {=bool:?}, adc1_in7_remap: {=bool:?}, eth_sel_phy: {:?}, ethintpol: {:?}, ethpdack: {=bool:?}, ethtxlpi: {=bool:?} }}",
+                self.adc1_in2_remap(),
+                self.adc1_in5_remap(),
+                self.adc1_in6_remap(),
+                self.adc1_in7_remap(),
                 self.eth_sel_phy(),
                 self.ethintpol(),
                 self.ethpdack(),
@@ -899,15 +789,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cs1 {
-        #[doc = "Code from the cell (available in the CCVR)."]
+    pub enum Cs {
+        #[doc = "Code from the cell (available in SBS_CCVALR)"]
         Cell = 0x0,
-        #[doc = "Code from CCCR."]
-        Cccr = 0x01,
+        #[doc = "Code from SBS_CCSWCR"]
+        Software = 0x01,
     }
-    impl Cs1 {
+    impl Cs {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cs1 {
+        pub const fn from_bits(val: u8) -> Cs {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -915,48 +805,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Cs1 {
+    impl From<u8> for Cs {
         #[inline(always)]
-        fn from(val: u8) -> Cs1 {
-            Cs1::from_bits(val)
+        fn from(val: u8) -> Cs {
+            Cs::from_bits(val)
         }
     }
-    impl From<Cs1> for u8 {
+    impl From<Cs> for u8 {
         #[inline(always)]
-        fn from(val: Cs1) -> u8 {
-            Cs1::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Eccl {
-        #[doc = "Double ECC error flag disconnected to timer break inputs."]
-        Disconnected = 0x0,
-        #[doc = "Double ECC error flag connected to timer break inputs."]
-        Connected = 0x01,
-    }
-    impl Eccl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Eccl {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Eccl {
-        #[inline(always)]
-        fn from(val: u8) -> Eccl {
-            Eccl::from_bits(val)
-        }
-    }
-    impl From<Eccl> for u8 {
-        #[inline(always)]
-        fn from(val: Eccl) -> u8 {
-            Eccl::to_bits(val)
+        fn from(val: Cs) -> u8 {
+            Cs::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1035,38 +893,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Ethintpol) -> u8 {
             Ethintpol::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ethpdack {
-        #[doc = "Ethernet functional / power-down sequence not yet completed."]
-        NotCompleted = 0x0,
-        #[doc = "Ethernet power-down sequence completed."]
-        Completed = 0x01,
-    }
-    impl Ethpdack {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ethpdack {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ethpdack {
-        #[inline(always)]
-        fn from(val: u8) -> Ethpdack {
-            Ethpdack::from_bits(val)
-        }
-    }
-    impl From<Ethpdack> for u8 {
-        #[inline(always)]
-        fn from(val: Ethpdack) -> u8 {
-            Ethpdack::to_bits(val)
         }
     }
     #[repr(transparent)]
@@ -1169,170 +995,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: IncrHdpl) -> u8 {
             IncrHdpl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Ipmee {
-        #[doc = "ICACHE erase ongoing."]
-        Ongoing = 0x0,
-        #[doc = "ICACHE erase ended."]
-        Done = 0x01,
-    }
-    impl Ipmee {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Ipmee {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Ipmee {
-        #[inline(always)]
-        fn from(val: u8) -> Ipmee {
-            Ipmee::from_bits(val)
-        }
-    }
-    impl From<Ipmee> for u8 {
-        #[inline(always)]
-        fn from(val: Ipmee) -> u8 {
-            Ipmee::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Mclr {
-        #[doc = "Memory erase ongoing if not yet cleared by software."]
-        Ongoing = 0x0,
-        #[doc = "Memory erase done."]
-        Done = 0x01,
-    }
-    impl Mclr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Mclr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Mclr {
-        #[inline(always)]
-        fn from(val: u8) -> Mclr {
-            Mclr::from_bits(val)
-        }
-    }
-    impl From<Mclr> for u8 {
-        #[inline(always)]
-        fn from(val: Mclr) -> u8 {
-            Mclr::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Nexttil {
-        #[doc = "OBK-TIL = TIL."]
-        Same = 0x0,
-        #[doc = "OBK-TIL = TIL + 1."]
-        Plus1 = 0x01,
-        #[doc = "OBK-TIL = TIL + 2."]
-        Plus2 = 0x02,
-        #[doc = "OBK-TIL = TIL + 3."]
-        Plus3 = 0x03,
-    }
-    impl Nexttil {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Nexttil {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Nexttil {
-        #[inline(always)]
-        fn from(val: u8) -> Nexttil {
-            Nexttil::from_bits(val)
-        }
-    }
-    impl From<Nexttil> for u8 {
-        #[inline(always)]
-        fn from(val: Nexttil) -> u8 {
-            Nexttil::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pvdl {
-        #[doc = "PVD interrupt disconnected from timer break inputs."]
-        Disconnected = 0x0,
-        #[doc = "PVD interrupt is connected to timer break inputs."]
-        Connected = 0x01,
-    }
-    impl Pvdl {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pvdl {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pvdl {
-        #[inline(always)]
-        fn from(val: u8) -> Pvdl {
-            Pvdl::from_bits(val)
-        }
-    }
-    impl From<Pvdl> for u8 {
-        #[inline(always)]
-        fn from(val: Pvdl) -> u8 {
-            Pvdl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sel {
-        #[doc = "SRAM double ECC error flag disconnected from timer break inputs."]
-        Disconnected = 0x0,
-        #[doc = "SRAM double ECC error flag connected to timer break inputs."]
-        Connected = 0x01,
-    }
-    impl Sel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sel {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sel {
-        #[inline(always)]
-        fn from(val: u8) -> Sel {
-            Sel::from_bits(val)
-        }
-    }
-    impl From<Sel> for u8 {
-        #[inline(always)]
-        fn from(val: Sel) -> u8 {
-            Sel::to_bits(val)
         }
     }
 }

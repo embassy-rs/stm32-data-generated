@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "bcr",
-                description: Some("GFXMMU buffer 0 configuration register."),
+                description: Some("GFXMMU buffer x configuration register."),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lutl",
-                description: Some("GFXMMU LUT entry 0 low."),
+                description: Some("GFXMMU LUT entry x low."),
                 array: Some(Array::Regular(RegularArray { len: 1024, stride: 8 })),
                 byte_offset: 0x1000,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "luth",
-                description: Some("GFXMMU LUT entry 0 high."),
+                description: Some("GFXMMU LUT entry x high."),
                 array: Some(Array::Regular(RegularArray { len: 1024, stride: 8 })),
                 byte_offset: 0x1004,
                 inner: BlockItemInner::Register(Register {
@@ -119,7 +119,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "boie",
                     description: Some(
-                        "Buffer overflow interrupt enable. This bit enables the buffer 0 overflow interrupt.",
+                        "Buffer overflow interrupt enable. This bit enables the buffer x overflow interrupt.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -141,7 +141,7 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("192 Block mode. This bit defines the number of blocks per line."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 1, stride: 0 })),
+                    array: None,
                     enumm: Some("Bm192"),
                 },
             ],
@@ -171,7 +171,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "cbof",
                     description: Some(
-                        "Clear buffer overflow flag. Writing 1 clears the buffer 0 overflow flag in the GFXMMU_SR register.",
+                        "Clear buffer overflow flag. Writing 1 clears the buffer x overflow flag in the GFXMMU_SR register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -245,7 +245,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "bof",
                     description: Some(
-                        "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of the buffer 0. It is cleared by writing 1 to CB0OF.",
+                        "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of buffer x. It is cleared by writing 1 to CBOF.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -271,12 +271,12 @@ pub(crate) static REGISTERS: IR = IR {
         bit_size: 1,
         variants: &[
             EnumVariant {
-                name: "_192blocksPerLine",
+                name: "Blocks192",
                 description: Some("192 blocks per line."),
                 value: 1,
             },
             EnumVariant {
-                name: "_256blocksPerLine",
+                name: "Blocks256",
                 description: Some("256 blocks per line."),
                 value: 0,
             },

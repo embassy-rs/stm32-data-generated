@@ -19,52 +19,52 @@ impl Tamp {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "control register 1"]
+    #[doc = "TAMP control register 1."]
     #[inline(always)]
     pub const fn cr1(self) -> crate::common::Reg<regs::Cr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "control register 2"]
+    #[doc = "TAMP control register 2."]
     #[inline(always)]
     pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "TAMP control register 3"]
+    #[doc = "TAMP control register 3."]
     #[inline(always)]
     pub const fn cr3(self) -> crate::common::Reg<regs::Cr3, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "TAMP filter control register"]
+    #[doc = "TAMP filter control register."]
     #[inline(always)]
     pub const fn fltcr(self) -> crate::common::Reg<regs::Fltcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "TAMP interrupt enable register"]
+    #[doc = "TAMP interrupt enable register."]
     #[inline(always)]
     pub const fn ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
-    #[doc = "TAMP status register"]
+    #[doc = "TAMP status register."]
     #[inline(always)]
     pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
-    #[doc = "TAMP masked interrupt status register"]
+    #[doc = "TAMP masked interrupt status register."]
     #[inline(always)]
     pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
-    #[doc = "TAMP status clear register"]
+    #[doc = "TAMP status clear register."]
     #[inline(always)]
     pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
-    #[doc = "monotonic counter register"]
+    #[doc = "TAMP monotonic counter register."]
     #[inline(always)]
-    pub const fn countr(self) -> crate::common::Reg<regs::Countr, crate::common::R> {
+    pub const fn countr(self) -> crate::common::Reg<regs::Countr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
-    #[doc = "TAMP backup register"]
+    #[doc = "TAMP backup X register."]
     #[inline(always)]
     pub const fn bkpr(self, n: usize) -> crate::common::Reg<regs::Bkpr, crate::common::RW> {
         assert!(n < 20usize);
@@ -72,19 +72,19 @@ impl Tamp {
     }
 }
 pub mod regs {
-    #[doc = "TAMP backup register"]
+    #[doc = "TAMP backup X register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Bkpr(pub u32);
     impl Bkpr {
-        #[doc = "BKP"]
+        #[doc = "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set."]
         #[must_use]
         #[inline(always)]
         pub const fn bkp(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "BKP"]
+        #[doc = "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set."]
         #[inline(always)]
         pub const fn set_bkp(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -108,19 +108,19 @@ pub mod regs {
             defmt::write!(f, "Bkpr {{ bkp: {=u32:?} }}", self.bkp())
         }
     }
-    #[doc = "monotonic counter register"]
+    #[doc = "TAMP monotonic counter register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Countr(pub u32);
     impl Countr {
-        #[doc = "COUNT"]
+        #[doc = "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value."]
         #[must_use]
         #[inline(always)]
         pub const fn count(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "COUNT"]
+        #[doc = "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value."]
         #[inline(always)]
         pub const fn set_count(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -144,12 +144,12 @@ pub mod regs {
             defmt::write!(f, "Countr {{ count: {=u32:?} }}", self.count())
         }
     }
-    #[doc = "control register 1"]
+    #[doc = "TAMP control register 1."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr1(pub u32);
     impl Cr1 {
-        #[doc = "Tamper detection on IN X enable"]
+        #[doc = "Tamper detection on TAMP_INx enable."]
         #[must_use]
         #[inline(always)]
         pub const fn tampe(&self, n: usize) -> bool {
@@ -158,14 +158,14 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Tamper detection on IN X enable"]
+        #[doc = "Tamper detection on TAMP_INx enable."]
         #[inline(always)]
         pub const fn set_tampe(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Internal tamper X enable"]
+        #[doc = "Internal tamper X enable. Only ITAMP3/5/6/8 exist."]
         #[must_use]
         #[inline(always)]
         pub const fn itampe(&self, n: usize) -> bool {
@@ -174,7 +174,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Internal tamper X enable"]
+        #[doc = "Internal tamper X enable. Only ITAMP3/5/6/8 exist."]
         #[inline(always)]
         pub const fn set_itampe(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -226,7 +226,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "control register 2"]
+    #[doc = "TAMP control register 2."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr2(pub u32);
@@ -247,33 +247,33 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPMSK is set."]
+        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set."]
         #[must_use]
         #[inline(always)]
-        pub const fn tampmsk(&self, n: usize) -> super::vals::Tampmsk {
+        pub const fn tampmsk(&self, n: usize) -> bool {
             assert!(n < 3usize);
             let offs = 16usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
-            super::vals::Tampmsk::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPMSK is set."]
+        #[doc = "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set."]
         #[inline(always)]
-        pub const fn set_tampmsk(&mut self, n: usize, val: super::vals::Tampmsk) {
+        pub const fn set_tampmsk(&mut self, n: usize, val: bool) {
             assert!(n < 3usize);
             let offs = 16usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Backup registers erase"]
+        #[doc = "Backup registers erase. Writing 1 to this bit resets the backup registers. Writing 0 has no effect. This bit is always read as 0."]
         #[must_use]
         #[inline(always)]
-        pub const fn bkerase(&self) -> super::vals::Bkerase {
+        pub const fn bkerase(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
-            super::vals::Bkerase::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Backup registers erase"]
+        #[doc = "Backup registers erase. Writing 1 to this bit resets the backup registers. Writing 0 has no effect. This bit is always read as 0."]
         #[inline(always)]
-        pub const fn set_bkerase(&mut self, val: super::vals::Bkerase) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
+        pub const fn set_bkerase(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
         #[doc = "Active level for tamper X input"]
         #[must_use]
@@ -320,7 +320,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ tampnoer[0]: {=bool:?}, tampnoer[1]: {=bool:?}, tampnoer[2]: {=bool:?}, tampmsk[0]: {:?}, tampmsk[1]: {:?}, tampmsk[2]: {:?}, bkerase: {:?}, tamptrg[0]: {:?}, tamptrg[1]: {:?}, tamptrg[2]: {:?} }}",
+                "Cr2 {{ tampnoer[0]: {=bool:?}, tampnoer[1]: {=bool:?}, tampnoer[2]: {=bool:?}, tampmsk[0]: {=bool:?}, tampmsk[1]: {=bool:?}, tampmsk[2]: {=bool:?}, bkerase: {=bool:?}, tamptrg[0]: {:?}, tamptrg[1]: {:?}, tamptrg[2]: {:?} }}",
                 self.tampnoer(0usize),
                 self.tampnoer(1usize),
                 self.tampnoer(2usize),
@@ -334,12 +334,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP control register 3"]
+    #[doc = "TAMP control register 3."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr3(pub u32);
     impl Cr3 {
-        #[doc = "Internal Tamper X no erase"]
+        #[doc = "Internal Tamper X no erase. Only ITAMP3/5/6/8 exist."]
         #[must_use]
         #[inline(always)]
         pub const fn itampnoer(&self, n: usize) -> bool {
@@ -348,7 +348,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Internal Tamper X no erase"]
+        #[doc = "Internal Tamper X no erase. Only ITAMP3/5/6/8 exist."]
         #[inline(always)]
         pub const fn set_itampnoer(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -394,55 +394,55 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP filter control register"]
+    #[doc = "TAMP filter control register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fltcr(pub u32);
     impl Fltcr {
-        #[doc = "Tamper sampling frequency. Determines the frequency at which each of the INx inputs are sampled."]
+        #[doc = "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled."]
         #[must_use]
         #[inline(always)]
         pub const fn tampfreq(&self) -> super::vals::Tampfreq {
             let val = (self.0 >> 0usize) & 0x07;
             super::vals::Tampfreq::from_bits(val as u8)
         }
-        #[doc = "Tamper sampling frequency. Determines the frequency at which each of the INx inputs are sampled."]
+        #[doc = "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled."]
         #[inline(always)]
         pub const fn set_tampfreq(&mut self, val: super::vals::Tampfreq) {
             self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
-        #[doc = "INx filter count. These bits determines the number of consecutive samples at the specified level (TAMP*TRG) needed to activate a tamper event. TAMPFLT is valid for each of the INx inputs."]
+        #[doc = "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs."]
         #[must_use]
         #[inline(always)]
         pub const fn tampflt(&self) -> super::vals::Tampflt {
             let val = (self.0 >> 3usize) & 0x03;
             super::vals::Tampflt::from_bits(val as u8)
         }
-        #[doc = "INx filter count. These bits determines the number of consecutive samples at the specified level (TAMP*TRG) needed to activate a tamper event. TAMPFLT is valid for each of the INx inputs."]
+        #[doc = "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs."]
         #[inline(always)]
         pub const fn set_tampflt(&mut self, val: super::vals::Tampflt) {
             self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
-        #[doc = "INx precharge duration. These bit determines the duration of time during which the pull-up/is activated before each sample. TAMPPRCH is valid for each of the INx inputs."]
+        #[doc = "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs."]
         #[must_use]
         #[inline(always)]
         pub const fn tampprch(&self) -> super::vals::Tampprch {
             let val = (self.0 >> 5usize) & 0x03;
             super::vals::Tampprch::from_bits(val as u8)
         }
-        #[doc = "INx precharge duration. These bit determines the duration of time during which the pull-up/is activated before each sample. TAMPPRCH is valid for each of the INx inputs."]
+        #[doc = "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs."]
         #[inline(always)]
         pub const fn set_tampprch(&mut self, val: super::vals::Tampprch) {
             self.0 = (self.0 & !(0x03 << 5usize)) | (((val.to_bits() as u32) & 0x03) << 5usize);
         }
-        #[doc = "INx pull-up disable. This bit determines if each of the TAMPx pins are precharged before each sample."]
+        #[doc = "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins."]
         #[must_use]
         #[inline(always)]
         pub const fn tamppudis(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "INx pull-up disable. This bit determines if each of the TAMPx pins are precharged before each sample."]
+        #[doc = "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins."]
         #[inline(always)]
         pub const fn set_tamppudis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
@@ -478,7 +478,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP interrupt enable register"]
+    #[doc = "TAMP interrupt enable register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ier(pub u32);
@@ -499,7 +499,7 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Internal tamper X interrupt enable"]
+        #[doc = "Internal tamper X interrupt enable. Only ITAMP3/5/6/8 exist."]
         #[must_use]
         #[inline(always)]
         pub const fn itampie(&self, n: usize) -> bool {
@@ -508,7 +508,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Internal tamper X interrupt enable"]
+        #[doc = "Internal tamper X interrupt enable. Only ITAMP3/5/6/8 exist."]
         #[inline(always)]
         pub const fn set_itampie(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -560,7 +560,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP masked interrupt status register"]
+    #[doc = "TAMP masked interrupt status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Misr(pub u32);
@@ -581,7 +581,7 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Internal tamper X interrupt masked flag"]
+        #[doc = "Internal tamper X interrupt masked flag. Only ITAMP3/5/6/8 exist."]
         #[must_use]
         #[inline(always)]
         pub const fn itampmf(&self, n: usize) -> bool {
@@ -590,7 +590,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Internal tamper X interrupt masked flag"]
+        #[doc = "Internal tamper X interrupt masked flag. Only ITAMP3/5/6/8 exist."]
         #[inline(always)]
         pub const fn set_itampmf(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -642,7 +642,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP status clear register"]
+    #[doc = "TAMP status clear register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scr(pub u32);
@@ -663,7 +663,7 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Clear internal tamper X detection flag"]
+        #[doc = "Clear internal tamper X detection flag. Only ITAMP3/5/6/8 exist."]
         #[must_use]
         #[inline(always)]
         pub const fn citampf(&self, n: usize) -> bool {
@@ -672,7 +672,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear internal tamper X detection flag"]
+        #[doc = "Clear internal tamper X detection flag. Only ITAMP3/5/6/8 exist."]
         #[inline(always)]
         pub const fn set_citampf(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -724,7 +724,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "TAMP status register"]
+    #[doc = "TAMP status register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
@@ -745,7 +745,7 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Internal tamper X detection flag"]
+        #[doc = "Internal tamper X detection flag. Only ITAMP3/5/6/8 exist."]
         #[must_use]
         #[inline(always)]
         pub const fn itampf(&self, n: usize) -> bool {
@@ -754,7 +754,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Internal tamper X detection flag"]
+        #[doc = "Internal tamper X detection flag. Only ITAMP3/5/6/8 exist."]
         #[inline(always)]
         pub const fn set_itampf(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);
@@ -812,45 +812,14 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Bkerase {
-        _RESERVED_0 = 0x0,
-        #[doc = "Reset backup registers"]
-        Reset = 0x01,
-    }
-    impl Bkerase {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Bkerase {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Bkerase {
-        #[inline(always)]
-        fn from(val: u8) -> Bkerase {
-            Bkerase::from_bits(val)
-        }
-    }
-    impl From<Bkerase> for u8 {
-        #[inline(always)]
-        fn from(val: Bkerase) -> u8 {
-            Bkerase::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Tampflt {
-        #[doc = "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input)\""]
+        #[doc = "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input)."]
         NoFilter = 0x0,
-        #[doc = "Tamper event is activated after 2 consecutive samples at the active level\""]
+        #[doc = "Tamper event is activated after 2 consecutive samples at the active level."]
         Filter2 = 0x01,
-        #[doc = "Tamper event is activated after 4 consecutive samples at the active level\""]
+        #[doc = "Tamper event is activated after 4 consecutive samples at the active level."]
         Filter4 = 0x02,
-        #[doc = "Tamper event is activated after 8 consecutive samples at the active level\""]
+        #[doc = "Tamper event is activated after 8 consecutive samples at the active level."]
         Filter8 = 0x03,
     }
     impl Tampflt {
@@ -923,38 +892,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Tampmsk {
-        #[doc = "Tamper x event generates a trigger event and TAMPxF must be cleared by software to allow next tamper event detection"]
-        ResetBySoftware = 0x0,
-        #[doc = "Tamper x event generates a trigger event. TAMPxF is masked and internally cleared by hardware. The backup registers are not erased. The tamper x interrupt must not be enabled when TAMP3MSK is set"]
-        ResetByHardware = 0x01,
-    }
-    impl Tampmsk {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Tampmsk {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Tampmsk {
-        #[inline(always)]
-        fn from(val: u8) -> Tampmsk {
-            Tampmsk::from_bits(val)
-        }
-    }
-    impl From<Tampmsk> for u8 {
-        #[inline(always)]
-        fn from(val: Tampmsk) -> u8 {
-            Tampmsk::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Tampprch {
         #[doc = "1 RTCCLK cycle"]
         Cycles1 = 0x0,
@@ -992,9 +929,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Tamptrg {
-        #[doc = "If TAMPFLT != 00 Tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00 Tamper x input rising edge and high level triggers a tamper detection event"]
+        #[doc = "If TAMPFLT != 00, tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00, tamper x input rising edge triggers a tamper detection event."]
         FilteredLowOrUnfilteredHigh = 0x0,
-        #[doc = "If TAMPFLT != 00 Tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00 Tamper x input falling edge and low level triggers a tamper detection event"]
+        #[doc = "If TAMPFLT != 00, tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00, tamper x input falling edge triggers a tamper detection event."]
         FilteredHighOrUnfilteredLow = 0x01,
     }
     impl Tamptrg {

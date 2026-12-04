@@ -74,14 +74,14 @@ pub mod regs {
         pub const fn set_bcden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Data contact detection (DCD) mode enable Device mode This bit is set by the software to put the BCD into DCD mode. Only one detection mode (DCD, PD, SD or OFF) should be selected to work correctly."]
+        #[doc = "Data contact detection (DCD) mode enable Device mode This bit is set by the software to put the BCD into DCD mode. Only one detection mode (DCD, PD, SD or OFF) should be selected to work correctly. Not available on STM32C0, U0, G5 and WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn dcden(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Data contact detection (DCD) mode enable Device mode This bit is set by the software to put the BCD into DCD mode. Only one detection mode (DCD, PD, SD or OFF) should be selected to work correctly."]
+        #[doc = "Data contact detection (DCD) mode enable Device mode This bit is set by the software to put the BCD into DCD mode. Only one detection mode (DCD, PD, SD or OFF) should be selected to work correctly. Not available on STM32C0, U0, G5 and WBA2."]
         #[inline(always)]
         pub const fn set_dcden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -110,14 +110,14 @@ pub mod regs {
         pub const fn set_sden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Data contact detection (DCD) status Device mode This bit gives the result of DCD."]
+        #[doc = "Data contact detection (DCD) status Device mode This bit gives the result of DCD. Not available on STM32C0, U0, G5 and WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn dcdet(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Data contact detection (DCD) status Device mode This bit gives the result of DCD."]
+        #[doc = "Data contact detection (DCD) status Device mode This bit gives the result of DCD. Not available on STM32C0, U0, G5 and WBA2."]
         #[inline(always)]
         pub const fn set_dcdet(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -216,14 +216,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cntr(pub u32);
     impl Cntr {
-        #[doc = "Force a reset of the USB peripheral, exactly like a RESET signaling on the USB"]
+        #[doc = "Force a reset of the USB peripheral, exactly like a RESET signaling on the USB (RM name USBRST)"]
         #[must_use]
         #[inline(always)]
         pub const fn fres(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Force a reset of the USB peripheral, exactly like a RESET signaling on the USB"]
+        #[doc = "Force a reset of the USB peripheral, exactly like a RESET signaling on the USB (RM name USBRST)"]
         #[inline(always)]
         pub const fn set_fres(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -240,50 +240,50 @@ pub mod regs {
         pub const fn set_pdwn(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Suspend state effective This bit is set by hardware as soon as the suspend state entered through the SUSPEN control gets internally effective. In this state USB activity is suspended, USB clock is gated, transceiver is set in low power mode by disabling the differential receiver. Only asynchronous wakeup logic and single ended receiver is kept alive to detect remote wakeup or resume events. Software must poll this bit to confirm it to be set before any STOP mode entry. This bit is cleared by hardware simultaneously to the WAKEUP flag being set."]
+        #[doc = "Suspend state effective (RM name SUSPRDY; set by hardware here, unlike LPMODE on usb v1-v3) This bit is set by hardware as soon as the suspend state entered through the SUSPEN control gets internally effective. In this state USB activity is suspended, USB clock is gated, transceiver is set in low power mode by disabling the differential receiver. Only asynchronous wakeup logic and single ended receiver is kept alive to detect remote wakeup or resume events. Software must poll this bit to confirm it to be set before any STOP mode entry. This bit is cleared by hardware simultaneously to the WAKEUP flag being set."]
         #[must_use]
         #[inline(always)]
         pub const fn lpmode(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Suspend state effective This bit is set by hardware as soon as the suspend state entered through the SUSPEN control gets internally effective. In this state USB activity is suspended, USB clock is gated, transceiver is set in low power mode by disabling the differential receiver. Only asynchronous wakeup logic and single ended receiver is kept alive to detect remote wakeup or resume events. Software must poll this bit to confirm it to be set before any STOP mode entry. This bit is cleared by hardware simultaneously to the WAKEUP flag being set."]
+        #[doc = "Suspend state effective (RM name SUSPRDY; set by hardware here, unlike LPMODE on usb v1-v3) This bit is set by hardware as soon as the suspend state entered through the SUSPEN control gets internally effective. In this state USB activity is suspended, USB clock is gated, transceiver is set in low power mode by disabling the differential receiver. Only asynchronous wakeup logic and single ended receiver is kept alive to detect remote wakeup or resume events. Software must poll this bit to confirm it to be set before any STOP mode entry. This bit is cleared by hardware simultaneously to the WAKEUP flag being set."]
         #[inline(always)]
         pub const fn set_lpmode(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Suspend state enable Device mode Software can set this bit when the SUSP interrupt is received, which is issued when no traffic is received by the USB peripheral for 3 ms. Software can also set this bit when the L1REQ interrupt is received with positive acknowledge sent. As soon as the suspend state is propagated internally all device activity is stopped, USB clock is gated, USB transceiver is set into low power mode and the SUSPRDY bit is set by hardware. In the case that device application wants to purse more aggressive power saving by stopping the USB clock source and by moving the microcontroller to stop mode, as in the case of bus powered device application, it must first wait few cycles to see the SUSPRDY=1 acknowledge the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set. Host mode Software can set this bit when Host application has nothing scheduled for the next frames and wants to enter long term power saving. When set, it stops immediately SOF generation and any other host activity, gates the USB clock and sets the transceiver in low power mode. If any USB transaction is on-going at the time SUSPEN is set, suspend is entered at the end of the current transaction. As soon as suspend state is propagated internally and gets effective the SUSPRDY bit is set. In the case that host application wants to purse more aggressive power saving by stopping the USB clock source and by moving the micro-controller to STOP mode, it must first wait few cycles to see SUSPRDY=1 acknowledge to the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set."]
+        #[doc = "Suspend state enable (RM name SUSPEN) Device mode Software can set this bit when the SUSP interrupt is received, which is issued when no traffic is received by the USB peripheral for 3 ms. Software can also set this bit when the L1REQ interrupt is received with positive acknowledge sent. As soon as the suspend state is propagated internally all device activity is stopped, USB clock is gated, USB transceiver is set into low power mode and the SUSPRDY bit is set by hardware. In the case that device application wants to purse more aggressive power saving by stopping the USB clock source and by moving the microcontroller to stop mode, as in the case of bus powered device application, it must first wait few cycles to see the SUSPRDY=1 acknowledge the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set. Host mode Software can set this bit when Host application has nothing scheduled for the next frames and wants to enter long term power saving. When set, it stops immediately SOF generation and any other host activity, gates the USB clock and sets the transceiver in low power mode. If any USB transaction is on-going at the time SUSPEN is set, suspend is entered at the end of the current transaction. As soon as suspend state is propagated internally and gets effective the SUSPRDY bit is set. In the case that host application wants to purse more aggressive power saving by stopping the USB clock source and by moving the micro-controller to STOP mode, it must first wait few cycles to see SUSPRDY=1 acknowledge to the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set."]
         #[must_use]
         #[inline(always)]
         pub const fn fsusp(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Suspend state enable Device mode Software can set this bit when the SUSP interrupt is received, which is issued when no traffic is received by the USB peripheral for 3 ms. Software can also set this bit when the L1REQ interrupt is received with positive acknowledge sent. As soon as the suspend state is propagated internally all device activity is stopped, USB clock is gated, USB transceiver is set into low power mode and the SUSPRDY bit is set by hardware. In the case that device application wants to purse more aggressive power saving by stopping the USB clock source and by moving the microcontroller to stop mode, as in the case of bus powered device application, it must first wait few cycles to see the SUSPRDY=1 acknowledge the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set. Host mode Software can set this bit when Host application has nothing scheduled for the next frames and wants to enter long term power saving. When set, it stops immediately SOF generation and any other host activity, gates the USB clock and sets the transceiver in low power mode. If any USB transaction is on-going at the time SUSPEN is set, suspend is entered at the end of the current transaction. As soon as suspend state is propagated internally and gets effective the SUSPRDY bit is set. In the case that host application wants to purse more aggressive power saving by stopping the USB clock source and by moving the micro-controller to STOP mode, it must first wait few cycles to see SUSPRDY=1 acknowledge to the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set."]
+        #[doc = "Suspend state enable (RM name SUSPEN) Device mode Software can set this bit when the SUSP interrupt is received, which is issued when no traffic is received by the USB peripheral for 3 ms. Software can also set this bit when the L1REQ interrupt is received with positive acknowledge sent. As soon as the suspend state is propagated internally all device activity is stopped, USB clock is gated, USB transceiver is set into low power mode and the SUSPRDY bit is set by hardware. In the case that device application wants to purse more aggressive power saving by stopping the USB clock source and by moving the microcontroller to stop mode, as in the case of bus powered device application, it must first wait few cycles to see the SUSPRDY=1 acknowledge the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set. Host mode Software can set this bit when Host application has nothing scheduled for the next frames and wants to enter long term power saving. When set, it stops immediately SOF generation and any other host activity, gates the USB clock and sets the transceiver in low power mode. If any USB transaction is on-going at the time SUSPEN is set, suspend is entered at the end of the current transaction. As soon as suspend state is propagated internally and gets effective the SUSPRDY bit is set. In the case that host application wants to purse more aggressive power saving by stopping the USB clock source and by moving the micro-controller to STOP mode, it must first wait few cycles to see SUSPRDY=1 acknowledge to the suspend request. This bit is cleared by hardware simultaneous with the WAKEUP flag set."]
         #[inline(always)]
         pub const fn set_fsusp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "L2 Remote Wakeup / Resume driver Device mode The microcontroller can set this bit to send remote wake-up signaling to the Host. It must be activated, according to USB specifications, for no less than 1ms and no more than 15ms after which the Host PC is ready to drive the resume sequence up to its end. Host mode Software sets this bit to send resume signaling to the device. Software clears this bit to send end of resume to device and restart SOF generation. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt."]
+        #[doc = "L2 Remote Wakeup / Resume driver (RM name L2RES) Device mode The microcontroller can set this bit to send remote wake-up signaling to the Host. It must be activated, according to USB specifications, for no less than 1ms and no more than 15ms after which the Host PC is ready to drive the resume sequence up to its end. Host mode Software sets this bit to send resume signaling to the device. Software clears this bit to send end of resume to device and restart SOF generation. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt."]
         #[must_use]
         #[inline(always)]
         pub const fn resume(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "L2 Remote Wakeup / Resume driver Device mode The microcontroller can set this bit to send remote wake-up signaling to the Host. It must be activated, according to USB specifications, for no less than 1ms and no more than 15ms after which the Host PC is ready to drive the resume sequence up to its end. Host mode Software sets this bit to send resume signaling to the device. Software clears this bit to send end of resume to device and restart SOF generation. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt."]
+        #[doc = "L2 Remote Wakeup / Resume driver (RM name L2RES) Device mode The microcontroller can set this bit to send remote wake-up signaling to the Host. It must be activated, according to USB specifications, for no less than 1ms and no more than 15ms after which the Host PC is ready to drive the resume sequence up to its end. Host mode Software sets this bit to send resume signaling to the device. Software clears this bit to send end of resume to device and restart SOF generation. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt."]
         #[inline(always)]
         pub const fn set_resume(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "L1 Remote Wakeup / Resume driver Device mode Software sets this bit to send a LPM L1 50us remote wakeup signaling to the host. After the signaling ends, this bit is cleared by hardware. Host mode Software sets this bit to send L1 resume signaling to device. Resume duration and next SOF generation is automatically driven to set the restart of USB activity timely aligned with the programmed BESL value. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt. This bit is cleared by hardware at the end of resume."]
+        #[doc = "L1 remote wake-up / resume driver - Device mode. Software sets this bit to send a LPM L1 50 us remote wake-up signaling to the host. After the signaling ends, this bit is cleared by hardware."]
         #[must_use]
         #[inline(always)]
         pub const fn l1resume(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "L1 Remote Wakeup / Resume driver Device mode Software sets this bit to send a LPM L1 50us remote wakeup signaling to the host. After the signaling ends, this bit is cleared by hardware. Host mode Software sets this bit to send L1 resume signaling to device. Resume duration and next SOF generation is automatically driven to set the restart of USB activity timely aligned with the programmed BESL value. In the context of remote wake up, this bit is to be set following the WAKEUP interrupt. This bit is cleared by hardware at the end of resume."]
+        #[doc = "L1 remote wake-up / resume driver - Device mode. Software sets this bit to send a LPM L1 50 us remote wake-up signaling to the host. After the signaling ends, this bit is cleared by hardware."]
         #[inline(always)]
         pub const fn set_l1resume(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -324,14 +324,14 @@ pub mod regs {
         pub const fn set_sofm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "reset interrupt mask"]
+        #[doc = "reset / device connection interrupt mask (RM name RST_DCONM)"]
         #[must_use]
         #[inline(always)]
         pub const fn resetm(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "reset interrupt mask"]
+        #[doc = "reset / device connection interrupt mask (RM name RST_DCONM)"]
         #[inline(always)]
         pub const fn set_resetm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -408,6 +408,18 @@ pub mod regs {
         pub const fn set_thr512m(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
+        #[doc = "Device disconnection interrupt mask - Host mode (not documented on STM32G0)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ddiscm(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Device disconnection interrupt mask - Host mode (not documented on STM32G0)"]
+        #[inline(always)]
+        pub const fn set_ddiscm(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
         #[doc = "HOST mode HOST bit selects betweens Host or Device USB mode of operation. It must be set before enabling the USB peripheral by the function enable bit."]
         #[must_use]
         #[inline(always)]
@@ -447,6 +459,7 @@ pub mod regs {
                 .field("pmaovrm", &self.pmaovrm())
                 .field("ctrm", &self.ctrm())
                 .field("thr512m", &self.thr512m())
+                .field("ddiscm", &self.ddiscm())
                 .field("host", &self.host())
                 .finish()
         }
@@ -456,7 +469,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cntr {{ fres: {=bool:?}, pdwn: {=bool:?}, lpmode: {=bool:?}, fsusp: {=bool:?}, resume: {=bool:?}, l1resume: {=bool:?}, l1reqm: {=bool:?}, esofm: {=bool:?}, sofm: {=bool:?}, resetm: {=bool:?}, suspm: {=bool:?}, wkupm: {=bool:?}, errm: {=bool:?}, pmaovrm: {=bool:?}, ctrm: {=bool:?}, thr512m: {=bool:?}, host: {=bool:?} }}",
+                "Cntr {{ fres: {=bool:?}, pdwn: {=bool:?}, lpmode: {=bool:?}, fsusp: {=bool:?}, resume: {=bool:?}, l1resume: {=bool:?}, l1reqm: {=bool:?}, esofm: {=bool:?}, sofm: {=bool:?}, resetm: {=bool:?}, suspm: {=bool:?}, wkupm: {=bool:?}, errm: {=bool:?}, pmaovrm: {=bool:?}, ctrm: {=bool:?}, thr512m: {=bool:?}, ddiscm: {=bool:?}, host: {=bool:?} }}",
                 self.fres(),
                 self.pdwn(),
                 self.lpmode(),
@@ -473,6 +486,7 @@ pub mod regs {
                 self.pmaovrm(),
                 self.ctrm(),
                 self.thr512m(),
+                self.ddiscm(),
                 self.host()
             )
         }
@@ -715,6 +729,30 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
         pub const fn set_err_rx(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
+        #[doc = "Three errors for an OUT or SETUP transaction - Host mode. Software can only clear this field (reserved on STM32G0x0 per RM0454)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn three_err_tx(&self) -> super::vals::ThreeErr {
+            let val = (self.0 >> 27usize) & 0x03;
+            super::vals::ThreeErr::from_bits(val as u8)
+        }
+        #[doc = "Three errors for an OUT or SETUP transaction - Host mode. Software can only clear this field (reserved on STM32G0x0 per RM0454)."]
+        #[inline(always)]
+        pub const fn set_three_err_tx(&mut self, val: super::vals::ThreeErr) {
+            self.0 = (self.0 & !(0x03 << 27usize)) | (((val.to_bits() as u32) & 0x03) << 27usize);
+        }
+        #[doc = "Three errors for an IN transaction - Host mode. Not generated for isochronous transactions. Software can only clear this field (reserved on STM32G0x0 per RM0454)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn three_err_rx(&self) -> super::vals::ThreeErr {
+            let val = (self.0 >> 29usize) & 0x03;
+            super::vals::ThreeErr::from_bits(val as u8)
+        }
+        #[doc = "Three errors for an IN transaction - Host mode. Not generated for isochronous transactions. Software can only clear this field (reserved on STM32G0x0 per RM0454)."]
+        #[inline(always)]
+        pub const fn set_three_err_rx(&mut self, val: super::vals::ThreeErr) {
+            self.0 = (self.0 & !(0x03 << 29usize)) | (((val.to_bits() as u32) & 0x03) << 29usize);
+        }
     }
     impl Default for Epr {
         #[inline(always)]
@@ -741,6 +779,8 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
                 .field("ls_ep", &self.ls_ep())
                 .field("err_tx", &self.err_tx())
                 .field("err_rx", &self.err_rx())
+                .field("three_err_tx", &self.three_err_tx())
+                .field("three_err_rx", &self.three_err_rx())
                 .finish()
         }
     }
@@ -749,7 +789,7 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Epr {{ ea: {=u8:?}, stat_tx: {:?}, dtog_tx: {=bool:?}, ctr_tx: {=bool:?}, ep_kind: {=bool:?}, ep_type: {:?}, setup: {=bool:?}, stat_rx: {:?}, dtog_rx: {=bool:?}, ctr_rx: {=bool:?}, devaddr: {=u8:?}, nak: {=bool:?}, ls_ep: {=bool:?}, err_tx: {=bool:?}, err_rx: {=bool:?} }}",
+                "Epr {{ ea: {=u8:?}, stat_tx: {:?}, dtog_tx: {=bool:?}, ctr_tx: {=bool:?}, ep_kind: {=bool:?}, ep_type: {:?}, setup: {=bool:?}, stat_rx: {:?}, dtog_rx: {=bool:?}, ctr_rx: {=bool:?}, devaddr: {=u8:?}, nak: {=bool:?}, ls_ep: {=bool:?}, err_tx: {=bool:?}, err_rx: {=bool:?}, three_err_tx: {:?}, three_err_rx: {:?} }}",
                 self.ea(),
                 self.stat_tx(),
                 self.dtog_tx(),
@@ -764,7 +804,9 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
                 self.nak(),
                 self.ls_ep(),
                 self.err_tx(),
-                self.err_rx()
+                self.err_rx(),
+                self.three_err_tx(),
+                self.three_err_rx()
             )
         }
     }
@@ -955,14 +997,14 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
         pub const fn set_susp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Wakeup This bit is set to 1 by the hardware when, during suspend mode, activity is detected that wakes up the USB peripheral. This event asynchronously clears the LP_MODE bit in the CTLR register and activates the USB_WAKEUP line, which can be used to notify the rest of the device (e.g. wakeup unit) about the start of the resume process. This bit is read/write but only '0 can be written and writing '1 has no effect."]
+        #[doc = "Wakeup This bit is set to 1 by the hardware when, during suspend mode, activity is detected that wakes up the USB peripheral. This event asynchronously clears the SUSPRDY (LPMODE) bit in the CNTR register and activates the USB_WAKEUP line, which can be used to notify the rest of the device (e.g. wakeup unit) about the start of the resume process. This bit is read/write but only '0 can be written and writing '1 has no effect."]
         #[must_use]
         #[inline(always)]
         pub const fn wkup(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup This bit is set to 1 by the hardware when, during suspend mode, activity is detected that wakes up the USB peripheral. This event asynchronously clears the LP_MODE bit in the CTLR register and activates the USB_WAKEUP line, which can be used to notify the rest of the device (e.g. wakeup unit) about the start of the resume process. This bit is read/write but only '0 can be written and writing '1 has no effect."]
+        #[doc = "Wakeup This bit is set to 1 by the hardware when, during suspend mode, activity is detected that wakes up the USB peripheral. This event asynchronously clears the SUSPRDY (LPMODE) bit in the CNTR register and activates the USB_WAKEUP line, which can be used to notify the rest of the device (e.g. wakeup unit) about the start of the resume process. This bit is read/write but only '0 can be written and writing '1 has no effect."]
         #[inline(always)]
         pub const fn set_wkup(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
@@ -1015,6 +1057,18 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
         pub const fn set_thr512(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
+        #[doc = "Device connection - Host mode. Set when a device connection is detected; only 0 can be written (not documented on STM32G0)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ddisc(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Device connection - Host mode. Set when a device connection is detected; only 0 can be written (not documented on STM32G0)."]
+        #[inline(always)]
+        pub const fn set_ddisc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
         #[doc = "Device connection status Host mode: This bit contains information about device connection status. It is set by hardware when a LS/FS device is attached to the host while it is reset when the device is disconnected."]
         #[must_use]
         #[inline(always)]
@@ -1062,6 +1116,7 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
                 .field("pmaovr", &self.pmaovr())
                 .field("ctr", &self.ctr())
                 .field("thr512", &self.thr512())
+                .field("ddisc", &self.ddisc())
                 .field("dcon_stat", &self.dcon_stat())
                 .field("ls_dcon", &self.ls_dcon())
                 .finish()
@@ -1072,7 +1127,7 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Istr {{ ep_id: {=u8:?}, dir: {:?}, l1req: {=bool:?}, esof: {=bool:?}, sof: {=bool:?}, reset: {=bool:?}, susp: {=bool:?}, wkup: {=bool:?}, err: {=bool:?}, pmaovr: {=bool:?}, ctr: {=bool:?}, thr512: {=bool:?}, dcon_stat: {=bool:?}, ls_dcon: {=bool:?} }}",
+                "Istr {{ ep_id: {=u8:?}, dir: {:?}, l1req: {=bool:?}, esof: {=bool:?}, sof: {=bool:?}, reset: {=bool:?}, susp: {=bool:?}, wkup: {=bool:?}, err: {=bool:?}, pmaovr: {=bool:?}, ctr: {=bool:?}, thr512: {=bool:?}, ddisc: {=bool:?}, dcon_stat: {=bool:?}, ls_dcon: {=bool:?} }}",
                 self.ep_id(),
                 self.dir(),
                 self.l1req(),
@@ -1085,6 +1140,7 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
                 self.pmaovr(),
                 self.ctr(),
                 self.thr512(),
+                self.ddisc(),
                 self.dcon_stat(),
                 self.ls_dcon()
             )
@@ -1095,50 +1151,50 @@ bits. If this bit is at '0 no transactions are handled, irrespective of the sett
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lpmcsr(pub u32);
     impl Lpmcsr {
-        #[doc = "LPM support enable Device mode This bit is set by the software to enable the LPM support within the USB device. If this bit is at '0 no LPM transactions are handled. Host mode Software sets this bit to transmit an LPM transaction to device. This bit is cleared by hardware, simultaneous with L1REQ flag set, when device answer is received"]
+        #[doc = "LPM support enable - Device mode. This bit is set by the software to enable the LPM support within the USB device. If this bit is at 0 no LPM transactions are handled."]
         #[must_use]
         #[inline(always)]
         pub const fn lpmen(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "LPM support enable Device mode This bit is set by the software to enable the LPM support within the USB device. If this bit is at '0 no LPM transactions are handled. Host mode Software sets this bit to transmit an LPM transaction to device. This bit is cleared by hardware, simultaneous with L1REQ flag set, when device answer is received"]
+        #[doc = "LPM support enable - Device mode. This bit is set by the software to enable the LPM support within the USB device. If this bit is at 0 no LPM transactions are handled."]
         #[inline(always)]
         pub const fn set_lpmen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "LPM Token acknowledge enable The NYET/ACK will be returned only on a successful LPM transaction: No errors in both the EXT token and the LPM token (else ERROR) A valid bLinkState = 0001B (L1) is received (else STALL) This bit contains the device answer to the LPM transaction. It mast be evaluated following the L1REQ interrupt."]
+        #[doc = "LPM token acknowledge enable - Device mode. The NYET/ACK is returned only on a successful LPM transaction: no errors in both the EXT token and the LPM token (else ERROR), and a valid bLinkState = 0001B (L1) is received (else STALL)."]
         #[must_use]
         #[inline(always)]
         pub const fn lpmack(&self) -> super::vals::Lpmack {
             let val = (self.0 >> 1usize) & 0x01;
             super::vals::Lpmack::from_bits(val as u8)
         }
-        #[doc = "LPM Token acknowledge enable The NYET/ACK will be returned only on a successful LPM transaction: No errors in both the EXT token and the LPM token (else ERROR) A valid bLinkState = 0001B (L1) is received (else STALL) This bit contains the device answer to the LPM transaction. It mast be evaluated following the L1REQ interrupt."]
+        #[doc = "LPM token acknowledge enable - Device mode. The NYET/ACK is returned only on a successful LPM transaction: no errors in both the EXT token and the LPM token (else ERROR), and a valid bLinkState = 0001B (L1) is received (else STALL)."]
         #[inline(always)]
         pub const fn set_lpmack(&mut self, val: super::vals::Lpmack) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
-        #[doc = "bRemoteWake value Device mode This bit contains the bRemoteWake value received with last ACKed LPM Token Host mode This bit contains the bRemoteWake value transmitted with the LPM transaction"]
+        #[doc = "bRemoteWake value - Device mode. This bit contains the bRemoteWake value received with last ACKed LPM Token"]
         #[must_use]
         #[inline(always)]
         pub const fn remwake(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "bRemoteWake value Device mode This bit contains the bRemoteWake value received with last ACKed LPM Token Host mode This bit contains the bRemoteWake value transmitted with the LPM transaction"]
+        #[doc = "bRemoteWake value - Device mode. This bit contains the bRemoteWake value received with last ACKed LPM Token"]
         #[inline(always)]
         pub const fn set_remwake(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "BESL value Device mode These bits contain the BESL value received with last ACKed LPM Token Host mode These bits contain the BESL value transmitted with the LPM transaction"]
+        #[doc = "BESL value - Device mode. These bits contain the BESL value received with last ACKed LPM Token"]
         #[must_use]
         #[inline(always)]
         pub const fn besl(&self) -> u8 {
             let val = (self.0 >> 4usize) & 0x0f;
             val as u8
         }
-        #[doc = "BESL value Device mode These bits contain the BESL value received with last ACKed LPM Token Host mode These bits contain the BESL value transmitted with the LPM transaction"]
+        #[doc = "BESL value - Device mode. These bits contain the BESL value received with last ACKed LPM Token"]
         #[inline(always)]
         pub const fn set_besl(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 4usize)) | (((val as u32) & 0x0f) << 4usize);
@@ -1342,6 +1398,42 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Stat) -> u8 {
             Stat::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum ThreeErr {
+        #[doc = "Less than 3 errors received"]
+        LessThan3 = 0x0,
+        #[doc = "More than 3 errors received, last error is timeout error"]
+        Timeout = 0x01,
+        #[doc = "More than 3 errors received, last error is data error (CRC error)"]
+        Data = 0x02,
+        #[doc = "More than 3 errors received, last error is protocol error (invalid PID, false EOP, bitstuffing error, SYNC error)"]
+        Protocol = 0x03,
+    }
+    impl ThreeErr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> ThreeErr {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for ThreeErr {
+        #[inline(always)]
+        fn from(val: u8) -> ThreeErr {
+            ThreeErr::from_bits(val)
+        }
+    }
+    impl From<ThreeErr> for u8 {
+        #[inline(always)]
+        fn from(val: ThreeErr) -> u8 {
+            ThreeErr::to_bits(val)
         }
     }
 }

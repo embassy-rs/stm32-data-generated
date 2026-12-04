@@ -65,8 +65,201 @@ impl Gpio {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
+    #[doc = "GPIO port bit reset register (not available on STM32F2, F4, F7, H742/743/745/747/750/753/755/757, H72x/73x, H7A3/7B3/7B0 and L1 Cat.1/2/3)"]
+    #[inline(always)]
+    pub const fn brr(self) -> crate::common::Reg<regs::Brr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
+    }
+    #[doc = "GPIO high-speed low-voltage register (only on STM32U5, U3, H5 and WBA6 ports D/E/G)"]
+    #[inline(always)]
+    pub const fn hslvr(self) -> crate::common::Reg<regs::Hslvr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
+    }
+    #[doc = "GPIO secure configuration register (only on STM32L5, U5, U3, H5 except H503, WBA, N6, G5 and MP1 GPIOZ)"]
+    #[inline(always)]
+    pub const fn seccfgr(self) -> crate::common::Reg<regs::Seccfgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
+    }
+    #[doc = "GPIO privileged configuration register (only on STM32N6)"]
+    #[inline(always)]
+    pub const fn privcfgr(self) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
+    }
+    #[doc = "GPIO resource configuration lock register (only on STM32N6)"]
+    #[inline(always)]
+    pub const fn rcfglockr(self) -> crate::common::Reg<regs::Rcfglockr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
+    }
+    #[doc = "GPIO delay registers (only on STM32N6). Index 0 is DELAYRL (pins 0-7), index 1 is DELAYRH (pins 8-15)."]
+    #[inline(always)]
+    pub const fn delayr(self, n: usize) -> crate::common::Reg<regs::Delayr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 4usize) as _) }
+    }
+    #[doc = "GPIO advanced configuration registers (only on STM32N6). Index 0 is ADVCFGRL (pins 0-7), index 1 is ADVCFGRH (pins 8-15)."]
+    #[inline(always)]
+    pub const fn advcfgr(self, n: usize) -> crate::common::Reg<regs::Advcfgr, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize + n * 4usize) as _) }
+    }
 }
 pub mod regs {
+    #[doc = "GPIO advanced configuration register (only on STM32N6). Contains 8 groups of fields, for pins 0-7 (ADVCFGRL) or pins 8-15 (ADVCFGRH)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Advcfgr(pub u32);
+    impl Advcfgr {
+        #[doc = "Delay path selection: 0 = delay in the output path, 1 = delay in the input path"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dlypath(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Delay path selection: 0 = delay in the output path, 1 = delay in the input path"]
+        #[inline(always)]
+        pub const fn set_dlypath(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Input/output data double edge selection"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn de(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 1usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Input/output data double edge selection"]
+        #[inline(always)]
+        pub const fn set_de(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 1usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Clock inversion selection: 0 = retime on rising edge, 1 = retime on falling edge"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn invclk(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 2usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Clock inversion selection: 0 = retime on rising edge, 1 = retime on falling edge"]
+        #[inline(always)]
+        pub const fn set_invclk(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 2usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+        #[doc = "Data retiming enable"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ret(&self, n: usize) -> bool {
+            assert!(n < 8usize);
+            let offs = 3usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Data retiming enable"]
+        #[inline(always)]
+        pub const fn set_ret(&mut self, n: usize, val: bool) {
+            assert!(n < 8usize);
+            let offs = 3usize + n * 4usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Advcfgr {
+        #[inline(always)]
+        fn default() -> Advcfgr {
+            Advcfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Advcfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Advcfgr")
+                .field("dlypath[0]", &self.dlypath(0usize))
+                .field("dlypath[1]", &self.dlypath(1usize))
+                .field("dlypath[2]", &self.dlypath(2usize))
+                .field("dlypath[3]", &self.dlypath(3usize))
+                .field("dlypath[4]", &self.dlypath(4usize))
+                .field("dlypath[5]", &self.dlypath(5usize))
+                .field("dlypath[6]", &self.dlypath(6usize))
+                .field("dlypath[7]", &self.dlypath(7usize))
+                .field("de[0]", &self.de(0usize))
+                .field("de[1]", &self.de(1usize))
+                .field("de[2]", &self.de(2usize))
+                .field("de[3]", &self.de(3usize))
+                .field("de[4]", &self.de(4usize))
+                .field("de[5]", &self.de(5usize))
+                .field("de[6]", &self.de(6usize))
+                .field("de[7]", &self.de(7usize))
+                .field("invclk[0]", &self.invclk(0usize))
+                .field("invclk[1]", &self.invclk(1usize))
+                .field("invclk[2]", &self.invclk(2usize))
+                .field("invclk[3]", &self.invclk(3usize))
+                .field("invclk[4]", &self.invclk(4usize))
+                .field("invclk[5]", &self.invclk(5usize))
+                .field("invclk[6]", &self.invclk(6usize))
+                .field("invclk[7]", &self.invclk(7usize))
+                .field("ret[0]", &self.ret(0usize))
+                .field("ret[1]", &self.ret(1usize))
+                .field("ret[2]", &self.ret(2usize))
+                .field("ret[3]", &self.ret(3usize))
+                .field("ret[4]", &self.ret(4usize))
+                .field("ret[5]", &self.ret(5usize))
+                .field("ret[6]", &self.ret(6usize))
+                .field("ret[7]", &self.ret(7usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Advcfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Advcfgr {{ dlypath[0]: {=bool:?}, dlypath[1]: {=bool:?}, dlypath[2]: {=bool:?}, dlypath[3]: {=bool:?}, dlypath[4]: {=bool:?}, dlypath[5]: {=bool:?}, dlypath[6]: {=bool:?}, dlypath[7]: {=bool:?}, de[0]: {=bool:?}, de[1]: {=bool:?}, de[2]: {=bool:?}, de[3]: {=bool:?}, de[4]: {=bool:?}, de[5]: {=bool:?}, de[6]: {=bool:?}, de[7]: {=bool:?}, invclk[0]: {=bool:?}, invclk[1]: {=bool:?}, invclk[2]: {=bool:?}, invclk[3]: {=bool:?}, invclk[4]: {=bool:?}, invclk[5]: {=bool:?}, invclk[6]: {=bool:?}, invclk[7]: {=bool:?}, ret[0]: {=bool:?}, ret[1]: {=bool:?}, ret[2]: {=bool:?}, ret[3]: {=bool:?}, ret[4]: {=bool:?}, ret[5]: {=bool:?}, ret[6]: {=bool:?}, ret[7]: {=bool:?} }}",
+                self.dlypath(0usize),
+                self.dlypath(1usize),
+                self.dlypath(2usize),
+                self.dlypath(3usize),
+                self.dlypath(4usize),
+                self.dlypath(5usize),
+                self.dlypath(6usize),
+                self.dlypath(7usize),
+                self.de(0usize),
+                self.de(1usize),
+                self.de(2usize),
+                self.de(3usize),
+                self.de(4usize),
+                self.de(5usize),
+                self.de(6usize),
+                self.de(7usize),
+                self.invclk(0usize),
+                self.invclk(1usize),
+                self.invclk(2usize),
+                self.invclk(3usize),
+                self.invclk(4usize),
+                self.invclk(5usize),
+                self.invclk(6usize),
+                self.invclk(7usize),
+                self.ret(0usize),
+                self.ret(1usize),
+                self.ret(2usize),
+                self.ret(3usize),
+                self.ret(4usize),
+                self.ret(5usize),
+                self.ret(6usize),
+                self.ret(7usize)
+            )
+        }
+    }
     #[doc = "GPIO alternate function register. This contains an array of 8 fields, which correspond to pins 0-7 of the port (for AFRL) or pins 8-15 of the port (for AFRH)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -127,6 +320,82 @@ pub mod regs {
             )
         }
     }
+    #[doc = "GPIO port bit reset register (not available on STM32F2, F4, F7, H742/743/745/747/750/753/755/757, H72x/73x, H7A3/7B3/7B0 and L1 Cat.1/2/3)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Brr(pub u32);
+    impl Brr {
+        #[doc = "Port x reset bit y (y= 0..15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn br(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Port x reset bit y (y= 0..15)"]
+        #[inline(always)]
+        pub const fn set_br(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Brr {
+        #[inline(always)]
+        fn default() -> Brr {
+            Brr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Brr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Brr")
+                .field("br[0]", &self.br(0usize))
+                .field("br[1]", &self.br(1usize))
+                .field("br[2]", &self.br(2usize))
+                .field("br[3]", &self.br(3usize))
+                .field("br[4]", &self.br(4usize))
+                .field("br[5]", &self.br(5usize))
+                .field("br[6]", &self.br(6usize))
+                .field("br[7]", &self.br(7usize))
+                .field("br[8]", &self.br(8usize))
+                .field("br[9]", &self.br(9usize))
+                .field("br[10]", &self.br(10usize))
+                .field("br[11]", &self.br(11usize))
+                .field("br[12]", &self.br(12usize))
+                .field("br[13]", &self.br(13usize))
+                .field("br[14]", &self.br(14usize))
+                .field("br[15]", &self.br(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Brr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Brr {{ br[0]: {=bool:?}, br[1]: {=bool:?}, br[2]: {=bool:?}, br[3]: {=bool:?}, br[4]: {=bool:?}, br[5]: {=bool:?}, br[6]: {=bool:?}, br[7]: {=bool:?}, br[8]: {=bool:?}, br[9]: {=bool:?}, br[10]: {=bool:?}, br[11]: {=bool:?}, br[12]: {=bool:?}, br[13]: {=bool:?}, br[14]: {=bool:?}, br[15]: {=bool:?} }}",
+                self.br(0usize),
+                self.br(1usize),
+                self.br(2usize),
+                self.br(3usize),
+                self.br(4usize),
+                self.br(5usize),
+                self.br(6usize),
+                self.br(7usize),
+                self.br(8usize),
+                self.br(9usize),
+                self.br(10usize),
+                self.br(11usize),
+                self.br(12usize),
+                self.br(13usize),
+                self.br(14usize),
+                self.br(15usize)
+            )
+        }
+    }
     #[doc = "GPIO port bit set/reset register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -148,7 +417,7 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Port x set bit y (y= 0..15)"]
+        #[doc = "Port x reset bit y (y= 0..15)"]
         #[must_use]
         #[inline(always)]
         pub const fn br(&self, n: usize) -> bool {
@@ -157,7 +426,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Port x set bit y (y= 0..15)"]
+        #[doc = "Port x reset bit y (y= 0..15)"]
         #[inline(always)]
         pub const fn set_br(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);
@@ -248,6 +517,142 @@ pub mod regs {
                 self.br(13usize),
                 self.br(14usize),
                 self.br(15usize)
+            )
+        }
+    }
+    #[doc = "GPIO delay register (only on STM32N6). Contains 8 fields, for pins 0-7 (DELAYRL) or pins 8-15 (DELAYRH)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Delayr(pub u32);
+    impl Delayr {
+        #[doc = "Delay setup: 0 = no delay, 1 = 0.3 ns, n (2..13) = n * 0.25 ns, 14-15 = 3.25 ns"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dly(&self, n: usize) -> u8 {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 4usize;
+            let val = (self.0 >> offs) & 0x0f;
+            val as u8
+        }
+        #[doc = "Delay setup: 0 = no delay, 1 = 0.3 ns, n (2..13) = n * 0.25 ns, 14-15 = 3.25 ns"]
+        #[inline(always)]
+        pub const fn set_dly(&mut self, n: usize, val: u8) {
+            assert!(n < 8usize);
+            let offs = 0usize + n * 4usize;
+            self.0 = (self.0 & !(0x0f << offs)) | (((val as u32) & 0x0f) << offs);
+        }
+    }
+    impl Default for Delayr {
+        #[inline(always)]
+        fn default() -> Delayr {
+            Delayr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Delayr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Delayr")
+                .field("dly[0]", &self.dly(0usize))
+                .field("dly[1]", &self.dly(1usize))
+                .field("dly[2]", &self.dly(2usize))
+                .field("dly[3]", &self.dly(3usize))
+                .field("dly[4]", &self.dly(4usize))
+                .field("dly[5]", &self.dly(5usize))
+                .field("dly[6]", &self.dly(6usize))
+                .field("dly[7]", &self.dly(7usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Delayr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Delayr {{ dly[0]: {=u8:?}, dly[1]: {=u8:?}, dly[2]: {=u8:?}, dly[3]: {=u8:?}, dly[4]: {=u8:?}, dly[5]: {=u8:?}, dly[6]: {=u8:?}, dly[7]: {=u8:?} }}",
+                self.dly(0usize),
+                self.dly(1usize),
+                self.dly(2usize),
+                self.dly(3usize),
+                self.dly(4usize),
+                self.dly(5usize),
+                self.dly(6usize),
+                self.dly(7usize)
+            )
+        }
+    }
+    #[doc = "GPIO high-speed low-voltage register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Hslvr(pub u32);
+    impl Hslvr {
+        #[doc = "Port x high-speed low-voltage configuration (y = 0..15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hslv(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Port x high-speed low-voltage configuration (y = 0..15)"]
+        #[inline(always)]
+        pub const fn set_hslv(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Hslvr {
+        #[inline(always)]
+        fn default() -> Hslvr {
+            Hslvr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Hslvr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Hslvr")
+                .field("hslv[0]", &self.hslv(0usize))
+                .field("hslv[1]", &self.hslv(1usize))
+                .field("hslv[2]", &self.hslv(2usize))
+                .field("hslv[3]", &self.hslv(3usize))
+                .field("hslv[4]", &self.hslv(4usize))
+                .field("hslv[5]", &self.hslv(5usize))
+                .field("hslv[6]", &self.hslv(6usize))
+                .field("hslv[7]", &self.hslv(7usize))
+                .field("hslv[8]", &self.hslv(8usize))
+                .field("hslv[9]", &self.hslv(9usize))
+                .field("hslv[10]", &self.hslv(10usize))
+                .field("hslv[11]", &self.hslv(11usize))
+                .field("hslv[12]", &self.hslv(12usize))
+                .field("hslv[13]", &self.hslv(13usize))
+                .field("hslv[14]", &self.hslv(14usize))
+                .field("hslv[15]", &self.hslv(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Hslvr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Hslvr {{ hslv[0]: {=bool:?}, hslv[1]: {=bool:?}, hslv[2]: {=bool:?}, hslv[3]: {=bool:?}, hslv[4]: {=bool:?}, hslv[5]: {=bool:?}, hslv[6]: {=bool:?}, hslv[7]: {=bool:?}, hslv[8]: {=bool:?}, hslv[9]: {=bool:?}, hslv[10]: {=bool:?}, hslv[11]: {=bool:?}, hslv[12]: {=bool:?}, hslv[13]: {=bool:?}, hslv[14]: {=bool:?}, hslv[15]: {=bool:?} }}",
+                self.hslv(0usize),
+                self.hslv(1usize),
+                self.hslv(2usize),
+                self.hslv(3usize),
+                self.hslv(4usize),
+                self.hslv(5usize),
+                self.hslv(6usize),
+                self.hslv(7usize),
+                self.hslv(8usize),
+                self.hslv(9usize),
+                self.hslv(10usize),
+                self.hslv(11usize),
+                self.hslv(12usize),
+                self.hslv(13usize),
+                self.hslv(14usize),
+                self.hslv(15usize)
             )
         }
     }
@@ -721,6 +1126,82 @@ pub mod regs {
             )
         }
     }
+    #[doc = "GPIO privileged configuration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Privcfgr(pub u32);
+    impl Privcfgr {
+        #[doc = "I/O pin y privileged-only configuration (y = 0..15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn priv_(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "I/O pin y privileged-only configuration (y = 0..15)"]
+        #[inline(always)]
+        pub const fn set_priv_(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Privcfgr {
+        #[inline(always)]
+        fn default() -> Privcfgr {
+            Privcfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Privcfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Privcfgr")
+                .field("priv_[0]", &self.priv_(0usize))
+                .field("priv_[1]", &self.priv_(1usize))
+                .field("priv_[2]", &self.priv_(2usize))
+                .field("priv_[3]", &self.priv_(3usize))
+                .field("priv_[4]", &self.priv_(4usize))
+                .field("priv_[5]", &self.priv_(5usize))
+                .field("priv_[6]", &self.priv_(6usize))
+                .field("priv_[7]", &self.priv_(7usize))
+                .field("priv_[8]", &self.priv_(8usize))
+                .field("priv_[9]", &self.priv_(9usize))
+                .field("priv_[10]", &self.priv_(10usize))
+                .field("priv_[11]", &self.priv_(11usize))
+                .field("priv_[12]", &self.priv_(12usize))
+                .field("priv_[13]", &self.priv_(13usize))
+                .field("priv_[14]", &self.priv_(14usize))
+                .field("priv_[15]", &self.priv_(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Privcfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Privcfgr {{ priv_[0]: {=bool:?}, priv_[1]: {=bool:?}, priv_[2]: {=bool:?}, priv_[3]: {=bool:?}, priv_[4]: {=bool:?}, priv_[5]: {=bool:?}, priv_[6]: {=bool:?}, priv_[7]: {=bool:?}, priv_[8]: {=bool:?}, priv_[9]: {=bool:?}, priv_[10]: {=bool:?}, priv_[11]: {=bool:?}, priv_[12]: {=bool:?}, priv_[13]: {=bool:?}, priv_[14]: {=bool:?}, priv_[15]: {=bool:?} }}",
+                self.priv_(0usize),
+                self.priv_(1usize),
+                self.priv_(2usize),
+                self.priv_(3usize),
+                self.priv_(4usize),
+                self.priv_(5usize),
+                self.priv_(6usize),
+                self.priv_(7usize),
+                self.priv_(8usize),
+                self.priv_(9usize),
+                self.priv_(10usize),
+                self.priv_(11usize),
+                self.priv_(12usize),
+                self.priv_(13usize),
+                self.priv_(14usize),
+                self.priv_(15usize)
+            )
+        }
+    }
     #[doc = "GPIO port pull-up/pull-down register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -794,6 +1275,158 @@ pub mod regs {
                 self.pupdr(13usize),
                 self.pupdr(14usize),
                 self.pupdr(15usize)
+            )
+        }
+    }
+    #[doc = "GPIO resource configuration lock register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Rcfglockr(pub u32);
+    impl Rcfglockr {
+        #[doc = "I/O pin y resource lock, locks SECy and PRIVy until reset (y = 0..15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rlock(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "I/O pin y resource lock, locks SECy and PRIVy until reset (y = 0..15)"]
+        #[inline(always)]
+        pub const fn set_rlock(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Rcfglockr {
+        #[inline(always)]
+        fn default() -> Rcfglockr {
+            Rcfglockr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rcfglockr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Rcfglockr")
+                .field("rlock[0]", &self.rlock(0usize))
+                .field("rlock[1]", &self.rlock(1usize))
+                .field("rlock[2]", &self.rlock(2usize))
+                .field("rlock[3]", &self.rlock(3usize))
+                .field("rlock[4]", &self.rlock(4usize))
+                .field("rlock[5]", &self.rlock(5usize))
+                .field("rlock[6]", &self.rlock(6usize))
+                .field("rlock[7]", &self.rlock(7usize))
+                .field("rlock[8]", &self.rlock(8usize))
+                .field("rlock[9]", &self.rlock(9usize))
+                .field("rlock[10]", &self.rlock(10usize))
+                .field("rlock[11]", &self.rlock(11usize))
+                .field("rlock[12]", &self.rlock(12usize))
+                .field("rlock[13]", &self.rlock(13usize))
+                .field("rlock[14]", &self.rlock(14usize))
+                .field("rlock[15]", &self.rlock(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rcfglockr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Rcfglockr {{ rlock[0]: {=bool:?}, rlock[1]: {=bool:?}, rlock[2]: {=bool:?}, rlock[3]: {=bool:?}, rlock[4]: {=bool:?}, rlock[5]: {=bool:?}, rlock[6]: {=bool:?}, rlock[7]: {=bool:?}, rlock[8]: {=bool:?}, rlock[9]: {=bool:?}, rlock[10]: {=bool:?}, rlock[11]: {=bool:?}, rlock[12]: {=bool:?}, rlock[13]: {=bool:?}, rlock[14]: {=bool:?}, rlock[15]: {=bool:?} }}",
+                self.rlock(0usize),
+                self.rlock(1usize),
+                self.rlock(2usize),
+                self.rlock(3usize),
+                self.rlock(4usize),
+                self.rlock(5usize),
+                self.rlock(6usize),
+                self.rlock(7usize),
+                self.rlock(8usize),
+                self.rlock(9usize),
+                self.rlock(10usize),
+                self.rlock(11usize),
+                self.rlock(12usize),
+                self.rlock(13usize),
+                self.rlock(14usize),
+                self.rlock(15usize)
+            )
+        }
+    }
+    #[doc = "GPIO secure configuration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Seccfgr(pub u32);
+    impl Seccfgr {
+        #[doc = "I/O pin y secure configuration (y = 0..15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sec(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "I/O pin y secure configuration (y = 0..15)"]
+        #[inline(always)]
+        pub const fn set_sec(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Seccfgr {
+        #[inline(always)]
+        fn default() -> Seccfgr {
+            Seccfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Seccfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Seccfgr")
+                .field("sec[0]", &self.sec(0usize))
+                .field("sec[1]", &self.sec(1usize))
+                .field("sec[2]", &self.sec(2usize))
+                .field("sec[3]", &self.sec(3usize))
+                .field("sec[4]", &self.sec(4usize))
+                .field("sec[5]", &self.sec(5usize))
+                .field("sec[6]", &self.sec(6usize))
+                .field("sec[7]", &self.sec(7usize))
+                .field("sec[8]", &self.sec(8usize))
+                .field("sec[9]", &self.sec(9usize))
+                .field("sec[10]", &self.sec(10usize))
+                .field("sec[11]", &self.sec(11usize))
+                .field("sec[12]", &self.sec(12usize))
+                .field("sec[13]", &self.sec(13usize))
+                .field("sec[14]", &self.sec(14usize))
+                .field("sec[15]", &self.sec(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Seccfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Seccfgr {{ sec[0]: {=bool:?}, sec[1]: {=bool:?}, sec[2]: {=bool:?}, sec[3]: {=bool:?}, sec[4]: {=bool:?}, sec[5]: {=bool:?}, sec[6]: {=bool:?}, sec[7]: {=bool:?}, sec[8]: {=bool:?}, sec[9]: {=bool:?}, sec[10]: {=bool:?}, sec[11]: {=bool:?}, sec[12]: {=bool:?}, sec[13]: {=bool:?}, sec[14]: {=bool:?}, sec[15]: {=bool:?} }}",
+                self.sec(0usize),
+                self.sec(1usize),
+                self.sec(2usize),
+                self.sec(3usize),
+                self.sec(4usize),
+                self.sec(5usize),
+                self.sec(6usize),
+                self.sec(7usize),
+                self.sec(8usize),
+                self.sec(9usize),
+                self.sec(10usize),
+                self.sec(11usize),
+                self.sec(12usize),
+                self.sec(13usize),
+                self.sec(14usize),
+                self.sec(15usize)
             )
         }
     }
@@ -908,9 +1541,9 @@ pub mod vals {
         LowSpeed = 0x0,
         #[doc = "Medium speed"]
         MediumSpeed = 0x01,
-        #[doc = "High speed"]
+        #[doc = "High speed (low speed on STM32F0/F3, which only have 3 speeds)"]
         HighSpeed = 0x02,
-        #[doc = "Very high speed"]
+        #[doc = "Very high speed (high speed on STM32F0/F3; reserved on STM32WBA)"]
         VeryHighSpeed = 0x03,
     }
     impl Ospeedr {

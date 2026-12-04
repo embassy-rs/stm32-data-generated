@@ -187,14 +187,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Rxonly"),
                 },
                 Field {
-                    name: "crcl",
-                    description: Some("CRC length"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Crcl"),
-                },
-                Field {
                     name: "dff",
                     description: Some("Data frame format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
@@ -267,14 +259,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "nssp",
-                    description: Some("NSS pulse management"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "frf",
                     description: Some("Frame format"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
@@ -305,38 +289,6 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 1,
                     array: None,
                     enumm: None,
-                },
-                Field {
-                    name: "ds",
-                    description: Some("Data size"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: Some("Ds"),
-                },
-                Field {
-                    name: "frxth",
-                    description: Some("FIFO reception threshold"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Frxth"),
-                },
-                Field {
-                    name: "ldma_rx",
-                    description: Some("Last DMA transfer for reception"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Odd"),
-                },
-                Field {
-                    name: "ldma_tx",
-                    description: Some("Last DMA transfer for transmission"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Odd"),
                 },
             ],
         },
@@ -434,6 +386,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "i2smod",
                     description: Some("I2S mode selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "astrten",
+                    description: Some("Asynchronous start enable (only on STM32F410/F412/F413/F423/F446)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -558,27 +518,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "fre",
-                    description: Some("TI frame format error"),
+                    description: Some("Frame format error"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
-                },
-                Field {
-                    name: "frlvl",
-                    description: Some("FIFO reception level"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Frl"),
-                },
-                Field {
-                    name: "ftlvl",
-                    description: Some("FIFO transmission level"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Frl"),
                 },
             ],
         },
@@ -765,23 +709,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Crcl",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Bits16",
-                    description: Some("16-bit CRC length"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Bits8",
-                    description: Some("8-bit CRC length"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "Crcnext",
             description: None,
             bit_size: 1,
@@ -838,78 +765,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Ds",
-            description: None,
-            bit_size: 4,
-            variants: &[
-                EnumVariant {
-                    name: "Bits10",
-                    description: Some("10-bit"),
-                    value: 9,
-                },
-                EnumVariant {
-                    name: "Bits11",
-                    description: Some("11-bit"),
-                    value: 10,
-                },
-                EnumVariant {
-                    name: "Bits12",
-                    description: Some("12-bit"),
-                    value: 11,
-                },
-                EnumVariant {
-                    name: "Bits13",
-                    description: Some("13-bit"),
-                    value: 12,
-                },
-                EnumVariant {
-                    name: "Bits14",
-                    description: Some("14-bit"),
-                    value: 13,
-                },
-                EnumVariant {
-                    name: "Bits15",
-                    description: Some("15-bit"),
-                    value: 14,
-                },
-                EnumVariant {
-                    name: "Bits16",
-                    description: Some("16-bit"),
-                    value: 15,
-                },
-                EnumVariant {
-                    name: "Bits4",
-                    description: Some("4-bit"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Bits5",
-                    description: Some("5-bit"),
-                    value: 4,
-                },
-                EnumVariant {
-                    name: "Bits6",
-                    description: Some("6-bit"),
-                    value: 5,
-                },
-                EnumVariant {
-                    name: "Bits7",
-                    description: Some("7-bit"),
-                    value: 6,
-                },
-                EnumVariant {
-                    name: "Bits8",
-                    description: Some("8-bit"),
-                    value: 7,
-                },
-                EnumVariant {
-                    name: "Bits9",
-                    description: Some("9-bit"),
-                    value: 8,
-                },
-            ],
-        },
-        Enum {
             name: "Frf",
             description: None,
             bit_size: 1,
@@ -922,54 +777,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Ti",
                     description: Some("SPI TI mode"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Frl",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Empty",
-                    description: Some("Rx FIFO Empty"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Full",
-                    description: Some("Rx FIFO full"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Half",
-                    description: Some("Rx 1/2 FIFO"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Quarter",
-                    description: Some("Rx 1/4 FIFO"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Frxth",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Half",
-                    description: Some(
-                        "RXNE event is generated if the FIFO level is greater than or equal to 1/2 (16-bit)",
-                    ),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Quarter",
-                    description: Some(
-                        "RXNE event is generated if the FIFO level is greater than or equal to 1/4 (8-bit)",
-                    ),
                     value: 1,
                 },
             ],
@@ -1069,12 +876,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Even",
-                    description: Some("Even Value"),
+                    description: Some("Real divider value is I2SDIV * 2"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Odd",
-                    description: Some("Odd Value"),
+                    description: Some("Real divider value is (I2SDIV * 2) + 1"),
                     value: 1,
                 },
             ],

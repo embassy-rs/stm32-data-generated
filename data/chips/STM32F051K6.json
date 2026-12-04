@@ -1101,7 +1101,7 @@
             "kernel_clock": "HCLK1",
             "enable": {
               "register": "AHBENR",
-              "field": "DMAEN"
+              "field": "DMA1EN"
             }
           },
           "interrupts": [
@@ -2617,7 +2617,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v1",
+            "version": "v3",
             "block": "TSC"
           },
           "rcc": {
@@ -2896,10 +2896,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART2SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART2EN"

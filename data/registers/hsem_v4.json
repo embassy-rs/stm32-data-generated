@@ -1,10 +1,10 @@
 {
   "block/HSEM": {
-    "description": "Hardware semaphore.",
+    "description": "Hardware semaphore (HSEM).",
     "items": [
       {
         "name": "R",
-        "description": "HSEM register HSEM_R%s HSEM_R31.",
+        "description": "HSEM semaphore register.",
         "array": {
           "len": 16,
           "stride": 4
@@ -74,7 +74,7 @@
       },
       {
         "name": "KEYR",
-        "description": "HSEM Interrupt clear register.",
+        "description": "HSEM clear semaphore key register.",
         "byte_offset": 324,
         "fieldset": "KEYR"
       }
@@ -85,7 +85,7 @@
     "fields": [
       {
         "name": "COREID",
-        "description": "COREID.",
+        "description": "Core ID of semaphores to be cleared (MASTERID in RM).",
         "bit_offset": 8,
         "bit_size": 4
       },
@@ -102,7 +102,7 @@
     "fields": [
       {
         "name": "ISC",
-        "description": "Interrupt(N) semaphore n clear bit.",
+        "description": "Interrupt semaphore n clear bit.",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -132,7 +132,7 @@
     "fields": [
       {
         "name": "ISF",
-        "description": "Interrupt(N) semaphore n status bit before enable (mask).",
+        "description": "Interrupt semaphore n status bit before enable (mask).",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -143,7 +143,7 @@
     ]
   },
   "fieldset/KEYR": {
-    "description": "HSEM Interrupt clear register.",
+    "description": "HSEM clear semaphore key register.",
     "fields": [
       {
         "name": "KEY",
@@ -158,7 +158,7 @@
     "fields": [
       {
         "name": "MISF",
-        "description": "masked interrupt(N) semaphore n status bit after enable (mask).",
+        "description": "Masked interrupt semaphore n status bit after enable (mask).",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -169,7 +169,7 @@
     ]
   },
   "fieldset/R": {
-    "description": "HSEM register HSEM_R%s HSEM_R31.",
+    "description": "HSEM semaphore register.",
     "fields": [
       {
         "name": "PROCID",
@@ -179,7 +179,7 @@
       },
       {
         "name": "COREID",
-        "description": "Semaphore COREID.",
+        "description": "Semaphore core ID (MASTERID in RM).",
         "bit_offset": 8,
         "bit_size": 4
       },
@@ -202,7 +202,7 @@
       },
       {
         "name": "COREID",
-        "description": "Semaphore COREID.",
+        "description": "Semaphore core ID (MASTERID in RM).",
         "bit_offset": 8,
         "bit_size": 4
       },

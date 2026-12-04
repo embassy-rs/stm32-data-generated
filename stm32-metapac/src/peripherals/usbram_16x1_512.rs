@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "USB Endpoint memory"]
+#[doc = "USB packet memory (PMA), 512 bytes, one 16-bit half-word per 32-bit APB word (element n is PMA bytes 2n..2n+1, APB offset = 2 x PMA address)"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Usbram {
     ptr: *mut u8,
@@ -19,7 +19,7 @@ impl Usbram {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "USB Endpoint memory"]
+    #[doc = "USB packet memory (PMA), 512 bytes, one 16-bit half-word per 32-bit APB word (element n is PMA bytes 2n..2n+1, APB offset = 2 x PMA address)"]
     #[inline(always)]
     pub const fn mem(self, n: usize) -> crate::common::Reg<u16, crate::common::RW> {
         assert!(n < 256usize);

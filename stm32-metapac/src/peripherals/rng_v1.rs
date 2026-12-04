@@ -65,14 +65,14 @@ pub mod regs {
         pub const fn set_ie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Clock error detection"]
+        #[doc = "Clock error detection (reserved on STM32F2 and STM32F405/407/415/417/427/429/437/439)"]
         #[must_use]
         #[inline(always)]
         pub const fn ced(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Clock error detection"]
+        #[doc = "Clock error detection (reserved on STM32F2 and STM32F405/407/415/417/427/429/437/439)"]
         #[inline(always)]
         pub const fn set_ced(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);

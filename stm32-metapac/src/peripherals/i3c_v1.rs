@@ -18,12 +18,12 @@ impl DataRegs {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "I3C receive data byte register."]
+    #[doc = "I3C data byte register."]
     #[inline(always)]
     pub const fn dr(self) -> crate::common::Reg<regs::Dr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "I3C receive data word register."]
+    #[doc = "I3C data word register."]
     #[inline(always)]
     pub const fn dwr(self) -> crate::common::Reg<regs::Dwr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
@@ -47,12 +47,12 @@ impl I3c {
     }
     #[doc = "I3C message control register."]
     #[inline(always)]
-    pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
+    pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "I3C message control register alternate."]
     #[inline(always)]
-    pub const fn cr_alternate(self) -> crate::common::Reg<regs::CrAlternate, crate::common::RW> {
+    pub const fn cr_alternate(self) -> crate::common::Reg<regs::CrAlternate, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "I3C configuration register."]
@@ -80,22 +80,22 @@ impl I3c {
     }
     #[doc = "I3C status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[doc = "I3C status error register."]
     #[inline(always)]
-    pub const fn ser(self) -> crate::common::Reg<regs::Ser, crate::common::RW> {
+    pub const fn ser(self) -> crate::common::Reg<regs::Ser, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
     #[doc = "I3C received message register."]
     #[inline(always)]
-    pub const fn rmr(self) -> crate::common::Reg<regs::Rmr, crate::common::RW> {
+    pub const fn rmr(self) -> crate::common::Reg<regs::Rmr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
     }
     #[doc = "I3C event register."]
     #[inline(always)]
-    pub const fn evr(self) -> crate::common::Reg<regs::Evr, crate::common::RW> {
+    pub const fn evr(self) -> crate::common::Reg<regs::Evr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
     #[doc = "I3C interrupt enable register."]
@@ -105,15 +105,20 @@ impl I3c {
     }
     #[doc = "I3C clear event register."]
     #[inline(always)]
-    pub const fn cevr(self) -> crate::common::Reg<regs::Cevr, crate::common::RW> {
+    pub const fn cevr(self) -> crate::common::Reg<regs::Cevr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x58usize) as _) }
+    }
+    #[doc = "I3C masked interrupt status register. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+    #[inline(always)]
+    pub const fn misr(self) -> crate::common::Reg<regs::Misr, crate::common::R> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
     }
     #[doc = "I3C own device characteristics register."]
     #[inline(always)]
     pub const fn devr0(self) -> crate::common::Reg<regs::Devr0, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "I3C device 1 characteristics register."]
+    #[doc = "I3C device x (x=1..4) characteristics register. Array index 0 is I3C_DEVR1."]
     #[inline(always)]
     pub const fn devr(self, n: usize) -> crate::common::Reg<regs::Devr, crate::common::RW> {
         assert!(n < 4usize);
@@ -128,6 +133,11 @@ impl I3c {
     #[inline(always)]
     pub const fn maxwlr(self) -> crate::common::Reg<regs::Maxwlr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x94usize) as _) }
+    }
+    #[doc = "I3C I2C target configuration register. Only on STM32H543/553, H7P and U356/366."]
+    #[inline(always)]
+    pub const fn i2ccfgr(self) -> crate::common::Reg<regs::I2ccfgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x98usize) as _) }
     }
     #[doc = "I3C timing register 0."]
     #[inline(always)]
@@ -164,7 +174,7 @@ impl I3c {
     pub const fn crcapr(self) -> crate::common::Reg<regs::Crcapr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xccusize) as _) }
     }
-    #[doc = "I3C get capability register."]
+    #[doc = "I3C get max data speed register."]
     #[inline(always)]
     pub const fn getmxdsr(self) -> crate::common::Reg<regs::Getmxdsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xd0usize) as _) }
@@ -775,6 +785,54 @@ pub mod regs {
         pub const fn set_cflush(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
+        #[doc = "FCF generation disable (when I3C is acting as controller). Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fcfdis(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FCF generation disable (when I3C is acting as controller). Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[inline(always)]
+        pub const fn set_fcfdis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
+        #[doc = "Hardware trigger signal selection (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trigsel(&self) -> u8 {
+            let val = (self.0 >> 24usize) & 0x0f;
+            val as u8
+        }
+        #[doc = "Hardware trigger signal selection (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3."]
+        #[inline(always)]
+        pub const fn set_trigsel(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x0f << 24usize)) | (((val as u32) & 0x0f) << 24usize);
+        }
+        #[doc = "Hardware trigger signal polarity (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trigpol(&self) -> super::vals::Trigpol {
+            let val = (self.0 >> 28usize) & 0x01;
+            super::vals::Trigpol::from_bits(val as u8)
+        }
+        #[doc = "Hardware trigger signal polarity (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3."]
+        #[inline(always)]
+        pub const fn set_trigpol(&mut self, val: super::vals::Trigpol) {
+            self.0 = (self.0 & !(0x01 << 28usize)) | (((val.to_bits() as u32) & 0x01) << 28usize);
+        }
+        #[doc = "Hardware trigger enable (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn trighwen(&self) -> bool {
+            let val = (self.0 >> 29usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Hardware trigger enable (when I3C is acting as controller). Can be modified only when EN = 0. Only on STM32U3."]
+        #[inline(always)]
+        pub const fn set_trighwen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+        }
         #[doc = "frame transfer set (a.k.a. software trigger) (when I3C is acting as controller) This bit can only be written. When I3C is acting as I3C controller: Note: If this bit is not set, the other alternative for the software to initiate a frame transfer is to directly write the first control word register (i.e. I3C_CR) while C-FIFO is empty (i.e. I3C_EVR.CFEF=1). Then, if the first written control word is not tagged as a message end (i.e I3C_CR.MEND=0), it causes the hardware to assert the flag I3C_EVR.CFNFF (C-FIFO not full and a next control word is needed)."]
         #[must_use]
         #[inline(always)]
@@ -817,6 +875,10 @@ pub mod regs {
                 .field("tmode", &self.tmode())
                 .field("cdmaen", &self.cdmaen())
                 .field("cflush", &self.cflush())
+                .field("fcfdis", &self.fcfdis())
+                .field("trigsel", &self.trigsel())
+                .field("trigpol", &self.trigpol())
+                .field("trighwen", &self.trighwen())
                 .field("tsfset", &self.tsfset())
                 .finish()
         }
@@ -826,7 +888,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr {{ en: {=bool:?}, crinit: {:?}, noarbh: {=bool:?}, rstptrn: {=bool:?}, exitptrn: {=bool:?}, hksdaen: {=bool:?}, hjack: {=bool:?}, rxdmaen: {=bool:?}, rxflush: {=bool:?}, rxthres: {:?}, txdmaen: {=bool:?}, txflush: {=bool:?}, txthres: {:?}, sdmaen: {=bool:?}, sflush: {=bool:?}, rmode: {=bool:?}, tmode: {=bool:?}, cdmaen: {=bool:?}, cflush: {=bool:?}, tsfset: {=bool:?} }}",
+                "Cfgr {{ en: {=bool:?}, crinit: {:?}, noarbh: {=bool:?}, rstptrn: {=bool:?}, exitptrn: {=bool:?}, hksdaen: {=bool:?}, hjack: {=bool:?}, rxdmaen: {=bool:?}, rxflush: {=bool:?}, rxthres: {:?}, txdmaen: {=bool:?}, txflush: {=bool:?}, txthres: {:?}, sdmaen: {=bool:?}, sflush: {=bool:?}, rmode: {=bool:?}, tmode: {=bool:?}, cdmaen: {=bool:?}, cflush: {=bool:?}, fcfdis: {=bool:?}, trigsel: {=u8:?}, trigpol: {:?}, trighwen: {=bool:?}, tsfset: {=bool:?} }}",
                 self.en(),
                 self.crinit(),
                 self.noarbh(),
@@ -846,6 +908,10 @@ pub mod regs {
                 self.tmode(),
                 self.cdmaen(),
                 self.cflush(),
+                self.fcfdis(),
+                self.trigsel(),
+                self.trigpol(),
+                self.trighwen(),
                 self.tsfset()
             )
         }
@@ -905,9 +971,9 @@ are ignored. If I3C_CFGR.EXITPTRN=1, an HDR exit pattern is emitted on the bus t
 and must be consistently programmed vs the maximum IBI payload data size which is defined by I3C_IBIDR.IBIP\\[2:0\\]. Others: reserved."]
         #[must_use]
         #[inline(always)]
-        pub const fn mtype(&self) -> u8 {
+        pub const fn mtype(&self) -> super::vals::Mtype {
             let val = (self.0 >> 27usize) & 0x0f;
-            val as u8
+            super::vals::Mtype::from_bits(val as u8)
         }
         #[doc = "message type (whatever I3C is acting as controller/target) Bits\\[26:0\\]
 are ignored. After M2 error detection on an I3C SDR message, this is needed for SCL “stuck at” recovery. Bits\\[26:0\\]
@@ -922,8 +988,8 @@ are ignored. If I3C_CFGR.EXITPTRN=1, an HDR exit pattern is emitted on the bus t
 + RnW=1 (+Ack/Nack from controller) When acknowledged from controller, the next (optional, depending on I3C_BCR.BCR2) transmitted IBI payload data is defined by I3C_CR.DCNT\\[15:0\\]
 and must be consistently programmed vs the maximum IBI payload data size which is defined by I3C_IBIDR.IBIP\\[2:0\\]. Others: reserved."]
         #[inline(always)]
-        pub const fn set_mtype(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 27usize)) | (((val as u32) & 0x0f) << 27usize);
+        pub const fn set_mtype(&mut self, val: super::vals::Mtype) {
+            self.0 = (self.0 & !(0x0f << 27usize)) | (((val.to_bits() as u32) & 0x0f) << 27usize);
         }
         #[doc = "message end type (when the I3C is acting as controller)."]
         #[must_use]
@@ -961,7 +1027,7 @@ and must be consistently programmed vs the maximum IBI payload data size which i
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ dcnt: {=u16:?}, rnw: {:?}, add: {=u8:?}, mtype: {=u8:?}, mend: {:?} }}",
+                "Cr {{ dcnt: {=u16:?}, rnw: {:?}, add: {=u8:?}, mtype: {:?}, mend: {:?} }}",
                 self.dcnt(),
                 self.rnw(),
                 self.add(),
@@ -1003,15 +1069,15 @@ and must be consistently programmed vs the maximum IBI payload data size which i
 (CCC\\[7:0\\]) is the emitted 8-bit CCC code If Bit\\[23\\]=CCC\\[7\\]=1: this is the 1st part of an I3C SDR direct CCC command The transferred direct CCC command message is: {S / S+7’h7E +RnW=0 / Sr+*} + (direct CCC + T) + (8-bit Data + T)* + Sr After a S (START), depending on I3C_CFGR.NOARBH, the arbitrable header (7’h7E+RnW=0) is inserted or not. Sr+*: after a Sr (Repeated Start), the hardware automatically inserts (7’h7E+R/W). If Bit\\[23\\]=CCC\\[7\\]=0: this is an I3C SDR broadcast CCC command (including ENTDAA and ENTHDR0) The transferred broadcast CCC command message is: {S / S+7’h7E +RnW=0 / Sr+*} + (broadcast CCC + T) + (8-bit Data + T)* + Sr/P After a S (START), depending on I3C_CFGR.NOARBH, the arbitrable header (7’h7E+RnW=0) is inserted or not. Sr+*: after a Sr (Repeated Start), the hardware automatically inserts (7’h7E+R/W). others: reserved."]
         #[must_use]
         #[inline(always)]
-        pub const fn mtype(&self) -> u8 {
+        pub const fn mtype(&self) -> super::vals::Mtype {
             let val = (self.0 >> 27usize) & 0x0f;
-            val as u8
+            super::vals::Mtype::from_bits(val as u8)
         }
         #[doc = "message type (when I3C is acting as controller) Bits\\[23:16\\]
 (CCC\\[7:0\\]) is the emitted 8-bit CCC code If Bit\\[23\\]=CCC\\[7\\]=1: this is the 1st part of an I3C SDR direct CCC command The transferred direct CCC command message is: {S / S+7’h7E +RnW=0 / Sr+*} + (direct CCC + T) + (8-bit Data + T)* + Sr After a S (START), depending on I3C_CFGR.NOARBH, the arbitrable header (7’h7E+RnW=0) is inserted or not. Sr+*: after a Sr (Repeated Start), the hardware automatically inserts (7’h7E+R/W). If Bit\\[23\\]=CCC\\[7\\]=0: this is an I3C SDR broadcast CCC command (including ENTDAA and ENTHDR0) The transferred broadcast CCC command message is: {S / S+7’h7E +RnW=0 / Sr+*} + (broadcast CCC + T) + (8-bit Data + T)* + Sr/P After a S (START), depending on I3C_CFGR.NOARBH, the arbitrable header (7’h7E+RnW=0) is inserted or not. Sr+*: after a Sr (Repeated Start), the hardware automatically inserts (7’h7E+R/W). others: reserved."]
         #[inline(always)]
-        pub const fn set_mtype(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 27usize)) | (((val as u32) & 0x0f) << 27usize);
+        pub const fn set_mtype(&mut self, val: super::vals::Mtype) {
+            self.0 = (self.0 & !(0x0f << 27usize)) | (((val.to_bits() as u32) & 0x0f) << 27usize);
         }
         #[doc = "message end type (when I3C is acting as controller)."]
         #[must_use]
@@ -1048,7 +1114,7 @@ and must be consistently programmed vs the maximum IBI payload data size which i
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "CrAlternate {{ dcnt: {=u16:?}, ccc: {=u8:?}, mtype: {=u8:?}, mend: {:?} }}",
+                "CrAlternate {{ dcnt: {=u16:?}, ccc: {=u8:?}, mtype: {:?}, mend: {:?} }}",
                 self.dcnt(),
                 self.ccc(),
                 self.mtype(),
@@ -1230,9 +1296,9 @@ or IBIDEN, the software must wait for this field DIS to be de-asserted by hardwa
 or IBIDEN."]
         #[must_use]
         #[inline(always)]
-        pub const fn dis(&self) -> super::vals::Dis {
+        pub const fn dis(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
-            super::vals::Dis::from_bits(val as u8)
+            val != 0
         }
         #[doc = "DA\\[6:0\\]
 write disabled (when the I3C is acting as controller) When the I3C is acting as controller, once that software set IBIACK=1 or CRACK=1, this read bit is set by hardware (i.e. DIS=1) to lock the configured DA\\[6:0\\]
@@ -1240,8 +1306,8 @@ and IBIDEN values. Then, to be able to next modify DA\\[6:0\\]
 or IBIDEN, the software must wait for this field DIS to be de-asserted by hardware (i.e. polling on DIS=0) before modifying these two assigned values to the target x. Indeed, the target may be requesting an IBI or a controller-role meanwhile the controller intends to modify DA\\[6:0\\]
 or IBIDEN."]
         #[inline(always)]
-        pub const fn set_dis(&mut self, val: super::vals::Dis) {
-            self.0 = (self.0 & !(0x01 << 31usize)) | (((val.to_bits() as u32) & 0x01) << 31usize);
+        pub const fn set_dis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
     impl Default for Devr {
@@ -1268,7 +1334,7 @@ or IBIDEN."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Devr {{ da: {=u8:?}, ibiack: {:?}, crack: {:?}, ibiden: {=bool:?}, susp: {=bool:?}, dis: {:?} }}",
+                "Devr {{ da: {=u8:?}, ibiack: {:?}, crack: {:?}, ibiden: {=bool:?}, susp: {=bool:?}, dis: {=bool:?} }}",
                 self.da(),
                 self.ibiack(),
                 self.crack(),
@@ -1343,17 +1409,17 @@ or IBIDEN."]
         pub const fn set_hjen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "activity state (when the I3C is acting as target) This read field is updated by hardware on the reception of a ENTASx CCC (enter activity state, with x=0-3):."]
+        #[doc = "activity state (when the I3C is acting as target) This read field is updated by hardware on the reception of a ENTASx CCC (enter activity state, with x=0-3)."]
         #[must_use]
         #[inline(always)]
-        pub const fn as_(&self) -> u8 {
+        pub const fn as_(&self) -> super::vals::As {
             let val = (self.0 >> 20usize) & 0x03;
-            val as u8
+            super::vals::As::from_bits(val as u8)
         }
-        #[doc = "activity state (when the I3C is acting as target) This read field is updated by hardware on the reception of a ENTASx CCC (enter activity state, with x=0-3):."]
+        #[doc = "activity state (when the I3C is acting as target) This read field is updated by hardware on the reception of a ENTASx CCC (enter activity state, with x=0-3)."]
         #[inline(always)]
-        pub const fn set_as_(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val as u32) & 0x03) << 20usize);
+        pub const fn set_as_(&mut self, val: super::vals::As) {
+            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
         }
         #[doc = "reset action/level on received reset pattern (when the I3C is acting as target) This read field is used by hardware on the reception of a direct read RSTACT CCC in order to return the corresponding data byte on the I3C bus. This read field is updated by hardware on the reception of a broadcast or direct write RSTACT CCC (target reset action). Only the defining bytes 0x00, 0x01 and 0x02 are mapped, and RSTACT\\[1:0\\]
 = Defining Byte\\[1:0\\]. a) partially reset the I3C peripheral, by a write and clear of the enable bit of the i3C configuration register (i.e. write I3C_CFGR.EN=0). This reset the I3C bus interface and the I3C kernel sub-parts, without modifying the content of the I3C APB registers (excepted the I3C_CFGR.EN bit). b) reset fully the I3C peripheral including all its registers via a write and set to the I3C reset control bit of the RCC (Reset and Clock Controller) register. a system reset. This has the same impact as a pin reset (i.e. NRST=0) (refer to RCC functional description - Reset part): – the software writes and set the AICR.SYSRESETREQ register control bit, when the device is controlled by a CortexTM-M. – the software writes and set the RCC_GRSTCSETR.SYSRST=1, when the device is controlled by a CortexTM-A."]
@@ -1412,7 +1478,7 @@ dictates the reset action to be performed by the software if any. If RSTVAL=0: w
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Devr0 {{ daval: {=bool:?}, da: {=u8:?}, ibien: {=bool:?}, cren: {=bool:?}, hjen: {=bool:?}, as_: {=u8:?}, rstact: {:?}, rstval: {=bool:?} }}",
+                "Devr0 {{ daval: {=bool:?}, da: {=u8:?}, ibien: {=bool:?}, cren: {=bool:?}, hjen: {=bool:?}, as_: {:?}, rstact: {:?}, rstval: {=bool:?} }}",
                 self.daval(),
                 self.da(),
                 self.ibien(),
@@ -1424,19 +1490,19 @@ dictates the reset action to be performed by the software if any. If RSTVAL=0: w
             )
         }
     }
-    #[doc = "I3C receive data byte register."]
+    #[doc = "I3C data byte register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dr(pub u32);
     impl Dr {
-        #[doc = "8-bit received data on I3C bus."]
+        #[doc = "8-bit data (received or to be transmitted) on I3C bus."]
         #[must_use]
         #[inline(always)]
         pub const fn db(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "8-bit received data on I3C bus."]
+        #[doc = "8-bit data (received or to be transmitted) on I3C bus."]
         #[inline(always)]
         pub const fn set_db(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -1460,12 +1526,12 @@ dictates the reset action to be performed by the software if any. If RSTVAL=0: w
             defmt::write!(f, "Dr {{ db: {=u8:?} }}", self.db())
         }
     }
-    #[doc = "I3C receive data word register."]
+    #[doc = "I3C data word register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dwr(pub u32);
     impl Dwr {
-        #[doc = "8-bit received data (earliest byte on I3C bus)."]
+        #[doc = "8-bit data (received or to be transmitted, index 0 is the earliest byte on I3C bus)."]
         #[must_use]
         #[inline(always)]
         pub const fn db(&self, n: usize) -> u8 {
@@ -1474,7 +1540,7 @@ dictates the reset action to be performed by the software if any. If RSTVAL=0: w
             let val = (self.0 >> offs) & 0xff;
             val as u8
         }
-        #[doc = "8-bit received data (earliest byte on I3C bus)."]
+        #[doc = "8-bit data (received or to be transmitted, index 0 is the earliest byte on I3C bus)."]
         #[inline(always)]
         pub const fn set_db(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -2054,26 +2120,26 @@ value. This bit is used to return the GETCAP3 byte in response to the GETCAPS CC
         #[doc = "controller hand-off activity state This bit is written by software during bus initialization (i.e. I3C_CFGR.EN=0) and indicates in which initial activity state the (other) current controller should expect the I3C bus after a controller-role hand-off to this controller-capable I3C, when returning the defining byte CRHDLY (0x91) to a GETMXDS CCC. This 2-bit field is used to return the CRHDLY1 byte in response to the GETCAPS CCC format 3, in order to state which is the activity state of this I3C when becoming controller after a controller-role hand-off, and consequently the time the former controller should wait before testing this I3C to be confirmed its ownership."]
         #[must_use]
         #[inline(always)]
-        pub const fn hoffas(&self) -> u8 {
+        pub const fn hoffas(&self) -> super::vals::As {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::As::from_bits(val as u8)
         }
         #[doc = "controller hand-off activity state This bit is written by software during bus initialization (i.e. I3C_CFGR.EN=0) and indicates in which initial activity state the (other) current controller should expect the I3C bus after a controller-role hand-off to this controller-capable I3C, when returning the defining byte CRHDLY (0x91) to a GETMXDS CCC. This 2-bit field is used to return the CRHDLY1 byte in response to the GETCAPS CCC format 3, in order to state which is the activity state of this I3C when becoming controller after a controller-role hand-off, and consequently the time the former controller should wait before testing this I3C to be confirmed its ownership."]
         #[inline(always)]
-        pub const fn set_hoffas(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_hoffas(&mut self, val: super::vals::As) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
         #[doc = "GETMXDS CCC format."]
         #[must_use]
         #[inline(always)]
-        pub const fn fmt(&self) -> u8 {
+        pub const fn fmt(&self) -> super::vals::Fmt {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::Fmt::from_bits(val as u8)
         }
         #[doc = "GETMXDS CCC format."]
         #[inline(always)]
-        pub const fn set_fmt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_fmt(&mut self, val: super::vals::Fmt) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "programmed byte of the 3-byte MaxRdTurn (maximum read turnaround byte) This bit is written by software during bus initialization (i.e. I3C_CFGR.EN=0) and writes the value of the selected byte (via the FMT\\[1:0\\]
 field) of the 3-byte MaxRdTurn which is returned in response to the GETMXDS CCC format 2 to encode the maximum read turnaround time."]
@@ -2126,11 +2192,109 @@ bits."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Getmxdsr {{ hoffas: {=u8:?}, fmt: {=u8:?}, rdturn: {=u8:?}, tsco: {=bool:?} }}",
+                "Getmxdsr {{ hoffas: {:?}, fmt: {:?}, rdturn: {=u8:?}, tsco: {=bool:?} }}",
                 self.hoffas(),
                 self.fmt(),
                 self.rdturn(),
                 self.tsco()
+            )
+        }
+    }
+    #[doc = "I3C I2C target configuration register. Only on STM32H543/553, H7P and U356/366. Can be written only when EN = 0."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct I2ccfgr(pub u32);
+    impl I2ccfgr {
+        #[doc = "7-bit static address valid (when the I3C peripheral is initialized as target)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn saval(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "7-bit static address valid (when the I3C peripheral is initialized as target)."]
+        #[inline(always)]
+        pub const fn set_saval(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "7-bit static address (when the I3C peripheral is initialized as target)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sa(&self) -> u8 {
+            let val = (self.0 >> 1usize) & 0x7f;
+            val as u8
+        }
+        #[doc = "7-bit static address (when the I3C peripheral is initialized as target)."]
+        #[inline(always)]
+        pub const fn set_sa(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x7f << 1usize)) | (((val as u32) & 0x7f) << 1usize);
+        }
+        #[doc = "Minimum I3C target address 7'h01 is valid (when the I3C peripheral is initialized as target). When set, a direct SETDASA CCC with 7'h01 address is acknowledged."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn maval(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Minimum I3C target address 7'h01 is valid (when the I3C peripheral is initialized as target). When set, a direct SETDASA CCC with 7'h01 address is acknowledged."]
+        #[inline(always)]
+        pub const fn set_maval(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "Analog filter enable (when the I3C peripheral is initialized as target), enables the 50 ns spike filter on SCL and SDA for I2C Fm/Fm+ buses."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn anfon(&self) -> bool {
+            let val = (self.0 >> 28usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Analog filter enable (when the I3C peripheral is initialized as target), enables the 50 ns spike filter on SCL and SDA for I2C Fm/Fm+ buses."]
+        #[inline(always)]
+        pub const fn set_anfon(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
+        }
+        #[doc = "High drive enable for Fast-mode plus (when the I3C peripheral is initialized as target), enables the 20 mA drive on SCL and SDA."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fmp(&self) -> bool {
+            let val = (self.0 >> 29usize) & 0x01;
+            val != 0
+        }
+        #[doc = "High drive enable for Fast-mode plus (when the I3C peripheral is initialized as target), enables the 20 mA drive on SCL and SDA."]
+        #[inline(always)]
+        pub const fn set_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+        }
+    }
+    impl Default for I2ccfgr {
+        #[inline(always)]
+        fn default() -> I2ccfgr {
+            I2ccfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for I2ccfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("I2ccfgr")
+                .field("saval", &self.saval())
+                .field("sa", &self.sa())
+                .field("maval", &self.maval())
+                .field("anfon", &self.anfon())
+                .field("fmp", &self.fmp())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for I2ccfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "I2ccfgr {{ saval: {=bool:?}, sa: {=u8:?}, maval: {=bool:?}, anfon: {=bool:?}, fmp: {=bool:?} }}",
+                self.saval(),
+                self.sa(),
+                self.maval(),
+                self.anfon(),
+                self.fmp()
             )
         }
     }
@@ -2625,6 +2789,356 @@ mandatory data byte)."]
             defmt::write!(f, "Maxwlr {{ ml: {=u16:?} }}", self.ml())
         }
     }
+    #[doc = "I3C masked interrupt status register. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Misr(pub u32);
+    impl Misr {
+        #[doc = "masked interrupt status for CFNFF (logical AND of CFNFIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cfnfmis(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for CFNFF (logical AND of CFNFIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_cfnfmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "masked interrupt status for SFNEF (logical AND of SFNEIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sfnemis(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for SFNEF (logical AND of SFNEIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_sfnemis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
+        #[doc = "masked interrupt status for TXFNFF (logical AND of TXFNFIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn txfnfmis(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for TXFNFF (logical AND of TXFNFIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_txfnfmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "masked interrupt status for RXFNEF (logical AND of RXFNEIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rxfnemis(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for RXFNEF (logical AND of RXFNEIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_rxfnemis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "masked interrupt status for FCF (logical AND of FCIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fcmis(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for FCF (logical AND of FCIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_fcmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
+        #[doc = "masked interrupt status for RXTGTENDF (logical AND of RXTGTENDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rxtgtendmis(&self) -> bool {
+            let val = (self.0 >> 10usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for RXTGTENDF (logical AND of RXTGTENDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_rxtgtendmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+        }
+        #[doc = "masked interrupt status for ERRF (logical AND of ERRIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn errmis(&self) -> bool {
+            let val = (self.0 >> 11usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for ERRF (logical AND of ERRIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_errmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        }
+        #[doc = "masked interrupt status for IBIF (logical AND of IBIIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ibimis(&self) -> bool {
+            let val = (self.0 >> 15usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for IBIF (logical AND of IBIIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_ibimis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        }
+        #[doc = "masked interrupt status for IBIENDF (logical AND of IBIENDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ibiendmis(&self) -> bool {
+            let val = (self.0 >> 16usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for IBIENDF (logical AND of IBIENDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_ibiendmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        }
+        #[doc = "masked interrupt status for CRF (logical AND of CRIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn crmis(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for CRF (logical AND of CRIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_crmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "masked interrupt status for CRUPDF (logical AND of CRUPDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn crupdmis(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for CRUPDF (logical AND of CRUPDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_crupdmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
+        #[doc = "masked interrupt status for HJF (logical AND of HJIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn hjmis(&self) -> bool {
+            let val = (self.0 >> 19usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for HJF (logical AND of HJIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_hjmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
+        }
+        #[doc = "masked interrupt status for WKPF (logical AND of WKPIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn wkpmis(&self) -> bool {
+            let val = (self.0 >> 21usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for WKPF (logical AND of WKPIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_wkpmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        }
+        #[doc = "masked interrupt status for GETF (logical AND of GETIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn getmis(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for GETF (logical AND of GETIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_getmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+        #[doc = "masked interrupt status for STAF (logical AND of STAIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn stamis(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for STAF (logical AND of STAIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_stamis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
+        #[doc = "masked interrupt status for DAUPDF (logical AND of DAUPDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn daupdmis(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for DAUPDF (logical AND of DAUPDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_daupdmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
+        }
+        #[doc = "masked interrupt status for MWLUPDF (logical AND of MWLUPDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn mwlupdmis(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for MWLUPDF (logical AND of MWLUPDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_mwlupdmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        }
+        #[doc = "masked interrupt status for MRLUPDF (logical AND of MRLUPDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn mrlupdmis(&self) -> bool {
+            let val = (self.0 >> 26usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for MRLUPDF (logical AND of MRLUPDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_mrlupdmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
+        }
+        #[doc = "masked interrupt status for RSTF (logical AND of RSTIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rstmis(&self) -> bool {
+            let val = (self.0 >> 27usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for RSTF (logical AND of RSTIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_rstmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        }
+        #[doc = "masked interrupt status for ASUPDF (logical AND of ASUPDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn asupdmis(&self) -> bool {
+            let val = (self.0 >> 28usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for ASUPDF (logical AND of ASUPDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_asupdmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
+        }
+        #[doc = "masked interrupt status for INTUPDF (logical AND of INTUPDIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn intupdmis(&self) -> bool {
+            let val = (self.0 >> 29usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for INTUPDF (logical AND of INTUPDIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_intupdmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
+        }
+        #[doc = "masked interrupt status for DEFF (logical AND of DEFIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn defmis(&self) -> bool {
+            let val = (self.0 >> 30usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for DEFF (logical AND of DEFIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_defmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+        }
+        #[doc = "masked interrupt status for GRPF (logical AND of GRPIE and the event flag)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn grpmis(&self) -> bool {
+            let val = (self.0 >> 31usize) & 0x01;
+            val != 0
+        }
+        #[doc = "masked interrupt status for GRPF (logical AND of GRPIE and the event flag)."]
+        #[inline(always)]
+        pub const fn set_grpmis(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
+        }
+    }
+    impl Default for Misr {
+        #[inline(always)]
+        fn default() -> Misr {
+            Misr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Misr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Misr")
+                .field("cfnfmis", &self.cfnfmis())
+                .field("sfnemis", &self.sfnemis())
+                .field("txfnfmis", &self.txfnfmis())
+                .field("rxfnemis", &self.rxfnemis())
+                .field("fcmis", &self.fcmis())
+                .field("rxtgtendmis", &self.rxtgtendmis())
+                .field("errmis", &self.errmis())
+                .field("ibimis", &self.ibimis())
+                .field("ibiendmis", &self.ibiendmis())
+                .field("crmis", &self.crmis())
+                .field("crupdmis", &self.crupdmis())
+                .field("hjmis", &self.hjmis())
+                .field("wkpmis", &self.wkpmis())
+                .field("getmis", &self.getmis())
+                .field("stamis", &self.stamis())
+                .field("daupdmis", &self.daupdmis())
+                .field("mwlupdmis", &self.mwlupdmis())
+                .field("mrlupdmis", &self.mrlupdmis())
+                .field("rstmis", &self.rstmis())
+                .field("asupdmis", &self.asupdmis())
+                .field("intupdmis", &self.intupdmis())
+                .field("defmis", &self.defmis())
+                .field("grpmis", &self.grpmis())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Misr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Misr {{ cfnfmis: {=bool:?}, sfnemis: {=bool:?}, txfnfmis: {=bool:?}, rxfnemis: {=bool:?}, fcmis: {=bool:?}, rxtgtendmis: {=bool:?}, errmis: {=bool:?}, ibimis: {=bool:?}, ibiendmis: {=bool:?}, crmis: {=bool:?}, crupdmis: {=bool:?}, hjmis: {=bool:?}, wkpmis: {=bool:?}, getmis: {=bool:?}, stamis: {=bool:?}, daupdmis: {=bool:?}, mwlupdmis: {=bool:?}, mrlupdmis: {=bool:?}, rstmis: {=bool:?}, asupdmis: {=bool:?}, intupdmis: {=bool:?}, defmis: {=bool:?}, grpmis: {=bool:?} }}",
+                self.cfnfmis(),
+                self.sfnemis(),
+                self.txfnfmis(),
+                self.rxfnemis(),
+                self.fcmis(),
+                self.rxtgtendmis(),
+                self.errmis(),
+                self.ibimis(),
+                self.ibiendmis(),
+                self.crmis(),
+                self.crupdmis(),
+                self.hjmis(),
+                self.wkpmis(),
+                self.getmis(),
+                self.stamis(),
+                self.daupdmis(),
+                self.mwlupdmis(),
+                self.mrlupdmis(),
+                self.rstmis(),
+                self.asupdmis(),
+                self.intupdmis(),
+                self.defmis(),
+                self.grpmis()
+            )
+        }
+    }
     #[doc = "I3C received message register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -3097,14 +3611,14 @@ message."]
         #[doc = "activity state of the new controller (when I3C is acting as - active- controller) This field indicates the time to wait before being accessed as new target, refer to the other field AVAL\\[7:0\\]. This field can be modified only when the I3C is acting as controller."]
         #[must_use]
         #[inline(always)]
-        pub const fn asncr(&self) -> u8 {
+        pub const fn asncr(&self) -> super::vals::Asncr {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::Asncr::from_bits(val as u8)
         }
         #[doc = "activity state of the new controller (when I3C is acting as - active- controller) This field indicates the time to wait before being accessed as new target, refer to the other field AVAL\\[7:0\\]. This field can be modified only when the I3C is acting as controller."]
         #[inline(always)]
-        pub const fn set_asncr(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_asncr(&mut self, val: super::vals::Asncr) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "number of kernel clocks cycles that is used to set some MIPI timings like bus free condition time (when the I3C is acting as controller) When the I3C is acting as controller: for I3C start timing: it must wait for (bus free condition) time to be elapsed after a stop and before a start, refer to MIPI timings (I3C) tCAS and (I2C) tBUF. These timings are defined by: tBUF= tCAS = \\[ (FREE\\[6:0\\]
 + 1) x 2 - (0,5 + SDA_HD)\\]
@@ -3130,17 +3644,17 @@ x tI3CCLK for I3C stop timing: it must wait for time to be elapsed after that th
         pub const fn set_free(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 16usize)) | (((val as u32) & 0x7f) << 16usize);
         }
-        #[doc = "SDA hold time (when the I3C is acting as controller), in number of kernel clocks cycles (refer to MIPI timing SDA hold time in push-pull tHD_PP):."]
+        #[doc = "SDA hold time (when the I3C is acting as controller), in number of kernel clocks cycles (refer to MIPI timing SDA hold time in push-pull tHD_PP): SDA hold time = (SDA_HD + 0.5) x tI3CCLK. Bit 29 (SDA_HD\\[1\\]) only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3; on H503, H7R/S and N6 only bit 28 exists (0.5 or 1.5 tI3CCLK)."]
         #[must_use]
         #[inline(always)]
-        pub const fn sda_hd(&self) -> bool {
-            let val = (self.0 >> 28usize) & 0x01;
-            val != 0
+        pub const fn sda_hd(&self) -> u8 {
+            let val = (self.0 >> 28usize) & 0x03;
+            val as u8
         }
-        #[doc = "SDA hold time (when the I3C is acting as controller), in number of kernel clocks cycles (refer to MIPI timing SDA hold time in push-pull tHD_PP):."]
+        #[doc = "SDA hold time (when the I3C is acting as controller), in number of kernel clocks cycles (refer to MIPI timing SDA hold time in push-pull tHD_PP): SDA hold time = (SDA_HD + 0.5) x tI3CCLK. Bit 29 (SDA_HD\\[1\\]) only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3; on H503, H7R/S and N6 only bit 28 exists (0.5 or 1.5 tI3CCLK)."]
         #[inline(always)]
-        pub const fn set_sda_hd(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
+        pub const fn set_sda_hd(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x03 << 28usize)) | (((val as u32) & 0x03) << 28usize);
         }
     }
     impl Default for Timingr1 {
@@ -3165,7 +3679,7 @@ x tI3CCLK for I3C stop timing: it must wait for time to be elapsed after that th
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timingr1 {{ aval: {=u8:?}, asncr: {=u8:?}, free: {=u8:?}, sda_hd: {=bool:?} }}",
+                "Timingr1 {{ aval: {=u8:?}, asncr: {:?}, free: {=u8:?}, sda_hd: {=u8:?} }}",
                 self.aval(),
                 self.asncr(),
                 self.free(),
@@ -3226,6 +3740,42 @@ x tI3CCLK for I3C stop timing: it must wait for time to be elapsed after that th
         pub const fn set_stalla(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
+        #[doc = "Controller clock stall enable in the data ACK/NACK phase of a legacy I2C read message. This allows the I2C target to prepare the next data byte to send. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn stallr(&self) -> bool {
+            let val = (self.0 >> 4usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Controller clock stall enable in the data ACK/NACK phase of a legacy I2C read message. This allows the I2C target to prepare the next data byte to send. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[inline(always)]
+        pub const fn set_stallr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        }
+        #[doc = "Controller clock stall enable in the data ACK/NACK phase of a legacy I2C write message. This allows the I2C target to prepare the next data byte to receive. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn stalls(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Controller clock stall enable in the data ACK/NACK phase of a legacy I2C write message. This allows the I2C target to prepare the next data byte to receive. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[inline(always)]
+        pub const fn set_stalls(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "Controller clock stall enable in the address ACK/NACK phase (before the ninth bit) of a legacy I2C read/write message. This allows the I2C target to prepare the next data byte to send/receive. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn stalll(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Controller clock stall enable in the address ACK/NACK phase (before the ninth bit) of a legacy I2C read/write message. This allows the I2C target to prepare the next data byte to send/receive. Only on STM32C5, G5, H523/533/543/553/562/563/573, H5E/H5F, H7P and U3 (not on H503, H7R/S, N6)."]
+        #[inline(always)]
+        pub const fn set_stalll(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
         #[doc = "controller clock stall time, in number of kernel clock cycles tSCLL_STALL = STALL x tI3CCLK."]
         #[must_use]
         #[inline(always)]
@@ -3253,6 +3803,9 @@ x tI3CCLK for I3C stop timing: it must wait for time to be elapsed after that th
                 .field("stalld", &self.stalld())
                 .field("stallc", &self.stallc())
                 .field("stalla", &self.stalla())
+                .field("stallr", &self.stallr())
+                .field("stalls", &self.stalls())
+                .field("stalll", &self.stalll())
                 .field("stall", &self.stall())
                 .finish()
         }
@@ -3262,11 +3815,14 @@ x tI3CCLK for I3C stop timing: it must wait for time to be elapsed after that th
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Timingr2 {{ stallt: {=bool:?}, stalld: {=bool:?}, stallc: {=bool:?}, stalla: {=bool:?}, stall: {=u8:?} }}",
+                "Timingr2 {{ stallt: {=bool:?}, stalld: {=bool:?}, stallc: {=bool:?}, stalla: {=bool:?}, stallr: {=bool:?}, stalls: {=bool:?}, stalll: {=bool:?}, stall: {=u8:?} }}",
                 self.stallt(),
                 self.stalld(),
                 self.stallc(),
                 self.stalla(),
+                self.stallr(),
+                self.stalls(),
+                self.stalll(),
                 self.stall()
             )
         }
@@ -3301,6 +3857,78 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Ack) -> u8 {
             Ack::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum As {
+        #[doc = "activity state 0"]
+        State0 = 0x0,
+        #[doc = "activity state 1"]
+        State1 = 0x01,
+        #[doc = "activity state 2"]
+        State2 = 0x02,
+        #[doc = "activity state 3"]
+        State3 = 0x03,
+    }
+    impl As {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> As {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for As {
+        #[inline(always)]
+        fn from(val: u8) -> As {
+            As::from_bits(val)
+        }
+    }
+    impl From<As> for u8 {
+        #[inline(always)]
+        fn from(val: As) -> u8 {
+            As::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Asncr {
+        #[doc = "tNEWCRLOCK = (AVAL + 1) x tI3CCLK"]
+        Mul1 = 0x0,
+        #[doc = "tNEWCRLOCK = (AVAL + 1) x 100 x tI3CCLK"]
+        Mul100 = 0x01,
+        #[doc = "tNEWCRLOCK = (AVAL + 1) x 2000 x tI3CCLK"]
+        Mul2000 = 0x02,
+        #[doc = "tNEWCRLOCK = (AVAL + 1) x 50000 x tI3CCLK"]
+        Mul50000 = 0x03,
+    }
+    impl Asncr {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Asncr {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Asncr {
+        #[inline(always)]
+        fn from(val: u8) -> Asncr {
+            Asncr::from_bits(val)
+        }
+    }
+    impl From<Asncr> for u8 {
+        #[inline(always)]
+        fn from(val: Asncr) -> u8 {
+            Asncr::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3424,34 +4052,36 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Dis {
-        #[doc = "write to DA\\[7:0\\]
-and to IBIDEN in the I3C_DEVRx register is allowed"]
-        Allowed = 0x0,
-        #[doc = "write to DA\\[7:0\\]
-and to IBIDEN is disabled/locked"]
-        Locked = 0x01,
+    pub enum Fmt {
+        #[doc = "format 1 (2 bytes, MaxWr and MaxRd)"]
+        Format1 = 0x0,
+        #[doc = "format 2 (5 bytes), MaxRdTurn returned with LSB = RDTURN (max read turnaround time below 256 us)"]
+        Format2lsb = 0x01,
+        #[doc = "format 2 (5 bytes), MaxRdTurn returned with middle byte = RDTURN (max read turnaround time between 256 and 65535 us)"]
+        Format2mid = 0x02,
+        #[doc = "format 2 (5 bytes), MaxRdTurn returned with MSB = RDTURN (max read turnaround time between 65535 us and 16 s)"]
+        Format2msb = 0x03,
     }
-    impl Dis {
+    impl Fmt {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Dis {
-            unsafe { core::mem::transmute(val & 0x01) }
+        pub const fn from_bits(val: u8) -> Fmt {
+            unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Dis {
+    impl From<u8> for Fmt {
         #[inline(always)]
-        fn from(val: u8) -> Dis {
-            Dis::from_bits(val)
+        fn from(val: u8) -> Fmt {
+            Fmt::from_bits(val)
         }
     }
-    impl From<Dis> for u8 {
+    impl From<Fmt> for u8 {
         #[inline(always)]
-        fn from(val: Dis) -> u8 {
-            Dis::to_bits(val)
+        fn from(val: Fmt) -> u8 {
+            Fmt::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3484,6 +4114,59 @@ and to IBIDEN is disabled/locked"]
         #[inline(always)]
         fn from(val: Mend) -> u8 {
             Mend::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Mtype {
+        #[doc = "SCL clock is forced to stop until a next control word is executed (controller)"]
+        SclStop = 0x0,
+        #[doc = "header message (controller)"]
+        Header = 0x01,
+        #[doc = "private message (controller)"]
+        Private = 0x02,
+        #[doc = "direct message, second part of an I3C SDR direct CCC command (controller)"]
+        Direct = 0x03,
+        #[doc = "legacy I2C message (controller)"]
+        LegacyI2c = 0x04,
+        _RESERVED_5 = 0x05,
+        #[doc = "broadcast/direct CCC command (controller, written via CR_ALTERNATE)"]
+        Ccc = 0x06,
+        _RESERVED_7 = 0x07,
+        #[doc = "hot-join request (target)"]
+        HotJoin = 0x08,
+        #[doc = "controller-role request (target)"]
+        ControllerRole = 0x09,
+        #[doc = "IBI (in-band interrupt) request (target)"]
+        Ibi = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+    }
+    impl Mtype {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Mtype {
+            unsafe { core::mem::transmute(val & 0x0f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Mtype {
+        #[inline(always)]
+        fn from(val: u8) -> Mtype {
+            Mtype::from_bits(val)
+        }
+    }
+    impl From<Mtype> for u8 {
+        #[inline(always)]
+        fn from(val: Mtype) -> u8 {
+            Mtype::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -3524,9 +4207,9 @@ and to IBIDEN is disabled/locked"]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Rstact {
         NoReset = 0x0,
-        #[doc = "first level of reset: the application software must either: a) partially reset the peripheral, by a write and clear of the enable bit of the I3C configuration register (write EN = 0). This resets the I3C bus interface and the I3C kernel sub-parts, without modifying the content of the I3C APB registers (except the EN bit). b) fully reset the peripheral, including all its registers, via a write and set of the I3C reset control bit of the RCC (reset and clock controller) register."]
+        #[doc = "first level of reset: the application software must either: a) partially reset the peripheral, by a write and clear of the enable bit of the I3C configuration register (write EN = 0). This resets the I3C bus interface and the I3C kernel sub-parts, without modifying the content of the I3C APB registers (except the EN bit). b) fully reset the peripheral, including all its registers, via the I3C reset bit in RCC."]
         FirstLevel = 0x01,
-        #[doc = "second level of reset: the application software must issue a warm reset, also known as a system reset. This (see Section 11: Reset and clock control (RCC)) has the same impact as a pin reset (NRST = 0): – the software writes and sets the SYSRESETREQ control bit of the AITR register, when the device is controlled by a Cortex®-M. – the software writes and sets SYSRST = 1 in the RCC_GRSTCSETR register, when the device is controlled by a Cortex®-A."]
+        #[doc = "second level of reset: the application software must issue a warm reset, also known as a system reset (writing SYSRESETREQ in the AIRCR register), which has the same impact as a pin reset (NRST = 0)."]
         SecondLevel = 0x02,
         NoResetEither = 0x03,
     }
@@ -3557,9 +4240,9 @@ and to IBIDEN is disabled/locked"]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Thres {
-        #[doc = "TXFNFF is set when 1 byte must be written in TX-FIFO (in I3C_TDR)."]
+        #[doc = "byte threshold. TXFNFF is set when 1 byte must be written in TX-FIFO (in I3C_TDR); RXFNEF is set when 1 byte must be read from RX-FIFO (in I3C_RDR)."]
         Byte = 0x0,
-        #[doc = "TXFNFF is set when 1 word / 4 bytes must be written in TX-FIFO (in the I3C_TDWR register). If the a number of the last transmitted data is not a multiple of 4 bytes (XDCNT\\[1:0\\]
+        #[doc = "word threshold. TXFNFF is set when 1 word / 4 bytes must be written in TX-FIFO (in the I3C_TDWR register); RXFNEF is set when 1 word / 4 bytes must be read from RX-FIFO (in the I3C_RDWR register). If the number of the last transmitted data is not a multiple of 4 bytes (XDCNT\\[1:0\\]
 = 00 in the I3C_SR register), only the relevant 1, 2, or 3 valid LSB bytes of the last word are taken into account by the hardware, and sent on the I3C bus."]
         Word = 0x01,
     }
@@ -3583,6 +4266,38 @@ and to IBIDEN is disabled/locked"]
         #[inline(always)]
         fn from(val: Thres) -> u8 {
             Thres::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trigpol {
+        #[doc = "Trigger active on rising edge"]
+        RisingEdge = 0x0,
+        #[doc = "Trigger active on falling edge"]
+        FallingEdge = 0x01,
+    }
+    impl Trigpol {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trigpol {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trigpol {
+        #[inline(always)]
+        fn from(val: u8) -> Trigpol {
+            Trigpol::from_bits(val)
+        }
+    }
+    impl From<Trigpol> for u8 {
+        #[inline(always)]
+        fn from(val: Trigpol) -> u8 {
+            Trigpol::to_bits(val)
         }
     }
 }

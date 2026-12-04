@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x2c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp1ar"),
                 }),
@@ -111,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp1br"),
                 }),
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp2ar"),
                 }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Wrp2br"),
                 }),
@@ -319,7 +319,7 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "addr_ecc",
                     description: Some("ECC fail address"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 14,
+                    bit_size: 16,
                     array: None,
                     enumm: None,
                 },
@@ -373,7 +373,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -381,15 +381,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "idwg_sw",
-                    description: Some("Independent watchdog selection"),
+                    name: "iwdg_sw",
+                    description: Some("Independent watchdog selection (0: hardware, 1: software)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -420,6 +420,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "n_swap_bank",
+                    description: Some(
+                        "Empty check boot configuration, selects the bank subject to empty check upon boot (0: bank 1, 1: bank 2). Dual-bank devices only",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "dual_bank",
                     description: Some("Dual bank operation"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
@@ -429,7 +439,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ram_parity_check",
-                    description: Some("SRAM parity check control"),
+                    description: Some("SRAM parity check disable (0: parity check enabled, 1: disabled)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -437,7 +447,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_boot_sel",
-                    description: Some("nBOOT_SEL"),
+                    description: Some("BOOT0 signal source selection (0: BOOT0 pin, 1: nBOOT0 option bit)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,

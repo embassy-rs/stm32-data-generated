@@ -1879,6 +1879,10 @@
             "reset": {
               "register": "AHBRSTR",
               "field": "FSMCRST"
+            },
+            "stop_enable": {
+              "register": "AHBLPENR",
+              "field": "FSMCLPEN"
             }
           },
           "pins": [
@@ -3470,6 +3474,10 @@
             "reset": {
               "register": "APB1RSTR",
               "field": "SPI3RST"
+            },
+            "stop_enable": {
+              "register": "APB1LPENR",
+              "field": "SPI3LPEN"
             }
           },
           "pins": [
@@ -3613,6 +3621,10 @@
               "register": "APB2ENR",
               "field": "TIM10EN"
             },
+            "reset": {
+              "register": "APB2RSTR",
+              "field": "TIM10RST"
+            },
             "stop_enable": {
               "register": "APB2LPENR",
               "field": "TIM10LPEN"
@@ -3689,6 +3701,10 @@
             "enable": {
               "register": "APB2ENR",
               "field": "TIM11EN"
+            },
+            "reset": {
+              "register": "APB2RSTR",
+              "field": "TIM11RST"
             },
             "stop_enable": {
               "register": "APB2LPENR",
@@ -4211,6 +4227,10 @@
             "reset": {
               "register": "APB1RSTR",
               "field": "TIM5RST"
+            },
+            "stop_enable": {
+              "register": "APB1LPENR",
+              "field": "TIM5LPEN"
             }
           },
           "pins": [
@@ -4573,6 +4593,27 @@
         {
           "name": "UART4",
           "address": 1073761280,
+          "registers": {
+            "kind": "usart",
+            "version": "v2",
+            "block": "USART"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "UART4EN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "UART4RST"
+            },
+            "stop_enable": {
+              "register": "APB1LPENR",
+              "field": "UART4LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PC10",
@@ -4605,6 +4646,27 @@
         {
           "name": "UART5",
           "address": 1073762304,
+          "registers": {
+            "kind": "usart",
+            "version": "v2",
+            "block": "USART"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1ENR",
+              "field": "UART5EN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "UART5RST"
+            },
+            "stop_enable": {
+              "register": "APB1LPENR",
+              "field": "UART5LPEN"
+            }
+          },
           "pins": [
             {
               "pin": "PC12",
@@ -5003,6 +5065,10 @@
             "enable": {
               "register": "APB1ENR",
               "field": "WWDGEN"
+            },
+            "reset": {
+              "register": "APB1RSTR",
+              "field": "WWDGRST"
             },
             "stop_enable": {
               "register": "APB1LPENR",

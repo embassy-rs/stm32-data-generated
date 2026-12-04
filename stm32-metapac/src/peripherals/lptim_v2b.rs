@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Low power timer with Output Compare"]
+#[doc = "Low-power timer. LPTIM2 implements only 2 channels; channel 3/4 registers and bits (CCR\\[2..3\\], CCMR\\[1\\], CCxIF/CCxIE/... index 2..3) are only on LPTIM1 and LPTIM3."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Lptim {
     ptr: *mut u8,
@@ -21,12 +21,12 @@ impl Lptim {
     }
     #[doc = "LPTIM interrupt and status register."]
     #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
     #[doc = "LPTIM interrupt clear register."]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "LPTIM interrupt enable register."]
@@ -44,7 +44,7 @@ impl Lptim {
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "LPTIM compare register 1."]
+    #[doc = "LPTIM capture/compare register (CCR1..CCR4). CCR3/CCR4 are not on LPTIM2."]
     #[inline(always)]
     pub const fn ccr(self, n: usize) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         assert!(n < 4usize);
@@ -75,11 +75,11 @@ impl Lptim {
     pub const fn rcr(self) -> crate::common::Reg<regs::Rcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
-    #[doc = "LPTIM capture/compare mode register."]
+    #[doc = "LPTIM capture/compare mode register (CCMR1, CCMR2). CCMR2 (channels 3/4) is not on LPTIM2."]
     #[inline(always)]
     pub const fn ccmr(self, n: usize) -> crate::common::Reg<regs::Ccmr, crate::common::RW> {
         assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize + n * 1usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize + n * 4usize) as _) }
     }
 }
 pub mod regs {
@@ -142,7 +142,7 @@ value."]
             let offs = 0usize + n * 16usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/compare output enable. This bit determines if a capture of the counter value can actually be done into the input capture/compare register 1 (LPTIM_CCR1) or not."]
+        #[doc = "Capture/compare x enable. Output mode - OCx signal is output on the corresponding pin. Input mode - capture of the counter value into LPTIM_CCRx is enabled."]
         #[must_use]
         #[inline(always)]
         pub const fn cce(&self, n: usize) -> bool {
@@ -151,14 +151,14 @@ value."]
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Capture/compare output enable. This bit determines if a capture of the counter value can actually be done into the input capture/compare register 1 (LPTIM_CCR1) or not."]
+        #[doc = "Capture/compare x enable. Output mode - OCx signal is output on the corresponding pin. Input mode - capture of the counter value into LPTIM_CCRx is enabled."]
         #[inline(always)]
         pub const fn set_cce(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 1usize + n * 16usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Capture/compare output polarity. Only bit2 is used to set polarity when output mode is enabled, bit3 is don't care. This field is used to select the IC1 polarity for capture operations."]
+        #[doc = "Capture/compare x input polarity (CCxP, channel configured as input). Selects the ICx edge(s) used for capture."]
         #[must_use]
         #[inline(always)]
         pub const fn ccp_input(&self, n: usize) -> super::vals::CcpInput {
@@ -167,14 +167,14 @@ value."]
             let val = (self.0 >> offs) & 0x03;
             super::vals::CcpInput::from_bits(val as u8)
         }
-        #[doc = "Capture/compare output polarity. Only bit2 is used to set polarity when output mode is enabled, bit3 is don't care. This field is used to select the IC1 polarity for capture operations."]
+        #[doc = "Capture/compare x input polarity (CCxP, channel configured as input). Selects the ICx edge(s) used for capture."]
         #[inline(always)]
         pub const fn set_ccp_input(&mut self, n: usize, val: super::vals::CcpInput) {
             assert!(n < 2usize);
             let offs = 2usize + n * 16usize;
             self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
-        #[doc = "Capture/compare output polarity. Only bit2 is used to set polarity when output mode is enabled, bit3 is don't care. This field is used to select the IC1 polarity for capture operations."]
+        #[doc = "Capture/compare x output polarity (CCxP, channel configured as output). Only bit 2 is used, bit 3 is don't care."]
         #[must_use]
         #[inline(always)]
         pub const fn ccp_output(&self, n: usize) -> super::vals::CcpOutput {
@@ -183,25 +183,25 @@ value."]
             let val = (self.0 >> offs) & 0x03;
             super::vals::CcpOutput::from_bits(val as u8)
         }
-        #[doc = "Capture/compare output polarity. Only bit2 is used to set polarity when output mode is enabled, bit3 is don't care. This field is used to select the IC1 polarity for capture operations."]
+        #[doc = "Capture/compare x output polarity (CCxP, channel configured as output). Only bit 2 is used, bit 3 is don't care."]
         #[inline(always)]
         pub const fn set_ccp_output(&mut self, n: usize, val: super::vals::CcpOutput) {
             assert!(n < 2usize);
             let offs = 2usize + n * 16usize;
             self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
-        #[doc = "Input capture prescaler This bitfield defines the ratio of the prescaler acting on the CC1 input (IC1)."]
+        #[doc = "Input capture prescaler This bitfield defines the ratio of the prescaler acting on the CCx input (ICx)."]
         #[must_use]
         #[inline(always)]
-        pub const fn icpsc(&self, n: usize) -> super::vals::Filter {
+        pub const fn icpsc(&self, n: usize) -> super::vals::Icpsc {
             assert!(n < 2usize);
             let offs = 8usize + n * 16usize;
             let val = (self.0 >> offs) & 0x03;
-            super::vals::Filter::from_bits(val as u8)
+            super::vals::Icpsc::from_bits(val as u8)
         }
-        #[doc = "Input capture prescaler This bitfield defines the ratio of the prescaler acting on the CC1 input (IC1)."]
+        #[doc = "Input capture prescaler This bitfield defines the ratio of the prescaler acting on the CCx input (ICx)."]
         #[inline(always)]
-        pub const fn set_icpsc(&mut self, n: usize, val: super::vals::Filter) {
+        pub const fn set_icpsc(&mut self, n: usize, val: super::vals::Icpsc) {
             assert!(n < 2usize);
             let offs = 8usize + n * 16usize;
             self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
@@ -269,19 +269,19 @@ value."]
             )
         }
     }
-    #[doc = "LPTIM compare register 1."]
+    #[doc = "LPTIM capture/compare register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
     impl Ccr {
-        #[doc = "Capture/compare 1 value If channel CC1 is configured as output: CCR1 is the value to be loaded in the capture/compare 1 register. Depending on the PRELOAD option, the CCR1 register is immediately updated if the PRELOAD bit is reset and updated at next LPTIM update event if PREOAD bit is reset. The capture/compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on OC1 output. If channel CC1 is configured as input: CCR1 contains the counter value transferred by the last input capture 1 event. The LPTIM_CCR1 register is read-only and cannot be programmed. If LPTIM does not implement any channel: The compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on LPTIM output."]
+        #[doc = "Capture/compare x value. If channel CCx is configured as output: value to be compared to the counter LPTIM_CNT and signaled on OCx output; depending on the PRELOAD option, it is updated immediately (PRELOAD = 0) or at the next LPTIM update event (PRELOAD = 1). If channel CCx is configured as input: counter value transferred by the last input capture x event (read-only). If the LPTIM does not implement any channel: value compared to LPTIM_CNT and signaled on the LPTIM output."]
         #[must_use]
         #[inline(always)]
         pub const fn ccr(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Capture/compare 1 value If channel CC1 is configured as output: CCR1 is the value to be loaded in the capture/compare 1 register. Depending on the PRELOAD option, the CCR1 register is immediately updated if the PRELOAD bit is reset and updated at next LPTIM update event if PREOAD bit is reset. The capture/compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on OC1 output. If channel CC1 is configured as input: CCR1 contains the counter value transferred by the last input capture 1 event. The LPTIM_CCR1 register is read-only and cannot be programmed. If LPTIM does not implement any channel: The compare register 1 contains the value to be compared to the counter LPTIM_CNT and signaled on LPTIM output."]
+        #[doc = "Capture/compare x value. If channel CCx is configured as output: value to be compared to the counter LPTIM_CNT and signaled on OCx output; depending on the PRELOAD option, it is updated immediately (PRELOAD = 0) or at the next LPTIM update event (PRELOAD = 1). If channel CCx is configured as input: counter value transferred by the last input capture x event (read-only). If the LPTIM does not implement any channel: value compared to LPTIM_CNT and signaled on the LPTIM output."]
         #[inline(always)]
         pub const fn set_ccr(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -370,14 +370,14 @@ value."]
         pub const fn set_presc(&mut self, val: super::vals::Presc) {
             self.0 = (self.0 & !(0x07 << 9usize)) | (((val.to_bits() as u32) & 0x07) << 9usize);
         }
-        #[doc = "Trigger selector The TRIGSEL bits select the trigger source that serves as a trigger event for the LPTIM among the below 8 available sources: See for details."]
+        #[doc = "Trigger selector. Selects which of the 8 lptim_ext_trigN sources serves as a trigger event for the LPTIM. The mapping of lptim_ext_trigN to signals is device-specific."]
         #[must_use]
         #[inline(always)]
         pub const fn trigsel(&self) -> u8 {
             let val = (self.0 >> 13usize) & 0x07;
             val as u8
         }
-        #[doc = "Trigger selector The TRIGSEL bits select the trigger source that serves as a trigger event for the LPTIM among the below 8 available sources: See for details."]
+        #[doc = "Trigger selector. Selects which of the 8 lptim_ext_trigN sources serves as a trigger event for the LPTIM. The mapping of lptim_ext_trigN to signals is device-specific."]
         #[inline(always)]
         pub const fn set_trigsel(&mut self, val: u8) {
             self.0 = (self.0 & !(0x07 << 13usize)) | (((val as u32) & 0x07) << 13usize);
@@ -506,7 +506,7 @@ value."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
     impl Cfgr2 {
-        #[doc = "LPTIM input 1 selection The IN1SEL bits control the LPTIM input 1 multiplexer, which connects LPTIM input 1 to one of the available inputs. For connection details refer to."]
+        #[doc = "LPTIM input x selection (INxSEL). Controls the LPTIM input x multiplexer, which connects LPTIM input x to one of the available inputs. The connections are device- and instance-specific."]
         #[must_use]
         #[inline(always)]
         pub const fn insel(&self, n: usize) -> u8 {
@@ -515,14 +515,14 @@ value."]
             let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "LPTIM input 1 selection The IN1SEL bits control the LPTIM input 1 multiplexer, which connects LPTIM input 1 to one of the available inputs. For connection details refer to."]
+        #[doc = "LPTIM input x selection (INxSEL). Controls the LPTIM input x multiplexer, which connects LPTIM input x to one of the available inputs. The connections are device- and instance-specific."]
         #[inline(always)]
         pub const fn set_insel(&mut self, n: usize, val: u8) {
             assert!(n < 2usize);
             let offs = 0usize + n * 4usize;
             self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
         }
-        #[doc = "LPTIM input capture 1 selection The IC1SEL bits control the LPTIM Input capture 1 multiplexer, which connects LPTIM Input capture 1 to one of the available inputs. For connection details refer to."]
+        #[doc = "LPTIM input capture x selection (ICxSEL). Controls the LPTIM input capture x multiplexer, which connects LPTIM input capture x to one of the available inputs. The connections are device- and instance-specific."]
         #[must_use]
         #[inline(always)]
         pub const fn icsel(&self, n: usize) -> u8 {
@@ -531,7 +531,7 @@ value."]
             let val = (self.0 >> offs) & 0x03;
             val as u8
         }
-        #[doc = "LPTIM input capture 1 selection The IC1SEL bits control the LPTIM Input capture 1 multiplexer, which connects LPTIM Input capture 1 to one of the available inputs. For connection details refer to."]
+        #[doc = "LPTIM input capture x selection (ICxSEL). Controls the LPTIM input capture x multiplexer, which connects LPTIM input capture x to one of the available inputs. The connections are device- and instance-specific."]
         #[inline(always)]
         pub const fn set_icsel(&mut self, n: usize, val: u8) {
             assert!(n < 2usize);
@@ -1602,6 +1602,42 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Filter) -> u8 {
             Filter::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Icpsc {
+        #[doc = "no prescaler, capture is done each time an edge is detected on the capture input"]
+        Div1 = 0x0,
+        #[doc = "capture is done once every 2 events"]
+        Div2 = 0x01,
+        #[doc = "capture is done once every 4 events"]
+        Div4 = 0x02,
+        #[doc = "capture is done once every 8 events"]
+        Div8 = 0x03,
+    }
+    impl Icpsc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Icpsc {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Icpsc {
+        #[inline(always)]
+        fn from(val: u8) -> Icpsc {
+            Icpsc::from_bits(val)
+        }
+    }
+    impl From<Icpsc> for u8 {
+        #[inline(always)]
+        fn from(val: Icpsc) -> u8 {
+            Icpsc::to_bits(val)
         }
     }
     #[repr(u8)]

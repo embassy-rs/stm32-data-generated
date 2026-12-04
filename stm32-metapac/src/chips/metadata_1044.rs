@@ -348,7 +348,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40023000,
         registers: Some(PeripheralRegisters {
             kind: "crc",
-            version: "v3",
+            version: "v3_h5_ef",
             block: "CRC",
             ir: &crc::REGISTERS,
         }),
@@ -426,7 +426,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x46022000,
         registers: Some(PeripheralRegisters {
             kind: "exti",
-            version: "l5",
+            version: "u3",
             block: "EXTI",
             ir: &exti::REGISTERS,
         }),
@@ -938,10 +938,34 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
             version: "wba",
-            block: "GTZC_TZSC",
+            block: "TZSC",
             ir: &gtzc::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "HCLK1",
+            kernel_clock: Clock("HCLK1"),
+            enable: Some(PeripheralRccRegister {
+                register: "AHB1ENR",
+                field: "GTZC1EN",
+            }),
+            reset: None,
+            stop_enable: Some(PeripheralRccRegister {
+                register: "AHB1SMENR",
+                field: "GTZC1SMEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -1036,7 +1060,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         registers: Some(PeripheralRegisters {
             kind: "gtzc",
             version: "wba",
-            block: "GTZC_TZSC",
+            block: "TZSC",
             ir: &gtzc::REGISTERS,
         }),
         rcc: None,
@@ -1156,7 +1180,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40005400,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -1247,56 +1271,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "I2C_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG4",
-                source: "EXTI5_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "ER",
@@ -1314,7 +1289,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40005800,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -1405,56 +1380,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "I2C_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG4",
-                source: "EXTI5_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "ER",
@@ -1472,7 +1398,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x46002800,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -1573,52 +1499,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "I2C_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG4",
-                source: "EXTI5_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG5",
-                source: "EXTI8_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "ER",
@@ -1636,7 +1517,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40008400,
         registers: Some(PeripheralRegisters {
             kind: "i2c",
-            version: "v2",
+            version: "v3",
             block: "I2C",
             ir: &i2c::REGISTERS,
         }),
@@ -1717,56 +1598,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "I2C_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG4",
-                source: "EXTI5_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "I2C_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "ER",
@@ -1940,76 +1772,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG0",
-                source: "LPTIM1_ETR",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG1",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG2",
-                source: "RTC_ALRB_TRG",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG3",
-                source: "TAMP_TRG1",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG4",
-                source: "TAMP_TRG2",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG6",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG7",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN1_MUX0",
-                source: "LPTIM1_IN1",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN1_MUX1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN2_MUX0",
-                source: "LPTIM1_IN2",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN2_MUX1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC1_MUX0",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC1_MUX1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC1_MUX2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC2_MUX0",
-                source: "LPTIM1_CH2",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC2_MUX1",
-                source: "LSI",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC2_MUX2",
-                source: "LSE",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "LPTIM1",
@@ -2137,76 +1900,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG0",
-                source: "LPTIM2_ETR",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG1",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG2",
-                source: "RTC_ALRB_TRG",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG3",
-                source: "TAMP_TRG1",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG4",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG5",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG6",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_EXT_TRG7",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN1_MUX0",
-                source: "LPTIM2_IN1",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN1_MUX1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN2_MUX0",
-                source: "LPTIM2_IN2",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IN2_MUX1",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC1_MUX0",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC1_MUX1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC1_MUX2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC2_MUX0",
-                source: "LPTIM2_CH2",
-            },
-            PeripheralTrigger {
-                signal: "LPTIM_IC2_MUX1",
-                source: "HSI16_DIV256",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "LPTIM2",
@@ -3167,56 +2861,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "SPI_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG4",
-                source: "EXTI4_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "SPI1",
@@ -3351,56 +2996,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "SPI_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG4",
-                source: "EXTI4_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "SPI2",
@@ -3525,48 +3121,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "SPI_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG4",
-                source: "EXTI4_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG5",
-                source: "EXTI8_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "SPI_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "SPI3",
@@ -3881,96 +3436,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_TI1_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN1",
-                source: "TIM2_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN2",
-                source: "TIM3_TRGO",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN7",
-                source: "TIM16_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ITR_IN8",
-                source: "TIM17_OC1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN11",
-                source: "ADC4_AWD1",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN12",
-                source: "ADC4_AWD2",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_ETR_IN13",
-                source: "ADC4_AWD3",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN1",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_BRK2_IN2",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN0",
-                source: "CORTEX_M33_LOCKUP",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN1",
-                source: "PVD",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN2",
-                source: "SRAM_PARITY_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN3",
-                source: "FLASH_ECC_ERROR",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_SYS_BRK_IN4",
-                source: "HSE32_HSECSS",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN0",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "TIMX_OCREF_CLR_IN1",
-                source: "COMP2_OUT",
-            },
-        ],
+        triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
                 signal: "BRK",
@@ -4642,7 +4108,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         registers: Some(PeripheralRegisters {
             kind: "timer",
             version: "v2",
-            block: "TIM_GP16",
+            block: "TIM_GP32",
             ir: &timer::REGISTERS,
         }),
         rcc: Some(PeripheralRcc {
@@ -4790,7 +4256,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40024000,
         registers: Some(PeripheralRegisters {
             kind: "tsc",
-            version: "v1",
+            version: "v3",
             block: "TSC",
             ir: &tsc::REGISTERS,
         }),
@@ -5152,56 +4618,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "USART_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG4",
-                source: "EXTI6_TRG",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "USART1",
@@ -5366,56 +4783,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_memory_regions: None,
-        triggers: &[
-            PeripheralTrigger {
-                signal: "USART_TRG0",
-                source: "GPDMA_CH0_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG1",
-                source: "GPDMA_CH1_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG2",
-                source: "GPDMA_CH2_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG3",
-                source: "GPDMA_CH3_TC",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG4",
-                source: "EXTI6_TRG",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG5",
-                source: "EXTI9_TRG",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG6",
-                source: "LPTIM1_CH1",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG7",
-                source: "LPTIM2_CH1",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG8",
-                source: "COMP1_OUT",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG9",
-                source: "COMP2_OUT",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG10",
-                source: "RTC_ALRA_TRG",
-            },
-            PeripheralTrigger {
-                signal: "USART_TRG11",
-                source: "RTC_WUT_TRG",
-            },
-        ],
+        triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
             interrupt: "USART2",
@@ -5687,7 +5055,34 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "VREFBUF",
             ir: &vrefbuf::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "PCLK7",
+            kernel_clock: Clock("PCLK7"),
+            enable: Some(PeripheralRccRegister {
+                register: "APB7ENR",
+                field: "VREFEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "APB7RSTR",
+                field: "VREFRST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "APB7SMENR",
+                field: "VREFSMEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: false,
+                    stop1: false,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: false,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,
@@ -6212,13 +5607,13 @@ pub mod adc;
 pub mod aes;
 #[path = "../registers/comp_u5.rs"]
 pub mod comp;
-#[path = "../registers/crc_v3.rs"]
+#[path = "../registers/crc_v3_h5_ef.rs"]
 pub mod crc;
 #[path = "../registers/dbgmcu_wba.rs"]
 pub mod dbgmcu;
 #[path = "../registers/desig_wba.rs"]
 pub mod desig;
-#[path = "../registers/exti_l5.rs"]
+#[path = "../registers/exti_u3.rs"]
 pub mod exti;
 #[path = "../registers/flash_v4_wba.rs"]
 pub mod flash;
@@ -6232,7 +5627,7 @@ pub mod gtzc;
 pub mod hash;
 #[path = "../registers/hsem_wba.rs"]
 pub mod hsem;
-#[path = "../registers/i2c_v2.rs"]
+#[path = "../registers/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../registers/icache_v1_4crr.rs"]
 pub mod icache;
@@ -6266,7 +5661,7 @@ pub mod syscfg;
 pub mod tamp;
 #[path = "../registers/timer_v2.rs"]
 pub mod timer;
-#[path = "../registers/tsc_v1.rs"]
+#[path = "../registers/tsc_v3.rs"]
 pub mod tsc;
 #[path = "../registers/tscal_v1.rs"]
 pub mod tscal;

@@ -64,25 +64,17 @@ impl Posenc {
     pub const fn sr3(self) -> crate::common::Reg<regs::Sr3, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
-    #[doc = "POSENC data 0 address register."]
+    #[doc = "POSENC data x address register."]
     #[inline(always)]
-    pub const fn d0ar(self) -> crate::common::Reg<regs::D0ar, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize) as _) }
+    pub const fn dar(self, n: usize) -> crate::common::Reg<regs::Dar, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0204usize + n * 4usize) as _) }
     }
-    #[doc = "POSENC data 1 address register."]
+    #[doc = "POSENC data x register."]
     #[inline(always)]
-    pub const fn d1ar(self) -> crate::common::Reg<regs::D1ar, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0208usize) as _) }
-    }
-    #[doc = "POSENC data 0 register."]
-    #[inline(always)]
-    pub const fn d0r(self) -> crate::common::Reg<regs::D0r, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0304usize) as _) }
-    }
-    #[doc = "POSENC data 1 register."]
-    #[inline(always)]
-    pub const fn d1r(self) -> crate::common::Reg<regs::D1r, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0308usize) as _) }
+    pub const fn dr(self, n: usize) -> crate::common::Reg<regs::Dr, crate::common::R> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0304usize + n * 4usize) as _) }
     }
     #[doc = "POSENC Hiperface-DSL safe position 1 CRC register."]
     #[inline(always)]
@@ -99,7 +91,7 @@ impl Posenc {
     pub const fn hd_vpos30r(self) -> crate::common::Reg<regs::HdVpos30r, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0314usize) as _) }
     }
-    #[doc = "POSENC Hiperface-DSL safe position 1 VEL2_0 register."]
+    #[doc = "POSENC Hiperface-DSL velocity VEL2_0 register."]
     #[inline(always)]
     pub const fn hd_vel20r(self) -> crate::common::Reg<regs::HdVel20r, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0318usize) as _) }
@@ -121,14 +113,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr1(pub u32);
     impl Cr1 {
-        #[doc = "Encoder selection."]
+        #[doc = "Encoder selection. Write-once."]
         #[must_use]
         #[inline(always)]
         pub const fn encsel(&self) -> super::vals::Encsel {
             let val = (self.0 >> 0usize) & 0x0f;
             super::vals::Encsel::from_bits(val as u8)
         }
-        #[doc = "Encoder selection."]
+        #[doc = "Encoder selection. Write-once."]
         #[inline(always)]
         pub const fn set_encsel(&mut self, val: super::vals::Encsel) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
@@ -191,14 +183,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr2(pub u32);
     impl Cr2 {
-        #[doc = "Biss-C specific."]
+        #[doc = "Biss-C specific (no BiSS-C engine on STM32G5). Write-once."]
         #[must_use]
         #[inline(always)]
         pub const fn bcprtckcr(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0x0f;
             val as u8
         }
-        #[doc = "Biss-C specific."]
+        #[doc = "Biss-C specific (no BiSS-C engine on STM32G5). Write-once."]
         #[inline(always)]
         pub const fn set_bcprtckcr(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
@@ -206,13 +198,13 @@ pub mod regs {
         #[doc = "Hiperface-DSL fast position event-driven accesses."]
         #[must_use]
         #[inline(always)]
-        pub const fn hdpos(&self) -> super::vals::Hdpos {
+        pub const fn hdpos(&self) -> super::vals::Hdposfmt {
             let val = (self.0 >> 8usize) & 0x03;
-            super::vals::Hdpos::from_bits(val as u8)
+            super::vals::Hdposfmt::from_bits(val as u8)
         }
         #[doc = "Hiperface-DSL fast position event-driven accesses."]
         #[inline(always)]
-        pub const fn set_hdpos(&mut self, val: super::vals::Hdpos) {
+        pub const fn set_hdpos(&mut self, val: super::vals::Hdposfmt) {
             self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "Hiperface-DSL velocity event-driven accesses."]
@@ -230,13 +222,13 @@ pub mod regs {
         #[doc = "Hiperface-DSL safe position 1 event-driven accesses."]
         #[must_use]
         #[inline(always)]
-        pub const fn hdvpos(&self) -> super::vals::Hdpos {
+        pub const fn hdvpos(&self) -> super::vals::Hdposfmt {
             let val = (self.0 >> 11usize) & 0x03;
-            super::vals::Hdpos::from_bits(val as u8)
+            super::vals::Hdposfmt::from_bits(val as u8)
         }
         #[doc = "Hiperface-DSL safe position 1 event-driven accesses."]
         #[inline(always)]
-        pub const fn set_hdvpos(&mut self, val: super::vals::Hdpos) {
+        pub const fn set_hdvpos(&mut self, val: super::vals::Hdposfmt) {
             self.0 = (self.0 & !(0x03 << 11usize)) | (((val.to_bits() as u32) & 0x03) << 11usize);
         }
         #[doc = "Hiperface-DSL safe position 1 CRC event-driven accesses."]
@@ -298,148 +290,76 @@ pub mod regs {
             )
         }
     }
-    #[doc = "POSENC data 0 address register."]
+    #[doc = "POSENC data x address register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct D0ar(pub u32);
-    impl D0ar {
-        #[doc = "Data 0 address."]
+    pub struct Dar(pub u32);
+    impl Dar {
+        #[doc = "Data x address."]
         #[must_use]
         #[inline(always)]
-        pub const fn d0add(&self) -> u8 {
+        pub const fn add(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Data 0 address."]
+        #[doc = "Data x address."]
         #[inline(always)]
-        pub const fn set_d0add(&mut self, val: u8) {
+        pub const fn set_add(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
     }
-    impl Default for D0ar {
+    impl Default for Dar {
         #[inline(always)]
-        fn default() -> D0ar {
-            D0ar(0)
+        fn default() -> Dar {
+            Dar(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for D0ar {
+    impl core::fmt::Debug for Dar {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("D0ar").field("d0add", &self.d0add()).finish()
+            f.debug_struct("Dar").field("add", &self.add()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for D0ar {
+    impl defmt::Format for Dar {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "D0ar {{ d0add: {=u8:?} }}", self.d0add())
+            defmt::write!(f, "Dar {{ add: {=u8:?} }}", self.add())
         }
     }
-    #[doc = "POSENC data 0 register."]
+    #[doc = "POSENC data x register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct D0r(pub u32);
-    impl D0r {
-        #[doc = "Data 0 value."]
+    pub struct Dr(pub u32);
+    impl Dr {
+        #[doc = "Data x value."]
         #[must_use]
         #[inline(always)]
-        pub const fn d0(&self) -> u32 {
+        pub const fn d(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Data 0 value."]
+        #[doc = "Data x value."]
         #[inline(always)]
-        pub const fn set_d0(&mut self, val: u32) {
+        pub const fn set_d(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
         }
     }
-    impl Default for D0r {
+    impl Default for Dr {
         #[inline(always)]
-        fn default() -> D0r {
-            D0r(0)
+        fn default() -> Dr {
+            Dr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for D0r {
+    impl core::fmt::Debug for Dr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("D0r").field("d0", &self.d0()).finish()
+            f.debug_struct("Dr").field("d", &self.d()).finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for D0r {
+    impl defmt::Format for Dr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "D0r {{ d0: {=u32:?} }}", self.d0())
-        }
-    }
-    #[doc = "POSENC data 1 address register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct D1ar(pub u32);
-    impl D1ar {
-        #[doc = "Data 1 address."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn d1add(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Data 1 address."]
-        #[inline(always)]
-        pub const fn set_d1add(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-    }
-    impl Default for D1ar {
-        #[inline(always)]
-        fn default() -> D1ar {
-            D1ar(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for D1ar {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("D1ar").field("d1add", &self.d1add()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for D1ar {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "D1ar {{ d1add: {=u8:?} }}", self.d1add())
-        }
-    }
-    #[doc = "POSENC data 1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct D1r(pub u32);
-    impl D1r {
-        #[doc = "Data 1 value."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn d1(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Data 1 value."]
-        #[inline(always)]
-        pub const fn set_d1(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for D1r {
-        #[inline(always)]
-        fn default() -> D1r {
-            D1r(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for D1r {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("D1r").field("d1", &self.d1()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for D1r {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "D1r {{ d1: {=u32:?} }}", self.d1())
+            defmt::write!(f, "Dr {{ d: {=u32:?} }}", self.d())
         }
     }
     #[doc = "POSENC Hiperface-DSL fast position POS3_0 register."]
@@ -530,7 +450,7 @@ pub mod regs {
             defmt::write!(f, "HdPos4r {{ pos4: {=u8:?} }}", self.pos4())
         }
     }
-    #[doc = "POSENC Hiperface-DSL safe position 1 VEL2_0 register."]
+    #[doc = "POSENC Hiperface-DSL velocity VEL2_0 register."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HdVel20r(pub u32);
@@ -753,29 +673,21 @@ pub mod regs {
         pub const fn set_cwrtcf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Clear data 0 read transfer complete interrupt flag."]
+        #[doc = "Clear data x read transfer complete interrupt flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn cd0rtcf(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn cdrtcf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear data 0 read transfer complete interrupt flag."]
+        #[doc = "Clear data x read transfer complete interrupt flag."]
         #[inline(always)]
-        pub const fn set_cd0rtcf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Clear data 1 read transfer complete interrupt flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cd1rtcf(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear data 1 read transfer complete interrupt flag."]
-        #[inline(always)]
-        pub const fn set_cd1rtcf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_cdrtcf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Clear Hiperface-DSL safe position 1 CRC transfer complete interrupt flag."]
         #[must_use]
@@ -898,8 +810,8 @@ pub mod regs {
             f.debug_struct("Icr")
                 .field("cgtcf", &self.cgtcf())
                 .field("cwrtcf", &self.cwrtcf())
-                .field("cd0rtcf", &self.cd0rtcf())
-                .field("cd1rtcf", &self.cd1rtcf())
+                .field("cdrtcf[0]", &self.cdrtcf(0usize))
+                .field("cdrtcf[1]", &self.cdrtcf(1usize))
                 .field("hdcvposcrctcf", &self.hdcvposcrctcf())
                 .field("hdcvpostcf", &self.hdcvpostcf())
                 .field("hdcveltcf", &self.hdcveltcf())
@@ -917,11 +829,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Icr {{ cgtcf: {=bool:?}, cwrtcf: {=bool:?}, cd0rtcf: {=bool:?}, cd1rtcf: {=bool:?}, hdcvposcrctcf: {=bool:?}, hdcvpostcf: {=bool:?}, hdcveltcf: {=bool:?}, hdcfpostcf: {=bool:?}, hdcfposf: {=bool:?}, hdcvpos1f: {=bool:?}, hdcvpos2f: {=bool:?}, hdcfrelf: {=bool:?}, hdcfresf: {=bool:?} }}",
+                "Icr {{ cgtcf: {=bool:?}, cwrtcf: {=bool:?}, cdrtcf[0]: {=bool:?}, cdrtcf[1]: {=bool:?}, hdcvposcrctcf: {=bool:?}, hdcvpostcf: {=bool:?}, hdcveltcf: {=bool:?}, hdcfpostcf: {=bool:?}, hdcfposf: {=bool:?}, hdcvpos1f: {=bool:?}, hdcvpos2f: {=bool:?}, hdcfrelf: {=bool:?}, hdcfresf: {=bool:?} }}",
                 self.cgtcf(),
                 self.cwrtcf(),
-                self.cd0rtcf(),
-                self.cd1rtcf(),
+                self.cdrtcf(0usize),
+                self.cdrtcf(1usize),
                 self.hdcvposcrctcf(),
                 self.hdcvpostcf(),
                 self.hdcveltcf(),
@@ -963,29 +875,21 @@ pub mod regs {
         pub const fn set_wrtcie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Read data 0 transfer complete interrupt enable."]
+        #[doc = "Read data x transfer complete interrupt enable."]
         #[must_use]
         #[inline(always)]
-        pub const fn d0rtcie(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn drtcie(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Read data 0 transfer complete interrupt enable."]
+        #[doc = "Read data x transfer complete interrupt enable."]
         #[inline(always)]
-        pub const fn set_d0rtcie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Read data 1 transfer complete interrupt enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn d1rtcie(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Read data 1 transfer complete interrupt enable."]
-        #[inline(always)]
-        pub const fn set_d1rtcie(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_drtcie(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Hiperface-DSL safe position 1 CRC transfer complete interrupt enable."]
         #[must_use]
@@ -1108,8 +1012,8 @@ pub mod regs {
             f.debug_struct("Ier")
                 .field("gtcie", &self.gtcie())
                 .field("wrtcie", &self.wrtcie())
-                .field("d0rtcie", &self.d0rtcie())
-                .field("d1rtcie", &self.d1rtcie())
+                .field("drtcie[0]", &self.drtcie(0usize))
+                .field("drtcie[1]", &self.drtcie(1usize))
                 .field("hdvposcrctcie", &self.hdvposcrctcie())
                 .field("hdvpostcie", &self.hdvpostcie())
                 .field("hdveltcie", &self.hdveltcie())
@@ -1127,11 +1031,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ier {{ gtcie: {=bool:?}, wrtcie: {=bool:?}, d0rtcie: {=bool:?}, d1rtcie: {=bool:?}, hdvposcrctcie: {=bool:?}, hdvpostcie: {=bool:?}, hdveltcie: {=bool:?}, hdfpostcie: {=bool:?}, hdfposie: {=bool:?}, hdvpos1ie: {=bool:?}, hdvpos2ie: {=bool:?}, hdfrelie: {=bool:?}, hdfresie: {=bool:?} }}",
+                "Ier {{ gtcie: {=bool:?}, wrtcie: {=bool:?}, drtcie[0]: {=bool:?}, drtcie[1]: {=bool:?}, hdvposcrctcie: {=bool:?}, hdvpostcie: {=bool:?}, hdveltcie: {=bool:?}, hdfpostcie: {=bool:?}, hdfposie: {=bool:?}, hdvpos1ie: {=bool:?}, hdvpos2ie: {=bool:?}, hdfrelie: {=bool:?}, hdfresie: {=bool:?} }}",
                 self.gtcie(),
                 self.wrtcie(),
-                self.d0rtcie(),
-                self.d1rtcie(),
+                self.drtcie(0usize),
+                self.drtcie(1usize),
                 self.hdvposcrctcie(),
                 self.hdvpostcie(),
                 self.hdveltcie(),
@@ -1173,29 +1077,21 @@ pub mod regs {
         pub const fn set_wrtcf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Data 0 read transfer complete flag."]
+        #[doc = "Data x read transfer complete flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn d0rtcf(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn drtcf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Data 0 read transfer complete flag."]
+        #[doc = "Data x read transfer complete flag."]
         #[inline(always)]
-        pub const fn set_d0rtcf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Data 1 read transfer complete flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn d1rtcf(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data 1 read transfer complete flag."]
-        #[inline(always)]
-        pub const fn set_d1rtcf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_drtcf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Hiperface-DSL safe position 1 CRC transfer complete interrupt flag."]
         #[must_use]
@@ -1318,8 +1214,8 @@ pub mod regs {
             f.debug_struct("Isr")
                 .field("gtcf", &self.gtcf())
                 .field("wrtcf", &self.wrtcf())
-                .field("d0rtcf", &self.d0rtcf())
-                .field("d1rtcf", &self.d1rtcf())
+                .field("drtcf[0]", &self.drtcf(0usize))
+                .field("drtcf[1]", &self.drtcf(1usize))
                 .field("hdvposcrctcf", &self.hdvposcrctcf())
                 .field("hdvposrtcf", &self.hdvposrtcf())
                 .field("hdvelrtcf", &self.hdvelrtcf())
@@ -1337,11 +1233,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Isr {{ gtcf: {=bool:?}, wrtcf: {=bool:?}, d0rtcf: {=bool:?}, d1rtcf: {=bool:?}, hdvposcrctcf: {=bool:?}, hdvposrtcf: {=bool:?}, hdvelrtcf: {=bool:?}, hdfposrtcf: {=bool:?}, hdfposf: {=bool:?}, hdvpos1f: {=bool:?}, hdvpos2f: {=bool:?}, hdfrelf: {=bool:?}, hdfresf: {=bool:?} }}",
+                "Isr {{ gtcf: {=bool:?}, wrtcf: {=bool:?}, drtcf[0]: {=bool:?}, drtcf[1]: {=bool:?}, hdvposcrctcf: {=bool:?}, hdvposrtcf: {=bool:?}, hdvelrtcf: {=bool:?}, hdfposrtcf: {=bool:?}, hdfposf: {=bool:?}, hdvpos1f: {=bool:?}, hdvpos2f: {=bool:?}, hdfrelf: {=bool:?}, hdfresf: {=bool:?} }}",
                 self.gtcf(),
                 self.wrtcf(),
-                self.d0rtcf(),
-                self.d1rtcf(),
+                self.drtcf(0usize),
+                self.drtcf(1usize),
                 self.hdvposcrctcf(),
                 self.hdvposrtcf(),
                 self.hdvelrtcf(),
@@ -1383,29 +1279,21 @@ pub mod regs {
         pub const fn set_wrtcmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Data 0 read transfer complete masked flag."]
+        #[doc = "Data x read transfer complete masked flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn d0rtcmf(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn drtcmf(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Data 0 read transfer complete masked flag."]
+        #[doc = "Data x read transfer complete masked flag."]
         #[inline(always)]
-        pub const fn set_d0rtcmf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Data 1 read transfer complete masked flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn d1rtcmf(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data 1 read transfer complete masked flag."]
-        #[inline(always)]
-        pub const fn set_d1rtcmf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_drtcmf(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Hiperface-DSL safe position 1 CRC transfer complete interrupt masked flag."]
         #[must_use]
@@ -1431,26 +1319,26 @@ pub mod regs {
         pub const fn set_hdvposrtcmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Hiperface-DSL velocity ready interrupt masked flag."]
+        #[doc = "Hiperface-DSL velocity transfer complete interrupt masked flag."]
         #[must_use]
         #[inline(always)]
         pub const fn hdvelrtcmf(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Hiperface-DSL velocity ready interrupt masked flag."]
+        #[doc = "Hiperface-DSL velocity transfer complete interrupt masked flag."]
         #[inline(always)]
         pub const fn set_hdvelrtcmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Hiperface-DSL fast position 1 ready interrupt masked flag."]
+        #[doc = "Hiperface-DSL fast position transfer complete interrupt masked flag."]
         #[must_use]
         #[inline(always)]
         pub const fn hdfposrtcmf(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Hiperface-DSL fast position 1 ready interrupt masked flag."]
+        #[doc = "Hiperface-DSL fast position transfer complete interrupt masked flag."]
         #[inline(always)]
         pub const fn set_hdfposrtcmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -1528,8 +1416,8 @@ pub mod regs {
             f.debug_struct("Misr")
                 .field("gtcmf", &self.gtcmf())
                 .field("wrtcmf", &self.wrtcmf())
-                .field("d0rtcmf", &self.d0rtcmf())
-                .field("d1rtcmf", &self.d1rtcmf())
+                .field("drtcmf[0]", &self.drtcmf(0usize))
+                .field("drtcmf[1]", &self.drtcmf(1usize))
                 .field("hdvposcrctcmf", &self.hdvposcrctcmf())
                 .field("hdvposrtcmf", &self.hdvposrtcmf())
                 .field("hdvelrtcmf", &self.hdvelrtcmf())
@@ -1547,11 +1435,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Misr {{ gtcmf: {=bool:?}, wrtcmf: {=bool:?}, d0rtcmf: {=bool:?}, d1rtcmf: {=bool:?}, hdvposcrctcmf: {=bool:?}, hdvposrtcmf: {=bool:?}, hdvelrtcmf: {=bool:?}, hdfposrtcmf: {=bool:?}, hdfposmf: {=bool:?}, hdvpos1mf: {=bool:?}, hdvpos2mf: {=bool:?}, hdfrelmf: {=bool:?}, hdfresmf: {=bool:?} }}",
+                "Misr {{ gtcmf: {=bool:?}, wrtcmf: {=bool:?}, drtcmf[0]: {=bool:?}, drtcmf[1]: {=bool:?}, hdvposcrctcmf: {=bool:?}, hdvposrtcmf: {=bool:?}, hdvelrtcmf: {=bool:?}, hdfposrtcmf: {=bool:?}, hdfposmf: {=bool:?}, hdvpos1mf: {=bool:?}, hdvpos2mf: {=bool:?}, hdfrelmf: {=bool:?}, hdfresmf: {=bool:?} }}",
                 self.gtcmf(),
                 self.wrtcmf(),
-                self.d0rtcmf(),
-                self.d1rtcmf(),
+                self.drtcmf(0usize),
+                self.drtcmf(1usize),
                 self.hdvposcrctcmf(),
                 self.hdvposrtcmf(),
                 self.hdvelrtcmf(),
@@ -1593,29 +1481,21 @@ pub mod regs {
         pub const fn set_wrbsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Data 0 read busy."]
+        #[doc = "Data x read busy."]
         #[must_use]
         #[inline(always)]
-        pub const fn d0rdbsy(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn drdbsy(&self, n: usize) -> bool {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Data 0 read busy."]
+        #[doc = "Data x read busy."]
         #[inline(always)]
-        pub const fn set_d0rdbsy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Data 1 read busy."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn d1rdbsy(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Data 1 read busy."]
-        #[inline(always)]
-        pub const fn set_d1rdbsy(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_drdbsy(&mut self, n: usize, val: bool) {
+            assert!(n < 2usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Hiperface-DSL interrupt line status."]
         #[must_use]
@@ -1654,8 +1534,8 @@ pub mod regs {
             f.debug_struct("Sr1")
                 .field("gbsy", &self.gbsy())
                 .field("wrbsy", &self.wrbsy())
-                .field("d0rdbsy", &self.d0rdbsy())
-                .field("d1rdbsy", &self.d1rdbsy())
+                .field("drdbsy[0]", &self.drdbsy(0usize))
+                .field("drdbsy[1]", &self.drdbsy(1usize))
                 .field("hdint", &self.hdint())
                 .field("hdints", &self.hdints())
                 .finish()
@@ -1666,11 +1546,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr1 {{ gbsy: {=bool:?}, wrbsy: {=bool:?}, d0rdbsy: {=bool:?}, d1rdbsy: {=bool:?}, hdint: {=bool:?}, hdints: {=bool:?} }}",
+                "Sr1 {{ gbsy: {=bool:?}, wrbsy: {=bool:?}, drdbsy[0]: {=bool:?}, drdbsy[1]: {=bool:?}, hdint: {=bool:?}, hdints: {=bool:?} }}",
                 self.gbsy(),
                 self.wrbsy(),
-                self.d0rdbsy(),
-                self.d1rdbsy(),
+                self.drdbsy(0usize),
+                self.drdbsy(1usize),
                 self.hdint(),
                 self.hdints()
             )
@@ -1823,7 +1703,7 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Hdpos {
+    pub enum Hdposfmt {
         #[doc = "No reading."]
         Disabled = 0x0,
         #[doc = "Single-turn 17-bit reading."]
@@ -1833,9 +1713,9 @@ pub mod vals {
         #[doc = "Single-turn 23-bit / multi-turn 12-bit reading."]
         Bits23multi12 = 0x03,
     }
-    impl Hdpos {
+    impl Hdposfmt {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Hdpos {
+        pub const fn from_bits(val: u8) -> Hdposfmt {
             unsafe { core::mem::transmute(val & 0x03) }
         }
         #[inline(always)]
@@ -1843,16 +1723,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Hdpos {
+    impl From<u8> for Hdposfmt {
         #[inline(always)]
-        fn from(val: u8) -> Hdpos {
-            Hdpos::from_bits(val)
+        fn from(val: u8) -> Hdposfmt {
+            Hdposfmt::from_bits(val)
         }
     }
-    impl From<Hdpos> for u8 {
+    impl From<Hdposfmt> for u8 {
         #[inline(always)]
-        fn from(val: Hdpos) -> u8 {
-            Hdpos::to_bits(val)
+        fn from(val: Hdposfmt) -> u8 {
+            Hdposfmt::to_bits(val)
         }
     }
 }

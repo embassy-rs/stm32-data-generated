@@ -19,37 +19,37 @@ impl Exti {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Interrupt mask register"]
+    #[doc = "Interrupt mask register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+."]
     #[inline(always)]
     pub const fn imr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize + n * 32usize) as _) }
     }
-    #[doc = "Interrupt mask register"]
+    #[doc = "Event mask register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+."]
     #[inline(always)]
     pub const fn emr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize + n * 32usize) as _) }
     }
-    #[doc = "Rising Trigger selection register"]
+    #[doc = "Rising Trigger selection register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+."]
     #[inline(always)]
     pub const fn rtsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 32usize) as _) }
     }
-    #[doc = "Falling Trigger selection register"]
+    #[doc = "Falling Trigger selection register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+."]
     #[inline(always)]
     pub const fn ftsr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 32usize) as _) }
     }
-    #[doc = "Software interrupt event register"]
+    #[doc = "Software interrupt event register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+."]
     #[inline(always)]
     pub const fn swier(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 32usize) as _) }
     }
-    #[doc = "Pending register"]
+    #[doc = "Pending register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+."]
     #[inline(always)]
     pub const fn pr(self, n: usize) -> crate::common::Reg<regs::Lines, crate::common::RW> {
         assert!(n < 2usize);

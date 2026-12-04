@@ -2011,7 +2011,7 @@
           "address": 1174461440,
           "registers": {
             "kind": "ccb",
-            "version": "v2",
+            "version": "v1",
             "block": "CCB"
           },
           "rcc": {
@@ -4724,7 +4724,7 @@
           "address": 1140868096,
           "registers": {
             "kind": "lptim",
-            "version": "n6",
+            "version": "v2a",
             "block": "LPTIM"
           },
           "rcc": {
@@ -5574,7 +5574,10 @@
           },
           "rcc": {
             "bus_clock": "PCLK3",
-            "kernel_clock": "PCLK3",
+            "kernel_clock": {
+              "register": "RTCCR",
+              "field": "RTCSEL"
+            },
             "enable": {
               "register": "APB3ENR",
               "field": "RTCAPBEN"
@@ -5643,7 +5646,7 @@
           "address": 1174432768,
           "registers": {
             "kind": "saes",
-            "version": "n6",
+            "version": "v1a",
             "block": "SAES"
           },
           "rcc": {
@@ -6086,11 +6089,11 @@
             "kernel_clock": "PCLK3",
             "enable": {
               "register": "APB3ENR",
-              "field": "SBSEN"
+              "field": "SYSCFGEN"
             },
             "stop_enable": {
               "register": "APB3LPENR",
-              "field": "SBSLPEN"
+              "field": "SYSCFGLPEN"
             },
             "low_power": {
               "modes": {
@@ -6105,7 +6108,7 @@
           "address": 1140882432,
           "registers": {
             "kind": "tamp",
-            "version": "n6",
+            "version": "g5",
             "block": "TAMP"
           },
           "pins": [
@@ -9409,6 +9412,22 @@
             "kind": "vrefbuf",
             "version": "v2a2",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK3",
+            "kernel_clock": "PCLK3",
+            "enable": {
+              "register": "APB3ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB3RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB3LPENR",
+              "field": "VREFLPEN"
+            }
           }
         },
         {

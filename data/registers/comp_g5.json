@@ -41,7 +41,8 @@
         "name": "WINOUT",
         "description": "Comparator output selector.",
         "bit_offset": 14,
-        "bit_size": 1
+        "bit_size": 1,
+        "enum": "WindowOut"
       },
       {
         "name": "POLARITY",
@@ -280,6 +281,21 @@
       {
         "name": "Inverted",
         "description": "Output is inverted.",
+        "value": 1
+      }
+    ]
+  },
+  "enum/WindowOut": {
+    "bit_size": 1,
+    "variants": [
+      {
+        "name": "OwnValue",
+        "description": "This comparator's VALUE.",
+        "value": 0
+      },
+      {
+        "name": "XorValue",
+        "description": "Window output of the comparator pair (per SVD, no reference manual available).",
         "value": 1
       }
     ]

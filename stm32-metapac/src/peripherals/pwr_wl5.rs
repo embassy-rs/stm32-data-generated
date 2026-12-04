@@ -91,7 +91,7 @@ impl Pwr {
     pub const fn seccfgr(self) -> crate::common::Reg<regs::Seccfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x8cusize) as _) }
     }
-    #[doc = "Power SPI3 control register"]
+    #[doc = "PWR sub-GHz SPI control register"]
     #[inline(always)]
     pub const fn subghzspicr(self) -> crate::common::Reg<regs::Subghzspicr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x90usize) as _) }
@@ -123,26 +123,26 @@ pub mod regs {
         #[doc = "Flash memory power down mode during LPRun for CPU2"]
         #[must_use]
         #[inline(always)]
-        pub const fn fpdr(&self) -> super::vals::Fpdr {
+        pub const fn fpdr(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Fpdr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Flash memory power down mode during LPRun for CPU2"]
         #[inline(always)]
-        pub const fn set_fpdr(&mut self, val: super::vals::Fpdr) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_fpdr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Flash memory power down mode during LPSleep for CPU2"]
         #[must_use]
         #[inline(always)]
-        pub const fn fpds(&self) -> super::vals::Fpds {
+        pub const fn fpds(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Fpds::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Flash memory power down mode during LPSleep for CPU2"]
         #[inline(always)]
-        pub const fn set_fpds(&mut self, val: super::vals::Fpds) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_fpds(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
     }
     impl Default for C2cr1 {
@@ -166,7 +166,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "C2cr1 {{ lpms: {:?}, fpdr: {:?}, fpds: {:?} }}",
+                "C2cr1 {{ lpms: {:?}, fpdr: {=bool:?}, fpds: {=bool:?} }}",
                 self.lpms(),
                 self.fpdr(),
                 self.fpds()
@@ -218,26 +218,28 @@ pub mod regs {
         pub const fn set_apc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "EWRFBUSY"]
+        #[doc = "Radio busy wake-up for CPU2 enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ewrfbusy(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "EWRFBUSY"]
+        #[doc = "Radio busy wake-up for CPU2 enable"]
         #[inline(always)]
         pub const fn set_ewrfbusy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "akeup for CPU2"]
+        #[doc = "Radio IRQ\\[2:0\\]
+wake-up for CPU2 enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ewrfirq(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "akeup for CPU2"]
+        #[doc = "Radio IRQ\\[2:0\\]
+wake-up for CPU2 enable"]
         #[inline(always)]
         pub const fn set_ewrfirq(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
@@ -325,26 +327,26 @@ pub mod regs {
         #[doc = "Flash memory power down mode during LPRun for CPU1"]
         #[must_use]
         #[inline(always)]
-        pub const fn fpdr(&self) -> super::vals::Fpdr {
+        pub const fn fpdr(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Fpdr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Flash memory power down mode during LPRun for CPU1"]
         #[inline(always)]
-        pub const fn set_fpdr(&mut self, val: super::vals::Fpdr) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_fpdr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Flash memory power down mode during LPSleep for CPU1"]
         #[must_use]
         #[inline(always)]
-        pub const fn fpds(&self) -> super::vals::Fpds {
+        pub const fn fpds(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Fpds::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Flash memory power down mode during LPSleep for CPU1"]
         #[inline(always)]
-        pub const fn set_fpds(&mut self, val: super::vals::Fpds) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_fpds(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "Disable backup domain write protection"]
         #[must_use]
@@ -373,14 +375,14 @@ pub mod regs {
         #[doc = "Low-power run"]
         #[must_use]
         #[inline(always)]
-        pub const fn lpr(&self) -> super::vals::Lpr {
+        pub const fn lpr(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Lpr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Low-power run"]
         #[inline(always)]
-        pub const fn set_lpr(&mut self, val: super::vals::Lpr) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
+        pub const fn set_lpr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
     }
     impl Default for Cr1 {
@@ -408,7 +410,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ lpms: {:?}, subghzspinsssel: {:?}, fpdr: {:?}, fpds: {:?}, dbp: {=bool:?}, vos: {:?}, lpr: {:?} }}",
+                "Cr1 {{ lpms: {:?}, subghzspinsssel: {:?}, fpdr: {=bool:?}, fpds: {=bool:?}, dbp: {=bool:?}, vos: {:?}, lpr: {=bool:?} }}",
                 self.lpms(),
                 self.subghzspinsssel(),
                 self.fpdr(),
@@ -451,13 +453,13 @@ pub mod regs {
         #[doc = "Peripheral voltage monitoring 3 enable: VDDA vs. 1.62V"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvme(&self) -> bool {
+        pub const fn pvme3(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
         #[doc = "Peripheral voltage monitoring 3 enable: VDDA vs. 1.62V"]
         #[inline(always)]
-        pub const fn set_pvme(&mut self, val: bool) {
+        pub const fn set_pvme3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
     }
@@ -473,7 +475,7 @@ pub mod regs {
             f.debug_struct("Cr2")
                 .field("pvde", &self.pvde())
                 .field("pls", &self.pls())
-                .field("pvme", &self.pvme())
+                .field("pvme3", &self.pvme3())
                 .finish()
         }
     }
@@ -482,10 +484,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ pvde: {=bool:?}, pls: {:?}, pvme: {=bool:?} }}",
+                "Cr2 {{ pvde: {=bool:?}, pls: {:?}, pvme3: {=bool:?} }}",
                 self.pvde(),
                 self.pls(),
-                self.pvme()
+                self.pvme3()
             )
         }
     }
@@ -513,13 +515,13 @@ pub mod regs {
         #[doc = "Ultra-low-power enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn eulpen(&self) -> bool {
+        pub const fn enulp(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
         #[doc = "Ultra-low-power enable"]
         #[inline(always)]
-        pub const fn set_eulpen(&mut self, val: bool) {
+        pub const fn set_enulp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Enable wakeup PVD for CPU1"]
@@ -582,14 +584,14 @@ pub mod regs {
         pub const fn set_ewrfirq(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "nable CPU2 Hold interrupt for CPU1"]
+        #[doc = "CPU2 hold interrupt for CPU1 enable \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn ec2h(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "nable CPU2 Hold interrupt for CPU1"]
+        #[doc = "CPU2 hold interrupt for CPU1 enable \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_ec2h(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -620,7 +622,7 @@ pub mod regs {
                 .field("ewup[0]", &self.ewup(0usize))
                 .field("ewup[1]", &self.ewup(1usize))
                 .field("ewup[2]", &self.ewup(2usize))
-                .field("eulpen", &self.eulpen())
+                .field("enulp", &self.enulp())
                 .field("ewpvd", &self.ewpvd())
                 .field("rrs", &self.rrs())
                 .field("apc", &self.apc())
@@ -636,11 +638,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, eulpen: {=bool:?}, ewpvd: {=bool:?}, rrs: {=bool:?}, apc: {=bool:?}, ewrfbusy: {=bool:?}, ewrfirq: {=bool:?}, ec2h: {=bool:?}, eiwul: {=bool:?} }}",
+                "Cr3 {{ ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, enulp: {=bool:?}, ewpvd: {=bool:?}, rrs: {=bool:?}, apc: {=bool:?}, ewrfbusy: {=bool:?}, ewrfirq: {=bool:?}, ec2h: {=bool:?}, eiwul: {=bool:?} }}",
                 self.ewup(0usize),
                 self.ewup(1usize),
                 self.ewup(2usize),
-                self.eulpen(),
+                self.enulp(),
                 self.ewpvd(),
                 self.rrs(),
                 self.apc(),
@@ -699,23 +701,23 @@ pub mod regs {
         #[doc = "Wakeup Radio BUSY polarity"]
         #[must_use]
         #[inline(always)]
-        pub const fn wrfbusyp(&self) -> bool {
+        pub const fn wrfbusyp(&self) -> super::vals::Wp {
             let val = (self.0 >> 11usize) & 0x01;
-            val != 0
+            super::vals::Wp::from_bits(val as u8)
         }
         #[doc = "Wakeup Radio BUSY polarity"]
         #[inline(always)]
-        pub const fn set_wrfbusyp(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+        pub const fn set_wrfbusyp(&mut self, val: super::vals::Wp) {
+            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
         }
-        #[doc = "oot CPU2 after reset or wakeup from Stop or Standby modes."]
+        #[doc = "CPU2 boot after reset or wake-up from Stop or Standby mode \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2boot(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "oot CPU2 after reset or wakeup from Stop or Standby modes."]
+        #[doc = "CPU2 boot after reset or wake-up from Stop or Standby mode \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2boot(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -746,7 +748,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr4 {{ wp[0]: {:?}, wp[1]: {:?}, wp[2]: {:?}, vbe: {=bool:?}, vbrs: {:?}, wrfbusyp: {=bool:?}, c2boot: {=bool:?} }}",
+                "Cr4 {{ wp[0]: {:?}, wp[1]: {:?}, wp[2]: {:?}, vbe: {=bool:?}, vbrs: {:?}, wrfbusyp: {:?}, c2boot: {=bool:?} }}",
                 self.wp(0usize),
                 self.wp(1usize),
                 self.wp(2usize),
@@ -830,14 +832,14 @@ pub mod regs {
         pub const fn set_c1cssf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "lear CPU2 Stop Standby flags"]
+        #[doc = "Clear CPU2 Stop Standby flags \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2cssf(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "lear CPU2 Stop Standby flags"]
+        #[doc = "Clear CPU2 Stop Standby flags \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2cssf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -878,38 +880,38 @@ pub mod regs {
         pub const fn set_c1stopf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "ystem Standby flag for CPU2. (no core states retained)"]
+        #[doc = "System Standby flag for CPU2 (no core states retained) \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2sbf(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "ystem Standby flag for CPU2. (no core states retained)"]
+        #[doc = "System Standby flag for CPU2 (no core states retained) \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2sbf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "ystem Stop2 flag for CPU2. (partial core states retained)"]
+        #[doc = "System Stop 2 flag for CPU2 (partial core states retained) \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2stop2f(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "ystem Stop2 flag for CPU2. (partial core states retained)"]
+        #[doc = "System Stop 2 flag for CPU2 (partial core states retained) \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2stop2f(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "ystem Stop0, 1 flag for CPU2. (All core states retained)"]
+        #[doc = "System Stop 0, 1 flag for CPU2 (all core states retained) \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2stopf(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "ystem Stop0, 1 flag for CPU2. (All core states retained)"]
+        #[doc = "System Stop 0, 1 flag for CPU2 (all core states retained) \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2stopf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
@@ -917,23 +919,23 @@ pub mod regs {
         #[doc = "CPU1 deepsleep mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn c1ds(&self) -> super::vals::Cds {
+        pub const fn c1ds(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Cds::from_bits(val as u8)
+            val != 0
         }
         #[doc = "CPU1 deepsleep mode"]
         #[inline(always)]
-        pub const fn set_c1ds(&mut self, val: super::vals::Cds) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
+        pub const fn set_c1ds(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "PU2 deepsleep mode"]
+        #[doc = "CPU2 Deep-Sleep mode \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2ds(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "PU2 deepsleep mode"]
+        #[doc = "CPU2 Deep-Sleep mode \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2ds(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -967,7 +969,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Extscr {{ c1cssf: {=bool:?}, c2cssf: {=bool:?}, c1sbf: {=bool:?}, c1stop2f: {=bool:?}, c1stopf: {=bool:?}, c2sbf: {=bool:?}, c2stop2f: {=bool:?}, c2stopf: {=bool:?}, c1ds: {:?}, c2ds: {=bool:?} }}",
+                "Extscr {{ c1cssf: {=bool:?}, c2cssf: {=bool:?}, c1sbf: {=bool:?}, c1stop2f: {=bool:?}, c1stopf: {=bool:?}, c2sbf: {=bool:?}, c2stop2f: {=bool:?}, c2stopf: {=bool:?}, c1ds: {=bool:?}, c2ds: {=bool:?} }}",
                 self.c1cssf(),
                 self.c2cssf(),
                 self.c1sbf(),
@@ -1138,14 +1140,14 @@ pub mod regs {
         pub const fn set_cwrfbusyf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "lear CPU2 Hold interrupt flag"]
+        #[doc = "Clear CPU2 hold interrupt flag \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn cc2hf(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "lear CPU2 Hold interrupt flag"]
+        #[doc = "Clear CPU2 hold interrupt flag \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_cc2hf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -1190,14 +1192,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Seccfgr(pub u32);
     impl Seccfgr {
-        #[doc = "wakeup on CPU2 illegal access interrupt enable"]
+        #[doc = "Wake-up on CPU2 illegal access interrupt enable \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2ewila(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "wakeup on CPU2 illegal access interrupt enable"]
+        #[doc = "Wake-up on CPU2 illegal access interrupt enable \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2ewila(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -1266,14 +1268,14 @@ pub mod regs {
         pub const fn set_wrfbusyf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "PU2 Hold interrupt flag"]
+        #[doc = "CPU2 hold interrupt flag \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2hf(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "PU2 Hold interrupt flag"]
+        #[doc = "CPU2 hold interrupt flag \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2hf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -1332,14 +1334,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr2(pub u32);
     impl Sr2 {
-        #[doc = "PU2 boot/wakeup request source information"]
+        #[doc = "CPU2 boot/wake-up request source information \\[dual core device only\\]"]
         #[must_use]
         #[inline(always)]
         pub const fn c2boots(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "PU2 boot/wakeup request source information"]
+        #[doc = "CPU2 boot/wake-up request source information \\[dual core device only\\]"]
         #[inline(always)]
         pub const fn set_c2boots(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -1404,14 +1406,14 @@ pub mod regs {
         pub const fn set_rfeolf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "regulator2 low power flag"]
+        #[doc = "Main regulator status. 0: main regulator supplied directly from VDD, 1: main regulator supplied through LDO or SMPS"]
         #[must_use]
         #[inline(always)]
         pub const fn regmrs(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "regulator2 low power flag"]
+        #[doc = "Main regulator status. 0: main regulator supplied directly from VDD, 1: main regulator supplied through LDO or SMPS"]
         #[inline(always)]
         pub const fn set_regmrs(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
@@ -1428,26 +1430,26 @@ pub mod regs {
         pub const fn set_flashrdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "regulator1 started"]
+        #[doc = "Low-power regulator started (ready)"]
         #[must_use]
         #[inline(always)]
         pub const fn reglps(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "regulator1 started"]
+        #[doc = "Low-power regulator started (ready)"]
         #[inline(always)]
         pub const fn set_reglps(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "regulator1 low power flag"]
+        #[doc = "Low-power regulator flag"]
         #[must_use]
         #[inline(always)]
         pub const fn reglpf(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "regulator1 low power flag"]
+        #[doc = "Low-power regulator flag"]
         #[inline(always)]
         pub const fn set_reglpf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
@@ -1479,13 +1481,13 @@ pub mod regs {
         #[doc = "Peripheral voltage monitoring output: VDDA vs. 1.62 V"]
         #[must_use]
         #[inline(always)]
-        pub const fn pvmo(&self) -> bool {
+        pub const fn pvmo3(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
         #[doc = "Peripheral voltage monitoring output: VDDA vs. 1.62 V"]
         #[inline(always)]
-        pub const fn set_pvmo(&mut self, val: bool) {
+        pub const fn set_pvmo3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
     }
@@ -1511,7 +1513,7 @@ pub mod regs {
                 .field("reglpf", &self.reglpf())
                 .field("vosf", &self.vosf())
                 .field("pvdo", &self.pvdo())
-                .field("pvmo", &self.pvmo())
+                .field("pvmo3", &self.pvmo3())
                 .finish()
         }
     }
@@ -1520,7 +1522,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr2 {{ c2boots: {=bool:?}, rfbusys: {=bool:?}, rfbusyms: {=bool:?}, smpsrdy: {=bool:?}, ldordy: {=bool:?}, rfeolf: {=bool:?}, regmrs: {=bool:?}, flashrdy: {=bool:?}, reglps: {=bool:?}, reglpf: {=bool:?}, vosf: {=bool:?}, pvdo: {=bool:?}, pvmo: {=bool:?} }}",
+                "Sr2 {{ c2boots: {=bool:?}, rfbusys: {=bool:?}, rfbusyms: {=bool:?}, smpsrdy: {=bool:?}, ldordy: {=bool:?}, rfeolf: {=bool:?}, regmrs: {=bool:?}, flashrdy: {=bool:?}, reglps: {=bool:?}, reglpf: {=bool:?}, vosf: {=bool:?}, pvdo: {=bool:?}, pvmo3: {=bool:?} }}",
                 self.c2boots(),
                 self.rfbusys(),
                 self.rfbusyms(),
@@ -1533,11 +1535,11 @@ pub mod regs {
                 self.reglpf(),
                 self.vosf(),
                 self.pvdo(),
-                self.pvmo()
+                self.pvmo3()
             )
         }
     }
-    #[doc = "Power SPI3 control register"]
+    #[doc = "PWR sub-GHz SPI control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Subghzspicr(pub u32);
@@ -1579,102 +1581,6 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cds {
-        #[doc = "CPU is running or in sleep"]
-        RunningOrSleep = 0x0,
-        #[doc = "CPU is in Deep-Sleep"]
-        DeepSleep = 0x01,
-    }
-    impl Cds {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cds {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cds {
-        #[inline(always)]
-        fn from(val: u8) -> Cds {
-            Cds::from_bits(val)
-        }
-    }
-    impl From<Cds> for u8 {
-        #[inline(always)]
-        fn from(val: Cds) -> u8 {
-            Cds::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fpdr {
-        #[doc = "Flash memory in Idle mode when system is in LPRun mode"]
-        Idle = 0x0,
-        #[doc = "Flash memory in Power-down mode when system is in LPRun mode"]
-        PowerDown = 0x01,
-    }
-    impl Fpdr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fpdr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fpdr {
-        #[inline(always)]
-        fn from(val: u8) -> Fpdr {
-            Fpdr::from_bits(val)
-        }
-    }
-    impl From<Fpdr> for u8 {
-        #[inline(always)]
-        fn from(val: Fpdr) -> u8 {
-            Fpdr::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Fpds {
-        #[doc = "Flash memory in Idle mode when system is in LPSleep mode"]
-        Idle = 0x0,
-        #[doc = "Flash memory in Power-down mode when system is in LPSleep mode"]
-        PowerDown = 0x01,
-    }
-    impl Fpds {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Fpds {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Fpds {
-        #[inline(always)]
-        fn from(val: u8) -> Fpds {
-            Fpds::from_bits(val)
-        }
-    }
-    impl From<Fpds> for u8 {
-        #[inline(always)]
-        fn from(val: Fpds) -> u8 {
-            Fpds::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lpms {
         #[doc = "Stop 0 mode"]
         Stop0 = 0x0,
@@ -1710,38 +1616,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Lpms) -> u8 {
             Lpms::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Lpr {
-        #[doc = "Voltage regulator in Main mode in Low-power run mode"]
-        MainMode = 0x0,
-        #[doc = "Voltage regulator in low-power mode in Low-power run mode"]
-        LowPowerMode = 0x01,
-    }
-    impl Lpr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Lpr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Lpr {
-        #[inline(always)]
-        fn from(val: u8) -> Lpr {
-            Lpr::from_bits(val)
-        }
-    }
-    impl From<Lpr> for u8 {
-        #[inline(always)]
-        fn from(val: Lpr) -> u8 {
-            Lpr::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1826,9 +1700,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Vbrs {
         #[doc = "VBAT charging through a 5 kΩ resistor"]
-        R5k = 0x0,
+        R5kOhm = 0x0,
         #[doc = "VBAT charging through a 1.5 kΩ resistor"]
-        R1_5k = 0x01,
+        R1_5kOhm = 0x01,
     }
     impl Vbrs {
         #[inline(always)]
@@ -1892,9 +1766,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wp {
         #[doc = "Detection on high level (rising edge)"]
-        RisingEdge = 0x0,
+        High = 0x0,
         #[doc = "Detection on low level (falling edge)"]
-        FallingEdge = 0x01,
+        Low = 0x01,
     }
     impl Wp {
         #[inline(always)]

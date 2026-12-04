@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "2D graphics accelerator."]
+#[doc = "2D graphics accelerator (NemaGFX). These registers are not documented in RM0456/RM0477/RM0486 or the SVDs; offsets and bits apparently follow the ST HAL GPU2D driver and are unverified."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Gpu2d {
     ptr: *mut u8,

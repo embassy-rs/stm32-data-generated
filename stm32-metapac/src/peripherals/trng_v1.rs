@@ -3,6 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
+#[doc = "True random number generator"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Trng {
     ptr: *mut u8,
@@ -18,104 +19,72 @@ impl Trng {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "CR register."]
+    #[doc = "Core control register"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "SR register."]
+    #[doc = "Core status register"]
     #[inline(always)]
     pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "VAL register."]
+    #[doc = "32-bit random value"]
     #[inline(always)]
     pub const fn val(self) -> crate::common::Reg<regs::Val, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "OSCS_CR register."]
+    #[doc = "Oscillator control register"]
     #[inline(always)]
     pub const fn oscs_cr(self) -> crate::common::Reg<regs::OscsCr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
-    #[doc = "POSTP_CR register."]
+    #[doc = "Post processing control register"]
     #[inline(always)]
     pub const fn postp_cr(self) -> crate::common::Reg<regs::PostpCr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
-    #[doc = "POSTP_SR register."]
+    #[doc = "Post processing status register"]
     #[inline(always)]
     pub const fn postp_sr(self) -> crate::common::Reg<regs::PostpSr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
     }
-    #[doc = "DEFKEY0 register."]
+    #[doc = "AES 128-bit default key (index 0 = bits 31:0, index 3 = bits 127:96)"]
     #[inline(always)]
-    pub const fn defkey0(self) -> crate::common::Reg<regs::Defkey0, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
+    pub const fn defkey(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 4usize) as _) }
     }
-    #[doc = "DEFKEY1 register."]
-    #[inline(always)]
-    pub const fn defkey1(self) -> crate::common::Reg<regs::Defkey1, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
-    }
-    #[doc = "DEFKEY2 register."]
-    #[inline(always)]
-    pub const fn defkey2(self) -> crate::common::Reg<regs::Defkey2, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
-    }
-    #[doc = "DEFKEY3 register."]
-    #[inline(always)]
-    pub const fn defkey3(self) -> crate::common::Reg<regs::Defkey3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
-    }
-    #[doc = "HEALTH_CR register."]
+    #[doc = "Health test control register"]
     #[inline(always)]
     pub const fn health_cr(self) -> crate::common::Reg<regs::HealthCr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "HEALTH_OSC1_CR register."]
+    #[doc = "Health tests control register for oscillator n (n = 1..3) of the triple-oscillator cells"]
     #[inline(always)]
-    pub const fn health_osc1_cr(self) -> crate::common::Reg<regs::HealthOsc1Cr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize) as _) }
+    pub const fn health_osc_cr(self, n: usize) -> crate::common::Reg<regs::HealthOscCr, crate::common::RW> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x68usize + n * 4usize) as _) }
     }
-    #[doc = "HEALTH_OSC2_CR register."]
+    #[doc = "Health tests status register for oscillator n (n = 1..3) of the triple-oscillator cells"]
     #[inline(always)]
-    pub const fn health_osc2_cr(self) -> crate::common::Reg<regs::HealthOsc2Cr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x6cusize) as _) }
+    pub const fn health_osc_sr(self, n: usize) -> crate::common::Reg<regs::HealthOscSr, crate::common::R> {
+        assert!(n < 3usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize + n * 4usize) as _) }
     }
-    #[doc = "HEALTH_OSC3_CR register."]
-    #[inline(always)]
-    pub const fn health_osc3_cr(self) -> crate::common::Reg<regs::HealthOsc3Cr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
-    }
-    #[doc = "HEALTH_OSC1_SR register."]
-    #[inline(always)]
-    pub const fn health_osc1_sr(self) -> crate::common::Reg<regs::HealthOsc1Sr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
-    }
-    #[doc = "HEALTH_OSC2_SR register."]
-    #[inline(always)]
-    pub const fn health_osc2_sr(self) -> crate::common::Reg<regs::HealthOsc2Sr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x78usize) as _) }
-    }
-    #[doc = "HEALTH_OSC3_SR register."]
-    #[inline(always)]
-    pub const fn health_osc3_sr(self) -> crate::common::Reg<regs::HealthOsc3Sr, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x7cusize) as _) }
-    }
-    #[doc = "IRQ_CR register."]
+    #[doc = "Interrupt control register"]
     #[inline(always)]
     pub const fn irq_cr(self) -> crate::common::Reg<regs::IrqCr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
     }
-    #[doc = "IRQ_SR register."]
+    #[doc = "Interrupt status register"]
     #[inline(always)]
-    pub const fn irq_sr(self) -> crate::common::Reg<regs::IrqSr, crate::common::R> {
+    pub const fn irq_sr(self) -> crate::common::Reg<regs::IrqSr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "CR register."]
+    #[doc = "Core control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
@@ -132,29 +101,29 @@ pub mod regs {
         pub const fn set_disable(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Reset reveal clock error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset."]
+        #[doc = "Clear reveal clock error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn clr_revclk_flag(&self) -> super::vals::ClrRevclkFlag {
+        pub const fn clr_revclk_flag(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
-            super::vals::ClrRevclkFlag::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Reset reveal clock error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset."]
+        #[doc = "Clear reveal clock error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset."]
         #[inline(always)]
-        pub const fn set_clr_revclk_flag(&mut self, val: super::vals::ClrRevclkFlag) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_clr_revclk_flag(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "Reset Health error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset."]
         #[must_use]
         #[inline(always)]
-        pub const fn rst_health_flags(&self) -> super::vals::RstHealthFlags {
+        pub const fn rst_health_flags(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::RstHealthFlags::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Reset Health error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset."]
         #[inline(always)]
-        pub const fn set_rst_health_flags(&mut self, val: super::vals::RstHealthFlags) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_rst_health_flags(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Sampling Clock Enable Divider. CLKDIV\\[15:0\\]
 control the sampling clock enable divider, dividing by a factor equal to CLKDIV\\[15:0\\]
@@ -195,7 +164,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ disable: {=bool:?}, clr_revclk_flag: {:?}, rst_health_flags: {:?}, clkdiv: {=u16:?} }}",
+                "Cr {{ disable: {=bool:?}, clr_revclk_flag: {=bool:?}, rst_health_flags: {=bool:?}, clkdiv: {=u16:?} }}",
                 self.disable(),
                 self.clr_revclk_flag(),
                 self.rst_health_flags(),
@@ -203,151 +172,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
             )
         }
     }
-    #[doc = "DEFKEY0 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Defkey0(pub u32);
-    impl Defkey0 {
-        #[doc = "Bits 31 to 0 of AES 128-bit Default Key."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn defkey0(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Bits 31 to 0 of AES 128-bit Default Key."]
-        #[inline(always)]
-        pub const fn set_defkey0(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Defkey0 {
-        #[inline(always)]
-        fn default() -> Defkey0 {
-            Defkey0(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Defkey0 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Defkey0").field("defkey0", &self.defkey0()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Defkey0 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Defkey0 {{ defkey0: {=u32:?} }}", self.defkey0())
-        }
-    }
-    #[doc = "DEFKEY1 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Defkey1(pub u32);
-    impl Defkey1 {
-        #[doc = "Bits 63 to 31 of AES 128-bit Default Key."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn defkey1(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Bits 63 to 31 of AES 128-bit Default Key."]
-        #[inline(always)]
-        pub const fn set_defkey1(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Defkey1 {
-        #[inline(always)]
-        fn default() -> Defkey1 {
-            Defkey1(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Defkey1 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Defkey1").field("defkey1", &self.defkey1()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Defkey1 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Defkey1 {{ defkey1: {=u32:?} }}", self.defkey1())
-        }
-    }
-    #[doc = "DEFKEY2 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Defkey2(pub u32);
-    impl Defkey2 {
-        #[doc = "Bits 95 to 64 of AES 128-bit Default Key."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn defkey2(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Bits 95 to 64 of AES 128-bit Default Key."]
-        #[inline(always)]
-        pub const fn set_defkey2(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Defkey2 {
-        #[inline(always)]
-        fn default() -> Defkey2 {
-            Defkey2(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Defkey2 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Defkey2").field("defkey2", &self.defkey2()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Defkey2 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Defkey2 {{ defkey2: {=u32:?} }}", self.defkey2())
-        }
-    }
-    #[doc = "DEFKEY3 register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Defkey3(pub u32);
-    impl Defkey3 {
-        #[doc = "Bits 127 to 96 of AES 128-bit Default Key."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn defkey3(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Bits 127 to 96 of AES 128-bit Default Key."]
-        #[inline(always)]
-        pub const fn set_defkey3(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Defkey3 {
-        #[inline(always)]
-        fn default() -> Defkey3 {
-            Defkey3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Defkey3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Defkey3").field("defkey3", &self.defkey3()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Defkey3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Defkey3 {{ defkey3: {=u32:?} }}", self.defkey3())
-        }
-    }
-    #[doc = "HEALTH_CR register."]
+    #[doc = "Health test control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct HealthCr(pub u32);
@@ -417,511 +242,135 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
             )
         }
     }
-    #[doc = "HEALTH_OSC1_CR register."]
+    #[doc = "Health tests control register for one oscillator of the triple-oscillator cells"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HealthOsc1Cr(pub u32);
-    impl HealthOsc1Cr {
-        #[doc = "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
+    pub struct HealthOscCr(pub u32);
+    impl HealthOscCr {
+        #[doc = "Cutoff value of Repetition Test. The default value is set to 251. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
         #[must_use]
         #[inline(always)]
-        pub const fn repet_cutoff_osc1(&self) -> u8 {
+        pub const fn repet_cutoff(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
+        #[doc = "Cutoff value of Repetition Test. The default value is set to 251. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
         #[inline(always)]
-        pub const fn set_repet_cutoff_osc1(&mut self, val: u8) {
+        pub const fn set_repet_cutoff(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
+        #[doc = "Cutoff value of Adaptive Test. The default value is set to 995. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
         #[must_use]
         #[inline(always)]
-        pub const fn adap_cutoff_osc1(&self) -> u16 {
+        pub const fn adap_cutoff(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0x03ff;
             val as u16
         }
-        #[doc = "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
+        #[doc = "Cutoff value of Adaptive Test. The default value is set to 995. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
         #[inline(always)]
-        pub const fn set_adap_cutoff_osc1(&mut self, val: u16) {
+        pub const fn set_adap_cutoff(&mut self, val: u16) {
             self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
         }
     }
-    impl Default for HealthOsc1Cr {
+    impl Default for HealthOscCr {
         #[inline(always)]
-        fn default() -> HealthOsc1Cr {
-            HealthOsc1Cr(0)
+        fn default() -> HealthOscCr {
+            HealthOscCr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HealthOsc1Cr {
+    impl core::fmt::Debug for HealthOscCr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HealthOsc1Cr")
-                .field("repet_cutoff_osc1", &self.repet_cutoff_osc1())
-                .field("adap_cutoff_osc1", &self.adap_cutoff_osc1())
+            f.debug_struct("HealthOscCr")
+                .field("repet_cutoff", &self.repet_cutoff())
+                .field("adap_cutoff", &self.adap_cutoff())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HealthOsc1Cr {
+    impl defmt::Format for HealthOscCr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HealthOsc1Cr {{ repet_cutoff_osc1: {=u8:?}, adap_cutoff_osc1: {=u16:?} }}",
-                self.repet_cutoff_osc1(),
-                self.adap_cutoff_osc1()
+                "HealthOscCr {{ repet_cutoff: {=u8:?}, adap_cutoff: {=u16:?} }}",
+                self.repet_cutoff(),
+                self.adap_cutoff()
             )
         }
     }
-    #[doc = "HEALTH_OSC1_SR register."]
+    #[doc = "Health tests status register for one oscillator of the triple-oscillator cells"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HealthOsc1Sr(pub u32);
-    impl HealthOsc1Sr {
-        #[doc = "Repetition error flag of first oscillator of first triple-oscillator cell."]
+    pub struct HealthOscSr(pub u32);
+    impl HealthOscSr {
+        #[doc = "Repetition error flag of this oscillator in triple-oscillator cell n (n = 1..3)"]
         #[must_use]
         #[inline(always)]
-        pub const fn to1_repet_error(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn repet_error(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 0usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Repetition error flag of first oscillator of first triple-oscillator cell."]
+        #[doc = "Repetition error flag of this oscillator in triple-oscillator cell n (n = 1..3)"]
         #[inline(always)]
-        pub const fn set_to1_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_repet_error(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 0usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Adaptive error flag of first oscillator of first triple-oscillator cell."]
+        #[doc = "Adaptive error flag of this oscillator in triple-oscillator cell n (n = 1..3)"]
         #[must_use]
         #[inline(always)]
-        pub const fn to1_adapt_error(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn adapt_error(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 1usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Adaptive error flag of first oscillator of first triple-oscillator cell."]
+        #[doc = "Adaptive error flag of this oscillator in triple-oscillator cell n (n = 1..3)"]
         #[inline(always)]
-        pub const fn set_to1_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Repetition error flag of first oscillator of second triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to2_repet_error(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of second triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to2_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of second triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to2_adapt_error(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of second triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to2_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Repetition error flag of first oscillator of third triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to3_repet_error(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of third triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to3_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of third triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to3_adapt_error(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of third triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to3_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        pub const fn set_adapt_error(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 1usize + n * 2usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for HealthOsc1Sr {
+    impl Default for HealthOscSr {
         #[inline(always)]
-        fn default() -> HealthOsc1Sr {
-            HealthOsc1Sr(0)
+        fn default() -> HealthOscSr {
+            HealthOscSr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HealthOsc1Sr {
+    impl core::fmt::Debug for HealthOscSr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HealthOsc1Sr")
-                .field("to1_repet_error", &self.to1_repet_error())
-                .field("to1_adapt_error", &self.to1_adapt_error())
-                .field("to2_repet_error", &self.to2_repet_error())
-                .field("to2_adapt_error", &self.to2_adapt_error())
-                .field("to3_repet_error", &self.to3_repet_error())
-                .field("to3_adapt_error", &self.to3_adapt_error())
+            f.debug_struct("HealthOscSr")
+                .field("repet_error[0]", &self.repet_error(0usize))
+                .field("repet_error[1]", &self.repet_error(1usize))
+                .field("repet_error[2]", &self.repet_error(2usize))
+                .field("adapt_error[0]", &self.adapt_error(0usize))
+                .field("adapt_error[1]", &self.adapt_error(1usize))
+                .field("adapt_error[2]", &self.adapt_error(2usize))
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for HealthOsc1Sr {
+    impl defmt::Format for HealthOscSr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "HealthOsc1Sr {{ to1_repet_error: {=bool:?}, to1_adapt_error: {=bool:?}, to2_repet_error: {=bool:?}, to2_adapt_error: {=bool:?}, to3_repet_error: {=bool:?}, to3_adapt_error: {=bool:?} }}",
-                self.to1_repet_error(),
-                self.to1_adapt_error(),
-                self.to2_repet_error(),
-                self.to2_adapt_error(),
-                self.to3_repet_error(),
-                self.to3_adapt_error()
+                "HealthOscSr {{ repet_error[0]: {=bool:?}, repet_error[1]: {=bool:?}, repet_error[2]: {=bool:?}, adapt_error[0]: {=bool:?}, adapt_error[1]: {=bool:?}, adapt_error[2]: {=bool:?} }}",
+                self.repet_error(0usize),
+                self.repet_error(1usize),
+                self.repet_error(2usize),
+                self.adapt_error(0usize),
+                self.adapt_error(1usize),
+                self.adapt_error(2usize)
             )
         }
     }
-    #[doc = "HEALTH_OSC2_CR register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HealthOsc2Cr(pub u32);
-    impl HealthOsc2Cr {
-        #[doc = "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn repet_cutoff_osc2(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[inline(always)]
-        pub const fn set_repet_cutoff_osc2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-        #[doc = "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adap_cutoff_osc2(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x03ff;
-            val as u16
-        }
-        #[doc = "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[inline(always)]
-        pub const fn set_adap_cutoff_osc2(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-        }
-    }
-    impl Default for HealthOsc2Cr {
-        #[inline(always)]
-        fn default() -> HealthOsc2Cr {
-            HealthOsc2Cr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HealthOsc2Cr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HealthOsc2Cr")
-                .field("repet_cutoff_osc2", &self.repet_cutoff_osc2())
-                .field("adap_cutoff_osc2", &self.adap_cutoff_osc2())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HealthOsc2Cr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HealthOsc2Cr {{ repet_cutoff_osc2: {=u8:?}, adap_cutoff_osc2: {=u16:?} }}",
-                self.repet_cutoff_osc2(),
-                self.adap_cutoff_osc2()
-            )
-        }
-    }
-    #[doc = "HEALTH_OSC2_SR register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HealthOsc2Sr(pub u32);
-    impl HealthOsc2Sr {
-        #[doc = "Repetition error flag of first oscillator of first triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to1_repet_error(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of first triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to1_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of first triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to1_adapt_error(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of first triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to1_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Repetition error flag of first oscillator of second triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to2_repet_error(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of second triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to2_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of second triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to2_adapt_error(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of second triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to2_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Repetition error flag of first oscillator of third triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to3_repet_error(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of third triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to3_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of third triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to3_adapt_error(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of third triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to3_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-    }
-    impl Default for HealthOsc2Sr {
-        #[inline(always)]
-        fn default() -> HealthOsc2Sr {
-            HealthOsc2Sr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HealthOsc2Sr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HealthOsc2Sr")
-                .field("to1_repet_error", &self.to1_repet_error())
-                .field("to1_adapt_error", &self.to1_adapt_error())
-                .field("to2_repet_error", &self.to2_repet_error())
-                .field("to2_adapt_error", &self.to2_adapt_error())
-                .field("to3_repet_error", &self.to3_repet_error())
-                .field("to3_adapt_error", &self.to3_adapt_error())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HealthOsc2Sr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HealthOsc2Sr {{ to1_repet_error: {=bool:?}, to1_adapt_error: {=bool:?}, to2_repet_error: {=bool:?}, to2_adapt_error: {=bool:?}, to3_repet_error: {=bool:?}, to3_adapt_error: {=bool:?} }}",
-                self.to1_repet_error(),
-                self.to1_adapt_error(),
-                self.to2_repet_error(),
-                self.to2_adapt_error(),
-                self.to3_repet_error(),
-                self.to3_adapt_error()
-            )
-        }
-    }
-    #[doc = "HEALTH_OSC3_CR register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HealthOsc3Cr(pub u32);
-    impl HealthOsc3Cr {
-        #[doc = "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn repet_cutoff_osc3(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0xff;
-            val as u8
-        }
-        #[doc = "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[inline(always)]
-        pub const fn set_repet_cutoff_osc3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
-        }
-        #[doc = "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn adap_cutoff_osc3(&self) -> u16 {
-            let val = (self.0 >> 16usize) & 0x03ff;
-            val as u16
-        }
-        #[doc = "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG."]
-        #[inline(always)]
-        pub const fn set_adap_cutoff_osc3(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
-        }
-    }
-    impl Default for HealthOsc3Cr {
-        #[inline(always)]
-        fn default() -> HealthOsc3Cr {
-            HealthOsc3Cr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HealthOsc3Cr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HealthOsc3Cr")
-                .field("repet_cutoff_osc3", &self.repet_cutoff_osc3())
-                .field("adap_cutoff_osc3", &self.adap_cutoff_osc3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HealthOsc3Cr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HealthOsc3Cr {{ repet_cutoff_osc3: {=u8:?}, adap_cutoff_osc3: {=u16:?} }}",
-                self.repet_cutoff_osc3(),
-                self.adap_cutoff_osc3()
-            )
-        }
-    }
-    #[doc = "HEALTH_OSC3_SR register."]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct HealthOsc3Sr(pub u32);
-    impl HealthOsc3Sr {
-        #[doc = "Repetition error flag of third oscillator of first triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to1_repet_error(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of third oscillator of first triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to1_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of first triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to1_adapt_error(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of first triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to1_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Repetition error flag of first oscillator of second triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to2_repet_error(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of second triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to2_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of second triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to2_adapt_error(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of second triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to2_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Repetition error flag of first oscillator of third triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to3_repet_error(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Repetition error flag of first oscillator of third triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to3_repet_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Adaptive error flag of first oscillator of third triple-oscillator cell."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn to3_adapt_error(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Adaptive error flag of first oscillator of third triple-oscillator cell."]
-        #[inline(always)]
-        pub const fn set_to3_adapt_error(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-    }
-    impl Default for HealthOsc3Sr {
-        #[inline(always)]
-        fn default() -> HealthOsc3Sr {
-            HealthOsc3Sr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for HealthOsc3Sr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("HealthOsc3Sr")
-                .field("to1_repet_error", &self.to1_repet_error())
-                .field("to1_adapt_error", &self.to1_adapt_error())
-                .field("to2_repet_error", &self.to2_repet_error())
-                .field("to2_adapt_error", &self.to2_adapt_error())
-                .field("to3_repet_error", &self.to3_repet_error())
-                .field("to3_adapt_error", &self.to3_adapt_error())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for HealthOsc3Sr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "HealthOsc3Sr {{ to1_repet_error: {=bool:?}, to1_adapt_error: {=bool:?}, to2_repet_error: {=bool:?}, to2_adapt_error: {=bool:?}, to3_repet_error: {=bool:?}, to3_adapt_error: {=bool:?} }}",
-                self.to1_repet_error(),
-                self.to1_adapt_error(),
-                self.to2_repet_error(),
-                self.to2_adapt_error(),
-                self.to3_repet_error(),
-                self.to3_adapt_error()
-            )
-        }
-    }
-    #[doc = "IRQ_CR register."]
+    #[doc = "Interrupt control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct IrqCr(pub u32);
@@ -977,7 +426,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
             )
         }
     }
-    #[doc = "IRQ_SR register."]
+    #[doc = "Interrupt status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct IrqSr(pub u32);
@@ -1033,46 +482,26 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
             )
         }
     }
-    #[doc = "OSCS_CR register."]
+    #[doc = "Oscillator control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct OscsCr(pub u32);
     impl OscsCr {
-        #[doc = "Power down of individual oscillators in triple-oscillator block number 1."]
+        #[doc = "Power down of individual oscillators in triple-oscillator block n (n = 1..3)"]
         #[must_use]
         #[inline(always)]
-        pub const fn pwrd1(&self) -> u8 {
-            let val = (self.0 >> 1usize) & 0x07;
+        pub const fn pwrd(&self, n: usize) -> u8 {
+            assert!(n < 3usize);
+            let offs = 1usize + n * 3usize;
+            let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "Power down of individual oscillators in triple-oscillator block number 1."]
+        #[doc = "Power down of individual oscillators in triple-oscillator block n (n = 1..3)"]
         #[inline(always)]
-        pub const fn set_pwrd1(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 1usize)) | (((val as u32) & 0x07) << 1usize);
-        }
-        #[doc = "Power down of individual oscillators in triple-oscillator block number 2."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pwrd2(&self) -> u8 {
-            let val = (self.0 >> 4usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Power down of individual oscillators in triple-oscillator block number 2."]
-        #[inline(always)]
-        pub const fn set_pwrd2(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 4usize)) | (((val as u32) & 0x07) << 4usize);
-        }
-        #[doc = "Power down of individual oscillators in triple-oscillator block number 3."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pwrd3(&self) -> u8 {
-            let val = (self.0 >> 7usize) & 0x07;
-            val as u8
-        }
-        #[doc = "Power down of individual oscillators in triple-oscillator block number 3."]
-        #[inline(always)]
-        pub const fn set_pwrd3(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 7usize)) | (((val as u32) & 0x07) << 7usize);
+        pub const fn set_pwrd(&mut self, n: usize, val: u8) {
+            assert!(n < 3usize);
+            let offs = 1usize + n * 3usize;
+            self.0 = (self.0 & !(0x07 << offs)) | (((val as u32) & 0x07) << offs);
         }
         #[doc = "When set, selection of resynchronized output of oscillators."]
         #[must_use]
@@ -1097,9 +526,9 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
     impl core::fmt::Debug for OscsCr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("OscsCr")
-                .field("pwrd1", &self.pwrd1())
-                .field("pwrd2", &self.pwrd2())
-                .field("pwrd3", &self.pwrd3())
+                .field("pwrd[0]", &self.pwrd(0usize))
+                .field("pwrd[1]", &self.pwrd(1usize))
+                .field("pwrd[2]", &self.pwrd(2usize))
                 .field("sync_oscs", &self.sync_oscs())
                 .finish()
         }
@@ -1109,15 +538,15 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "OscsCr {{ pwrd1: {=u8:?}, pwrd2: {=u8:?}, pwrd3: {=u8:?}, sync_oscs: {=bool:?} }}",
-                self.pwrd1(),
-                self.pwrd2(),
-                self.pwrd3(),
+                "OscsCr {{ pwrd[0]: {=u8:?}, pwrd[1]: {=u8:?}, pwrd[2]: {=u8:?}, sync_oscs: {=bool:?} }}",
+                self.pwrd(0usize),
+                self.pwrd(1usize),
+                self.pwrd(2usize),
                 self.sync_oscs()
             )
         }
     }
-    #[doc = "POSTP_CR register."]
+    #[doc = "Post processing control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct PostpCr(pub u32);
@@ -1125,14 +554,14 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         #[doc = "Reset AES post processing. When writing a 1, the AES post processing is reinitialized, resulting in a new key and new state generation before 128-bit random words generation. The '1' written is frozen until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset. It also reruns analog source health tests."]
         #[must_use]
         #[inline(always)]
-        pub const fn aes_reset(&self) -> super::vals::AesReset {
+        pub const fn aes_reset(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::AesReset::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Reset AES post processing. When writing a 1, the AES post processing is reinitialized, resulting in a new key and new state generation before 128-bit random words generation. The '1' written is frozen until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset. It also reruns analog source health tests."]
         #[inline(always)]
-        pub const fn set_aes_reset(&mut self, val: super::vals::AesReset) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_aes_reset(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "NB_LOOP_AES is the number of 128-bit words got from the noise source that have to be processed by AES for generating a single 128-bit random word. By default, this value is set to 2 (128 bits generated before an AES processing). 0 value means 16 loops. A new AES processing is started only when the previous one is completed."]
         #[must_use]
@@ -1180,14 +609,14 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "PostpCr {{ aes_reset: {:?}, nb_loop_aes: {=u8:?}, nb_rnd_reinit: {=u16:?} }}",
+                "PostpCr {{ aes_reset: {=bool:?}, nb_loop_aes: {=u8:?}, nb_rnd_reinit: {=u16:?} }}",
                 self.aes_reset(),
                 self.nb_loop_aes(),
                 self.nb_rnd_reinit()
             )
         }
     }
-    #[doc = "POSTP_SR register."]
+    #[doc = "Post processing status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct PostpSr(pub u32);
@@ -1195,38 +624,38 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         #[doc = "AES Post processing has been fully initialized (key and state) and is ready for generating 128-bit random words."]
         #[must_use]
         #[inline(always)]
-        pub const fn aes_init(&self) -> super::vals::AesInit {
+        pub const fn aes_init(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::AesInit::from_bits(val as u8)
+            val != 0
         }
         #[doc = "AES Post processing has been fully initialized (key and state) and is ready for generating 128-bit random words."]
         #[inline(always)]
-        pub const fn set_aes_init(&mut self, val: super::vals::AesInit) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_aes_init(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "AES random key has been generated and loaded in AES key register."]
         #[must_use]
         #[inline(always)]
-        pub const fn aes_key_ld(&self) -> super::vals::AesKeyLd {
+        pub const fn aes_key_ld(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::AesKeyLd::from_bits(val as u8)
+            val != 0
         }
         #[doc = "AES random key has been generated and loaded in AES key register."]
         #[inline(always)]
-        pub const fn set_aes_key_ld(&mut self, val: super::vals::AesKeyLd) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_aes_key_ld(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "AES core is busy, generating a random value."]
         #[must_use]
         #[inline(always)]
-        pub const fn aes_busy(&self) -> super::vals::AesBusy {
+        pub const fn aes_busy(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::AesBusy::from_bits(val as u8)
+            val != 0
         }
         #[doc = "AES core is busy, generating a random value."]
         #[inline(always)]
-        pub const fn set_aes_busy(&mut self, val: super::vals::AesBusy) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_aes_busy(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
         #[doc = "AES-CMAC health test is completed."]
         #[must_use]
@@ -1289,7 +718,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "PostpSr {{ aes_init: {:?}, aes_key_ld: {:?}, aes_busy: {:?}, aes_health_done: {=bool:?}, aes_k12_error: {=bool:?}, aes_dout_error: {=bool:?} }}",
+                "PostpSr {{ aes_init: {=bool:?}, aes_key_ld: {=bool:?}, aes_busy: {=bool:?}, aes_health_done: {=bool:?}, aes_k12_error: {=bool:?}, aes_dout_error: {=bool:?} }}",
                 self.aes_init(),
                 self.aes_key_ld(),
                 self.aes_busy(),
@@ -1299,7 +728,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
             )
         }
     }
-    #[doc = "SR register."]
+    #[doc = "Core status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
@@ -1319,62 +748,62 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         #[doc = "All oscillators of the random source noise have been powered down. This can cause the rising of OEC3 flag."]
         #[must_use]
         #[inline(always)]
-        pub const fn all_oscs_down(&self) -> super::vals::AllOscsDown {
+        pub const fn all_oscs_down(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::AllOscsDown::from_bits(val as u8)
+            val != 0
         }
         #[doc = "All oscillators of the random source noise have been powered down. This can cause the rising of OEC3 flag."]
         #[inline(always)]
-        pub const fn set_all_oscs_down(&mut self, val: super::vals::AllOscsDown) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_all_oscs_down(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "The internal clock for the RNG core is not revealed."]
         #[must_use]
         #[inline(always)]
-        pub const fn reveal_clk_err(&self) -> super::vals::RevealClkErr {
+        pub const fn reveal_clk_err(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
-            super::vals::RevealClkErr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "The internal clock for the RNG core is not revealed."]
         #[inline(always)]
-        pub const fn set_reveal_clk_err(&mut self, val: super::vals::RevealClkErr) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
+        pub const fn set_reveal_clk_err(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
         #[doc = "The error refers to a fault in the bit sequence detected by the Entropy Monitor. Failed test is given by REPET_ERROR, and ADAPT_ERROR, OSCS_REPET_ERROR and OSCS_ADAPT_ERROR status flags."]
         #[must_use]
         #[inline(always)]
-        pub const fn entropy_err(&self) -> super::vals::EntropyErr {
+        pub const fn entropy_err(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::EntropyErr::from_bits(val as u8)
+            val != 0
         }
         #[doc = "The error refers to a fault in the bit sequence detected by the Entropy Monitor. Failed test is given by REPET_ERROR, and ADAPT_ERROR, OSCS_REPET_ERROR and OSCS_ADAPT_ERROR status flags."]
         #[inline(always)]
-        pub const fn set_entropy_err(&mut self, val: super::vals::EntropyErr) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_entropy_err(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "TRNG Value ready At least one 32-bit random value is available in the data FIFO. Note that application must ensure that a random is available in internal FIFO before starting a read otherwise a bus error will be generated."]
+        #[doc = "TRNG Value ready At least one 32-bit random value is available in the data FIFO. Note that application must ensure that a random is available in internal FIFO before starting a read, otherwise a null value is returned."]
         #[must_use]
         #[inline(always)]
-        pub const fn val_ready(&self) -> super::vals::ValReady {
+        pub const fn val_ready(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
-            super::vals::ValReady::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "TRNG Value ready At least one 32-bit random value is available in the data FIFO. Note that application must ensure that a random is available in internal FIFO before starting a read otherwise a bus error will be generated."]
+        #[doc = "TRNG Value ready At least one 32-bit random value is available in the data FIFO. Note that application must ensure that a random is available in internal FIFO before starting a read, otherwise a null value is returned."]
         #[inline(always)]
-        pub const fn set_val_ready(&mut self, val: super::vals::ValReady) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
+        pub const fn set_val_ready(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
         #[doc = "Indicates whether random data FIFO is full."]
         #[must_use]
         #[inline(always)]
-        pub const fn fifo_full(&self) -> super::vals::FifoFull {
+        pub const fn fifo_full(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::FifoFull::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Indicates whether random data FIFO is full."]
         #[inline(always)]
-        pub const fn set_fifo_full(&mut self, val: super::vals::FifoFull) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_fifo_full(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
         #[doc = "First run of noise source health test is completed."]
         #[must_use]
@@ -1412,14 +841,14 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         pub const fn set_adapt_error(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "First run of source health tests of individual oscillators composing the noise source are completed.Reserved."]
+        #[doc = "First run of source health tests of individual oscillators composing the noise source are completed."]
         #[must_use]
         #[inline(always)]
         pub const fn oscs_health_done(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "First run of source health tests of individual oscillators composing the noise source are completed.Reserved."]
+        #[doc = "First run of source health tests of individual oscillators composing the noise source are completed."]
         #[inline(always)]
         pub const fn set_oscs_health_done(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
@@ -1479,7 +908,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ disabled: {=bool:?}, all_oscs_down: {:?}, reveal_clk_err: {:?}, entropy_err: {:?}, val_ready: {:?}, fifo_full: {:?}, src_health_done: {=bool:?}, repet_error: {=bool:?}, adapt_error: {=bool:?}, oscs_health_done: {=bool:?}, oscs_repet_error: {=bool:?}, oscs_adapt_error: {=bool:?} }}",
+                "Sr {{ disabled: {=bool:?}, all_oscs_down: {=bool:?}, reveal_clk_err: {=bool:?}, entropy_err: {=bool:?}, val_ready: {=bool:?}, fifo_full: {=bool:?}, src_health_done: {=bool:?}, repet_error: {=bool:?}, adapt_error: {=bool:?}, oscs_health_done: {=bool:?}, oscs_repet_error: {=bool:?}, oscs_adapt_error: {=bool:?} }}",
                 self.disabled(),
                 self.all_oscs_down(),
                 self.reveal_clk_err(),
@@ -1495,7 +924,7 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
             )
         }
     }
-    #[doc = "VAL register."]
+    #[doc = "32-bit random value"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Val(pub u32);
@@ -1529,360 +958,6 @@ control the sampling clock enable divider, dividing by a factor equal to CLKDIV\
     impl defmt::Format for Val {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Val {{ rnd_val: {=u32:?} }}", self.rnd_val())
-        }
-    }
-}
-pub mod vals {
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AesBusy {
-        #[doc = "AES core is idle."]
-        Idle = 0x0,
-        #[doc = "AES core is busy."]
-        Busy = 0x01,
-    }
-    impl AesBusy {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AesBusy {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AesBusy {
-        #[inline(always)]
-        fn from(val: u8) -> AesBusy {
-            AesBusy::from_bits(val)
-        }
-    }
-    impl From<AesBusy> for u8 {
-        #[inline(always)]
-        fn from(val: AesBusy) -> u8 {
-            AesBusy::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AesInit {
-        #[doc = "AES core is not initialized (no key or state set)."]
-        NotInitialized = 0x0,
-        #[doc = "AES core is fully initialized."]
-        Initialized = 0x01,
-    }
-    impl AesInit {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AesInit {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AesInit {
-        #[inline(always)]
-        fn from(val: u8) -> AesInit {
-            AesInit::from_bits(val)
-        }
-    }
-    impl From<AesInit> for u8 {
-        #[inline(always)]
-        fn from(val: AesInit) -> u8 {
-            AesInit::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AesKeyLd {
-        #[doc = "AES core is waiting for 128 random bits from the entropy sources for generating its key."]
-        Waiting = 0x0,
-        #[doc = "AES key register has been loaded with a random key."]
-        Loaded = 0x01,
-    }
-    impl AesKeyLd {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AesKeyLd {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AesKeyLd {
-        #[inline(always)]
-        fn from(val: u8) -> AesKeyLd {
-            AesKeyLd::from_bits(val)
-        }
-    }
-    impl From<AesKeyLd> for u8 {
-        #[inline(always)]
-        fn from(val: AesKeyLd) -> u8 {
-            AesKeyLd::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AesReset {
-        #[doc = "No effect."]
-        NoEffect = 0x0,
-        #[doc = "Reset AES core."]
-        Reset = 0x01,
-    }
-    impl AesReset {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AesReset {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AesReset {
-        #[inline(always)]
-        fn from(val: u8) -> AesReset {
-            AesReset::from_bits(val)
-        }
-    }
-    impl From<AesReset> for u8 {
-        #[inline(always)]
-        fn from(val: AesReset) -> u8 {
-            AesReset::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AllOscsDown {
-        #[doc = "At least one oscillator is ON."]
-        AtLeastOneOn = 0x0,
-        #[doc = "All oscillators are down."]
-        AllDown = 0x01,
-    }
-    impl AllOscsDown {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AllOscsDown {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AllOscsDown {
-        #[inline(always)]
-        fn from(val: u8) -> AllOscsDown {
-            AllOscsDown::from_bits(val)
-        }
-    }
-    impl From<AllOscsDown> for u8 {
-        #[inline(always)]
-        fn from(val: AllOscsDown) -> u8 {
-            AllOscsDown::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum ClrRevclkFlag {
-        #[doc = "no reset."]
-        NoReset = 0x0,
-        #[doc = "reset revclk flag."]
-        Reset = 0x01,
-    }
-    impl ClrRevclkFlag {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> ClrRevclkFlag {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for ClrRevclkFlag {
-        #[inline(always)]
-        fn from(val: u8) -> ClrRevclkFlag {
-            ClrRevclkFlag::from_bits(val)
-        }
-    }
-    impl From<ClrRevclkFlag> for u8 {
-        #[inline(always)]
-        fn from(val: ClrRevclkFlag) -> u8 {
-            ClrRevclkFlag::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum EntropyErr {
-        #[doc = "No fault detected."]
-        NoFault = 0x0,
-        #[doc = "Embedded heath monitor detects an error in bit stream quality."]
-        Error = 0x01,
-    }
-    impl EntropyErr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> EntropyErr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for EntropyErr {
-        #[inline(always)]
-        fn from(val: u8) -> EntropyErr {
-            EntropyErr::from_bits(val)
-        }
-    }
-    impl From<EntropyErr> for u8 {
-        #[inline(always)]
-        fn from(val: EntropyErr) -> u8 {
-            EntropyErr::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum FifoFull {
-        #[doc = "FIFO is not full."]
-        NotFull = 0x0,
-        #[doc = "The internal data FIFO is full and four 32-bit random values can be read."]
-        Full = 0x01,
-    }
-    impl FifoFull {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> FifoFull {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for FifoFull {
-        #[inline(always)]
-        fn from(val: u8) -> FifoFull {
-            FifoFull::from_bits(val)
-        }
-    }
-    impl From<FifoFull> for u8 {
-        #[inline(always)]
-        fn from(val: FifoFull) -> u8 {
-            FifoFull::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum RevealClkErr {
-        #[doc = "Internal clock for RNG clock is present."]
-        Present = 0x0,
-        #[doc = "Internal RNG clock is not present."]
-        NotPresent = 0x01,
-    }
-    impl RevealClkErr {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> RevealClkErr {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for RevealClkErr {
-        #[inline(always)]
-        fn from(val: u8) -> RevealClkErr {
-            RevealClkErr::from_bits(val)
-        }
-    }
-    impl From<RevealClkErr> for u8 {
-        #[inline(always)]
-        fn from(val: RevealClkErr) -> u8 {
-            RevealClkErr::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum RstHealthFlags {
-        #[doc = "no reset."]
-        NoReset = 0x0,
-        #[doc = "reset health flag."]
-        Reset = 0x01,
-    }
-    impl RstHealthFlags {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> RstHealthFlags {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for RstHealthFlags {
-        #[inline(always)]
-        fn from(val: u8) -> RstHealthFlags {
-            RstHealthFlags::from_bits(val)
-        }
-    }
-    impl From<RstHealthFlags> for u8 {
-        #[inline(always)]
-        fn from(val: RstHealthFlags) -> u8 {
-            RstHealthFlags::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum ValReady {
-        #[doc = "No value is ready in FIFO."]
-        NotReady = 0x0,
-        #[doc = "A 32-bit value is available in the internal FIFO."]
-        Ready = 0x01,
-    }
-    impl ValReady {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> ValReady {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for ValReady {
-        #[inline(always)]
-        fn from(val: u8) -> ValReady {
-            ValReady::from_bits(val)
-        }
-    }
-    impl From<ValReady> for u8 {
-        #[inline(always)]
-        fn from(val: ValReady) -> u8 {
-            ValReady::to_bits(val)
         }
     }
 }

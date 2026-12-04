@@ -76,29 +76,29 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ioretr(pub u32);
     impl Ioretr {
-        #[doc = "IO retention enable."]
+        #[doc = "IO retention enable for all I/Os except the I/Os supporting the Standby functionality and PA13, PA14, PA15, PB4."]
         #[must_use]
         #[inline(always)]
-        pub const fn ioreten(&self) -> super::vals::Reten {
+        pub const fn ioreten(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Reten::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "IO retention enable."]
+        #[doc = "IO retention enable for all I/Os except the I/Os supporting the Standby functionality and PA13, PA14, PA15, PB4."]
         #[inline(always)]
-        pub const fn set_ioreten(&mut self, val: super::vals::Reten) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_ioreten(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "IO retention enable for JTAG I/Os."]
+        #[doc = "IO retention enable for JTAG I/Os (PA13, PA14, PA15, PB4)."]
         #[must_use]
         #[inline(always)]
-        pub const fn jtagioreten(&self) -> super::vals::Reten {
+        pub const fn jtagioreten(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Reten::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "IO retention enable for JTAG I/Os."]
+        #[doc = "IO retention enable for JTAG I/Os (PA13, PA14, PA15, PB4)."]
         #[inline(always)]
-        pub const fn set_jtagioreten(&mut self, val: super::vals::Reten) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_jtagioreten(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
     }
     impl Default for Ioretr {
@@ -121,7 +121,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ioretr {{ ioreten: {:?}, jtagioreten: {:?} }}",
+                "Ioretr {{ ioreten: {=bool:?}, jtagioreten: {=bool:?} }}",
                 self.ioreten(),
                 self.jtagioreten()
             )
@@ -147,97 +147,73 @@ pub mod regs {
         #[doc = "Clear Standby and Stop flags (always read as 0)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cssf(&self) -> super::vals::Cssf {
+        pub const fn cssf(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
-            super::vals::Cssf::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Clear Standby and Stop flags (always read as 0)."]
         #[inline(always)]
-        pub const fn set_cssf(&mut self, val: super::vals::Cssf) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
+        pub const fn set_cssf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
         #[doc = "Flash memory low-power mode in Stop mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn flps(&self) -> super::vals::Flps {
+        pub const fn flps(&self) -> super::vals::PowerModeInStopMode {
             let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Flps::from_bits(val as u8)
+            super::vals::PowerModeInStopMode::from_bits(val as u8)
         }
         #[doc = "Flash memory low-power mode in Stop mode."]
         #[inline(always)]
-        pub const fn set_flps(&mut self, val: super::vals::Flps) {
+        pub const fn set_flps(&mut self, val: super::vals::PowerModeInStopMode) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
-        #[doc = "AHB SRAM2 block 3 shut-off in Stop mode."]
+        #[doc = "AHB SRAM2 block 3 power down in Stop mode (SRAM2 64 to 128 Kbytes, STM32C59x/5A3 only)."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram2_3_so(&self) -> super::vals::SramSo {
+        pub const fn sram2pds3(&self) -> super::vals::Pds {
             let val = (self.0 >> 23usize) & 0x01;
-            super::vals::SramSo::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "AHB SRAM2 block 3 shut-off in Stop mode."]
+        #[doc = "AHB SRAM2 block 3 power down in Stop mode (SRAM2 64 to 128 Kbytes, STM32C59x/5A3 only)."]
         #[inline(always)]
-        pub const fn set_sram2_3_so(&mut self, val: super::vals::SramSo) {
+        pub const fn set_sram2pds3(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
         }
-        #[doc = "AHB SRAM2 block 1 shut-off in Stop mode."]
+        #[doc = "AHB SRAM2 block 1 power down in Stop mode (SRAM2 0 to 16 Kbytes)."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram2_1_so(&self) -> super::vals::SramSo {
+        pub const fn sram2pds1(&self) -> super::vals::Pds {
             let val = (self.0 >> 24usize) & 0x01;
-            super::vals::SramSo::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "AHB SRAM2 block 1 shut-off in Stop mode."]
+        #[doc = "AHB SRAM2 block 1 power down in Stop mode (SRAM2 0 to 16 Kbytes)."]
         #[inline(always)]
-        pub const fn set_sram2_1_so(&mut self, val: super::vals::SramSo) {
+        pub const fn set_sram2pds1(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
         }
-        #[doc = "AHB SRAM2 16-Kbyte shut-off in Stop mode (lower address)."]
+        #[doc = "AHB SRAM2 block 2 power down in Stop mode (SRAM2 16 to 32 Kbytes on STM32C53x/542, 16 to 64 Kbytes on STM32C55x/562/59x/5A3)."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram2_lso(&self) -> super::vals::SramSo {
-            let val = (self.0 >> 24usize) & 0x01;
-            super::vals::SramSo::from_bits(val as u8)
-        }
-        #[doc = "AHB SRAM2 16-Kbyte shut-off in Stop mode (lower address)."]
-        #[inline(always)]
-        pub const fn set_sram2_lso(&mut self, val: super::vals::SramSo) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
-        }
-        #[doc = "AHB SRAM2 block 2 shut-off in Stop mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram2_2_so(&self) -> super::vals::SramSo {
+        pub const fn sram2pds2(&self) -> super::vals::Pds {
             let val = (self.0 >> 25usize) & 0x01;
-            super::vals::SramSo::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "AHB SRAM2 block 2 shut-off in Stop mode."]
+        #[doc = "AHB SRAM2 block 2 power down in Stop mode (SRAM2 16 to 32 Kbytes on STM32C53x/542, 16 to 64 Kbytes on STM32C55x/562/59x/5A3)."]
         #[inline(always)]
-        pub const fn set_sram2_2_so(&mut self, val: super::vals::SramSo) {
+        pub const fn set_sram2pds2(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
-        #[doc = "AHB SRAM2 48-Kbyte shut-off in Stop mode (higher address)."]
+        #[doc = "AHB SRAM1 block power down in Stop mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn sram2_hso(&self) -> super::vals::SramSo {
-            let val = (self.0 >> 25usize) & 0x01;
-            super::vals::SramSo::from_bits(val as u8)
-        }
-        #[doc = "AHB SRAM2 48-Kbyte shut-off in Stop mode (higher address)."]
-        #[inline(always)]
-        pub const fn set_sram2_hso(&mut self, val: super::vals::SramSo) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
-        }
-        #[doc = "AHB SRAM1 block 1shut-off in Stop mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram1so(&self) -> super::vals::SramSo {
+        pub const fn sram1pds(&self) -> super::vals::Pds {
             let val = (self.0 >> 26usize) & 0x01;
-            super::vals::SramSo::from_bits(val as u8)
+            super::vals::Pds::from_bits(val as u8)
         }
-        #[doc = "AHB SRAM1 block 1shut-off in Stop mode."]
+        #[doc = "AHB SRAM1 block power down in Stop mode."]
         #[inline(always)]
-        pub const fn set_sram1so(&mut self, val: super::vals::SramSo) {
+        pub const fn set_sram1pds(&mut self, val: super::vals::Pds) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val.to_bits() as u32) & 0x01) << 26usize);
         }
     }
@@ -254,12 +230,10 @@ pub mod regs {
                 .field("lpms", &self.lpms())
                 .field("cssf", &self.cssf())
                 .field("flps", &self.flps())
-                .field("sram2_3_so", &self.sram2_3_so())
-                .field("sram2_1_so", &self.sram2_1_so())
-                .field("sram2_lso", &self.sram2_lso())
-                .field("sram2_2_so", &self.sram2_2_so())
-                .field("sram2_hso", &self.sram2_hso())
-                .field("sram1so", &self.sram1so())
+                .field("sram2pds3", &self.sram2pds3())
+                .field("sram2pds1", &self.sram2pds1())
+                .field("sram2pds2", &self.sram2pds2())
+                .field("sram1pds", &self.sram1pds())
                 .finish()
         }
     }
@@ -268,16 +242,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pmcr {{ lpms: {:?}, cssf: {:?}, flps: {:?}, sram2_3_so: {:?}, sram2_1_so: {:?}, sram2_lso: {:?}, sram2_2_so: {:?}, sram2_hso: {:?}, sram1so: {:?} }}",
+                "Pmcr {{ lpms: {:?}, cssf: {=bool:?}, flps: {:?}, sram2pds3: {:?}, sram2pds1: {:?}, sram2pds2: {:?}, sram1pds: {:?} }}",
                 self.lpms(),
                 self.cssf(),
                 self.flps(),
-                self.sram2_3_so(),
-                self.sram2_1_so(),
-                self.sram2_lso(),
-                self.sram2_2_so(),
-                self.sram2_hso(),
-                self.sram1so()
+                self.sram2pds3(),
+                self.sram2pds1(),
+                self.sram2pds2(),
+                self.sram1pds()
             )
         }
     }
@@ -342,14 +314,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Privcfgr(pub u32);
     impl Privcfgr {
-        #[doc = "PWR nonsecure functions privilege configuration."]
+        #[doc = "PWR functions privilege configuration."]
         #[must_use]
         #[inline(always)]
         pub const fn priv_(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "PWR nonsecure functions privilege configuration."]
+        #[doc = "PWR functions privilege configuration."]
         #[inline(always)]
         pub const fn set_priv_(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -450,17 +422,17 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Vmsr(pub u32);
     impl Vmsr {
-        #[doc = "programmable voltage detect output."]
+        #[doc = "programmable voltage detect output (0: VDD is equal or higher than the PVD threshold, 1: VDD is lower than the PVD threshold)."]
         #[must_use]
         #[inline(always)]
-        pub const fn pvdo(&self) -> super::vals::Pvdo {
+        pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
-            super::vals::Pvdo::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "programmable voltage detect output."]
+        #[doc = "programmable voltage detect output (0: VDD is equal or higher than the PVD threshold, 1: VDD is lower than the PVD threshold)."]
         #[inline(always)]
-        pub const fn set_pvdo(&mut self, val: super::vals::Pvdo) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val.to_bits() as u32) & 0x01) << 22usize);
+        pub const fn set_pvdo(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
     }
     impl Default for Vmsr {
@@ -478,7 +450,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Vmsr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Vmsr {{ pvdo: {:?} }}", self.pvdo())
+            defmt::write!(f, "Vmsr {{ pvdo: {=bool:?} }}", self.pvdo())
         }
     }
     #[doc = "PWR wake-up configuration register."]
@@ -486,257 +458,53 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wucr(pub u32);
     impl Wucr {
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
+        #[doc = "Enable wake-up pin WKUPx (x = 7 to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn wupen1(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
+        pub const fn wupen(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
+        #[doc = "Enable wake-up pin WKUPx (x = 7 to 1)."]
         #[inline(always)]
-        pub const fn set_wupen1(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_wupen(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
+        #[doc = "Wake-up pin polarity bit for WKUPx (x = 7 to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn wupen2(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wupen2(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen3(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wupen3(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen4(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wupen4(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen5(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wupen5(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen6(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wupen6(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupen7(&self) -> super::vals::Wupen {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Wupen::from_bits(val as u8)
-        }
-        #[doc = "Enable wake-up pin WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wupen7(&mut self, val: super::vals::Wupen) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupp1(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn wupp(&self, n: usize) -> super::vals::Wupp {
+            assert!(n < 7usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             super::vals::Wupp::from_bits(val as u8)
         }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
+        #[doc = "Wake-up pin polarity bit for WKUPx (x = 7 to 1)."]
         #[inline(always)]
-        pub const fn set_wupp1(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+        pub const fn set_wupp(&mut self, n: usize, val: super::vals::Wupp) {
+            assert!(n < 7usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
         }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
+        #[doc = "Wake-up pin pull configuration for WKUPx (x = 7 to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn wupp2(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 9usize) & 0x01;
-            super::vals::Wupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wupp2(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupp3(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 10usize) & 0x01;
-            super::vals::Wupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wupp3(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupp4(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 11usize) & 0x01;
-            super::vals::Wupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wupp4(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupp5(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 12usize) & 0x01;
-            super::vals::Wupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wupp5(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupp6(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 13usize) & 0x01;
-            super::vals::Wupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wupp6(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val.to_bits() as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wupp7(&self) -> super::vals::Wupp {
-            let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Wupp::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin polarity bit for WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wupp7(&mut self, val: super::vals::Wupp) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd1(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 16usize) & 0x03;
+        pub const fn wuppupd(&self, n: usize) -> super::vals::Wuppupd {
+            assert!(n < 7usize);
+            let offs = 16usize + n * 2usize;
+            let val = (self.0 >> offs) & 0x03;
             super::vals::Wuppupd::from_bits(val as u8)
         }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
+        #[doc = "Wake-up pin pull configuration for WKUPx (x = 7 to 1)."]
         #[inline(always)]
-        pub const fn set_wuppupd1(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd2(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 18usize) & 0x03;
-            super::vals::Wuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wuppupd2(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd3(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 20usize) & 0x03;
-            super::vals::Wuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wuppupd3(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 20usize)) | (((val.to_bits() as u32) & 0x03) << 20usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd4(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 22usize) & 0x03;
-            super::vals::Wuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wuppupd4(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val.to_bits() as u32) & 0x03) << 22usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd5(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 24usize) & 0x03;
-            super::vals::Wuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=5to1)."]
-        #[inline(always)]
-        pub const fn set_wuppupd5(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd6(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 26usize) & 0x03;
-            super::vals::Wuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wuppupd6(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 26usize)) | (((val.to_bits() as u32) & 0x03) << 26usize);
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=7to1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuppupd7(&self) -> super::vals::Wuppupd {
-            let val = (self.0 >> 28usize) & 0x03;
-            super::vals::Wuppupd::from_bits(val as u8)
-        }
-        #[doc = "Wake-up pin pull configuration for WKUPx (x=7to1)."]
-        #[inline(always)]
-        pub const fn set_wuppupd7(&mut self, val: super::vals::Wuppupd) {
-            self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
+        pub const fn set_wuppupd(&mut self, n: usize, val: super::vals::Wuppupd) {
+            assert!(n < 7usize);
+            let offs = 16usize + n * 2usize;
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for Wucr {
@@ -749,27 +517,27 @@ pub mod regs {
     impl core::fmt::Debug for Wucr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wucr")
-                .field("wupen1", &self.wupen1())
-                .field("wupen2", &self.wupen2())
-                .field("wupen3", &self.wupen3())
-                .field("wupen4", &self.wupen4())
-                .field("wupen5", &self.wupen5())
-                .field("wupen6", &self.wupen6())
-                .field("wupen7", &self.wupen7())
-                .field("wupp1", &self.wupp1())
-                .field("wupp2", &self.wupp2())
-                .field("wupp3", &self.wupp3())
-                .field("wupp4", &self.wupp4())
-                .field("wupp5", &self.wupp5())
-                .field("wupp6", &self.wupp6())
-                .field("wupp7", &self.wupp7())
-                .field("wuppupd1", &self.wuppupd1())
-                .field("wuppupd2", &self.wuppupd2())
-                .field("wuppupd3", &self.wuppupd3())
-                .field("wuppupd4", &self.wuppupd4())
-                .field("wuppupd5", &self.wuppupd5())
-                .field("wuppupd6", &self.wuppupd6())
-                .field("wuppupd7", &self.wuppupd7())
+                .field("wupen[0]", &self.wupen(0usize))
+                .field("wupen[1]", &self.wupen(1usize))
+                .field("wupen[2]", &self.wupen(2usize))
+                .field("wupen[3]", &self.wupen(3usize))
+                .field("wupen[4]", &self.wupen(4usize))
+                .field("wupen[5]", &self.wupen(5usize))
+                .field("wupen[6]", &self.wupen(6usize))
+                .field("wupp[0]", &self.wupp(0usize))
+                .field("wupp[1]", &self.wupp(1usize))
+                .field("wupp[2]", &self.wupp(2usize))
+                .field("wupp[3]", &self.wupp(3usize))
+                .field("wupp[4]", &self.wupp(4usize))
+                .field("wupp[5]", &self.wupp(5usize))
+                .field("wupp[6]", &self.wupp(6usize))
+                .field("wuppupd[0]", &self.wuppupd(0usize))
+                .field("wuppupd[1]", &self.wuppupd(1usize))
+                .field("wuppupd[2]", &self.wuppupd(2usize))
+                .field("wuppupd[3]", &self.wuppupd(3usize))
+                .field("wuppupd[4]", &self.wuppupd(4usize))
+                .field("wuppupd[5]", &self.wuppupd(5usize))
+                .field("wuppupd[6]", &self.wuppupd(6usize))
                 .finish()
         }
     }
@@ -778,28 +546,28 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wucr {{ wupen1: {:?}, wupen2: {:?}, wupen3: {:?}, wupen4: {:?}, wupen5: {:?}, wupen6: {:?}, wupen7: {:?}, wupp1: {:?}, wupp2: {:?}, wupp3: {:?}, wupp4: {:?}, wupp5: {:?}, wupp6: {:?}, wupp7: {:?}, wuppupd1: {:?}, wuppupd2: {:?}, wuppupd3: {:?}, wuppupd4: {:?}, wuppupd5: {:?}, wuppupd6: {:?}, wuppupd7: {:?} }}",
-                self.wupen1(),
-                self.wupen2(),
-                self.wupen3(),
-                self.wupen4(),
-                self.wupen5(),
-                self.wupen6(),
-                self.wupen7(),
-                self.wupp1(),
-                self.wupp2(),
-                self.wupp3(),
-                self.wupp4(),
-                self.wupp5(),
-                self.wupp6(),
-                self.wupp7(),
-                self.wuppupd1(),
-                self.wuppupd2(),
-                self.wuppupd3(),
-                self.wuppupd4(),
-                self.wuppupd5(),
-                self.wuppupd6(),
-                self.wuppupd7()
+                "Wucr {{ wupen[0]: {=bool:?}, wupen[1]: {=bool:?}, wupen[2]: {=bool:?}, wupen[3]: {=bool:?}, wupen[4]: {=bool:?}, wupen[5]: {=bool:?}, wupen[6]: {=bool:?}, wupp[0]: {:?}, wupp[1]: {:?}, wupp[2]: {:?}, wupp[3]: {:?}, wupp[4]: {:?}, wupp[5]: {:?}, wupp[6]: {:?}, wuppupd[0]: {:?}, wuppupd[1]: {:?}, wuppupd[2]: {:?}, wuppupd[3]: {:?}, wuppupd[4]: {:?}, wuppupd[5]: {:?}, wuppupd[6]: {:?} }}",
+                self.wupen(0usize),
+                self.wupen(1usize),
+                self.wupen(2usize),
+                self.wupen(3usize),
+                self.wupen(4usize),
+                self.wupen(5usize),
+                self.wupen(6usize),
+                self.wupp(0usize),
+                self.wupp(1usize),
+                self.wupp(2usize),
+                self.wupp(3usize),
+                self.wupp(4usize),
+                self.wupp(5usize),
+                self.wupp(6usize),
+                self.wuppupd(0usize),
+                self.wuppupd(1usize),
+                self.wuppupd(2usize),
+                self.wuppupd(3usize),
+                self.wuppupd(4usize),
+                self.wuppupd(5usize),
+                self.wuppupd(6usize)
             )
         }
     }
@@ -808,89 +576,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wuscr(pub u32);
     impl Wuscr {
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
+        #[doc = "Clear wake-up pin flag for WUFx (x = 7 to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cwuf1(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
+        pub const fn cwuf(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
         }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
+        #[doc = "Clear wake-up pin flag for WUFx (x = 7 to 1)."]
         #[inline(always)]
-        pub const fn set_cwuf1(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf2(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
-        #[inline(always)]
-        pub const fn set_cwuf2(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=7 to 1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf3(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 2usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=7 to 1)."]
-        #[inline(always)]
-        pub const fn set_cwuf3(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf4(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
-        #[inline(always)]
-        pub const fn set_cwuf4(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf5(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 4usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=5 to 1)."]
-        #[inline(always)]
-        pub const fn set_cwuf5(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=7 to 1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf6(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=7 to 1)."]
-        #[inline(always)]
-        pub const fn set_cwuf6(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=7 to 1)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf7(&self) -> super::vals::Cwuf {
-            let val = (self.0 >> 6usize) & 0x01;
-            super::vals::Cwuf::from_bits(val as u8)
-        }
-        #[doc = "clear wake-up pin flag for WUFx (x=7 to 1)."]
-        #[inline(always)]
-        pub const fn set_cwuf7(&mut self, val: super::vals::Cwuf) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
+        pub const fn set_cwuf(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wuscr {
@@ -903,13 +603,13 @@ pub mod regs {
     impl core::fmt::Debug for Wuscr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wuscr")
-                .field("cwuf1", &self.cwuf1())
-                .field("cwuf2", &self.cwuf2())
-                .field("cwuf3", &self.cwuf3())
-                .field("cwuf4", &self.cwuf4())
-                .field("cwuf5", &self.cwuf5())
-                .field("cwuf6", &self.cwuf6())
-                .field("cwuf7", &self.cwuf7())
+                .field("cwuf[0]", &self.cwuf(0usize))
+                .field("cwuf[1]", &self.cwuf(1usize))
+                .field("cwuf[2]", &self.cwuf(2usize))
+                .field("cwuf[3]", &self.cwuf(3usize))
+                .field("cwuf[4]", &self.cwuf(4usize))
+                .field("cwuf[5]", &self.cwuf(5usize))
+                .field("cwuf[6]", &self.cwuf(6usize))
                 .finish()
         }
     }
@@ -918,14 +618,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wuscr {{ cwuf1: {:?}, cwuf2: {:?}, cwuf3: {:?}, cwuf4: {:?}, cwuf5: {:?}, cwuf6: {:?}, cwuf7: {:?} }}",
-                self.cwuf1(),
-                self.cwuf2(),
-                self.cwuf3(),
-                self.cwuf4(),
-                self.cwuf5(),
-                self.cwuf6(),
-                self.cwuf7()
+                "Wuscr {{ cwuf[0]: {=bool:?}, cwuf[1]: {=bool:?}, cwuf[2]: {=bool:?}, cwuf[3]: {=bool:?}, cwuf[4]: {=bool:?}, cwuf[5]: {=bool:?}, cwuf[6]: {=bool:?} }}",
+                self.cwuf(0usize),
+                self.cwuf(1usize),
+                self.cwuf(2usize),
+                self.cwuf(3usize),
+                self.cwuf(4usize),
+                self.cwuf(5usize),
+                self.cwuf(6usize)
             )
         }
     }
@@ -934,89 +634,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wusr(pub u32);
     impl Wusr {
-        #[doc = "wake-up pin WUFx flag."]
+        #[doc = "Wake-up pin WUFx flag (x = 7 to 1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn wuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wuf(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "wake-up pin WUFx flag."]
+        #[doc = "Wake-up pin WUFx flag (x = 7 to 1)."]
         #[inline(always)]
-        pub const fn set_wuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[inline(always)]
-        pub const fn set_wuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[inline(always)]
-        pub const fn set_wuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[inline(always)]
-        pub const fn set_wuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[inline(always)]
-        pub const fn set_wuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf6(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[inline(always)]
-        pub const fn set_wuf6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "wake-up pin WUFx flag."]
-        #[inline(always)]
-        pub const fn set_wuf7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_wuf(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Wusr {
@@ -1029,13 +661,13 @@ pub mod regs {
     impl core::fmt::Debug for Wusr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wusr")
-                .field("wuf1", &self.wuf1())
-                .field("wuf2", &self.wuf2())
-                .field("wuf3", &self.wuf3())
-                .field("wuf4", &self.wuf4())
-                .field("wuf5", &self.wuf5())
-                .field("wuf6", &self.wuf6())
-                .field("wuf7", &self.wuf7())
+                .field("wuf[0]", &self.wuf(0usize))
+                .field("wuf[1]", &self.wuf(1usize))
+                .field("wuf[2]", &self.wuf(2usize))
+                .field("wuf[3]", &self.wuf(3usize))
+                .field("wuf[4]", &self.wuf(4usize))
+                .field("wuf[5]", &self.wuf(5usize))
+                .field("wuf[6]", &self.wuf(6usize))
                 .finish()
         }
     }
@@ -1044,14 +676,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wusr {{ wuf1: {=bool:?}, wuf2: {=bool:?}, wuf3: {=bool:?}, wuf4: {=bool:?}, wuf5: {=bool:?}, wuf6: {=bool:?}, wuf7: {=bool:?} }}",
-                self.wuf1(),
-                self.wuf2(),
-                self.wuf3(),
-                self.wuf4(),
-                self.wuf5(),
-                self.wuf6(),
-                self.wuf7()
+                "Wusr {{ wuf[0]: {=bool:?}, wuf[1]: {=bool:?}, wuf[2]: {=bool:?}, wuf[3]: {=bool:?}, wuf[4]: {=bool:?}, wuf[5]: {=bool:?}, wuf[6]: {=bool:?} }}",
+                self.wuf(0usize),
+                self.wuf(1usize),
+                self.wuf(2usize),
+                self.wuf(3usize),
+                self.wuf(4usize),
+                self.wuf(5usize),
+                self.wuf(6usize)
             )
         }
     }
@@ -1061,104 +693,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cssf {
-        _RESERVED_0 = 0x0,
-        #[doc = "STOPF and SBF flags cleared."]
-        Clear = 0x01,
-    }
-    impl Cssf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cssf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cssf {
-        #[inline(always)]
-        fn from(val: u8) -> Cssf {
-            Cssf::from_bits(val)
-        }
-    }
-    impl From<Cssf> for u8 {
-        #[inline(always)]
-        fn from(val: Cssf) -> u8 {
-            Cssf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Cwuf {
-        _RESERVED_0 = 0x0,
-        #[doc = "Writing 1 clears the WUFx wake-up pin flag (bit is cleared to 0 by hardware)."]
-        Clear = 0x01,
-    }
-    impl Cwuf {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Cwuf {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Cwuf {
-        #[inline(always)]
-        fn from(val: u8) -> Cwuf {
-            Cwuf::from_bits(val)
-        }
-    }
-    impl From<Cwuf> for u8 {
-        #[inline(always)]
-        fn from(val: Cwuf) -> u8 {
-            Cwuf::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Flps {
-        #[doc = "Flash memory remains in normal mode when the system enters Stop mode (quickrestart time)."]
-        Normal = 0x0,
-        #[doc = "Flash memory enters low-power mode when the system enters Stop mode(low-power consumption)."]
-        Stop = 0x01,
-    }
-    impl Flps {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Flps {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Flps {
-        #[inline(always)]
-        fn from(val: u8) -> Flps {
-            Flps::from_bits(val)
-        }
-    }
-    impl From<Flps> for u8 {
-        #[inline(always)]
-        fn from(val: Flps) -> u8 {
-            Flps::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Lpms {
         #[doc = "Stop 0 mode when entering DeepSleep."]
         Stop0 = 0x0,
-        #[doc = "Stop 1mode when entering DeepSleep.."]
+        #[doc = "Stop 1 mode when entering DeepSleep."]
         Stop1 = 0x01,
         #[doc = "Standby mode when entering DeepSleep."]
         Standby = 0x02,
@@ -1190,79 +728,15 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Pvdo {
-        #[doc = "Vless thansub>DDless than/sub> is equal or higher than the PVD threshold."]
-        Above = 0x0,
-        #[doc = "Vless thansub>DDless than/sub> is lower than the PVD threshold."]
-        Below = 0x01,
-    }
-    impl Pvdo {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Pvdo {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Pvdo {
-        #[inline(always)]
-        fn from(val: u8) -> Pvdo {
-            Pvdo::from_bits(val)
-        }
-    }
-    impl From<Pvdo> for u8 {
-        #[inline(always)]
-        fn from(val: Pvdo) -> u8 {
-            Pvdo::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Reten {
-        #[doc = "I/O retention mode is disabled."]
-        Disabled = 0x0,
-        #[doc = "I/O retention mode is enabling for all I/Os except the I/O support the standby functionality and PA13, PA14, PA15, and PB4."]
-        Retained = 0x01,
-    }
-    impl Reten {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Reten {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Reten {
-        #[inline(always)]
-        fn from(val: u8) -> Reten {
-            Reten::from_bits(val)
-        }
-    }
-    impl From<Reten> for u8 {
-        #[inline(always)]
-        fn from(val: Reten) -> u8 {
-            Reten::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum SramSo {
-        #[doc = "RAM content is kept in Stop mode."]
+    pub enum Pds {
+        #[doc = "RAM block content is kept in Stop mode."]
         Retained = 0x0,
-        #[doc = "RAM content is lost in Stop mode."]
-        Disabled = 0x01,
+        #[doc = "RAM block content is lost in Stop mode."]
+        Lost = 0x01,
     }
-    impl SramSo {
+    impl Pds {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> SramSo {
+        pub const fn from_bits(val: u8) -> Pds {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -1270,31 +744,31 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for SramSo {
+    impl From<u8> for Pds {
         #[inline(always)]
-        fn from(val: u8) -> SramSo {
-            SramSo::from_bits(val)
+        fn from(val: u8) -> Pds {
+            Pds::from_bits(val)
         }
     }
-    impl From<SramSo> for u8 {
+    impl From<Pds> for u8 {
         #[inline(always)]
-        fn from(val: SramSo) -> u8 {
-            SramSo::to_bits(val)
+        fn from(val: Pds) -> u8 {
+            Pds::to_bits(val)
         }
     }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Wupen {
-        #[doc = "An event on WUPx pin does not wake-up the system from Standby mode."]
-        Enabled = 0x0,
-        #[doc = "A rising or falling edge on WUPx pin wakes up the system from Standby mode."]
-        Disabled = 0x01,
+    pub enum PowerModeInStopMode {
+        #[doc = "Flash memory remains in normal mode when the system enters Stop mode (quick restart time)."]
+        Normal = 0x0,
+        #[doc = "Flash memory enters low-power mode when the system enters Stop mode (low-power consumption)."]
+        LowPower = 0x01,
     }
-    impl Wupen {
+    impl PowerModeInStopMode {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Wupen {
+        pub const fn from_bits(val: u8) -> PowerModeInStopMode {
             unsafe { core::mem::transmute(val & 0x01) }
         }
         #[inline(always)]
@@ -1302,16 +776,16 @@ pub mod vals {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Wupen {
+    impl From<u8> for PowerModeInStopMode {
         #[inline(always)]
-        fn from(val: u8) -> Wupen {
-            Wupen::from_bits(val)
+        fn from(val: u8) -> PowerModeInStopMode {
+            PowerModeInStopMode::from_bits(val)
         }
     }
-    impl From<Wupen> for u8 {
+    impl From<PowerModeInStopMode> for u8 {
         #[inline(always)]
-        fn from(val: Wupen) -> u8 {
-            Wupen::to_bits(val)
+        fn from(val: PowerModeInStopMode) -> u8 {
+            PowerModeInStopMode::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1320,9 +794,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wupp {
         #[doc = "Detection on high level (rising edge)."]
-        Rising = 0x0,
+        High = 0x0,
         #[doc = "Detection on low level (falling edge)."]
-        Falling = 0x01,
+        Low = 0x01,
     }
     impl Wupp {
         #[inline(always)]
@@ -1351,8 +825,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wuppupd {
-        #[doc = "No pull-up."]
-        Disabled = 0x0,
+        #[doc = "No pull-up or pull-down."]
+        NoPull = 0x0,
         #[doc = "Pull-up."]
         PullUp = 0x01,
         #[doc = "Pull-down."]

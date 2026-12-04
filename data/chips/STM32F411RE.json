@@ -1773,7 +1773,7 @@
           "address": 1073887232,
           "registers": {
             "kind": "rcc",
-            "version": "f4",
+            "version": "f4_f407",
             "block": "RCC"
           },
           "pins": [
@@ -1819,29 +1819,6 @@
             "version": "v2_f4",
             "block": "RTC"
           },
-          "rcc": {
-            "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "BDCR",
-              "field": "RTCSEL"
-            },
-            "enable": {
-              "register": "APB1ENR",
-              "field": "RTCAPBEN"
-            },
-            "stop_enable": {
-              "register": "APB1LPENR",
-              "field": "RTCAPBLPEN"
-            },
-            "low_power": {
-              "modes": {
-                "stop0": true,
-                "stop1": true
-              },
-              "autonomous": true,
-              "wake_capable": true
-            }
-          },
           "pins": [
             {
               "pin": "PB15",
@@ -1882,10 +1859,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK2",
-            "kernel_clock": {
-              "register": "DCKCFGR",
-              "field": "SDIOSEL"
-            },
+            "kernel_clock": "PLL1_Q",
             "enable": {
               "register": "APB2ENR",
               "field": "SDIOEN"
@@ -3900,10 +3874,7 @@
           },
           "rcc": {
             "bus_clock": "HCLK2",
-            "kernel_clock": {
-              "register": "DCKCFGR",
-              "field": "CLK48SEL"
-            },
+            "kernel_clock": "PLL1_Q",
             "enable": {
               "register": "AHB2ENR",
               "field": "USB_OTG_FSEN"

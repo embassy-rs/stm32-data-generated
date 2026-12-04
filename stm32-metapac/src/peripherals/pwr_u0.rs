@@ -41,78 +41,30 @@ impl Pwr {
     }
     #[doc = "Power status register 1"]
     #[inline(always)]
-    pub const fn sr1(self) -> crate::common::Reg<regs::Sr1, crate::common::RW> {
+    pub const fn sr1(self) -> crate::common::Reg<regs::Sr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "Power status register 2"]
     #[inline(always)]
-    pub const fn sr2(self) -> crate::common::Reg<regs::Sr2, crate::common::RW> {
+    pub const fn sr2(self) -> crate::common::Reg<regs::Sr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "Power status clear register"]
     #[inline(always)]
-    pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::RW> {
+    pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "Power Port A pull-up control register"]
+    #[doc = "Power port pull-up control register (ports A..F)"]
     #[inline(always)]
-    pub const fn pucra(self) -> crate::common::Reg<regs::Pucra, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
+    pub const fn pucr(self, n: usize) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+        assert!(n < 6usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 8usize) as _) }
     }
-    #[doc = "Power Port A pull-down control register"]
+    #[doc = "Power port pull-down control register (ports A..F)"]
     #[inline(always)]
-    pub const fn pdcra(self) -> crate::common::Reg<regs::Pdcra, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
-    }
-    #[doc = "Power Port B pull-up control register"]
-    #[inline(always)]
-    pub const fn pucrb(self) -> crate::common::Reg<regs::Pucrb, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
-    }
-    #[doc = "Power Port B pull-down control register"]
-    #[inline(always)]
-    pub const fn pdcrb(self) -> crate::common::Reg<regs::Pdcrb, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
-    }
-    #[doc = "Power Port C pull-up control register"]
-    #[inline(always)]
-    pub const fn pucrc(self) -> crate::common::Reg<regs::Pucrc, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "Power Port C pull-down control register"]
-    #[inline(always)]
-    pub const fn pdcrc(self) -> crate::common::Reg<regs::Pdcrc, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
-    }
-    #[doc = "Power Port D pull-up control register"]
-    #[inline(always)]
-    pub const fn pucrd(self) -> crate::common::Reg<regs::Pucrd, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "Power Port D pull-down control register"]
-    #[inline(always)]
-    pub const fn pdcrd(self) -> crate::common::Reg<regs::Pdcrd, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
-    }
-    #[doc = "Power Port E pull-up control register"]
-    #[inline(always)]
-    pub const fn pucre(self) -> crate::common::Reg<regs::Pucre, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize) as _) }
-    }
-    #[doc = "Power Port E pull-down control register"]
-    #[inline(always)]
-    pub const fn pdcre(self) -> crate::common::Reg<regs::Pdcre, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
-    }
-    #[doc = "Power Port F pull-up control register"]
-    #[inline(always)]
-    pub const fn pucrf(self) -> crate::common::Reg<regs::Pucrf, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
-    }
-    #[doc = "Power Port F pull-down control register"]
-    #[inline(always)]
-    pub const fn pdcrf(self) -> crate::common::Reg<regs::Pdcrf, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x4cusize) as _) }
+    pub const fn pdcr(self, n: usize) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
+        assert!(n < 6usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize + n * 8usize) as _) }
     }
 }
 pub mod regs {
@@ -271,50 +223,50 @@ pub mod regs {
         pub const fn set_pls(&mut self, val: super::vals::Pls) {
             self.0 = (self.0 & !(0x07 << 1usize)) | (((val.to_bits() as u32) & 0x07) << 1usize);
         }
-        #[doc = "Peripheral voltage monitoring 1 enable: V<sub>DDUSB</sub> vs. 1.21V"]
+        #[doc = "Peripheral voltage monitoring 1 enable: V<sub>DDUSB</sub> vs. 1.2V. Only available on STM32U0x3."]
         #[must_use]
         #[inline(always)]
         pub const fn pvme1(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring 1 enable: V<sub>DDUSB</sub> vs. 1.21V"]
+        #[doc = "Peripheral voltage monitoring 1 enable: V<sub>DDUSB</sub> vs. 1.2V. Only available on STM32U0x3."]
         #[inline(always)]
         pub const fn set_pvme1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Peripheral voltage monitoring 3 enable: V<sub>DDA</sub> vs. 1.621V"]
+        #[doc = "Peripheral voltage monitoring 3 enable: V<sub>DDA</sub> vs. 1.62V"]
         #[must_use]
         #[inline(always)]
         pub const fn pvme3(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring 3 enable: V<sub>DDA</sub> vs. 1.621V"]
+        #[doc = "Peripheral voltage monitoring 3 enable: V<sub>DDA</sub> vs. 1.62V"]
         #[inline(always)]
         pub const fn set_pvme3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Peripheral voltage monitoring 4 enable: V<sub>DDA</sub> vs. 1.861V"]
+        #[doc = "Peripheral voltage monitoring 4 enable: V<sub>DDA</sub> vs. 1.86V"]
         #[must_use]
         #[inline(always)]
         pub const fn pvme4(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring 4 enable: V<sub>DDA</sub> vs. 1.861V"]
+        #[doc = "Peripheral voltage monitoring 4 enable: V<sub>DDA</sub> vs. 1.86V"]
         #[inline(always)]
         pub const fn set_pvme4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "V<sub>DDUSB</sub> USB supply valid This bit is used to validate the V<sub>DDUSB</sub> supply for electrical and logical isolation purpose. Setting this bit is mandatory to use the USB FS peripheral. If V<sub>DDUSB</sub> is not always present in the application, the PVM can be used to determine whether this supply is ready or not."]
+        #[doc = "V<sub>DDUSB</sub> USB supply valid This bit is used to validate the V<sub>DDUSB</sub> supply for electrical and logical isolation purpose. Setting this bit is mandatory to use the USB FS peripheral. If V<sub>DDUSB</sub> is not always present in the application, the PVM can be used to determine whether this supply is ready or not. Only available on STM32U0x3."]
         #[must_use]
         #[inline(always)]
         pub const fn usv(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "V<sub>DDUSB</sub> USB supply valid This bit is used to validate the V<sub>DDUSB</sub> supply for electrical and logical isolation purpose. Setting this bit is mandatory to use the USB FS peripheral. If V<sub>DDUSB</sub> is not always present in the application, the PVM can be used to determine whether this supply is ready or not."]
+        #[doc = "V<sub>DDUSB</sub> USB supply valid This bit is used to validate the V<sub>DDUSB</sub> supply for electrical and logical isolation purpose. Setting this bit is mandatory to use the USB FS peripheral. If V<sub>DDUSB</sub> is not always present in the application, the PVM can be used to determine whether this supply is ready or not. Only available on STM32U0x3."]
         #[inline(always)]
         pub const fn set_usv(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
@@ -359,77 +311,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr3(pub u32);
     impl Cr3 {
-        #[doc = "Enable Wake-up pin WKUP1 When this bit is set, the external wake-up pin WKUP1 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP1 bit in the PWR_CR4 register."]
+        #[doc = "Enable wake-up pin WKUPx (WKUP6, index 5, is not available)"]
         #[must_use]
         #[inline(always)]
-        pub const fn ewup1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ewup(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable Wake-up pin WKUP1 When this bit is set, the external wake-up pin WKUP1 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP1 bit in the PWR_CR4 register."]
+        #[doc = "Enable wake-up pin WKUPx (WKUP6, index 5, is not available)"]
         #[inline(always)]
-        pub const fn set_ewup1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Enable Wake-up pin WKUP2 When this bit is set, the external wake-up pin WKUP2 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP2 bit in the PWR_CR4 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wake-up pin WKUP2 When this bit is set, the external wake-up pin WKUP2 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP2 bit in the PWR_CR4 register."]
-        #[inline(always)]
-        pub const fn set_ewup2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Enable Wake-up pin WKUP3 When this bit is set, the external wake-up pin WKUP3 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP3 bit in the PWR_CR4 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wake-up pin WKUP3 When this bit is set, the external wake-up pin WKUP3 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP3 bit in the PWR_CR4 register."]
-        #[inline(always)]
-        pub const fn set_ewup3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Enable Wake-up pin WKUP4 When this bit is set, the external wake-up pin WKUP4 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP4 bit in the PWR_CR4 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wake-up pin WKUP4 When this bit is set, the external wake-up pin WKUP4 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs. The active edge is configured via the WP4 bit in the PWR_CR4 register."]
-        #[inline(always)]
-        pub const fn set_ewup4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Enable Wake-up pin WKUP5 When this bit is set, the external wake-up pin WKUP5 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs.The active edge is configured via the WP5 bit in the PWR_CR4 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wake-up pin WKUP5 When this bit is set, the external wake-up pin WKUP5 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs.The active edge is configured via the WP5 bit in the PWR_CR4 register."]
-        #[inline(always)]
-        pub const fn set_ewup5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Enable Wake-up pin WKUP7. When this bit is set, the external wake-up pin WKUP7 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs.The active edge is configured via the WP7 bit in the PWR_CR4 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable Wake-up pin WKUP7. When this bit is set, the external wake-up pin WKUP7 is enabled and triggers a wake-up from Standby or Shutdown event when a rising or a falling edge occurs.The active edge is configured via the WP7 bit in the PWR_CR4 register."]
-        #[inline(always)]
-        pub const fn set_ewup7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_ewup(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "SRAM2 retention in Standby mode"]
         #[must_use]
@@ -490,12 +386,13 @@ pub mod regs {
     impl core::fmt::Debug for Cr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr3")
-                .field("ewup1", &self.ewup1())
-                .field("ewup2", &self.ewup2())
-                .field("ewup3", &self.ewup3())
-                .field("ewup4", &self.ewup4())
-                .field("ewup5", &self.ewup5())
-                .field("ewup7", &self.ewup7())
+                .field("ewup[0]", &self.ewup(0usize))
+                .field("ewup[1]", &self.ewup(1usize))
+                .field("ewup[2]", &self.ewup(2usize))
+                .field("ewup[3]", &self.ewup(3usize))
+                .field("ewup[4]", &self.ewup(4usize))
+                .field("ewup[5]", &self.ewup(5usize))
+                .field("ewup[6]", &self.ewup(6usize))
                 .field("rrs", &self.rrs())
                 .field("enulp", &self.enulp())
                 .field("apc", &self.apc())
@@ -508,13 +405,14 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr3 {{ ewup1: {=bool:?}, ewup2: {=bool:?}, ewup3: {=bool:?}, ewup4: {=bool:?}, ewup5: {=bool:?}, ewup7: {=bool:?}, rrs: {=bool:?}, enulp: {=bool:?}, apc: {=bool:?}, eiwul: {=bool:?} }}",
-                self.ewup1(),
-                self.ewup2(),
-                self.ewup3(),
-                self.ewup4(),
-                self.ewup5(),
-                self.ewup7(),
+                "Cr3 {{ ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?}, ewup[3]: {=bool:?}, ewup[4]: {=bool:?}, ewup[5]: {=bool:?}, ewup[6]: {=bool:?}, rrs: {=bool:?}, enulp: {=bool:?}, apc: {=bool:?}, eiwul: {=bool:?} }}",
+                self.ewup(0usize),
+                self.ewup(1usize),
+                self.ewup(2usize),
+                self.ewup(3usize),
+                self.ewup(4usize),
+                self.ewup(5usize),
+                self.ewup(6usize),
                 self.rrs(),
                 self.enulp(),
                 self.apc(),
@@ -527,77 +425,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr4(pub u32);
     impl Cr4 {
-        #[doc = "Wake-up pin WKUP1 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP1"]
+        #[doc = "Wake-up pin WKUPx polarity (WKUP6, index 5, is not available). 0: detection on high level (rising edge), 1: detection on low level (falling edge)"]
         #[must_use]
         #[inline(always)]
-        pub const fn wp1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wp(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wake-up pin WKUP1 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP1"]
+        #[doc = "Wake-up pin WKUPx polarity (WKUP6, index 5, is not available). 0: detection on high level (rising edge), 1: detection on low level (falling edge)"]
         #[inline(always)]
-        pub const fn set_wp1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Wake-up pin WKUP2 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up pin WKUP2 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP2"]
-        #[inline(always)]
-        pub const fn set_wp2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Wake-up pin WKUP3 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up pin WKUP3 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP3"]
-        #[inline(always)]
-        pub const fn set_wp3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Wake-up pin WKUP4 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP4"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up pin WKUP4 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP4"]
-        #[inline(always)]
-        pub const fn set_wp4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Wake-up pin WKUP5 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP5"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up pin WKUP5 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP5"]
-        #[inline(always)]
-        pub const fn set_wp5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Wake-up pin WKUP7 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP7"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wp7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up pin WKUP7 polarity This bit defines the polarity used for an event detection on external wake-up pin, WKUP7"]
-        #[inline(always)]
-        pub const fn set_wp7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_wp(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "V<sub>BAT</sub> battery charging enable"]
         #[must_use]
@@ -634,12 +476,13 @@ pub mod regs {
     impl core::fmt::Debug for Cr4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cr4")
-                .field("wp1", &self.wp1())
-                .field("wp2", &self.wp2())
-                .field("wp3", &self.wp3())
-                .field("wp4", &self.wp4())
-                .field("wp5", &self.wp5())
-                .field("wp7", &self.wp7())
+                .field("wp[0]", &self.wp(0usize))
+                .field("wp[1]", &self.wp(1usize))
+                .field("wp[2]", &self.wp(2usize))
+                .field("wp[3]", &self.wp(3usize))
+                .field("wp[4]", &self.wp(4usize))
+                .field("wp[5]", &self.wp(5usize))
+                .field("wp[6]", &self.wp(6usize))
                 .field("vbe", &self.vbe())
                 .field("vbrs", &self.vbrs())
                 .finish()
@@ -650,2559 +493,92 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr4 {{ wp1: {=bool:?}, wp2: {=bool:?}, wp3: {=bool:?}, wp4: {=bool:?}, wp5: {=bool:?}, wp7: {=bool:?}, vbe: {=bool:?}, vbrs: {=bool:?} }}",
-                self.wp1(),
-                self.wp2(),
-                self.wp3(),
-                self.wp4(),
-                self.wp5(),
-                self.wp7(),
+                "Cr4 {{ wp[0]: {=bool:?}, wp[1]: {=bool:?}, wp[2]: {=bool:?}, wp[3]: {=bool:?}, wp[4]: {=bool:?}, wp[5]: {=bool:?}, wp[6]: {=bool:?}, vbe: {=bool:?}, vbrs: {=bool:?} }}",
+                self.wp(0usize),
+                self.wp(1usize),
+                self.wp(2usize),
+                self.wp(3usize),
+                self.wp(4usize),
+                self.wp(5usize),
+                self.wp(6usize),
                 self.vbe(),
                 self.vbrs()
             )
         }
     }
-    #[doc = "Power Port A pull-down control register"]
+    #[doc = "Power port pull control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcra(pub u32);
-    impl Pdcra {
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
+    pub struct Pcr(pub u32);
+    impl Pcr {
+        #[doc = "Port pull bit y (y=0..15). Reserved bits: PD7, PD14, PD15, PE0..2, PE4..6, PE10..15, PF4..15"]
         #[must_use]
         #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn p(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
+        #[doc = "Port pull bit y (y=0..15). Reserved bits: PD7, PD14, PD15, PE0..2, PE4..6, PE10..15, PF4..15"]
         #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-down bit y When set, this bit activates the pull-down on PA\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_p(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
-    impl Default for Pdcra {
+    impl Default for Pcr {
         #[inline(always)]
-        fn default() -> Pdcra {
-            Pdcra(0)
+        fn default() -> Pcr {
+            Pcr(0)
         }
     }
     #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcra {
+    impl core::fmt::Debug for Pcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcra")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
+            f.debug_struct("Pcr")
+                .field("p[0]", &self.p(0usize))
+                .field("p[1]", &self.p(1usize))
+                .field("p[2]", &self.p(2usize))
+                .field("p[3]", &self.p(3usize))
+                .field("p[4]", &self.p(4usize))
+                .field("p[5]", &self.p(5usize))
+                .field("p[6]", &self.p(6usize))
+                .field("p[7]", &self.p(7usize))
+                .field("p[8]", &self.p(8usize))
+                .field("p[9]", &self.p(9usize))
+                .field("p[10]", &self.p(10usize))
+                .field("p[11]", &self.p(11usize))
+                .field("p[12]", &self.p(12usize))
+                .field("p[13]", &self.p(13usize))
+                .field("p[14]", &self.p(14usize))
+                .field("p[15]", &self.p(15usize))
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcra {
+    impl defmt::Format for Pcr {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pdcra {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "Power Port B pull-down control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrb(pub u32);
-    impl Pdcrb {
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-down bit y When set, this bit activates the pull-down on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcrb {
-        #[inline(always)]
-        fn default() -> Pdcrb {
-            Pdcrb(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrb {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrb")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrb {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrb {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "Power Port C pull-down control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrc(pub u32);
-    impl Pdcrc {
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-down bit y When set, this bit activates the pull-down on PC\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pdcrc {
-        #[inline(always)]
-        fn default() -> Pdcrc {
-            Pdcrc(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrc {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrc")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .field("pd14", &self.pd14())
-                .field("pd15", &self.pd15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrc {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrc {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?}, pd14: {=bool:?}, pd15: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13(),
-                self.pd14(),
-                self.pd15()
-            )
-        }
-    }
-    #[doc = "Power Port D pull-down control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrd(pub u32);
-    impl Pdcrd {
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-down bit y When set, this bit activates the pull-down on PD\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-    }
-    impl Default for Pdcrd {
-        #[inline(always)]
-        fn default() -> Pdcrd {
-            Pdcrd(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrd {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrd")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .field("pd4", &self.pd4())
-                .field("pd5", &self.pd5())
-                .field("pd6", &self.pd6())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .field("pd10", &self.pd10())
-                .field("pd11", &self.pd11())
-                .field("pd12", &self.pd12())
-                .field("pd13", &self.pd13())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrd {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrd {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?}, pd4: {=bool:?}, pd5: {=bool:?}, pd6: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?}, pd10: {=bool:?}, pd11: {=bool:?}, pd12: {=bool:?}, pd13: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3(),
-                self.pd4(),
-                self.pd5(),
-                self.pd6(),
-                self.pd8(),
-                self.pd9(),
-                self.pd10(),
-                self.pd11(),
-                self.pd12(),
-                self.pd13()
-            )
-        }
-    }
-    #[doc = "Power Port E pull-down control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcre(pub u32);
-    impl Pdcre {
-        #[doc = "Port E pull-down bit 3 When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-down bit 3 When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port E pull-down bit y When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-down bit y When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port E pull-down bit y When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-down bit y When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port E pull-down bit y When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-down bit y When set, this bit activates the pull-down on PE\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-    }
-    impl Default for Pdcre {
-        #[inline(always)]
-        fn default() -> Pdcre {
-            Pdcre(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcre {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcre")
-                .field("pd3", &self.pd3())
-                .field("pd7", &self.pd7())
-                .field("pd8", &self.pd8())
-                .field("pd9", &self.pd9())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcre {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcre {{ pd3: {=bool:?}, pd7: {=bool:?}, pd8: {=bool:?}, pd9: {=bool:?} }}",
-                self.pd3(),
-                self.pd7(),
-                self.pd8(),
-                self.pd9()
-            )
-        }
-    }
-    #[doc = "Power Port F pull-down control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pdcrf(pub u32);
-    impl Pdcrf {
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pd3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-down bit y When set, this bit activates the pull-down on PH\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pd3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for Pdcrf {
-        #[inline(always)]
-        fn default() -> Pdcrf {
-            Pdcrf(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pdcrf {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pdcrf")
-                .field("pd0", &self.pd0())
-                .field("pd1", &self.pd1())
-                .field("pd2", &self.pd2())
-                .field("pd3", &self.pd3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pdcrf {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pdcrf {{ pd0: {=bool:?}, pd1: {=bool:?}, pd2: {=bool:?}, pd3: {=bool:?} }}",
-                self.pd0(),
-                self.pd1(),
-                self.pd2(),
-                self.pd3()
-            )
-        }
-    }
-    #[doc = "Power Port A pull-up control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucra(pub u32);
-    impl Pucra {
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port A pull-up bit y (y1=115 to 0) When set, this bit activates the pull-up on PA\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucra {
-        #[inline(always)]
-        fn default() -> Pucra {
-            Pucra(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucra {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucra")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucra {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucra {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "Power Port B pull-up control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrb(pub u32);
-    impl Pucrb {
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port B pull-up bit y When set, this bit activates the pull-up on PB\\[y\\]
-when APC bit is set in PWR_CR3 register."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucrb {
-        #[inline(always)]
-        fn default() -> Pucrb {
-            Pucrb(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrb {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrb")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrb {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrb {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "Power Port C pull-up control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrc(pub u32);
-    impl Pucrc {
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu14(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu14(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu15(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port C pull-up bit y When set, this bit activates the pull-up on PC\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu15(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-    }
-    impl Default for Pucrc {
-        #[inline(always)]
-        fn default() -> Pucrc {
-            Pucrc(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrc {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrc")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .field("pu14", &self.pu14())
-                .field("pu15", &self.pu15())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrc {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrc {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?}, pu14: {=bool:?}, pu15: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13(),
-                self.pu14(),
-                self.pu15()
-            )
-        }
-    }
-    #[doc = "Power Port D pull-up control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrd(pub u32);
-    impl Pucrd {
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu4(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu5(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu6(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu6(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu10(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu10(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu11(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu11(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu12(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu12(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu13(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port D pull-up bit y When set, this bit activates the pull-up on PD\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu13(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-    }
-    impl Default for Pucrd {
-        #[inline(always)]
-        fn default() -> Pucrd {
-            Pucrd(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrd {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrd")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .field("pu4", &self.pu4())
-                .field("pu5", &self.pu5())
-                .field("pu6", &self.pu6())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .field("pu10", &self.pu10())
-                .field("pu11", &self.pu11())
-                .field("pu12", &self.pu12())
-                .field("pu13", &self.pu13())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrd {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrd {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?}, pu4: {=bool:?}, pu5: {=bool:?}, pu6: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?}, pu10: {=bool:?}, pu11: {=bool:?}, pu12: {=bool:?}, pu13: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3(),
-                self.pu4(),
-                self.pu5(),
-                self.pu6(),
-                self.pu8(),
-                self.pu9(),
-                self.pu10(),
-                self.pu11(),
-                self.pu12(),
-                self.pu13()
-            )
-        }
-    }
-    #[doc = "Power Port E pull-up control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucre(pub u32);
-    impl Pucre {
-        #[doc = "Port E pull-up bit 3 When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-up bit 3 When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Port E pull-up bit y When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu7(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-up bit y When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "Port E pull-up bit y When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu8(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-up bit y When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu8(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Port E pull-up bit y When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu9(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port E pull-up bit y When set, this bit activates the pull-up on PE\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu9(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-    }
-    impl Default for Pucre {
-        #[inline(always)]
-        fn default() -> Pucre {
-            Pucre(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucre {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucre")
-                .field("pu3", &self.pu3())
-                .field("pu7", &self.pu7())
-                .field("pu8", &self.pu8())
-                .field("pu9", &self.pu9())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucre {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucre {{ pu3: {=bool:?}, pu7: {=bool:?}, pu8: {=bool:?}, pu9: {=bool:?} }}",
-                self.pu3(),
-                self.pu7(),
-                self.pu8(),
-                self.pu9()
-            )
-        }
-    }
-    #[doc = "Power Port F pull-up control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Pucrf(pub u32);
-    impl Pucrf {
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu0(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu0(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu1(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu2(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn pu3(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Port F pull-up bit y When set, this bit activates the pull-up on PH\\[y\\]
-when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also set, the pull-up is not activated and the pull-down is activated instead with highest priority."]
-        #[inline(always)]
-        pub const fn set_pu3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for Pucrf {
-        #[inline(always)]
-        fn default() -> Pucrf {
-            Pucrf(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Pucrf {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Pucrf")
-                .field("pu0", &self.pu0())
-                .field("pu1", &self.pu1())
-                .field("pu2", &self.pu2())
-                .field("pu3", &self.pu3())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Pucrf {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Pucrf {{ pu0: {=bool:?}, pu1: {=bool:?}, pu2: {=bool:?}, pu3: {=bool:?} }}",
-                self.pu0(),
-                self.pu1(),
-                self.pu2(),
-                self.pu3()
+                "Pcr {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?} }}",
+                self.p(0usize),
+                self.p(1usize),
+                self.p(2usize),
+                self.p(3usize),
+                self.p(4usize),
+                self.p(5usize),
+                self.p(6usize),
+                self.p(7usize),
+                self.p(8usize),
+                self.p(9usize),
+                self.p(10usize),
+                self.p(11usize),
+                self.p(12usize),
+                self.p(13usize),
+                self.p(14usize),
+                self.p(15usize)
             )
         }
     }
@@ -3211,77 +587,21 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scr(pub u32);
     impl Scr {
-        #[doc = "Clear wake-up flag 1 Setting this bit clears the WUF1 flag in the PWR_SR1 register."]
+        #[doc = "Clear wake-up flag x. Setting this bit clears the WUFx flag in PWR_SR1 (WKUP6, index 5, is not available)."]
         #[must_use]
         #[inline(always)]
-        pub const fn cwuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn cwuf(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear wake-up flag 1 Setting this bit clears the WUF1 flag in the PWR_SR1 register."]
+        #[doc = "Clear wake-up flag x. Setting this bit clears the WUFx flag in PWR_SR1 (WKUP6, index 5, is not available)."]
         #[inline(always)]
-        pub const fn set_cwuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Clear wake-up flag 2 Setting this bit clears the WUF2 flag in the PWR_SR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wake-up flag 2 Setting this bit clears the WUF2 flag in the PWR_SR1 register."]
-        #[inline(always)]
-        pub const fn set_cwuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Clear wake-up flag 3 Setting this bit clears the WUF3 flag in the PWR_SR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wake-up flag 3 Setting this bit clears the WUF3 flag in the PWR_SR1 register."]
-        #[inline(always)]
-        pub const fn set_cwuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Clear wake-up flag 4 Setting this bit clears the WUF4 flag in the PWR_SR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wake-up flag 4 Setting this bit clears the WUF4 flag in the PWR_SR1 register."]
-        #[inline(always)]
-        pub const fn set_cwuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Clear wake-up flag 5 Setting this bit clears the WUF5 flag in the PWR_SR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wake-up flag 5 Setting this bit clears the WUF5 flag in the PWR_SR1 register."]
-        #[inline(always)]
-        pub const fn set_cwuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Clear wake-up flag 7 Setting this bit clears the WUF7 flag in the PWR_SR1 register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cwuf7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Clear wake-up flag 7 Setting this bit clears the WUF7 flag in the PWR_SR1 register."]
-        #[inline(always)]
-        pub const fn set_cwuf7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_cwuf(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Clear standby flag Setting this bit clears the SBF flag in the PWR_SR1 register."]
         #[must_use]
@@ -3306,12 +626,13 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
     impl core::fmt::Debug for Scr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Scr")
-                .field("cwuf1", &self.cwuf1())
-                .field("cwuf2", &self.cwuf2())
-                .field("cwuf3", &self.cwuf3())
-                .field("cwuf4", &self.cwuf4())
-                .field("cwuf5", &self.cwuf5())
-                .field("cwuf7", &self.cwuf7())
+                .field("cwuf[0]", &self.cwuf(0usize))
+                .field("cwuf[1]", &self.cwuf(1usize))
+                .field("cwuf[2]", &self.cwuf(2usize))
+                .field("cwuf[3]", &self.cwuf(3usize))
+                .field("cwuf[4]", &self.cwuf(4usize))
+                .field("cwuf[5]", &self.cwuf(5usize))
+                .field("cwuf[6]", &self.cwuf(6usize))
                 .field("csbf", &self.csbf())
                 .finish()
         }
@@ -3321,13 +642,14 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Scr {{ cwuf1: {=bool:?}, cwuf2: {=bool:?}, cwuf3: {=bool:?}, cwuf4: {=bool:?}, cwuf5: {=bool:?}, cwuf7: {=bool:?}, csbf: {=bool:?} }}",
-                self.cwuf1(),
-                self.cwuf2(),
-                self.cwuf3(),
-                self.cwuf4(),
-                self.cwuf5(),
-                self.cwuf7(),
+                "Scr {{ cwuf[0]: {=bool:?}, cwuf[1]: {=bool:?}, cwuf[2]: {=bool:?}, cwuf[3]: {=bool:?}, cwuf[4]: {=bool:?}, cwuf[5]: {=bool:?}, cwuf[6]: {=bool:?}, csbf: {=bool:?} }}",
+                self.cwuf(0usize),
+                self.cwuf(1usize),
+                self.cwuf(2usize),
+                self.cwuf(3usize),
+                self.cwuf(4usize),
+                self.cwuf(5usize),
+                self.cwuf(6usize),
                 self.csbf()
             )
         }
@@ -3337,77 +659,21 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr1(pub u32);
     impl Sr1 {
-        #[doc = "Wake-up flag 1 This bit is set when a wake-up event is detected on wake-up pin, WKUP1. It is cleared by writing 1 in the CWUF1 bit of the PWR_SCR register."]
+        #[doc = "Wake-up flag x. Set when a wake-up event is detected on wake-up pin WKUPx (WKUP6, index 5, is not available). Cleared by writing 1 in the corresponding CWUF bit of PWR_SCR."]
         #[must_use]
         #[inline(always)]
-        pub const fn wuf1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn wuf(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wake-up flag 1 This bit is set when a wake-up event is detected on wake-up pin, WKUP1. It is cleared by writing 1 in the CWUF1 bit of the PWR_SCR register."]
+        #[doc = "Wake-up flag x. Set when a wake-up event is detected on wake-up pin WKUPx (WKUP6, index 5, is not available). Cleared by writing 1 in the corresponding CWUF bit of PWR_SCR."]
         #[inline(always)]
-        pub const fn set_wuf1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "Wake-up flag 2 This bit is set when a wake-up event is detected on wake-up pin, WKUP2. It is cleared by writing 1 in the CWUF2 bit of the PWR_SCR register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up flag 2 This bit is set when a wake-up event is detected on wake-up pin, WKUP2. It is cleared by writing 1 in the CWUF2 bit of the PWR_SCR register."]
-        #[inline(always)]
-        pub const fn set_wuf2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Wake-up flag 3 This bit is set when a wake-up event is detected on wake-up pin, WKUP3. It is cleared by writing 1 in the CWUF3 bit of the PWR_SCR register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up flag 3 This bit is set when a wake-up event is detected on wake-up pin, WKUP3. It is cleared by writing 1 in the CWUF3 bit of the PWR_SCR register."]
-        #[inline(always)]
-        pub const fn set_wuf3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Wake-up flag 4 This bit is set when a wake-up event is detected on wake-up pin,WKUP4. It is cleared by writing 1 in the CWUF4 bit of the PWR_SCR register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up flag 4 This bit is set when a wake-up event is detected on wake-up pin,WKUP4. It is cleared by writing 1 in the CWUF4 bit of the PWR_SCR register."]
-        #[inline(always)]
-        pub const fn set_wuf4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Wake-up flag 5 This bit is set when a wake-up event is detected on wake-up pin, WKUP5. It is cleared by writing 1 in the CWUF5 bit of the PWR_SCR register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf5(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up flag 5 This bit is set when a wake-up event is detected on wake-up pin, WKUP5. It is cleared by writing 1 in the CWUF5 bit of the PWR_SCR register."]
-        #[inline(always)]
-        pub const fn set_wuf5(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Wake-up flag 7 This bit is set when a wake-up event is detected on wake-up pin, WKUP7. It is cleared by writing 1 in the CWUF7 bit of the PWR_SCR register."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn wuf7(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Wake-up flag 7 This bit is set when a wake-up event is detected on wake-up pin, WKUP7. It is cleared by writing 1 in the CWUF7 bit of the PWR_SCR register."]
-        #[inline(always)]
-        pub const fn set_wuf7(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_wuf(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
         #[doc = "Standby flag This bit is set by hardware when the device enters the Standby mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset."]
         #[must_use]
@@ -3456,12 +722,13 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
     impl core::fmt::Debug for Sr1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Sr1")
-                .field("wuf1", &self.wuf1())
-                .field("wuf2", &self.wuf2())
-                .field("wuf3", &self.wuf3())
-                .field("wuf4", &self.wuf4())
-                .field("wuf5", &self.wuf5())
-                .field("wuf7", &self.wuf7())
+                .field("wuf[0]", &self.wuf(0usize))
+                .field("wuf[1]", &self.wuf(1usize))
+                .field("wuf[2]", &self.wuf(2usize))
+                .field("wuf[3]", &self.wuf(3usize))
+                .field("wuf[4]", &self.wuf(4usize))
+                .field("wuf[5]", &self.wuf(5usize))
+                .field("wuf[6]", &self.wuf(6usize))
                 .field("sbf", &self.sbf())
                 .field("stopf", &self.stopf())
                 .field("wufi", &self.wufi())
@@ -3473,13 +740,14 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr1 {{ wuf1: {=bool:?}, wuf2: {=bool:?}, wuf3: {=bool:?}, wuf4: {=bool:?}, wuf5: {=bool:?}, wuf7: {=bool:?}, sbf: {=bool:?}, stopf: {:?}, wufi: {=bool:?} }}",
-                self.wuf1(),
-                self.wuf2(),
-                self.wuf3(),
-                self.wuf4(),
-                self.wuf5(),
-                self.wuf7(),
+                "Sr1 {{ wuf[0]: {=bool:?}, wuf[1]: {=bool:?}, wuf[2]: {=bool:?}, wuf[3]: {=bool:?}, wuf[4]: {=bool:?}, wuf[5]: {=bool:?}, wuf[6]: {=bool:?}, sbf: {=bool:?}, stopf: {:?}, wufi: {=bool:?} }}",
+                self.wuf(0usize),
+                self.wuf(1usize),
+                self.wuf(2usize),
+                self.wuf(3usize),
+                self.wuf(4usize),
+                self.wuf(5usize),
+                self.wuf(6usize),
                 self.sbf(),
                 self.stopf(),
                 self.wufi()
@@ -3551,38 +819,38 @@ when APC bit is set in PWR_CR3 register. If the corresponding PDy bit is also se
         pub const fn set_pvdo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Peripheral voltage monitoring output: V<sub>DDUSB</sub> vs. 1.2 V Note: PVMO1 is cleared when PVM1 is disabled (PVME1 = 0). After enabling PVM1, the PVM1 output is valid after the PVM1 wake-up time."]
+        #[doc = "Peripheral voltage monitoring output: V<sub>DDUSB</sub> vs. 1.2 V Note: PVMO1 is cleared when PVM1 is disabled (PVME1 = 0). After enabling PVM1, the PVM1 output is valid after the PVM1 wake-up time. Only available on STM32U0x3."]
         #[must_use]
         #[inline(always)]
         pub const fn pvmo1(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring output: V<sub>DDUSB</sub> vs. 1.2 V Note: PVMO1 is cleared when PVM1 is disabled (PVME1 = 0). After enabling PVM1, the PVM1 output is valid after the PVM1 wake-up time."]
+        #[doc = "Peripheral voltage monitoring output: V<sub>DDUSB</sub> vs. 1.2 V Note: PVMO1 is cleared when PVM1 is disabled (PVME1 = 0). After enabling PVM1, the PVM1 output is valid after the PVM1 wake-up time. Only available on STM32U0x3."]
         #[inline(always)]
         pub const fn set_pvmo1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 1.621V Note: PVMO3 is cleared when PVM3 is disabled (PVME3 = 0). After enabling PVM3, the PVM3 output is valid after the PVM3 wake-up time."]
+        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 1.62V Note: PVMO3 is cleared when PVM3 is disabled (PVME3 = 0). After enabling PVM3, the PVM3 output is valid after the PVM3 wake-up time."]
         #[must_use]
         #[inline(always)]
         pub const fn pvmo3(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 1.621V Note: PVMO3 is cleared when PVM3 is disabled (PVME3 = 0). After enabling PVM3, the PVM3 output is valid after the PVM3 wake-up time."]
+        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 1.62V Note: PVMO3 is cleared when PVM3 is disabled (PVME3 = 0). After enabling PVM3, the PVM3 output is valid after the PVM3 wake-up time."]
         #[inline(always)]
         pub const fn set_pvmo3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 2.21V Note: PVMO4 is cleared when PVM4 is disabled (PVME4 = 0). After enabling PVM4, the PVM4 output is valid after the PVM4 wake-up time."]
+        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 1.86V Note: PVMO4 is cleared when PVM4 is disabled (PVME4 = 0). After enabling PVM4, the PVM4 output is valid after the PVM4 wake-up time."]
         #[must_use]
         #[inline(always)]
         pub const fn pvmo4(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 2.21V Note: PVMO4 is cleared when PVM4 is disabled (PVME4 = 0). After enabling PVM4, the PVM4 output is valid after the PVM4 wake-up time."]
+        #[doc = "Peripheral voltage monitoring output: V<sub>DDA</sub> vs. 1.86V Note: PVMO4 is cleared when PVM4 is disabled (PVME4 = 0). After enabling PVM4, the PVM4 output is valid after the PVM4 wake-up time."]
         #[inline(always)]
         pub const fn set_pvmo4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -3641,7 +909,8 @@ pub mod vals {
         Stop2 = 0x02,
         #[doc = "Standby mode"]
         Standby = 0x03,
-        _RESERVED_4 = 0x04,
+        #[doc = "Shutdown mode"]
+        Shutdown = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
@@ -3673,20 +942,20 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Pls {
-        #[doc = "V<sub>PVD0</sub> around 2.01V"]
-        V2_01 = 0x0,
-        #[doc = "V<sub>PVD1</sub> around 2.21V"]
-        V2_21 = 0x01,
-        #[doc = "V<sub>PVD2</sub> around 2.41V"]
-        V2_41 = 0x02,
-        #[doc = "V<sub>PVD3</sub> around 2.51V"]
-        V2_51 = 0x03,
-        #[doc = "V<sub>PVD4</sub> around 2.61V"]
-        V2_61 = 0x04,
-        #[doc = "V<sub>PVD5</sub> around 2.81V"]
-        V2_81 = 0x05,
-        #[doc = "V<sub>PVD6</sub> around 2.91V"]
-        V2_91 = 0x06,
+        #[doc = "VPVD0 around 2.0V"]
+        V2_0 = 0x0,
+        #[doc = "VPVD1 around 2.2V"]
+        V2_2 = 0x01,
+        #[doc = "VPVD2 around 2.4V"]
+        V2_4 = 0x02,
+        #[doc = "VPVD3 around 2.5V"]
+        V2_5 = 0x03,
+        #[doc = "VPVD4 around 2.6V"]
+        V2_6 = 0x04,
+        #[doc = "VPVD5 around 2.8V"]
+        V2_8 = 0x05,
+        #[doc = "VPVD6 around 2.9V"]
+        V2_9 = 0x06,
         #[doc = "External input analog voltage PVD_IN (compared internally to VREFINT)"]
         External = 0x07,
     }

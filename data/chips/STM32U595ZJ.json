@@ -3807,7 +3807,7 @@
           "address": 1107476480,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "rcc": {
@@ -4156,19 +4156,19 @@
             "bus_clock": "PCLK1",
             "kernel_clock": {
               "register": "CCIPR1",
-              "field": "FDCAN1SEL"
+              "field": "FDCANSEL"
             },
             "enable": {
               "register": "APB1ENR2",
-              "field": "FDCAN1EN"
+              "field": "FDCANEN"
             },
             "reset": {
               "register": "APB1RSTR2",
-              "field": "FDCAN1RST"
+              "field": "FDCANRST"
             },
             "stop_enable": {
               "register": "APB1SMENR2",
-              "field": "FDCAN1SMEN"
+              "field": "FDCANSMEN"
             }
           },
           "pins": [
@@ -5360,8 +5360,20 @@
           "address": 1073947648,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
-            "block": "GTZC1_TZSC"
+            "version": "u5",
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "GTZC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1SMENR",
+              "field": "GTZC1SMEN"
+            }
           }
         },
         {
@@ -5369,7 +5381,7 @@
           "address": 1073949696,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u5",
             "block": "MPCBB"
           }
         },
@@ -5378,7 +5390,7 @@
           "address": 1073950720,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u5",
             "block": "MPCBB"
           }
         },
@@ -5387,7 +5399,7 @@
           "address": 1073951744,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u5",
             "block": "MPCBB"
           }
         },
@@ -5396,7 +5408,7 @@
           "address": 1174550528,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u5",
             "block": "MPCBB"
           }
         },
@@ -5405,7 +5417,7 @@
           "address": 1073948672,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
+            "version": "u5",
             "block": "TZIC"
           },
           "interrupts": [
@@ -5428,8 +5440,8 @@
           "address": 1073947648,
           "registers": {
             "kind": "gtzc",
-            "version": "v1",
-            "block": "GTZC1_TZSC"
+            "version": "u5",
+            "block": "TZSC"
           }
         },
         {
@@ -5475,7 +5487,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -5594,7 +5606,7 @@
           "address": 1073764352,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -5698,7 +5710,7 @@
           "address": 1174415360,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -5823,7 +5835,7 @@
           "address": 1073775616,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -5942,7 +5954,7 @@
           "address": 1073780736,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -6026,7 +6038,7 @@
           "address": 1073781760,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -6125,7 +6137,7 @@
           "address": 1073939456,
           "registers": {
             "kind": "icache",
-            "version": "v1_3crr",
+            "version": "v1_4crr",
             "block": "ICACHE"
           },
           "interrupts": [
@@ -8849,7 +8861,7 @@
           "address": 1108115456,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -8960,7 +8972,7 @@
           "address": 1108118528,
           "registers": {
             "kind": "sdmmc",
-            "version": "v2",
+            "version": "v3_u5",
             "block": "SDMMC"
           },
           "rcc": {
@@ -11498,7 +11510,7 @@
           "address": 1073798144,
           "registers": {
             "kind": "ucpd",
-            "version": "v1",
+            "version": "h5",
             "block": "UCPD"
           },
           "rcc": {
@@ -12305,6 +12317,35 @@
             "kind": "vrefbuf",
             "version": "v2a1",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK3",
+            "kernel_clock": "PCLK3",
+            "enable": {
+              "register": "APB3ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB3RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB3SMENR",
+              "field": "VREFSMEN"
+            },
+            "autonomous_enable": {
+              "register": "SRDAMR",
+              "field": "VREFAMEN"
+            },
+            "low_power": {
+              "modes": {
+                "stop0": true,
+                "stop1": true,
+                "stop2": true
+              },
+              "autonomous": true,
+              "wake_capable": true
+            }
           }
         },
         {

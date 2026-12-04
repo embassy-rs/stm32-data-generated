@@ -8775,12 +8775,7 @@
         },
         {
           "name": "BSEC",
-          "address": 1543524352,
-          "registers": {
-            "kind": "bsec",
-            "version": "v2",
-            "block": "BSEC"
-          }
+          "address": 1543524352
         },
         {
           "name": "CEC",
@@ -8846,7 +8841,7 @@
           "address": 1275092992,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "pins": [
@@ -9502,7 +9497,7 @@
           "name": "DMA1",
           "address": 1207959552,
           "registers": {
-            "kind": "bdma",
+            "kind": "dma",
             "version": "v1",
             "block": "DMA"
           },
@@ -9545,7 +9540,7 @@
           "name": "DMA2",
           "address": 1207963648,
           "registers": {
-            "kind": "bdma",
+            "kind": "dma",
             "version": "v1",
             "block": "DMA"
           },
@@ -9602,6 +9597,11 @@
         {
           "name": "DSIHOST",
           "address": 1509949440,
+          "registers": {
+            "kind": "dsihost",
+            "version": "v2",
+            "block": "DSIHOST"
+          },
           "pins": [
             {
               "pin": "PB11",
@@ -9651,7 +9651,7 @@
           "address": 1342230528,
           "registers": {
             "kind": "exti",
-            "version": "v1",
+            "version": "mp1",
             "block": "EXTI"
           },
           "interrupts": [
@@ -11028,7 +11028,7 @@
           "address": 1543516160,
           "registers": {
             "kind": "iwdg",
-            "version": "v2",
+            "version": "v3",
             "block": "IWDG"
           }
         },
@@ -11037,7 +11037,7 @@
           "address": 1509957632,
           "registers": {
             "kind": "iwdg",
-            "version": "v2",
+            "version": "v3",
             "block": "IWDG"
           }
         },
@@ -12046,6 +12046,11 @@
         {
           "name": "RNG1",
           "address": 1409298432,
+          "registers": {
+            "kind": "rng",
+            "version": "v1",
+            "block": "RNG"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -12056,6 +12061,11 @@
         {
           "name": "RNG2",
           "address": 1275080704,
+          "registers": {
+            "kind": "rng",
+            "version": "v1",
+            "block": "RNG"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -15975,7 +15985,12 @@
         },
         {
           "name": "VREFBUF",
-          "address": 1342328832
+          "address": 1342328832,
+          "registers": {
+            "kind": "vrefbuf",
+            "version": "v2a3",
+            "block": "VREFBUF"
+          }
         },
         {
           "name": "WWDG1",
@@ -17442,12 +17457,7 @@
         },
         {
           "name": "BSEC",
-          "address": 1543524352,
-          "registers": {
-            "kind": "bsec",
-            "version": "v2",
-            "block": "BSEC"
-          }
+          "address": 1543524352
         },
         {
           "name": "CEC",
@@ -17513,7 +17523,7 @@
           "address": 1275092992,
           "registers": {
             "kind": "dcmi",
-            "version": "v1",
+            "version": "v2",
             "block": "DCMI"
           },
           "pins": [
@@ -18169,7 +18179,7 @@
           "name": "DMA1",
           "address": 1207959552,
           "registers": {
-            "kind": "bdma",
+            "kind": "dma",
             "version": "v1",
             "block": "DMA"
           },
@@ -18212,7 +18222,7 @@
           "name": "DMA2",
           "address": 1207963648,
           "registers": {
-            "kind": "bdma",
+            "kind": "dma",
             "version": "v1",
             "block": "DMA"
           },
@@ -18269,6 +18279,11 @@
         {
           "name": "DSIHOST",
           "address": 1509949440,
+          "registers": {
+            "kind": "dsihost",
+            "version": "v2",
+            "block": "DSIHOST"
+          },
           "pins": [
             {
               "pin": "PB11",
@@ -18318,7 +18333,7 @@
           "address": 1342230528,
           "registers": {
             "kind": "exti",
-            "version": "v1",
+            "version": "mp1",
             "block": "EXTI"
           },
           "interrupts": [
@@ -19695,7 +19710,7 @@
           "address": 1543516160,
           "registers": {
             "kind": "iwdg",
-            "version": "v2",
+            "version": "v3",
             "block": "IWDG"
           }
         },
@@ -19704,7 +19719,7 @@
           "address": 1509957632,
           "registers": {
             "kind": "iwdg",
-            "version": "v2",
+            "version": "v3",
             "block": "IWDG"
           }
         },
@@ -20713,6 +20728,11 @@
         {
           "name": "RNG1",
           "address": 1409298432,
+          "registers": {
+            "kind": "rng",
+            "version": "v1",
+            "block": "RNG"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -20723,6 +20743,11 @@
         {
           "name": "RNG2",
           "address": 1275080704,
+          "registers": {
+            "kind": "rng",
+            "version": "v1",
+            "block": "RNG"
+          },
           "interrupts": [
             {
               "signal": "GLOBAL",
@@ -24642,7 +24667,12 @@
         },
         {
           "name": "VREFBUF",
-          "address": 1342328832
+          "address": 1342328832,
+          "registers": {
+            "kind": "vrefbuf",
+            "version": "v2a3",
+            "block": "VREFBUF"
+          }
         },
         {
           "name": "WWDG1",

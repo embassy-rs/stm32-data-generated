@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Flash",
         extends: None,
-        description: Some("4kb addressable space."),
+        description: Some("Flash controller."),
         items: &[
             BlockItem {
                 name: "command",
-                description: Some("COMMAND register."),
+                description: Some("Command register."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "config",
-                description: Some("CONFIG register."),
+                description: Some("Configuration register."),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "irqstat",
-                description: Some("IRQSTAT register."),
+                description: Some("Interrupt status register (masked)."),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "irqmask",
-                description: Some("IRQMASK register."),
+                description: Some("Interrupt mask register."),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "irqraw",
-                description: Some("IRQRAW register."),
+                description: Some("Raw interrupt status register."),
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "size",
-                description: Some("SIZE register."),
+                description: Some("Flash and RAM size register."),
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "address",
-                description: Some("ADDRESS register."),
+                description: Some("Address register."),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +85,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "lfsrval",
-                description: Some("LFSRVAL register."),
+                description: Some("Mass-read LFSR signature register."),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -95,69 +95,25 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "pageprot0",
-                description: Some("PAGEPROT0 register."),
-                array: None,
+                name: "pageprot",
+                description: Some("Main flash page write protection register."),
+                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Pageprot0"),
+                    fieldset: Some("Pageprot"),
                 }),
             },
             BlockItem {
-                name: "pageprot1",
-                description: Some("PAGEPROT1 register."),
-                array: None,
-                byte_offset: 0x38,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Pageprot1"),
-                }),
-            },
-            BlockItem {
-                name: "data0",
-                description: Some("DATA0 register."),
-                array: None,
+                name: "data",
+                description: Some("Program data register."),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Data0"),
-                }),
-            },
-            BlockItem {
-                name: "data1",
-                description: Some("DATA1 register."),
-                array: None,
-                byte_offset: 0x44,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Data1"),
-                }),
-            },
-            BlockItem {
-                name: "data2",
-                description: Some("DATA2 register."),
-                array: None,
-                byte_offset: 0x48,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Data2"),
-                }),
-            },
-            BlockItem {
-                name: "data3",
-                description: Some("DATA3 register."),
-                array: None,
-                byte_offset: 0x4c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Data3"),
+                    fieldset: None,
                 }),
             },
         ],
@@ -166,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Address",
             extends: None,
-            description: Some("ADDRESS register."),
+            description: Some("Address register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -179,9 +135,11 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "xaddr",
-                    description: Some("Flash row address offset to be used with some COMMAND."),
+                    description: Some(
+                        "Flash row address (XADDR[10:3]: page number, XADDR[2:0]: row number). Bit 10 only on STM32WB09.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
-                    bit_size: 10,
+                    bit_size: 11,
                     array: None,
                     enumm: None,
                 },
@@ -190,23 +148,23 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Command",
             extends: None,
-            description: Some("COMMAND register."),
+            description: Some("Command register."),
             bit_size: 32,
             fields: &[Field {
                 name: "command",
                 description: Some(
-                    "Macro commands for flash operations (may require DATA0...DATA3 to be set): - 0x11 : ERASE - 0x22 : MASSERASE - 0x33 : WRITE - 0x55 : MASSREAD - 0xAA : SLEEP - 0xBB : WAKEUP - 0xCC : BURSTWRITE - 0xEE : OTPWRITE - 0xFF : KEYWRITE.",
+                    "Command opcode to launch an operation on the flash memory (may require ADDRESS and DATA to be set).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
-                enumm: None,
+                enumm: Some("Command"),
             }],
         },
         FieldSet {
             name: "Config",
             extends: None,
-            description: Some("CONFIG register."),
+            description: Some("Configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -236,67 +194,9 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Data0",
-            extends: None,
-            description: Some("DATA0 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "data0",
-                description: Some(
-                    "Value to be used as DATA for any COMMAND of type WRITE and compare value for MASSREAD.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Data1",
-            extends: None,
-            description: Some("DATA1 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "data1",
-                description: Some("Value to be used as DATA for any COMMAND of type WRITE."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Data2",
-            extends: None,
-            description: Some("DATA2 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "data2",
-                description: Some("Value to be used as DATA for any COMMAND of type WRITE."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Data3",
-            extends: None,
-            description: Some("DATA3 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "data3",
-                description: Some("Value to be used as DATA for any COMMAND of type WRITE."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "Irqmask",
             extends: None,
-            description: Some("IRQMASK register."),
+            description: Some("Interrupt mask register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -339,20 +239,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "fnreadym",
-                    description: Some("(1: mask, 0: inactive) FNREADY_MIS mask."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Irqraw",
             extends: None,
-            description: Some("IRQRAW register."),
+            description: Some("Raw interrupt status register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -399,20 +291,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "cmdsleeperr_ris",
-                    description: Some("(1: active, 0: inactive) COMMAND issued while flash in sleep-mode (SLM=1)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Irqstat",
             extends: None,
-            description: Some("IRQSTAT register."),
+            description: Some("Interrupt status register (masked)."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -455,20 +339,12 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "fnready_mis",
-                    description: Some("(1: clear, 0: inactive) FNREADY_MIS flag."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
             name: "Lfsrval",
             extends: None,
-            description: Some("LFSRVAL register."),
+            description: Some("Mass-read LFSR signature register."),
             bit_size: 32,
             fields: &[Field {
                 name: "lfsrval",
@@ -480,55 +356,29 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Pageprot0",
+            name: "Pageprot",
             extends: None,
-            description: Some("PAGEPROT0 register."),
+            description: Some("Main flash page write protection register (two segments per register)."),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "seg0",
-                    description: Some("First segment definition."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "seg1",
+                    name: "size",
                     description: Some(
-                        "Second segment definition. See SEG0 description for details on SEG1[31:16] content.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pageprot1",
-            extends: None,
-            description: Some("PAGEPROT1 register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "seg2",
-                    description: Some(
-                        "Third segment definition. See PAGEPROT0 SEG0 description for details on SEG2[15:0] content.",
+                        "Segment size: number of 2-Kbyte pages to protect, including the starting page. Bit 7 only on STM32WB09.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
+                    bit_size: 8,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
                     enumm: None,
                 },
                 Field {
-                    name: "seg3",
+                    name: "offset",
                     description: Some(
-                        "Fourth segment definition. See PAGEPROT0 SEG0 description for details on SEG3[15:0] content.",
+                        "Segment offset: page number to start the write protection. Bit 15 only on STM32WB09.",
                     ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
-                    array: None,
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 8,
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 16 })),
                     enumm: None,
                 },
             ],
@@ -536,16 +386,16 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Size",
             extends: None,
-            description: Some("SIZE register."),
+            description: Some("Flash and RAM size register."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "flash_size",
                     description: Some(
-                        "Maximum valid address for flash memory: - 00 : 0x0BFFF (192kb) - 01 : 0x0FFFF (256kb) - 10 : 0x17FFF (384kb) - 11 : 0x1FFFF (512kb).",
+                        "Last usable main flash address in flash component (32-bit word) address format, e.g. 0xBFFF = 192 Kbytes, 0xFFFF = 256 Kbytes, 0x17FFF = 384 Kbytes, 0x1FFFF = 512 Kbytes. Bit 16 only on STM32WB09.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
+                    bit_size: 17,
                     array: None,
                     enumm: None,
                 },
@@ -575,16 +425,59 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "package_size",
-                    description: Some("Package selection: - 0- : CSP - 10 : 32pins - 11 : 48pins."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "Command",
+        description: None,
+        bit_size: 8,
+        variants: &[
+            EnumVariant {
+                name: "Burstwrite",
+                description: Some("Program 4 locations (ADDRESS to ADDRESS+3) with DATA0 to DATA3."),
+                value: 204,
+            },
+            EnumVariant {
+                name: "Erase",
+                description: Some("Erase the page defined by ADDRESS."),
+                value: 17,
+            },
+            EnumVariant {
+                name: "Keywrite",
+                description: Some("Write the customer key used to protect the main flash."),
+                value: 255,
+            },
+            EnumVariant {
+                name: "Masserase",
+                description: Some("Mass erase of the main flash memory."),
+                value: 34,
+            },
+            EnumVariant {
+                name: "Massread",
+                description: Some("Read all locations and compare with DATA0 or produce the LFSR signature."),
+                value: 85,
+            },
+            EnumVariant {
+                name: "Otpwrite",
+                description: Some("Program the user OTP area."),
+                value: 238,
+            },
+            EnumVariant {
+                name: "Sleep",
+                description: Some("Put the flash in sleep mode."),
+                value: 170,
+            },
+            EnumVariant {
+                name: "Wakeup",
+                description: Some("Get the flash out of sleep mode."),
+                value: 187,
+            },
+            EnumVariant {
+                name: "Write",
+                description: Some("Program one location (defined by DATA0 and ADDRESS)."),
+                value: 51,
+            },
+        ],
+    }],
 };

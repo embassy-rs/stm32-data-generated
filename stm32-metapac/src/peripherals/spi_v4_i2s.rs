@@ -91,12 +91,12 @@ impl Spi {
     }
     #[doc = "Transmitter CRC Register"]
     #[inline(always)]
-    pub const fn txcrc(self) -> crate::common::Reg<regs::Txcrc, crate::common::RW> {
+    pub const fn txcrc(self) -> crate::common::Reg<regs::Txcrc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x44usize) as _) }
     }
     #[doc = "Receiver CRC Register"]
     #[inline(always)]
-    pub const fn rxcrc(self) -> crate::common::Reg<regs::Rxcrc, crate::common::RW> {
+    pub const fn rxcrc(self) -> crate::common::Reg<regs::Rxcrc, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x48usize) as _) }
     }
     #[doc = "Underrun Data Register"]
@@ -674,14 +674,14 @@ pub mod regs {
         pub const fn set_tsize(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
         }
-        #[doc = "Number of data transfer extension to be reload into TSIZE just when a previous"]
+        #[doc = "Number of data transfer extension to be reload into TSIZE just when a previous number of data stored at TSIZE is transacted"]
         #[must_use]
         #[inline(always)]
         pub const fn tser(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0xffff;
             val as u16
         }
-        #[doc = "Number of data transfer extension to be reload into TSIZE just when a previous"]
+        #[doc = "Number of data transfer extension to be reload into TSIZE just when a previous number of data stored at TSIZE is transacted"]
         #[inline(always)]
         pub const fn set_tser(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
@@ -1396,14 +1396,14 @@ pub mod regs {
         pub const fn set_txtf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Underrun at slave transmission mode"]
+        #[doc = "Underrun"]
         #[must_use]
         #[inline(always)]
         pub const fn udr(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "Underrun at slave transmission mode"]
+        #[doc = "Underrun"]
         #[inline(always)]
         pub const fn set_udr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
@@ -2335,9 +2335,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Rxwne {
-        #[doc = "Less than 32-bit data frame received"]
+        #[doc = "Less than four bytes of RxFIFO space is occupied by data"]
         LessThan32 = 0x0,
-        #[doc = "At least 32-bit data frame received"]
+        #[doc = "At least four bytes of RxFIFO space is occupied by data"]
         AtLeast32 = 0x01,
     }
     impl Rxwne {

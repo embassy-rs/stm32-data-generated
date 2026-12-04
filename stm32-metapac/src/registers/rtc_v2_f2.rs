@@ -228,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AlrmrPm"),
+                    enumm: Some("Ampm"),
                 },
                 Field {
                     name: "msk3",
@@ -306,7 +306,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dcs"),
                 },
             ],
         },
@@ -346,7 +346,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fmt"),
                 },
                 Field {
                     name: "dce",
@@ -526,7 +526,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "alrwf",
-                    description: Some("Alarm write enabled"),
+                    description: Some("Alarm x write flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
@@ -534,7 +534,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wutwf",
-                    description: Some("Wakeup timer write enabled"),
+                    description: Some("Wakeup timer write flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -566,7 +566,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "init",
-                    description: Some("Enter Initialization mode"),
+                    description: Some("Initialization mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -674,7 +674,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Insel"),
                 },
                 Field {
                     name: "tsinsel",
@@ -682,15 +682,15 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Insel"),
                 },
                 Field {
                     name: "alarmouttype",
-                    description: Some("AFO_ALARM output type"),
+                    description: Some("RTC_ALARM output type"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("AlarmType"),
                 },
             ],
         },
@@ -881,7 +881,7 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
-                enumm: None,
+                enumm: Some("Key"),
             }],
         },
         FieldSet {
@@ -901,36 +901,36 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
+            name: "AlarmType",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "OpenDrain",
+                    description: Some("RTC_ALARM is an open-drain output"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "PushPull",
+                    description: Some("RTC_ALARM is a push-pull output"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
             name: "AlrmrMsk",
             description: None,
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "NotMatch",
-                    description: Some("Date/day don’t care in Alarm comparison"),
+                    description: Some("This field is don't care in the alarm comparison"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ToMatch",
-                    description: Some("Alarm set if the date/day match"),
+                    description: Some("Alarm is set only if this field matches"),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "AlrmrPm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Am",
-                    description: Some("AM or 24-hour format"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Pm",
-                    description: Some("PM"),
-                    value: 1,
                 },
             ],
         },
@@ -965,6 +965,79 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Pm",
                     description: Some("PM"),
                     value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Dcs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Negative",
+                    description: Some("Negative calibration: calendar update frequency is decreased"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Positive",
+                    description: Some("Positive calibration: calendar update frequency is increased"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Fmt",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "AmPm",
+                    description: Some("AM/PM hour format"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "TwentyFourHour",
+                    description: Some("24 hour/day format"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Insel",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Af1",
+                    description: Some("RTC_AF1 is used"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Af2",
+                    description: Some("RTC_AF2 is used"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Key",
+            description: None,
+            bit_size: 8,
+            variants: &[
+                EnumVariant {
+                    name: "Activate",
+                    description: Some("Activate write protection (any value that is not the keys)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Deactivate1",
+                    description: Some("Key 1"),
+                    value: 202,
+                },
+                EnumVariant {
+                    name: "Deactivate2",
+                    description: Some("Key 2"),
+                    value: 83,
                 },
             ],
         },
@@ -1019,16 +1092,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "FallingEdge",
-                    description: Some(
-                        "If TAMPFLT = 00: RTC_TAMPx input staying high triggers a tamper detection event. If TAMPFLT =\u{338} 00: RTC_TAMPx input falling edge triggers a tamper detection event",
-                    ),
+                    description: Some("RTC_TAMPx input falling edge triggers a tamper detection event"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "RisingEdge",
-                    description: Some(
-                        "If TAMPFLT = 00: RTC_TAMPx input rising edge triggers a tamper detection event. If TAMPFLT =\u{338} 00: RTC_TAMPx input staying low triggers a tamper detection event.",
-                    ),
+                    description: Some("RTC_TAMPx input rising edge triggers a tamper detection event"),
                     value: 0,
                 },
             ],
@@ -1061,11 +1130,23 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 4,
                 },
                 EnumVariant {
+                    name: "ClockSpareAlt",
+                    description: Some("ck_spre (usually 1 Hz) clock is selected (same as ClockSpare)"),
+                    value: 5,
+                },
+                EnumVariant {
                     name: "ClockSpareWithOffset",
                     description: Some(
                         "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value",
                     ),
                     value: 6,
+                },
+                EnumVariant {
+                    name: "ClockSpareWithOffsetAlt",
+                    description: Some(
+                        "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value (same as ClockSpareWithOffset)",
+                    ),
+                    value: 7,
                 },
                 EnumVariant {
                     name: "Div16",

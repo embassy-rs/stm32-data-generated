@@ -63,22 +63,22 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "sr",
-                description: None,
+                description: Some("HSPI status register."),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
             },
             BlockItem {
                 name: "fcr",
-                description: None,
+                description: Some("HSPI flag clear register."),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Fcr"),
                 }),
@@ -96,7 +96,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ar",
-                description: None,
+                description: Some("HSPI address register."),
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
@@ -107,7 +107,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "dr",
-                description: None,
+                description: Some("HSPI data register."),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -309,7 +309,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x210,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Calfcr"),
                 }),
@@ -369,12 +369,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ar",
             extends: None,
-            description: None,
+            description: Some("HSPI address register."),
             bit_size: 32,
             fields: &[Field {
                 name: "address",
                 description: Some(
-                    "Address Address to be sent to the external device. In HyperBus mode, this field must be even as this protocol is 16-bit word oriented. In dual-memory mode, AR[0] is forced to 1. Writes to this field are ignored when BUSY├é┬á=├é┬á1 or when FMODE = 11 (Memory-mapped mode).",
+                    "Address Address to be sent to the external device. In HyperBus mode, this field must be even as this protocol is 16-bit word oriented. In dual-memory mode, AR[0] is forced to 0. Writes to this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode).",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -518,7 +518,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "idtr",
@@ -536,7 +536,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "admode",
@@ -546,7 +546,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "addtr",
@@ -562,22 +562,22 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "abmode",
                     description: Some(
-                        "Alternate-byte mode This field defines the alternate byte phase mode of operation. 100-111: Reserved.",
+                        "Alternate-byte mode This field defines the alternate byte phase mode of operation. 101-111: Reserved.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "abdtr",
                     description: Some(
-                        "Alternate bytes double transfer rate This bit sets the DTR mode for the alternate bytes phase. This field can be written only when BUSY├é┬á=├é┬á0.",
+                        "Alternate bytes double transfer rate This bit sets the DTR mode for the alternate bytes phase. This field can be written only when BUSY = 0.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -590,7 +590,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "dmode",
@@ -600,7 +600,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "ddtr",
@@ -614,16 +614,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "dqse",
                     description: Some("DQS enable This bit enables the data strobe management."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sioo",
-                    description: Some(
-                        "Send instruction only once mode This bit has no effect when IMODE├é┬á=├é┬á00 (see ).",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -669,7 +659,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tcen",
                     description: Some(
-                        "Timeout counter enable This bit is valid only when the Memory-mapped mode (FMODE[1:0]├é┬á=├é┬á11) is selected. This bit enables the timeout counter.",
+                        "Timeout counter enable This bit is valid only when the Memory-mapped mode (FMODE[1:0] = 11) is selected. This bit enables the timeout counter.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -687,19 +677,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "fsel",
-                    description: Some(
-                        "Memory select This bit is the mirror of bit 30. Refer to the description of MSEL[1:0] above. This bit is set when 1 is written in bit 30 or bit 7. When this bit is set, both b30 and b7 are read as 1. This bit is reset when bit 30 and bit7 are set to 0. When this bit is reset, both bit 30 and bit7 are read as 0.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "fthres",
                     description: Some(
-                        "FIFO threshold level This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN├é┬á=├é┬á1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES[5:0] value.",
+                        "FIFO threshold level This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES[5:0] value.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
@@ -766,22 +746,22 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("MatchMode"),
                 },
                 Field {
                     name: "fmode",
                     description: Some(
-                        "Functional mode This field defines the HSPI functional mode of operation. If DMAEN├é┬á=├é┬á1 already, then the DMA controller for the corresponding channel must be disabled before changing the FMODE[1:0] value. If FMODE[1:0] and FTHRES[4:0] are wrongly updated while DMAEN├é┬á=├é┬á1, the DMA request signal automatically goes to inactive state.",
+                        "Functional mode This field defines the HSPI functional mode of operation. If DMAEN = 1 already, then the DMA controller for the corresponding channel must be disabled before changing the FMODE[1:0] value. If FMODE[1:0] and FTHRES[5:0] are wrongly updated while DMAEN = 1, the DMA request signal automatically goes to inactive state.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("FunctionalMode"),
                 },
                 Field {
                     name: "msel",
                     description: Some(
-                        "Flash select These bits select the memory to be addressed in Single, Dual, Quad or Octal mode in single├ó\u{80}\u{91}memory configuration (when DMM = 0). - when in Quad mode: - when in Octal mode or Dual-quad mode: 0x: data exchanged over IO[7:0] 1x: data exchanged over IO[15:8] These bits are ignored when in dual-octal configuration (data on 8 bits and DMM├é┬á=├é┬á1) or 16├ó\u{80}\u{91}bit configuration (data exchanged over IO[15:0]).",
+                        "Flash select. These bits select the memory to be addressed in single-, dual-, quad- or octal-SPI mode in single-memory configuration (when DMM = 0). In quad-SPI mode: 00: IO[3:0], 01: IO[7:4], 10: IO[11:8], 11: IO[15:12]. In octal-SPI mode or dual-quad configuration: 0x: IO[7:0], 1x: IO[15:8]. These bits are ignored in dual-octal configuration (data on 8 bits and DMM = 1) or 16-bit configuration (data exchanged over IO[15:0]). Bit 30 is mirrored in bit 7.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 2,
@@ -799,7 +779,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ckmode",
                     description: Some(
-                        "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when nCS├é┬á=├é┬á1).",
+                        "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when nCS = 1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -815,17 +795,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dlybyp",
-                    description: Some("Delay block bypass."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "csht",
                     description: Some(
-                        "Chip-select high time CSHT├é┬á+├é┬á1 defines the minimum number of CLK cycles where the chip-select (nCS) must remain high between commands issued to the external device. ... 63: nCS stays high for at least 64 cycles between external device commands. Note: When the extended CSHT timeout feature is not supported, CSHT[5:3] are reserved and the number of cycles is limited to eight (refer to implementation).",
+                        "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (nCS) must remain high between commands issued to the external device. ... 63: nCS stays high for at least 64 cycles between external device commands. Note: When the extended CSHT timeout feature is not supported, CSHT[5:3] are reserved and the number of cycles is limited to eight (refer to implementation).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 6,
@@ -835,7 +807,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "devsize",
                     description: Some(
-                        "Device size This field defines the size of the external device using the following formula: Number of bytes in device = 2[DEVSIZE+1]. DEVSIZE+1 is effectively the number of address bits required to address the external device. The device capacity can be up to 4├é┬áGbytes (addressed using 32-bits) in Indirect mode, but the addressable space in Memory-mapped mode is limited to 256├é┬áMbytes. In Regular-command mode, if DMM├é┬á=├é┬á1, DEVSIZE[4:0] indicates the total capacity of the two devices together.",
+                        "Device size This field defines the size of the external device using the following formula: Number of bytes in device = 2[DEVSIZE+1]. DEVSIZE+1 is effectively the number of address bits required to address the external device. The device capacity can be up to 4 Gbytes (addressed using 32-bits) in Indirect mode, but the addressable space in Memory-mapped mode is limited to 256 Mbytes. In Regular-command mode, if DMM = 1, DEVSIZE[4:0] indicates the total capacity of the two devices together.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 5,
@@ -850,7 +822,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("MemType"),
                 },
             ],
         },
@@ -863,7 +835,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "prescaler",
                     description: Some(
-                        "Clock prescaler This field defines the scaler factor for generating the CLK based on the kernel clock (value├é┬á+├é┬á1). 2: FCLK = FKERNEL/3 ... 255: FCLK = FKERNEL/256 For odd clock division factors, the CLK duty cycle is not 50├é┬á%. The clock signal remains low one cycle longer than it stays high. Writing this field automatically starts a new calibration of high-speed interface DLL at the start of next transfer, except in case CALOSR or CALISR have been written in the meantime. BUSY stays high during the whole calibration execution.",
+                        "Clock prescaler This field defines the scaler factor for generating the CLK based on the kernel clock (value + 1). 2: FCLK = FKERNEL/3 ... 255: FCLK = FKERNEL/256 For odd clock division factors, the CLK duty cycle is not 50 %. The clock signal remains low one cycle longer than it stays high. Writing this field automatically starts a new calibration of high-speed interface DLL at the start of next transfer, except in case CALSOR or CALSIR have been written in the meantime. BUSY stays high during the whole calibration execution.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
@@ -878,7 +850,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("WrapSize"),
                 },
             ],
         },
@@ -887,28 +859,16 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("HSPI device configuration register 3."),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "maxtran",
-                    description: Some(
-                        "Maximum transfer This field enables the communication regulation feature. The nCS is released every MAXTRAN+1 clock cycles when the other HSPI request the access to the bus. others: Maximum communication is set to MAXTRAN+1 bytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "csbound",
-                    description: Some(
-                        "CS boundary This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The nCS is released on each boundary of 2CSBOUND bytes. others: CS boundary set to 2CSBOUND bytes.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 5,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "csbound",
+                description: Some(
+                    "CS boundary This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The nCS is released on each boundary of 2CSBOUND bytes. others: CS boundary set to 2CSBOUND bytes.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                bit_size: 5,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Dcr4",
@@ -934,7 +894,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "dl",
                 description: Some(
-                    "[31: 0]: Data length Number of data to be retrieved (value+1) in Indirect and Status-polling modes. A value not greater than three (indicating 4 bytes) must be used for status polling-mode. All 1's in Indirect mode means undefined length, where HSPI continues until the end of the memory, as defined by DEVSIZE. 0x0000_0000: 1 byte is to be transferred. 0x0000_0001: 2 bytes are to be transferred. 0x0000_0002: 3 bytes are to be transferred. 0x0000_0003: 4 bytes are to be transferred. ... 0xFFFF_FFFD: 4,294,967,294 (4G-2) bytes are to be transferred. 0xFFFF_FFFE: 4,294,967,295 (4G-1) bytes are to be transferred. 0xFFFF_FFFF: undefined length; all bytes, until the end of the external device, (as defined by DEVSIZE) are to be transferred. Continue reading indefinitely if DEVSIZE├é┬á=├é┬á0x1F. DL[0] is stuck at 1 in Dual-memory mode (DMM├é┬á=├é┬á1) even when 0 is written to this bit, thus assuring that each access transfers an even number of bytes. This field has no effect when in Memory-mapped mode.",
+                    "[31: 0]: Data length Number of data to be retrieved (value+1) in Indirect and Status-polling modes. A value not greater than three (indicating 4 bytes) must be used for status polling-mode. All 1's in Indirect mode means undefined length, where HSPI continues until the end of the memory, as defined by DEVSIZE. 0x0000_0000: 1 byte is to be transferred. 0x0000_0001: 2 bytes are to be transferred. 0x0000_0002: 3 bytes are to be transferred. 0x0000_0003: 4 bytes are to be transferred. ... 0xFFFF_FFFD: 4,294,967,294 (4G-2) bytes are to be transferred. 0xFFFF_FFFE: 4,294,967,295 (4G-1) bytes are to be transferred. 0xFFFF_FFFF: undefined length; all bytes, until the end of the external device, (as defined by DEVSIZE) are to be transferred. Continue reading indefinitely if DEVSIZE = 0x1F. DL[0] is stuck at 1 in Dual-memory mode (DMM = 1) even when 0 is written to this bit, thus assuring that each access transfers an even number of bytes. This field has no effect when in Memory-mapped mode.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -945,12 +905,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Dr",
             extends: None,
-            description: None,
+            description: Some("HSPI data register."),
             bit_size: 32,
             fields: &[Field {
                 name: "data",
                 description: Some(
-                    "[31: 0]: Data Data to be sent/received to/from the external SPI device In Indirect-write mode, data written to this register is stored on the FIFO before it is sent to the external device during the data phase. If the FIFO is too full, a write operation is stalled until the FIFO has enough space to accept the amount of data being written. In Indirect-read mode, reading this register gives (via the FIFO) the data that was received from the external device. If the FIFO does not have as many bytes as requested by the read operation and if BUSY├é┬á=├é┬á1, the read operation is stalled until enough data is present or until the transfer is complete, whichever happens first. In Automatic-polling mode, this register contains the last data read from the external device (without masking). Word, half-word, and byte accesses to this register are supported. In Indirect-write mode, a byte write adds 1 byte to the FIFO, a half-word write 2 bytes, and a word write 4 bytes. Similarly, in Indirect-read mode, a byte read removes 1 byte from the FIFO, a halfword read 2├é┬ábytes, and a word read 4├é┬ábytes. Accesses in Indirect mode must be aligned to the bottom of this register: A byte read must read DATA[7:0] and a half-word read must read DATA[15:0].",
+                    "[31: 0]: Data Data to be sent/received to/from the external SPI device In Indirect-write mode, data written to this register is stored on the FIFO before it is sent to the external device during the data phase. If the FIFO is too full, a write operation is stalled until the FIFO has enough space to accept the amount of data being written. In Indirect-read mode, reading this register gives (via the FIFO) the data that was received from the external device. If the FIFO does not have as many bytes as requested by the read operation and if BUSY = 1, the read operation is stalled until enough data is present or until the transfer is complete, whichever happens first. In Automatic-polling mode, this register contains the last data read from the external device (without masking). Word, half-word, and byte accesses to this register are supported. In Indirect-write mode, a byte write adds 1 byte to the FIFO, a half-word write 2 bytes, and a word write 4 bytes. Similarly, in Indirect-read mode, a byte read removes 1 byte from the FIFO, a halfword read 2 bytes, and a word read 4 bytes. Accesses in Indirect mode must be aligned to the bottom of this register: A byte read must read DATA[7:0] and a half-word read must read DATA[15:0].",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -961,7 +921,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Fcr",
             extends: None,
-            description: None,
+            description: Some("HSPI flag clear register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1010,7 +970,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("LatencyMode"),
                 },
                 Field {
                     name: "wzl",
@@ -1112,7 +1072,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "mask",
                 description: Some(
-                    "Status mask Mask to be applied to the status bytes received in Polling mode For bit n:.",
+                    "Status mask. Mask to be applied to the status bytes received in automatic status-polling mode. For bit n: 0 = bit n of the data received is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -1123,7 +1083,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sr",
             extends: None,
-            description: None,
+            description: Some("HSPI status register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -1189,7 +1149,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "flevel",
                     description: Some(
-                        "FIFO level This field gives the number of valid bytes that are being held in the FIFO. FLEVEL├é┬á=├é┬á0 when the FIFO is empty, and 64 when it is full. In Automatic-status polling mode, FLEVEL is zero.",
+                        "FIFO level This field gives the number of valid bytes that are being held in the FIFO. FLEVEL = 0 when the FIFO is empty, and 64 when it is full. In Automatic-status polling mode, FLEVEL is zero.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 7,
@@ -1215,22 +1175,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dhqc",
-                    description: Some("Delay hold quarter cycle."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "sshift",
                     description: Some(
-                        "Sample shift By default, the HSPI samples data 1/2 of a CLK cycle after the data is driven by the external device. This bit allows the data to be sampled later in order to consider the external signal delays. The software must ensure that SSHIFT├é┬á=├é┬á0 when the data phase is configured in DTR mode (when DDTR├é┬á=├é┬á1.).",
+                        "Sample shift By default, the HSPI samples data 1/2 of a CLK cycle after the data is driven by the external device. This bit allows the data to be sampled later in order to consider the external signal delays. The software must ensure that SSHIFT = 0 when the data phase is configured in DTR mode (when DDTR = 1.).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SampleShift"),
                 },
             ],
         },
@@ -1264,7 +1216,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "idtr",
@@ -1282,7 +1234,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "admode",
@@ -1292,7 +1244,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "addtr",
@@ -1308,7 +1260,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "abmode",
@@ -1318,7 +1270,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "abdtr",
@@ -1336,7 +1288,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "dmode",
@@ -1344,7 +1296,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "ddtr",
@@ -1408,7 +1360,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "idtr",
@@ -1426,7 +1378,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "admode",
@@ -1436,7 +1388,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "addtr",
@@ -1452,7 +1404,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "abmode",
@@ -1462,7 +1414,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "abdtr",
@@ -1480,17 +1432,17 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SizeInBits"),
                 },
                 Field {
                     name: "dmode",
                     description: Some(
-                        "Data mode This field defines the data phase mode of operation. 101; Data on 16 lines 110-111: Reserved.",
+                        "Data mode This field defines the data phase mode of operation. 110-111: Reserved.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("PhaseMode"),
                 },
                 Field {
                     name: "ddtr",
@@ -1541,24 +1493,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dhqc",
-                    description: Some(
-                        "Delay hold quarter cycle Add a quarter cycle delay on the outputs in DTR communication to match hold requirement.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "sshift",
                     description: Some(
-                        "Sample shift By default, the HSPI samples data 1/2 of a CLK cycle after the data is driven by the external device. This bit allows the data to be sampled later in order to consider the external signal delays. The firmware must assure that SSHIFT=0 when the data phase is configured in DTR mode (when DDTR├é┬á=├é┬á1).",
+                        "Sample shift By default, the HSPI samples data 1/2 of a CLK cycle after the data is driven by the external device. This bit allows the data to be sampled later in order to consider the external signal delays. The firmware must assure that SSHIFT=0 when the data phase is configured in DTR mode (when DDTR = 1).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("SampleShift"),
                 },
             ],
         },
@@ -1579,5 +1521,242 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "FunctionalMode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "AutoStatusPolling",
+                    description: Some("Automatic status-polling mode"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "IndirectRead",
+                    description: Some("Indirect-read mode"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "IndirectWrite",
+                    description: Some("Indirect-write mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "MemoryMapped",
+                    description: Some("Memory-mapped mode"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "LatencyMode",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Fixed",
+                    description: Some("Fixed latency"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Variable",
+                    description: Some("Variable initial latency"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "MatchMode",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "MatchAnd",
+                    description: Some(
+                        "AND-match mode, SMF is set if all the unmasked bits received from the device match the corresponding bits in the match register.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "MatchOr",
+                    description: Some(
+                        "OR-match mode, SMF is set if any of the unmasked bits received from the device matches its corresponding bit in the match register.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "MemType",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "ApMemory",
+                    description: Some(
+                        "APmemory mode. If DMODE = 101, there is a special hardware operation on the address word from bit 10 and above to fit the provider requirement.",
+                    ),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "HyperBusMemory",
+                    description: Some(
+                        "HyperBus memory mode, the protocol follows the HyperBus specification. 8-data-bit DTR mode must be selected.",
+                    ),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "HyperBusRegister",
+                    description: Some(
+                        "HyperBus register mode, addressing register space. The memory-mapped accesses in. this mode must be non-cacheable, or Indirect read/write modes must be used.",
+                    ),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Macronix",
+                    description: Some(
+                        "Macronix mode, D1/D0 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes.",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "MacronixRam",
+                    description: Some(
+                        "Macronix RAM mode, D1/D0 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes with dedicated address mapping.",
+                    ),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Micron",
+                    description: Some(
+                        "Micron mode, D0/D1 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Standard",
+                    description: Some(
+                        "Standard mode, D0/D1 ordering with DQS and CLK having the same polarity during read operation.",
+                    ),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "PhaseMode",
+            description: Some("Phase mode (number of lines used for a phase)"),
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "EightLines",
+                    description: Some("Eight lines"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "FourLines",
+                    description: Some("Four lines"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No phase (instruction/address/alternate bytes/data phase skipped)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "OneLine",
+                    description: Some("Single line"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "SixteenLines",
+                    description: Some(
+                        "Sixteen lines (data phase only; reserved for instruction, address and alternate-byte phases)",
+                    ),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "TwoLines",
+                    description: Some("Two lines"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "SampleShift",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "HalfCycle",
+                    description: Some("1/2 cycle shift"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "None",
+                    description: Some("No shift"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "SizeInBits",
+            description: Some("Size of the instruction/address/alternate-byte phase"),
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "_16bit",
+                    description: Some("16-bit"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "_24bit",
+                    description: Some("24-bit"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "_32bit",
+                    description: Some("32-bit"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "_8bit",
+                    description: Some("8-bit"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "WrapSize",
+            description: Some("Wrap size"),
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Bytes128",
+                    description: Some("External memory supports wrap size of 128 bytes"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Bytes16",
+                    description: Some("External memory supports wrap size of 16 bytes"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Bytes32",
+                    description: Some("External memory supports wrap size of 32 bytes"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Bytes64",
+                    description: Some("External memory supports wrap size of 64 bytes"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "NotSupported",
+                    description: Some("Wrapped reads are not supported by the memory"),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

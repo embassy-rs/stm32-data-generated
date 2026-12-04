@@ -9,7 +9,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "lbar",
-                    description: Some("LPDMA channel 15 linked-list base address register"),
+                    description: Some("LPDMA channel x linked-list base address register"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -20,29 +20,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "fcr",
-                    description: Some("LPDMA channel 15 flag clear register"),
+                    description: Some("LPDMA channel x flag clear register"),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("ChFcr"),
                     }),
                 },
                 BlockItem {
                     name: "sr",
-                    description: Some("LPDMA channel 15 status register"),
+                    description: Some("LPDMA channel x status register"),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("ChSr"),
                     }),
                 },
                 BlockItem {
                     name: "cr",
-                    description: Some("LPDMA channel 15 control register"),
+                    description: Some("LPDMA channel x control register"),
                     array: None,
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
@@ -53,7 +53,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "tr1",
-                    description: Some("LPDMA channel 15 transfer register 1"),
+                    description: Some("LPDMA channel x transfer register 1"),
                     array: None,
                     byte_offset: 0x40,
                     inner: BlockItemInner::Register(Register {
@@ -64,7 +64,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "tr2",
-                    description: Some("LPDMA channel 15 transfer register 2"),
+                    description: Some("LPDMA channel x transfer register 2"),
                     array: None,
                     byte_offset: 0x44,
                     inner: BlockItemInner::Register(Register {
@@ -75,7 +75,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "br1",
-                    description: Some("LPDMA channel 15 alternate block register 1"),
+                    description: Some("LPDMA channel x block register 1"),
                     array: None,
                     byte_offset: 0x48,
                     inner: BlockItemInner::Register(Register {
@@ -86,7 +86,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "sar",
-                    description: Some("LPDMA channel 15 source address register"),
+                    description: Some("LPDMA channel x source address register"),
                     array: None,
                     byte_offset: 0x4c,
                     inner: BlockItemInner::Register(Register {
@@ -97,7 +97,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "dar",
-                    description: Some("LPDMA channel 15 destination address register"),
+                    description: Some("LPDMA channel x destination address register"),
                     array: None,
                     byte_offset: 0x50,
                     inner: BlockItemInner::Register(Register {
@@ -107,30 +107,8 @@ pub(crate) static REGISTERS: IR = IR {
                     }),
                 },
                 BlockItem {
-                    name: "tr3",
-                    description: Some("LPDMA channel 15 transfer register 3"),
-                    array: None,
-                    byte_offset: 0x54,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("ChTr3"),
-                    }),
-                },
-                BlockItem {
-                    name: "br2",
-                    description: Some("LPDMA channel 15 block register 2"),
-                    array: None,
-                    byte_offset: 0x58,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("ChBr2"),
-                    }),
-                },
-                BlockItem {
                     name: "llr",
-                    description: Some("LPDMA channel 15 alternate linked-list address register"),
+                    description: Some("LPDMA channel x linked-list address register"),
                     array: None,
                     byte_offset: 0x7c,
                     inner: BlockItemInner::Register(Register {
@@ -148,7 +126,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "seccfgr",
-                    description: Some("LPDMA secure configuration register"),
+                    description: Some("LPDMA secure configuration register (not on STM32C5)"),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -181,30 +159,32 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "misr",
-                    description: Some("LPDMA non-secure masked interrupt status register"),
+                    description: Some(
+                        "LPDMA nonsecure masked interrupt status register (masked interrupt status register on STM32C5)",
+                    ),
                     array: None,
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Misr"),
                     }),
                 },
                 BlockItem {
                     name: "smisr",
-                    description: Some("LPDMA secure masked interrupt status register"),
+                    description: Some("LPDMA secure masked interrupt status register (not on STM32C5)"),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Misr"),
                     }),
                 },
                 BlockItem {
                     name: "ch",
-                    description: None,
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 128 })),
+                    description: Some("LPDMA channels (4 on STM32U5, up to 8 on STM32WBA2 and STM32C5)"),
+                    array: Some(Array::Regular(RegularArray { len: 8, stride: 128 })),
                     byte_offset: 0x50,
                     inner: BlockItemInner::Block(BlockItemBlock { block: "Channel" }),
                 },
@@ -215,99 +195,23 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChBr1",
             extends: None,
-            description: Some("LPDMA channel 15 alternate block register 1"),
+            description: Some("LPDMA channel x block register 1"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "bndt",
-                    description: Some(
-                        "block number of data bytes to transfer from the source. Block size transferred from the source. When the channel is enabled, this field becomes read-only and is decremented, indicating the remaining number of data items in the current source block to be transferred. BNDT[15:0] is programmed in number of bytes, maximum source block size is 64 Kbytes -1. Once the last data transfer is completed (BNDT[15:0] = 0): - if CH[x].LLR.UB1 = 1, this field is updated by the LLI in the memory. - if CH[x].LLR.UB1 = 0 and if there is at least one not null Uxx update bit, this field is internally restored to the programmed value. - if all CH[x].LLR.Uxx = 0 and if CH[x].LLR.LA[15:0] ≠ 0, this field is internally restored to the programmed value (infinite/continuous last LLI). - if CH[x].LLR = 0, this field is kept as zero following the last LLI data transfer. Note: A non-null source block size must be a multiple of the source data width (BNDT[2:0] versus CH[x].TR1.SDW_LOG2[1:0]). Else a user setting error is reported and no transfer is issued. When configured in packing mode (CH[x].TR1.PAM[1]=1 and destination data width different from source data width), a non-null source block size must be a multiple of the destination data width (BNDT[2:0] versus CH[x].TR1.DDW[1:0]). Else a user setting error is reported and no transfer is issued.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "brc",
-                    description: Some(
-                        "Block repeat counter. This field contains the number of repetitions of the current block (0 to 2047). When the channel is enabled, this field becomes read-only. After decrements, this field indicates the remaining number of blocks, excluding the current one. This counter is hardware decremented for each completed block transfer. Once the last block transfer is completed (BRC[10:0] = BNDT[15:0] = 0): If CH[x].LLR.UB1 = 1, all CH[x].BR1 fields are updated by the next LLI in the memory. If CH[x].LLR.UB1 = 0 and if there is at least one not null Uxx update bit, this field is internally restored to the programmed value. if all CH[x].LLR.Uxx = 0 and if CH[x].LLR.LA[15:0] ≠ 0, this field is internally restored to the programmed value (infinite/continuous last LLI). if CH[x].LLR = 0, this field is kept as zero following the last LLI and data transfer.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 11,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sdec",
-                    description: Some("source address decrement"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Dec"),
-                },
-                Field {
-                    name: "ddec",
-                    description: Some("destination address decrement"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Dec"),
-                },
-                Field {
-                    name: "brsdec",
-                    description: Some(
-                        "Block repeat source address decrement. Note: On top of this increment/decrement (depending on BRSDEC), CH[x].SAR is in the same time also updated by the increment/decrement (depending on SDEC) of the CH[x].TR3.SAO value, as it is done after any programmed burst transfer.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Dec"),
-                },
-                Field {
-                    name: "brddec",
-                    description: Some(
-                        "Block repeat destination address decrement. Note: On top of this increment/decrement (depending on BRDDEC), CH[x].DAR is in the same time also updated by the increment/decrement (depending on DDEC) of the CH[x].TR3.DAO value, as it is usually done at the end of each programmed burst transfer.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Dec"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "ChBr2",
-            extends: None,
-            description: Some("LPDMA channel 12 block register 2"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "brsao",
-                    description: Some(
-                        "Block repeated source address offset. For a channel with 2D addressing capability, this field is used to update (by addition or subtraction depending on CH[x].BR1.BRSDEC) the current source address (CH[x].SAR) at the end of a block transfer. Note: A block repeated source address offset must be aligned with the programmed data width of a source burst (BRSAO[2:0] versus CH[x].TR1.SDW_LOG2[1:0]). Else a user setting error is reported and no transfer is issued.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "brdao",
-                    description: Some(
-                        "Block repeated destination address offset. For a channel with 2D addressing capability, this field is used to update (by addition or subtraction depending on CH[x].BR1.BRDDEC) the current destination address (CH[x].DAR) at the end of a block transfer. Note: A block repeated destination address offset must be aligned with the programmed data width of a destination burst (BRDAO[2:0] versus CH[x].TR1.DDW[1:0]). Else a user setting error is reported and no transfer is issued.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "bndt",
+                description: Some(
+                    "block number of data bytes to transfer from the source. Block size transferred from the source. When the channel is enabled, this field becomes read-only and is decremented, indicating the remaining number of data items in the current source block to be transferred. BNDT[15:0] is programmed in number of bytes, maximum source block size is 64 Kbytes -1. Once the last data transfer is completed (BNDT[15:0] = 0): - if CH[x].LLR.UB1 = 1, this field is updated by the LLI in the memory. - if CH[x].LLR.UB1 = 0 and if there is at least one not null Uxx update bit, this field is internally restored to the programmed value. - if all CH[x].LLR.Uxx = 0 and if CH[x].LLR.LA[15:0] ≠ 0, this field is internally restored to the programmed value (infinite/continuous last LLI). - if CH[x].LLR = 0, this field is kept as zero following the last LLI data transfer. Note: A non-null source block size must be a multiple of the source data width (BNDT[2:0] versus CH[x].TR1.SDW_LOG2[1:0]). Else a user setting error is reported and no transfer is issued.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 16,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "ChCr",
             extends: None,
-            description: Some("LPDMA channel 11 control register"),
+            description: Some("LPDMA channel x control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -323,7 +227,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "reset",
                     description: Some(
-                        "reset. This bit is write only. Writing 0 has no impact. Writing 1 implies the reset of the following: the FIFO, the channel internal state, SUSP and EN bits (whatever is written receptively in bit 2 and bit 0). The reset is effective when the channel is in steady state, meaning one of the following: - active channel in suspended state (CH[x].SR.SUSPF = 1 and CH[x].SR.IDLEF = CH[x].CR.EN = 1). - channel in disabled state (CH[x].SR.IDLEF = 1 and CH[x].CR.EN = 0). After writing a RESET, to continue using this channel, the user must explicitly reconfigure the channel including the hardware-modified configuration registers (CH[x].BR1, CH[x].SAR and CH[x].DAR) before enabling again the channel (see the programming sequence in ).",
+                        "reset. This bit is write only. Writing 0 has no impact. Writing 1 implies the reset of the following: the channel internal state, SUSP and EN bits (whatever is written receptively in bit 2 and bit 0). The reset is effective when the channel is in steady state, meaning one of the following: - active channel in suspended state (CH[x].SR.SUSPF = 1 and CH[x].SR.IDLEF = CH[x].CR.EN = 1). - channel in disabled state (CH[x].SR.IDLEF = 1 and CH[x].CR.EN = 0). After writing a RESET, to continue using this channel, the user must explicitly reconfigure the channel including the hardware-modified configuration registers (CH[x].BR1, CH[x].SAR and CH[x].DAR) before enabling again the channel.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -333,7 +237,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "susp",
                     description: Some(
-                        "suspend. Writing 1 into the field RESET (bit 1) causes the hardware to de-assert this bit, whatever is written into this bit 2. Else: Software must write 1 in order to suspend an active channel i.e. a channel with an on-going LPDMA transfer over its master ports. The software must write 0 in order to resume a suspended channel, following the programming sequence detailed in .",
+                        "suspend. Writing 1 into the field RESET (bit 1) causes the hardware to de-assert this bit, whatever is written into this bit 2. Else: Software must write 1 in order to suspend an active channel i.e. a channel with an on-going LPDMA transfer over its master ports. The software must write 0 in order to resume a suspended channel.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -399,7 +303,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lsm",
                     description: Some(
-                        "Link step mode. First the (possible 1D/repeated) block transfer is executed as defined by the current internal register file until CH[x].BR1.BNDT[15:0] = 0 and CH[x].BR1.BRC[10:0] = 0 if present. Secondly the next linked-list data structure is conditionally uploaded from memory as defined by CH[x].LLR. Then channel execution is completed. Note: This bit must be written when EN=0. This bit is read-only when EN=1.",
+                        "Link step mode. First the block transfer is executed as defined by the current internal register file until CH[x].BR1.BNDT[15:0] = 0. Secondly the next linked-list data structure is conditionally uploaded from memory as defined by CH[x].LLR. Then channel execution is completed. Note: This bit must be written when EN=0. This bit is read-only when EN=1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -421,7 +325,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChFcr",
             extends: None,
-            description: Some("LPDMA channel 7 flag clear register"),
+            description: Some("LPDMA channel x flag clear register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -485,7 +389,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChLbar",
             extends: None,
-            description: Some("LPDMA channel 14 linked-list base address register"),
+            description: Some("LPDMA channel x linked-list base address register"),
             bit_size: 32,
             fields: &[Field {
                 name: "lba",
@@ -499,13 +403,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChLlr",
             extends: None,
-            description: Some("LPDMA channel 15 alternate linked-list address register"),
+            description: Some("LPDMA channel x linked-list address register"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "la",
                     description: Some(
-                        "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA[15:20] = 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list LPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list LPDMA internal register file (CH[x].CTR1, CH[x].TR2, CH[x].BR1, CH[x].SAR, CH[x].DAR and CH[x].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored.",
+                        "pointer (16-bit low-significant address) to the next linked-list data structure. If UT1 = UT2 = UB1 = USA = UDA = ULL = 0 and if LA[15:2] = 0, the current LLI is the last one. The channel transfer is completed without any update of the linked-list LPDMA register file. Else, this field is the pointer to the memory address offset from which the next linked-list data structure is automatically fetched from, once the data transfer is completed, in order to conditionally update the linked-list LPDMA internal register file (CH[x].TR1, CH[x].TR2, CH[x].BR1, CH[x].SAR, CH[x].DAR and CH[x].LLR). Note: The user must program the pointer to be 32-bit aligned. The two low-significant bits are write ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 14,
@@ -518,26 +422,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "Update CH[x].LLR register from memory. This bit is used to control the update of CH[x].LLR from the memory during the link transfer.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ub2",
-                    description: Some(
-                        "Update CH[x].BR2 from memory. This bit controls the update of CH[x].BR2 from the memory during the link transfer.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ut3",
-                    description: Some(
-                        "Update CH[x].TR3 from memory. This bit controls the update of CH[x].TR3 from the memory during the link transfer.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -597,7 +481,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChSr",
             extends: None,
-            description: Some("LPDMA channel 15 status register"),
+            description: Some("LPDMA channel x status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -613,7 +497,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tcf",
                     description: Some(
-                        "transfer complete flag. A transfer complete event is either a block transfer complete, a 2D/repeated block transfer complete, a LLI transfer complete including the upload of the next LLI if any, or the full linked-list completion, depending on the transfer complete event mode (CH[x].TR2.TCEM[1:0]).",
+                        "transfer complete flag. A transfer complete event is either a block transfer complete, a LLI transfer complete including the upload of the next LLI if any, or the full linked-list completion, depending on the transfer complete event mode (CH[x].TR2.TCEM[1:0]).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -623,7 +507,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "htf",
                     description: Some(
-                        "half transfer flag. An half transfer event is either an half block transfer or an half 2D/repeated block transfer, depending on the transfer complete event mode (CH[x].TR2.TCEM[1:0]). An half block transfer occurs when half of the bytes of the source block size (rounded up integer of CH[x].BR1.BNDT[15:0]/2) has been transferred to the destination. An half 2D/repeated block transfer occurs when half of the repeated blocks (rounded up integer of (CH[x].BR1.BRC[10:0]+1)/2)) has been transferred to the destination.",
+                        "half transfer flag. A half-transfer event is a half-block transfer that occurs when half of the bytes of the source block size (rounded-up integer of CH[x].BR1.BNDT[15:0]/2) has been transferred to the destination.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
@@ -675,13 +559,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChTr1",
             extends: None,
-            description: Some("LPDMA channel 8 transfer register 1"),
+            description: Some("LPDMA channel x transfer register 1"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "sdw",
                     description: Some(
-                        "binary logarithm of the source data width of a burst in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued. A source block size must be a multiple of the source data width (CH[x].BR1.BNDT[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and no transfer is issued. A source single transfer must have an aligned address with its data width (start address CH[x].SAR[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and none transfer is issued.",
+                        "binary logarithm of the source data width of a single in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and no transfer is issued. A source block size must be a multiple of the source data width (CH[x].BR1.BNDT[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and no transfer is issued. A source single transfer must have an aligned address with its data width (start address CH[x].SAR[2:0] versus SDW_LOG2[1:0]). Otherwise, a user setting error is reported and none transfer is issued.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
@@ -691,7 +575,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sinc",
                     description: Some(
-                        "source incrementing burst. The source address, pointed by CH[x].SAR, is kept constant after a burst beat/single transfer or is incremented by the offset value corresponding to a contiguous data after a burst beat/single transfer.",
+                        "source incrementing single. The source address, pointed by CH[x].SAR, is kept constant after a single transfer or is incremented by the offset value corresponding to a contiguous data after a single transfer.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -701,17 +585,17 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "pam",
                     description: Some(
-                        "padding/alignment mode. If DDW[1:0] = SDW_LOG2[1:0]: if the data width of a burst destination transfer is equal to the data width of a burst source transfer, these bits are ignored. Else: - Case 1: If destination data width > source data width. 1x: successive source data are FIFO queued and packed at the destination data width, in a left (LSB) to right (MSB) order (named little endian), before a destination transfer. - Case 2: If destination data width < source data width. 1x: source data is FIFO queued and unpacked at the destination data width, to be transferred in a left (LSB) to right (MSB) order (named little endian) to the destination. Note:",
+                        "padding/alignment mode. If DDW_LOG2[1:0] = SDW_LOG2[1:0], this bit is ignored. Else, it selects padding (zero- or sign-extension) when the destination data width is higher than the source data width, or truncation (left or right) when it is lower.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
-                    bit_size: 2,
+                    bit_size: 1,
                     array: None,
                     enumm: Some("Pam"),
                 },
                 Field {
                     name: "ssec",
                     description: Some(
-                        "security attribute of the LPDMA transfer from the source. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the LPDMA transfer from the source is non-secure.",
+                        "security attribute of the LPDMA transfer from the source (not on STM32C5). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx =1 . A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this SSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the LPDMA transfer from the source is non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -721,7 +605,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ddw",
                     description: Some(
-                        "binary logarithm of the destination data width of a burst, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued. A destination burst transfer must have an aligned address with its data width (start address CH[x].DAR[2:0] and address offset CH[x].TR3.DAO[2:0], versus DDW[1:0]). Otherwise a user setting error is reported and no transfer is issued.",
+                        "binary logarithm of the destination data width of a single, in bytes. Note: Setting a 8-byte data width causes a user setting error to be reported and none transfer is issued. A destination single transfer must have an aligned address with its data width (start address CH[x].DAR[2:0] versus DDW_LOG2[1:0]). Otherwise a user setting error is reported and no transfer is issued.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
@@ -731,7 +615,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dinc",
                     description: Some(
-                        "destination incrementing burst. The destination address, pointed by CH[x].DAR, is kept constant after a burst beat/single transfer, or is incremented by the offset value corresponding to a contiguous data after a burst beat/single transfer.",
+                        "destination incrementing single. The destination address, pointed by CH[x].DAR, is kept constant after a single transfer, or is incremented by the offset value corresponding to a contiguous data after a single transfer.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -741,7 +625,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dsec",
                     description: Some(
-                        "security attribute of the LPDMA transfer to the destination. If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the LPDMA transfer to the destination is non-secure.",
+                        "security attribute of the LPDMA transfer to the destination (not on STM32C5). If SECCFGR.SECx = 1 and the access is secure: This is a secure register bit. This bit can only be read by a secure software. This bit must be written by a secure software when SECCFGR.SECx = 1. A secure write is ignored when SECCFGR.SECx = 0. When SECCFGR.SECx is de-asserted, this DSEC bit is also de-asserted by hardware (on a secure reconfiguration of the channel as non-secure), and the LPDMA transfer to the destination is non-secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
@@ -753,13 +637,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "ChTr2",
             extends: None,
-            description: Some("LPDMA channel 10 transfer register 2"),
+            description: Some("LPDMA channel x transfer register 2"),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "reqsel",
                     description: Some(
-                        "LPDMA hardware request selection. These bits are ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else, the selected hardware request is internally taken into account as per . The user must not assign a same input hardware request (same REQSEL[6:0] value) to different active LPDMA channels (CH[x].CR.EN = 1 and CH[x].TR2.SWREQ = 0 for these channels). LPDMA is not intended to hardware support the case of simultaneous enabled channels incorrectly configured with a same hardware peripheral request signal, and there is no user setting error reporting.",
+                        "LPDMA hardware request selection (REQSEL[4:0] on STM32U5, REQSEL[5:0] on STM32WBA2, REQSEL[6:0] on STM32C5). These bits are ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). The user must not assign a same input hardware request (same REQSEL value) to different active LPDMA channels (CH[x].CR.EN = 1 and CH[x].TR2.SWREQ = 0 for these channels). LPDMA is not intended to hardware support the case of simultaneous enabled channels incorrectly configured with a same hardware peripheral request signal, and there is no user setting error reporting.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 7,
@@ -777,19 +661,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Swreq"),
                 },
                 Field {
-                    name: "dreq",
-                    description: Some(
-                        "destination hardware request. This bit is ignored if channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer). Else: Note:",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Dreq"),
-                },
-                Field {
                     name: "breq",
                     description: Some(
-                        "Block hardware request. If the channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored. Else:",
+                        "Block hardware request. If the channel x is activated (CH[x].CR.EN asserted) with SWREQ = 1 (software request for a memory-to-memory transfer), this bit is ignored.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -797,9 +671,19 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Breq"),
                 },
                 Field {
+                    name: "pfreq",
+                    description: Some(
+                        "Hardware request in peripheral flow control mode. 0 = the block transfer completion is controlled by LPDMA (CH[x].BR1.BNDT), 1 = the block transfer can be early completed by the peripheral itself. Ignored if SWREQ = 1. Only on STM32C5, and only on the channels implemented with peripheral early termination (otherwise reserved).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "trigm",
                     description: Some(
-                        "trigger mode. These bits define the transfer granularity for its conditioning by the trigger. If the channel x is enabled (CH[x].CR.EN asserted) with TRIGPOL[1:0] = 00 or 11, these TRIGM[1:0] bits are ignored. Else, a LPDMA transfer is conditioned by at least one trigger hit: first burst read of a 2D/repeated block transfer is conditioned by one hit trigger. – If the peripheral is programmed as a source (DREQ = 0) of the LLI data transfer, each programmed burst read is conditioned. – If the peripheral is programmed as a destination (DREQ = 1) of the LLI data transfer, each programmed burst write is conditioned. The first memory burst read of a (possibly 2D/repeated) block, also named as the first ready FIFO-based source burst, is gated by the occurrence of both the hardware request and the first trigger hit. The LPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL[1:0] = 01 or respectively TRIGPOL[1:0] = 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL[5:0] is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH[x].TR2 with a new value for any of TRIGSEL[5:0] or TRIGPOL[1:0], resets the monitoring, trashing the memorized hit of the formerly defined LLIn trigger. After a first new trigger hitn+1 is memorized, if another second trigger hitn+2 is detected and if the hitn triggered transfer is still not completed, hitn+2 is lost and not memorized.memorized. A trigger overrun flag is reported (CH[x].SR.TOF =1 ), and an interrupt is generated if enabled (CH[x].CR.TOIE = 1). The channel is not automatically disabled by hardware due to a trigger overrun. Note: When the source block size is not a multiple of the source burst size and is a multiple of the source data width, then the last programmed source burst is not completed and is internally shorten to match the block size. In this case, if TRIGM[1:0] = 11 and (SWREQ =1  or (SWREQ = 0 and DREQ =0 )), the shortened burst transfer (by singles or/and by bursts of lower length) is conditioned once by the trigger. When the programmed destination burst is internally shortened by singles or/and by bursts of lower length (versus FIFO size, versus block size, 1-Kbyte boundary address crossing): if the trigger is conditioning the programmed destination burst (if TRIGM[1:0] = 11 and SWREQ = 0 and DREQ = 1), this shortened destination burst transfer is conditioned once by the trigger.",
+                        "trigger mode. These bits define the transfer granularity for its conditioning by the trigger. If the channel x is enabled (CH[x].CR.EN asserted) with TRIGPOL[1:0] = 00 or 11, these TRIGM[1:0] bits are ignored. Else, a LPDMA transfer is conditioned by at least one trigger hit. The LPDMA monitoring of a trigger for channel x is started when the channel is enabled/loaded with a new active trigger configuration: rising or falling edge on a selected trigger (TRIGPOL[1:0] = 01 or respectively TRIGPOL[1:0] = 10). The monitoring of this trigger is kept active during the triggered and uncompleted (data or link) transfer; and if a new trigger is detected then, this hit is internally memorized to grant the next transfer, as long as the defined rising or falling edge is not modified, and the TRIGSEL is not modified, and the channel is enabled. Transferring a next LLIn+1 that updates the CH[x].TR2 with a new value for any of TRIGSEL or TRIGPOL[1:0], resets the monitoring, trashing the memorized hit of the formerly defined LLIn trigger. After a first new trigger hitn+1 is memorized, if another second trigger hitn+2 is detected and if the hitn triggered transfer is still not completed, hitn+2 is lost and not memorized. A trigger overrun flag is reported (CH[x].SR.TOF =1 ), and an interrupt is generated if enabled (CH[x].CR.TOIE = 1). The channel is not automatically disabled by hardware due to a trigger overrun.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
@@ -809,7 +693,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "trigsel",
                     description: Some(
-                        "trigger event input selection. These bits select the trigger event input of the LPDMA transfer (as per ), with an active trigger event if TRIGPOL[1:0] ≠ 00.",
+                        "trigger event input selection (TRIGSEL[4:0] on STM32U5 and STM32WBA2, TRIGSEL[5:0] on STM32C5). These bits select the trigger event input of the LPDMA transfer, with an active trigger event if TRIGPOL[1:0] ≠ 00.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 6,
@@ -819,7 +703,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "trigpol",
                     description: Some(
-                        "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL[5:0].",
+                        "trigger event polarity. These bits define the polarity of the selected trigger event input defined by TRIGSEL.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
@@ -829,7 +713,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tcem",
                     description: Some(
-                        "transfer complete event mode. These bits define the transfer granularity for the transfer complete and half transfer complete events generation. Note: If the initial LLI0 data transfer is null/void (directly programmed by the internal register file with CH[x].BR1.BNDT[15:0] = 0), then neither the complete transfer event nor the half transfer event is generated. Note: If the initial LLI0 data transfer is null/void (directly programmed by the internal register file with CH[x].BR1.BNDT[15:0] = 0), then neither the complete transfer event nor the half transfer event is generated. Note: If the initial LLI0 data transfer is null/void (i.e. directly programmed by the internal register file with CH[x].BR1.BNDT[15:0] =0 ), then the half transfer event is not generated, and the transfer complete event is generated when is completed the loading of the LLI1.",
+                        "transfer complete event mode. These bits define the transfer granularity for the transfer complete and half transfer complete events generation. Note: If the initial LLI0 data transfer is null/void (directly programmed by the internal register file with CH[x].BR1.BNDT[15:0] = 0), then neither the complete transfer event nor the half transfer event is generated in block mode; in LLI mode the half transfer event is not generated, and the transfer complete event is generated when is completed the loading of the LLI1.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 2,
@@ -839,44 +723,16 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "ChTr3",
-            extends: None,
-            description: Some("LPDMA channel 14 transfer register 3"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "sao",
-                    description: Some(
-                        "source address offset increment. The source address, pointed by CH[x].SAR, is incremented or decremented (depending on CH[x].BR1.SDEC) by this offset SAO[12:0] for each programmed source burst. This offset is not including and is added to the programmed burst size when the completed burst is addressed in incremented mode (CH[x].TR1.SINC = 1). Note: A source address offset must be aligned with the programmed data width of a source burst (SAO[2:0] versus CH[x].TR1.SDW_LOG2[1:0]). Else a user setting error is reported and none transfer is issued. When the source block size is not a multiple of the destination burst size and is a multiple of the source data width, then the last programmed source burst is not completed and is internally shorten to match the block size. In this case, the additional CH[x].TR3.SAO[12:0] is not applied.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 13,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "dao",
-                    description: Some(
-                        "destination address offset increment. The destination address, pointed by CH[x].DAR, is incremented or decremented (depending on CH[x].BR1.DDEC) by this offset DAO[12:0] for each programmed destination burst. This offset is not including and is added to the programmed burst size when the completed burst is addressed in incremented mode (CH[x].TR1.DINC = 1). Note: A destination address offset must be aligned with the programmed data width of a destination burst (DAO[2:0] versus CH[x].TR1.DDW[1:0]). Else, a user setting error is reported and no transfer is issued.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 13,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Misr",
             extends: None,
-            description: Some("LPDMA secure masked interrupt status register"),
+            description: Some("LPDMA (secure / nonsecure) masked interrupt status register"),
             bit_size: 32,
             fields: &[Field {
                 name: "mis",
-                description: Some("MIS0"),
+                description: Some("masked interrupt status of channel x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -887,10 +743,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "priv_",
-                description: Some("PRIV0"),
+                description: Some("privileged state of channel x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -901,10 +757,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "lock",
-                description: Some("LOCK0"),
+                description: Some("lock the configuration of SECx and PRIVx (channel x), until a global reset"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -915,10 +771,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "sec",
-                description: Some("SEC0"),
+                description: Some("secure state of channel x"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 16, stride: 1 })),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -932,52 +788,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Block",
                     description: Some(
-                        "the selected hardware request is driven by a peripheral with a hardware request/acknowledge protocol at a block level (see ).",
+                        "the selected hardware request is driven by a peripheral with a hardware request/acknowledge protocol at a block level.",
                     ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Burst",
                     description: Some(
-                        "the selected hardware request is driven by a peripheral with a hardware request/acknowledge protocol at a burst level.",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Dec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Add",
-                    description: Some("The address is incremented by the programmed offset."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Subtract",
-                    description: Some("The address is decremented by the programmed offset."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Dreq",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "DestinationPeripheral",
-                    description: Some(
-                        "selected hardware request driven by a destination peripheral (request signal taken into account by the LPDMA transfer scheduler over the destination/write port)",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "SourcePeripheral",
-                    description: Some(
-                        "selected hardware request driven by a source peripheral (request signal taken into account by the LPDMA transfer scheduler over the source/read port)",
+                        "the selected hardware request is driven by a peripheral with a hardware request/acknowledge protocol at a single level (LPDMA has no bursts; named Burst for consistency with GPDMA).",
                     ),
                     value: 0,
                 },
@@ -1018,7 +836,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "RunToCompletion",
                     description: Some(
-                        "channel executed for the full linked-list and completed at the end of the last LLI (CH[x].LLR = 0). The 16 low-significant bits of the link address are null (LA[15:0] = 0) and all the update bits are null (UT1 =UB1 = UT2 = USA = UDA = ULL = 0 and UT3 = UB2 = 0 if present). Then CH[x].BR1.BNDT[15:0] = 0 and CH[x].BR1.BRC[10:0] = 0 if present.",
+                        "channel executed for the full linked-list and completed at the end of the last LLI (CH[x].LLR = 0). The 16 low-significant bits of the link address are null (LA[15:0] = 0) and all the update bits are null (UT1 = UB1 = UT2 = USA = UDA = ULL = 0). Then CH[x].BR1.BNDT[15:0] = 0.",
                     ),
                     value: 0,
                 },
@@ -1027,15 +845,8 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Pam",
             description: None,
-            bit_size: 2,
+            bit_size: 1,
             variants: &[
-                EnumVariant {
-                    name: "Pack",
-                    description: Some(
-                        "source data is FIFO queued and packed/unpacked at the destination data width, to be transferred in a left (LSB) to right (MSB) order (named little endian) to the destination",
-                    ),
-                    value: 2,
-                },
                 EnumVariant {
                     name: "SignExtendOrRightTruncate",
                     description: Some(
@@ -1068,7 +879,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 2,
                 },
                 EnumVariant {
-                    name: "LowWithLowhWeight",
+                    name: "LowWithLowWeight",
                     description: Some("low priority, low weight"),
                     value: 0,
                 },
@@ -1087,14 +898,14 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Hardware",
                     description: Some(
-                        "no software request. The selected hardware request REQSEL[6:0] is taken into account.",
+                        "no software request. The selected hardware request REQSEL is taken into account.",
                     ),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Software",
                     description: Some(
-                        "software request for a memory-to-memory transfer. The default selected hardware request as per REQSEL[6:0] is ignored.",
+                        "software request for a memory-to-memory transfer. The default selected hardware request as per REQSEL is ignored.",
                     ),
                     value: 1,
                 },
@@ -1106,13 +917,6 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Each2dBlock",
-                    description: Some(
-                        "channel x = 0 to 11, same as 00; channel x=12 to 15, at 2D/repeated block level (when CH[x].BR1.BRC[10:0] =  0 and CH[x].BR1.BNDT[15:0] =  0), the complete (and the half) transfer event is generated at the end (respectively half of the end) of the 2D/repeated block.",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
                     name: "EachBlock",
                     description: Some(
                         "at block level (when CH[x].BR1.BNDT[15:0] = 0): the complete (and the half) transfer event is generated at the (respectively half of the) end of a block.",
@@ -1120,16 +924,21 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
+                    name: "EachBlockAlt",
+                    description: Some("same as 00"),
+                    value: 1,
+                },
+                EnumVariant {
                     name: "EachLinkedListItem",
                     description: Some(
-                        "at LLI level: the complete transfer event is generated at the end of the LLI transfer, including the update of the LLI if any. The half transfer event is generated at the half of the LLI data transfer (the LLI data transfer being a block transfer or a 2D/repeated block transfer for channel x = 12 to 15), if any data transfer.",
+                        "at LLI level: the complete transfer event is generated at the end of the LLI transfer, including the update of the LLI if any. The half transfer event is generated at the half of the LLI data transfer (the LLI data transfer being a block transfer), if any data transfer.",
                     ),
                     value: 2,
                 },
                 EnumVariant {
                     name: "LastLinkedListItem",
                     description: Some(
-                        "at channel level: the complete transfer event is generated at the end of the last LLI transfer. The half transfer event is generated at the half of the data transfer of the last LLI. The last LLI updates the link address CH[x].LLR.LA[15:2] to zero and clears all the CH[x].LLR update bits (UT1, UT2, UB1, USA, UDA and ULL, plus UT3 and UB2 if present). If the channel transfer is continuous/infinite, no event is generated.",
+                        "at channel level: the complete transfer event is generated at the end of the last LLI transfer. The half transfer event is generated at the half of the data transfer of the last LLI. The last LLI updates the link address CH[x].LLR.LA[15:2] to zero and clears all the CH[x].LLR update bits (UT1, UT2, UB1, USA, UDA and ULL). If the channel transfer is continuous/infinite, no event is generated.",
                     ),
                     value: 3,
                 },
@@ -1143,14 +952,19 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Block",
                     description: Some(
-                        "at block level: the first burst read of each block transfer is conditioned by one hit trigger (channel x = 12 to 15, for each block if a 2D/repeated block is configured with CH[x].BR1.BRC[10:0] ≠ 0).",
+                        "at block level: the first single read of each block transfer is conditioned by one hit trigger.",
                     ),
                     value: 0,
                 },
                 EnumVariant {
+                    name: "BlockAlt",
+                    description: Some("same as 00"),
+                    value: 1,
+                },
+                EnumVariant {
                     name: "Burst",
                     description: Some(
-                        "at programmed burst level: If SWREQ = 1, each programmed burst read is conditioned by one hit trigger. If SWREQ = 0, each programmed burst that is requested by the selected peripheral, is conditioned by one hit trigger.",
+                        "at programmed single level: each programmed single read is conditioned by one hit trigger (LPDMA has no bursts; named Burst for consistency with GPDMA).",
                     ),
                     value: 3,
                 },
@@ -1160,13 +974,6 @@ pub(crate) static REGISTERS: IR = IR {
                         "at link level: a LLI link transfer is conditioned by one hit trigger. The LLI data transfer (if any) is not conditioned.",
                     ),
                     value: 2,
-                },
-                EnumVariant {
-                    name: "_2dBlock",
-                    description: Some(
-                        "channel x = 0 to 11, same as 00; channel x=12 to 15, at 2D/repeated block level, the",
-                    ),
-                    value: 1,
                 },
             ],
         },

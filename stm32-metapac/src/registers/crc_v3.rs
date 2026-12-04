@@ -41,7 +41,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "idr",
-                description: Some("Independent Data register"),
+                description: Some(
+                    "Independent Data register (8-bit on STM32F07x/F09x, F3 except F334, F7, L0, L4 and L4+)",
+                ),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {

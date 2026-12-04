@@ -590,14 +590,14 @@ pub mod regs {
         #[doc = "high frequency interface mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn hfsel(&self) -> u8 {
+        pub const fn hfsel(&self) -> super::vals::Hfsel {
             let val = (self.0 >> 13usize) & 0x07;
-            val as u8
+            super::vals::Hfsel::from_bits(val as u8)
         }
         #[doc = "high frequency interface mode selection"]
         #[inline(always)]
-        pub const fn set_hfsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 13usize)) | (((val as u32) & 0x07) << 13usize);
+        pub const fn set_hfsel(&mut self, val: super::vals::Hfsel) {
+            self.0 = (self.0 & !(0x07 << 13usize)) | (((val.to_bits() as u32) & 0x07) << 13usize);
         }
     }
     impl Default for Mcr {
@@ -622,7 +622,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Mcr {{ mode[0]: {:?}, dmadouble[0]: {=bool:?}, sinformat[0]: {=bool:?}, hfsel: {=u8:?} }}",
+                "Mcr {{ mode[0]: {:?}, dmadouble[0]: {=bool:?}, sinformat[0]: {=bool:?}, hfsel: {:?} }}",
                 self.mode(0usize),
                 self.dmadouble(0usize),
                 self.sinformat(0usize),
@@ -910,25 +910,25 @@ pub mod regs {
         #[doc = "channel extended sawtooth minimum value"]
         #[must_use]
         #[inline(always)]
-        pub const fn stextmin(&self) -> u16 {
+        pub const fn min(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
         #[doc = "channel extended sawtooth minimum value"]
         #[inline(always)]
-        pub const fn set_stextmin(&mut self, val: u16) {
+        pub const fn set_min(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
         #[doc = "channel extended sawtooth maximum value"]
         #[must_use]
         #[inline(always)]
-        pub const fn stextmax(&self) -> u16 {
+        pub const fn max(&self) -> u16 {
             let val = (self.0 >> 16usize) & 0x0fff;
             val as u16
         }
         #[doc = "channel extended sawtooth maximum value"]
         #[inline(always)]
-        pub const fn set_stextmax(&mut self, val: u16) {
+        pub const fn set_max(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 16usize)) | (((val as u32) & 0x0fff) << 16usize);
         }
     }
@@ -942,20 +942,15 @@ pub mod regs {
     impl core::fmt::Debug for Stextmm {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Stextmm")
-                .field("stextmin", &self.stextmin())
-                .field("stextmax", &self.stextmax())
+                .field("min", &self.min())
+                .field("max", &self.max())
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Stextmm {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Stextmm {{ stextmin: {=u16:?}, stextmax: {=u16:?} }}",
-                self.stextmin(),
-                self.stextmax()
-            )
+            defmt::write!(f, "Stextmm {{ min: {=u16:?}, max: {=u16:?} }}", self.min(), self.max())
         }
     }
     #[doc = "extended sawtooth reset control register"]
@@ -966,7 +961,7 @@ pub mod regs {
         #[doc = "channel extended sawtooth reset value"]
         #[must_use]
         #[inline(always)]
-        pub const fn stextrstdata(&self, n: usize) -> u16 {
+        pub const fn rstdata(&self, n: usize) -> u16 {
             assert!(n < 1usize);
             let offs = 0usize + n * 16usize;
             let val = (self.0 >> offs) & 0xffff;
@@ -974,7 +969,7 @@ pub mod regs {
         }
         #[doc = "channel extended sawtooth reset value"]
         #[inline(always)]
-        pub const fn set_stextrstdata(&mut self, n: usize, val: u16) {
+        pub const fn set_rstdata(&mut self, n: usize, val: u16) {
             assert!(n < 1usize);
             let offs = 0usize + n * 16usize;
             self.0 = (self.0 & !(0xffff << offs)) | (((val as u32) & 0xffff) << offs);
@@ -990,14 +985,14 @@ pub mod regs {
     impl core::fmt::Debug for Stextrst {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Stextrst")
-                .field("stextrstdata[0]", &self.stextrstdata(0usize))
+                .field("rstdata[0]", &self.rstdata(0usize))
                 .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Stextrst {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Stextrst {{ stextrstdata[0]: {=u16:?} }}", self.stextrstdata(0usize))
+            defmt::write!(f, "Stextrst {{ rstdata[0]: {=u16:?} }}", self.rstdata(0usize))
         }
     }
     #[doc = "sawtooth mode register"]
@@ -1214,6 +1209,45 @@ pub mod regs {
     }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Hfsel {
+        #[doc = "High frequency interface mode disabled"]
+        Disable = 0x0,
+        #[doc = "High frequency interface mode enabled for 80 MHz <= dac_ker_ck <= 160 MHz"]
+        More80mhz = 0x01,
+        #[doc = "High frequency interface mode enabled for dac_ker_ck >= 160 MHz"]
+        More160mhz = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Hfsel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Hfsel {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Hfsel {
+        #[inline(always)]
+        fn from(val: u8) -> Hfsel {
+            Hfsel::from_bits(val)
+        }
+    }
+    impl From<Hfsel> for u8 {
+        #[inline(always)]
+        fn from(val: Hfsel) -> u8 {
+            Hfsel::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]

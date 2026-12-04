@@ -29,14 +29,14 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "nexttilcr",
-                description: Some("SBS next TIL control register."),
+                name: "nexthdplcr",
+                description: Some("SBS next HDPL control register. Only on STM32C59x/C5Ax."),
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Nexttilcr"),
+                    fieldset: Some("Nexthdplcr"),
                 }),
             },
             BlockItem {
@@ -128,17 +128,6 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "cnslckr",
-                description: Some("SBS CPU lock register."),
-                array: None,
-                byte_offset: 0x144,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cnslckr"),
-                }),
-            },
-            BlockItem {
                 name: "eccnmir",
                 description: Some("SBS ECC NMI mask register."),
                 array: None,
@@ -172,7 +161,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cs1"),
+                    enumm: Some("Cs"),
                 },
                 Field {
                     name: "rdy1",
@@ -252,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sel"),
+                    enumm: None,
                 },
                 Field {
                     name: "pvdl",
@@ -260,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Pvdl"),
+                    enumm: None,
                 },
                 Field {
                     name: "eccl",
@@ -268,7 +257,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Eccl"),
+                    enumm: None,
                 },
             ],
         },
@@ -297,37 +286,13 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Cnslckr",
-            extends: None,
-            description: Some("SBS CPU lock register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "locknsvtor",
-                    description: Some("VTOR_NS register lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "locknsmpu",
-                    description: Some("MPU register lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
             name: "Eccnmir",
             extends: None,
             description: Some("SBS ECC NMI mask register."),
             bit_size: 32,
             fields: &[Field {
                 name: "eccnmi_mask_en",
-                description: Some("NMI behavior setup when a double ECC error occurs on FLITF data part."),
+                description: Some("NMI behavior setup when a double ECC error occurs on flash data part."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -341,7 +306,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "fpu_ie",
-                description: Some("FPU interrupt enable."),
+                description: Some(
+                    "FPU interrupt enable. Bit 5: inexact, bit 4: input abnormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 6,
                 array: None,
@@ -384,34 +351,40 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "mclr",
-                    description: Some("Device memories erase status."),
+                    description: Some(
+                        "Device memories erase status. Set by hardware when SRAM2 and ICACHE erase is completed after power-on reset, tamper detection or product state regression. Cleared by writing 1.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Mclr"),
+                    enumm: None,
                 },
                 Field {
                     name: "ipmee",
-                    description: Some("ICACHE erase status."),
+                    description: Some(
+                        "ICACHE erase status. Set by hardware when ICACHE erase is completed after tamper detection or product state regression. Cleared by writing 1.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ipmee"),
+                    enumm: None,
                 },
             ],
         },
         FieldSet {
-            name: "Nexttilcr",
+            name: "Nexthdplcr",
             extends: None,
-            description: Some("SBS next TIL control register."),
+            description: Some("SBS next HDPL control register."),
             bit_size: 32,
             fields: &[Field {
-                name: "nexttil",
-                description: Some("Next TIL control register."),
+                name: "nexthdpl",
+                description: Some(
+                    "Index to point to a higher HDPL than the current one (NEXT-HDPL = HDPL + NEXTHDPL).",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: None,
-                enumm: Some("Nexttil"),
+                enumm: None,
             }],
         },
         FieldSet {
@@ -421,72 +394,48 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "pb6_fmplus",
-                    description: Some("Fast-mode Plus command on PB(6)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    name: "adc1_in2_remap",
+                    description: Some(
+                        "ADC1 channel IN2 remap. 0: ADC1_IN2 mapped on PA2, 1: ADC1_IN2 mapped on PC4. Only on STM32C53x/C542.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "pb7_fmplus",
-                    description: Some("Fast-mode Plus command on PB(7)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    name: "adc1_in5_remap",
+                    description: Some(
+                        "ADC1 channel IN5 remap. 0: ADC1_IN5 mapped on PA5, 1: ADC1_IN5 mapped on PC5. Only on STM32C53x/C542.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "pb8_fmplus",
-                    description: Some("Fast-mode Plus command on PB(8)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    name: "adc1_in6_remap",
+                    description: Some(
+                        "ADC1 channel IN6 remap. 0: ADC1_IN6 mapped on PA6, 1: ADC1_IN6 mapped on PB0. Only on STM32C53x/C542.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "pb9_fmplus",
-                    description: Some("Fast-mode Plus command on PB(9)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pa11_fmplus",
-                    description: Some("Fast-mode Plus command on PA(11)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pa12_fmplus",
-                    description: Some("Fast-mode Plus command on PA(12)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pb3_fmplus",
-                    description: Some("Fast-mode Plus command on PB(3)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pb4_fmplus",
-                    description: Some("Fast-mode Plus command on PB(4)."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    name: "adc1_in7_remap",
+                    description: Some(
+                        "ADC1 channel IN7 remap. 0: ADC1_IN7 mapped on PA7, 1: ADC1_IN7 mapped on PB1. Only on STM32C53x/C542.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
                     name: "eth_sel_phy",
-                    description: Some("Ethernet PHY interface selection."),
+                    description: Some("Ethernet PHY interface selection. Only on STM32C59x/C5A3."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 4,
                     array: None,
@@ -494,7 +443,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ethintpol",
-                    description: Some("Ethernet external PHY interrupt polarity configuration."),
+                    description: Some(
+                        "Ethernet external PHY interrupt polarity configuration. Only on STM32C59x/C5A3.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
                     bit_size: 1,
                     array: None,
@@ -502,15 +453,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ethpdack",
-                    description: Some("Ethernet power-down acknowledge."),
+                    description: Some("Ethernet power-down acknowledge. Only on STM32C59x/C5A3."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ethpdack"),
+                    enumm: None,
                 },
                 Field {
                     name: "ethtxlpi",
-                    description: Some("Ethernet TxLPI status."),
+                    description: Some("Ethernet TxLPI status. Only on STM32C59x/C5A3."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -521,36 +472,19 @@ pub(crate) static REGISTERS: IR = IR {
     ],
     enums: &[
         Enum {
-            name: "Cs1",
+            name: "Cs",
             description: None,
             bit_size: 1,
             variants: &[
-                EnumVariant {
-                    name: "Cccr",
-                    description: Some("Code from CCCR."),
-                    value: 1,
-                },
                 EnumVariant {
                     name: "Cell",
-                    description: Some("Code from the cell (available in the CCVR)."),
+                    description: Some("Code from the cell (available in SBS_CCVALR)"),
                     value: 0,
                 },
-            ],
-        },
-        Enum {
-            name: "Eccl",
-            description: None,
-            bit_size: 1,
-            variants: &[
                 EnumVariant {
-                    name: "Connected",
-                    description: Some("Double ECC error flag connected to timer break inputs."),
+                    name: "Software",
+                    description: Some("Code from SBS_CCSWCR"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some("Double ECC error flag disconnected to timer break inputs."),
-                    value: 0,
                 },
             ],
         },
@@ -585,23 +519,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "ActiveLow",
                     description: Some("active low."),
                     value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Ethpdack",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Completed",
-                    description: Some("Ethernet power-down sequence completed."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotCompleted",
-                    description: Some("Ethernet functional / power-down sequence not yet completed."),
-                    value: 0,
                 },
             ],
         },
@@ -645,101 +562,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "NoIncrement",
                     description: Some("No increment."),
                     value: 180,
-                },
-            ],
-        },
-        Enum {
-            name: "Ipmee",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Done",
-                    description: Some("ICACHE erase ended."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Ongoing",
-                    description: Some("ICACHE erase ongoing."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Mclr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Done",
-                    description: Some("Memory erase done."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Ongoing",
-                    description: Some("Memory erase ongoing if not yet cleared by software."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Nexttil",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Plus1",
-                    description: Some("OBK-TIL = TIL + 1."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Plus2",
-                    description: Some("OBK-TIL = TIL + 2."),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Plus3",
-                    description: Some("OBK-TIL = TIL + 3."),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Same",
-                    description: Some("OBK-TIL = TIL."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Pvdl",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some("PVD interrupt is connected to timer break inputs."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some("PVD interrupt disconnected from timer break inputs."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Sel",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some("SRAM double ECC error flag connected to timer break inputs."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some("SRAM double ECC error flag disconnected from timer break inputs."),
-                    value: 0,
                 },
             ],
         },

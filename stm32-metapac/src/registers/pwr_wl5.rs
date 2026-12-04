@@ -162,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "subghzspicr",
-                description: Some("Power SPI3 control register"),
+                description: Some("PWR sub-GHz SPI control register"),
                 array: None,
                 byte_offset: 0x90,
                 inner: BlockItemInner::Register(Register {
@@ -205,7 +205,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fpdr"),
+                    enumm: None,
                 },
                 Field {
                     name: "fpds",
@@ -213,7 +213,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fpds"),
+                    enumm: None,
                 },
             ],
         },
@@ -249,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewrfbusy",
-                    description: Some("EWRFBUSY"),
+                    description: Some("Radio busy wake-up for CPU2 enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -257,7 +257,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewrfirq",
-                    description: Some("akeup for CPU2"),
+                    description: Some("Radio IRQ[2:0] wake-up for CPU2 enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -301,7 +301,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fpdr"),
+                    enumm: None,
                 },
                 Field {
                     name: "fpds",
@@ -309,7 +309,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Fpds"),
+                    enumm: None,
                 },
                 Field {
                     name: "dbp",
@@ -333,7 +333,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lpr"),
+                    enumm: None,
                 },
             ],
         },
@@ -360,7 +360,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Pls"),
                 },
                 Field {
-                    name: "pvme",
+                    name: "pvme3",
                     description: Some("Peripheral voltage monitoring 3 enable: VDDA vs. 1.62V"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -384,7 +384,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "eulpen",
+                    name: "enulp",
                     description: Some("Ultra-low-power enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -433,7 +433,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ec2h",
-                    description: Some("nable CPU2 Hold interrupt for CPU1"),
+                    description: Some("CPU2 hold interrupt for CPU1 enable [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -485,11 +485,13 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Wp"),
                 },
                 Field {
                     name: "c2boot",
-                    description: Some("oot CPU2 after reset or wakeup from Stop or Standby modes."),
+                    description: Some(
+                        "CPU2 boot after reset or wake-up from Stop or Standby mode [dual core device only]",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -537,7 +539,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c2cssf",
-                    description: Some("lear CPU2 Stop Standby flags"),
+                    description: Some("Clear CPU2 Stop Standby flags [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -569,7 +571,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c2sbf",
-                    description: Some("ystem Standby flag for CPU2. (no core states retained)"),
+                    description: Some("System Standby flag for CPU2 (no core states retained) [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -577,7 +579,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c2stop2f",
-                    description: Some("ystem Stop2 flag for CPU2. (partial core states retained)"),
+                    description: Some(
+                        "System Stop 2 flag for CPU2 (partial core states retained) [dual core device only]",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -585,7 +589,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c2stopf",
-                    description: Some("ystem Stop0, 1 flag for CPU2. (All core states retained)"),
+                    description: Some(
+                        "System Stop 0, 1 flag for CPU2 (all core states retained) [dual core device only]",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -597,11 +603,11 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cds"),
+                    enumm: None,
                 },
                 Field {
                     name: "c2ds",
-                    description: Some("PU2 deepsleep mode"),
+                    description: Some("CPU2 Deep-Sleep mode [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -669,7 +675,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cc2hf",
-                    description: Some("lear CPU2 Hold interrupt flag"),
+                    description: Some("Clear CPU2 hold interrupt flag [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -684,7 +690,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "c2ewila",
-                description: Some("wakeup on CPU2 illegal access interrupt enable"),
+                description: Some("Wake-up on CPU2 illegal access interrupt enable [dual core device only]"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                 bit_size: 1,
                 array: None,
@@ -723,7 +729,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "c2hf",
-                    description: Some("PU2 Hold interrupt flag"),
+                    description: Some("CPU2 hold interrupt flag [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -747,7 +753,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "c2boots",
-                    description: Some("PU2 boot/wakeup request source information"),
+                    description: Some("CPU2 boot/wake-up request source information [dual core device only]"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -795,7 +801,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "regmrs",
-                    description: Some("regulator2 low power flag"),
+                    description: Some(
+                        "Main regulator status. 0: main regulator supplied directly from VDD, 1: main regulator supplied through LDO or SMPS",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -811,7 +819,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "reglps",
-                    description: Some("regulator1 started"),
+                    description: Some("Low-power regulator started (ready)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -819,7 +827,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "reglpf",
-                    description: Some("regulator1 low power flag"),
+                    description: Some("Low-power regulator flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -842,7 +850,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pvmo",
+                    name: "pvmo3",
                     description: Some("Peripheral voltage monitoring output: VDDA vs. 1.62 V"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
@@ -854,7 +862,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Subghzspicr",
             extends: None,
-            description: Some("Power SPI3 control register"),
+            description: Some("PWR sub-GHz SPI control register"),
             bit_size: 32,
             fields: &[Field {
                 name: "nss",
@@ -867,57 +875,6 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
-        Enum {
-            name: "Cds",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "DeepSleep",
-                    description: Some("CPU is in Deep-Sleep"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "RunningOrSleep",
-                    description: Some("CPU is running or in sleep"),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Fpdr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Idle",
-                    description: Some("Flash memory in Idle mode when system is in LPRun mode"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "PowerDown",
-                    description: Some("Flash memory in Power-down mode when system is in LPRun mode"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Fpds",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Idle",
-                    description: Some("Flash memory in Idle mode when system is in LPSleep mode"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "PowerDown",
-                    description: Some("Flash memory in Power-down mode when system is in LPSleep mode"),
-                    value: 1,
-                },
-            ],
-        },
         Enum {
             name: "Lpms",
             description: None,
@@ -947,23 +904,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Stop2",
                     description: Some("Stop 2 mode"),
                     value: 2,
-                },
-            ],
-        },
-        Enum {
-            name: "Lpr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "LowPowerMode",
-                    description: Some("Voltage regulator in low-power mode in Low-power run mode"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "MainMode",
-                    description: Some("Voltage regulator in Main mode in Low-power run mode"),
-                    value: 0,
                 },
             ],
         },
@@ -1041,12 +981,12 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "R1_5k",
+                    name: "R1_5kOhm",
                     description: Some("VBAT charging through a 1.5 kΩ resistor"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "R5k",
+                    name: "R5kOhm",
                     description: Some("VBAT charging through a 5 kΩ resistor"),
                     value: 0,
                 },
@@ -1075,14 +1015,14 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "FallingEdge",
-                    description: Some("Detection on low level (falling edge)"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "RisingEdge",
+                    name: "High",
                     description: Some("Detection on high level (rising edge)"),
                     value: 0,
+                },
+                EnumVariant {
+                    name: "Low",
+                    description: Some("Detection on low level (falling edge)"),
+                    value: 1,
                 },
             ],
         },

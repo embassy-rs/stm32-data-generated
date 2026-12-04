@@ -170,8 +170,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dmaen",
-                    description: Some("DMA clock enable"),
+                    name: "dma1en",
+                    description: Some("DMA1 clock enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -955,7 +955,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ppre",
-                    description: Some("APB Low speed prescaler (APB1)"),
+                    description: Some("PCLK (APB) prescaler"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
@@ -963,7 +963,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adcpre",
-                    description: Some("APCPRE is deprecated. See ADC field in CFGR2 register."),
+                    description: Some(
+                        "ADC prescaler. Obsolete setting, the ADC clock is selected in ADC_CFGR2.CKMODE.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -989,7 +991,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllmul",
-                    description: Some("PLL Multiplication Factor"),
+                    description: Some("PLL multiplication factor. Value 0b1111 also selects x16."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 4,
                     array: None,
@@ -1043,43 +1045,21 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cecsw",
-                    description: Some("HDMI CEC clock source selection"),
+                    description: Some("HDMI CEC clock source selection (STM32F05x only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
                     enumm: Some("Cecsw"),
                 },
                 Field {
-                    name: "usbsw",
-                    description: Some("USB clock source selection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("Usbsw"),
-                },
-                Field {
                     name: "adcsw",
-                    description: Some("ADCSW is deprecated. See ADC field in CFGR2 register."),
+                    description: Some(
+                        "ADC clock source selection. Obsolete setting, keep at reset value (HSI14 to the ADC asynchronous clock input), the ADC clock is selected in ADC_CFGR2.CKMODE.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
-                },
-                Field {
-                    name: "usart2sw",
-                    description: Some("USART2 clock source selection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Usartsw"),
-                },
-                Field {
-                    name: "usart3sw",
-                    description: Some("USART3 clock source"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: Some("Usartsw"),
                 },
             ],
         },
@@ -1355,7 +1335,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hsi14rdy",
-                    description: Some("HR14 clock ready flag"),
+                    description: Some("HSI14 clock ready flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -1411,7 +1391,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "v18pwrrstf",
-                    description: Some("1.8 V domain reset flag"),
+                    description: Some("1.8 V domain reset flag (reserved on STM32F0x8 devices)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -1634,8 +1614,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 2,
                 },
                 EnumVariant {
-                    name: "Pll",
-                    description: Some("PLL clock selected divided by 2"),
+                    name: "PllDiv2",
+                    description: Some("PLL clock divided by 2 selected"),
                     value: 7,
                 },
                 EnumVariant {
@@ -1891,8 +1871,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
-                    description: Some("HSE oscillator clock divided by a prescaler used as RTC clock"),
+                    name: "HseDiv32",
+                    description: Some("HSE oscillator clock divided by 32 used as RTC clock"),
                     value: 3,
                 },
                 EnumVariant {
@@ -1955,43 +1935,6 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
             ],
-        },
-        Enum {
-            name: "Usartsw",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Hsi",
-                    description: Some("HSI selected as USART clock source"),
-                    value: 3,
-                },
-                EnumVariant {
-                    name: "Lse",
-                    description: Some("LSE selected as USART clock source"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "Pclk1",
-                    description: Some("PCLK selected as USART clock source"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Sys",
-                    description: Some("SYSCLK selected as USART clock source"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "Usbsw",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Pll1P",
-                description: Some("PLL clock selected as USB clock source"),
-                value: 1,
-            }],
         },
     ],
 };

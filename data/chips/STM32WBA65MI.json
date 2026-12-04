@@ -886,7 +886,7 @@
           "address": 1073885184,
           "registers": {
             "kind": "crc",
-            "version": "v3",
+            "version": "v3_h5_ef",
             "block": "CRC"
           },
           "rcc": {
@@ -929,7 +929,7 @@
           "address": 1174544384,
           "registers": {
             "kind": "exti",
-            "version": "l5",
+            "version": "u3",
             "block": "EXTI"
           },
           "interrupts": [
@@ -1322,7 +1322,19 @@
           "registers": {
             "kind": "gtzc",
             "version": "wba",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
+          },
+          "rcc": {
+            "bus_clock": "HCLK1",
+            "kernel_clock": "HCLK1",
+            "enable": {
+              "register": "AHB1ENR",
+              "field": "GTZC1EN"
+            },
+            "stop_enable": {
+              "register": "AHB1SMENR",
+              "field": "GTZC1SMEN"
+            }
           }
         },
         {
@@ -1381,7 +1393,7 @@
           "registers": {
             "kind": "gtzc",
             "version": "wba",
-            "block": "GTZC_TZSC"
+            "block": "TZSC"
           }
         },
         {
@@ -1458,7 +1470,7 @@
           "address": 1073763328,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1597,7 +1609,7 @@
           "address": 1073764352,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1736,7 +1748,7 @@
           "address": 1174415360,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -1882,7 +1894,7 @@
           "address": 1073775616,
           "registers": {
             "kind": "i2c",
-            "version": "v2",
+            "version": "v3",
             "block": "I2C"
           },
           "rcc": {
@@ -4453,7 +4465,7 @@
           "registers": {
             "kind": "timer",
             "version": "v2",
-            "block": "TIM_GP16"
+            "block": "TIM_GP32"
           },
           "rcc": {
             "bus_clock": "PCLK1",
@@ -4570,7 +4582,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v1",
+            "version": "v3",
             "block": "TSC"
           },
           "rcc": {
@@ -5367,6 +5379,22 @@
             "kind": "vrefbuf",
             "version": "v2a1",
             "block": "VREFBUF"
+          },
+          "rcc": {
+            "bus_clock": "PCLK7",
+            "kernel_clock": "PCLK7",
+            "enable": {
+              "register": "APB7ENR",
+              "field": "VREFEN"
+            },
+            "reset": {
+              "register": "APB7RSTR",
+              "field": "VREFRST"
+            },
+            "stop_enable": {
+              "register": "APB7SMENR",
+              "field": "VREFSMEN"
+            }
           }
         },
         {

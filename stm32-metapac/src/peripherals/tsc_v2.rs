@@ -104,74 +104,74 @@ pub mod regs {
         #[doc = "Acquisition mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn am(&self) -> bool {
+        pub const fn am(&self) -> super::vals::Am {
             let val = (self.0 >> 2usize) & 0x01;
-            val != 0
+            super::vals::Am::from_bits(val as u8)
         }
         #[doc = "Acquisition mode."]
         #[inline(always)]
-        pub const fn set_am(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        pub const fn set_am(&mut self, val: super::vals::Am) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val.to_bits() as u32) & 0x01) << 2usize);
         }
         #[doc = "Synchronization pin polarity."]
         #[must_use]
         #[inline(always)]
-        pub const fn syncpol(&self) -> bool {
+        pub const fn syncpol(&self) -> super::vals::Syncpol {
             let val = (self.0 >> 3usize) & 0x01;
-            val != 0
+            super::vals::Syncpol::from_bits(val as u8)
         }
         #[doc = "Synchronization pin polarity."]
         #[inline(always)]
-        pub const fn set_syncpol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        pub const fn set_syncpol(&mut self, val: super::vals::Syncpol) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
         }
         #[doc = "I/O Default mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn iodef(&self) -> bool {
+        pub const fn iodef(&self) -> super::vals::Iodef {
             let val = (self.0 >> 4usize) & 0x01;
-            val != 0
+            super::vals::Iodef::from_bits(val as u8)
         }
         #[doc = "I/O Default mode."]
         #[inline(always)]
-        pub const fn set_iodef(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_iodef(&mut self, val: super::vals::Iodef) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
         #[doc = "Max count value."]
         #[must_use]
         #[inline(always)]
-        pub const fn mcv(&self) -> u8 {
+        pub const fn mcv(&self) -> super::vals::Mcv {
             let val = (self.0 >> 5usize) & 0x07;
-            val as u8
+            super::vals::Mcv::from_bits(val as u8)
         }
         #[doc = "Max count value."]
         #[inline(always)]
-        pub const fn set_mcv(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 5usize)) | (((val as u32) & 0x07) << 5usize);
+        pub const fn set_mcv(&mut self, val: super::vals::Mcv) {
+            self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
         }
-        #[doc = "pulse generator prescaler."]
+        #[doc = "Pulse generator prescaler."]
         #[must_use]
         #[inline(always)]
-        pub const fn pgpsc(&self) -> u8 {
+        pub const fn pgpsc(&self) -> super::vals::Pgpsc {
             let val = (self.0 >> 12usize) & 0x07;
-            val as u8
+            super::vals::Pgpsc::from_bits(val as u8)
         }
-        #[doc = "pulse generator prescaler."]
+        #[doc = "Pulse generator prescaler."]
         #[inline(always)]
-        pub const fn set_pgpsc(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 12usize)) | (((val as u32) & 0x07) << 12usize);
+        pub const fn set_pgpsc(&mut self, val: super::vals::Pgpsc) {
+            self.0 = (self.0 & !(0x07 << 12usize)) | (((val.to_bits() as u32) & 0x07) << 12usize);
         }
         #[doc = "Spread spectrum prescaler."]
         #[must_use]
         #[inline(always)]
-        pub const fn sspsc(&self) -> bool {
+        pub const fn sspsc(&self) -> super::vals::Sspsc {
             let val = (self.0 >> 15usize) & 0x01;
-            val != 0
+            super::vals::Sspsc::from_bits(val as u8)
         }
         #[doc = "Spread spectrum prescaler."]
         #[inline(always)]
-        pub const fn set_sspsc(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        pub const fn set_sspsc(&mut self, val: super::vals::Sspsc) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val.to_bits() as u32) & 0x01) << 15usize);
         }
         #[doc = "Spread spectrum enable."]
         #[must_use]
@@ -252,7 +252,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ tsce: {=bool:?}, start: {=bool:?}, am: {=bool:?}, syncpol: {=bool:?}, iodef: {=bool:?}, mcv: {=u8:?}, pgpsc: {=u8:?}, sspsc: {=bool:?}, sse: {=bool:?}, ssd: {=u8:?}, ctpl: {=u8:?}, ctph: {=u8:?} }}",
+                "Cr {{ tsce: {=bool:?}, start: {=bool:?}, am: {:?}, syncpol: {:?}, iodef: {:?}, mcv: {:?}, pgpsc: {:?}, sspsc: {:?}, sse: {=bool:?}, ssd: {=u8:?}, ctpl: {=u8:?}, ctph: {=u8:?} }}",
                 self.tsce(),
                 self.start(),
                 self.am(),
@@ -385,341 +385,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ioascr(pub u32);
     impl Ioascr {
-        #[doc = "G1_IO1 analog switch enable."]
+        #[doc = "Gx_IOy analog switch enable. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[must_use]
         #[inline(always)]
-        pub const fn g1_io1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn io(&self, n: usize) -> bool {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "G1_IO1 analog switch enable."]
+        #[doc = "Gx_IOy analog switch enable. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[inline(always)]
-        pub const fn set_g1_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "G1_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g1_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "G1_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g1_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "G1_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g1_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "G2_IO1 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io1(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO1 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g2_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "G2_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io2(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g2_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "G2_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io3(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g2_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "G2_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io4(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g2_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "G3_IO1 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO1 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g3_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "G3_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io2(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g3_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "G3_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io3(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g3_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "G3_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io4(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g3_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "G4_IO1 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io1(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO1 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g4_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "G4_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io2(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g4_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "G4_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io3(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g4_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "G4_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io4(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g4_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "G5_IO1 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io1(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO1 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g5_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "G5_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io2(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g5_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "G5_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io3(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g5_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "G5_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io4(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g5_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "G6_IO1 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io1(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO1 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g6_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "G6_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io2(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g6_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "G6_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io3(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g6_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "G6_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io4(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g6_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "G7_IO1 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io1(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO1 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g7_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "G7_IO2 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io2(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO2 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g7_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "G7_IO3 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io3(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO3 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g7_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "G7_IO4 analog switch enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io4(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO4 analog switch enable."]
-        #[inline(always)]
-        pub const fn set_g7_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        pub const fn set_io(&mut self, n: usize, val: bool) {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Ioascr {
@@ -732,34 +412,34 @@ pub mod regs {
     impl core::fmt::Debug for Ioascr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ioascr")
-                .field("g1_io1", &self.g1_io1())
-                .field("g1_io2", &self.g1_io2())
-                .field("g1_io3", &self.g1_io3())
-                .field("g1_io4", &self.g1_io4())
-                .field("g2_io1", &self.g2_io1())
-                .field("g2_io2", &self.g2_io2())
-                .field("g2_io3", &self.g2_io3())
-                .field("g2_io4", &self.g2_io4())
-                .field("g3_io1", &self.g3_io1())
-                .field("g3_io2", &self.g3_io2())
-                .field("g3_io3", &self.g3_io3())
-                .field("g3_io4", &self.g3_io4())
-                .field("g4_io1", &self.g4_io1())
-                .field("g4_io2", &self.g4_io2())
-                .field("g4_io3", &self.g4_io3())
-                .field("g4_io4", &self.g4_io4())
-                .field("g5_io1", &self.g5_io1())
-                .field("g5_io2", &self.g5_io2())
-                .field("g5_io3", &self.g5_io3())
-                .field("g5_io4", &self.g5_io4())
-                .field("g6_io1", &self.g6_io1())
-                .field("g6_io2", &self.g6_io2())
-                .field("g6_io3", &self.g6_io3())
-                .field("g6_io4", &self.g6_io4())
-                .field("g7_io1", &self.g7_io1())
-                .field("g7_io2", &self.g7_io2())
-                .field("g7_io3", &self.g7_io3())
-                .field("g7_io4", &self.g7_io4())
+                .field("io[0]", &self.io(0usize))
+                .field("io[1]", &self.io(1usize))
+                .field("io[2]", &self.io(2usize))
+                .field("io[3]", &self.io(3usize))
+                .field("io[4]", &self.io(4usize))
+                .field("io[5]", &self.io(5usize))
+                .field("io[6]", &self.io(6usize))
+                .field("io[7]", &self.io(7usize))
+                .field("io[8]", &self.io(8usize))
+                .field("io[9]", &self.io(9usize))
+                .field("io[10]", &self.io(10usize))
+                .field("io[11]", &self.io(11usize))
+                .field("io[12]", &self.io(12usize))
+                .field("io[13]", &self.io(13usize))
+                .field("io[14]", &self.io(14usize))
+                .field("io[15]", &self.io(15usize))
+                .field("io[16]", &self.io(16usize))
+                .field("io[17]", &self.io(17usize))
+                .field("io[18]", &self.io(18usize))
+                .field("io[19]", &self.io(19usize))
+                .field("io[20]", &self.io(20usize))
+                .field("io[21]", &self.io(21usize))
+                .field("io[22]", &self.io(22usize))
+                .field("io[23]", &self.io(23usize))
+                .field("io[24]", &self.io(24usize))
+                .field("io[25]", &self.io(25usize))
+                .field("io[26]", &self.io(26usize))
+                .field("io[27]", &self.io(27usize))
                 .finish()
         }
     }
@@ -768,35 +448,35 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ioascr {{ g1_io1: {=bool:?}, g1_io2: {=bool:?}, g1_io3: {=bool:?}, g1_io4: {=bool:?}, g2_io1: {=bool:?}, g2_io2: {=bool:?}, g2_io3: {=bool:?}, g2_io4: {=bool:?}, g3_io1: {=bool:?}, g3_io2: {=bool:?}, g3_io3: {=bool:?}, g3_io4: {=bool:?}, g4_io1: {=bool:?}, g4_io2: {=bool:?}, g4_io3: {=bool:?}, g4_io4: {=bool:?}, g5_io1: {=bool:?}, g5_io2: {=bool:?}, g5_io3: {=bool:?}, g5_io4: {=bool:?}, g6_io1: {=bool:?}, g6_io2: {=bool:?}, g6_io3: {=bool:?}, g6_io4: {=bool:?}, g7_io1: {=bool:?}, g7_io2: {=bool:?}, g7_io3: {=bool:?}, g7_io4: {=bool:?} }}",
-                self.g1_io1(),
-                self.g1_io2(),
-                self.g1_io3(),
-                self.g1_io4(),
-                self.g2_io1(),
-                self.g2_io2(),
-                self.g2_io3(),
-                self.g2_io4(),
-                self.g3_io1(),
-                self.g3_io2(),
-                self.g3_io3(),
-                self.g3_io4(),
-                self.g4_io1(),
-                self.g4_io2(),
-                self.g4_io3(),
-                self.g4_io4(),
-                self.g5_io1(),
-                self.g5_io2(),
-                self.g5_io3(),
-                self.g5_io4(),
-                self.g6_io1(),
-                self.g6_io2(),
-                self.g6_io3(),
-                self.g6_io4(),
-                self.g7_io1(),
-                self.g7_io2(),
-                self.g7_io3(),
-                self.g7_io4()
+                "Ioascr {{ io[0]: {=bool:?}, io[1]: {=bool:?}, io[2]: {=bool:?}, io[3]: {=bool:?}, io[4]: {=bool:?}, io[5]: {=bool:?}, io[6]: {=bool:?}, io[7]: {=bool:?}, io[8]: {=bool:?}, io[9]: {=bool:?}, io[10]: {=bool:?}, io[11]: {=bool:?}, io[12]: {=bool:?}, io[13]: {=bool:?}, io[14]: {=bool:?}, io[15]: {=bool:?}, io[16]: {=bool:?}, io[17]: {=bool:?}, io[18]: {=bool:?}, io[19]: {=bool:?}, io[20]: {=bool:?}, io[21]: {=bool:?}, io[22]: {=bool:?}, io[23]: {=bool:?}, io[24]: {=bool:?}, io[25]: {=bool:?}, io[26]: {=bool:?}, io[27]: {=bool:?} }}",
+                self.io(0usize),
+                self.io(1usize),
+                self.io(2usize),
+                self.io(3usize),
+                self.io(4usize),
+                self.io(5usize),
+                self.io(6usize),
+                self.io(7usize),
+                self.io(8usize),
+                self.io(9usize),
+                self.io(10usize),
+                self.io(11usize),
+                self.io(12usize),
+                self.io(13usize),
+                self.io(14usize),
+                self.io(15usize),
+                self.io(16usize),
+                self.io(17usize),
+                self.io(18usize),
+                self.io(19usize),
+                self.io(20usize),
+                self.io(21usize),
+                self.io(22usize),
+                self.io(23usize),
+                self.io(24usize),
+                self.io(25usize),
+                self.io(26usize),
+                self.io(27usize)
             )
         }
     }
@@ -805,341 +485,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ioccr(pub u32);
     impl Ioccr {
-        #[doc = "G1_IO1 channel mode."]
+        #[doc = "Gx_IOy channel mode. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[must_use]
         #[inline(always)]
-        pub const fn g1_io1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn io(&self, n: usize) -> bool {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "G1_IO1 channel mode."]
+        #[doc = "Gx_IOy channel mode. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[inline(always)]
-        pub const fn set_g1_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "G1_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g1_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "G1_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g1_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "G1_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g1_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "G2_IO1 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io1(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO1 channel mode."]
-        #[inline(always)]
-        pub const fn set_g2_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "G2_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io2(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g2_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "G2_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io3(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g2_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "G2_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io4(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g2_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "G3_IO1 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO1 channel mode."]
-        #[inline(always)]
-        pub const fn set_g3_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "G3_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io2(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g3_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "G3_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io3(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g3_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "G3_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io4(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g3_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "G4_IO1 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io1(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO1 channel mode."]
-        #[inline(always)]
-        pub const fn set_g4_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "G4_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io2(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g4_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "G4_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io3(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g4_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "G4_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io4(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g4_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "G5_IO1 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io1(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO1 channel mode."]
-        #[inline(always)]
-        pub const fn set_g5_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "G5_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io2(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g5_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "G5_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io3(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g5_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "G5_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io4(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g5_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "G6_IO1 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io1(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO1 channel mode."]
-        #[inline(always)]
-        pub const fn set_g6_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "G6_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io2(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g6_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "G6_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io3(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g6_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "G6_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io4(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g6_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "G7_IO1 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io1(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO1 channel mode."]
-        #[inline(always)]
-        pub const fn set_g7_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "G7_IO2 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io2(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO2 channel mode."]
-        #[inline(always)]
-        pub const fn set_g7_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "G7_IO3 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io3(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO3 channel mode."]
-        #[inline(always)]
-        pub const fn set_g7_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "G7_IO4 channel mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io4(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO4 channel mode."]
-        #[inline(always)]
-        pub const fn set_g7_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        pub const fn set_io(&mut self, n: usize, val: bool) {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Ioccr {
@@ -1152,34 +512,34 @@ pub mod regs {
     impl core::fmt::Debug for Ioccr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ioccr")
-                .field("g1_io1", &self.g1_io1())
-                .field("g1_io2", &self.g1_io2())
-                .field("g1_io3", &self.g1_io3())
-                .field("g1_io4", &self.g1_io4())
-                .field("g2_io1", &self.g2_io1())
-                .field("g2_io2", &self.g2_io2())
-                .field("g2_io3", &self.g2_io3())
-                .field("g2_io4", &self.g2_io4())
-                .field("g3_io1", &self.g3_io1())
-                .field("g3_io2", &self.g3_io2())
-                .field("g3_io3", &self.g3_io3())
-                .field("g3_io4", &self.g3_io4())
-                .field("g4_io1", &self.g4_io1())
-                .field("g4_io2", &self.g4_io2())
-                .field("g4_io3", &self.g4_io3())
-                .field("g4_io4", &self.g4_io4())
-                .field("g5_io1", &self.g5_io1())
-                .field("g5_io2", &self.g5_io2())
-                .field("g5_io3", &self.g5_io3())
-                .field("g5_io4", &self.g5_io4())
-                .field("g6_io1", &self.g6_io1())
-                .field("g6_io2", &self.g6_io2())
-                .field("g6_io3", &self.g6_io3())
-                .field("g6_io4", &self.g6_io4())
-                .field("g7_io1", &self.g7_io1())
-                .field("g7_io2", &self.g7_io2())
-                .field("g7_io3", &self.g7_io3())
-                .field("g7_io4", &self.g7_io4())
+                .field("io[0]", &self.io(0usize))
+                .field("io[1]", &self.io(1usize))
+                .field("io[2]", &self.io(2usize))
+                .field("io[3]", &self.io(3usize))
+                .field("io[4]", &self.io(4usize))
+                .field("io[5]", &self.io(5usize))
+                .field("io[6]", &self.io(6usize))
+                .field("io[7]", &self.io(7usize))
+                .field("io[8]", &self.io(8usize))
+                .field("io[9]", &self.io(9usize))
+                .field("io[10]", &self.io(10usize))
+                .field("io[11]", &self.io(11usize))
+                .field("io[12]", &self.io(12usize))
+                .field("io[13]", &self.io(13usize))
+                .field("io[14]", &self.io(14usize))
+                .field("io[15]", &self.io(15usize))
+                .field("io[16]", &self.io(16usize))
+                .field("io[17]", &self.io(17usize))
+                .field("io[18]", &self.io(18usize))
+                .field("io[19]", &self.io(19usize))
+                .field("io[20]", &self.io(20usize))
+                .field("io[21]", &self.io(21usize))
+                .field("io[22]", &self.io(22usize))
+                .field("io[23]", &self.io(23usize))
+                .field("io[24]", &self.io(24usize))
+                .field("io[25]", &self.io(25usize))
+                .field("io[26]", &self.io(26usize))
+                .field("io[27]", &self.io(27usize))
                 .finish()
         }
     }
@@ -1188,35 +548,35 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ioccr {{ g1_io1: {=bool:?}, g1_io2: {=bool:?}, g1_io3: {=bool:?}, g1_io4: {=bool:?}, g2_io1: {=bool:?}, g2_io2: {=bool:?}, g2_io3: {=bool:?}, g2_io4: {=bool:?}, g3_io1: {=bool:?}, g3_io2: {=bool:?}, g3_io3: {=bool:?}, g3_io4: {=bool:?}, g4_io1: {=bool:?}, g4_io2: {=bool:?}, g4_io3: {=bool:?}, g4_io4: {=bool:?}, g5_io1: {=bool:?}, g5_io2: {=bool:?}, g5_io3: {=bool:?}, g5_io4: {=bool:?}, g6_io1: {=bool:?}, g6_io2: {=bool:?}, g6_io3: {=bool:?}, g6_io4: {=bool:?}, g7_io1: {=bool:?}, g7_io2: {=bool:?}, g7_io3: {=bool:?}, g7_io4: {=bool:?} }}",
-                self.g1_io1(),
-                self.g1_io2(),
-                self.g1_io3(),
-                self.g1_io4(),
-                self.g2_io1(),
-                self.g2_io2(),
-                self.g2_io3(),
-                self.g2_io4(),
-                self.g3_io1(),
-                self.g3_io2(),
-                self.g3_io3(),
-                self.g3_io4(),
-                self.g4_io1(),
-                self.g4_io2(),
-                self.g4_io3(),
-                self.g4_io4(),
-                self.g5_io1(),
-                self.g5_io2(),
-                self.g5_io3(),
-                self.g5_io4(),
-                self.g6_io1(),
-                self.g6_io2(),
-                self.g6_io3(),
-                self.g6_io4(),
-                self.g7_io1(),
-                self.g7_io2(),
-                self.g7_io3(),
-                self.g7_io4()
+                "Ioccr {{ io[0]: {=bool:?}, io[1]: {=bool:?}, io[2]: {=bool:?}, io[3]: {=bool:?}, io[4]: {=bool:?}, io[5]: {=bool:?}, io[6]: {=bool:?}, io[7]: {=bool:?}, io[8]: {=bool:?}, io[9]: {=bool:?}, io[10]: {=bool:?}, io[11]: {=bool:?}, io[12]: {=bool:?}, io[13]: {=bool:?}, io[14]: {=bool:?}, io[15]: {=bool:?}, io[16]: {=bool:?}, io[17]: {=bool:?}, io[18]: {=bool:?}, io[19]: {=bool:?}, io[20]: {=bool:?}, io[21]: {=bool:?}, io[22]: {=bool:?}, io[23]: {=bool:?}, io[24]: {=bool:?}, io[25]: {=bool:?}, io[26]: {=bool:?}, io[27]: {=bool:?} }}",
+                self.io(0usize),
+                self.io(1usize),
+                self.io(2usize),
+                self.io(3usize),
+                self.io(4usize),
+                self.io(5usize),
+                self.io(6usize),
+                self.io(7usize),
+                self.io(8usize),
+                self.io(9usize),
+                self.io(10usize),
+                self.io(11usize),
+                self.io(12usize),
+                self.io(13usize),
+                self.io(14usize),
+                self.io(15usize),
+                self.io(16usize),
+                self.io(17usize),
+                self.io(18usize),
+                self.io(19usize),
+                self.io(20usize),
+                self.io(21usize),
+                self.io(22usize),
+                self.io(23usize),
+                self.io(24usize),
+                self.io(25usize),
+                self.io(26usize),
+                self.io(27usize)
             )
         }
     }
@@ -1261,173 +621,37 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Iogcsr(pub u32);
     impl Iogcsr {
-        #[doc = "Analog I/O group x enable."]
+        #[doc = "Analog I/O group x enable. Index is x-1 for group x = 1..7."]
         #[must_use]
         #[inline(always)]
-        pub const fn g1e(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn ge(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Analog I/O group x enable."]
+        #[doc = "Analog I/O group x enable. Index is x-1 for group x = 1..7."]
         #[inline(always)]
-        pub const fn set_g1e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        pub const fn set_ge(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Analog I/O group x enable."]
+        #[doc = "Analog I/O group x status. Index is x-1 for group x = 1..7."]
         #[must_use]
         #[inline(always)]
-        pub const fn g2e(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+        pub const fn gs(&self, n: usize) -> bool {
+            assert!(n < 7usize);
+            let offs = 16usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Analog I/O group x enable."]
+        #[doc = "Analog I/O group x status. Index is x-1 for group x = 1..7."]
         #[inline(always)]
-        pub const fn set_g2e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3e(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[inline(always)]
-        pub const fn set_g3e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4e(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[inline(always)]
-        pub const fn set_g4e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5e(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[inline(always)]
-        pub const fn set_g5e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6e(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[inline(always)]
-        pub const fn set_g6e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7e(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x enable."]
-        #[inline(always)]
-        pub const fn set_g7e(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1s(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g1s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2s(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g2s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3s(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g3s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4s(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g4s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5s(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g5s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6s(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g6s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "Analog I/O group x status."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7s(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Analog I/O group x status."]
-        #[inline(always)]
-        pub const fn set_g7s(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        pub const fn set_gs(&mut self, n: usize, val: bool) {
+            assert!(n < 7usize);
+            let offs = 16usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Iogcsr {
@@ -1440,20 +664,20 @@ pub mod regs {
     impl core::fmt::Debug for Iogcsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Iogcsr")
-                .field("g1e", &self.g1e())
-                .field("g2e", &self.g2e())
-                .field("g3e", &self.g3e())
-                .field("g4e", &self.g4e())
-                .field("g5e", &self.g5e())
-                .field("g6e", &self.g6e())
-                .field("g7e", &self.g7e())
-                .field("g1s", &self.g1s())
-                .field("g2s", &self.g2s())
-                .field("g3s", &self.g3s())
-                .field("g4s", &self.g4s())
-                .field("g5s", &self.g5s())
-                .field("g6s", &self.g6s())
-                .field("g7s", &self.g7s())
+                .field("ge[0]", &self.ge(0usize))
+                .field("ge[1]", &self.ge(1usize))
+                .field("ge[2]", &self.ge(2usize))
+                .field("ge[3]", &self.ge(3usize))
+                .field("ge[4]", &self.ge(4usize))
+                .field("ge[5]", &self.ge(5usize))
+                .field("ge[6]", &self.ge(6usize))
+                .field("gs[0]", &self.gs(0usize))
+                .field("gs[1]", &self.gs(1usize))
+                .field("gs[2]", &self.gs(2usize))
+                .field("gs[3]", &self.gs(3usize))
+                .field("gs[4]", &self.gs(4usize))
+                .field("gs[5]", &self.gs(5usize))
+                .field("gs[6]", &self.gs(6usize))
                 .finish()
         }
     }
@@ -1462,21 +686,21 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Iogcsr {{ g1e: {=bool:?}, g2e: {=bool:?}, g3e: {=bool:?}, g4e: {=bool:?}, g5e: {=bool:?}, g6e: {=bool:?}, g7e: {=bool:?}, g1s: {=bool:?}, g2s: {=bool:?}, g3s: {=bool:?}, g4s: {=bool:?}, g5s: {=bool:?}, g6s: {=bool:?}, g7s: {=bool:?} }}",
-                self.g1e(),
-                self.g2e(),
-                self.g3e(),
-                self.g4e(),
-                self.g5e(),
-                self.g6e(),
-                self.g7e(),
-                self.g1s(),
-                self.g2s(),
-                self.g3s(),
-                self.g4s(),
-                self.g5s(),
-                self.g6s(),
-                self.g7s()
+                "Iogcsr {{ ge[0]: {=bool:?}, ge[1]: {=bool:?}, ge[2]: {=bool:?}, ge[3]: {=bool:?}, ge[4]: {=bool:?}, ge[5]: {=bool:?}, ge[6]: {=bool:?}, gs[0]: {=bool:?}, gs[1]: {=bool:?}, gs[2]: {=bool:?}, gs[3]: {=bool:?}, gs[4]: {=bool:?}, gs[5]: {=bool:?}, gs[6]: {=bool:?} }}",
+                self.ge(0usize),
+                self.ge(1usize),
+                self.ge(2usize),
+                self.ge(3usize),
+                self.ge(4usize),
+                self.ge(5usize),
+                self.ge(6usize),
+                self.gs(0usize),
+                self.gs(1usize),
+                self.gs(2usize),
+                self.gs(3usize),
+                self.gs(4usize),
+                self.gs(5usize),
+                self.gs(6usize)
             )
         }
     }
@@ -1485,341 +709,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Iohcr(pub u32);
     impl Iohcr {
-        #[doc = "G1_IO1 Schmitt trigger hysteresis mode."]
+        #[doc = "Gx_IOy Schmitt trigger hysteresis mode. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[must_use]
         #[inline(always)]
-        pub const fn g1_io1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn io(&self, n: usize) -> bool {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "G1_IO1 Schmitt trigger hysteresis mode."]
+        #[doc = "Gx_IOy Schmitt trigger hysteresis mode. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[inline(always)]
-        pub const fn set_g1_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "G1_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g1_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "G1_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g1_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "G1_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g1_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "G2_IO1 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io1(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO1 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g2_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "G2_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io2(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g2_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "G2_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io3(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g2_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "G2_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io4(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g2_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "G3_IO1 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO1 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g3_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "G3_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io2(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g3_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "G3_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io3(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g3_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "G3_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io4(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g3_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "G4_IO1 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io1(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO1 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g4_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "G4_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io2(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g4_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "G4_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io3(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g4_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "G4_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io4(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g4_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "G5_IO1 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io1(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO1 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g5_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "G5_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io2(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g5_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "G5_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io3(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g5_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "G5_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io4(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g5_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "G6_IO1 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io1(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO1 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g6_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "G6_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io2(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g6_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "G6_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io3(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g6_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "G6_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io4(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g6_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "G7_IO1 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io1(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO1 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g7_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "G7_IO2 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io2(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO2 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g7_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "G7_IO3 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io3(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO3 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g7_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "G7_IO4 Schmitt trigger hysteresis mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io4(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO4 Schmitt trigger hysteresis mode."]
-        #[inline(always)]
-        pub const fn set_g7_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        pub const fn set_io(&mut self, n: usize, val: bool) {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Iohcr {
@@ -1832,34 +736,34 @@ pub mod regs {
     impl core::fmt::Debug for Iohcr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Iohcr")
-                .field("g1_io1", &self.g1_io1())
-                .field("g1_io2", &self.g1_io2())
-                .field("g1_io3", &self.g1_io3())
-                .field("g1_io4", &self.g1_io4())
-                .field("g2_io1", &self.g2_io1())
-                .field("g2_io2", &self.g2_io2())
-                .field("g2_io3", &self.g2_io3())
-                .field("g2_io4", &self.g2_io4())
-                .field("g3_io1", &self.g3_io1())
-                .field("g3_io2", &self.g3_io2())
-                .field("g3_io3", &self.g3_io3())
-                .field("g3_io4", &self.g3_io4())
-                .field("g4_io1", &self.g4_io1())
-                .field("g4_io2", &self.g4_io2())
-                .field("g4_io3", &self.g4_io3())
-                .field("g4_io4", &self.g4_io4())
-                .field("g5_io1", &self.g5_io1())
-                .field("g5_io2", &self.g5_io2())
-                .field("g5_io3", &self.g5_io3())
-                .field("g5_io4", &self.g5_io4())
-                .field("g6_io1", &self.g6_io1())
-                .field("g6_io2", &self.g6_io2())
-                .field("g6_io3", &self.g6_io3())
-                .field("g6_io4", &self.g6_io4())
-                .field("g7_io1", &self.g7_io1())
-                .field("g7_io2", &self.g7_io2())
-                .field("g7_io3", &self.g7_io3())
-                .field("g7_io4", &self.g7_io4())
+                .field("io[0]", &self.io(0usize))
+                .field("io[1]", &self.io(1usize))
+                .field("io[2]", &self.io(2usize))
+                .field("io[3]", &self.io(3usize))
+                .field("io[4]", &self.io(4usize))
+                .field("io[5]", &self.io(5usize))
+                .field("io[6]", &self.io(6usize))
+                .field("io[7]", &self.io(7usize))
+                .field("io[8]", &self.io(8usize))
+                .field("io[9]", &self.io(9usize))
+                .field("io[10]", &self.io(10usize))
+                .field("io[11]", &self.io(11usize))
+                .field("io[12]", &self.io(12usize))
+                .field("io[13]", &self.io(13usize))
+                .field("io[14]", &self.io(14usize))
+                .field("io[15]", &self.io(15usize))
+                .field("io[16]", &self.io(16usize))
+                .field("io[17]", &self.io(17usize))
+                .field("io[18]", &self.io(18usize))
+                .field("io[19]", &self.io(19usize))
+                .field("io[20]", &self.io(20usize))
+                .field("io[21]", &self.io(21usize))
+                .field("io[22]", &self.io(22usize))
+                .field("io[23]", &self.io(23usize))
+                .field("io[24]", &self.io(24usize))
+                .field("io[25]", &self.io(25usize))
+                .field("io[26]", &self.io(26usize))
+                .field("io[27]", &self.io(27usize))
                 .finish()
         }
     }
@@ -1868,35 +772,35 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Iohcr {{ g1_io1: {=bool:?}, g1_io2: {=bool:?}, g1_io3: {=bool:?}, g1_io4: {=bool:?}, g2_io1: {=bool:?}, g2_io2: {=bool:?}, g2_io3: {=bool:?}, g2_io4: {=bool:?}, g3_io1: {=bool:?}, g3_io2: {=bool:?}, g3_io3: {=bool:?}, g3_io4: {=bool:?}, g4_io1: {=bool:?}, g4_io2: {=bool:?}, g4_io3: {=bool:?}, g4_io4: {=bool:?}, g5_io1: {=bool:?}, g5_io2: {=bool:?}, g5_io3: {=bool:?}, g5_io4: {=bool:?}, g6_io1: {=bool:?}, g6_io2: {=bool:?}, g6_io3: {=bool:?}, g6_io4: {=bool:?}, g7_io1: {=bool:?}, g7_io2: {=bool:?}, g7_io3: {=bool:?}, g7_io4: {=bool:?} }}",
-                self.g1_io1(),
-                self.g1_io2(),
-                self.g1_io3(),
-                self.g1_io4(),
-                self.g2_io1(),
-                self.g2_io2(),
-                self.g2_io3(),
-                self.g2_io4(),
-                self.g3_io1(),
-                self.g3_io2(),
-                self.g3_io3(),
-                self.g3_io4(),
-                self.g4_io1(),
-                self.g4_io2(),
-                self.g4_io3(),
-                self.g4_io4(),
-                self.g5_io1(),
-                self.g5_io2(),
-                self.g5_io3(),
-                self.g5_io4(),
-                self.g6_io1(),
-                self.g6_io2(),
-                self.g6_io3(),
-                self.g6_io4(),
-                self.g7_io1(),
-                self.g7_io2(),
-                self.g7_io3(),
-                self.g7_io4()
+                "Iohcr {{ io[0]: {=bool:?}, io[1]: {=bool:?}, io[2]: {=bool:?}, io[3]: {=bool:?}, io[4]: {=bool:?}, io[5]: {=bool:?}, io[6]: {=bool:?}, io[7]: {=bool:?}, io[8]: {=bool:?}, io[9]: {=bool:?}, io[10]: {=bool:?}, io[11]: {=bool:?}, io[12]: {=bool:?}, io[13]: {=bool:?}, io[14]: {=bool:?}, io[15]: {=bool:?}, io[16]: {=bool:?}, io[17]: {=bool:?}, io[18]: {=bool:?}, io[19]: {=bool:?}, io[20]: {=bool:?}, io[21]: {=bool:?}, io[22]: {=bool:?}, io[23]: {=bool:?}, io[24]: {=bool:?}, io[25]: {=bool:?}, io[26]: {=bool:?}, io[27]: {=bool:?} }}",
+                self.io(0usize),
+                self.io(1usize),
+                self.io(2usize),
+                self.io(3usize),
+                self.io(4usize),
+                self.io(5usize),
+                self.io(6usize),
+                self.io(7usize),
+                self.io(8usize),
+                self.io(9usize),
+                self.io(10usize),
+                self.io(11usize),
+                self.io(12usize),
+                self.io(13usize),
+                self.io(14usize),
+                self.io(15usize),
+                self.io(16usize),
+                self.io(17usize),
+                self.io(18usize),
+                self.io(19usize),
+                self.io(20usize),
+                self.io(21usize),
+                self.io(22usize),
+                self.io(23usize),
+                self.io(24usize),
+                self.io(25usize),
+                self.io(26usize),
+                self.io(27usize)
             )
         }
     }
@@ -1905,341 +809,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ioscr(pub u32);
     impl Ioscr {
-        #[doc = "G1_IO1 sampling mode."]
+        #[doc = "Gx_IOy sampling mode. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[must_use]
         #[inline(always)]
-        pub const fn g1_io1(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
+        pub const fn io(&self, n: usize) -> bool {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "G1_IO1 sampling mode."]
+        #[doc = "Gx_IOy sampling mode. Index is 4*(x-1) + (y-1) for group x = 1..7, I/O y = 1..4."]
         #[inline(always)]
-        pub const fn set_g1_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "G1_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io2(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g1_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "G1_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io3(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g1_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "G1_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g1_io4(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G1_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g1_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-        #[doc = "G2_IO1 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io1(&self) -> bool {
-            let val = (self.0 >> 4usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO1 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g2_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-        }
-        #[doc = "G2_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io2(&self) -> bool {
-            let val = (self.0 >> 5usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g2_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-        }
-        #[doc = "G2_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io3(&self) -> bool {
-            let val = (self.0 >> 6usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g2_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-        }
-        #[doc = "G2_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g2_io4(&self) -> bool {
-            let val = (self.0 >> 7usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G2_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g2_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-        }
-        #[doc = "G3_IO1 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO1 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g3_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "G3_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io2(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g3_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "G3_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io3(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g3_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
-        }
-        #[doc = "G3_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g3_io4(&self) -> bool {
-            let val = (self.0 >> 11usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G3_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g3_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
-        }
-        #[doc = "G4_IO1 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io1(&self) -> bool {
-            let val = (self.0 >> 12usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO1 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g4_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
-        }
-        #[doc = "G4_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io2(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g4_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "G4_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io3(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g4_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "G4_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g4_io4(&self) -> bool {
-            let val = (self.0 >> 15usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G4_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g4_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
-        }
-        #[doc = "G5_IO1 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io1(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO1 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g5_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
-        #[doc = "G5_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io2(&self) -> bool {
-            let val = (self.0 >> 17usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g5_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
-        }
-        #[doc = "G5_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io3(&self) -> bool {
-            let val = (self.0 >> 18usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g5_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
-        }
-        #[doc = "G5_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g5_io4(&self) -> bool {
-            let val = (self.0 >> 19usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G5_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g5_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
-        }
-        #[doc = "G6_IO1 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io1(&self) -> bool {
-            let val = (self.0 >> 20usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO1 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g6_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
-        }
-        #[doc = "G6_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io2(&self) -> bool {
-            let val = (self.0 >> 21usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g6_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
-        }
-        #[doc = "G6_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io3(&self) -> bool {
-            let val = (self.0 >> 22usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g6_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
-        }
-        #[doc = "G6_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g6_io4(&self) -> bool {
-            let val = (self.0 >> 23usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G6_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g6_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
-        }
-        #[doc = "G7_IO1 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io1(&self) -> bool {
-            let val = (self.0 >> 24usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO1 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g7_io1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "G7_IO2 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io2(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO2 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g7_io2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
-        }
-        #[doc = "G7_IO3 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io3(&self) -> bool {
-            let val = (self.0 >> 26usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO3 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g7_io3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
-        }
-        #[doc = "G7_IO4 sampling mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn g7_io4(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "G7_IO4 sampling mode."]
-        #[inline(always)]
-        pub const fn set_g7_io4(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        pub const fn set_io(&mut self, n: usize, val: bool) {
+            assert!(n < 28usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Ioscr {
@@ -2252,34 +836,34 @@ pub mod regs {
     impl core::fmt::Debug for Ioscr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Ioscr")
-                .field("g1_io1", &self.g1_io1())
-                .field("g1_io2", &self.g1_io2())
-                .field("g1_io3", &self.g1_io3())
-                .field("g1_io4", &self.g1_io4())
-                .field("g2_io1", &self.g2_io1())
-                .field("g2_io2", &self.g2_io2())
-                .field("g2_io3", &self.g2_io3())
-                .field("g2_io4", &self.g2_io4())
-                .field("g3_io1", &self.g3_io1())
-                .field("g3_io2", &self.g3_io2())
-                .field("g3_io3", &self.g3_io3())
-                .field("g3_io4", &self.g3_io4())
-                .field("g4_io1", &self.g4_io1())
-                .field("g4_io2", &self.g4_io2())
-                .field("g4_io3", &self.g4_io3())
-                .field("g4_io4", &self.g4_io4())
-                .field("g5_io1", &self.g5_io1())
-                .field("g5_io2", &self.g5_io2())
-                .field("g5_io3", &self.g5_io3())
-                .field("g5_io4", &self.g5_io4())
-                .field("g6_io1", &self.g6_io1())
-                .field("g6_io2", &self.g6_io2())
-                .field("g6_io3", &self.g6_io3())
-                .field("g6_io4", &self.g6_io4())
-                .field("g7_io1", &self.g7_io1())
-                .field("g7_io2", &self.g7_io2())
-                .field("g7_io3", &self.g7_io3())
-                .field("g7_io4", &self.g7_io4())
+                .field("io[0]", &self.io(0usize))
+                .field("io[1]", &self.io(1usize))
+                .field("io[2]", &self.io(2usize))
+                .field("io[3]", &self.io(3usize))
+                .field("io[4]", &self.io(4usize))
+                .field("io[5]", &self.io(5usize))
+                .field("io[6]", &self.io(6usize))
+                .field("io[7]", &self.io(7usize))
+                .field("io[8]", &self.io(8usize))
+                .field("io[9]", &self.io(9usize))
+                .field("io[10]", &self.io(10usize))
+                .field("io[11]", &self.io(11usize))
+                .field("io[12]", &self.io(12usize))
+                .field("io[13]", &self.io(13usize))
+                .field("io[14]", &self.io(14usize))
+                .field("io[15]", &self.io(15usize))
+                .field("io[16]", &self.io(16usize))
+                .field("io[17]", &self.io(17usize))
+                .field("io[18]", &self.io(18usize))
+                .field("io[19]", &self.io(19usize))
+                .field("io[20]", &self.io(20usize))
+                .field("io[21]", &self.io(21usize))
+                .field("io[22]", &self.io(22usize))
+                .field("io[23]", &self.io(23usize))
+                .field("io[24]", &self.io(24usize))
+                .field("io[25]", &self.io(25usize))
+                .field("io[26]", &self.io(26usize))
+                .field("io[27]", &self.io(27usize))
                 .finish()
         }
     }
@@ -2288,35 +872,35 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ioscr {{ g1_io1: {=bool:?}, g1_io2: {=bool:?}, g1_io3: {=bool:?}, g1_io4: {=bool:?}, g2_io1: {=bool:?}, g2_io2: {=bool:?}, g2_io3: {=bool:?}, g2_io4: {=bool:?}, g3_io1: {=bool:?}, g3_io2: {=bool:?}, g3_io3: {=bool:?}, g3_io4: {=bool:?}, g4_io1: {=bool:?}, g4_io2: {=bool:?}, g4_io3: {=bool:?}, g4_io4: {=bool:?}, g5_io1: {=bool:?}, g5_io2: {=bool:?}, g5_io3: {=bool:?}, g5_io4: {=bool:?}, g6_io1: {=bool:?}, g6_io2: {=bool:?}, g6_io3: {=bool:?}, g6_io4: {=bool:?}, g7_io1: {=bool:?}, g7_io2: {=bool:?}, g7_io3: {=bool:?}, g7_io4: {=bool:?} }}",
-                self.g1_io1(),
-                self.g1_io2(),
-                self.g1_io3(),
-                self.g1_io4(),
-                self.g2_io1(),
-                self.g2_io2(),
-                self.g2_io3(),
-                self.g2_io4(),
-                self.g3_io1(),
-                self.g3_io2(),
-                self.g3_io3(),
-                self.g3_io4(),
-                self.g4_io1(),
-                self.g4_io2(),
-                self.g4_io3(),
-                self.g4_io4(),
-                self.g5_io1(),
-                self.g5_io2(),
-                self.g5_io3(),
-                self.g5_io4(),
-                self.g6_io1(),
-                self.g6_io2(),
-                self.g6_io3(),
-                self.g6_io4(),
-                self.g7_io1(),
-                self.g7_io2(),
-                self.g7_io3(),
-                self.g7_io4()
+                "Ioscr {{ io[0]: {=bool:?}, io[1]: {=bool:?}, io[2]: {=bool:?}, io[3]: {=bool:?}, io[4]: {=bool:?}, io[5]: {=bool:?}, io[6]: {=bool:?}, io[7]: {=bool:?}, io[8]: {=bool:?}, io[9]: {=bool:?}, io[10]: {=bool:?}, io[11]: {=bool:?}, io[12]: {=bool:?}, io[13]: {=bool:?}, io[14]: {=bool:?}, io[15]: {=bool:?}, io[16]: {=bool:?}, io[17]: {=bool:?}, io[18]: {=bool:?}, io[19]: {=bool:?}, io[20]: {=bool:?}, io[21]: {=bool:?}, io[22]: {=bool:?}, io[23]: {=bool:?}, io[24]: {=bool:?}, io[25]: {=bool:?}, io[26]: {=bool:?}, io[27]: {=bool:?} }}",
+                self.io(0usize),
+                self.io(1usize),
+                self.io(2usize),
+                self.io(3usize),
+                self.io(4usize),
+                self.io(5usize),
+                self.io(6usize),
+                self.io(7usize),
+                self.io(8usize),
+                self.io(9usize),
+                self.io(10usize),
+                self.io(11usize),
+                self.io(12usize),
+                self.io(13usize),
+                self.io(14usize),
+                self.io(15usize),
+                self.io(16usize),
+                self.io(17usize),
+                self.io(18usize),
+                self.io(19usize),
+                self.io(20usize),
+                self.io(21usize),
+                self.io(22usize),
+                self.io(23usize),
+                self.io(24usize),
+                self.io(25usize),
+                self.io(26usize),
+                self.io(27usize)
             )
         }
     }
@@ -2374,6 +958,223 @@ pub mod regs {
                 self.eoaf(),
                 self.mcef()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Am {
+        #[doc = "Normal acquisition mode (acquisition starts as soon as START bit is set)."]
+        Normal = 0x0,
+        #[doc = "Synchronized acquisition mode (acquisition starts if START bit is set and when the selected signal is detected on the SYNC input pin)."]
+        Synchronized = 0x01,
+    }
+    impl Am {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Am {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Am {
+        #[inline(always)]
+        fn from(val: u8) -> Am {
+            Am::from_bits(val)
+        }
+    }
+    impl From<Am> for u8 {
+        #[inline(always)]
+        fn from(val: Am) -> u8 {
+            Am::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Iodef {
+        #[doc = "I/Os are forced to output push-pull low."]
+        OutputPushPullLow = 0x0,
+        #[doc = "I/Os are in input floating."]
+        InputFloating = 0x01,
+    }
+    impl Iodef {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Iodef {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Iodef {
+        #[inline(always)]
+        fn from(val: u8) -> Iodef {
+            Iodef::from_bits(val)
+        }
+    }
+    impl From<Iodef> for u8 {
+        #[inline(always)]
+        fn from(val: Iodef) -> u8 {
+            Iodef::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Mcv {
+        #[doc = "255 charge transfer pulses."]
+        Max255 = 0x0,
+        #[doc = "511 charge transfer pulses."]
+        Max511 = 0x01,
+        #[doc = "1023 charge transfer pulses."]
+        Max1023 = 0x02,
+        #[doc = "2047 charge transfer pulses."]
+        Max2047 = 0x03,
+        #[doc = "4095 charge transfer pulses."]
+        Max4095 = 0x04,
+        #[doc = "8191 charge transfer pulses."]
+        Max8191 = 0x05,
+        #[doc = "16383 charge transfer pulses."]
+        Max16383 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Mcv {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Mcv {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Mcv {
+        #[inline(always)]
+        fn from(val: u8) -> Mcv {
+            Mcv::from_bits(val)
+        }
+    }
+    impl From<Mcv> for u8 {
+        #[inline(always)]
+        fn from(val: Mcv) -> u8 {
+            Mcv::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Pgpsc {
+        #[doc = "fHCLK"]
+        Div1 = 0x0,
+        #[doc = "fHCLK / 2"]
+        Div2 = 0x01,
+        #[doc = "fHCLK / 4"]
+        Div4 = 0x02,
+        #[doc = "fHCLK / 8"]
+        Div8 = 0x03,
+        #[doc = "fHCLK / 16"]
+        Div16 = 0x04,
+        #[doc = "fHCLK / 32"]
+        Div32 = 0x05,
+        #[doc = "fHCLK / 64"]
+        Div64 = 0x06,
+        #[doc = "fHCLK / 128"]
+        Div128 = 0x07,
+    }
+    impl Pgpsc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Pgpsc {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Pgpsc {
+        #[inline(always)]
+        fn from(val: u8) -> Pgpsc {
+            Pgpsc::from_bits(val)
+        }
+    }
+    impl From<Pgpsc> for u8 {
+        #[inline(always)]
+        fn from(val: Pgpsc) -> u8 {
+            Pgpsc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sspsc {
+        #[doc = "fHCLK"]
+        Div1 = 0x0,
+        #[doc = "fHCLK / 2"]
+        Div2 = 0x01,
+    }
+    impl Sspsc {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sspsc {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sspsc {
+        #[inline(always)]
+        fn from(val: u8) -> Sspsc {
+            Sspsc::from_bits(val)
+        }
+    }
+    impl From<Sspsc> for u8 {
+        #[inline(always)]
+        fn from(val: Sspsc) -> u8 {
+            Sspsc::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Syncpol {
+        #[doc = "Falling edge only."]
+        FallingEdge = 0x0,
+        #[doc = "Rising edge and high level."]
+        RisingEdgeHighLevel = 0x01,
+    }
+    impl Syncpol {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Syncpol {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Syncpol {
+        #[inline(always)]
+        fn from(val: u8) -> Syncpol {
+            Syncpol::from_bits(val)
+        }
+    }
+    impl From<Syncpol> for u8 {
+        #[inline(always)]
+        fn from(val: Syncpol) -> u8 {
+            Syncpol::to_bits(val)
         }
     }
 }

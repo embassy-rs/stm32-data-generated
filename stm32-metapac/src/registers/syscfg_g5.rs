@@ -700,7 +700,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sec"),
+                    enumm: None,
                 },
                 Field {
                     name: "classbsec",
@@ -708,7 +708,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sec"),
+                    enumm: None,
                 },
                 Field {
                     name: "fpusec",
@@ -716,7 +716,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Sec"),
+                    enumm: None,
                 },
             ],
         },
@@ -779,11 +779,20 @@ pub(crate) static REGISTERS: IR = IR {
             name: "DbgcfgLock",
             description: None,
             bit_size: 8,
-            variants: &[EnumVariant {
-                name: "Allowed",
-                description: Some("Writes to SBS_DBGCR and SBS_DBGCR2 allowed (default)"),
-                value: 180,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "Allowed",
+                    description: Some("Writes to SBS_DBGCR allowed (default)"),
+                    value: 180,
+                },
+                EnumVariant {
+                    name: "Locked",
+                    description: Some(
+                        "Recommended value to lock the debug configuration (any value other than 0xB4 locks it)",
+                    ),
+                    value: 195,
+                },
+            ],
         },
         Enum {
             name: "EpochSel",
@@ -799,6 +808,13 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "SecEpoch",
                     description: Some("SEC_EPOCH counter input selected"),
                     value: 1,
+                },
+                EnumVariant {
+                    name: "Zero",
+                    description: Some(
+                        "EPOCH forced to zero, used to retrieve the PUF reference value at boot (value 3 also forces zero)",
+                    ),
+                    value: 2,
                 },
             ],
         },
@@ -860,23 +876,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "NoIncrement",
                     description: Some("No increment"),
                     value: 180,
-                },
-            ],
-        },
-        Enum {
-            name: "Sec",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Any",
-                    description: Some("Register accessible through secure or non-secure transaction"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Secure",
-                    description: Some("Register only accessible through secure transaction"),
-                    value: 1,
                 },
             ],
         },

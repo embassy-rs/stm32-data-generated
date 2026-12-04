@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "OctoSPI"]
+#[doc = "OctoSPI. On STM32WBA2 (XSPI1) only CR, DCR1, DCR2, DCR3, SR, FCR, DLR, AR, DR, CCR, TCR, IR, ABR and LPTR are implemented; the remaining registers are reserved there."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Octospi {
     ptr: *mut u8,
@@ -149,7 +149,7 @@ impl Octospi {
     pub const fn wabr(self) -> crate::common::Reg<regs::Wabr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x01a0usize) as _) }
     }
-    #[doc = "OCTOSPI HyperBus latency configuration register"]
+    #[doc = "HyperBus latency configuration register"]
     #[inline(always)]
     pub const fn hlcr(self) -> crate::common::Reg<regs::Hlcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0200usize) as _) }
@@ -198,7 +198,7 @@ pub mod regs {
     pub struct Ar(pub u32);
     impl Ar {
         #[doc = "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR\\[0\\]
-is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
+is forced to 0. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
         #[must_use]
         #[inline(always)]
         pub const fn address(&self) -> u32 {
@@ -206,7 +206,7 @@ is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 
             val as u32
         }
         #[doc = "Address to be sent to the external device. In HyperBus protocol, this field must be even as this protocol is 16-bit word oriented. In dual-memory configuration, AR\\[0\\]
-is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
+is forced to 0. Writes to. this field are ignored when BUSY = 1 or when FMODE = 11 (Memory-mapped mode)."]
         #[inline(always)]
         pub const fn set_address(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -379,14 +379,14 @@ is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 
         pub const fn set_dqse(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "Send instruction only once mode. This bit has no effect when IMODE = 00 (see )."]
+        #[doc = "Send instruction only once mode. This bit has no effect when IMODE = 00. Only on STM32L5 and STM32U3 (reserved on STM32H5, STM32C5, STM32G5 and STM32WBA2)."]
         #[must_use]
         #[inline(always)]
         pub const fn sioo(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Send instruction only once mode. This bit has no effect when IMODE = 00 (see )."]
+        #[doc = "Send instruction only once mode. This bit has no effect when IMODE = 00. Only on STM32L5 and STM32U3 (reserved on STM32H5, STM32C5, STM32G5 and STM32WBA2)."]
         #[inline(always)]
         pub const fn set_sioo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -507,31 +507,31 @@ is forced to 1. Writes to. this field are ignored when BUSY = 1 or when FMODE = 
         pub const fn set_dmm(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Flash select. This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected."]
+        #[doc = "Flash select (called MSEL in RM0481 ch.24 and RM0487). This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected. Reserved on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2, which have the memory select bit at bit 30 (MSEL) instead."]
         #[must_use]
         #[inline(always)]
         pub const fn fsel(&self) -> super::vals::FlashSelect {
             let val = (self.0 >> 7usize) & 0x01;
             super::vals::FlashSelect::from_bits(val as u8)
         }
-        #[doc = "Flash select. This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected."]
+        #[doc = "Flash select (called MSEL in RM0481 ch.24 and RM0487). This bit selects the Flash memory to be addressed in Single-, Dual-, Quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when Octal-SPI mode is selected. Reserved on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2, which have the memory select bit at bit 30 (MSEL) instead."]
         #[inline(always)]
         pub const fn set_fsel(&mut self, val: super::vals::FlashSelect) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
         }
-        #[doc = "FIFO threshold level. This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
+        #[doc = "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
 value."]
         #[must_use]
         #[inline(always)]
-        pub const fn fthres(&self) -> super::vals::Threshold {
+        pub const fn fthres(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x1f;
-            super::vals::Threshold::from_bits(val as u8)
+            val as u8
         }
-        #[doc = "FIFO threshold level. This field defines, in Indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR, to be set. ... Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
+        #[doc = "FIFO threshold level. This field defines, in indirect mode, the threshold number of bytes in the FIFO that causes the FIFO threshold flag FTF in SR to be set: FTF is set when there are FTHRES+1 or more free bytes (indirect-write) or valid bytes (indirect-read) in the FIFO. Note: If DMAEN = 1, the DMA controller for the corresponding channel must be disabled before changing the FTHRES\\[4:0\\]
 value."]
         #[inline(always)]
-        pub const fn set_fthres(&mut self, val: super::vals::Threshold) {
-            self.0 = (self.0 & !(0x1f << 8usize)) | (((val.to_bits() as u32) & 0x1f) << 8usize);
+        pub const fn set_fthres(&mut self, val: u8) {
+            self.0 = (self.0 & !(0x1f << 8usize)) | (((val as u32) & 0x1f) << 8usize);
         }
         #[doc = "Transfer error interrupt enable. This bit enables the transfer error interrupt."]
         #[must_use]
@@ -569,14 +569,14 @@ value."]
         pub const fn set_ftie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "Status match interrupt enable. This bit enables the status match interrupt."]
+        #[doc = "Status match interrupt enable. This bit enables the status match interrupt. Not on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn smie(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "Status match interrupt enable. This bit enables the status match interrupt."]
+        #[doc = "Status match interrupt enable. This bit enables the status match interrupt. Not on STM32WBA2."]
         #[inline(always)]
         pub const fn set_smie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
@@ -593,29 +593,65 @@ value."]
         pub const fn set_toie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "Automatic status-polling mode stop. This bit determines if the Automatic status-polling mode is stopped after a match."]
+        #[doc = "Bus error interrupt enable. This bit enables the bus error interrupt. Only on STM32H543/553."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn berrie(&self) -> bool {
+            let val = (self.0 >> 21usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Bus error interrupt enable. This bit enables the bus error interrupt. Only on STM32H543/553."]
+        #[inline(always)]
+        pub const fn set_berrie(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        }
+        #[doc = "Automatic status-polling mode stop. This bit determines if the Automatic status-polling mode is stopped after a match. Not on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn apms(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "Automatic status-polling mode stop. This bit determines if the Automatic status-polling mode is stopped after a match."]
+        #[doc = "Automatic status-polling mode stop. This bit determines if the Automatic status-polling mode is stopped after a match. Not on STM32WBA2."]
         #[inline(always)]
         pub const fn set_apms(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "Polling match mode. This bit indicates which method must be used to determine a match during the Automatic status-polling mode."]
+        #[doc = "Polling match mode. This bit indicates which method must be used to determine a match during the Automatic status-polling mode. Not on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn pmm(&self) -> super::vals::MatchMode {
             let val = (self.0 >> 23usize) & 0x01;
             super::vals::MatchMode::from_bits(val as u8)
         }
-        #[doc = "Polling match mode. This bit indicates which method must be used to determine a match during the Automatic status-polling mode."]
+        #[doc = "Polling match mode. This bit indicates which method must be used to determine a match during the Automatic status-polling mode. Not on STM32WBA2."]
         #[inline(always)]
         pub const fn set_pmm(&mut self, val: super::vals::MatchMode) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val.to_bits() as u32) & 0x01) << 23usize);
+        }
+        #[doc = "Chip-select selection. This bit indicates to the I/O manager if it must copy NCS to NCS1 or NCS2. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cssel(&self) -> super::vals::Cssel {
+            let val = (self.0 >> 24usize) & 0x01;
+            super::vals::Cssel::from_bits(val as u8)
+        }
+        #[doc = "Chip-select selection. This bit indicates to the I/O manager if it must copy NCS to NCS1 or NCS2. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2."]
+        #[inline(always)]
+        pub const fn set_cssel(&mut self, val: super::vals::Cssel) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val.to_bits() as u32) & 0x01) << 24usize);
+        }
+        #[doc = "No prefetch data. This bit disables the automatic prefetch in the external memory. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn nopref(&self) -> bool {
+            let val = (self.0 >> 25usize) & 0x01;
+            val != 0
+        }
+        #[doc = "No prefetch data. This bit disables the automatic prefetch in the external memory. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2."]
+        #[inline(always)]
+        pub const fn set_nopref(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
         #[doc = "Functional mode. This field defines the OCTOSPI functional mode of operation. If DMAEN = 1 already, then the DMA controller for the corresponding channel must be disabled before changing the FMODE\\[1:0\\]
 value. If FMODE\\[1:0\\]
@@ -634,6 +670,18 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         #[inline(always)]
         pub const fn set_fmode(&mut self, val: super::vals::FunctionalMode) {
             self.0 = (self.0 & !(0x03 << 28usize)) | (((val.to_bits() as u32) & 0x03) << 28usize);
+        }
+        #[doc = "External memory select. This bit selects the external memory to be addressed in single-, dual-, quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when octal-SPI mode is selected. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2 (the other chips have FSEL at bit 7)."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn msel(&self) -> super::vals::FlashSelect {
+            let val = (self.0 >> 30usize) & 0x01;
+            super::vals::FlashSelect::from_bits(val as u8)
+        }
+        #[doc = "External memory select. This bit selects the external memory to be addressed in single-, dual-, quad-SPI mode in single-memory configuration (when DMM = 0). This bit is ignored when DMM = 1 or when octal-SPI mode is selected. Only on STM32H543/553, STM32H5E/H5F, STM32C5, STM32G5 and STM32WBA2 (the other chips have FSEL at bit 7)."]
+        #[inline(always)]
+        pub const fn set_msel(&mut self, val: super::vals::FlashSelect) {
+            self.0 = (self.0 & !(0x01 << 30usize)) | (((val.to_bits() as u32) & 0x01) << 30usize);
         }
     }
     impl Default for Cr {
@@ -658,9 +706,13 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
                 .field("ftie", &self.ftie())
                 .field("smie", &self.smie())
                 .field("toie", &self.toie())
+                .field("berrie", &self.berrie())
                 .field("apms", &self.apms())
                 .field("pmm", &self.pmm())
+                .field("cssel", &self.cssel())
+                .field("nopref", &self.nopref())
                 .field("fmode", &self.fmode())
+                .field("msel", &self.msel())
                 .finish()
         }
     }
@@ -669,7 +721,7 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, dmm: {=bool:?}, fsel: {:?}, fthres: {:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, apms: {=bool:?}, pmm: {:?}, fmode: {:?} }}",
+                "Cr {{ en: {=bool:?}, abort: {=bool:?}, dmaen: {=bool:?}, tcen: {=bool:?}, dmm: {=bool:?}, fsel: {:?}, fthres: {=u8:?}, teie: {=bool:?}, tcie: {=bool:?}, ftie: {=bool:?}, smie: {=bool:?}, toie: {=bool:?}, berrie: {=bool:?}, apms: {=bool:?}, pmm: {:?}, cssel: {:?}, nopref: {=bool:?}, fmode: {:?}, msel: {:?} }}",
                 self.en(),
                 self.abort(),
                 self.dmaen(),
@@ -682,9 +734,13 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
                 self.ftie(),
                 self.smie(),
                 self.toie(),
+                self.berrie(),
                 self.apms(),
                 self.pmm(),
-                self.fmode()
+                self.cssel(),
+                self.nopref(),
+                self.fmode(),
+                self.msel()
             )
         }
     }
@@ -693,14 +749,14 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dcr1(pub u32);
     impl Dcr1 {
-        #[doc = "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1)."]
+        #[doc = "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1). Read-only 0 (mode 0 only) on STM32C5 and STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn ckmode(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1)."]
+        #[doc = "Mode 0/Mode 3 This bit indicates the level taken by the CLK between commands (when NCS = 1). Read-only 0 (mode 0 only) on STM32C5 and STM32WBA2."]
         #[inline(always)]
         pub const fn set_ckmode(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -729,14 +785,14 @@ are wrongly updated while DMAEN = 1, the DMA request signal automatically goes t
         pub const fn set_dlybyp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ..."]
+        #[doc = "Chip-select high time. CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ... Only bits 10:8 (CSHT\\[2:0\\], up to 8 cycles) are implemented on STM32L5."]
         #[must_use]
         #[inline(always)]
         pub const fn csht(&self) -> u8 {
             let val = (self.0 >> 8usize) & 0x3f;
             val as u8
         }
-        #[doc = "Chip-select high time CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ..."]
+        #[doc = "Chip-select high time. CSHT + 1 defines the minimum number of CLK cycles where the chip-select (NCS) must remain high between commands issued to the external device. ... Only bits 10:8 (CSHT\\[2:0\\], up to 8 cycles) are implemented on STM32L5."]
         #[inline(always)]
         pub const fn set_csht(&mut self, val: u8) {
             self.0 = (self.0 & !(0x3f << 8usize)) | (((val as u32) & 0x3f) << 8usize);
@@ -755,8 +811,20 @@ indicates the total capacity of the two devices together."]
         pub const fn set_devsize(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 16usize)) | (((val as u32) & 0x1f) << 16usize);
         }
+        #[doc = "Extended memory support. When set, the OCTOSPI automatically controls which of NCS1 or NCS2 is active depending on the address of the transfer; otherwise NCS1/NCS2 follow CR.CSSEL. Only on STM32H543/553, STM32H5E/H5F, STM32C5 and STM32G5."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn extendmem(&self) -> bool {
+            let val = (self.0 >> 21usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Extended memory support. When set, the OCTOSPI automatically controls which of NCS1 or NCS2 is active depending on the address of the transfer; otherwise NCS1/NCS2 follow CR.CSSEL. Only on STM32H543/553, STM32H5E/H5F, STM32C5 and STM32G5."]
+        #[inline(always)]
+        pub const fn set_extendmem(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
+        }
         #[doc = "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP\\[2:0\\]
-for memories different from Micron. Others: Reserved"]
+for memories different from Micron. HyperBus modes (100, 101) are not available on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn mtyp(&self) -> super::vals::MemType {
@@ -764,7 +832,7 @@ for memories different from Micron. Others: Reserved"]
             super::vals::MemType::from_bits(val as u8)
         }
         #[doc = "Memory type. This bit indicates the type of memory to be supported. Note: In. this mode, DQS signal polarity is inverted with respect to the memory clock signal. This is the default value and care must be taken to change MTYP\\[2:0\\]
-for memories different from Micron. Others: Reserved"]
+for memories different from Micron. HyperBus modes (100, 101) are not available on STM32WBA2."]
         #[inline(always)]
         pub const fn set_mtyp(&mut self, val: super::vals::MemType) {
             self.0 = (self.0 & !(0x07 << 24usize)) | (((val.to_bits() as u32) & 0x07) << 24usize);
@@ -785,6 +853,7 @@ for memories different from Micron. Others: Reserved"]
                 .field("dlybyp", &self.dlybyp())
                 .field("csht", &self.csht())
                 .field("devsize", &self.devsize())
+                .field("extendmem", &self.extendmem())
                 .field("mtyp", &self.mtyp())
                 .finish()
         }
@@ -794,12 +863,13 @@ for memories different from Micron. Others: Reserved"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dcr1 {{ ckmode: {=bool:?}, frck: {=bool:?}, dlybyp: {=bool:?}, csht: {=u8:?}, devsize: {=u8:?}, mtyp: {:?} }}",
+                "Dcr1 {{ ckmode: {=bool:?}, frck: {=bool:?}, dlybyp: {=bool:?}, csht: {=u8:?}, devsize: {=u8:?}, extendmem: {=bool:?}, mtyp: {:?} }}",
                 self.ckmode(),
                 self.frck(),
                 self.dlybyp(),
                 self.csht(),
                 self.devsize(),
+                self.extendmem(),
                 self.mtyp()
             )
         }
@@ -821,17 +891,17 @@ for memories different from Micron. Others: Reserved"]
         pub const fn set_prescaler(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
-        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the OCTOSPI1_WPIR register. 110-111: Reserved"]
+        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the WPIR register. Not on STM32WBA2."]
         #[must_use]
         #[inline(always)]
-        pub const fn wrapsize(&self) -> u8 {
+        pub const fn wrapsize(&self) -> super::vals::WrapSize {
             let val = (self.0 >> 16usize) & 0x07;
-            val as u8
+            super::vals::WrapSize::from_bits(val as u8)
         }
-        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the OCTOSPI1_WPIR register. 110-111: Reserved"]
+        #[doc = "Wrap size. This field indicates the wrap size to which the memory is configured. For memories which have a separate command for wrapped instructions, this field indicates the wrap-size associated with the command held in the WPIR register. Not on STM32WBA2."]
         #[inline(always)]
-        pub const fn set_wrapsize(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 16usize)) | (((val as u32) & 0x07) << 16usize);
+        pub const fn set_wrapsize(&mut self, val: super::vals::WrapSize) {
+            self.0 = (self.0 & !(0x07 << 16usize)) | (((val.to_bits() as u32) & 0x07) << 16usize);
         }
     }
     impl Default for Dcr2 {
@@ -854,7 +924,7 @@ for memories different from Micron. Others: Reserved"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Dcr2 {{ prescaler: {=u8:?}, wrapsize: {=u8:?} }}",
+                "Dcr2 {{ prescaler: {=u8:?}, wrapsize: {:?} }}",
                 self.prescaler(),
                 self.wrapsize()
             )
@@ -865,6 +935,18 @@ for memories different from Micron. Others: Reserved"]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Dcr3(pub u32);
     impl Dcr3 {
+        #[doc = "Maximum transfer. This field enables the communication regulation feature. The NCS is released every MAXTRAN+1 clock cycles when the other OCTOSPI requests the access to the bus. 0 disables the feature. Only on STM32H5E/H5F."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn maxtran(&self) -> u8 {
+            let val = (self.0 >> 0usize) & 0xff;
+            val as u8
+        }
+        #[doc = "Maximum transfer. This field enables the communication regulation feature. The NCS is released every MAXTRAN+1 clock cycles when the other OCTOSPI requests the access to the bus. 0 disables the feature. Only on STM32H5E/H5F."]
+        #[inline(always)]
+        pub const fn set_maxtran(&mut self, val: u8) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        }
         #[doc = "NCS boundary. This field enables the transaction boundary feature. When active, a minimum value of 3 is recommended. The NCS is released on each boundary of 2CSBOUND bytes. others: NCS boundary set to 2CSBOUND bytes"]
         #[must_use]
         #[inline(always)]
@@ -887,13 +969,21 @@ for memories different from Micron. Others: Reserved"]
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Dcr3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Dcr3").field("csbound", &self.csbound()).finish()
+            f.debug_struct("Dcr3")
+                .field("maxtran", &self.maxtran())
+                .field("csbound", &self.csbound())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Dcr3 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dcr3 {{ csbound: {=u8:?} }}", self.csbound())
+            defmt::write!(
+                f,
+                "Dcr3 {{ maxtran: {=u8:?}, csbound: {=u8:?} }}",
+                self.maxtran(),
+                self.csbound()
+            )
         }
     }
     #[doc = "device configuration register 4"]
@@ -1037,14 +1127,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         pub const fn set_ctcf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Clear status match flag Writing 1 clears the SMF flag in the SR register."]
+        #[doc = "Clear status match flag Writing 1 clears the SMF flag in the SR register. Not on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn csmf(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Clear status match flag Writing 1 clears the SMF flag in the SR register."]
+        #[doc = "Clear status match flag Writing 1 clears the SMF flag in the SR register. Not on STM32WBA2."]
         #[inline(always)]
         pub const fn set_csmf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -1061,6 +1151,18 @@ and a half-word read must read DATA\\[15:0\\]."]
         pub const fn set_ctof(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
+        #[doc = "Clear bus error flag. Writing 1 clears the BERRF flag in the SR register. Only on STM32H543/553."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn cberrf(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Clear bus error flag. Writing 1 clears the BERRF flag in the SR register. Only on STM32H543/553."]
+        #[inline(always)]
+        pub const fn set_cberrf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
     }
     impl Default for Fcr {
         #[inline(always)]
@@ -1076,6 +1178,7 @@ and a half-word read must read DATA\\[15:0\\]."]
                 .field("ctcf", &self.ctcf())
                 .field("csmf", &self.csmf())
                 .field("ctof", &self.ctof())
+                .field("cberrf", &self.cberrf())
                 .finish()
         }
     }
@@ -1084,15 +1187,16 @@ and a half-word read must read DATA\\[15:0\\]."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Fcr {{ ctef: {=bool:?}, ctcf: {=bool:?}, csmf: {=bool:?}, ctof: {=bool:?} }}",
+                "Fcr {{ ctef: {=bool:?}, ctcf: {=bool:?}, csmf: {=bool:?}, ctof: {=bool:?}, cberrf: {=bool:?} }}",
                 self.ctef(),
                 self.ctcf(),
                 self.csmf(),
-                self.ctof()
+                self.ctof(),
+                self.cberrf()
             )
         }
     }
-    #[doc = "OCTOSPI HyperBus latency configuration register"]
+    #[doc = "HyperBus latency configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Hlcr(pub u32);
@@ -1325,14 +1429,14 @@ and a half-word read must read DATA\\[15:0\\]."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Psmkr(pub u32);
     impl Psmkr {
-        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n:"]
+        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR."]
         #[must_use]
         #[inline(always)]
         pub const fn mask(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0xffff_ffff;
             val as u32
         }
-        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n:"]
+        #[doc = "Status mask Mask to be applied to the status bytes received in Automatic status-polling mode For bit n: 0 = bit n of the data received in automatic status-polling mode is masked and its value is not considered in the matching logic, 1 = bit n is unmasked and its value is compared with the value of bit n of PSMAR."]
         #[inline(always)]
         pub const fn set_mask(&mut self, val: u32) {
             self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
@@ -1397,14 +1501,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         pub const fn set_ftf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "Status match flag. This bit is set in Automatic status-polling mode when the unmasked received data matches the corresponding bits in the match register (PSMAR). It is cleared by writing 1 to CSMF."]
+        #[doc = "Status match flag. This bit is set in Automatic status-polling mode when the unmasked received data matches the corresponding bits in the match register (PSMAR). It is cleared by writing 1 to CSMF. Not on STM32WBA2."]
         #[must_use]
         #[inline(always)]
         pub const fn smf(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "Status match flag. This bit is set in Automatic status-polling mode when the unmasked received data matches the corresponding bits in the match register (PSMAR). It is cleared by writing 1 to CSMF."]
+        #[doc = "Status match flag. This bit is set in Automatic status-polling mode when the unmasked received data matches the corresponding bits in the match register (PSMAR). It is cleared by writing 1 to CSMF. Not on STM32WBA2."]
         #[inline(always)]
         pub const fn set_smf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
@@ -1432,6 +1536,18 @@ and a half-word read must read DATA\\[15:0\\]."]
         #[inline(always)]
         pub const fn set_busy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "Bus error flag. Set in memory-mapped mode when an AHB slave error is generated. Only on STM32H543/553."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn berrf(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Bus error flag. Set in memory-mapped mode when an AHB slave error is generated. Only on STM32H543/553."]
+        #[inline(always)]
+        pub const fn set_berrf(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
         #[doc = "FIFO level. This field gives the number of valid bytes that are being held in the FIFO. FLEVEL = 0 when the FIFO is empty, and 32 when it is full. In Automatic status-polling mode, FLEVEL is zero."]
         #[must_use]
@@ -1462,6 +1578,7 @@ and a half-word read must read DATA\\[15:0\\]."]
                 .field("smf", &self.smf())
                 .field("tof", &self.tof())
                 .field("busy", &self.busy())
+                .field("berrf", &self.berrf())
                 .field("flevel", &self.flevel())
                 .finish()
         }
@@ -1471,13 +1588,14 @@ and a half-word read must read DATA\\[15:0\\]."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ tef: {=bool:?}, tcf: {=bool:?}, ftf: {=bool:?}, smf: {=bool:?}, tof: {=bool:?}, busy: {=bool:?}, flevel: {=u8:?} }}",
+                "Sr {{ tef: {=bool:?}, tcf: {=bool:?}, ftf: {=bool:?}, smf: {=bool:?}, tof: {=bool:?}, busy: {=bool:?}, berrf: {=bool:?}, flevel: {=u8:?} }}",
                 self.tef(),
                 self.tcf(),
                 self.ftf(),
                 self.smf(),
                 self.tof(),
                 self.busy(),
+                self.berrf(),
                 self.flevel()
             )
         }
@@ -1588,7 +1706,7 @@ and a half-word read must read DATA\\[15:0\\]."]
             defmt::write!(f, "Wabr {{ alternate: {=u32:?} }}", self.alternate())
         }
     }
-    #[doc = "OCTOSPI write communication configuration register"]
+    #[doc = "write communication configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wccr(pub u32);
@@ -1856,7 +1974,7 @@ and a half-word read must read DATA\\[15:0\\]."]
             defmt::write!(f, "Wpabr {{ alternate: {=u32:?} }}", self.alternate())
         }
     }
-    #[doc = "OCTOSPI wrap communication configuration register"]
+    #[doc = "wrap communication configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wpccr(pub u32);
@@ -2198,6 +2316,39 @@ and a half-word read must read DATA\\[15:0\\]."]
     }
 }
 pub mod vals {
+    #[doc = "Chip-select selection"]
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cssel {
+        #[doc = "NCS is copied to NCS1"]
+        Ncs1 = 0x0,
+        #[doc = "NCS is copied to NCS2"]
+        Ncs2 = 0x01,
+    }
+    impl Cssel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cssel {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cssel {
+        #[inline(always)]
+        fn from(val: u8) -> Cssel {
+            Cssel::from_bits(val)
+        }
+    }
+    impl From<Cssel> for u8 {
+        #[inline(always)]
+        fn from(val: Cssel) -> u8 {
+            Cssel::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -2339,8 +2490,8 @@ pub mod vals {
         Micron = 0x0,
         #[doc = "Macronix mode, D1/D0 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes."]
         Macronix = 0x01,
-        #[doc = "Standard mode"]
-        BStandard = 0x02,
+        #[doc = "Standard mode, D0/D1 ordering with DQS and CLK having the same polarity during read operation."]
+        Standard = 0x02,
         #[doc = "Macronix RAM mode, D1/D0 ordering in DTR 8-data-bit mode. Regular-command protocol in Single-, Dual-, Quad- and Octal-SPI modes with dedicated address mapping."]
         MacronixRam = 0x03,
         #[doc = "HyperBus memory mode, the protocol follows the HyperBus specification. 8-data-bit DTR mode must be selected."]
@@ -2377,15 +2528,15 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum PhaseMode {
-        #[doc = "No alternate bytes"]
+        #[doc = "No phase (instruction/address/alternate bytes/data phase skipped)"]
         None = 0x0,
-        #[doc = "Alternate bytes on a single line"]
+        #[doc = "Single line"]
         OneLine = 0x01,
-        #[doc = "Alternate bytes on two lines"]
+        #[doc = "Two lines"]
         TwoLines = 0x02,
-        #[doc = "Alternate bytes on four lines"]
+        #[doc = "Four lines"]
         FourLines = 0x03,
-        #[doc = "Alternate bytes on eight lines"]
+        #[doc = "Eight lines"]
         EightLines = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
@@ -2450,13 +2601,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum SizeInBits {
-        #[doc = "8-bit alternate bytes"]
+        #[doc = "8-bit"]
         _8bit = 0x0,
-        #[doc = "16-bit alternate bytes"]
+        #[doc = "16-bit"]
         _16bit = 0x01,
-        #[doc = "24-bit alternate bytes"]
+        #[doc = "24-bit"]
         _24bit = 0x02,
-        #[doc = "32-bit alternate bytes"]
+        #[doc = "32-bit"]
         _32bit = 0x03,
     }
     impl SizeInBits {
@@ -2481,67 +2632,46 @@ pub mod vals {
             SizeInBits::to_bits(val)
         }
     }
+    #[doc = "Wrap size"]
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Threshold {
-        #[doc = "FTF is set if there are one or more free bytes available to be written to in the FIFO in Indirect-write mode, or if there are one or more valid bytes can be read from the FIFO in Indirect-read mode."]
-        NeedOneByte = 0x0,
-        #[doc = "FTF is set if there are two or more free bytes available to be written to in the FIFO in Indirect‑write mode, or if there are two or more valid bytes can be read from the FIFO in Indirect-read mode."]
-        NeedTwoBytes = 0x01,
-        _RESERVED_2 = 0x02,
-        _RESERVED_3 = 0x03,
-        _RESERVED_4 = 0x04,
-        _RESERVED_5 = 0x05,
+    pub enum WrapSize {
+        #[doc = "Wrapped reads are not supported by the memory"]
+        NotSupported = 0x0,
+        _RESERVED_1 = 0x01,
+        #[doc = "External memory supports wrap size of 16 bytes"]
+        Bytes16 = 0x02,
+        #[doc = "External memory supports wrap size of 32 bytes"]
+        Bytes32 = 0x03,
+        #[doc = "External memory supports wrap size of 64 bytes"]
+        Bytes64 = 0x04,
+        #[doc = "External memory supports wrap size of 128 bytes"]
+        Bytes128 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
-        _RESERVED_8 = 0x08,
-        _RESERVED_9 = 0x09,
-        _RESERVED_a = 0x0a,
-        _RESERVED_b = 0x0b,
-        _RESERVED_c = 0x0c,
-        _RESERVED_d = 0x0d,
-        _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
-        _RESERVED_10 = 0x10,
-        _RESERVED_11 = 0x11,
-        _RESERVED_12 = 0x12,
-        _RESERVED_13 = 0x13,
-        _RESERVED_14 = 0x14,
-        _RESERVED_15 = 0x15,
-        _RESERVED_16 = 0x16,
-        _RESERVED_17 = 0x17,
-        _RESERVED_18 = 0x18,
-        _RESERVED_19 = 0x19,
-        _RESERVED_1a = 0x1a,
-        _RESERVED_1b = 0x1b,
-        _RESERVED_1c = 0x1c,
-        _RESERVED_1d = 0x1d,
-        _RESERVED_1e = 0x1e,
-        #[doc = "FTF is set if there are 32 free bytes available to be written to in the FIFO in Indirect-write mode, or if there are 32 valid bytes can be read from the FIFO in Indirect-read mode."]
-        NeedThirtyTwoBytes = 0x1f,
     }
-    impl Threshold {
+    impl WrapSize {
         #[inline(always)]
-        pub const fn from_bits(val: u8) -> Threshold {
-            unsafe { core::mem::transmute(val & 0x1f) }
+        pub const fn from_bits(val: u8) -> WrapSize {
+            unsafe { core::mem::transmute(val & 0x07) }
         }
         #[inline(always)]
         pub const fn to_bits(self) -> u8 {
             unsafe { core::mem::transmute(self) }
         }
     }
-    impl From<u8> for Threshold {
+    impl From<u8> for WrapSize {
         #[inline(always)]
-        fn from(val: u8) -> Threshold {
-            Threshold::from_bits(val)
+        fn from(val: u8) -> WrapSize {
+            WrapSize::from_bits(val)
         }
     }
-    impl From<Threshold> for u8 {
+    impl From<WrapSize> for u8 {
         #[inline(always)]
-        fn from(val: Threshold) -> u8 {
-            Threshold::to_bits(val)
+        fn from(val: WrapSize) -> u8 {
+            WrapSize::to_bits(val)
         }
     }
 }

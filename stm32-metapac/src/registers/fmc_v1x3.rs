@@ -238,7 +238,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrapmod",
-                    description: Some("WRAPMOD"),
+                    description: Some("Wrapped burst mode support"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -366,7 +366,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wrapmod",
-                    description: Some("WRAPMOD"),
+                    description: Some("Wrapped burst mode support"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -683,32 +683,32 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "iose_tx",
-                    description: Some("IOSETx"),
+                    name: "ioset",
+                    description: Some("I/O setup time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "iowai_tx",
-                    description: Some("IOWAITx"),
+                    name: "iowait",
+                    description: Some("I/O wait time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "iohol_dx",
-                    description: Some("IOHOLDx"),
+                    name: "iohold",
+                    description: Some("I/O hold time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "iohi_zx",
-                    description: Some("IOHIZx"),
+                    name: "iohiz",
+                    description: Some("I/O data bus Hi-Z time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -1221,7 +1221,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "LoadModeRegister",
-                    description: Some("Load Mode Resgier"),
+                    description: Some("Load Mode Register"),
                     value: 4,
                 },
                 EnumVariant {
@@ -1382,11 +1382,18 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Ptyp",
             description: None,
             bit_size: 1,
-            variants: &[EnumVariant {
-                name: "NandFlash",
-                description: Some("NAND Flash"),
-                value: 1,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "NandFlash",
+                    description: Some("NAND Flash"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "PcCard",
+                    description: Some("PC Card, CompactFlash, CF+ or PCMCIA"),
+                    value: 0,
+                },
+            ],
         },
         Enum {
             name: "Pwid",
@@ -1433,7 +1440,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 2,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
+                    name: "Disable",
                     description: Some("SDCLK clock disabled"),
                     value: 0,
                 },

@@ -24,20 +24,10 @@ impl Syscfg {
     pub const fn cfgr1(self) -> crate::common::Reg<regs::Cfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "configuration register 1"]
+    #[doc = "configuration register 2"]
     #[inline(always)]
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
-    }
-    #[doc = "VREFBUF control and status register"]
-    #[inline(always)]
-    pub const fn vrefbuf_csr(self) -> crate::common::Reg<regs::VrefbufCsr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
-    }
-    #[doc = "VREFBUF calibration control register"]
-    #[inline(always)]
-    pub const fn vrefbuf_ccr(self) -> crate::common::Reg<regs::VrefbufCcr, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
     #[doc = "interrupt line 0 status register"]
     #[inline(always)]
@@ -254,14 +244,14 @@ pub mod regs {
         pub const fn set_ir_pol(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "IR Modulation Envelope signal selection."]
+        #[doc = "IR Modulation Envelope signal selection. 0: TIM16, 1: USART1, 2: USART4 on STM32G07x/G08x/G0Bx/G0Cx, USART2 on STM32G03x/G04x/G05x/G06x."]
         #[must_use]
         #[inline(always)]
         pub const fn ir_mod(&self) -> u8 {
             let val = (self.0 >> 6usize) & 0x03;
             val as u8
         }
-        #[doc = "IR Modulation Envelope signal selection."]
+        #[doc = "IR Modulation Envelope signal selection. 0: TIM16, 1: USART1, 2: USART4 on STM32G07x/G08x/G0Bx/G0Cx, USART2 on STM32G03x/G04x/G05x/G06x."]
         #[inline(always)]
         pub const fn set_ir_mod(&mut self, val: u8) {
             self.0 = (self.0 & !(0x03 << 6usize)) | (((val as u32) & 0x03) << 6usize);
@@ -302,17 +292,53 @@ pub mod regs {
         pub const fn set_ucpd2_strobe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "Fast Mode Plus (FM+) driving capability activation bits"]
+        #[doc = "Fast Mode Plus (FM+) enable for PB6. Enables I2C FM+ driving capability on the PB6 I/O port."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c_p_bx_fmp(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x0f;
-            val as u8
+        pub const fn i2c_pb6_fmp(&self) -> bool {
+            let val = (self.0 >> 16usize) & 0x01;
+            val != 0
         }
-        #[doc = "Fast Mode Plus (FM+) driving capability activation bits"]
+        #[doc = "Fast Mode Plus (FM+) enable for PB6. Enables I2C FM+ driving capability on the PB6 I/O port."]
         #[inline(always)]
-        pub const fn set_i2c_p_bx_fmp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
+        pub const fn set_i2c_pb6_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PB7. Enables I2C FM+ driving capability on the PB7 I/O port."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c_pb7_fmp(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PB7. Enables I2C FM+ driving capability on the PB7 I/O port."]
+        #[inline(always)]
+        pub const fn set_i2c_pb7_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PB8. Enables I2C FM+ driving capability on the PB8 I/O port."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c_pb8_fmp(&self) -> bool {
+            let val = (self.0 >> 18usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PB8. Enables I2C FM+ driving capability on the PB8 I/O port."]
+        #[inline(always)]
+        pub const fn set_i2c_pb8_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PB9. Enables I2C FM+ driving capability on the PB9 I/O port."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c_pb9_fmp(&self) -> bool {
+            let val = (self.0 >> 19usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PB9. Enables I2C FM+ driving capability on the PB9 I/O port."]
+        #[inline(always)]
+        pub const fn set_i2c_pb9_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
         #[doc = "FM+ driving capability activation for I2C1"]
         #[must_use]
@@ -338,17 +364,41 @@ pub mod regs {
         pub const fn set_i2c2_fmp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "Fast Mode Plus (FM+) driving capability activation bits"]
+        #[doc = "Fast Mode Plus (FM+) enable for PA9. Enables I2C FM+ driving capability on the PA9 I/O port."]
         #[must_use]
         #[inline(always)]
-        pub const fn i2c_p_ax_fmp(&self) -> u8 {
-            let val = (self.0 >> 22usize) & 0x03;
-            val as u8
+        pub const fn i2c_pa9_fmp(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
         }
-        #[doc = "Fast Mode Plus (FM+) driving capability activation bits"]
+        #[doc = "Fast Mode Plus (FM+) enable for PA9. Enables I2C FM+ driving capability on the PA9 I/O port."]
         #[inline(always)]
-        pub const fn set_i2c_p_ax_fmp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 22usize)) | (((val as u32) & 0x03) << 22usize);
+        pub const fn set_i2c_pa9_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PA10. Enables I2C FM+ driving capability on the PA10 I/O port."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c_pa10_fmp(&self) -> bool {
+            let val = (self.0 >> 23usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for PA10. Enables I2C FM+ driving capability on the PA10 I/O port."]
+        #[inline(always)]
+        pub const fn set_i2c_pa10_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for I2C3. Enables I2C FM+ driving capability on I/O ports configured as I2C3 through GPIOx_AFR registers. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c3_fmp(&self) -> bool {
+            let val = (self.0 >> 24usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Fast Mode Plus (FM+) enable for I2C3. Enables I2C FM+ driving capability on I/O ports configured as I2C3 through GPIOx_AFR registers. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_i2c3_fmp(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
     }
     impl Default for Cfgr1 {
@@ -369,10 +419,15 @@ pub mod regs {
                 .field("boosten", &self.boosten())
                 .field("ucpd1_strobe", &self.ucpd1_strobe())
                 .field("ucpd2_strobe", &self.ucpd2_strobe())
-                .field("i2c_p_bx_fmp", &self.i2c_p_bx_fmp())
+                .field("i2c_pb6_fmp", &self.i2c_pb6_fmp())
+                .field("i2c_pb7_fmp", &self.i2c_pb7_fmp())
+                .field("i2c_pb8_fmp", &self.i2c_pb8_fmp())
+                .field("i2c_pb9_fmp", &self.i2c_pb9_fmp())
                 .field("i2c1_fmp", &self.i2c1_fmp())
                 .field("i2c2_fmp", &self.i2c2_fmp())
-                .field("i2c_p_ax_fmp", &self.i2c_p_ax_fmp())
+                .field("i2c_pa9_fmp", &self.i2c_pa9_fmp())
+                .field("i2c_pa10_fmp", &self.i2c_pa10_fmp())
+                .field("i2c3_fmp", &self.i2c3_fmp())
                 .finish()
         }
     }
@@ -381,7 +436,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr1 {{ mem_mode: {:?}, pa11_rmp: {=bool:?}, pa12_rmp: {=bool:?}, ir_pol: {=bool:?}, ir_mod: {=u8:?}, boosten: {=bool:?}, ucpd1_strobe: {=bool:?}, ucpd2_strobe: {=bool:?}, i2c_p_bx_fmp: {=u8:?}, i2c1_fmp: {=bool:?}, i2c2_fmp: {=bool:?}, i2c_p_ax_fmp: {=u8:?} }}",
+                "Cfgr1 {{ mem_mode: {:?}, pa11_rmp: {=bool:?}, pa12_rmp: {=bool:?}, ir_pol: {=bool:?}, ir_mod: {=u8:?}, boosten: {=bool:?}, ucpd1_strobe: {=bool:?}, ucpd2_strobe: {=bool:?}, i2c_pb6_fmp: {=bool:?}, i2c_pb7_fmp: {=bool:?}, i2c_pb8_fmp: {=bool:?}, i2c_pb9_fmp: {=bool:?}, i2c1_fmp: {=bool:?}, i2c2_fmp: {=bool:?}, i2c_pa9_fmp: {=bool:?}, i2c_pa10_fmp: {=bool:?}, i2c3_fmp: {=bool:?} }}",
                 self.mem_mode(),
                 self.pa11_rmp(),
                 self.pa12_rmp(),
@@ -390,14 +445,19 @@ pub mod regs {
                 self.boosten(),
                 self.ucpd1_strobe(),
                 self.ucpd2_strobe(),
-                self.i2c_p_bx_fmp(),
+                self.i2c_pb6_fmp(),
+                self.i2c_pb7_fmp(),
+                self.i2c_pb8_fmp(),
+                self.i2c_pb9_fmp(),
                 self.i2c1_fmp(),
                 self.i2c2_fmp(),
-                self.i2c_p_ax_fmp()
+                self.i2c_pa9_fmp(),
+                self.i2c_pa10_fmp(),
+                self.i2c3_fmp()
             )
         }
     }
-    #[doc = "configuration register 1"]
+    #[doc = "configuration register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
@@ -462,98 +522,98 @@ pub mod regs {
         pub const fn set_sram_pef(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "PA1_CDEN"]
+        #[doc = "PA1 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pa1_cden(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "PA1_CDEN"]
+        #[doc = "PA1 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pa1_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "PA3_CDEN"]
+        #[doc = "PA3 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pa3_cden(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "PA3_CDEN"]
+        #[doc = "PA3 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pa3_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "PA5_CDEN"]
+        #[doc = "PA5 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pa5_cden(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "PA5_CDEN"]
+        #[doc = "PA5 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pa5_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "PA6_CDEN"]
+        #[doc = "PA6 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pa6_cden(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "PA6_CDEN"]
+        #[doc = "PA6 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pa6_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "PA13_CDEN"]
+        #[doc = "PA13 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pa13_cden(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "PA13_CDEN"]
+        #[doc = "PA13 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pa13_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "PB0_CDEN"]
+        #[doc = "PB0 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pb0_cden(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "PB0_CDEN"]
+        #[doc = "PB0 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pb0_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "PB1_CDEN"]
+        #[doc = "PB1 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pb1_cden(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "PB1_CDEN"]
+        #[doc = "PB1 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pb1_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "PB2_CDEN"]
+        #[doc = "PB2 clamping diode enable"]
         #[must_use]
         #[inline(always)]
         pub const fn pb2_cden(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "PB2_CDEN"]
+        #[doc = "PB2 clamping diode enable"]
         #[inline(always)]
         pub const fn set_pb2_cden(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
@@ -660,6 +720,18 @@ pub mod regs {
         pub const fn set_pvdout(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "VDDIO2 supply monitoring interrupt request pending (EXTI line 34). Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvmout(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDDIO2 supply monitoring interrupt request pending (EXTI line 34). Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_pvmout(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
     }
     impl Default for Itline1 {
         #[inline(always)]
@@ -670,13 +742,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline1").field("pvdout", &self.pvdout()).finish()
+            f.debug_struct("Itline1")
+                .field("pvdout", &self.pvdout())
+                .field("pvmout", &self.pvmout())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline1 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline1 {{ pvdout: {=bool:?} }}", self.pvdout())
+            defmt::write!(
+                f,
+                "Itline1 {{ pvdout: {=bool:?}, pvmout: {=bool:?} }}",
+                self.pvdout(),
+                self.pvmout()
+            )
         }
     }
     #[doc = "interrupt line 10 status register"]
@@ -684,14 +764,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Itline10(pub u32);
     impl Itline10 {
-        #[doc = "DMA1_CH1"]
+        #[doc = "DMA1_CH2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1_ch2(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1_CH1"]
+        #[doc = "DMA1_CH2"]
         #[inline(always)]
         pub const fn set_dma1_ch2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -800,6 +880,66 @@ pub mod regs {
         pub const fn set_dma1_ch7(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
+        #[doc = "DMA2 channel 1 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dma2_ch1(&self) -> bool {
+            let val = (self.0 >> 5usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA2 channel 1 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_dma2_ch1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
+        }
+        #[doc = "DMA2 channel 2 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dma2_ch2(&self) -> bool {
+            let val = (self.0 >> 6usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA2 channel 2 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_dma2_ch2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        }
+        #[doc = "DMA2 channel 3 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dma2_ch3(&self) -> bool {
+            let val = (self.0 >> 7usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA2 channel 3 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_dma2_ch3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+        #[doc = "DMA2 channel 4 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dma2_ch4(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA2 channel 4 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_dma2_ch4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+        }
+        #[doc = "DMA2 channel 5 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn dma2_ch5(&self) -> bool {
+            let val = (self.0 >> 9usize) & 0x01;
+            val != 0
+        }
+        #[doc = "DMA2 channel 5 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_dma2_ch5(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        }
     }
     impl Default for Itline11 {
         #[inline(always)]
@@ -816,6 +956,11 @@ pub mod regs {
                 .field("dma1_ch5", &self.dma1_ch5())
                 .field("dma1_ch6", &self.dma1_ch6())
                 .field("dma1_ch7", &self.dma1_ch7())
+                .field("dma2_ch1", &self.dma2_ch1())
+                .field("dma2_ch2", &self.dma2_ch2())
+                .field("dma2_ch3", &self.dma2_ch3())
+                .field("dma2_ch4", &self.dma2_ch4())
+                .field("dma2_ch5", &self.dma2_ch5())
                 .finish()
         }
     }
@@ -824,12 +969,17 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Itline11 {{ dmamux: {=bool:?}, dma1_ch4: {=bool:?}, dma1_ch5: {=bool:?}, dma1_ch6: {=bool:?}, dma1_ch7: {=bool:?} }}",
+                "Itline11 {{ dmamux: {=bool:?}, dma1_ch4: {=bool:?}, dma1_ch5: {=bool:?}, dma1_ch6: {=bool:?}, dma1_ch7: {=bool:?}, dma2_ch1: {=bool:?}, dma2_ch2: {=bool:?}, dma2_ch3: {=bool:?}, dma2_ch4: {=bool:?}, dma2_ch5: {=bool:?} }}",
                 self.dmamux(),
                 self.dma1_ch4(),
                 self.dma1_ch5(),
                 self.dma1_ch6(),
-                self.dma1_ch7()
+                self.dma1_ch7(),
+                self.dma2_ch1(),
+                self.dma2_ch2(),
+                self.dma2_ch3(),
+                self.dma2_ch4(),
+                self.dma2_ch5()
             )
         }
     }
@@ -874,6 +1024,18 @@ pub mod regs {
         pub const fn set_comp2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
+        #[doc = "Comparator 3 interrupt request pending (EXTI line 20). Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn comp3(&self) -> bool {
+            let val = (self.0 >> 3usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Comparator 3 interrupt request pending (EXTI line 20). Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_comp3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+        }
     }
     impl Default for Itline12 {
         #[inline(always)]
@@ -888,6 +1050,7 @@ pub mod regs {
                 .field("adc", &self.adc())
                 .field("comp1", &self.comp1())
                 .field("comp2", &self.comp2())
+                .field("comp3", &self.comp3())
                 .finish()
         }
     }
@@ -896,10 +1059,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Itline12 {{ adc: {=bool:?}, comp1: {=bool:?}, comp2: {=bool:?} }}",
+                "Itline12 {{ adc: {=bool:?}, comp1: {=bool:?}, comp2: {=bool:?}, comp3: {=bool:?} }}",
                 self.adc(),
                 self.comp1(),
-                self.comp2()
+                self.comp2(),
+                self.comp3()
             )
         }
     }
@@ -1076,6 +1240,18 @@ pub mod regs {
         pub const fn set_tim3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "Timer 4 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn tim4(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Timer 4 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_tim4(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
     }
     impl Default for Itline16 {
         #[inline(always)]
@@ -1086,13 +1262,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline16 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline16").field("tim3", &self.tim3()).finish()
+            f.debug_struct("Itline16")
+                .field("tim3", &self.tim3())
+                .field("tim4", &self.tim4())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline16 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline16 {{ tim3: {=bool:?} }}", self.tim3())
+            defmt::write!(
+                f,
+                "Itline16 {{ tim3: {=bool:?}, tim4: {=bool:?} }}",
+                self.tim3(),
+                self.tim4()
+            )
         }
     }
     #[doc = "interrupt line 17 status register"]
@@ -1366,6 +1550,30 @@ pub mod regs {
         pub const fn set_tim16(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "FDCAN1 interrupt 0 request pending. Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fdcan1_it0(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FDCAN1 interrupt 0 request pending. Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_fdcan1_it0(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "FDCAN2 interrupt 0 request pending. Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fdcan2_it0(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FDCAN2 interrupt 0 request pending. Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_fdcan2_it0(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
     }
     impl Default for Itline21 {
         #[inline(always)]
@@ -1376,13 +1584,23 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline21 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline21").field("tim16", &self.tim16()).finish()
+            f.debug_struct("Itline21")
+                .field("tim16", &self.tim16())
+                .field("fdcan1_it0", &self.fdcan1_it0())
+                .field("fdcan2_it0", &self.fdcan2_it0())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline21 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline21 {{ tim16: {=bool:?} }}", self.tim16())
+            defmt::write!(
+                f,
+                "Itline21 {{ tim16: {=bool:?}, fdcan1_it0: {=bool:?}, fdcan2_it0: {=bool:?} }}",
+                self.tim16(),
+                self.fdcan1_it0(),
+                self.fdcan2_it0()
+            )
         }
     }
     #[doc = "interrupt line 22 status register"]
@@ -1402,6 +1620,30 @@ pub mod regs {
         pub const fn set_tim17(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "FDCAN1 interrupt 1 request pending. Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fdcan1_it1(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FDCAN1 interrupt 1 request pending. Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_fdcan1_it1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
+        #[doc = "FDCAN2 interrupt 1 request pending. Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn fdcan2_it1(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "FDCAN2 interrupt 1 request pending. Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_fdcan2_it1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
     }
     impl Default for Itline22 {
         #[inline(always)]
@@ -1412,13 +1654,23 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline22 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline22").field("tim17", &self.tim17()).finish()
+            f.debug_struct("Itline22")
+                .field("tim17", &self.tim17())
+                .field("fdcan1_it1", &self.fdcan1_it1())
+                .field("fdcan2_it1", &self.fdcan2_it1())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline22 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline22 {{ tim17: {=bool:?} }}", self.tim17())
+            defmt::write!(
+                f,
+                "Itline22 {{ tim17: {=bool:?}, fdcan1_it1: {=bool:?}, fdcan2_it1: {=bool:?} }}",
+                self.tim17(),
+                self.fdcan1_it1(),
+                self.fdcan2_it1()
+            )
         }
     }
     #[doc = "interrupt line 23 status register"]
@@ -1474,6 +1726,18 @@ pub mod regs {
         pub const fn set_i2c2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "I2C3 interrupt request pending (EXTI line 22). Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn i2c3(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "I2C3 interrupt request pending (EXTI line 22). Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_i2c3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
     }
     impl Default for Itline24 {
         #[inline(always)]
@@ -1484,13 +1748,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline24 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline24").field("i2c2", &self.i2c2()).finish()
+            f.debug_struct("Itline24")
+                .field("i2c2", &self.i2c2())
+                .field("i2c3", &self.i2c3())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline24 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline24 {{ i2c2: {=bool:?} }}", self.i2c2())
+            defmt::write!(
+                f,
+                "Itline24 {{ i2c2: {=bool:?}, i2c3: {=bool:?} }}",
+                self.i2c2(),
+                self.i2c3()
+            )
         }
     }
     #[doc = "interrupt line 25 status register"]
@@ -1546,6 +1818,18 @@ pub mod regs {
         pub const fn set_spi2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "SPI3 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn spi3(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SPI3 interrupt request pending. Only on STM32G0B0/G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_spi3(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
     }
     impl Default for Itline26 {
         #[inline(always)]
@@ -1556,13 +1840,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline26 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline26").field("spi2", &self.spi2()).finish()
+            f.debug_struct("Itline26")
+                .field("spi2", &self.spi2())
+                .field("spi3", &self.spi3())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline26 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline26 {{ spi2: {=bool:?} }}", self.spi2())
+            defmt::write!(
+                f,
+                "Itline26 {{ spi2: {=bool:?}, spi3: {=bool:?} }}",
+                self.spi2(),
+                self.spi3()
+            )
         }
     }
     #[doc = "interrupt line 27 status register"]
@@ -1618,6 +1910,18 @@ pub mod regs {
         pub const fn set_usart2(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "LPUART2 interrupt request pending. Only on STM32G0B1/G0C1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpuart2(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "LPUART2 interrupt request pending. Only on STM32G0B1/G0C1."]
+        #[inline(always)]
+        pub const fn set_lpuart2(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
     }
     impl Default for Itline28 {
         #[inline(always)]
@@ -1628,13 +1932,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline28 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline28").field("usart2", &self.usart2()).finish()
+            f.debug_struct("Itline28")
+                .field("usart2", &self.usart2())
+                .field("lpuart2", &self.lpuart2())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline28 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline28 {{ usart2: {=bool:?} }}", self.usart2())
+            defmt::write!(
+                f,
+                "Itline28 {{ usart2: {=bool:?}, lpuart2: {=bool:?} }}",
+                self.usart2(),
+                self.lpuart2()
+            )
         }
     }
     #[doc = "interrupt line 29 status register"]
@@ -1642,42 +1954,62 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Itline29(pub u32);
     impl Itline29 {
+        #[doc = "USART3 interrupt request pending"]
         #[must_use]
         #[inline(always)]
         pub const fn usart3(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
+        #[doc = "USART3 interrupt request pending"]
         #[inline(always)]
         pub const fn set_usart3(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "USART4 interrupt request pending"]
         #[must_use]
         #[inline(always)]
         pub const fn usart4(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
+        #[doc = "USART4 interrupt request pending"]
         #[inline(always)]
         pub const fn set_usart4(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
+        #[doc = "LPUART1 interrupt request pending (EXTI line 28). Only on devices with LPUART1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lpuart1(&self) -> bool {
+            let val = (self.0 >> 2usize) & 0x01;
+            val != 0
+        }
+        #[doc = "LPUART1 interrupt request pending (EXTI line 28). Only on devices with LPUART1."]
+        #[inline(always)]
+        pub const fn set_lpuart1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
+        }
+        #[doc = "USART5 interrupt request pending"]
         #[must_use]
         #[inline(always)]
         pub const fn usart5(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
+        #[doc = "USART5 interrupt request pending"]
         #[inline(always)]
         pub const fn set_usart5(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
+        #[doc = "USART6 interrupt request pending"]
         #[must_use]
         #[inline(always)]
         pub const fn usart6(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
+        #[doc = "USART6 interrupt request pending"]
         #[inline(always)]
         pub const fn set_usart6(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
@@ -1695,6 +2027,7 @@ pub mod regs {
             f.debug_struct("Itline29")
                 .field("usart3", &self.usart3())
                 .field("usart4", &self.usart4())
+                .field("lpuart1", &self.lpuart1())
                 .field("usart5", &self.usart5())
                 .field("usart6", &self.usart6())
                 .finish()
@@ -1705,9 +2038,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Itline29 {{ usart3: {=bool:?}, usart4: {=bool:?}, usart5: {=bool:?}, usart6: {=bool:?} }}",
+                "Itline29 {{ usart3: {=bool:?}, usart4: {=bool:?}, lpuart1: {=bool:?}, usart5: {=bool:?}, usart6: {=bool:?} }}",
                 self.usart3(),
                 self.usart4(),
+                self.lpuart1(),
                 self.usart5(),
                 self.usart6()
             )
@@ -1718,28 +2052,28 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Itline3(pub u32);
     impl Itline3 {
-        #[doc = "FLASH_ITF"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn flash_itf(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "FLASH_ITF"]
-        #[inline(always)]
-        pub const fn set_flash_itf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "FLASH_ECC"]
+        #[doc = "Flash memory interface ECC interrupt request pending"]
         #[must_use]
         #[inline(always)]
         pub const fn flash_ecc(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Flash memory interface ECC interrupt request pending"]
+        #[inline(always)]
+        pub const fn set_flash_ecc(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+        #[doc = "Flash memory interface interrupt request pending"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn flash_itf(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "FLASH_ECC"]
+        #[doc = "Flash memory interface interrupt request pending"]
         #[inline(always)]
-        pub const fn set_flash_ecc(&mut self, val: bool) {
+        pub const fn set_flash_itf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
     }
@@ -1753,8 +2087,8 @@ pub mod regs {
     impl core::fmt::Debug for Itline3 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Itline3")
-                .field("flash_itf", &self.flash_itf())
                 .field("flash_ecc", &self.flash_ecc())
+                .field("flash_itf", &self.flash_itf())
                 .finish()
         }
     }
@@ -1763,9 +2097,9 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Itline3 {{ flash_itf: {=bool:?}, flash_ecc: {=bool:?} }}",
-                self.flash_itf(),
-                self.flash_ecc()
+                "Itline3 {{ flash_ecc: {=bool:?}, flash_itf: {=bool:?} }}",
+                self.flash_ecc(),
+                self.flash_itf()
             )
         }
     }
@@ -1878,6 +2212,18 @@ pub mod regs {
         pub const fn set_rcc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
+        #[doc = "CRS interrupt request pending. Only on devices with CRS."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn crs(&self) -> bool {
+            let val = (self.0 >> 1usize) & 0x01;
+            val != 0
+        }
+        #[doc = "CRS interrupt request pending. Only on devices with CRS."]
+        #[inline(always)]
+        pub const fn set_crs(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        }
     }
     impl Default for Itline4 {
         #[inline(always)]
@@ -1888,13 +2234,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Itline4 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Itline4").field("rcc", &self.rcc()).finish()
+            f.debug_struct("Itline4")
+                .field("rcc", &self.rcc())
+                .field("crs", &self.crs())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Itline4 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Itline4 {{ rcc: {=bool:?} }}", self.rcc())
+            defmt::write!(
+                f,
+                "Itline4 {{ rcc: {=bool:?}, crs: {=bool:?} }}",
+                self.rcc(),
+                self.crs()
+            )
         }
     }
     #[doc = "interrupt line 5 status register"]
@@ -2311,126 +2665,6 @@ pub mod regs {
             defmt::write!(f, "Itline9 {{ dma1_ch1: {=bool:?} }}", self.dma1_ch1())
         }
     }
-    #[doc = "VREFBUF calibration control register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct VrefbufCcr(pub u32);
-    impl VrefbufCcr {
-        #[doc = "Trimming code These bits are automatically initialized after reset with the trimming value stored in the Flash memory during the production test. Writing into these bits allows to tune the internal reference buffer voltage."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn trim(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x3f;
-            val as u8
-        }
-        #[doc = "Trimming code These bits are automatically initialized after reset with the trimming value stored in the Flash memory during the production test. Writing into these bits allows to tune the internal reference buffer voltage."]
-        #[inline(always)]
-        pub const fn set_trim(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
-        }
-    }
-    impl Default for VrefbufCcr {
-        #[inline(always)]
-        fn default() -> VrefbufCcr {
-            VrefbufCcr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for VrefbufCcr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("VrefbufCcr").field("trim", &self.trim()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for VrefbufCcr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "VrefbufCcr {{ trim: {=u8:?} }}", self.trim())
-        }
-    }
-    #[doc = "VREFBUF control and status register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct VrefbufCsr(pub u32);
-    impl VrefbufCsr {
-        #[doc = "Voltage reference buffer mode enable This bit is used to enable the voltage reference buffer mode."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn envr(&self) -> bool {
-            let val = (self.0 >> 0usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Voltage reference buffer mode enable This bit is used to enable the voltage reference buffer mode."]
-        #[inline(always)]
-        pub const fn set_envr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
-        }
-        #[doc = "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to Table196: VREF buffer modes for the mode descriptions depending on ENVR bit configuration."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn hiz(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
-            val != 0
-        }
-        #[doc = "High impedance mode This bit controls the analog switch to connect or not the VREF+ pin. Refer to Table196: VREF buffer modes for the mode descriptions depending on ENVR bit configuration."]
-        #[inline(always)]
-        pub const fn set_hiz(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-        }
-        #[doc = "Voltage reference scale. 0: Voltage reference set to VREF_OUT1 (around 2.048 V). 1: Voltage reference set to VREF_OUT2 (around 2.5 V)."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrs(&self) -> bool {
-            let val = (self.0 >> 2usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Voltage reference scale. 0: Voltage reference set to VREF_OUT1 (around 2.048 V). 1: Voltage reference set to VREF_OUT2 (around 2.5 V)."]
-        #[inline(always)]
-        pub const fn set_vrs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-        }
-        #[doc = "Voltage reference buffer ready"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn vrr(&self) -> bool {
-            let val = (self.0 >> 3usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Voltage reference buffer ready"]
-        #[inline(always)]
-        pub const fn set_vrr(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-        }
-    }
-    impl Default for VrefbufCsr {
-        #[inline(always)]
-        fn default() -> VrefbufCsr {
-            VrefbufCsr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for VrefbufCsr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("VrefbufCsr")
-                .field("envr", &self.envr())
-                .field("hiz", &self.hiz())
-                .field("vrs", &self.vrs())
-                .field("vrr", &self.vrr())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for VrefbufCsr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "VrefbufCsr {{ envr: {=bool:?}, hiz: {=bool:?}, vrs: {=bool:?}, vrr: {=bool:?} }}",
-                self.envr(),
-                self.hiz(),
-                self.vrs(),
-                self.vrr()
-            )
-        }
-    }
 }
 pub mod vals {
     #[repr(u8)]
@@ -2443,7 +2677,7 @@ pub mod vals {
         #[doc = "System Flash memory mapped at address 0"]
         SystemFlash = 0x01,
         #[doc = "Main Flash memory mapped at address 0 (alternate encoding)"]
-        MainFlashAlt = 0x02,
+        MainFlash2 = 0x02,
         #[doc = "Embedded SRAM mapped at address 0"]
         Sram = 0x03,
     }

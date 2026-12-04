@@ -4,7 +4,7 @@
     "items": [
       {
         "name": "IMR",
-        "description": "Interrupt mask register",
+        "description": "Interrupt mask register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
         "array": {
           "len": 2,
           "stride": 32
@@ -14,7 +14,7 @@
       },
       {
         "name": "EMR",
-        "description": "Interrupt mask register",
+        "description": "Event mask register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
         "array": {
           "len": 2,
           "stride": 32
@@ -24,7 +24,7 @@
       },
       {
         "name": "RTSR",
-        "description": "Rising Trigger selection register",
+        "description": "Rising Trigger selection register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
         "array": {
           "len": 2,
           "stride": 32
@@ -34,7 +34,7 @@
       },
       {
         "name": "FTSR",
-        "description": "Falling Trigger selection register",
+        "description": "Falling Trigger selection register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
         "array": {
           "len": 2,
           "stride": 32
@@ -44,7 +44,7 @@
       },
       {
         "name": "SWIER",
-        "description": "Software interrupt event register",
+        "description": "Software interrupt event register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
         "array": {
           "len": 2,
           "stride": 32
@@ -54,7 +54,7 @@
       },
       {
         "name": "PR",
-        "description": "Pending register",
+        "description": "Pending register. Index 1 (lines 32-63) only on STM32F3 (except F37x), G4, L4 and L4+.",
         "array": {
           "len": 2,
           "stride": 32

@@ -2837,7 +2837,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHB2ENR",
                 field: "HASHEN",
             }),
-            reset: None,
+            reset: Some(PeripheralRccRegister {
+                register: "AHB2RSTR",
+                field: "HASHRST",
+            }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2LPENR",
                 field: "HASHLPEN",
@@ -3361,7 +3364,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40007000,
         registers: Some(PeripheralRegisters {
             kind: "pwr",
-            version: "f4",
+            version: "f405",
             block: "PWR",
             ir: &pwr::REGISTERS,
         }),
@@ -3409,7 +3412,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40023800,
         registers: Some(PeripheralRegisters {
             kind: "rcc",
-            version: "f4",
+            version: "f4_f407",
             block: "RCC",
             ir: &rcc::REGISTERS,
         }),
@@ -3466,12 +3469,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK2",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("DCKCFGR"),
-                field: Some("CLK48SEL"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PLL1_Q"),
             enable: Some(PeripheralRccRegister {
                 register: "AHB2ENR",
                 field: "RNGEN",
@@ -3516,36 +3514,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "RTC",
             ir: &rtc::REGISTERS,
         }),
-        rcc: Some(PeripheralRcc {
-            bus_clock: "PCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("BDCR"),
-                field: Some("RTCSEL"),
-                prescaler: None,
-            }),
-            enable: Some(PeripheralRccRegister {
-                register: "APB1ENR",
-                field: "RTCAPBEN",
-            }),
-            reset: None,
-            stop_enable: Some(PeripheralRccRegister {
-                register: "APB1LPENR",
-                field: "RTCAPBLPEN",
-            }),
-            autonomous_enable: None,
-            low_power: PeripheralLowPower {
-                modes: StopModes {
-                    stop0: true,
-                    stop1: true,
-                    stop2: false,
-                    stop3: false,
-                },
-                autonomous: true,
-                wake_capable: true,
-                wake_exti: None,
-            },
-        }),
+        rcc: None,
         pins: &[
             PeripheralPin {
                 pin: "PB15",
@@ -3597,12 +3566,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK2",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("DCKCFGR"),
-                field: Some("SDIOSEL"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PLL1_Q"),
             enable: Some(PeripheralRccRegister {
                 register: "APB2ENR",
                 field: "SDIOEN",
@@ -6948,12 +6912,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK2",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("DCKCFGR"),
-                field: Some("CLK48SEL"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PLL1_Q"),
             enable: Some(PeripheralRccRegister {
                 register: "AHB2ENR",
                 field: "USB_OTG_FSEN",
@@ -7040,12 +6999,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "HCLK1",
-            kernel_clock: Mux(PeripheralRccMux {
-                clock: None,
-                register: Some("DCKCFGR"),
-                field: Some("CLK48SEL"),
-                prescaler: None,
-            }),
+            kernel_clock: Clock("PLL1_Q"),
             enable: Some(PeripheralRccRegister {
                 register: "AHB1ENR",
                 field: "USB_OTG_HSEN",
@@ -7898,9 +7852,9 @@ pub mod i2c;
 pub mod iwdg;
 #[path = "../registers/otg_v1.rs"]
 pub mod otg;
-#[path = "../registers/pwr_f4.rs"]
+#[path = "../registers/pwr_f405.rs"]
 pub mod pwr;
-#[path = "../registers/rcc_f4.rs"]
+#[path = "../registers/rcc_f4_f407.rs"]
 pub mod rcc;
 #[path = "../registers/rng_v1.rs"]
 pub mod rng;

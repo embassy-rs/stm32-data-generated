@@ -1,205 +1,196 @@
 
 use crate::metadata::ir::*;
 pub(crate) static REGISTERS: IR = IR {
-    blocks: &[Block {
-        name: "Mce",
-        extends: None,
-        description: Some("Memory cipher engine."),
-        items: &[
-            BlockItem {
-                name: "cr",
-                description: Some("MCE configuration register."),
-                array: None,
-                byte_offset: 0x0,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cr"),
-                }),
-            },
-            BlockItem {
-                name: "sr",
-                description: Some("MCE status register."),
-                array: None,
-                byte_offset: 0x4,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Sr"),
-                }),
-            },
-            BlockItem {
-                name: "iasr",
-                description: Some("MCE illegal access status register."),
-                array: None,
-                byte_offset: 0x8,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Iasr"),
-                }),
-            },
-            BlockItem {
-                name: "iacr",
-                description: Some("MCE illegal access clear register."),
-                array: None,
-                byte_offset: 0xc,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Iacr"),
-                }),
-            },
-            BlockItem {
-                name: "iaier",
-                description: Some("MCE illegal access interrupt enable register."),
-                array: None,
-                byte_offset: 0x10,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Iaier"),
-                }),
-            },
-            BlockItem {
-                name: "iaddr",
-                description: Some("MCE illegal address register."),
-                array: None,
-                byte_offset: 0x24,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Iaddr"),
-                }),
-            },
-            BlockItem {
-                name: "regcr",
-                description: Some("MCE region 1 configuration register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
-                byte_offset: 0x40,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Regcr"),
-                }),
-            },
-            BlockItem {
-                name: "saddr",
-                description: Some("MCE start address for region 1 register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
-                byte_offset: 0x44,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Saddr"),
-                }),
-            },
-            BlockItem {
-                name: "eaddr",
-                description: Some("MCE end address for region 1 register."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
-                byte_offset: 0x48,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Eaddr"),
-                }),
-            },
-            BlockItem {
-                name: "mkeyr",
-                description: Some(".MCE master key 0."),
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
-                byte_offset: 0x200,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Mkeyr"),
-                }),
-            },
-            BlockItem {
-                name: "fmkeyr",
-                description: Some("MCE fast master key 0."),
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
-                byte_offset: 0x220,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Fmkeyr"),
-                }),
-            },
-            BlockItem {
-                name: "cc1cfgr",
-                description: Some("MCE cipher context 1 configuration register."),
-                array: None,
-                byte_offset: 0x240,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cc1cfgr"),
-                }),
-            },
-            BlockItem {
-                name: "cc1nr",
-                description: Some("MCE cipher context 1 nonce register 0."),
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
-                byte_offset: 0x244,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cc1nr"),
-                }),
-            },
-            BlockItem {
-                name: "cc1keyr",
-                description: Some("MCE cipher context 1 key register 0."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
-                byte_offset: 0x24c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cc1keyr"),
-                }),
-            },
-            BlockItem {
-                name: "cc2cfgr",
-                description: Some("MCE cipher context 2 configuration register."),
-                array: None,
-                byte_offset: 0x270,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cc2cfgr"),
-                }),
-            },
-            BlockItem {
-                name: "cc2nr",
-                description: Some("MCE cipher context 2 nonce register 0."),
-                array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
-                byte_offset: 0x274,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cc2nr"),
-                }),
-            },
-            BlockItem {
-                name: "cc2keyr",
-                description: Some("MCE cipher context 2 key register 0."),
-                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
-                byte_offset: 0x27c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Cc2keyr"),
-                }),
-            },
-        ],
-    }],
+    blocks: &[
+        Block {
+            name: "Cc",
+            extends: None,
+            description: None,
+            items: &[
+                BlockItem {
+                    name: "cfgr",
+                    description: Some("MCE cipher context z configuration register."),
+                    array: None,
+                    byte_offset: 0x0,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Cccfgr"),
+                    }),
+                },
+                BlockItem {
+                    name: "nr",
+                    description: Some(
+                        "MCE cipher context z nonce registers (NR0 = stream cipher nonce bits 31:0, NR1 = bits 63:32).",
+                    ),
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
+                    byte_offset: 0x4,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: None,
+                    }),
+                },
+                BlockItem {
+                    name: "keyr",
+                    description: Some(
+                        "MCE cipher context z key registers (KEYR0 = key bits 31:0 ... KEYR3 = bits 127:96). Write-only, reads return zero.",
+                    ),
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                    byte_offset: 0xc,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Write,
+                        bit_size: 32,
+                        fieldset: None,
+                    }),
+                },
+            ],
+        },
+        Block {
+            name: "Mce",
+            extends: None,
+            description: Some("Memory cipher engine."),
+            items: &[
+                BlockItem {
+                    name: "cr",
+                    description: Some("MCE configuration register."),
+                    array: None,
+                    byte_offset: 0x0,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Cr"),
+                    }),
+                },
+                BlockItem {
+                    name: "sr",
+                    description: Some("MCE status register."),
+                    array: None,
+                    byte_offset: 0x4,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Read,
+                        bit_size: 32,
+                        fieldset: Some("Sr"),
+                    }),
+                },
+                BlockItem {
+                    name: "iasr",
+                    description: Some("MCE illegal access status register."),
+                    array: None,
+                    byte_offset: 0x8,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Read,
+                        bit_size: 32,
+                        fieldset: Some("Iasr"),
+                    }),
+                },
+                BlockItem {
+                    name: "iacr",
+                    description: Some("MCE illegal access clear register."),
+                    array: None,
+                    byte_offset: 0xc,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Write,
+                        bit_size: 32,
+                        fieldset: Some("Iacr"),
+                    }),
+                },
+                BlockItem {
+                    name: "iaier",
+                    description: Some("MCE illegal access interrupt enable register."),
+                    array: None,
+                    byte_offset: 0x10,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Iaier"),
+                    }),
+                },
+                BlockItem {
+                    name: "iaddr",
+                    description: Some("MCE illegal address register."),
+                    array: None,
+                    byte_offset: 0x24,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Read,
+                        bit_size: 32,
+                        fieldset: Some("Iaddr"),
+                    }),
+                },
+                BlockItem {
+                    name: "regcr",
+                    description: Some("MCE region x configuration register."),
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
+                    byte_offset: 0x40,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Regcr"),
+                    }),
+                },
+                BlockItem {
+                    name: "saddr",
+                    description: Some("MCE start address for region x register."),
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
+                    byte_offset: 0x44,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Saddr"),
+                    }),
+                },
+                BlockItem {
+                    name: "eaddr",
+                    description: Some("MCE end address for region x register."),
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 16 })),
+                    byte_offset: 0x48,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Eaddr"),
+                    }),
+                },
+                BlockItem {
+                    name: "mkeyr",
+                    description: Some(
+                        "MCE master key registers (MKEYR0 = key bits 31:0 ... MKEYR7 = bits 255:224; MKEYR4..7 only used with AES-256). Write-only, reads return zero.",
+                    ),
+                    array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
+                    byte_offset: 0x200,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Write,
+                        bit_size: 32,
+                        fieldset: None,
+                    }),
+                },
+                BlockItem {
+                    name: "fmkeyr",
+                    description: Some(
+                        "MCE fast master key registers (FMKEYR0 = key bits 31:0 ... FMKEYR7 = bits 255:224; FMKEYR4..7 only used with AES-256). Write-only, reads return zero.",
+                    ),
+                    array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
+                    byte_offset: 0x220,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::Write,
+                        bit_size: 32,
+                        fieldset: None,
+                    }),
+                },
+                BlockItem {
+                    name: "cc",
+                    description: Some("MCE cipher contexts (index 0 = cipher context 1, index 1 = cipher context 2)."),
+                    array: Some(Array::Regular(RegularArray { len: 2, stride: 48 })),
+                    byte_offset: 0x240,
+                    inner: BlockItemInner::Block(BlockItemBlock { block: "Cc" }),
+                },
+            ],
+        },
+    ],
     fieldsets: &[
         FieldSet {
-            name: "Cc1cfgr",
+            name: "Cccfgr",
             extends: None,
-            description: Some("MCE cipher context 1 configuration register."),
+            description: Some("MCE cipher context z configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -228,11 +219,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "mode",
-                    description: Some("Authorized cipher mode."),
+                    description: Some(
+                        "Authorized cipher mode. Must match REGCR.ENC of the regions using this context.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Mode"),
                 },
                 Field {
                     name: "keycrc",
@@ -251,118 +244,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "Cc1keyr",
-            extends: None,
-            description: Some("MCE cipher context 1 key register 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "key",
-                description: Some("cipher key, bits [31:0]."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Cc1nr",
-            extends: None,
-            description: Some("MCE cipher context 1 nonce register 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "scnonce",
-                description: Some("Stream cipher nonce, bits [31:0]."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Cc2cfgr",
-            extends: None,
-            description: Some("MCE cipher context 2 configuration register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ccen",
-                    description: Some("Cipher context enable."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cclock",
-                    description: Some("Cipher context lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "keylock",
-                    description: Some("Key lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "mode",
-                    description: Some("Authorized cipher mode."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 2,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "keycrc",
-                    description: Some("Key CRC."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "version",
-                    description: Some("Version."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Cc2keyr",
-            extends: None,
-            description: Some("MCE cipher context 2 key register 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "key",
-                description: Some("cipher key, bits [31:0]."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Cc2nr",
-            extends: None,
-            description: Some("MCE cipher context 2 nonce register 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "scnonce",
-                description: Some("Stream cipher nonce, bits [31:0]."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Cr",
@@ -392,14 +273,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ciphersel"),
                 },
             ],
         },
         FieldSet {
             name: "Eaddr",
             extends: None,
-            description: Some("MCE end address for region 1 register."),
+            description: Some("MCE end address for region x register."),
             bit_size: 32,
             fields: &[Field {
                 name: "baddend",
@@ -407,20 +288,6 @@ pub(crate) static REGISTERS: IR = IR {
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                 bit_size: 20,
                 array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Fmkeyr",
-            extends: None,
-            description: Some("MCE fast master key 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "fmkey",
-                description: Some("Fast master key bit 0 (i = 31 to 0)."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
                 enumm: None,
             }],
         },
@@ -481,23 +348,9 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Mkeyr",
-            extends: None,
-            description: Some(".MCE master key 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "mkey",
-                description: Some("Master key bit 0 (i = 31 to 0)."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "Regcr",
             extends: None,
-            description: Some("MCE region 1 configuration register."),
+            description: Some("MCE region x configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -510,7 +363,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ctxid",
-                    description: Some("Context ID."),
+                    description: Some(
+                        "Context ID (0 = master keys MKEYR/FMKEYR, 1 = cipher context 1, 2 = cipher context 2, 3 reserved).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 2,
                     array: None,
@@ -522,14 +377,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Enc"),
                 },
             ],
         },
         FieldSet {
             name: "Saddr",
             extends: None,
-            description: Some("MCE start address for region 1 register."),
+            description: Some("MCE start address for region x register."),
             bit_size: 32,
             fields: &[Field {
                 name: "baddstart",
@@ -573,5 +428,84 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Ciphersel",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Aes128",
+                    description: Some("AES-128 cipher selected for all encrypted regions"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Aes256",
+                    description: Some("AES-256 cipher selected for all encrypted regions"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some(
+                        "No cipher selected. Accesses to encrypted regions with BREN = 1 return zero / are ignored and set IAEF.",
+                    ),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Noekeon",
+                    description: Some("Noekeon cipher selected for all encrypted regions"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Enc",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Block",
+                    description: Some("SCA resistant block cipher"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("No effect (region not encrypted)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "FastBlock",
+                    description: Some("Fast block cipher"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Stream",
+                    description: Some("Stream cipher"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Mode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Block",
+                    description: Some("Block cipher is allowed with this cipher context"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "FastBlock",
+                    description: Some("Fast block cipher is allowed with this cipher context"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Stream",
+                    description: Some("Stream cipher is allowed with this cipher context (MODE = 0X)"),
+                    value: 0,
+                },
+            ],
+        },
+    ],
 };

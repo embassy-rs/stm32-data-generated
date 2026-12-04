@@ -582,7 +582,7 @@
             "kernel_clock": "HCLK1",
             "enable": {
               "register": "AHBENR",
-              "field": "DMAEN"
+              "field": "DMA1EN"
             }
           },
           "interrupts": [
@@ -965,7 +965,7 @@
           "address": 1073876992,
           "registers": {
             "kind": "rcc",
-            "version": "f0v1",
+            "version": "f0v2",
             "block": "RCC"
           },
           "pins": [

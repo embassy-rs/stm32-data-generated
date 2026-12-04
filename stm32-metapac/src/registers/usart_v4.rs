@@ -117,6 +117,17 @@ pub(crate) static REGISTERS: IR = IR {
                         fieldset: Some("Presc"),
                     }),
                 },
+                BlockItem {
+                    name: "autocr",
+                    description: Some("Autonomous mode control register (only on STM32U3, U5, WBA)"),
+                    array: None,
+                    byte_offset: 0x30,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Autocr"),
+                    }),
+                },
             ],
         },
         Block {
@@ -256,10 +267,75 @@ pub(crate) static REGISTERS: IR = IR {
                         fieldset: Some("Presc"),
                     }),
                 },
+                BlockItem {
+                    name: "autocr",
+                    description: Some("Autonomous mode control register (only on STM32U3, U5, WBA)"),
+                    array: None,
+                    byte_offset: 0x30,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Autocr"),
+                    }),
+                },
             ],
         },
     ],
     fieldsets: &[
+        FieldSet {
+            name: "Autocr",
+            extends: None,
+            description: Some("Autonomous mode control register (only on STM32U3, U5, WBA)"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "tdn",
+                    description: Some("Transmission data number. Can be written only when UE = 0."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trigpol",
+                    description: Some("Trigger polarity. Can be written only when UE = 0."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Trigpol"),
+                },
+                Field {
+                    name: "trigen",
+                    description: Some(
+                        "Trigger enable. When a trigger is detected, TE is set in CR1 and the data transfer is launched. Can be written only when UE = 0.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "idledis",
+                    description: Some(
+                        "Idle frame transmission disable after enabling the transmitter. Can be written only when UE = 0.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trigsel",
+                    description: Some(
+                        "Trigger selection (usart_trgN, see the USART/LPUART interconnection table). Can be written only when UE = 0.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
         FieldSet {
             name: "Brr",
             extends: None,
@@ -267,9 +343,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "brr",
-                description: Some("USARTDIV"),
+                description: Some(
+                    "USARTDIV (USART, bits 15:0; with OVER8=1, BRR[3] must be kept cleared and BRR[2:0] = USARTDIV[3:0] >> 1) or LPUARTDIV (LPUART, bits 19:0). Bits 19:16 are reserved on USART.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 16,
+                bit_size: 20,
                 array: None,
                 enumm: None,
             }],
@@ -322,7 +400,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rxneie",
-                    description: Some("RXNE interrupt enable"),
+                    description: Some(
+                        "RXNE interrupt enable (RXFNEIE, RXFIFO not empty interrupt enable, in FIFO mode)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -338,7 +418,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txeie",
-                    description: Some("TXE interrupt enable"),
+                    description: Some("TXE interrupt enable (TXFNFIE, TXFIFO not full interrupt enable, in FIFO mode)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -402,7 +482,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "over8",
-                    description: Some("Oversampling mode"),
+                    description: Some("Oversampling mode (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -426,7 +506,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtoie",
-                    description: Some("Receiver timeout interrupt enable"),
+                    description: Some("Receiver timeout interrupt enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
@@ -434,7 +514,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eobie",
-                    description: Some("End of Block interrupt enable"),
+                    description: Some("End of Block interrupt enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
@@ -482,8 +562,18 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "slven",
-                    description: Some("Synchronous slave mode enable"),
+                    description: Some("Synchronous slave mode enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dis_nss",
+                    description: Some(
+                        "NSS pin enable. When set, the NSS pin input is ignored and the SPI slave is always selected (not available on all chips/instances; not available on LPUART)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -498,7 +588,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lbdl",
-                    description: Some("Line break detection length"),
+                    description: Some("Line break detection length (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -506,7 +596,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lbdie",
-                    description: Some("LIN break detection interrupt enable"),
+                    description: Some("LIN break detection interrupt enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -514,7 +604,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lbcl",
-                    description: Some("Last bit clock pulse"),
+                    description: Some("Last bit clock pulse (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -522,7 +612,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cpha",
-                    description: Some("Clock phase"),
+                    description: Some("Clock phase (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -530,7 +620,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cpol",
-                    description: Some("Clock polarity"),
+                    description: Some("Clock polarity (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -538,7 +628,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "clken",
-                    description: Some("Clock enable"),
+                    description: Some("Clock enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -554,7 +644,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "linen",
-                    description: Some("LIN mode enable"),
+                    description: Some("LIN mode enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -602,7 +692,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "abren",
-                    description: Some("Auto baud rate enable"),
+                    description: Some("Auto baud rate enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -610,7 +700,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "abrmod",
-                    description: Some("Auto baud rate mode"),
+                    description: Some("Auto baud rate mode (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 2,
                     array: None,
@@ -618,7 +708,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtoen",
-                    description: Some("Receiver timeout enable"),
+                    description: Some("Receiver timeout enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -650,7 +740,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iren",
-                    description: Some("IrDA mode enable"),
+                    description: Some("IrDA mode enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -658,7 +748,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "irlp",
-                    description: Some("IrDA low-power"),
+                    description: Some("IrDA low-power (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -674,7 +764,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nack",
-                    description: Some("Smartcard NACK enable"),
+                    description: Some("Smartcard NACK enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -682,7 +772,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "scen",
-                    description: Some("Smartcard mode enable"),
+                    description: Some("Smartcard mode enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -730,7 +820,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "onebit",
-                    description: Some("One sample bit method enable"),
+                    description: Some("One sample bit method enable (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -770,7 +860,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "scarcnt",
-                    description: Some("Smartcard auto-retry count"),
+                    description: Some("Smartcard auto-retry count (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 3,
                     array: None,
@@ -778,7 +868,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wus",
-                    description: Some("Wakeup from Stop mode interrupt flag selection"),
+                    description: Some(
+                        "Wakeup from Stop mode interrupt flag selection (not available on STM32U3, U5, WBA)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 2,
                     array: None,
@@ -786,7 +878,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wufie",
-                    description: Some("Wakeup from Stop mode interrupt enable"),
+                    description: Some("Wakeup from Stop mode interrupt enable (not available on STM32U3, U5, WBA)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -801,12 +893,22 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "tcbgtie",
+                    description: Some(
+                        "Transmission complete before guard time interrupt enable (not available on all chips/instances; not available on LPUART)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "rxftcfg",
                     description: Some("Receive FIFO threshold configuration"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Rxftcfg"),
                 },
                 Field {
                     name: "rxftie",
@@ -822,7 +924,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Txftcfg"),
                 },
             ],
         },
@@ -911,6 +1013,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "txfe",
+                    description: Some("TXFIFO empty clear flag"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "tc",
                     description: Some("Transmission complete clear flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
@@ -919,8 +1029,18 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "tcbgt",
+                    description: Some(
+                        "Transmission complete before guard time clear flag (not available on all chips/instances; not available on LPUART)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "lbd",
-                    description: Some("LIN break detection clear flag"),
+                    description: Some("LIN break detection clear flag (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -936,7 +1056,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtof",
-                    description: Some("Receiver timeout clear flag"),
+                    description: Some("Receiver timeout clear flag (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -944,8 +1064,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eobf",
-                    description: Some("End of block clear flag"),
+                    description: Some("End of block clear flag (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "udr",
+                    description: Some(
+                        "SPI slave underrun clear flag (not available on all chips/instances; not available on LPUART)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -960,7 +1090,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wuf",
-                    description: Some("Wakeup from Stop mode clear flag"),
+                    description: Some("Wakeup from Stop mode clear flag (not available on STM32U3, U5, WBA)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -1016,7 +1146,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rxne",
-                    description: Some("Read data register not empty"),
+                    description: Some("Read data register not empty (RXFNE, RXFIFO not empty, in FIFO mode)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -1032,7 +1162,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "txe",
-                    description: Some("Transmit data register empty"),
+                    description: Some("Transmit data register empty (TXFNF, TXFIFO not full, in FIFO mode)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -1040,7 +1170,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lbd",
-                    description: Some("LIN break detection flag"),
+                    description: Some("LIN break detection flag (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -1064,7 +1194,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtof",
-                    description: Some("Receiver timeout"),
+                    description: Some("Receiver timeout (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
@@ -1072,15 +1202,25 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "eobf",
-                    description: Some("End of block flag"),
+                    description: Some("End of block flag (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "udr",
+                    description: Some(
+                        "SPI slave underrun error flag (not available on all chips/instances; not available on LPUART)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "abre",
-                    description: Some("Auto baud rate error"),
+                    description: Some("Auto baud rate error (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -1088,7 +1228,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "abrf",
-                    description: Some("Auto baud rate flag"),
+                    description: Some("Auto baud rate flag (not available on LPUART)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -1128,7 +1268,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wuf",
-                    description: Some("Wakeup from Stop mode flag"),
+                    description: Some("Wakeup from Stop mode flag (not available on STM32U3, U5, WBA)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
                     bit_size: 1,
                     array: None,
@@ -1162,6 +1302,16 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "rxff",
                     description: Some("RXFIFO Full"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tcbgt",
+                    description: Some(
+                        "Transmission complete before guard time flag (not available on all chips/instances; not available on LPUART)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1207,7 +1357,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "abrrq",
                     description: Some(
-                        "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame.",
+                        "Auto baud rate request. Resets the ABRF flag in the USART_ISR and request an automatic baud rate measurement on the next received data frame. (not available on LPUART)",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -1438,7 +1588,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "M0",
-                    description: Some("Use M0 to set the data bits"),
+                    description: Some("Use M0 to set the data bits (M[1:0] = 0b00 8 data bits, 0b01 9 data bits)"),
                     value: 0,
                 },
             ],
@@ -1581,13 +1731,50 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
+            name: "Rxftcfg",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Depth1_2",
+                    description: Some("Receive FIFO reaches 1/2 of its depth"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Depth1_4",
+                    description: Some("Receive FIFO reaches 1/4 of its depth"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Depth1_8",
+                    description: Some("Receive FIFO reaches 1/8 of its depth"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Depth3_4",
+                    description: Some("Receive FIFO reaches 3/4 of its depth"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Depth7_8",
+                    description: Some("Receive FIFO reaches 7/8 of its depth"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Full",
+                    description: Some("Receive FIFO becomes full"),
+                    value: 5,
+                },
+            ],
+        },
+        Enum {
             name: "Stop",
             description: None,
             bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "Stop0_5",
-                    description: Some("0.5 stop bits"),
+                    description: Some("0.5 stop bits (reserved on LPUART)"),
                     value: 1,
                 },
                 EnumVariant {
@@ -1604,6 +1791,60 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Stop2",
                     description: Some("2 stop bits"),
                     value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Trigpol",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "FallingEdge",
+                    description: Some("Trigger active on falling edge"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "RisingEdge",
+                    description: Some("Trigger active on rising edge"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Txftcfg",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Depth1_2",
+                    description: Some("TXFIFO reaches 1/2 of its depth"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Depth1_4",
+                    description: Some("TXFIFO reaches 1/4 of its depth"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Depth1_8",
+                    description: Some("TXFIFO reaches 1/8 of its depth"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Depth3_4",
+                    description: Some("TXFIFO reaches 3/4 of its depth"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Depth7_8",
+                    description: Some("TXFIFO reaches 7/8 of its depth"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Empty",
+                    description: Some("TXFIFO becomes empty"),
+                    value: 5,
                 },
             ],
         },
@@ -1641,7 +1882,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Start",
-                    description: Some("WuF active on Start bit detection"),
+                    description: Some("WUF active on Start bit detection"),
                     value: 2,
                 },
             ],

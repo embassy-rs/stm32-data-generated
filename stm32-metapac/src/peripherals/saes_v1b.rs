@@ -3,7 +3,7 @@
 #![allow(clippy::unnecessary_cast)]
 #![allow(clippy::erasing_op)]
 
-#[doc = "Secure advanced encryption standard hardware accelerator."]
+#[doc = "Secure AES coprocessor."]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Saes {
     ptr: *mut u8,
@@ -26,22 +26,22 @@ impl Saes {
     }
     #[doc = "SAES status register."]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "SAES data input register."]
     #[inline(always)]
-    pub const fn dinr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn dinr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "SAES data output register."]
     #[inline(always)]
-    pub const fn doutr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn doutr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "SAES key register 0."]
+    #[doc = "SAES key registers."]
     #[inline(always)]
-    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::W> {
         assert!(n < 8usize);
         unsafe {
             crate::common::Reg::from_ptr(self.ptr.wrapping_add(
@@ -49,17 +49,11 @@ impl Saes {
             ) as _)
         }
     }
-    #[doc = "SAES initialization vector register 0."]
+    #[doc = "SAES initialization vector registers."]
     #[inline(always)]
     pub const fn ivr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
-    }
-    #[doc = "SAES suspend registers."]
-    #[inline(always)]
-    pub const fn suspr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
-        assert!(n < 8usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 4usize) as _) }
     }
     #[doc = "SAES interrupt enable register."]
     #[inline(always)]
@@ -68,12 +62,12 @@ impl Saes {
     }
     #[doc = "SAES interrupt status register."]
     #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0304usize) as _) }
     }
     #[doc = "SAES interrupt clear register."]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0308usize) as _) }
     }
 }
@@ -556,34 +550,34 @@ is cleared. With the bitfield value other than zero and KEYVALID set, the applic
         #[must_use]
         #[inline(always)]
         pub const fn ccf(&self) -> bool {
-            let val = (self.0 >> 1usize) & 0x01;
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "Computation completed flag. This bit mirrors the CCF bit of the SAES_ISR register."]
         #[inline(always)]
         pub const fn set_ccf(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected read returns zero."]
+        #[doc = "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected read returns zero."]
         #[must_use]
         #[inline(always)]
         pub const fn rderr(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected read returns zero."]
+        #[doc = "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected read returns zero."]
         #[inline(always)]
         pub const fn set_rderr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected write is ignored."]
+        #[doc = "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected write is ignored."]
         #[must_use]
         #[inline(always)]
         pub const fn wrerr(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected write is ignored."]
+        #[doc = "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected write is ignored."]
         #[inline(always)]
         pub const fn set_wrerr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -656,12 +650,9 @@ pub mod vals {
         Ecb = 0x0,
         #[doc = "Cipher-block chaining"]
         Cbc = 0x01,
-        #[doc = "Counter mode"]
-        Ctr = 0x02,
-        #[doc = "Galois counter mode and Galois message authentication code"]
-        GcmGmac = 0x03,
-        #[doc = "Counter with CBC-MAC"]
-        Ccm = 0x04,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
@@ -740,7 +731,8 @@ pub mod vals {
         XorDhukBhk = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
-        _RESERVED_7 = 0x07,
+        #[doc = "Test mode key (256-bit hardware constant 0xA5A5...A5A5)"]
+        TestKey = 0x07,
     }
     impl Keysel {
         #[inline(always)]
@@ -801,7 +793,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Kmod {
-        #[doc = "AES peripheral"]
+        #[doc = "Normal key mode. Key registers are freely usable."]
         Normal = 0x0,
         #[doc = "Wrapped key for SAES mode. Key loaded in key registers can only be used to encrypt or decrypt AES keys. Hence, when a decryption is selected, read-as-zero SAES_DOUTR register is automatically loaded into SAES key registers after a successful decryption process."]
         WrappedKey = 0x01,

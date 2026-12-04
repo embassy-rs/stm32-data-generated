@@ -71,7 +71,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dbp",
-                    description: Some("Disable backup domain write protection"),
+                    description: Some("Disable RTC domain write protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -103,7 +103,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewup",
-                    description: Some("Enable WKUP pin 1"),
+                    description: Some(
+                        "Enable WKUPx pin (WKUP3 and WKUP8 not available, WKUP4..7 only on STM32F070xB/F030xC)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 8, stride: 1 })),

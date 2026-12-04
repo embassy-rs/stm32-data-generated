@@ -29,11 +29,6 @@ impl Ucpd {
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "configuration register 3"]
-    #[inline(always)]
-    pub const fn cfgr3(self) -> crate::common::Reg<regs::Cfgr3, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
-    }
     #[doc = "control register"]
     #[inline(always)]
     pub const fn cr(self) -> crate::common::Reg<regs::Cr, crate::common::RW> {
@@ -46,12 +41,12 @@ impl Ucpd {
     }
     #[doc = "status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "interrupt clear register"]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "Tx ordered set type register"]
@@ -69,42 +64,30 @@ impl Ucpd {
     pub const fn txdr(self) -> crate::common::Reg<regs::Txdr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
+    #[doc = "Rx ordered set register"]
     #[inline(always)]
-    pub const fn rx_ordsetr(self) -> crate::common::Reg<regs::RxOrdsetr, crate::common::RW> {
+    pub const fn rx_ordsetr(self) -> crate::common::Reg<regs::RxOrdsetr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
     }
+    #[doc = "Rx payload size register"]
     #[inline(always)]
-    pub const fn rx_payszr(self) -> crate::common::Reg<regs::RxPayszr, crate::common::RW> {
+    pub const fn rx_payszr(self) -> crate::common::Reg<regs::RxPayszr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x2cusize) as _) }
     }
+    #[doc = "Rx data register"]
     #[inline(always)]
-    pub const fn rxdr(self) -> crate::common::Reg<regs::Rxdr, crate::common::RW> {
+    pub const fn rxdr(self) -> crate::common::Reg<regs::Rxdr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
     }
     #[doc = "Rx ordered set extension register 1"]
     #[inline(always)]
-    pub const fn rx_ordextr1(self) -> crate::common::Reg<regs::RxOrdextr1, crate::common::RW> {
+    pub const fn rx_ordextr1(self) -> crate::common::Reg<regs::RxOrdextr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x34usize) as _) }
     }
     #[doc = "Rx ordered set extension register 2"]
     #[inline(always)]
-    pub const fn rx_ordextr2(self) -> crate::common::Reg<regs::RxOrdextr2, crate::common::RW> {
+    pub const fn rx_ordextr2(self) -> crate::common::Reg<regs::RxOrdextr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x38usize) as _) }
-    }
-    #[doc = "UCPD IP ID register"]
-    #[inline(always)]
-    pub const fn ipver(self) -> crate::common::Reg<regs::Ipver, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f4usize) as _) }
-    }
-    #[doc = "UCPD IP ID register"]
-    #[inline(always)]
-    pub const fn ipid(self) -> crate::common::Reg<regs::Ipid, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03f8usize) as _) }
-    }
-    #[doc = "UCPD IP ID register"]
-    #[inline(always)]
-    pub const fn mid(self) -> crate::common::Reg<regs::Mid, crate::common::R> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x03fcusize) as _) }
     }
 }
 pub mod regs {
@@ -255,14 +238,14 @@ bitfield setting."]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
     impl Cfgr2 {
-        #[doc = "BMC decoder Rx pre-filter enable The sampling clock is that of the receiver (that is, after pre-scaler)."]
+        #[doc = "BMC decoder Rx pre-filter disable The sampling clock is that of the receiver (that is, after pre-scaler)."]
         #[must_use]
         #[inline(always)]
         pub const fn rxfiltdis(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "BMC decoder Rx pre-filter enable The sampling clock is that of the receiver (that is, after pre-scaler)."]
+        #[doc = "BMC decoder Rx pre-filter disable The sampling clock is that of the receiver (that is, after pre-scaler)."]
         #[inline(always)]
         pub const fn set_rxfiltdis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -270,14 +253,14 @@ bitfield setting."]
         #[doc = "BMC decoder Rx pre-filter sampling method Number of consistent consecutive samples before confirming a new value."]
         #[must_use]
         #[inline(always)]
-        pub const fn rxfilt2n3(&self) -> bool {
+        pub const fn rxfilt2n3(&self) -> super::vals::Rxfilt2n3 {
             let val = (self.0 >> 1usize) & 0x01;
-            val != 0
+            super::vals::Rxfilt2n3::from_bits(val as u8)
         }
         #[doc = "BMC decoder Rx pre-filter sampling method Number of consistent consecutive samples before confirming a new value."]
         #[inline(always)]
-        pub const fn set_rxfilt2n3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
+        pub const fn set_rxfilt2n3(&mut self, val: super::vals::Rxfilt2n3) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
         #[doc = "Force ClkReq clock request"]
         #[must_use]
@@ -326,95 +309,11 @@ bitfield setting."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ rxfiltdis: {=bool:?}, rxfilt2n3: {=bool:?}, forceclk: {=bool:?}, wupen: {=bool:?} }}",
+                "Cfgr2 {{ rxfiltdis: {=bool:?}, rxfilt2n3: {:?}, forceclk: {=bool:?}, wupen: {=bool:?} }}",
                 self.rxfiltdis(),
                 self.rxfilt2n3(),
                 self.forceclk(),
                 self.wupen()
-            )
-        }
-    }
-    #[doc = "configuration register 3"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Cfgr3(pub u32);
-    impl Cfgr3 {
-        #[doc = "SW trim value for Rd resistor on the CC1 line"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn trim_cc1_rd(&self) -> u8 {
-            let val = (self.0 >> 0usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "SW trim value for Rd resistor on the CC1 line"]
-        #[inline(always)]
-        pub const fn set_trim_cc1_rd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
-        }
-        #[doc = "SW trim value for Rp current sources on the CC1 line"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn trim_cc1_rp(&self) -> u8 {
-            let val = (self.0 >> 9usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "SW trim value for Rp current sources on the CC1 line"]
-        #[inline(always)]
-        pub const fn set_trim_cc1_rp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 9usize)) | (((val as u32) & 0x0f) << 9usize);
-        }
-        #[doc = "SW trim value for Rd resistor on the CC2 line"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn trim_cc2_rd(&self) -> u8 {
-            let val = (self.0 >> 16usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "SW trim value for Rd resistor on the CC2 line"]
-        #[inline(always)]
-        pub const fn set_trim_cc2_rd(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 16usize)) | (((val as u32) & 0x0f) << 16usize);
-        }
-        #[doc = "SW trim value for Rp current sources on the CC2 line"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn trim_cc2_rp(&self) -> u8 {
-            let val = (self.0 >> 25usize) & 0x0f;
-            val as u8
-        }
-        #[doc = "SW trim value for Rp current sources on the CC2 line"]
-        #[inline(always)]
-        pub const fn set_trim_cc2_rp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 25usize)) | (((val as u32) & 0x0f) << 25usize);
-        }
-    }
-    impl Default for Cfgr3 {
-        #[inline(always)]
-        fn default() -> Cfgr3 {
-            Cfgr3(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Cfgr3 {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Cfgr3")
-                .field("trim_cc1_rd", &self.trim_cc1_rd())
-                .field("trim_cc1_rp", &self.trim_cc1_rp())
-                .field("trim_cc2_rd", &self.trim_cc2_rd())
-                .field("trim_cc2_rp", &self.trim_cc2_rp())
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Cfgr3 {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Cfgr3 {{ trim_cc1_rd: {=u8:?}, trim_cc1_rp: {=u8:?}, trim_cc2_rd: {=u8:?}, trim_cc2_rp: {=u8:?} }}",
-                self.trim_cc1_rd(),
-                self.trim_cc1_rp(),
-                self.trim_cc2_rd(),
-                self.trim_cc2_rp()
             )
         }
     }
@@ -462,14 +361,14 @@ bitfield setting."]
         #[doc = "Receiver mode Determines the mode of the receiver. When the bit is set, RXORDSET behaves normally, RXDR no longer receives bytes yet the CRC checking still proceeds as for a normal message."]
         #[must_use]
         #[inline(always)]
-        pub const fn rxmode(&self) -> bool {
+        pub const fn rxmode(&self) -> super::vals::Rxmode {
             let val = (self.0 >> 4usize) & 0x01;
-            val != 0
+            super::vals::Rxmode::from_bits(val as u8)
         }
         #[doc = "Receiver mode Determines the mode of the receiver. When the bit is set, RXORDSET behaves normally, RXDR no longer receives bytes yet the CRC checking still proceeds as for a normal message."]
         #[inline(always)]
-        pub const fn set_rxmode(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
+        pub const fn set_rxmode(&mut self, val: super::vals::Rxmode) {
+            self.0 = (self.0 & !(0x01 << 4usize)) | (((val.to_bits() as u32) & 0x01) << 4usize);
         }
         #[doc = "USB Power Delivery receiver enable Both CC1 and CC2 receivers are disabled when the bit is cleared. Only the CC receiver selected via the PHYCCSEL bit is enabled when the bit is set."]
         #[must_use]
@@ -498,14 +397,14 @@ bitfield setting."]
         #[doc = "Analog PHY sub-mode Refer to TYPEC_VSTATE_CCx for the effect of this bitfield."]
         #[must_use]
         #[inline(always)]
-        pub const fn anasubmode(&self) -> u8 {
+        pub const fn anasubmode(&self) -> super::vals::Anasubmode {
             let val = (self.0 >> 7usize) & 0x03;
-            val as u8
+            super::vals::Anasubmode::from_bits(val as u8)
         }
         #[doc = "Analog PHY sub-mode Refer to TYPEC_VSTATE_CCx for the effect of this bitfield."]
         #[inline(always)]
-        pub const fn set_anasubmode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 7usize)) | (((val as u32) & 0x03) << 7usize);
+        pub const fn set_anasubmode(&mut self, val: super::vals::Anasubmode) {
+            self.0 = (self.0 & !(0x03 << 7usize)) | (((val.to_bits() as u32) & 0x03) << 7usize);
         }
         #[doc = "Analog PHY operating mode The use of CC1 and CC2 depends on CCENABLE. Refer to ANAMODE, ANASUBMODE and link with TYPEC_VSTATE_CCx for the effect of this bitfield in conjunction with ANASUBMODE\\[1:0\\]."]
         #[must_use]
@@ -533,50 +432,26 @@ setting. A single line PHY can be enabled when, for example, the other line is d
         pub const fn set_ccenable(&mut self, val: super::vals::Ccenable) {
             self.0 = (self.0 & !(0x03 << 10usize)) | (((val.to_bits() as u32) & 0x03) << 10usize);
         }
-        #[doc = "VCONN switch enable for CC1"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cc1vconnen(&self) -> bool {
-            let val = (self.0 >> 13usize) & 0x01;
-            val != 0
-        }
-        #[doc = "VCONN switch enable for CC1"]
-        #[inline(always)]
-        pub const fn set_cc1vconnen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
-        }
-        #[doc = "VCONN switch enable for CC2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn cc2vconnen(&self) -> bool {
-            let val = (self.0 >> 14usize) & 0x01;
-            val != 0
-        }
-        #[doc = "VCONN switch enable for CC2"]
-        #[inline(always)]
-        pub const fn set_cc2vconnen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
-        }
-        #[doc = "Dead battery function enable The bit takes effect upon setting the USBPDstrobe bit of the SYS_CONFIG register. Dead battery function only operates if the external circuit is appropriately configured."]
+        #[doc = "Dead battery function enable (only on STM32G0) The bit takes effect upon setting the USBPDstrobe bit of the SYS_CONFIG register. Dead battery function only operates if the external circuit is appropriately configured."]
         #[must_use]
         #[inline(always)]
         pub const fn dbatten(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Dead battery function enable The bit takes effect upon setting the USBPDstrobe bit of the SYS_CONFIG register. Dead battery function only operates if the external circuit is appropriately configured."]
+        #[doc = "Dead battery function enable (only on STM32G0) The bit takes effect upon setting the USBPDstrobe bit of the SYS_CONFIG register. Dead battery function only operates if the external circuit is appropriately configured."]
         #[inline(always)]
         pub const fn set_dbatten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "FRS event detection enable Setting the bit enables FRS Rx event (FRSEVT) detection on the CC line selected through the PHYCCSEL bit. 0: Disable Clear the bit when the device is attached to an FRS-incapable source/sink."]
+        #[doc = "FRS event detection enable (not on STM32N6) Setting the bit enables FRS Rx event (FRSEVT) detection on the CC line selected through the PHYCCSEL bit. 0: Disable Clear the bit when the device is attached to an FRS-incapable source/sink."]
         #[must_use]
         #[inline(always)]
         pub const fn frsrxen(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "FRS event detection enable Setting the bit enables FRS Rx event (FRSEVT) detection on the CC line selected through the PHYCCSEL bit. 0: Disable Clear the bit when the device is attached to an FRS-incapable source/sink."]
+        #[doc = "FRS event detection enable (not on STM32N6) Setting the bit enables FRS Rx event (FRSEVT) detection on the CC line selected through the PHYCCSEL bit. 0: Disable Clear the bit when the device is attached to an FRS-incapable source/sink."]
         #[inline(always)]
         pub const fn set_frsrxen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
@@ -651,8 +526,6 @@ bitfield must be set accordingly, too."]
                 .field("anasubmode", &self.anasubmode())
                 .field("anamode", &self.anamode())
                 .field("ccenable", &self.ccenable())
-                .field("cc1vconnen", &self.cc1vconnen())
-                .field("cc2vconnen", &self.cc2vconnen())
                 .field("dbatten", &self.dbatten())
                 .field("frsrxen", &self.frsrxen())
                 .field("frstx", &self.frstx())
@@ -667,7 +540,7 @@ bitfield must be set accordingly, too."]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ txmode: {:?}, txsend: {=bool:?}, txhrst: {=bool:?}, rxmode: {=bool:?}, phyrxen: {=bool:?}, phyccsel: {:?}, anasubmode: {=u8:?}, anamode: {:?}, ccenable: {:?}, cc1vconnen: {=bool:?}, cc2vconnen: {=bool:?}, dbatten: {=bool:?}, frsrxen: {=bool:?}, frstx: {=bool:?}, rdch: {=bool:?}, cc1tcdis: {=bool:?}, cc2tcdis: {=bool:?} }}",
+                "Cr {{ txmode: {:?}, txsend: {=bool:?}, txhrst: {=bool:?}, rxmode: {:?}, phyrxen: {=bool:?}, phyccsel: {:?}, anasubmode: {:?}, anamode: {:?}, ccenable: {:?}, dbatten: {=bool:?}, frsrxen: {=bool:?}, frstx: {=bool:?}, rdch: {=bool:?}, cc1tcdis: {=bool:?}, cc2tcdis: {=bool:?} }}",
                 self.txmode(),
                 self.txsend(),
                 self.txhrst(),
@@ -677,8 +550,6 @@ bitfield must be set accordingly, too."]
                 self.anasubmode(),
                 self.anamode(),
                 self.ccenable(),
-                self.cc1vconnen(),
-                self.cc2vconnen(),
                 self.dbatten(),
                 self.frsrxen(),
                 self.frstx(),
@@ -837,14 +708,14 @@ bitfield must be set accordingly, too."]
         pub const fn set_typecevt2cf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "FRS event flag (FRSEVT) clear Setting the bit clears the FRSEVT flag in the SR register."]
+        #[doc = "FRS event flag (FRSEVT) clear (not on STM32N6) Setting the bit clears the FRSEVT flag in the SR register."]
         #[must_use]
         #[inline(always)]
         pub const fn frsevtcf(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "FRS event flag (FRSEVT) clear Setting the bit clears the FRSEVT flag in the SR register."]
+        #[doc = "FRS event flag (FRSEVT) clear (not on STM32N6) Setting the bit clears the FRSEVT flag in the SR register."]
         #[inline(always)]
         pub const fn set_frsevtcf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -1071,14 +942,14 @@ bitfield must be set accordingly, too."]
         pub const fn set_typecevt2ie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "FRSEVT interrupt enable"]
+        #[doc = "FRSEVT interrupt enable (not on STM32N6)"]
         #[must_use]
         #[inline(always)]
         pub const fn frsevtie(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "FRSEVT interrupt enable"]
+        #[doc = "FRSEVT interrupt enable (not on STM32N6)"]
         #[inline(always)]
         pub const fn set_frsevtie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -1134,114 +1005,6 @@ bitfield must be set accordingly, too."]
                 self.typecevt2ie(),
                 self.frsevtie()
             )
-        }
-    }
-    #[doc = "UCPD IP ID register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ipid(pub u32);
-    impl Ipid {
-        #[doc = "IPID"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ipid(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "IPID"]
-        #[inline(always)]
-        pub const fn set_ipid(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ipid {
-        #[inline(always)]
-        fn default() -> Ipid {
-            Ipid(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ipid {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ipid").field("ipid", &self.ipid()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ipid {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ipid {{ ipid: {=u32:?} }}", self.ipid())
-        }
-    }
-    #[doc = "UCPD IP ID register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ipver(pub u32);
-    impl Ipver {
-        #[doc = "IPVER"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ipver(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "IPVER"]
-        #[inline(always)]
-        pub const fn set_ipver(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ipver {
-        #[inline(always)]
-        fn default() -> Ipver {
-            Ipver(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ipver {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ipver").field("ipver", &self.ipver()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ipver {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ipver {{ ipver: {=u32:?} }}", self.ipver())
-        }
-    }
-    #[doc = "UCPD IP ID register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Mid(pub u32);
-    impl Mid {
-        #[doc = "IPID"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ipid(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "IPID"]
-        #[inline(always)]
-        pub const fn set_ipid(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Mid {
-        #[inline(always)]
-        fn default() -> Mid {
-            Mid(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Mid {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Mid").field("ipid", &self.ipid()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Mid {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Mid {{ ipid: {=u32:?} }}", self.ipid())
         }
     }
     #[doc = "Rx ordered set extension register 1"]
@@ -1619,7 +1382,7 @@ bitfield of the RX_ORDSET register. It is cleared by setting the RXORDDETCF bit.
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
         #[doc = "Type-C voltage level event on CC1 line The flag indicates a change of the TYPEC_VSTATE_CC1\\[1:0\\]
-bitfield value, which corresponds to a new Type-C event. It is cleared by setting the TYPECEVT2CF bit."]
+bitfield value, which corresponds to a new Type-C event. It is cleared by setting the TYPECEVT1CF bit."]
         #[must_use]
         #[inline(always)]
         pub const fn typecevt1(&self) -> bool {
@@ -1627,7 +1390,7 @@ bitfield value, which corresponds to a new Type-C event. It is cleared by settin
             val != 0
         }
         #[doc = "Type-C voltage level event on CC1 line The flag indicates a change of the TYPEC_VSTATE_CC1\\[1:0\\]
-bitfield value, which corresponds to a new Type-C event. It is cleared by setting the TYPECEVT2CF bit."]
+bitfield value, which corresponds to a new Type-C event. It is cleared by setting the TYPECEVT1CF bit."]
         #[inline(always)]
         pub const fn set_typecevt1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -1670,14 +1433,14 @@ bitfield value, which corresponds to a new Type-C event. It is cleared by settin
         pub const fn set_typec_vstate_cc2(&mut self, val: super::vals::TypecVstateCc) {
             self.0 = (self.0 & !(0x03 << 18usize)) | (((val.to_bits() as u32) & 0x03) << 18usize);
         }
-        #[doc = "FRS detection event The flag is cleared by setting the FRSEVTCF bit."]
+        #[doc = "FRS detection event (not on STM32N6) The flag is cleared by setting the FRSEVTCF bit."]
         #[must_use]
         #[inline(always)]
         pub const fn frsevt(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "FRS detection event The flag is cleared by setting the FRSEVTCF bit."]
+        #[doc = "FRS detection event (not on STM32N6) The flag is cleared by setting the FRSEVTCF bit."]
         #[inline(always)]
         pub const fn set_frsevt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -1887,6 +1650,42 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Anasubmode {
+        #[doc = "Disabled (sink mode, or no Rp in source mode)"]
+        Disable = 0x0,
+        #[doc = "Source mode, default USB Rp"]
+        RpDefaultUsb = 0x01,
+        #[doc = "Source mode, 1.5A Rp"]
+        Rp1_5a = 0x02,
+        #[doc = "Source mode, 3.0A Rp"]
+        Rp3_0a = 0x03,
+    }
+    impl Anasubmode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Anasubmode {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Anasubmode {
+        #[inline(always)]
+        fn from(val: u8) -> Anasubmode {
+            Anasubmode::from_bits(val)
+        }
+    }
+    impl From<Anasubmode> for u8 {
+        #[inline(always)]
+        fn from(val: Anasubmode) -> u8 {
+            Anasubmode::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Ccenable {
         #[doc = "Disable both PHYs"]
         Disabled = 0x0,
@@ -1990,6 +1789,70 @@ pub mod vals {
         #[inline(always)]
         fn from(val: PscUsbpdclk) -> u8 {
             PscUsbpdclk::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rxfilt2n3 {
+        #[doc = "3 samples"]
+        Samples3 = 0x0,
+        #[doc = "2 samples"]
+        Samples2 = 0x01,
+    }
+    impl Rxfilt2n3 {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rxfilt2n3 {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rxfilt2n3 {
+        #[inline(always)]
+        fn from(val: u8) -> Rxfilt2n3 {
+            Rxfilt2n3::from_bits(val)
+        }
+    }
+    impl From<Rxfilt2n3> for u8 {
+        #[inline(always)]
+        fn from(val: Rxfilt2n3) -> u8 {
+            Rxfilt2n3::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Rxmode {
+        #[doc = "Normal receive mode"]
+        Normal = 0x0,
+        #[doc = "BIST receive mode (BIST test data mode)"]
+        Bist = 0x01,
+    }
+    impl Rxmode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Rxmode {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Rxmode {
+        #[inline(always)]
+        fn from(val: u8) -> Rxmode {
+            Rxmode::from_bits(val)
+        }
+    }
+    impl From<Rxmode> for u8 {
+        #[inline(always)]
+        fn from(val: Rxmode) -> u8 {
+            Rxmode::to_bits(val)
         }
     }
     #[repr(u8)]

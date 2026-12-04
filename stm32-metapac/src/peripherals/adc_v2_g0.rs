@@ -354,29 +354,17 @@ pub mod regs {
         pub const fn set_tsen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (not available on STM32C0)"]
         #[must_use]
         #[inline(always)]
         pub const fn vbaten(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (not available on STM32C0)"]
         #[inline(always)]
         pub const fn set_vbaten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
-        }
-        #[doc = "Low frequency mode enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lfmen(&self) -> bool {
-            let val = (self.0 >> 25usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Low frequency mode enable"]
-        #[inline(always)]
-        pub const fn set_lfmen(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
     }
     impl Default for Ccr {
@@ -393,7 +381,6 @@ pub mod regs {
                 .field("vrefen", &self.vrefen())
                 .field("tsen", &self.tsen())
                 .field("vbaten", &self.vbaten())
-                .field("lfmen", &self.lfmen())
                 .finish()
         }
     }
@@ -402,12 +389,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ccr {{ presc: {:?}, vrefen: {=bool:?}, tsen: {=bool:?}, vbaten: {=bool:?}, lfmen: {=bool:?} }}",
+                "Ccr {{ presc: {:?}, vrefen: {=bool:?}, tsen: {=bool:?}, vbaten: {=bool:?} }}",
                 self.presc(),
                 self.vrefen(),
                 self.tsen(),
-                self.vbaten(),
-                self.lfmen()
+                self.vbaten()
             )
         }
     }
@@ -704,17 +690,17 @@ pub mod regs {
         pub const fn set_ovss(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 5usize)) | (((val as u32) & 0x0f) << 5usize);
         }
-        #[doc = "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)"]
+        #[doc = "Triggered oversampling"]
         #[must_use]
         #[inline(always)]
-        pub const fn tovs(&self) -> bool {
+        pub const fn tovs(&self) -> super::vals::Trovs {
             let val = (self.0 >> 9usize) & 0x01;
-            val != 0
+            super::vals::Trovs::from_bits(val as u8)
         }
-        #[doc = "Triggered oversampling (0: all oversampled conversions are run after a single trigger, 1: each oversampled conversion needs a trigger)"]
+        #[doc = "Triggered oversampling"]
         #[inline(always)]
-        pub const fn set_tovs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+        pub const fn set_tovs(&mut self, val: super::vals::Trovs) {
+            self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
         }
         #[doc = "Low frequency trigger mode enable"]
         #[must_use]
@@ -765,7 +751,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ ovse: {=bool:?}, ovsr: {:?}, ovss: {=u8:?}, tovs: {=bool:?}, lftrig: {=bool:?}, ckmode: {:?} }}",
+                "Cfgr2 {{ ovse: {=bool:?}, ovsr: {:?}, ovss: {=u8:?}, tovs: {:?}, lftrig: {=bool:?}, ckmode: {:?} }}",
                 self.ovse(),
                 self.ovsr(),
                 self.ovss(),
@@ -780,7 +766,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Chselr(pub u32);
     impl Chselr {
-        #[doc = "Channel-x selection"]
+        #[doc = "Channel-x selection (channels above the device channel count are reserved; WL has 18, G0 19, U0 20, C0 23)"]
         #[must_use]
         #[inline(always)]
         pub const fn chsel(&self, n: usize) -> bool {
@@ -789,7 +775,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Channel-x selection"]
+        #[doc = "Channel-x selection (channels above the device channel count are reserved; WL has 18, G0 19, U0 20, C0 23)"]
         #[inline(always)]
         pub const fn set_chsel(&mut self, n: usize, val: bool) {
             assert!(n < 23usize);
@@ -1880,6 +1866,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Scandir) -> u8 {
             Scandir::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Trovs {
+        #[doc = "All oversampled conversions for a channel are done consecutively after a trigger"]
+        Automatic = 0x0,
+        #[doc = "Each oversampled conversion for a channel needs a trigger"]
+        Triggered = 0x01,
+    }
+    impl Trovs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Trovs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Trovs {
+        #[inline(always)]
+        fn from(val: u8) -> Trovs {
+            Trovs::from_bits(val)
+        }
+    }
+    impl From<Trovs> for u8 {
+        #[inline(always)]
+        fn from(val: Trovs) -> u8 {
+            Trovs::to_bits(val)
         }
     }
 }

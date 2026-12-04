@@ -26,22 +26,22 @@ impl Aes {
     }
     #[doc = "Status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Data input register"]
     #[inline(always)]
-    pub const fn dinr(self) -> crate::common::Reg<regs::Dinr, crate::common::RW> {
+    pub const fn dinr(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Data output register"]
     #[inline(always)]
-    pub const fn doutr(self) -> crate::common::Reg<regs::Doutr, crate::common::RW> {
+    pub const fn doutr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Key register"]
     #[inline(always)]
-    pub const fn keyr(self, n: usize) -> crate::common::Reg<regs::Keyr, crate::common::RW> {
+    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 8usize);
         unsafe {
             crate::common::Reg::from_ptr(self.ptr.wrapping_add(
@@ -51,13 +51,13 @@ impl Aes {
     }
     #[doc = "Initialization vector register"]
     #[inline(always)]
-    pub const fn ivr(self, n: usize) -> crate::common::Reg<regs::Ivr, crate::common::RW> {
+    pub const fn ivr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
     #[doc = "Suspend register"]
     #[inline(always)]
-    pub const fn suspr(self, n: usize) -> crate::common::Reg<regs::Suspr, crate::common::RW> {
+    pub const fn suspr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 8usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 4usize) as _) }
     }
@@ -104,26 +104,29 @@ pub mod regs {
         pub const fn set_mode(&mut self, val: super::vals::Mode) {
             self.0 = (self.0 & !(0x03 << 3usize)) | (((val.to_bits() as u32) & 0x03) << 3usize);
         }
-        #[doc = "Chaining mode bit1 bit0"]
+        #[doc = "Chaining mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn chmod10(&self) -> u8 {
-            let val = (self.0 >> 5usize) & 0x03;
-            val as u8
+        pub const fn chmod(&self) -> super::vals::Chmod {
+            let mut val = 0;
+            val += (((self.0 >> 5usize) & 0x03) << 0usize);
+            val += (((self.0 >> 16usize) & 0x01) << 2usize);
+            super::vals::Chmod::from_bits(val as u8)
         }
-        #[doc = "Chaining mode bit1 bit0"]
+        #[doc = "Chaining mode selection"]
         #[inline(always)]
-        pub const fn set_chmod10(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 5usize)) | (((val as u32) & 0x03) << 5usize);
+        pub const fn set_chmod(&mut self, val: super::vals::Chmod) {
+            self.0 = (self.0 & !(0x03 << 5usize)) | (((val.to_bits() as u32 >> 0usize) & 0x03) << 5usize);
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32 >> 2usize) & 0x01) << 16usize);
         }
-        #[doc = "Computation Complete Flag Clear"]
+        #[doc = "Computation complete flag clear"]
         #[must_use]
         #[inline(always)]
         pub const fn ccfc(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Computation Complete Flag Clear"]
+        #[doc = "Computation complete flag clear"]
         #[inline(always)]
         pub const fn set_ccfc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
@@ -200,29 +203,17 @@ pub mod regs {
         pub const fn set_gcmph(&mut self, val: super::vals::Gcmph) {
             self.0 = (self.0 & !(0x03 << 13usize)) | (((val.to_bits() as u32) & 0x03) << 13usize);
         }
-        #[doc = "Chaining mode bit2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn chmod2(&self) -> bool {
-            let val = (self.0 >> 16usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Chaining mode bit2"]
-        #[inline(always)]
-        pub const fn set_chmod2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
-        }
         #[doc = "Key size selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn keysize(&self) -> bool {
+        pub const fn keysize(&self) -> super::vals::Keysize {
             let val = (self.0 >> 18usize) & 0x01;
-            val != 0
+            super::vals::Keysize::from_bits(val as u8)
         }
         #[doc = "Key size selection"]
         #[inline(always)]
-        pub const fn set_keysize(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        pub const fn set_keysize(&mut self, val: super::vals::Keysize) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
         }
     }
     impl Default for Cr {
@@ -238,7 +229,7 @@ pub mod regs {
                 .field("en", &self.en())
                 .field("datatype", &self.datatype())
                 .field("mode", &self.mode())
-                .field("chmod10", &self.chmod10())
+                .field("chmod", &self.chmod())
                 .field("ccfc", &self.ccfc())
                 .field("errc", &self.errc())
                 .field("ccfie", &self.ccfie())
@@ -246,7 +237,6 @@ pub mod regs {
                 .field("dmainen", &self.dmainen())
                 .field("dmaouten", &self.dmaouten())
                 .field("gcmph", &self.gcmph())
-                .field("chmod2", &self.chmod2())
                 .field("keysize", &self.keysize())
                 .finish()
         }
@@ -256,11 +246,11 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, datatype: {:?}, mode: {:?}, chmod10: {=u8:?}, ccfc: {=bool:?}, errc: {=bool:?}, ccfie: {=bool:?}, errie: {=bool:?}, dmainen: {=bool:?}, dmaouten: {=bool:?}, gcmph: {:?}, chmod2: {=bool:?}, keysize: {=bool:?} }}",
+                "Cr {{ en: {=bool:?}, datatype: {:?}, mode: {:?}, chmod: {:?}, ccfc: {=bool:?}, errc: {=bool:?}, ccfie: {=bool:?}, errie: {=bool:?}, dmainen: {=bool:?}, dmaouten: {=bool:?}, gcmph: {:?}, keysize: {:?} }}",
                 self.en(),
                 self.datatype(),
                 self.mode(),
-                self.chmod10(),
+                self.chmod(),
                 self.ccfc(),
                 self.errc(),
                 self.ccfie(),
@@ -268,153 +258,8 @@ pub mod regs {
                 self.dmainen(),
                 self.dmaouten(),
                 self.gcmph(),
-                self.chmod2(),
                 self.keysize()
             )
-        }
-    }
-    #[doc = "Data input register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Dinr(pub u32);
-    impl Dinr {
-        #[doc = "Input data word"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn din(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Input data word"]
-        #[inline(always)]
-        pub const fn set_din(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Dinr {
-        #[inline(always)]
-        fn default() -> Dinr {
-            Dinr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Dinr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Dinr").field("din", &self.din()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Dinr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Dinr {{ din: {=u32:?} }}", self.din())
-        }
-    }
-    #[doc = "Data output register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Doutr(pub u32);
-    impl Doutr {
-        #[doc = "Output data word"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn dout(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Output data word"]
-        #[inline(always)]
-        pub const fn set_dout(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Doutr {
-        #[inline(always)]
-        fn default() -> Doutr {
-            Doutr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Doutr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Doutr").field("dout", &self.dout()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Doutr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Doutr {{ dout: {=u32:?} }}", self.dout())
-        }
-    }
-    #[doc = "Initialization vector register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Ivr(pub u32);
-    impl Ivr {
-        #[doc = "Initialization vector input"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ivi(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Initialization vector input"]
-        #[inline(always)]
-        pub const fn set_ivi(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Ivr {
-        #[inline(always)]
-        fn default() -> Ivr {
-            Ivr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Ivr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Ivr").field("ivi", &self.ivi()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Ivr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Ivr {{ ivi: {=u32:?} }}", self.ivi())
-        }
-    }
-    #[doc = "Key register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Keyr(pub u32);
-    impl Keyr {
-        #[doc = "Cryptographic key"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn key(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "Cryptographic key"]
-        #[inline(always)]
-        pub const fn set_key(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Keyr {
-        #[inline(always)]
-        fn default() -> Keyr {
-            Keyr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Keyr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Keyr").field("key", &self.key()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Keyr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Keyr {{ key: {=u32:?} }}", self.key())
         }
     }
     #[doc = "Status register"]
@@ -501,44 +346,49 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Suspend register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Suspr(pub u32);
-    impl Suspr {
-        #[doc = "AES suspend"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn susp(&self) -> u32 {
-            let val = (self.0 >> 0usize) & 0xffff_ffff;
-            val as u32
-        }
-        #[doc = "AES suspend"]
-        #[inline(always)]
-        pub const fn set_susp(&mut self, val: u32) {
-            self.0 = (self.0 & !(0xffff_ffff << 0usize)) | (((val as u32) & 0xffff_ffff) << 0usize);
-        }
-    }
-    impl Default for Suspr {
-        #[inline(always)]
-        fn default() -> Suspr {
-            Suspr(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Suspr {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Suspr").field("susp", &self.susp()).finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Suspr {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Suspr {{ susp: {=u32:?} }}", self.susp())
-        }
-    }
 }
 pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Chmod {
+        #[doc = "Electronic codebook"]
+        Ecb = 0x0,
+        #[doc = "Cipher-block chaining"]
+        Cbc = 0x01,
+        #[doc = "Counter mode"]
+        Ctr = 0x02,
+        #[doc = "Galois counter mode and Galois message authentication code"]
+        GcmGmac = 0x03,
+        #[doc = "Counter with CBC-MAC"]
+        Ccm = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Chmod {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Chmod {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Chmod {
+        #[inline(always)]
+        fn from(val: u8) -> Chmod {
+            Chmod::from_bits(val)
+        }
+    }
+    impl From<Chmod> for u8 {
+        #[inline(always)]
+        fn from(val: Chmod) -> u8 {
+            Chmod::to_bits(val)
+        }
+    }
     #[repr(u8)]
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
@@ -615,15 +465,47 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Keysize {
+        #[doc = "128-bit"]
+        Bits128 = 0x0,
+        #[doc = "256-bit"]
+        Bits256 = 0x01,
+    }
+    impl Keysize {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Keysize {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Keysize {
+        #[inline(always)]
+        fn from(val: u8) -> Keysize {
+            Keysize::from_bits(val)
+        }
+    }
+    impl From<Keysize> for u8 {
+        #[inline(always)]
+        fn from(val: Keysize) -> u8 {
+            Keysize::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mode {
         #[doc = "Encryption"]
-        Mode1 = 0x0,
+        Encryption = 0x0,
         #[doc = "Key derivation (or key preparation for ECB/CBC decryption)"]
-        Mode2 = 0x01,
+        KeyDerivation = 0x01,
         #[doc = "Decryption"]
-        Mode3 = 0x02,
+        Decryption = 0x02,
         #[doc = "Key derivation then single decryption"]
-        Mode4 = 0x03,
+        KeyDerivationDecryption = 0x03,
     }
     impl Mode {
         #[inline(always)]

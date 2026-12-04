@@ -30,7 +30,7 @@
       },
       {
         "name": "PCR",
-        "description": "PC Card/NAND Flash control register",
+        "description": "NAND Flash control register",
         "byte_offset": 128,
         "fieldset": "PCR"
       },
@@ -435,7 +435,7 @@
     ]
   },
   "fieldset/PCR": {
-    "description": "PC Card/NAND Flash control register",
+    "description": "NAND Flash control register",
     "fields": [
       {
         "name": "PWAITEN",
@@ -904,7 +904,7 @@
       },
       {
         "name": "LoadModeRegister",
-        "description": "Load Mode Resgier",
+        "description": "Load Mode Register",
         "value": 4
       },
       {
@@ -1088,7 +1088,7 @@
     "bit_size": 2,
     "variants": [
       {
-        "name": "Disabled",
+        "name": "DISABLE",
         "description": "SDCLK clock disabled",
         "value": 0
       },

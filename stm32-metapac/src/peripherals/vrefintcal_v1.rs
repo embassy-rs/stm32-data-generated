@@ -19,7 +19,7 @@ impl Vrefintcal {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Factory calibration"]
+    #[doc = "Factory calibration value (raw halfword; only the low bits matching the ADC resolution are valid, upper bits must be masked)"]
     #[inline(always)]
     pub const fn data(self) -> crate::common::Reg<u16, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }

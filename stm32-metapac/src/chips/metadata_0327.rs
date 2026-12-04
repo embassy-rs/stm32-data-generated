@@ -1362,7 +1362,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x50050000,
         registers: Some(PeripheralRegisters {
             kind: "dcmi",
-            version: "v1",
+            version: "v2",
             block: "DCMI",
             ir: &dcmi::REGISTERS,
         }),
@@ -3732,7 +3732,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHB2ENR",
                 field: "HASHEN",
             }),
-            reset: None,
+            reset: Some(PeripheralRccRegister {
+                register: "AHB2RSTR",
+                field: "HASHRST",
+            }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2LPENR",
                 field: "HASHLPEN",
@@ -4416,7 +4419,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "AHB2ENR",
                 field: "JPEGEN",
             }),
-            reset: None,
+            reset: Some(PeripheralRccRegister {
+                register: "AHB2RSTR",
+                field: "JPEGRST",
+            }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "AHB2LPENR",
                 field: "JPEGLPEN",
@@ -5445,12 +5451,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             enable: Some(PeripheralRccRegister {
                 register: "APB1ENR",
-                field: "RTCEN",
+                field: "RTCAPBEN",
             }),
             reset: None,
             stop_enable: Some(PeripheralRccRegister {
                 register: "APB1LPENR",
-                field: "RTCLPEN",
+                field: "RTCAPBLPEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -11617,7 +11623,7 @@ pub mod cryp;
 pub mod dac;
 #[path = "../registers/dbgmcu_f7.rs"]
 pub mod dbgmcu;
-#[path = "../registers/dcmi_v1.rs"]
+#[path = "../registers/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../registers/dfsdm_v1.rs"]
 pub mod dfsdm;

@@ -24,7 +24,7 @@ impl Opamp {
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
-    #[doc = "Control/status register"]
+    #[doc = "Timer controlled mode register"]
     #[inline(always)]
     pub const fn tcmr(self) -> crate::common::Reg<regs::Tcmr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
@@ -180,26 +180,26 @@ pub mod regs {
         pub const fn set_trimoffsetn(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 24usize)) | (((val as u32) & 0x1f) << 24usize);
         }
-        #[doc = "OPAMP ouput status flag"]
+        #[doc = "Calibration output"]
         #[must_use]
         #[inline(always)]
         pub const fn calout(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "OPAMP ouput status flag"]
+        #[doc = "Calibration output"]
         #[inline(always)]
         pub const fn set_calout(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "LOCK"]
+        #[doc = "CSR lock (write-once, makes CSR read-only until system reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "LOCK"]
+        #[doc = "CSR lock (write-once, makes CSR read-only until system reset)"]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -260,14 +260,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Tcmr(pub u32);
     impl Tcmr {
-        #[doc = "Inverting input secondary selection"]
+        #[doc = "Inverting input secondary selection. If VM_SEL = 00 or 01: 0 = VINM0, 1 = VINM1. If VM_SEL = 10 or 11: 0 = internal resistor divider middle point (PGA mode), 1 = opamp output (follower mode)"]
         #[must_use]
         #[inline(always)]
         pub const fn vms_sel(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Inverting input secondary selection"]
+        #[doc = "Inverting input secondary selection. If VM_SEL = 00 or 01: 0 = VINM0, 1 = VINM1. If VM_SEL = 10 or 11: 0 = internal resistor divider middle point (PGA mode), 1 = opamp output (follower mode)"]
         #[inline(always)]
         pub const fn set_vms_sel(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -275,13 +275,13 @@ pub mod regs {
         #[doc = "Non-inverting input secondary selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn vps_sel(&self) -> super::vals::VpsSel {
+        pub const fn vps_sel(&self) -> super::vals::VpSel {
             let val = (self.0 >> 1usize) & 0x03;
-            super::vals::VpsSel::from_bits(val as u8)
+            super::vals::VpSel::from_bits(val as u8)
         }
         #[doc = "Non-inverting input secondary selection"]
         #[inline(always)]
-        pub const fn set_vps_sel(&mut self, val: super::vals::VpsSel) {
+        pub const fn set_vps_sel(&mut self, val: super::vals::VpSel) {
             self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
         #[doc = "TIM1 controlled mux mode enable"]
@@ -320,14 +320,14 @@ pub mod regs {
         pub const fn set_t20cm_en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Configure this register as read-only"]
+        #[doc = "TCMR lock (write-once, makes TCMR read-only until system reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn lock(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "Configure this register as read-only"]
+        #[doc = "TCMR lock (write-once, makes TCMR read-only until system reset)"]
         #[inline(always)]
         pub const fn set_lock(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -410,59 +410,59 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum PgaGain {
-        #[doc = "Gain 2"]
+        #[doc = "Non-inverting gain 2"]
         Gain2 = 0x0,
-        #[doc = "Gain 4"]
+        #[doc = "Non-inverting gain 4"]
         Gain4 = 0x01,
-        #[doc = "Gain 8"]
+        #[doc = "Non-inverting gain 8"]
         Gain8 = 0x02,
-        #[doc = "Gain 16"]
+        #[doc = "Non-inverting gain 16"]
         Gain16 = 0x03,
-        #[doc = "Gain 32"]
+        #[doc = "Non-inverting gain 32"]
         Gain32 = 0x04,
-        #[doc = "Gain 64"]
+        #[doc = "Non-inverting gain 64"]
         Gain64 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
-        #[doc = "Gain 2, input/bias connected to VINM0 or inverting gain"]
+        #[doc = "Inverting gain -1 / non-inverting gain 2 with VINM0 for input or bias"]
         Gain2InputVinm0 = 0x08,
-        #[doc = "Gain 4, input/bias connected to VINM0 or inverting gain"]
+        #[doc = "Inverting gain -3 / non-inverting gain 4 with VINM0 for input or bias"]
         Gain4InputVinm0 = 0x09,
-        #[doc = "Gain 8, input/bias connected to VINM0 or inverting gain"]
+        #[doc = "Inverting gain -7 / non-inverting gain 8 with VINM0 for input or bias"]
         Gain8InputVinm0 = 0x0a,
-        #[doc = "Gain 16, input/bias connected to VINM0 or inverting gain"]
+        #[doc = "Inverting gain -15 / non-inverting gain 16 with VINM0 for input or bias"]
         Gain16InputVinm0 = 0x0b,
-        #[doc = "Gain 32, input/bias connected to VINM0 or inverting gain"]
+        #[doc = "Inverting gain -31 / non-inverting gain 32 with VINM0 for input or bias"]
         Gain32InputVinm0 = 0x0c,
-        #[doc = "Gain 64, input/bias connected to VINM0 or inverting gain"]
+        #[doc = "Inverting gain -63 / non-inverting gain 64 with VINM0 for input or bias"]
         Gain64InputVinm0 = 0x0d,
         _RESERVED_e = 0x0e,
         _RESERVED_f = 0x0f,
-        #[doc = "Gain 2, with filtering on VINM0"]
+        #[doc = "Non-inverting gain 2 with filtering on VINM0"]
         Gain2FilteringVinm0 = 0x10,
-        #[doc = "Gain 4, with filtering on VINM0"]
+        #[doc = "Non-inverting gain 4 with filtering on VINM0"]
         Gain4FilteringVinm0 = 0x11,
-        #[doc = "Gain 8, with filtering on VINM0"]
+        #[doc = "Non-inverting gain 8 with filtering on VINM0"]
         Gain8FilteringVinm0 = 0x12,
-        #[doc = "Gain 16, with filtering on VINM0"]
+        #[doc = "Non-inverting gain 16 with filtering on VINM0"]
         Gain16FilteringVinm0 = 0x13,
-        #[doc = "Gain 32, with filtering on VINM0"]
+        #[doc = "Non-inverting gain 32 with filtering on VINM0"]
         Gain32FilteringVinm0 = 0x14,
-        #[doc = "Gain 64, with filtering on VINM0"]
+        #[doc = "Non-inverting gain 64 with filtering on VINM0"]
         Gain64FilteringVinm0 = 0x15,
         _RESERVED_16 = 0x16,
         _RESERVED_17 = 0x17,
-        #[doc = "Gain 2, input/bias connected to VINM0 with filtering on VINM1 or inverting gain"]
+        #[doc = "Inverting gain -1 / non-inverting gain 2 with VINM0 for input or bias, VINM1 for filtering"]
         Gain2InputVinm0filteringVinm1 = 0x18,
-        #[doc = "Gain 4, input/bias connected to VINM0 with filtering on VINM1 or inverting gain"]
+        #[doc = "Inverting gain -3 / non-inverting gain 4 with VINM0 for input or bias, VINM1 for filtering"]
         Gain4InputVinm0filteringVinm1 = 0x19,
-        #[doc = "Gain 8, input/bias connected to VINM0 with filtering on VINM1 or inverting gain"]
+        #[doc = "Inverting gain -7 / non-inverting gain 8 with VINM0 for input or bias, VINM1 for filtering"]
         Gain8InputVinm0filteringVinm1 = 0x1a,
-        #[doc = "Gain 16, input/bias connected to VINM0 with filtering on VINM1 or inverting gain"]
+        #[doc = "Inverting gain -15 / non-inverting gain 16 with VINM0 for input or bias, VINM1 for filtering"]
         Gain16InputVinm0filteringVinm1 = 0x1b,
-        #[doc = "Gain 32, input/bias connected to VINM0 with filtering on VINM1 or inverting gain"]
+        #[doc = "Inverting gain -31 / non-inverting gain 32 with VINM0 for input or bias, VINM1 for filtering"]
         Gain32InputVinm0filteringVinm1 = 0x1c,
-        #[doc = "Gain 64, input/bias connected to VINM0 with filtering on VINM1 or inverting gain"]
+        #[doc = "Inverting gain -63 / non-inverting gain 64 with VINM0 for input or bias, VINM1 for filtering"]
         Gain64InputVinm0filteringVinm1 = 0x1d,
         _RESERVED_1e = 0x1e,
         _RESERVED_1f = 0x1f,
@@ -500,8 +500,8 @@ pub mod vals {
         Vinm1 = 0x01,
         #[doc = "Feedback resistor connected to VINM (PGA mode)"]
         Pga = 0x02,
-        #[doc = "OpAmp output connected to VINM (Follower mode)"]
-        Output = 0x03,
+        #[doc = "Opamp output connected to VINM (follower mode)"]
+        Follower = 0x03,
     }
     impl VmSel {
         #[inline(always)]
@@ -536,8 +536,8 @@ pub mod vals {
         Vinp1 = 0x01,
         #[doc = "VINP2 connected to VINP input"]
         Vinp2 = 0x02,
-        #[doc = "DAC3_CH1 connected to VINP input"]
-        Dac3Ch1 = 0x03,
+        #[doc = "VINP3 pin (OPAMP2) or DAC channel (OPAMP1/6 DAC3_CH1, OPAMP3 DAC3_CH2, OPAMP4 DAC4_CH1, OPAMP5 DAC4_CH2) connected to VINP input"]
+        Vinp3OrDac = 0x03,
     }
     impl VpSel {
         #[inline(always)]
@@ -559,42 +559,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: VpSel) -> u8 {
             VpSel::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum VpsSel {
-        #[doc = "VINP0 connected to VINP input"]
-        Vinp0 = 0x0,
-        #[doc = "VINP1 connected to VINP input"]
-        Vinp1 = 0x01,
-        #[doc = "VINP2 connected to VINP input"]
-        Vinp2 = 0x02,
-        #[doc = "DAC3_CH1 connected to VINP input"]
-        Dac3Ch1 = 0x03,
-    }
-    impl VpsSel {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> VpsSel {
-            unsafe { core::mem::transmute(val & 0x03) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for VpsSel {
-        #[inline(always)]
-        fn from(val: u8) -> VpsSel {
-            VpsSel::from_bits(val)
-        }
-    }
-    impl From<VpsSel> for u8 {
-        #[inline(always)]
-        fn from(val: VpsSel) -> u8 {
-            VpsSel::to_bits(val)
         }
     }
 }

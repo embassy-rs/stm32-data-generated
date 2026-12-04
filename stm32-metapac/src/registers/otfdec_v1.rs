@@ -20,7 +20,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "privcfgr",
-                    description: Some("OTFDEC_PRIVCFGR."),
+                    description: Some("OTFDEC privileged access control configuration register."),
                     array: None,
                     byte_offset: 0x10,
                     inner: BlockItemInner::Register(Register {
@@ -42,7 +42,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x300,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Read,
                         bit_size: 32,
                         fieldset: Some("Isr"),
                     }),
@@ -53,7 +53,7 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     byte_offset: 0x304,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: Some("Icr"),
                     }),
@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
             items: &[
                 BlockItem {
                     name: "cfgr",
-                    description: Some("OTFDEC region 3 configuration register."),
+                    description: Some("OTFDEC region x configuration register."),
                     array: None,
                     byte_offset: 0x0,
                     inner: BlockItemInner::Register(Register {
@@ -89,7 +89,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "startaddr",
-                    description: Some("OTFDEC region 3 start address register."),
+                    description: Some("OTFDEC region x start address register."),
                     array: None,
                     byte_offset: 0x4,
                     inner: BlockItemInner::Register(Register {
@@ -100,7 +100,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "endaddr",
-                    description: Some("OTFDEC region 3 end address register."),
+                    description: Some("OTFDEC region x end address register."),
                     array: None,
                     byte_offset: 0x8,
                     inner: BlockItemInner::Register(Register {
@@ -111,7 +111,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "noncer",
-                    description: Some("OTFDEC region 3 nonce register 0."),
+                    description: Some(
+                        "OTFDEC region x nonce registers (NONCER0 = nonce bits 31:0, NONCER1 = bits 63:32).",
+                    ),
                     array: Some(Array::Regular(RegularArray { len: 2, stride: 4 })),
                     byte_offset: 0xc,
                     inner: BlockItemInner::Register(Register {
@@ -122,11 +124,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "keyr",
-                    description: Some("OTFDEC region 3 key register 0."),
+                    description: Some(
+                        "OTFDEC region x key registers (KEYR0 = key bits 31:0 ... KEYR3 = bits 127:96). Write-only, reads return zero.",
+                    ),
                     array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                     byte_offset: 0x14,
                     inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
+                        access: Access::Write,
                         bit_size: 32,
                         fieldset: None,
                     }),
@@ -268,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgr",
             extends: None,
-            description: Some("OTFDEC_PRIVCFGR."),
+            description: Some("OTFDEC privileged access control configuration register."),
             bit_size: 32,
             fields: &[Field {
                 name: "priv_",
@@ -284,7 +288,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "RegionCfgr",
             extends: None,
-            description: Some("OTFDEC region 3 configuration register."),
+            description: Some("OTFDEC region x configuration register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -320,7 +324,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "mode",
                     description: Some(
-                        "operating mode This bitfield selects the OTFDEC operating mode for this region: Others: Reserved When MODE ≠ 11, the standard AES encryption mode is activated. When either of the MODE bits are changed, the region key and associated CRC are zeroed.",
+                        "operating mode. Selects the OTFDEC operating mode for this region. When MODE != 11, the standard AES encryption mode is activated. When either of the MODE bits are changed, the region key and associated CRC are zeroed.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
@@ -330,7 +334,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "keycrc",
                     description: Some(
-                        "region key 8-bit CRC When KEYLOCK = 0, KEYCRC bitfield is automatically computed by hardware while loading the key of this region in this exact sequence: KEYR0 then KEYR1 then KEYR2 then finally KEYR3 (all written once). A new computation starts as soon as a new valid sequence is initiated, and KEYCRC is read as zero until a valid sequence is completed. When KEYLOCK = 1, KEYCRC remains unchanged until the next reset. CRC computation is an 8-bit checksum using the standard CRC-8-CCITT algorithm X8 + X2 + X + 1 (according the convention). Source code is available in . This field is read only. Note: CRC information is updated only after the last bit of the key has been written.",
+                        "region key 8-bit CRC When KEYLOCK = 0, KEYCRC bitfield is automatically computed by hardware while loading the key of this region in this exact sequence: KEYR0 then KEYR1 then KEYR2 then finally KEYR3 (all written once). A new computation starts as soon as a new valid sequence is initiated, and KEYCRC is read as zero until a valid sequence is completed. When KEYLOCK = 1, KEYCRC remains unchanged until the next reset. CRC computation is an 8-bit checksum using the standard CRC-8-CCITT algorithm X8 + X2 + X + 1 (according the convention). This field is read only. Note: CRC information is updated only after the last bit of the key has been written.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 8,

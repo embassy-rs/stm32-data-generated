@@ -8,7 +8,9 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "csr",
-                description: Some("Common status register"),
+                description: Some(
+                    "Common status register. Only the master bits exist on STM32WB, not present on STM32H503.",
+                ),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +32,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cdr",
-                description: Some("Common regular data register for dual mode"),
+                description: Some(
+                    "Common regular data register for dual mode. Not present on single-ADC devices (STM32F301/F302x6-8/F318, WB, H503).",
+                ),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -45,7 +49,9 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Ccr",
             extends: None,
-            description: Some("Common control register"),
+            description: Some(
+                "Common control register. On single-ADC devices (STM32F301/F302x6-8/F318, WB, H503) and STM32H5 ADC3_COMMON the dual-mode fields (DUAL, DELAY, DMACFG, MDMA) are reserved.",
+            ),
             bit_size: 32,
             fields: &[
                 Field {
@@ -90,7 +96,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "presc",
-                    description: Some("ADC prescaler (asynchronous clock only)"),
+                    description: Some(
+                        "ADC prescaler (asynchronous clock only). Not on STM32F3, whose ADC prescaler is in RCC.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 4,
                     array: None,
@@ -106,7 +114,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tsen",
-                    description: Some("Temperature sensor enable"),
+                    description: Some("Temperature sensor enable (CH17SEL on L4/L5/WB, VSENSESEL on G4 in the RM)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -114,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbaten",
-                    description: Some("VBAT enable"),
+                    description: Some("VBAT enable (CH18SEL on L4/L5/WB, VBATSEL on G4 in the RM)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -405,6 +413,13 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Bits8and6",
                     description: Some("MDMA mode enabled for 8 and 6-bit resolution"),
                     value: 3,
+                },
+                EnumVariant {
+                    name: "Dfsdm",
+                    description: Some(
+                        "Dual interleaved mode, both master and slave results output to the master channel of the DFSDM interface (16-bit data width). STM32L4/L4+/L5 only.",
+                    ),
+                    value: 1,
                 },
                 EnumVariant {
                     name: "Disabled",

@@ -99,6 +99,11 @@ impl Flash {
     pub const fn wrp2br(self) -> crate::common::Reg<regs::Wrp2br, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x50usize) as _) }
     }
+    #[doc = "Flash configuration register"]
+    #[inline(always)]
+    pub const fn cfgr(self) -> crate::common::Reg<regs::Cfgr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0130usize) as _) }
+    }
 }
 pub mod regs {
     #[doc = "Access control register"]
@@ -178,26 +183,26 @@ pub mod regs {
         pub const fn set_dcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Flash Power-down mode during Low-power run mode"]
+        #[doc = "Flash Power-down mode during Run or Low-power run mode"]
         #[must_use]
         #[inline(always)]
         pub const fn run_pd(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash Power-down mode during Low-power run mode"]
+        #[doc = "Flash Power-down mode during Run or Low-power run mode"]
         #[inline(always)]
         pub const fn set_run_pd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "Flash Power-down mode during Low-power sleep mode"]
+        #[doc = "Flash Power-down mode during Sleep or Low-power sleep mode"]
         #[must_use]
         #[inline(always)]
         pub const fn sleep_pd(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash Power-down mode during Low-power sleep mode"]
+        #[doc = "Flash Power-down mode during Sleep or Low-power sleep mode"]
         #[inline(always)]
         pub const fn set_sleep_pd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -239,6 +244,42 @@ pub mod regs {
                 self.run_pd(),
                 self.sleep_pd()
             )
+        }
+    }
+    #[doc = "Flash configuration register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Cfgr(pub u32);
+    impl Cfgr {
+        #[doc = "Low voltage enable. Only to be used with an external SMPS"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn lven(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Low voltage enable. Only to be used with an external SMPS"]
+        #[inline(always)]
+        pub const fn set_lven(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        }
+    }
+    impl Default for Cfgr {
+        #[inline(always)]
+        fn default() -> Cfgr {
+            Cfgr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Cfgr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Cfgr").field("lven", &self.lven()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Cfgr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Cfgr {{ lven: {=bool:?} }}", self.lven())
         }
     }
     #[doc = "Flash control register"]
@@ -627,59 +668,59 @@ pub mod regs {
         #[doc = "Read protection level"]
         #[must_use]
         #[inline(always)]
-        pub const fn rdp(&self) -> u8 {
+        pub const fn rdp(&self) -> super::vals::Rdp {
             let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+            super::vals::Rdp::from_bits(val as u8)
         }
         #[doc = "Read protection level"]
         #[inline(always)]
-        pub const fn set_rdp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_rdp(&mut self, val: super::vals::Rdp) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
-        #[doc = "BOR reset Level"]
+        #[doc = "BOR reset level"]
         #[must_use]
         #[inline(always)]
-        pub const fn bor_lev(&self) -> u8 {
+        pub const fn bor_lev(&self) -> super::vals::BorLev {
             let val = (self.0 >> 8usize) & 0x07;
-            val as u8
+            super::vals::BorLev::from_bits(val as u8)
         }
-        #[doc = "BOR reset Level"]
+        #[doc = "BOR reset level"]
         #[inline(always)]
-        pub const fn set_bor_lev(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
+        pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val.to_bits() as u32) & 0x07) << 8usize);
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stop(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stdby(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "nRST_SHDW"]
+        #[doc = "Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_shdw(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_SHDW"]
+        #[doc = "Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_shdw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
@@ -687,13 +728,13 @@ pub mod regs {
         #[doc = "Independent watchdog selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn idwg_sw(&self) -> bool {
+        pub const fn iwdg_sw(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
         #[doc = "Independent watchdog selection"]
         #[inline(always)]
-        pub const fn set_idwg_sw(&mut self, val: bool) {
+        pub const fn set_iwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "Independent watchdog counter freeze in Stop mode"]
@@ -780,26 +821,26 @@ pub mod regs {
         pub const fn set_n_boot1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "SRAM2 parity check enable"]
+        #[doc = "SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"]
         #[must_use]
         #[inline(always)]
         pub const fn sram2_pe(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM2 parity check enable"]
+        #[doc = "SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"]
         #[inline(always)]
         pub const fn set_sram2_pe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "SRAM2 Erase when system reset"]
+        #[doc = "SRAM2 erase when system reset (0: erased, 1: not erased)"]
         #[must_use]
         #[inline(always)]
         pub const fn sram2_rst(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM2 Erase when system reset"]
+        #[doc = "SRAM2 erase when system reset (0: erased, 1: not erased)"]
         #[inline(always)]
         pub const fn set_sram2_rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
@@ -844,7 +885,7 @@ pub mod regs {
                 .field("n_rst_stop", &self.n_rst_stop())
                 .field("n_rst_stdby", &self.n_rst_stdby())
                 .field("n_rst_shdw", &self.n_rst_shdw())
-                .field("idwg_sw", &self.idwg_sw())
+                .field("iwdg_sw", &self.iwdg_sw())
                 .field("iwdg_stop", &self.iwdg_stop())
                 .field("iwdg_stdby", &self.iwdg_stdby())
                 .field("wwdg_sw", &self.wwdg_sw())
@@ -864,13 +905,13 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optr {{ rdp: {=u8:?}, bor_lev: {=u8:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, n_rst_shdw: {=bool:?}, idwg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, bfb2: {=bool:?}, db1m: {=bool:?}, dbank: {=bool:?}, n_boot1: {=bool:?}, sram2_pe: {=bool:?}, sram2_rst: {=bool:?}, n_swboot0: {=bool:?}, n_boot0: {=bool:?} }}",
+                "Optr {{ rdp: {:?}, bor_lev: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, n_rst_shdw: {=bool:?}, iwdg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, bfb2: {=bool:?}, db1m: {=bool:?}, dbank: {=bool:?}, n_boot1: {=bool:?}, sram2_pe: {=bool:?}, sram2_rst: {=bool:?}, n_swboot0: {=bool:?}, n_boot0: {=bool:?} }}",
                 self.rdp(),
                 self.bor_lev(),
                 self.n_rst_stop(),
                 self.n_rst_stdby(),
                 self.n_rst_shdw(),
-                self.idwg_sw(),
+                self.iwdg_sw(),
                 self.iwdg_stop(),
                 self.iwdg_stdby(),
                 self.wwdg_sw(),
@@ -893,14 +934,14 @@ pub mod regs {
         #[doc = "Bank 1 PCROP area end offset"]
         #[must_use]
         #[inline(always)]
-        pub const fn pcrop1_end(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn pcrop1_end(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            val as u32
         }
         #[doc = "Bank 1 PCROP area end offset"]
         #[inline(always)]
-        pub const fn set_pcrop1_end(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_pcrop1_end(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
         }
         #[doc = "PCROP area preserved when RDP level decreased"]
         #[must_use]
@@ -935,7 +976,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pcrop1er {{ pcrop1_end: {=u16:?}, pcrop_rdp: {=bool:?} }}",
+                "Pcrop1er {{ pcrop1_end: {=u32:?}, pcrop_rdp: {=bool:?} }}",
                 self.pcrop1_end(),
                 self.pcrop_rdp()
             )
@@ -949,14 +990,14 @@ pub mod regs {
         #[doc = "Bank 1 PCROP area start offset"]
         #[must_use]
         #[inline(always)]
-        pub const fn pcrop1_strt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn pcrop1_strt(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            val as u32
         }
         #[doc = "Bank 1 PCROP area start offset"]
         #[inline(always)]
-        pub const fn set_pcrop1_strt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_pcrop1_strt(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
         }
     }
     impl Default for Pcrop1sr {
@@ -976,7 +1017,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Pcrop1sr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Pcrop1sr {{ pcrop1_strt: {=u16:?} }}", self.pcrop1_strt())
+            defmt::write!(f, "Pcrop1sr {{ pcrop1_strt: {=u32:?} }}", self.pcrop1_strt())
         }
     }
     #[doc = "Flash Bank 2 PCROP End address register"]
@@ -987,14 +1028,14 @@ pub mod regs {
         #[doc = "Bank 2 PCROP area end offset"]
         #[must_use]
         #[inline(always)]
-        pub const fn pcrop2_end(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn pcrop2_end(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            val as u32
         }
         #[doc = "Bank 2 PCROP area end offset"]
         #[inline(always)]
-        pub const fn set_pcrop2_end(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_pcrop2_end(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
         }
     }
     impl Default for Pcrop2er {
@@ -1014,7 +1055,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Pcrop2er {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Pcrop2er {{ pcrop2_end: {=u16:?} }}", self.pcrop2_end())
+            defmt::write!(f, "Pcrop2er {{ pcrop2_end: {=u32:?} }}", self.pcrop2_end())
         }
     }
     #[doc = "Flash Bank 2 PCROP Start address register"]
@@ -1025,14 +1066,14 @@ pub mod regs {
         #[doc = "Bank 2 PCROP area start offset"]
         #[must_use]
         #[inline(always)]
-        pub const fn pcrop2_strt(&self) -> u16 {
-            let val = (self.0 >> 0usize) & 0xffff;
-            val as u16
+        pub const fn pcrop2_strt(&self) -> u32 {
+            let val = (self.0 >> 0usize) & 0x0001_ffff;
+            val as u32
         }
         #[doc = "Bank 2 PCROP area start offset"]
         #[inline(always)]
-        pub const fn set_pcrop2_strt(&mut self, val: u16) {
-            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        pub const fn set_pcrop2_strt(&mut self, val: u32) {
+            self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
         }
     }
     impl Default for Pcrop2sr {
@@ -1052,7 +1093,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Pcrop2sr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Pcrop2sr {{ pcrop2_strt: {=u16:?} }}", self.pcrop2_strt())
+            defmt::write!(f, "Pcrop2sr {{ pcrop2_strt: {=u32:?} }}", self.pcrop2_strt())
         }
     }
     #[doc = "Status register"]
@@ -1204,6 +1245,18 @@ pub mod regs {
         pub const fn set_bsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
+        #[doc = "Program EMPTY: set if the main flash is not programmed. Writing 1 toggles it"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pempty(&self) -> bool {
+            let val = (self.0 >> 17usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Program EMPTY: set if the main flash is not programmed. Writing 1 toggles it"]
+        #[inline(always)]
+        pub const fn set_pempty(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
     }
     impl Default for Sr {
         #[inline(always)]
@@ -1227,6 +1280,7 @@ pub mod regs {
                 .field("rderr", &self.rderr())
                 .field("optverr", &self.optverr())
                 .field("bsy", &self.bsy())
+                .field("pempty", &self.pempty())
                 .finish()
         }
     }
@@ -1235,7 +1289,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Sr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, miserr: {=bool:?}, fasterr: {=bool:?}, rderr: {=bool:?}, optverr: {=bool:?}, bsy: {=bool:?} }}",
+                "Sr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, miserr: {=bool:?}, fasterr: {=bool:?}, rderr: {=bool:?}, optverr: {=bool:?}, bsy: {=bool:?}, pempty: {=bool:?} }}",
                 self.eop(),
                 self.operr(),
                 self.progerr(),
@@ -1247,7 +1301,8 @@ pub mod regs {
                 self.fasterr(),
                 self.rderr(),
                 self.optverr(),
-                self.bsy()
+                self.bsy(),
+                self.pempty()
             )
         }
     }
@@ -1256,14 +1311,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Wrp1ar(pub u32);
     impl Wrp1ar {
-        #[doc = "Bank 1 WRP first area tart offset"]
+        #[doc = "Bank 1 WRP first area A start offset"]
         #[must_use]
         #[inline(always)]
         pub const fn wrp1a_strt(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
-        #[doc = "Bank 1 WRP first area tart offset"]
+        #[doc = "Bank 1 WRP first area A start offset"]
         #[inline(always)]
         pub const fn set_wrp1a_strt(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
@@ -1473,6 +1528,102 @@ pub mod regs {
                 self.wrp2b_strt(),
                 self.wrp2b_end()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum BorLev {
+        #[doc = "BOR level 0 (reset level threshold around 1.7 V)"]
+        Level0 = 0x0,
+        #[doc = "BOR level 1 (reset level threshold around 2.0 V)"]
+        Level1 = 0x01,
+        #[doc = "BOR level 2 (reset level threshold around 2.2 V)"]
+        Level2 = 0x02,
+        #[doc = "BOR level 3 (reset level threshold around 2.5 V)"]
+        Level3 = 0x03,
+        #[doc = "BOR level 4 (reset level threshold around 2.8 V)"]
+        Level4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl BorLev {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> BorLev {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for BorLev {
+        #[inline(always)]
+        fn from(val: u8) -> BorLev {
+            BorLev::from_bits(val)
+        }
+    }
+    impl From<BorLev> for u8 {
+        #[inline(always)]
+        fn from(val: BorLev) -> u8 {
+            BorLev::to_bits(val)
+        }
+    }
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Rdp(u8);
+    impl Rdp {
+        #[doc = "Level 0 (readout protection not active)"]
+        pub const Level0: Self = Self(0xaa);
+        #[doc = "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1"]
+        pub const Level1: Self = Self(0xbb);
+        #[doc = "Level 2 (chip readout protection active)"]
+        pub const Level2: Self = Self(0xcc);
+    }
+    impl Rdp {
+        pub const fn from_bits(val: u8) -> Rdp {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rdp {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0xaa => f.write_str("Level0"),
+                0xbb => f.write_str("Level1"),
+                0xcc => f.write_str("Level2"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rdp {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0xaa => defmt::write!(f, "Level0"),
+                0xbb => defmt::write!(f, "Level1"),
+                0xcc => defmt::write!(f, "Level2"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Rdp {
+        #[inline(always)]
+        fn from(val: u8) -> Rdp {
+            Rdp::from_bits(val)
+        }
+    }
+    impl From<Rdp> for u8 {
+        #[inline(always)]
+        fn from(val: Rdp) -> u8 {
+            Rdp::to_bits(val)
         }
     }
 }

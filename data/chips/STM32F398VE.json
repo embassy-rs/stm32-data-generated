@@ -1828,11 +1828,11 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
-              "field": "DACEN"
+              "field": "DAC1EN"
             },
             "reset": {
               "register": "APB1RSTR",
-              "field": "DACRST"
+              "field": "DAC1RST"
             }
           },
           "pins": [
@@ -1939,18 +1939,6 @@
             "kind": "dbgmcu",
             "version": "f3",
             "block": "DBGMCU"
-          },
-          "rcc": {
-            "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
-            "enable": {
-              "register": "APB2ENR",
-              "field": "DBGMCUEN"
-            },
-            "reset": {
-              "register": "APB2RSTR",
-              "field": "DBGMCURST"
-            }
           }
         },
         {
@@ -3378,7 +3366,7 @@
           "address": 1073819648,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -3471,7 +3459,7 @@
           "address": 1073756160,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -3615,7 +3603,7 @@
           "address": 1073757184,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -3744,7 +3732,7 @@
           "address": 1073822720,
           "registers": {
             "kind": "spi",
-            "version": "v3",
+            "version": "v3_i2s",
             "block": "SPI"
           },
           "rcc": {
@@ -5537,6 +5525,11 @@
         {
           "name": "TSC",
           "address": 1073889280,
+          "registers": {
+            "kind": "tsc",
+            "version": "v3",
+            "block": "TSC"
+          },
           "rcc": {
             "bus_clock": "HCLK1",
             "kernel_clock": "HCLK1",

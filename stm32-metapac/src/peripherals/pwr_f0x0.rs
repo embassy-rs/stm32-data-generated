@@ -84,14 +84,14 @@ pub mod regs {
         pub const fn set_csbf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Disable backup domain write protection"]
+        #[doc = "Disable RTC domain write protection"]
         #[must_use]
         #[inline(always)]
         pub const fn dbp(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Disable backup domain write protection"]
+        #[doc = "Disable RTC domain write protection"]
         #[inline(always)]
         pub const fn set_dbp(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -158,7 +158,7 @@ pub mod regs {
         pub const fn set_sbf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "Enable WKUP pin 1"]
+        #[doc = "Enable WKUPx pin (WKUP3 and WKUP8 not available, WKUP4..7 only on STM32F070xB/F030xC)"]
         #[must_use]
         #[inline(always)]
         pub const fn ewup(&self, n: usize) -> bool {
@@ -167,7 +167,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable WKUP pin 1"]
+        #[doc = "Enable WKUPx pin (WKUP3 and WKUP8 not available, WKUP4..7 only on STM32F070xB/F030xC)"]
         #[inline(always)]
         pub const fn set_ewup(&mut self, n: usize, val: bool) {
             assert!(n < 8usize);

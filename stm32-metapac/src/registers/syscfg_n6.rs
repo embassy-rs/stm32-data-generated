@@ -117,6 +117,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "npunicqoscr",
+                description: Some("SYSCFG NPUNIC QoS control register."),
+                array: None,
+                byte_offset: 0x28,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Npunicqoscr"),
+                }),
+            },
+            BlockItem {
                 name: "icnewrcr",
                 description: Some("SYSCFG AHB-AXI bridge early write response control register."),
                 array: None,
@@ -139,135 +150,113 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "icnbwrcr",
-                description: Some("SYSCFG ICN bandwidth regulator control register."),
-                array: None,
-                byte_offset: 0x3c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Icnbwrcr"),
-                }),
-            },
-            BlockItem {
-                name: "iocr",
-                description: Some("SYSCFG /O control register."),
-                array: None,
-                byte_offset: 0x40,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Iocr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio1cccr",
-                description: Some("SYSCFG VDDIO1 compensation cell control register."),
+                name: "vddio4cccr",
+                description: Some("SYSCFG VDDIO4 compensation cell control register."),
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Vddio1cccr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio1ccsr",
-                description: Some("SYSCFG VDDIO1 compensation cell status register."),
-                array: None,
-                byte_offset: 0x48,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Vddio1ccsr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio2cccr",
-                description: Some("SYSCFG VDDIO2 compensation cell control register."),
-                array: None,
-                byte_offset: 0x4c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Vddio2cccr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio2ccsr",
-                description: Some("SYSCFG VDDIO2 compensation cell status register."),
-                array: None,
-                byte_offset: 0x50,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Vddio2ccsr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio3cccr",
-                description: Some("SYSCFG VDDIO3 compensation cell control register."),
-                array: None,
-                byte_offset: 0x54,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Vddio3cccr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio3ccsr",
-                description: Some("SYSCFG VDDIO3 compensation cell status register."),
-                array: None,
-                byte_offset: 0x58,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Vddio3ccsr"),
-                }),
-            },
-            BlockItem {
-                name: "vddio4cccr",
-                description: Some("SYSCFG VDDIO4 compensation cell control register."),
-                array: None,
-                byte_offset: 0x5c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Vddio4cccr"),
+                    fieldset: Some("Cccr"),
                 }),
             },
             BlockItem {
                 name: "vddio4ccsr",
                 description: Some("SYSCFG VDDIO4 compensation cell status register."),
                 array: None,
-                byte_offset: 0x60,
+                byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Vddio4ccsr"),
+                    fieldset: Some("Ccsr"),
                 }),
             },
             BlockItem {
-                name: "vddiocccr",
-                description: Some("SYSCFG VDDIO compensation cell control register."),
+                name: "vddio5cccr",
+                description: Some("SYSCFG VDDIO5 compensation cell control register."),
+                array: None,
+                byte_offset: 0x4c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cccr"),
+                }),
+            },
+            BlockItem {
+                name: "vddio5ccsr",
+                description: Some("SYSCFG VDDIO5 compensation cell status register."),
+                array: None,
+                byte_offset: 0x50,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Ccsr"),
+                }),
+            },
+            BlockItem {
+                name: "vddio2cccr",
+                description: Some("SYSCFG VDDIO2 compensation cell control register."),
+                array: None,
+                byte_offset: 0x54,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cccr"),
+                }),
+            },
+            BlockItem {
+                name: "vddio2ccsr",
+                description: Some("SYSCFG VDDIO2 compensation cell status register."),
+                array: None,
+                byte_offset: 0x58,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Ccsr"),
+                }),
+            },
+            BlockItem {
+                name: "vddio3cccr",
+                description: Some("SYSCFG VDDIO3 compensation cell control register."),
+                array: None,
+                byte_offset: 0x5c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cccr"),
+                }),
+            },
+            BlockItem {
+                name: "vddio3ccsr",
+                description: Some("SYSCFG VDDIO3 compensation cell status register."),
+                array: None,
+                byte_offset: 0x60,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Ccsr"),
+                }),
+            },
+            BlockItem {
+                name: "vddcccr",
+                description: Some("SYSCFG VDD compensation cell control register."),
                 array: None,
                 byte_offset: 0x64,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Vddiocccr"),
+                    fieldset: Some("Cccr"),
                 }),
             },
             BlockItem {
-                name: "vddioccsr",
-                description: Some("SYSCFG VDDIO compensation cell status register."),
+                name: "vddccsr",
+                description: Some("SYSCFG VDD compensation cell status register."),
                 array: None,
                 byte_offset: 0x68,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("Vddioccsr"),
+                    fieldset: Some("Ccsr"),
                 }),
             },
             BlockItem {
@@ -320,7 +309,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Bootsr"),
                 }),
@@ -331,7 +320,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("AhbwpErrorSr"),
                 }),
@@ -348,14 +337,25 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "nonsec_aidcr",
-                description: Some("SYSCFG DMA CID non-secure control register."),
+                name: "secpriv_aidcr",
+                description: Some("SYSCFG DMA CID secure privileged control register."),
                 array: None,
                 byte_offset: 0x800,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("NonsecAidcr"),
+                    fieldset: Some("SecprivAidcr"),
+                }),
+            },
+            BlockItem {
+                name: "deviceid",
+                description: Some("SYSCFG device ID register."),
+                array: None,
+                byte_offset: 0xff0,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::Read,
+                    bit_size: 32,
+                    fieldset: Some("Deviceid"),
                 }),
             },
         ],
@@ -431,43 +431,135 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "cm55l",
-                    description: Some("CM55 lockup lock enable."),
+                    description: Some(
+                        "Cortex-M55 lockup (HardFault) output connection to TIM1/8/15/16/17 break inputs, lock enable.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cm55l"),
+                    enumm: None,
                 },
                 Field {
-                    name: "pvdl_lock",
-                    description: Some("PVD lock enable."),
+                    name: "pvdl",
+                    description: Some(
+                        "PVD connection to TIM1/8/15/16/17 break input, lock enable. Also locks PVDE in PWR_CR2.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("PvdlLock"),
+                    enumm: None,
                 },
                 Field {
                     name: "bkpraml",
-                    description: Some("Backup SRAM double ECC error lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    description: Some(
+                        "Backup SRAM double ECC error signal connection to TIM1/8/15/16/17 break inputs, lock enable.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Bkpraml"),
+                    enumm: None,
                 },
                 Field {
                     name: "cm55cachel",
-                    description: Some("CM55 cache double ECC error lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    description: Some(
+                        "Cortex-M55 cache double ECC error signal connection to TIM1/8/15/16/17 break inputs, lock enable.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cm55cachel"),
+                    enumm: None,
                 },
                 Field {
                     name: "cm55tcml",
-                    description: Some("CM55 TCM double ECC error lock."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    description: Some(
+                        "Cortex-M55 TCM double ECC error signal connection to TIM1/8/15/16/17 break inputs, lock enable.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cm55tcml"),
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Cccr",
+            extends: None,
+            description: Some("SYSCFG compensation cell control register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "ransrc",
+                    description: Some(
+                        "I/O compensation code for NMOS transistors, defined by software. Applied to the I/O compensation cell when CS = 1.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rapsrc",
+                    description: Some(
+                        "I/O compensation code for PMOS transistors, defined by software. Applied to the I/O compensation cell when CS = 1.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "en",
+                    description: Some("Enables the compensation cell of the I/Os of this supply."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cs",
+                    description: Some(
+                        "Selects the code to be applied for the compensation cell of the I/Os of this supply.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Cs"),
+                },
+            ],
+        },
+        FieldSet {
+            name: "Ccsr",
+            extends: None,
+            description: Some("SYSCFG compensation cell status register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "ansrc",
+                    description: Some(
+                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for NMOS transistors.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "apsrc",
+                    description: Some(
+                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for PMOS transistors.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ready",
+                    description: Some("Compensation cell ready."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
                 },
             ],
         },
@@ -478,8 +570,10 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "fpu_it_en",
-                    description: Some("Enable FPU exception."),
+                    name: "fpu_ie",
+                    description: Some(
+                        "FPU exception interrupt enable (bit 0: invalid operation, 1: divide-by-zero, 2: overflow, 3: underflow, 4: inexact, 5: input abnormal).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 6,
                     array: None,
@@ -487,7 +581,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "locksvtaircr",
-                    description: Some("Prevent changes to:."),
+                    description: Some(
+                        "Prevent changes to the secure vector table base address, handling of secure interrupt priority, and BusFault, HardFault and NMI security target settings.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -724,6 +820,30 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Deviceid",
+            extends: None,
+            description: Some("SYSCFG device ID register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "dev_id",
+                    description: Some("Device identifier (0x486: STM32N6x5/x7xx)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 12,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rev_id",
+                    description: Some("Silicon revision (0x1000: revision A, 0x2000: revision B)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "FmcRetimecr",
             extends: None,
             description: Some("SYSCFG FMC retiming logic control register."),
@@ -735,7 +855,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("CfgRetimeRx"),
+                    enumm: None,
                 },
                 Field {
                     name: "cfg_retime_tx",
@@ -743,7 +863,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("CfgRetimeTx"),
+                    enumm: None,
                 },
                 Field {
                     name: "sdfbclk_180",
@@ -756,32 +876,36 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Icnbwrcr",
-            extends: None,
-            description: Some("SYSCFG ICN bandwidth regulator control register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "icnbwrcr",
-                description: Some("Bandwidth regulator control bits."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "Icncgcr",
             extends: None,
             description: Some("SYSCFG ICN clock gating control register."),
             bit_size: 32,
-            fields: &[Field {
-                name: "icncgcr",
-                description: Some("When bit[i] is set to 1, ICN clock gating[i] is OFF."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "npu_noc_cg_disable",
+                    description: Some("NPU_NOC clock gating disable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cpu_nic_cg_disable",
+                    description: Some("CPU_NIC clock gating disable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cpu_noc_cg_disable",
+                    description: Some("CPU_NOC clock gating disable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Icnewrcr",
@@ -791,7 +915,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "sdmmc1_early_wr_rsp_enable",
-                    description: Some("None."),
+                    description: Some("SDMMC1 AHB-AXI bridge early write response enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -799,7 +923,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sdmmc2_early_wr_rsp_enable",
-                    description: Some("None."),
+                    description: Some("SDMMC2 AHB-AXI bridge early write response enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -807,7 +931,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb1_early_wr_rsp_enable",
-                    description: Some("None."),
+                    description: Some("USB1 AHB-AXI bridge early write response enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -815,7 +939,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usb2_early_wr_rsp_enable",
-                    description: Some("None."),
+                    description: Some("USB2 AHB-AXI bridge early write response enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -852,34 +976,6 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Iocr",
-            extends: None,
-            description: Some("SYSCFG /O control register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "iocr",
-                description: Some("Digital or analog pins."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: Some("Iocr"),
-            }],
-        },
-        FieldSet {
-            name: "NonsecAidcr",
-            extends: None,
-            description: Some("SYSCFG DMA CID non-secure control register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "dmacid_nonsec",
-                description: Some("Non-secure OS allocates specific CID to DMA channel through these bits."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 3,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "NpuIcncr",
             extends: None,
             description: Some("SYSCFG NPU RAM interleaving control register."),
@@ -894,15 +990,69 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
+            name: "Npunicqoscr",
+            extends: None,
+            description: Some("SYSCFG NPUNIC QoS control register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "npu1_arqos",
+                    description: Some("NPUNIC read QoS information for NPU1 master port."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "npu1_awqos",
+                    description: Some("NPUNIC write QoS information for NPU1 master port."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "npu2_arqos",
+                    description: Some("NPUNIC read QoS information for NPU2 master port."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "npu2_awqos",
+                    description: Some("NPUNIC write QoS information for NPU2 master port."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cpuss_arqos",
+                    description: Some("NPUNIC read QoS information for master port from CPUSS."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cpuss_awqos",
+                    description: Some("NPUNIC write QoS information for master port from CPUSS."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Pottamprstcr",
             extends: None,
             description: Some("SYSCFG potential tamper reset register."),
             bit_size: 32,
             fields: &[Field {
                 name: "pottampersetmask",
-                description: Some(
-                    "This bit can be set by software to mask PKA, SAES, CRYP1/2, and HASH reset, in case of potential tamper.",
-                ),
+                description: Some("Mask PKA, SAES, CRYP and HASH reset in case of potential tamper."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -916,7 +1066,21 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "dmacid_sec",
-                description: Some("Secure OS allocates specific CID to DMA channel through these bits."),
+                description: Some("Secure user accesses to the DMA present this programmed CID."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 3,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "SecprivAidcr",
+            extends: None,
+            description: Some("SYSCFG DMA CID secure privileged control register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "dmacid_secpriv",
+                description: Some("Secure privileged accesses to the DMA present this programmed CID."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: None,
@@ -930,422 +1094,12 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "smpshdpsel",
-                description: Some("Others: Reserved."),
+                description: Some("SMPS observable signals through HDP selection."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: None,
                 enumm: Some("Smpshdpsel"),
             }],
-        },
-        FieldSet {
-            name: "Vddio1cccr",
-            extends: None,
-            description: Some("SYSCFG VDDIO1 compensation cell control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ransrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for NMOS transistors. This code is applied to the I/O compensation cell when the CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rapsrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for PMOS transistors. This code is applied to the I/O compensation cell when CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "en",
-                    description: Some("Enables the compensation cell of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cs",
-                    description: Some(
-                        "Selects the code to be applied for the compensation cell of I/Os supplied by VDDIOx.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCccrCs"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio1ccsr",
-            extends: None,
-            description: Some("SYSCFG VDDIO1 compensation cell status register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ansrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for NMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apsrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for PMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ready",
-                    description: Some("Provides the compensation cell status of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCcsrReady"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio2cccr",
-            extends: None,
-            description: Some("SYSCFG VDDIO2 compensation cell control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ransrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for NMOS transistors. This code is applied to the I/O compensation cell when the CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rapsrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for PMOS transistors. This code is applied to the I/O compensation cell when CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "en",
-                    description: Some("Enables the compensation cell of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cs",
-                    description: Some(
-                        "Selects the code to be applied for the compensation cell of I/Os supplied by VDDIOx.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCccrCs"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio2ccsr",
-            extends: None,
-            description: Some("SYSCFG VDDIO2 compensation cell status register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ansrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for NMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apsrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for PMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ready",
-                    description: Some("Provides the compensation cell status of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCcsrReady"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio3cccr",
-            extends: None,
-            description: Some("SYSCFG VDDIO3 compensation cell control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ransrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for NMOS transistors. This code is applied to the I/O compensation cell when the CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rapsrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for PMOS transistors. This code is applied to the I/O compensation cell when CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "en",
-                    description: Some("Enables the compensation cell of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cs",
-                    description: Some(
-                        "Selects the code to be applied for the compensation cell of I/Os supplied by VDDIOx.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCccrCs"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio3ccsr",
-            extends: None,
-            description: Some("SYSCFG VDDIO3 compensation cell status register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ansrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for NMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apsrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for PMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ready",
-                    description: Some("Provides the compensation cell status of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCcsrReady"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio4cccr",
-            extends: None,
-            description: Some("SYSCFG VDDIO4 compensation cell control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ransrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for NMOS transistors. This code is applied to the I/O compensation cell when the CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rapsrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for PMOS transistors. This code is applied to the I/O compensation cell when CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "en",
-                    description: Some("Enables the compensation cell of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cs",
-                    description: Some(
-                        "Selects the code to be applied for the compensation cell of I/Os supplied by VDDIOx.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCccrCs"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddio4ccsr",
-            extends: None,
-            description: Some("SYSCFG VDDIO4 compensation cell status register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ansrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for NMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apsrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for PMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ready",
-                    description: Some("Provides the compensation cell status of I/Os supplied by VDDIOx."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiOxCcsrReady"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddiocccr",
-            extends: None,
-            description: Some("SYSCFG VDDIO compensation cell control register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ransrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for NMOS transistors. This code is applied to the I/O compensation cell when CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rapsrc",
-                    description: Some(
-                        "These bits are written by software to define an I/O compensation code for PMOS transistors. This code is applied to the I/O compensation cell when CS = 1.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "en",
-                    description: Some("Enables the compensation cell of I/Os supplied by VDDIO."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cs",
-                    description: Some(
-                        "Selects the code to be applied for the compensation cell of I/Os supplied by VDDIO.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddiocccrCs"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Vddioccsr",
-            extends: None,
-            description: Some("SYSCFG VDDIO compensation cell status register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "ansrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for NMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "apsrc",
-                    description: Some(
-                        "This value is provided by the cell, and can be used by the CPU to compute an I/O compensation cell code for PMOS transistors.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "ready",
-                    description: Some("Provides the compensation cell status of I/Os supplied by VDDIO."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: Some("VddioccsrReady"),
-                },
-            ],
         },
         FieldSet {
             name: "Vencramcr",
@@ -1363,25 +1117,6 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
-        Enum {
-            name: "Bkpraml",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some("Backup SRAM double ECC error signal connected to TIM1/8/15/16/17 break inputs."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some(
-                        "Backup SRAM double ECC error signal disconnected from TIM1/8/15/16/17 break inputs.",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
         Enum {
             name: "Boot0",
             description: None,
@@ -1413,40 +1148,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Vss",
                     description: Some("BOOT1 pin connected to VSS (or left open if BOOT1_PD = 0 in BOOTCR)."),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "CfgRetimeRx",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoRetiming",
-                    description: Some("No retiming on Rx path."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Retiming",
-                    description: Some("Retiming on Rx path."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "CfgRetimeTx",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoRetiming",
-                    description: Some("No retiming on Tx path."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Retiming",
-                    description: Some("Retiming on Tx path."),
-                    value: 1,
                 },
             ],
         },
@@ -1490,65 +1191,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Cm55cachel",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some(
-                        "Cortex-M55 cache double ECC error signal connected to TIM1/8/15/16/17 break inputs.",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some(
-                        "Cortex-M55 cache double ECC error signal disconnected from TIM1/8/15/16/17 break inputs.",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Cm55l",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some("Cortex-M55 lockup output disconnected from TIM1/8/15/16/17 break inputs."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some("Cortex-M55 lockup output disconnected from TIM1/8/15/16/17 break inputs."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "Cm55tcml",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some(
-                        "Cortex-M55 TCM double ECC error signal connected to TIM1/8/15/16/17 break inputs.",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some(
-                        "Cortex-M55 TCM double ECC error signal disconnected from TIM1/8/15/16/17 break inputs.",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
             name: "CoreResetType",
             description: None,
             bit_size: 1,
@@ -1566,18 +1208,18 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "Iocr",
+            name: "Cs",
             description: None,
-            bit_size: 32,
+            bit_size: 1,
             variants: &[
                 EnumVariant {
-                    name: "Disabled",
-                    description: Some("High-speed mode disabled, or use ADC ANA pin."),
+                    name: "Cell",
+                    description: Some("I/O code from the cell (available in the corresponding CCSR register)."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Enabled",
-                    description: Some("High-speed mode enabled, or connect internal ADC ANA signal to GPIO."),
+                    name: "Software",
+                    description: Some("I/O code from RANSRC[3:0] and RAPSRC[3:0] in the CCCR register."),
                     value: 1,
                 },
             ],
@@ -1640,33 +1282,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "NoReset",
-                    description: Some("PKA, SAES, CRYP1/2, and HASH not reset in case of potential tamper."),
+                    description: Some("PKA, SAES, CRYP, and HASH not reset in case of potential tamper."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Reset",
-                    description: Some("PKA, SAES, CRYP1/2, and HASH reset in case of potential tamper."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "PvdlLock",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Connected",
-                    description: Some(
-                        "PVD interrupt connected to TIM1/8/15/16/17 break input. PVDE and bits are read only.",
-                    ),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Disconnected",
-                    description: Some(
-                        "PVD interrupt disconnected from TIM1/8/15/16/17 break input. PVDE bits can be programmed by the application.",
-                    ),
+                    description: Some("PKA, SAES, CRYP, and HASH reset in case of potential tamper."),
                     value: 0,
                 },
             ],
@@ -1734,74 +1355,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Standard",
                     description: Some("Standard run mode (no HDP)."),
                     value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "VddiOxCccrCs",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cccr",
-                    description: Some("VDDIOx I/O code from RANSRC[3:0] and RAPSRC[3:0] in this register."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Cell",
-                    description: Some("VDDIOx I/O code from the cell (available in the VDDIOxCCSR)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "VddiOxCcsrReady",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotReady",
-                    description: Some("VDDIOx I/O compensation cell not ready."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Ready",
-                    description: Some("VDDIOx I/O compensation cell ready."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "VddiocccrCs",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Cccr",
-                    description: Some("VDDIO I/O code from RANSRC[3:0] and RAPSRC[3:0]."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Cell",
-                    description: Some("VDDIO I/O code from the cell (available in the VDDIOCCSR)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "VddioccsrReady",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotReady",
-                    description: Some("VDDIO I/O compensation cell not ready."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Ready",
-                    description: Some("VDDIO I/O compensation cell ready."),
-                    value: 1,
                 },
             ],
         },

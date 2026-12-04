@@ -29,28 +29,28 @@ impl Syscfg {
     pub const fn cfgr1(self) -> crate::common::Reg<regs::Cfgr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "external interrupt configuration register 1"]
+    #[doc = "external interrupt configuration register"]
     #[inline(always)]
     pub const fn exticr(self, n: usize) -> crate::common::Reg<regs::Exticr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 4usize) as _) }
     }
-    #[doc = "SCSR"]
+    #[doc = "SRAM control and status register"]
     #[inline(always)]
     pub const fn scsr(self) -> crate::common::Reg<regs::Scsr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
-    #[doc = "CFGR2"]
+    #[doc = "configuration register 2"]
     #[inline(always)]
     pub const fn cfgr2(self) -> crate::common::Reg<regs::Cfgr2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
-    #[doc = "SWPR"]
+    #[doc = "SRAM2 write protection register"]
     #[inline(always)]
     pub const fn swpr(self) -> crate::common::Reg<regs::Swpr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "SKR"]
+    #[doc = "SRAM2 key register"]
     #[inline(always)]
     pub const fn skr(self) -> crate::common::Reg<regs::Skr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
@@ -87,326 +87,326 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct C2imr1(pub u32);
     impl C2imr1 {
-        #[doc = "RTCSTAMPTAMPLSECSSIM"]
+        #[doc = "Peripheral RTC timestamp, tamper and LSE CSS interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcstamptamplsecssim(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "RTCSTAMPTAMPLSECSSIM"]
+        #[doc = "Peripheral RTC timestamp, tamper and LSE CSS interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_rtcstamptamplsecssim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "RTCALARMIM"]
+        #[doc = "Peripheral RTCALARM interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcalarmim(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "RTCALARMIM"]
+        #[doc = "Peripheral RTCALARM interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_rtcalarmim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "RTCSSRUIM"]
+        #[doc = "Peripheral RTC SSR underflow interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcssruim(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "RTCSSRUIM"]
+        #[doc = "Peripheral RTC SSR underflow interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_rtcssruim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "RTCWKUPIM"]
+        #[doc = "Peripheral RTCWKUP interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcwkupim(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "RTCWKUPIM"]
+        #[doc = "Peripheral RTCWKUP interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_rtcwkupim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "RCCIM"]
+        #[doc = "Peripheral RCC interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn rccim(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "RCCIM"]
+        #[doc = "Peripheral RCC interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_rccim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "FLASHIM"]
+        #[doc = "Peripheral FLASH interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn flashim(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "FLASHIM"]
+        #[doc = "Peripheral FLASH interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_flashim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "PKAIM"]
+        #[doc = "Peripheral PKA interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn pkaim(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "PKAIM"]
+        #[doc = "Peripheral PKA interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_pkaim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "AESIM"]
+        #[doc = "Peripheral AES interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn aesim(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "AESIM"]
+        #[doc = "Peripheral AES interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_aesim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "COMPIM"]
+        #[doc = "Peripheral COMP interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn compim(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "COMPIM"]
+        #[doc = "Peripheral COMP interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_compim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "ADCIM"]
+        #[doc = "Peripheral ADC interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn adcim(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "ADCIM"]
+        #[doc = "Peripheral ADC interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_adcim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "DACIM"]
+        #[doc = "Peripheral DAC interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dacim(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "DACIM"]
+        #[doc = "Peripheral DAC interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dacim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "EXTI0IM"]
+        #[doc = "Peripheral EXTI0 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti0im(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI0IM"]
+        #[doc = "Peripheral EXTI0 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti0im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "EXTI1IM"]
+        #[doc = "Peripheral EXTI1 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti1im(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI1IM"]
+        #[doc = "Peripheral EXTI1 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti1im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "EXTI2IM"]
+        #[doc = "Peripheral EXTI2 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti2im(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI2IM"]
+        #[doc = "Peripheral EXTI2 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti2im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "EXTI3IM"]
+        #[doc = "Peripheral EXTI3 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti3im(&self) -> bool {
             let val = (self.0 >> 19usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI3IM"]
+        #[doc = "Peripheral EXTI3 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti3im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
-        #[doc = "EXTI4IM"]
+        #[doc = "Peripheral EXTI4 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti4im(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI4IM"]
+        #[doc = "Peripheral EXTI4 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti4im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
         }
-        #[doc = "EXTI5IM"]
+        #[doc = "Peripheral EXTI5 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti5im(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI5IM"]
+        #[doc = "Peripheral EXTI5 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti5im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "EXTI6IM"]
+        #[doc = "Peripheral EXTI6 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti6im(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI6IM"]
+        #[doc = "Peripheral EXTI6 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti6im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "EXTI7IM"]
+        #[doc = "Peripheral EXTI7 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti7im(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI7IM"]
+        #[doc = "Peripheral EXTI7 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti7im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "EXTI8IM"]
+        #[doc = "Peripheral EXTI8 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti8im(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI8IM"]
+        #[doc = "Peripheral EXTI8 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti8im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "EXTI9IM"]
+        #[doc = "Peripheral EXTI9 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti9im(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI9IM"]
+        #[doc = "Peripheral EXTI9 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti9im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "EXTI10IM"]
+        #[doc = "Peripheral EXTI10 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti10im(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI10IM"]
+        #[doc = "Peripheral EXTI10 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti10im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "EXTI11IM"]
+        #[doc = "Peripheral EXTI11 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti11im(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI11IM"]
+        #[doc = "Peripheral EXTI11 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti11im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "EXTI12IM"]
+        #[doc = "Peripheral EXTI12 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti12im(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI12IM"]
+        #[doc = "Peripheral EXTI12 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti12im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "EXTI13IM"]
+        #[doc = "Peripheral EXTI13 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti13im(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI13IM"]
+        #[doc = "Peripheral EXTI13 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti13im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "EXTI14IM"]
+        #[doc = "Peripheral EXTI14 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti14im(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI14IM"]
+        #[doc = "Peripheral EXTI14 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti14im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "EXTI15IM"]
+        #[doc = "Peripheral EXTI15 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn exti15im(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI15IM"]
+        #[doc = "Peripheral EXTI15 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_exti15im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -493,206 +493,206 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct C2imr2(pub u32);
     impl C2imr2 {
-        #[doc = "DMA1CH1IM"]
+        #[doc = "Peripheral DMA1 CH1 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch1im(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH1IM"]
+        #[doc = "Peripheral DMA1 CH1 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch1im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "DMA1CH2IM"]
+        #[doc = "Peripheral DMA1 CH2 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch2im(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH2IM"]
+        #[doc = "Peripheral DMA1 CH2 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch2im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "DMA1CH3IM"]
+        #[doc = "Peripheral DMA1 CH3 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch3im(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH3IM"]
+        #[doc = "Peripheral DMA1 CH3 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch3im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "DMA1CH4IM"]
+        #[doc = "Peripheral DMA1 CH4 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch4im(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH4IM"]
+        #[doc = "Peripheral DMA1 CH4 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch4im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "DMA1CH5IM"]
+        #[doc = "Peripheral DMA1 CH5 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch5im(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH5IM"]
+        #[doc = "Peripheral DMA1 CH5 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch5im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "DMA1CH6IM"]
+        #[doc = "Peripheral DMA1 CH6 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch6im(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH6IM"]
+        #[doc = "Peripheral DMA1 CH6 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch6im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "DMA1CH7IM"]
+        #[doc = "Peripheral DMA1 CH7 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma1ch7im(&self) -> bool {
             let val = (self.0 >> 6usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA1CH7IM"]
+        #[doc = "Peripheral DMA1 CH7 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma1ch7im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "DMA2CH1IM"]
+        #[doc = "Peripheral DMA2 CH1 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch1im(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH1IM"]
+        #[doc = "Peripheral DMA2 CH1 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch1im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "DMA2CH2IM"]
+        #[doc = "Peripheral DMA2 CH2 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch2im(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH2IM"]
+        #[doc = "Peripheral DMA2 CH2 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch2im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "DMA2CH3IM"]
+        #[doc = "Peripheral DMA2 CH3 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch3im(&self) -> bool {
             let val = (self.0 >> 10usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH3IM"]
+        #[doc = "Peripheral DMA2 CH3 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch3im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
         }
-        #[doc = "DMA2CH4IM"]
+        #[doc = "Peripheral DMA2 CH4 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch4im(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH4IM"]
+        #[doc = "Peripheral DMA2 CH4 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch4im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "DMA2CH5IM"]
+        #[doc = "Peripheral DMA2 CH5 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch5im(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH5IM"]
+        #[doc = "Peripheral DMA2 CH5 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch5im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "DMA2CH6IM"]
+        #[doc = "Peripheral DMA2 CH6 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch6im(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH6IM"]
+        #[doc = "Peripheral DMA2 CH6 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch6im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "DMA2CH7IM"]
+        #[doc = "Peripheral DMA2 CH7 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dma2ch7im(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "DMA2CH7IM"]
+        #[doc = "Peripheral DMA2 CH7 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dma2ch7im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "DMAMUX1IM"]
+        #[doc = "Peripheral DMAMUX1 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn dmamux1im(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "DMAMUX1IM"]
+        #[doc = "Peripheral DMAMUX1 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_dmamux1im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
         }
-        #[doc = "PVM3IM"]
+        #[doc = "Peripheral PVM3 interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn pvm3im(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "PVM3IM"]
+        #[doc = "Peripheral PVM3 interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_pvm3im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "PVDIM"]
+        #[doc = "Peripheral PVD interrupt mask to CPU2"]
         #[must_use]
         #[inline(always)]
         pub const fn pvdim(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "PVDIM"]
+        #[doc = "Peripheral PVD interrupt mask to CPU2"]
         #[inline(always)]
         pub const fn set_pvdim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -894,7 +894,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CFGR2"]
+    #[doc = "configuration register 2"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cfgr2(pub u32);
@@ -992,12 +992,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "external interrupt configuration register 4"]
+    #[doc = "external interrupt configuration register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Exticr(pub u32);
     impl Exticr {
-        #[doc = "EXTI12 configuration bits"]
+        #[doc = "EXTI x configuration bits (port selection for EXTI line 4*n+x)"]
         #[must_use]
         #[inline(always)]
         pub const fn exti(&self, n: usize) -> u8 {
@@ -1006,7 +1006,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "EXTI12 configuration bits"]
+        #[doc = "EXTI x configuration bits (port selection for EXTI line 4*n+x)"]
         #[inline(always)]
         pub const fn set_exti(&mut self, n: usize, val: u8) {
             assert!(n < 4usize);
@@ -1049,158 +1049,158 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Imr1(pub u32);
     impl Imr1 {
-        #[doc = "RTCSTAMPTAMPLSECSSIM"]
+        #[doc = "Peripheral RTC timestamp, tamper and LSE CSS interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcstamptamplsecssim(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "RTCSTAMPTAMPLSECSSIM"]
+        #[doc = "Peripheral RTC timestamp, tamper and LSE CSS interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_rtcstamptamplsecssim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "RTCSSRUIM"]
+        #[doc = "Peripheral RTC SSR underflow interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn rtcssruim(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "RTCSSRUIM"]
+        #[doc = "Peripheral RTC SSR underflow interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_rtcssruim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
         }
-        #[doc = "EXTI5IM"]
+        #[doc = "Peripheral EXTI5 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti5im(&self) -> bool {
             let val = (self.0 >> 21usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI5IM"]
+        #[doc = "Peripheral EXTI5 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti5im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "EXTI6IM"]
+        #[doc = "Peripheral EXTI6 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti6im(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI6IM"]
+        #[doc = "Peripheral EXTI6 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti6im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
         }
-        #[doc = "EXTI7IM"]
+        #[doc = "Peripheral EXTI7 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti7im(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI7IM"]
+        #[doc = "Peripheral EXTI7 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti7im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "EXTI8IM"]
+        #[doc = "Peripheral EXTI8 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti8im(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI8IM"]
+        #[doc = "Peripheral EXTI8 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti8im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "EXTI9IM"]
+        #[doc = "Peripheral EXTI9 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti9im(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI9IM"]
+        #[doc = "Peripheral EXTI9 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti9im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
         }
-        #[doc = "EXTI10IM"]
+        #[doc = "Peripheral EXTI10 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti10im(&self) -> bool {
             let val = (self.0 >> 26usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI10IM"]
+        #[doc = "Peripheral EXTI10 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti10im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 26usize)) | (((val as u32) & 0x01) << 26usize);
         }
-        #[doc = "EXTI11IM"]
+        #[doc = "Peripheral EXTI11 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti11im(&self) -> bool {
             let val = (self.0 >> 27usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI11IM"]
+        #[doc = "Peripheral EXTI11 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti11im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
         }
-        #[doc = "EXTI12IM"]
+        #[doc = "Peripheral EXTI12 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti12im(&self) -> bool {
             let val = (self.0 >> 28usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI12IM"]
+        #[doc = "Peripheral EXTI12 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti12im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
-        #[doc = "EXTI13IM"]
+        #[doc = "Peripheral EXTI13 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti13im(&self) -> bool {
             let val = (self.0 >> 29usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI13IM"]
+        #[doc = "Peripheral EXTI13 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti13im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "EXTI14IM"]
+        #[doc = "Peripheral EXTI14 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti14im(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI14IM"]
+        #[doc = "Peripheral EXTI14 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti14im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "EXTI15IM"]
+        #[doc = "Peripheral EXTI15 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn exti15im(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "EXTI15IM"]
+        #[doc = "Peripheral EXTI15 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_exti15im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1259,26 +1259,26 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Imr2(pub u32);
     impl Imr2 {
-        #[doc = "PVM3IM"]
+        #[doc = "Peripheral PVM3 interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn pvm3im(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "PVM3IM"]
+        #[doc = "Peripheral PVM3 interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_pvm3im(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
         }
-        #[doc = "PVDIM"]
+        #[doc = "Peripheral PVD interrupt mask to CPU1"]
         #[must_use]
         #[inline(always)]
         pub const fn pvdim(&self) -> bool {
             let val = (self.0 >> 20usize) & 0x01;
             val != 0
         }
-        #[doc = "PVDIM"]
+        #[doc = "Peripheral PVD interrupt mask to CPU1"]
         #[inline(always)]
         pub const fn set_pvdim(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
@@ -1318,14 +1318,14 @@ pub mod regs {
         #[doc = "Memory mapping selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn mem_mode(&self) -> u8 {
+        pub const fn mem_mode(&self) -> super::vals::MemMode {
             let val = (self.0 >> 0usize) & 0x07;
-            val as u8
+            super::vals::MemMode::from_bits(val as u8)
         }
         #[doc = "Memory mapping selection"]
         #[inline(always)]
-        pub const fn set_mem_mode(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        pub const fn set_mem_mode(&mut self, val: super::vals::MemMode) {
+            self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
         }
     }
     impl Default for Memrmp {
@@ -1343,7 +1343,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Memrmp {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Memrmp {{ mem_mode: {=u8:?} }}", self.mem_mode())
+            defmt::write!(f, "Memrmp {{ mem_mode: {:?} }}", self.mem_mode())
         }
     }
     #[doc = "radio debug control register"]
@@ -1382,7 +1382,7 @@ pub mod regs {
             defmt::write!(f, "Rfdcr {{ rftbsel: {=bool:?} }}", self.rftbsel())
         }
     }
-    #[doc = "SCSR"]
+    #[doc = "SRAM control and status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Scsr(pub u32);
@@ -1399,14 +1399,14 @@ pub mod regs {
         pub const fn set_sram2er(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "SRAM1, SRAM2 and PKA SRAM busy by erase operation"]
+        #[doc = "SRAM1 or SRAM2 busy by erase operation"]
         #[must_use]
         #[inline(always)]
         pub const fn srambsy(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM1, SRAM2 and PKA SRAM busy by erase operation"]
+        #[doc = "SRAM1 or SRAM2 busy by erase operation"]
         #[inline(always)]
         pub const fn set_srambsy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
@@ -1452,7 +1452,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "SKR"]
+    #[doc = "SRAM2 key register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Skr(pub u32);
@@ -1488,12 +1488,12 @@ pub mod regs {
             defmt::write!(f, "Skr {{ key: {=u8:?} }}", self.key())
         }
     }
-    #[doc = "SWPR"]
+    #[doc = "SRAM2 write protection register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Swpr(pub u32);
     impl Swpr {
-        #[doc = "SRAM2 1Kbyte page 0 write protection"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 0 to 31)"]
         #[must_use]
         #[inline(always)]
         pub const fn pwp(&self, n: usize) -> bool {
@@ -1502,7 +1502,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "SRAM2 1Kbyte page 0 write protection"]
+        #[doc = "SRAM2 1 Kbyte page x write protection (x = 0 to 31)"]
         #[inline(always)]
         pub const fn set_pwp(&mut self, n: usize, val: bool) {
             assert!(n < 32usize);
@@ -1594,6 +1594,47 @@ pub mod regs {
                 self.pwp(30usize),
                 self.pwp(31usize)
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum MemMode {
+        #[doc = "Main flash memory mapped at 0x0000 0000"]
+        MainFlash = 0x0,
+        #[doc = "System flash memory mapped at 0x0000 0000"]
+        SystemFlash = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "SRAM1 mapped at 0x0000 0000"]
+        Sram1 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl MemMode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> MemMode {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for MemMode {
+        #[inline(always)]
+        fn from(val: u8) -> MemMode {
+            MemMode::from_bits(val)
+        }
+    }
+    impl From<MemMode> for u8 {
+        #[inline(always)]
+        fn from(val: MemMode) -> u8 {
+            MemMode::to_bits(val)
         }
     }
 }

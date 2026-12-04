@@ -56,17 +56,17 @@ impl I2c {
     }
     #[doc = "Interrupt clear register"]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1cusize) as _) }
     }
     #[doc = "PEC register"]
     #[inline(always)]
-    pub const fn pecr(self) -> crate::common::Reg<regs::Pecr, crate::common::RW> {
+    pub const fn pecr(self) -> crate::common::Reg<regs::Pecr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
     #[doc = "Receive data register"]
     #[inline(always)]
-    pub const fn rxdr(self) -> crate::common::Reg<regs::Rxdr, crate::common::RW> {
+    pub const fn rxdr(self) -> crate::common::Reg<regs::Rxdr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
     #[doc = "Transmit data register"]
@@ -249,14 +249,14 @@ pub mod regs {
         pub const fn set_nostretch(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
         }
-        #[doc = "Wakeup from STOP enable"]
+        #[doc = "Wakeup from STOP enable (not available on STM32F0x0, F7 and WB0)"]
         #[must_use]
         #[inline(always)]
         pub const fn wupen(&self) -> bool {
             let val = (self.0 >> 18usize) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup from STOP enable"]
+        #[doc = "Wakeup from STOP enable (not available on STM32F0x0, F7 and WB0)"]
         #[inline(always)]
         pub const fn set_wupen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
@@ -1501,9 +1501,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Dir {
-        #[doc = "Write transfer, slave enters receiver mode"]
+        #[doc = "Write transfer (CR2, master mode - master requests a write; ISR, slave mode - slave enters receiver mode)"]
         Write = 0x0,
-        #[doc = "Read transfer, slave enters transmitter mode"]
+        #[doc = "Read transfer (CR2, master mode - master requests a read; ISR, slave mode - slave enters transmitter mode)"]
         Read = 0x01,
     }
     impl Dir {

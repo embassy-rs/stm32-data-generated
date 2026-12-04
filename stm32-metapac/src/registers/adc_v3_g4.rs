@@ -75,7 +75,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "tr",
                 description: Some(
-                    "Analog watchdog threshold register. TR[1] and TR[2] (watchdogs 2 and 3) only use the 8 most significant bits of each threshold.",
+                    "Analog watchdog threshold register. For TR[1] and TR[2] (watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4).",
                 ),
                 array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x20,
@@ -318,7 +318,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adfcfg",
-                    description: Some("Digital filter (ADF) configuration (STM32H7RS only)"),
+                    description: Some("Digital filter (ADF) configuration (STM32H7RS and STM32H5E/F only)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -546,14 +546,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "smptrig",
                     description: Some("Sampling time control trigger mode"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "lftrig",
-                    description: Some("Low frequency trigger mode enable (STM32H5 only)"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -961,7 +953,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "op0",
                     description: Some(
-                        "Option bit 0 (INP0/INN1 GPIO switch control on ADC1, VDDCORE channel enable on ADC2)",
+                        "Option bit 0. INP0/INN1 GPIO switch control on STM32H5 ADC1 and ADC3 (for ADC3 INP0 only), VDDCORE channel enable on STM32H5 ADC2 and on STM32H7RS.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -970,7 +962,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "op1",
-                    description: Some("Option bit 1"),
+                    description: Some("Option bit 1. VDDCORE channel enable (STM32H503 only)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,

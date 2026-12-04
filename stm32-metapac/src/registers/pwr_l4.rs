@@ -85,8 +85,10 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pucr",
-                description: Some("Power Port A pull-up control register"),
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 8 })),
+                description: Some(
+                    "Power Port x pull-up control register (ports F and G not on STM32L41x-L46x, port I only on devices with GPIOI)",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 9, stride: 8 })),
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -96,8 +98,10 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pdcr",
-                description: Some("Power Port A pull-down control register"),
-                array: Some(Array::Regular(RegularArray { len: 8, stride: 8 })),
+                description: Some(
+                    "Power Port x pull-down control register (ports F and G not on STM32L41x-L46x, port I only on devices with GPIOI)",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 9, stride: 8 })),
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -107,7 +111,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "cr5",
-                description: Some("Power control register 5"),
+                description: Some("Power control register 5 (STM32L4+ only)"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -134,6 +138,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Lpms"),
                 },
                 Field {
+                    name: "rrstp",
+                    description: Some("SRAM3 retention in Stop 2 mode (STM32L4+ only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "dbp",
                     description: Some("Disable backup domain write protection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
@@ -155,7 +167,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Lpr"),
+                    enumm: None,
                 },
             ],
         },
@@ -183,7 +195,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvme1",
-                    description: Some("Peripheral voltage monitoring 1 enable: VDDUSB vs. 1.2V"),
+                    description: Some(
+                        "Peripheral voltage monitoring 1 enable: VDDUSB vs. 1.2V (not available on STM32L471, and on STM32L41x-L46x only on L4x2/L4x3)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -191,7 +205,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvme2",
-                    description: Some("Peripheral voltage monitoring 2 enable: VDDIO2 vs. 0.9V"),
+                    description: Some(
+                        "Peripheral voltage monitoring 2 enable: VDDIO2 vs. 0.9V (not available on STM32L41x-L46x)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -207,7 +223,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvme4",
-                    description: Some("Peripheral voltage monitoring 4 enable: VDDA vs. 2.2V"),
+                    description: Some("Peripheral voltage monitoring 4 enable: VDDA vs. 1.8V (2.2V on STM32L4+)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -215,7 +231,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "iosv",
-                    description: Some("VDDIO2 Independent I/Os supply valid"),
+                    description: Some("VDDIO2 Independent I/Os supply valid (not available on STM32L41x-L46x)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -223,7 +239,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usv",
-                    description: Some("VDDUSB USB supply valid"),
+                    description: Some(
+                        "VDDUSB USB supply valid (not available on STM32L471, and on STM32L41x-L46x only on L4x2/L4x3)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -247,9 +265,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rrs",
-                    description: Some("SRAM2 retention in Standby mode"),
+                    description: Some("SRAM2 retention in Standby mode (bit 9 only on STM32L4P5/L4Q5)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 1,
+                    bit_size: 2,
                     array: None,
                     enumm: Some("Rrs"),
                 },
@@ -262,7 +280,23 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "ewf",
+                    name: "enulp",
+                    description: Some("Enable ULP sampling (STM32L412/L422 and STM32L4P5/L4Q5 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dsipden",
+                    description: Some("Enable Pull-down activation on DSI pins (STM32L4+ only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "eiwul",
                     description: Some("Enable internal wakeup line"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -278,43 +312,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "wp1",
-                    description: Some("Wakeup pin WKUP1 polarity"),
+                    name: "wp",
+                    description: Some("Wakeup pin WKUPx polarity"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wp2",
-                    description: Some("Wakeup pin WKUP2 polarity"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wp3",
-                    description: Some("Wakeup pin WKUP3 polarity"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wp4",
-                    description: Some("Wakeup pin WKUP4 polarity"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "wp5",
-                    description: Some("Wakeup pin WKUP5 polarity"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
                 Field {
@@ -331,6 +333,14 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
+                    enumm: Some("Vbrs"),
+                },
+                Field {
+                    name: "ext_smps_on",
+                    description: Some("External SMPS on (STM32L412/L422 and STM32L4P5/L4Q5 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
                     enumm: None,
                 },
             ],
@@ -338,7 +348,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr5",
             extends: None,
-            description: Some("Power control register 5"),
+            description: Some("Power control register 5 (STM32L4+ only)"),
             bit_size: 32,
             fields: &[Field {
                 name: "r1mode",
@@ -371,14 +381,14 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "cwuf",
-                    description: Some("Clear wakeup flag"),
+                    description: Some("Clear wakeup flag x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "sbf",
+                    name: "csbf",
                     description: Some("Clear standby flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -394,49 +404,25 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "cwuf1",
-                    description: Some("Wakeup flag 1"),
+                    name: "wuf",
+                    description: Some("Wakeup flag x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
                     enumm: None,
                 },
                 Field {
-                    name: "cwuf2",
-                    description: Some("Wakeup flag 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf3",
-                    description: Some("Wakeup flag 3"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf4",
-                    description: Some("Wakeup flag 4"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cwuf5",
-                    description: Some("Wakeup flag 5"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "csbf",
+                    name: "sbf",
                     description: Some("Standby flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ext_smps_rdy",
+                    description: Some("External SMPS ready (STM32L412/L422 and STM32L4P5/L4Q5 only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -491,7 +477,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvmo1",
-                    description: Some("Peripheral voltage monitoring output: VDDUSB vs. 1.2 V"),
+                    description: Some(
+                        "Peripheral voltage monitoring output: VDDUSB vs. 1.2 V (not available on STM32L471, and on STM32L41x-L46x only on L4x2/L4x3)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -499,7 +487,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvmo2",
-                    description: Some("Peripheral voltage monitoring output: VDDIO2 vs. 0.9 V"),
+                    description: Some(
+                        "Peripheral voltage monitoring output: VDDIO2 vs. 0.9 V (not available on STM32L41x-L46x)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
@@ -515,7 +505,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pvmo4",
-                    description: Some("Peripheral voltage monitoring output: VDDA vs. 2.2 V"),
+                    description: Some("Peripheral voltage monitoring output: VDDA vs. 1.8 V (2.2 V on STM32L4+)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
@@ -554,23 +544,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Stop2",
                     description: Some("Stop 2 mode"),
                     value: 2,
-                },
-            ],
-        },
-        Enum {
-            name: "Lpr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "LowPowerMode",
-                    description: Some("Voltage regulator in low-power mode"),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "MainMode",
-                    description: Some("Voltage regulator in Main mode"),
-                    value: 0,
                 },
             ],
         },
@@ -624,7 +597,7 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Rrs",
             description: None,
-            bit_size: 1,
+            bit_size: 2,
             variants: &[
                 EnumVariant {
                     name: "OnLpr",
@@ -632,8 +605,32 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
+                    name: "OnLprTop4kb",
+                    description: Some(
+                        "Only 4 Kbytes of SRAM2 are powered by the low-power regulator in Standby mode (STM32L4P5/L4Q5 only)",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
                     name: "PowerOff",
                     description: Some("SRAM2 powered off in Standby mode (SRAM2 content lost)"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Vbrs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "R1_5kOhm",
+                    description: Some("Charge VBAT through a 1.5 kOhm resistor"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "R5kOhm",
+                    description: Some("Charge VBAT through a 5 kOhm resistor"),
                     value: 0,
                 },
             ],

@@ -328,7 +328,7 @@ pub mod crc;
 pub mod dbgmcu;
 #[path = "../../peripherals/desig_wba.rs"]
 pub mod desig;
-#[path = "../../peripherals/exti_l5.rs"]
+#[path = "../../peripherals/exti_u3.rs"]
 pub mod exti;
 #[path = "../../peripherals/flash_v4_wba.rs"]
 pub mod flash;
@@ -340,7 +340,7 @@ pub mod gpio;
 pub mod hash;
 #[path = "../../peripherals/hsem_wba.rs"]
 pub mod hsem;
-#[path = "../../peripherals/i2c_v2.rs"]
+#[path = "../../peripherals/i2c_v3.rs"]
 pub mod i2c;
 #[path = "../../peripherals/icache_v1_4crr.rs"]
 pub mod icache;

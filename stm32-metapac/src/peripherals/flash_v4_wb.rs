@@ -89,17 +89,17 @@ impl Flash {
     pub const fn ipccbr(self) -> crate::common::Reg<regs::Ipccbr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x3cusize) as _) }
     }
-    #[doc = "CPU2 cortex M0 access control register"]
+    #[doc = "CPU2 access control register"]
     #[inline(always)]
     pub const fn c2acr(self) -> crate::common::Reg<regs::C2acr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x5cusize) as _) }
     }
-    #[doc = "CPU2 cortex M0 status register"]
+    #[doc = "CPU2 status register"]
     #[inline(always)]
     pub const fn c2sr(self) -> crate::common::Reg<regs::C2sr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x60usize) as _) }
     }
-    #[doc = "CPU2 cortex M0 control register"]
+    #[doc = "CPU2 control register"]
     #[inline(always)]
     pub const fn c2cr(self) -> crate::common::Reg<regs::C2cr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
@@ -109,7 +109,7 @@ impl Flash {
     pub const fn sfr(self) -> crate::common::Reg<regs::Sfr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
     }
-    #[doc = "Secure SRAM2 start address and cortex M0 reset vector register"]
+    #[doc = "Secure SRAM2 start address and CPU2 reset vector register"]
     #[inline(always)]
     pub const fn srrvr(self) -> crate::common::Reg<regs::Srrvr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x84usize) as _) }
@@ -193,14 +193,14 @@ pub mod regs {
         pub const fn set_dcrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "CPU1 CortexM4 program erase suspend request"]
+        #[doc = "CPU1 program erase suspend request"]
         #[must_use]
         #[inline(always)]
         pub const fn pes(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU1 CortexM4 program erase suspend request"]
+        #[doc = "CPU1 program erase suspend request"]
         #[inline(always)]
         pub const fn set_pes(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -256,55 +256,55 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CPU2 cortex M0 access control register"]
+    #[doc = "CPU2 access control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct C2acr(pub u32);
     impl C2acr {
-        #[doc = "CPU2 cortex M0 prefetch enable"]
+        #[doc = "CPU2 prefetch enable"]
         #[must_use]
         #[inline(always)]
         pub const fn prften(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU2 cortex M0 prefetch enable"]
+        #[doc = "CPU2 prefetch enable"]
         #[inline(always)]
         pub const fn set_prften(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "CPU2 cortex M0 instruction cache enable"]
+        #[doc = "CPU2 instruction cache enable"]
         #[must_use]
         #[inline(always)]
         pub const fn icen(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU2 cortex M0 instruction cache enable"]
+        #[doc = "CPU2 instruction cache enable"]
         #[inline(always)]
         pub const fn set_icen(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
         }
-        #[doc = "CPU2 cortex M0 instruction cache reset"]
+        #[doc = "CPU2 instruction cache reset"]
         #[must_use]
         #[inline(always)]
         pub const fn icrst(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU2 cortex M0 instruction cache reset"]
+        #[doc = "CPU2 instruction cache reset"]
         #[inline(always)]
         pub const fn set_icrst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "CPU2 cortex M0 program erase suspend request"]
+        #[doc = "CPU2 program erase suspend request"]
         #[must_use]
         #[inline(always)]
         pub const fn pes(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU2 cortex M0 program erase suspend request"]
+        #[doc = "CPU2 program erase suspend request"]
         #[inline(always)]
         pub const fn set_pes(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -340,7 +340,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CPU2 cortex M0 control register"]
+    #[doc = "CPU2 control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct C2cr(pub u32);
@@ -494,7 +494,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "CPU2 cortex M0 status register"]
+    #[doc = "CPU2 status register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct C2sr(pub u32);
@@ -586,13 +586,13 @@ pub mod regs {
         #[doc = "Fast programming data miss error"]
         #[must_use]
         #[inline(always)]
-        pub const fn misserr(&self) -> bool {
+        pub const fn miserr(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "Fast programming data miss error"]
         #[inline(always)]
-        pub const fn set_misserr(&mut self, val: bool) {
+        pub const fn set_miserr(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "Fast programming error"]
@@ -673,7 +673,7 @@ pub mod regs {
                 .field("pgaerr", &self.pgaerr())
                 .field("sizerr", &self.sizerr())
                 .field("pgserr", &self.pgserr())
-                .field("misserr", &self.misserr())
+                .field("miserr", &self.miserr())
                 .field("fasterr", &self.fasterr())
                 .field("rderr", &self.rderr())
                 .field("bsy", &self.bsy())
@@ -687,7 +687,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "C2sr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, misserr: {=bool:?}, fasterr: {=bool:?}, rderr: {=bool:?}, bsy: {=bool:?}, cfgbsy: {=bool:?}, pesd: {=bool:?} }}",
+                "C2sr {{ eop: {=bool:?}, operr: {=bool:?}, progerr: {=bool:?}, wrperr: {=bool:?}, pgaerr: {=bool:?}, sizerr: {=bool:?}, pgserr: {=bool:?}, miserr: {=bool:?}, fasterr: {=bool:?}, rderr: {=bool:?}, bsy: {=bool:?}, cfgbsy: {=bool:?}, pesd: {=bool:?} }}",
                 self.eop(),
                 self.operr(),
                 self.progerr(),
@@ -695,7 +695,7 @@ pub mod regs {
                 self.pgaerr(),
                 self.sizerr(),
                 self.pgserr(),
-                self.misserr(),
+                self.miserr(),
                 self.fasterr(),
                 self.rderr(),
                 self.bsy(),
@@ -919,14 +919,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Eccr(pub u32);
     impl Eccr {
-        #[doc = "ECC fail address"]
+        #[doc = "ECC fail double-word address (bit 16 not available on STM32WB10/WB15)"]
         #[must_use]
         #[inline(always)]
         pub const fn addr_ecc(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0x0001_ffff;
             val as u32
         }
-        #[doc = "ECC fail address"]
+        #[doc = "ECC fail double-word address (bit 16 not available on STM32WB10/WB15)"]
         #[inline(always)]
         pub const fn set_addr_ecc(&mut self, val: u32) {
             self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
@@ -946,26 +946,26 @@ pub mod regs {
         #[doc = "ECC correction interrupt enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn ecccie(&self) -> bool {
+        pub const fn eccie(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
         #[doc = "ECC correction interrupt enable"]
         #[inline(always)]
-        pub const fn set_ecccie(&mut self, val: bool) {
+        pub const fn set_eccie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
         #[doc = "CPU identification"]
         #[must_use]
         #[inline(always)]
-        pub const fn cpuid(&self) -> u8 {
+        pub const fn cpuid(&self) -> super::vals::Cpuid {
             let val = (self.0 >> 26usize) & 0x07;
-            val as u8
+            super::vals::Cpuid::from_bits(val as u8)
         }
         #[doc = "CPU identification"]
         #[inline(always)]
-        pub const fn set_cpuid(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 26usize)) | (((val as u32) & 0x07) << 26usize);
+        pub const fn set_cpuid(&mut self, val: super::vals::Cpuid) {
+            self.0 = (self.0 & !(0x07 << 26usize)) | (((val.to_bits() as u32) & 0x07) << 26usize);
         }
         #[doc = "ECC correction"]
         #[must_use]
@@ -1004,7 +1004,7 @@ pub mod regs {
             f.debug_struct("Eccr")
                 .field("addr_ecc", &self.addr_ecc())
                 .field("sysf_ecc", &self.sysf_ecc())
-                .field("ecccie", &self.ecccie())
+                .field("eccie", &self.eccie())
                 .field("cpuid", &self.cpuid())
                 .field("eccc", &self.eccc())
                 .field("eccd", &self.eccd())
@@ -1016,10 +1016,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Eccr {{ addr_ecc: {=u32:?}, sysf_ecc: {=bool:?}, ecccie: {=bool:?}, cpuid: {=u8:?}, eccc: {=bool:?}, eccd: {=bool:?} }}",
+                "Eccr {{ addr_ecc: {=u32:?}, sysf_ecc: {=bool:?}, eccie: {=bool:?}, cpuid: {:?}, eccc: {=bool:?}, eccd: {=bool:?} }}",
                 self.addr_ecc(),
                 self.sysf_ecc(),
-                self.ecccie(),
+                self.eccie(),
                 self.cpuid(),
                 self.eccc(),
                 self.eccd()
@@ -1070,14 +1070,14 @@ pub mod regs {
         #[doc = "Read protection level"]
         #[must_use]
         #[inline(always)]
-        pub const fn rdp(&self) -> u8 {
+        pub const fn rdp(&self) -> super::vals::Rdp {
             let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+            super::vals::Rdp::from_bits(val as u8)
         }
         #[doc = "Read protection level"]
         #[inline(always)]
-        pub const fn set_rdp(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_rdp(&mut self, val: super::vals::Rdp) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
         #[doc = "Security enabled"]
         #[must_use]
@@ -1091,64 +1091,76 @@ pub mod regs {
         pub const fn set_ese(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "BOR reset Level"]
+        #[doc = "BOR reset level"]
         #[must_use]
         #[inline(always)]
-        pub const fn bor_lev(&self) -> u8 {
+        pub const fn bor_lev(&self) -> super::vals::BorLev {
             let val = (self.0 >> 9usize) & 0x07;
-            val as u8
+            super::vals::BorLev::from_bits(val as u8)
         }
-        #[doc = "BOR reset Level"]
+        #[doc = "BOR reset level"]
         #[inline(always)]
-        pub const fn set_bor_lev(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 9usize)) | (((val as u32) & 0x07) << 9usize);
+        pub const fn set_bor_lev(&mut self, val: super::vals::BorLev) {
+            self.0 = (self.0 & !(0x07 << 9usize)) | (((val.to_bits() as u32) & 0x07) << 9usize);
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stop(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STOP"]
+        #[doc = "Reset generation when entering Stop mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stop(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_stdby(&self) -> bool {
             let val = (self.0 >> 13usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_STDBY"]
+        #[doc = "Reset generation when entering Standby mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_stdby(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
-        #[doc = "nRST_SHDW"]
+        #[doc = "Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"]
         #[must_use]
         #[inline(always)]
         pub const fn n_rst_shdw(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "nRST_SHDW"]
+        #[doc = "Reset generation when entering Shutdown mode (0: reset generated, 1: no reset)"]
         #[inline(always)]
         pub const fn set_n_rst_shdw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
+        #[doc = "Internal reset holder enable bit (only on STM32WB10/WB15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn irhen(&self) -> bool {
+            let val = (self.0 >> 15usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Internal reset holder enable bit (only on STM32WB10/WB15)"]
+        #[inline(always)]
+        pub const fn set_irhen(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
+        }
         #[doc = "Independent watchdog selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn idwg_sw(&self) -> bool {
+        pub const fn iwdg_sw(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
         #[doc = "Independent watchdog selection"]
         #[inline(always)]
-        pub const fn set_idwg_sw(&mut self, val: bool) {
+        pub const fn set_iwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
         #[doc = "Independent watchdog counter freeze in Stop mode"]
@@ -1187,6 +1199,18 @@ pub mod regs {
         pub const fn set_wwdg_sw(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 19usize)) | (((val as u32) & 0x01) << 19usize);
         }
+        #[doc = "PB11 reset mode (only on STM32WB10/WB15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn n_rst_mode_1(&self) -> bool {
+            let val = (self.0 >> 22usize) & 0x01;
+            val != 0
+        }
+        #[doc = "PB11 reset mode (only on STM32WB10/WB15)"]
+        #[inline(always)]
+        pub const fn set_n_rst_mode_1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);
+        }
         #[doc = "Boot configuration"]
         #[must_use]
         #[inline(always)]
@@ -1199,26 +1223,26 @@ pub mod regs {
         pub const fn set_n_boot1(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "SRAM2 parity check enable"]
+        #[doc = "SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"]
         #[must_use]
         #[inline(always)]
         pub const fn sram2_pe(&self) -> bool {
             let val = (self.0 >> 24usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM2 parity check enable"]
+        #[doc = "SRAM2 parity check enable (0: parity check enabled, 1: parity check disabled)"]
         #[inline(always)]
         pub const fn set_sram2_pe(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 24usize)) | (((val as u32) & 0x01) << 24usize);
         }
-        #[doc = "SRAM2 Erase when system reset"]
+        #[doc = "SRAM2 and PKA RAM erase when system reset (0: erased, 1: not erased)"]
         #[must_use]
         #[inline(always)]
         pub const fn sram2_rst(&self) -> bool {
             let val = (self.0 >> 25usize) & 0x01;
             val != 0
         }
-        #[doc = "SRAM2 Erase when system reset"]
+        #[doc = "SRAM2 and PKA RAM erase when system reset (0: erased, 1: not erased)"]
         #[inline(always)]
         pub const fn set_sram2_rst(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
@@ -1246,6 +1270,18 @@ pub mod regs {
         #[inline(always)]
         pub const fn set_n_boot0(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
+        }
+        #[doc = "PB11 GPIO mode (only on STM32WB10/WB15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn n_rst_mode_0(&self) -> bool {
+            let val = (self.0 >> 28usize) & 0x01;
+            val != 0
+        }
+        #[doc = "PB11 GPIO mode (only on STM32WB10/WB15)"]
+        #[inline(always)]
+        pub const fn set_n_rst_mode_0(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 28usize)) | (((val as u32) & 0x01) << 28usize);
         }
         #[doc = "Radio Automatic Gain Control Trimming"]
         #[must_use]
@@ -1276,15 +1312,18 @@ pub mod regs {
                 .field("n_rst_stop", &self.n_rst_stop())
                 .field("n_rst_stdby", &self.n_rst_stdby())
                 .field("n_rst_shdw", &self.n_rst_shdw())
-                .field("idwg_sw", &self.idwg_sw())
+                .field("irhen", &self.irhen())
+                .field("iwdg_sw", &self.iwdg_sw())
                 .field("iwdg_stop", &self.iwdg_stop())
                 .field("iwdg_stdby", &self.iwdg_stdby())
                 .field("wwdg_sw", &self.wwdg_sw())
+                .field("n_rst_mode_1", &self.n_rst_mode_1())
                 .field("n_boot1", &self.n_boot1())
                 .field("sram2_pe", &self.sram2_pe())
                 .field("sram2_rst", &self.sram2_rst())
                 .field("n_swboot0", &self.n_swboot0())
                 .field("n_boot0", &self.n_boot0())
+                .field("n_rst_mode_0", &self.n_rst_mode_0())
                 .field("agc_trim", &self.agc_trim())
                 .finish()
         }
@@ -1294,22 +1333,25 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Optr {{ rdp: {=u8:?}, ese: {=bool:?}, bor_lev: {=u8:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, n_rst_shdw: {=bool:?}, idwg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, n_boot1: {=bool:?}, sram2_pe: {=bool:?}, sram2_rst: {=bool:?}, n_swboot0: {=bool:?}, n_boot0: {=bool:?}, agc_trim: {=u8:?} }}",
+                "Optr {{ rdp: {:?}, ese: {=bool:?}, bor_lev: {:?}, n_rst_stop: {=bool:?}, n_rst_stdby: {=bool:?}, n_rst_shdw: {=bool:?}, irhen: {=bool:?}, iwdg_sw: {=bool:?}, iwdg_stop: {=bool:?}, iwdg_stdby: {=bool:?}, wwdg_sw: {=bool:?}, n_rst_mode_1: {=bool:?}, n_boot1: {=bool:?}, sram2_pe: {=bool:?}, sram2_rst: {=bool:?}, n_swboot0: {=bool:?}, n_boot0: {=bool:?}, n_rst_mode_0: {=bool:?}, agc_trim: {=u8:?} }}",
                 self.rdp(),
                 self.ese(),
                 self.bor_lev(),
                 self.n_rst_stop(),
                 self.n_rst_stdby(),
                 self.n_rst_shdw(),
-                self.idwg_sw(),
+                self.irhen(),
+                self.iwdg_sw(),
                 self.iwdg_stop(),
                 self.iwdg_stdby(),
                 self.wwdg_sw(),
+                self.n_rst_mode_1(),
                 self.n_boot1(),
                 self.sram2_pe(),
                 self.sram2_rst(),
                 self.n_swboot0(),
                 self.n_boot0(),
+                self.n_rst_mode_0(),
                 self.agc_trim()
             )
         }
@@ -1792,79 +1834,79 @@ pub mod regs {
             )
         }
     }
-    #[doc = "Secure SRAM2 start address and cortex M0 reset vector register"]
+    #[doc = "Secure SRAM2 start address and CPU2 reset vector register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Srrvr(pub u32);
     impl Srrvr {
-        #[doc = "cortex M0 access control register"]
+        #[doc = "CPU2 boot reset vector (bit 17 not available on STM32WB10/WB15)"]
         #[must_use]
         #[inline(always)]
         pub const fn sbrv(&self) -> u32 {
             let val = (self.0 >> 0usize) & 0x0003_ffff;
             val as u32
         }
-        #[doc = "cortex M0 access control register"]
+        #[doc = "CPU2 boot reset vector (bit 17 not available on STM32WB10/WB15)"]
         #[inline(always)]
         pub const fn set_sbrv(&mut self, val: u32) {
             self.0 = (self.0 & !(0x0003_ffff << 0usize)) | (((val as u32) & 0x0003_ffff) << 0usize);
         }
-        #[doc = "Secure backup SRAM2a start address"]
+        #[doc = "Secure backup SRAM2a start address (SBRSA_A on STM32WB10/WB15)"]
         #[must_use]
         #[inline(always)]
         pub const fn sbrsa(&self) -> u8 {
             let val = (self.0 >> 18usize) & 0x1f;
             val as u8
         }
-        #[doc = "Secure backup SRAM2a start address"]
+        #[doc = "Secure backup SRAM2a start address (SBRSA_A on STM32WB10/WB15)"]
         #[inline(always)]
         pub const fn set_sbrsa(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 18usize)) | (((val as u32) & 0x1f) << 18usize);
         }
-        #[doc = "backup SRAM2a security disable"]
+        #[doc = "Backup SRAM2a security disable (BRSD_A on STM32WB10/WB15)"]
         #[must_use]
         #[inline(always)]
         pub const fn brsd(&self) -> bool {
             let val = (self.0 >> 23usize) & 0x01;
             val != 0
         }
-        #[doc = "backup SRAM2a security disable"]
+        #[doc = "Backup SRAM2a security disable (BRSD_A on STM32WB10/WB15)"]
         #[inline(always)]
         pub const fn set_brsd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 23usize)) | (((val as u32) & 0x01) << 23usize);
         }
-        #[doc = "Secure non backup SRAM2a start address"]
+        #[doc = "Secure non-backup SRAM2b start address. On STM32WB10/WB15 this is SBRSA_B, the secure backup SRAM2b start address, and only bits 26:25 exist"]
         #[must_use]
         #[inline(always)]
         pub const fn snbrsa(&self) -> u8 {
             let val = (self.0 >> 25usize) & 0x1f;
             val as u8
         }
-        #[doc = "Secure non backup SRAM2a start address"]
+        #[doc = "Secure non-backup SRAM2b start address. On STM32WB10/WB15 this is SBRSA_B, the secure backup SRAM2b start address, and only bits 26:25 exist"]
         #[inline(always)]
         pub const fn set_snbrsa(&mut self, val: u8) {
             self.0 = (self.0 & !(0x1f << 25usize)) | (((val as u32) & 0x1f) << 25usize);
         }
-        #[doc = "non-backup SRAM2b security disable"]
+        #[doc = "Non-backup SRAM2b security disable (BRSD_B, backup SRAM2b security disable, on STM32WB10/WB15)"]
         #[must_use]
         #[inline(always)]
         pub const fn nbrsd(&self) -> bool {
             let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
-        #[doc = "non-backup SRAM2b security disable"]
+        #[doc = "Non-backup SRAM2b security disable (BRSD_B, backup SRAM2b security disable, on STM32WB10/WB15)"]
         #[inline(always)]
         pub const fn set_nbrsd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
         }
-        #[doc = "CPU2 cortex M0 boot reset vector memory selection"]
+        #[doc = "CPU2 boot reset vector memory selection"]
         #[must_use]
         #[inline(always)]
         pub const fn c2opt(&self) -> bool {
             let val = (self.0 >> 31usize) & 0x01;
             val != 0
         }
-        #[doc = "CPU2 cortex M0 boot reset vector memory selection"]
+        #[doc = "CPU2 boot reset vector memory selection"]
         #[inline(always)]
         pub const fn set_c2opt(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
@@ -1968,25 +2010,25 @@ pub mod regs {
         #[doc = "Bank 1 WRP second area B start offset"]
         #[must_use]
         #[inline(always)]
-        pub const fn wrp1b_end(&self) -> u8 {
+        pub const fn wrp1b_strt(&self) -> u8 {
             let val = (self.0 >> 0usize) & 0xff;
             val as u8
         }
         #[doc = "Bank 1 WRP second area B start offset"]
         #[inline(always)]
-        pub const fn set_wrp1b_end(&mut self, val: u8) {
+        pub const fn set_wrp1b_strt(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
         }
         #[doc = "Bank 1 WRP second area B end offset"]
         #[must_use]
         #[inline(always)]
-        pub const fn wrp1b_strt(&self) -> u8 {
+        pub const fn wrp1b_end(&self) -> u8 {
             let val = (self.0 >> 16usize) & 0xff;
             val as u8
         }
         #[doc = "Bank 1 WRP second area B end offset"]
         #[inline(always)]
-        pub const fn set_wrp1b_strt(&mut self, val: u8) {
+        pub const fn set_wrp1b_end(&mut self, val: u8) {
             self.0 = (self.0 & !(0xff << 16usize)) | (((val as u32) & 0xff) << 16usize);
         }
     }
@@ -2000,8 +2042,8 @@ pub mod regs {
     impl core::fmt::Debug for Wrp1br {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Wrp1br")
-                .field("wrp1b_end", &self.wrp1b_end())
                 .field("wrp1b_strt", &self.wrp1b_strt())
+                .field("wrp1b_end", &self.wrp1b_end())
                 .finish()
         }
     }
@@ -2010,10 +2052,144 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Wrp1br {{ wrp1b_end: {=u8:?}, wrp1b_strt: {=u8:?} }}",
-                self.wrp1b_end(),
-                self.wrp1b_strt()
+                "Wrp1br {{ wrp1b_strt: {=u8:?}, wrp1b_end: {=u8:?} }}",
+                self.wrp1b_strt(),
+                self.wrp1b_end()
             )
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum BorLev {
+        #[doc = "BOR level 0 (reset level threshold around 1.7 V)"]
+        Level0 = 0x0,
+        #[doc = "BOR level 1 (reset level threshold around 2.0 V)"]
+        Level1 = 0x01,
+        #[doc = "BOR level 2 (reset level threshold around 2.2 V)"]
+        Level2 = 0x02,
+        #[doc = "BOR level 3 (reset level threshold around 2.5 V)"]
+        Level3 = 0x03,
+        #[doc = "BOR level 4 (reset level threshold around 2.8 V)"]
+        Level4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl BorLev {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> BorLev {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for BorLev {
+        #[inline(always)]
+        fn from(val: u8) -> BorLev {
+            BorLev::from_bits(val)
+        }
+    }
+    impl From<BorLev> for u8 {
+        #[inline(always)]
+        fn from(val: BorLev) -> u8 {
+            BorLev::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Cpuid {
+        #[doc = "CPU1 (Cortex-M4) access"]
+        Cpu1 = 0x0,
+        #[doc = "CPU2 (Cortex-M0+) access"]
+        Cpu2 = 0x01,
+        _RESERVED_2 = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+    }
+    impl Cpuid {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Cpuid {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Cpuid {
+        #[inline(always)]
+        fn from(val: u8) -> Cpuid {
+            Cpuid::from_bits(val)
+        }
+    }
+    impl From<Cpuid> for u8 {
+        #[inline(always)]
+        fn from(val: Cpuid) -> u8 {
+            Cpuid::to_bits(val)
+        }
+    }
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Rdp(u8);
+    impl Rdp {
+        #[doc = "Level 0 (readout protection not active)"]
+        pub const Level0: Self = Self(0xaa);
+        #[doc = "Level 1 (memories readout protection active). Any value other than 0xAA and 0xCC also selects level 1"]
+        pub const Level1: Self = Self(0xbb);
+        #[doc = "Level 2 (chip readout protection active)"]
+        pub const Level2: Self = Self(0xcc);
+    }
+    impl Rdp {
+        pub const fn from_bits(val: u8) -> Rdp {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rdp {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0xaa => f.write_str("Level0"),
+                0xbb => f.write_str("Level1"),
+                0xcc => f.write_str("Level2"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rdp {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0xaa => defmt::write!(f, "Level0"),
+                0xbb => defmt::write!(f, "Level1"),
+                0xcc => defmt::write!(f, "Level2"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Rdp {
+        #[inline(always)]
+        fn from(val: u8) -> Rdp {
+            Rdp::from_bits(val)
+        }
+    }
+    impl From<Rdp> for u8 {
+        #[inline(always)]
+        fn from(val: Rdp) -> u8 {
+            Rdp::to_bits(val)
         }
     }
 }

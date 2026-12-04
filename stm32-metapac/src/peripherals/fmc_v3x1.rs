@@ -36,7 +36,7 @@ impl Fmc {
         assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize + n * 8usize) as _) }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[inline(always)]
     pub const fn pcr(self) -> crate::common::Reg<regs::Pcr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x80usize) as _) }
@@ -517,17 +517,17 @@ pub mod regs {
         pub const fn set_wfdis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 21usize)) | (((val as u32) & 0x01) << 21usize);
         }
-        #[doc = "FMC bank mapping These bits allows different to remap SDRAM bank2 or swap the FMC NOR/PSRAM and SDRAM banks.Refer to Table 10 for Note: The BMAP bits of the FMC_BCR2..4 registers are dont care. It is only enabled through the FMC_BCR1 register."]
+        #[doc = "FMC bank mapping. Allows remapping SDRAM bank 2 or swapping the NOR/PSRAM and SDRAM banks. Only in BCR1, don't care in BCR2..4."]
         #[must_use]
         #[inline(always)]
-        pub const fn bmap(&self) -> u8 {
+        pub const fn bmap(&self) -> super::vals::Bmap {
             let val = (self.0 >> 24usize) & 0x03;
-            val as u8
+            super::vals::Bmap::from_bits(val as u8)
         }
-        #[doc = "FMC bank mapping These bits allows different to remap SDRAM bank2 or swap the FMC NOR/PSRAM and SDRAM banks.Refer to Table 10 for Note: The BMAP bits of the FMC_BCR2..4 registers are dont care. It is only enabled through the FMC_BCR1 register."]
+        #[doc = "FMC bank mapping. Allows remapping SDRAM bank 2 or swapping the NOR/PSRAM and SDRAM banks. Only in BCR1, don't care in BCR2..4."]
         #[inline(always)]
-        pub const fn set_bmap(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
+        pub const fn set_bmap(&mut self, val: super::vals::Bmap) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
         #[doc = "FMC controller enable"]
         #[must_use]
@@ -578,7 +578,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, cclken: {=bool:?}, wfdis: {=bool:?}, bmap: {=u8:?}, fmcen: {=bool:?} }}",
+                "Bcr1 {{ mbken: {=bool:?}, muxen: {=bool:?}, mtyp: {:?}, mwid: {:?}, faccen: {=bool:?}, bursten: {=bool:?}, waitpol: {:?}, waitcfg: {:?}, wren: {=bool:?}, waiten: {=bool:?}, extmod: {=bool:?}, asyncwait: {=bool:?}, cpsize: {:?}, cburstrw: {=bool:?}, cclken: {=bool:?}, wfdis: {=bool:?}, bmap: {:?}, fmcen: {=bool:?} }}",
                 self.mbken(),
                 self.muxen(),
                 self.mtyp(),
@@ -944,7 +944,7 @@ pub mod regs {
             )
         }
     }
-    #[doc = "PC Card/NAND Flash control register"]
+    #[doc = "NAND Flash control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Pcr(pub u32);
@@ -1207,17 +1207,19 @@ pub mod regs {
         pub const fn set_nrfs(&mut self, val: u8) {
             self.0 = (self.0 & !(0x0f << 5usize)) | (((val as u32) & 0x0f) << 5usize);
         }
-        #[doc = "Mode Register definition"]
+        #[doc = "Mode Register definition (14 bits; bits 13:12 drive BA\\[1:0\\]
+for the extended mode register of mobile SDRAM)"]
         #[must_use]
         #[inline(always)]
         pub const fn mrd(&self) -> u16 {
-            let val = (self.0 >> 9usize) & 0x1fff;
+            let val = (self.0 >> 9usize) & 0x3fff;
             val as u16
         }
-        #[doc = "Mode Register definition"]
+        #[doc = "Mode Register definition (14 bits; bits 13:12 drive BA\\[1:0\\]
+for the extended mode register of mobile SDRAM)"]
         #[inline(always)]
         pub const fn set_mrd(&mut self, val: u16) {
-            self.0 = (self.0 & !(0x1fff << 9usize)) | (((val as u32) & 0x1fff) << 9usize);
+            self.0 = (self.0 & !(0x3fff << 9usize)) | (((val as u32) & 0x3fff) << 9usize);
         }
     }
     impl Default for Sdcmr {
@@ -1840,6 +1842,41 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Bmap {
+        #[doc = "Default mapping"]
+        Default = 0x0,
+        #[doc = "NOR/PSRAM bank and SDRAM bank 1/bank 2 are swapped"]
+        SwapNorSdram = 0x01,
+        #[doc = "SDRAM bank 2 remapped on FMC bank 2 and still accessible at default mapping"]
+        RemapSdramBank2 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Bmap {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Bmap {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Bmap {
+        #[inline(always)]
+        fn from(val: u8) -> Bmap {
+            Bmap::from_bits(val)
+        }
+    }
+    impl From<Bmap> for u8 {
+        #[inline(always)]
+        fn from(val: Bmap) -> u8 {
+            Bmap::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Cas {
         _RESERVED_0 = 0x0,
         #[doc = "1 cycle"]
@@ -1967,7 +2004,7 @@ pub mod vals {
         Pall = 0x02,
         #[doc = "Auto-refresh command"]
         AutoRefreshCommand = 0x03,
-        #[doc = "Load Mode Resgier"]
+        #[doc = "Load Mode Register"]
         LoadModeRegister = 0x04,
         #[doc = "Self-refresh command"]
         SelfRefreshCommand = 0x05,
@@ -2280,11 +2317,11 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Sdclk {
         #[doc = "SDCLK clock disabled"]
-        Disabled = 0x0,
+        Disable = 0x0,
         _RESERVED_1 = 0x01,
-        #[doc = "SDCLK period = 2 x HCLK period"]
+        #[doc = "SDCLK period = 2 x fmc_ker_ck period"]
         Div2 = 0x02,
-        #[doc = "SDCLK period = 3 x HCLK period"]
+        #[doc = "SDCLK period = 3 x fmc_ker_ck period"]
         Div3 = 0x03,
     }
     impl Sdclk {

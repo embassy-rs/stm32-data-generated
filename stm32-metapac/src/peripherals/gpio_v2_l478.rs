@@ -65,6 +65,11 @@ impl Gpio {
         assert!(n < 2usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
+    #[doc = "GPIO port bit reset register"]
+    #[inline(always)]
+    pub const fn brr(self) -> crate::common::Reg<regs::Brr, crate::common::W> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x28usize) as _) }
+    }
     #[doc = "GPIO port analog switch control register"]
     #[inline(always)]
     pub const fn ascr(self) -> crate::common::Reg<regs::Ascr, crate::common::RW> {
@@ -208,6 +213,82 @@ pub mod regs {
             )
         }
     }
+    #[doc = "GPIO port bit reset register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Brr(pub u32);
+    impl Brr {
+        #[doc = "Port x reset bit y (y= 0..15)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn br(&self, n: usize) -> bool {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
+            val != 0
+        }
+        #[doc = "Port x reset bit y (y= 0..15)"]
+        #[inline(always)]
+        pub const fn set_br(&mut self, n: usize, val: bool) {
+            assert!(n < 16usize);
+            let offs = 0usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        }
+    }
+    impl Default for Brr {
+        #[inline(always)]
+        fn default() -> Brr {
+            Brr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Brr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Brr")
+                .field("br[0]", &self.br(0usize))
+                .field("br[1]", &self.br(1usize))
+                .field("br[2]", &self.br(2usize))
+                .field("br[3]", &self.br(3usize))
+                .field("br[4]", &self.br(4usize))
+                .field("br[5]", &self.br(5usize))
+                .field("br[6]", &self.br(6usize))
+                .field("br[7]", &self.br(7usize))
+                .field("br[8]", &self.br(8usize))
+                .field("br[9]", &self.br(9usize))
+                .field("br[10]", &self.br(10usize))
+                .field("br[11]", &self.br(11usize))
+                .field("br[12]", &self.br(12usize))
+                .field("br[13]", &self.br(13usize))
+                .field("br[14]", &self.br(14usize))
+                .field("br[15]", &self.br(15usize))
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Brr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Brr {{ br[0]: {=bool:?}, br[1]: {=bool:?}, br[2]: {=bool:?}, br[3]: {=bool:?}, br[4]: {=bool:?}, br[5]: {=bool:?}, br[6]: {=bool:?}, br[7]: {=bool:?}, br[8]: {=bool:?}, br[9]: {=bool:?}, br[10]: {=bool:?}, br[11]: {=bool:?}, br[12]: {=bool:?}, br[13]: {=bool:?}, br[14]: {=bool:?}, br[15]: {=bool:?} }}",
+                self.br(0usize),
+                self.br(1usize),
+                self.br(2usize),
+                self.br(3usize),
+                self.br(4usize),
+                self.br(5usize),
+                self.br(6usize),
+                self.br(7usize),
+                self.br(8usize),
+                self.br(9usize),
+                self.br(10usize),
+                self.br(11usize),
+                self.br(12usize),
+                self.br(13usize),
+                self.br(14usize),
+                self.br(15usize)
+            )
+        }
+    }
     #[doc = "GPIO port bit set/reset register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -229,7 +310,7 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Port x set bit y (y= 0..15)"]
+        #[doc = "Port x reset bit y (y= 0..15)"]
         #[must_use]
         #[inline(always)]
         pub const fn br(&self, n: usize) -> bool {
@@ -238,7 +319,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Port x set bit y (y= 0..15)"]
+        #[doc = "Port x reset bit y (y= 0..15)"]
         #[inline(always)]
         pub const fn set_br(&mut self, n: usize, val: bool) {
             assert!(n < 16usize);

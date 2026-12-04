@@ -192,13 +192,13 @@ pub mod regs {
         #[doc = "AM/PM notation"]
         #[must_use]
         #[inline(always)]
-        pub const fn pm(&self) -> super::vals::AlrmrPm {
+        pub const fn pm(&self) -> super::vals::Ampm {
             let val = (self.0 >> 22usize) & 0x01;
-            super::vals::AlrmrPm::from_bits(val as u8)
+            super::vals::Ampm::from_bits(val as u8)
         }
         #[doc = "AM/PM notation"]
         #[inline(always)]
-        pub const fn set_pm(&mut self, val: super::vals::AlrmrPm) {
+        pub const fn set_pm(&mut self, val: super::vals::Ampm) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val.to_bits() as u32) & 0x01) << 22usize);
         }
         #[doc = "Alarm hours mask"]
@@ -368,14 +368,14 @@ pub mod regs {
         #[doc = "Digital calibration sign"]
         #[must_use]
         #[inline(always)]
-        pub const fn dcs(&self) -> bool {
+        pub const fn dcs(&self) -> super::vals::Dcs {
             let val = (self.0 >> 7usize) & 0x01;
-            val != 0
+            super::vals::Dcs::from_bits(val as u8)
         }
         #[doc = "Digital calibration sign"]
         #[inline(always)]
-        pub const fn set_dcs(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_dcs(&mut self, val: super::vals::Dcs) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
         }
     }
     impl Default for Calibr {
@@ -396,7 +396,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Calibr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Calibr {{ dc: {=u8:?}, dcs: {=bool:?} }}", self.dc(), self.dcs())
+            defmt::write!(f, "Calibr {{ dc: {=u8:?}, dcs: {:?} }}", self.dc(), self.dcs())
         }
     }
     #[doc = "Control register"]
@@ -443,14 +443,14 @@ pub mod regs {
         #[doc = "Hour format"]
         #[must_use]
         #[inline(always)]
-        pub const fn fmt(&self) -> bool {
+        pub const fn fmt(&self) -> super::vals::Fmt {
             let val = (self.0 >> 6usize) & 0x01;
-            val != 0
+            super::vals::Fmt::from_bits(val as u8)
         }
         #[doc = "Hour format"]
         #[inline(always)]
-        pub const fn set_fmt(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_fmt(&mut self, val: super::vals::Fmt) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
         #[doc = "Coarse digital calibration enable"]
         #[must_use]
@@ -654,7 +654,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ wucksel: {:?}, tsedge: {:?}, refckon: {=bool:?}, fmt: {=bool:?}, dce: {=bool:?}, alre[0]: {=bool:?}, alre[1]: {=bool:?}, wute: {=bool:?}, tse: {=bool:?}, alrie[0]: {=bool:?}, alrie[1]: {=bool:?}, wutie: {=bool:?}, tsie: {=bool:?}, add1h: {=bool:?}, sub1h: {=bool:?}, bkp: {=bool:?}, pol: {:?}, osel: {:?}, coe: {=bool:?} }}",
+                "Cr {{ wucksel: {:?}, tsedge: {:?}, refckon: {=bool:?}, fmt: {:?}, dce: {=bool:?}, alre[0]: {=bool:?}, alre[1]: {=bool:?}, wute: {=bool:?}, tse: {=bool:?}, alrie[0]: {=bool:?}, alrie[1]: {=bool:?}, wutie: {=bool:?}, tsie: {=bool:?}, add1h: {=bool:?}, sub1h: {=bool:?}, bkp: {=bool:?}, pol: {:?}, osel: {:?}, coe: {=bool:?} }}",
                 self.wucksel(),
                 self.tsedge(),
                 self.refckon(),
@@ -808,7 +808,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Isr(pub u32);
     impl Isr {
-        #[doc = "Alarm write enabled"]
+        #[doc = "Alarm x write flag"]
         #[must_use]
         #[inline(always)]
         pub const fn alrwf(&self, n: usize) -> bool {
@@ -817,21 +817,21 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Alarm write enabled"]
+        #[doc = "Alarm x write flag"]
         #[inline(always)]
         pub const fn set_alrwf(&mut self, n: usize, val: bool) {
             assert!(n < 2usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Wakeup timer write enabled"]
+        #[doc = "Wakeup timer write flag"]
         #[must_use]
         #[inline(always)]
         pub const fn wutwf(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup timer write enabled"]
+        #[doc = "Wakeup timer write flag"]
         #[inline(always)]
         pub const fn set_wutwf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -872,14 +872,14 @@ pub mod regs {
         pub const fn set_initf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Enter Initialization mode"]
+        #[doc = "Initialization mode"]
         #[must_use]
         #[inline(always)]
         pub const fn init(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Enter Initialization mode"]
+        #[doc = "Initialization mode"]
         #[inline(always)]
         pub const fn set_init(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
@@ -1109,38 +1109,38 @@ pub mod regs {
         #[doc = "Tamper 1 mapping"]
         #[must_use]
         #[inline(always)]
-        pub const fn tamp1insel(&self) -> bool {
+        pub const fn tamp1insel(&self) -> super::vals::Insel {
             let val = (self.0 >> 16usize) & 0x01;
-            val != 0
+            super::vals::Insel::from_bits(val as u8)
         }
         #[doc = "Tamper 1 mapping"]
         #[inline(always)]
-        pub const fn set_tamp1insel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
+        pub const fn set_tamp1insel(&mut self, val: super::vals::Insel) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
         }
         #[doc = "Timestamp mapping"]
         #[must_use]
         #[inline(always)]
-        pub const fn tsinsel(&self) -> bool {
+        pub const fn tsinsel(&self) -> super::vals::Insel {
             let val = (self.0 >> 17usize) & 0x01;
-            val != 0
+            super::vals::Insel::from_bits(val as u8)
         }
         #[doc = "Timestamp mapping"]
         #[inline(always)]
-        pub const fn set_tsinsel(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        pub const fn set_tsinsel(&mut self, val: super::vals::Insel) {
+            self.0 = (self.0 & !(0x01 << 17usize)) | (((val.to_bits() as u32) & 0x01) << 17usize);
         }
-        #[doc = "AFO_ALARM output type"]
+        #[doc = "RTC_ALARM output type"]
         #[must_use]
         #[inline(always)]
-        pub const fn alarmouttype(&self) -> bool {
+        pub const fn alarmouttype(&self) -> super::vals::AlarmType {
             let val = (self.0 >> 18usize) & 0x01;
-            val != 0
+            super::vals::AlarmType::from_bits(val as u8)
         }
-        #[doc = "AFO_ALARM output type"]
+        #[doc = "RTC_ALARM output type"]
         #[inline(always)]
-        pub const fn set_alarmouttype(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        pub const fn set_alarmouttype(&mut self, val: super::vals::AlarmType) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
         }
     }
     impl Default for Tafcr {
@@ -1167,7 +1167,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Tafcr {{ tampe[0]: {=bool:?}, tamptrg[0]: {:?}, tampie: {=bool:?}, tamp1insel: {=bool:?}, tsinsel: {=bool:?}, alarmouttype: {=bool:?} }}",
+                "Tafcr {{ tampe[0]: {=bool:?}, tamptrg[0]: {:?}, tampie: {=bool:?}, tamp1insel: {:?}, tsinsel: {:?}, alarmouttype: {:?} }}",
                 self.tampe(0usize),
                 self.tamptrg(0usize),
                 self.tampie(),
@@ -1535,14 +1535,14 @@ pub mod regs {
         #[doc = "Write protection key"]
         #[must_use]
         #[inline(always)]
-        pub const fn key(&self) -> u8 {
+        pub const fn key(&self) -> super::vals::Key {
             let val = (self.0 >> 0usize) & 0xff;
-            val as u8
+            super::vals::Key::from_bits(val as u8)
         }
         #[doc = "Write protection key"]
         #[inline(always)]
-        pub const fn set_key(&mut self, val: u8) {
-            self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        pub const fn set_key(&mut self, val: super::vals::Key) {
+            self.0 = (self.0 & !(0xff << 0usize)) | (((val.to_bits() as u32) & 0xff) << 0usize);
         }
     }
     impl Default for Wpr {
@@ -1560,7 +1560,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Wpr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Wpr {{ key: {=u8:?} }}", self.key())
+            defmt::write!(f, "Wpr {{ key: {:?} }}", self.key())
         }
     }
     #[doc = "Wakeup timer register"]
@@ -1605,10 +1605,42 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum AlarmType {
+        #[doc = "RTC_ALARM is an open-drain output"]
+        OpenDrain = 0x0,
+        #[doc = "RTC_ALARM is a push-pull output"]
+        PushPull = 0x01,
+    }
+    impl AlarmType {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> AlarmType {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for AlarmType {
+        #[inline(always)]
+        fn from(val: u8) -> AlarmType {
+            AlarmType::from_bits(val)
+        }
+    }
+    impl From<AlarmType> for u8 {
+        #[inline(always)]
+        fn from(val: AlarmType) -> u8 {
+            AlarmType::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum AlrmrMsk {
-        #[doc = "Alarm set if the date/day match"]
+        #[doc = "Alarm is set only if this field matches"]
         ToMatch = 0x0,
-        #[doc = "Date/day don’t care in Alarm comparison"]
+        #[doc = "This field is don't care in the alarm comparison"]
         NotMatch = 0x01,
     }
     impl AlrmrMsk {
@@ -1631,38 +1663,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: AlrmrMsk) -> u8 {
             AlrmrMsk::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum AlrmrPm {
-        #[doc = "AM or 24-hour format"]
-        Am = 0x0,
-        #[doc = "PM"]
-        Pm = 0x01,
-    }
-    impl AlrmrPm {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> AlrmrPm {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for AlrmrPm {
-        #[inline(always)]
-        fn from(val: u8) -> AlrmrPm {
-            AlrmrPm::from_bits(val)
-        }
-    }
-    impl From<AlrmrPm> for u8 {
-        #[inline(always)]
-        fn from(val: AlrmrPm) -> u8 {
-            AlrmrPm::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1730,6 +1730,155 @@ is don’t care"]
         #[inline(always)]
         fn from(val: Ampm) -> u8 {
             Ampm::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Dcs {
+        #[doc = "Positive calibration: calendar update frequency is increased"]
+        Positive = 0x0,
+        #[doc = "Negative calibration: calendar update frequency is decreased"]
+        Negative = 0x01,
+    }
+    impl Dcs {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Dcs {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Dcs {
+        #[inline(always)]
+        fn from(val: u8) -> Dcs {
+            Dcs::from_bits(val)
+        }
+    }
+    impl From<Dcs> for u8 {
+        #[inline(always)]
+        fn from(val: Dcs) -> u8 {
+            Dcs::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Fmt {
+        #[doc = "24 hour/day format"]
+        TwentyFourHour = 0x0,
+        #[doc = "AM/PM hour format"]
+        AmPm = 0x01,
+    }
+    impl Fmt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Fmt {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Fmt {
+        #[inline(always)]
+        fn from(val: u8) -> Fmt {
+            Fmt::from_bits(val)
+        }
+    }
+    impl From<Fmt> for u8 {
+        #[inline(always)]
+        fn from(val: Fmt) -> u8 {
+            Fmt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Insel {
+        #[doc = "RTC_AF1 is used"]
+        Af1 = 0x0,
+        #[doc = "RTC_AF2 is used"]
+        Af2 = 0x01,
+    }
+    impl Insel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Insel {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Insel {
+        #[inline(always)]
+        fn from(val: u8) -> Insel {
+            Insel::from_bits(val)
+        }
+    }
+    impl From<Insel> for u8 {
+        #[inline(always)]
+        fn from(val: Insel) -> u8 {
+            Insel::to_bits(val)
+        }
+    }
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    pub struct Key(u8);
+    impl Key {
+        #[doc = "Activate write protection (any value that is not the keys)"]
+        pub const Activate: Self = Self(0x0);
+        #[doc = "Key 2"]
+        pub const Deactivate2: Self = Self(0x53);
+        #[doc = "Key 1"]
+        pub const Deactivate1: Self = Self(0xca);
+    }
+    impl Key {
+        pub const fn from_bits(val: u8) -> Key {
+            Self(val & 0xff)
+        }
+        pub const fn to_bits(self) -> u8 {
+            self.0
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Key {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            match self.0 {
+                0x0 => f.write_str("Activate"),
+                0x53 => f.write_str("Deactivate2"),
+                0xca => f.write_str("Deactivate1"),
+                other => core::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Key {
+        fn format(&self, f: defmt::Formatter) {
+            match self.0 {
+                0x0 => defmt::write!(f, "Activate"),
+                0x53 => defmt::write!(f, "Deactivate2"),
+                0xca => defmt::write!(f, "Deactivate1"),
+                other => defmt::write!(f, "0x{:02X}", other),
+            }
+        }
+    }
+    impl From<u8> for Key {
+        #[inline(always)]
+        fn from(val: u8) -> Key {
+            Key::from_bits(val)
+        }
+    }
+    impl From<Key> for u8 {
+        #[inline(always)]
+        fn from(val: Key) -> u8 {
+            Key::to_bits(val)
         }
     }
     #[repr(u8)]
@@ -1805,9 +1954,9 @@ is don’t care"]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Tamptrg {
-        #[doc = "If TAMPFLT = 00: RTC_TAMPx input rising edge triggers a tamper detection event. If TAMPFLT =\u{338} 00: RTC_TAMPx input staying low triggers a tamper detection event."]
+        #[doc = "RTC_TAMPx input rising edge triggers a tamper detection event"]
         RisingEdge = 0x0,
-        #[doc = "If TAMPFLT = 00: RTC_TAMPx input staying high triggers a tamper detection event. If TAMPFLT =\u{338} 00: RTC_TAMPx input falling edge triggers a tamper detection event"]
+        #[doc = "RTC_TAMPx input falling edge triggers a tamper detection event"]
         FallingEdge = 0x01,
     }
     impl Tamptrg {
@@ -1879,10 +2028,12 @@ is don’t care"]
         Div2 = 0x03,
         #[doc = "ck_spre (usually 1 Hz) clock is selected"]
         ClockSpare = 0x04,
-        _RESERVED_5 = 0x05,
+        #[doc = "ck_spre (usually 1 Hz) clock is selected (same as ClockSpare)"]
+        ClockSpareAlt = 0x05,
         #[doc = "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value"]
         ClockSpareWithOffset = 0x06,
-        _RESERVED_7 = 0x07,
+        #[doc = "ck_spre (usually 1 Hz) clock is selected and 2^16 is added to the WUT counter value (same as ClockSpareWithOffset)"]
+        ClockSpareWithOffsetAlt = 0x07,
     }
     impl Wucksel {
         #[inline(always)]

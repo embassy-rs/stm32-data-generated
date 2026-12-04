@@ -34,12 +34,14 @@ impl Rng {
     pub const fn dr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "RNG noise source control register."]
+    #[doc = "noise source control register"]
     #[inline(always)]
     pub const fn nscr(self) -> crate::common::Reg<regs::Nscr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "health test control register"]
+    #[doc = "health test control register x. HTCR\\[0\\]
+configures oscillator set 0 (the recommended value applies only to it), HTCR\\[1..3\\]
+configure oscillator sets 1..3"]
     #[inline(always)]
     pub const fn htcr(self, n: usize) -> crate::common::Reg<regs::Htcr, crate::common::RW> {
         assert!(n < 4usize);
@@ -112,14 +114,14 @@ pub mod regs {
         pub const fn set_rng_config3(&mut self, val: super::vals::RngConfig3) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
         }
-        #[doc = "Non NIST compliant"]
+        #[doc = "NIST custom"]
         #[must_use]
         #[inline(always)]
         pub const fn nistc(&self) -> super::vals::Nistc {
             let val = (self.0 >> 12usize) & 0x01;
             super::vals::Nistc::from_bits(val as u8)
         }
-        #[doc = "Non NIST compliant"]
+        #[doc = "NIST custom"]
         #[inline(always)]
         pub const fn set_nistc(&mut self, val: super::vals::Nistc) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
@@ -265,24 +267,24 @@ pub mod regs {
             defmt::write!(f, "Htcr {{ htcfg: {:?} }}", self.htcfg())
         }
     }
-    #[doc = "RNG noise source control register."]
+    #[doc = "noise source control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Nscr(pub u32);
     impl Nscr {
-        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bit field enables one of the three inputs from the oscillator instance number X."]
+        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x"]
         #[must_use]
         #[inline(always)]
         pub const fn en_osc(&self, n: usize) -> u8 {
-            assert!(n < 6usize);
+            assert!(n < 3usize);
             let offs = 0usize + n * 3usize;
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bit field enables one of the three inputs from the oscillator instance number X."]
+        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x"]
         #[inline(always)]
         pub const fn set_en_osc(&mut self, n: usize, val: u8) {
-            assert!(n < 6usize);
+            assert!(n < 3usize);
             let offs = 0usize + n * 3usize;
             self.0 = (self.0 & !(0x07 << offs)) | (((val as u32) & 0x07) << offs);
         }
@@ -300,9 +302,6 @@ pub mod regs {
                 .field("en_osc[0]", &self.en_osc(0usize))
                 .field("en_osc[1]", &self.en_osc(1usize))
                 .field("en_osc[2]", &self.en_osc(2usize))
-                .field("en_osc[3]", &self.en_osc(3usize))
-                .field("en_osc[4]", &self.en_osc(4usize))
-                .field("en_osc[5]", &self.en_osc(5usize))
                 .finish()
         }
     }
@@ -311,13 +310,10 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Nscr {{ en_osc[0]: {=u8:?}, en_osc[1]: {=u8:?}, en_osc[2]: {=u8:?}, en_osc[3]: {=u8:?}, en_osc[4]: {=u8:?}, en_osc[5]: {=u8:?} }}",
+                "Nscr {{ en_osc[0]: {=u8:?}, en_osc[1]: {=u8:?}, en_osc[2]: {=u8:?} }}",
                 self.en_osc(0usize),
                 self.en_osc(1usize),
-                self.en_osc(2usize),
-                self.en_osc(3usize),
-                self.en_osc(4usize),
-                self.en_osc(5usize)
+                self.en_osc(2usize)
             )
         }
     }
@@ -499,12 +495,9 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Htcfg(u32);
     impl Htcfg {
-        #[doc = "Recommended value for RNG certification (0x0000_6688)"]
-        pub const ConfigA: Self = Self(0x6688);
-        #[doc = "Recommended value for config B and C (not NIST certifiable) (0x0000_AAC7)"]
-        pub const ConfigBC: Self = Self(0xaacf);
-        #[doc = "Magic number to be written before any write (0x1759_0ABC)"]
-        pub const Magic: Self = Self(0x1759_0abc);
+        #[doc = "Recommended value for HTCR\\[0\\]
+in configuration B (0x0000_AAC7). Configuration C keeps the reset value"]
+        pub const Recommended: Self = Self(0xaac7);
     }
     impl Htcfg {
         pub const fn from_bits(val: u32) -> Htcfg {
@@ -518,9 +511,7 @@ pub mod vals {
     impl core::fmt::Debug for Htcfg {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0x6688 => f.write_str("ConfigA"),
-                0xaacf => f.write_str("ConfigBC"),
-                0x1759_0abc => f.write_str("Magic"),
+                0xaac7 => f.write_str("Recommended"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -529,9 +520,7 @@ pub mod vals {
     impl defmt::Format for Htcfg {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0x6688 => defmt::write!(f, "ConfigA"),
-                0xaacf => defmt::write!(f, "ConfigBC"),
-                0x1759_0abc => defmt::write!(f, "Magic"),
+                0xaac7 => defmt::write!(f, "Recommended"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -584,11 +573,9 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct RngConfig1(u8);
     impl RngConfig1 {
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
+        #[doc = "Recommended value for configuration B (NISTC = 1, not NIST certifiable)"]
         pub const ConfigB: Self = Self(0x01);
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        pub const ConfigA: Self = Self(0x0f);
-        #[doc = "Recommended value for config C (not NIST certifiable) (0x0000_82)"]
+        #[doc = "Recommended value for configuration C (NISTC = 0, not NIST certifiable)"]
         pub const ConfigC: Self = Self(0x82);
     }
     impl RngConfig1 {
@@ -604,7 +591,6 @@ pub mod vals {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0x01 => f.write_str("ConfigB"),
-                0x0f => f.write_str("ConfigA"),
                 0x82 => f.write_str("ConfigC"),
                 other => core::write!(f, "0x{:02X}", other),
             }
@@ -615,7 +601,6 @@ pub mod vals {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0x01 => defmt::write!(f, "ConfigB"),
-                0x0f => defmt::write!(f, "ConfigA"),
                 0x82 => defmt::write!(f, "ConfigC"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
@@ -638,8 +623,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig2 {
-        #[doc = "Recommended value for config A and B"]
-        ConfigAB = 0x0,
+        #[doc = "Recommended value for configurations B and C"]
+        ConfigBC = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
@@ -675,9 +660,9 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig3 {
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
-        ConfigB = 0x0,
-        _RESERVED_1 = 0x01,
+        _RESERVED_0 = 0x0,
+        #[doc = "Recommended value for configuration B (not NIST certifiable), per RM0515 Table 186"]
+        ConfigB = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
         _RESERVED_4 = 0x04,
@@ -691,8 +676,8 @@ pub mod vals {
         _RESERVED_c = 0x0c,
         _RESERVED_d = 0x0d,
         _RESERVED_e = 0x0e,
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        ConfigA = 0x0f,
+        #[doc = "Recommended value for configuration C (not NIST certifiable). Ignored by the RNG since configuration C uses NISTC = 0"]
+        ConfigC = 0x0f,
     }
     impl RngConfig3 {
         #[inline(always)]

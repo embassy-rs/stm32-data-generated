@@ -19,7 +19,7 @@ impl AdcCommon {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Common status register"]
+    #[doc = "Common status register. Only the ADC1 bits exist on STM32F410/F412/F413/F423; not present on STM32F401/F411."]
     #[inline(always)]
     pub const fn csr(self) -> crate::common::Reg<regs::Csr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
@@ -29,14 +29,14 @@ impl AdcCommon {
     pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
-    #[doc = "Common regular data register for dual and triple modes"]
+    #[doc = "Common regular data register for dual and triple modes. Not present on single-ADC devices (STM32F401/F410/F411/F412/F413/F423)."]
     #[inline(always)]
     pub const fn cdr(self) -> crate::common::Reg<regs::Cdr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
 }
 pub mod regs {
-    #[doc = "Common control register"]
+    #[doc = "Common control register. On single-ADC devices (STM32F401/F410/F411/F412/F413/F423) only ADCPRE, VBATEN and TSVREFE exist."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -101,14 +101,14 @@ pub mod regs {
         pub const fn set_adcpre(&mut self, val: super::vals::Adcpre) {
             self.0 = (self.0 & !(0x03 << 16usize)) | (((val.to_bits() as u32) & 0x03) << 16usize);
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (VBATE in the RM)"]
         #[must_use]
         #[inline(always)]
         pub const fn vbaten(&self) -> bool {
             let val = (self.0 >> 22usize) & 0x01;
             val != 0
         }
-        #[doc = "VBAT enable"]
+        #[doc = "VBAT enable (VBATE in the RM)"]
         #[inline(always)]
         pub const fn set_vbaten(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 22usize)) | (((val as u32) & 0x01) << 22usize);

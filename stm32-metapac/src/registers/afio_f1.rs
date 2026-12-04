@@ -30,7 +30,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("External interrupt configuration register 1 (AFIO_EXTICR1)"),
+                description: Some(
+                    "External interrupt configuration registers (AFIO_EXTICR1..4). EXTICR[n] configures EXTI lines 4n..4n+3.",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -88,11 +90,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("External interrupt configuration register 3 (AFIO_EXTICR3)"),
+            description: Some("External interrupt configuration register (AFIO_EXTICRx)"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI12 configuration"),
+                description: Some("EXTI x configuration (port index, 0 = PA)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -195,7 +197,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim5ch4_iremap",
-                    description: Some("Set and cleared by software"),
+                    description: Some("TIM5 channel4 internal remap (LSI to TIM5_CH4 for calibration)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,

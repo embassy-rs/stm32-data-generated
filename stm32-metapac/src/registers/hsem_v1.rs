@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "r",
-                description: Some("HSEM register HSEM_R%s HSEM_R31."),
+                description: Some("HSEM semaphore register."),
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 4 })),
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -78,14 +78,14 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x140,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Cr"),
                 }),
             },
             BlockItem {
                 name: "keyr",
-                description: Some("HSEM Interrupt clear register."),
+                description: Some("HSEM clear semaphore key register."),
                 array: None,
                 byte_offset: 0x144,
                 inner: BlockItemInner::Register(Register {
@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "coreid",
-                    description: Some("COREID of semaphores to be cleared."),
+                    description: Some("Core ID of semaphores to be cleared."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -128,7 +128,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "isc",
-                description: Some("Interrupt semaphore x clear bit."),
+                description: Some("Interrupt semaphore n clear bit."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -142,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "ise",
-                description: Some("Interrupt semaphore x enable bit."),
+                description: Some("Interrupt semaphore n enable bit."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -156,7 +156,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "isf",
-                description: Some("Interrupt semaphore x status bit before enable (mask)."),
+                description: Some("Interrupt semaphore n status bit before enable (mask)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Keyr",
             extends: None,
-            description: Some("HSEM Interrupt clear register."),
+            description: Some("HSEM clear semaphore key register."),
             bit_size: 32,
             fields: &[Field {
                 name: "key",
@@ -184,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "misf",
-                description: Some("masked interrupt semaphore x status bit after enable (mask)."),
+                description: Some("Masked interrupt semaphore n status bit after enable (mask)."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -194,7 +194,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "R",
             extends: None,
-            description: Some("HSEM register HSEM_R%s HSEM_R31."),
+            description: Some("HSEM semaphore register."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -207,7 +207,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "coreid",
-                    description: Some("Semaphore COREID."),
+                    description: Some("Semaphore core ID."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,
@@ -239,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "coreid",
-                    description: Some("Semaphore COREID."),
+                    description: Some("Semaphore core ID."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 4,
                     array: None,

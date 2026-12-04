@@ -24,6 +24,11 @@ impl Pwr {
     pub const fn cr1(self) -> crate::common::Reg<regs::Cr1, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0usize) as _) }
     }
+    #[doc = "PWR control register 2"]
+    #[inline(always)]
+    pub const fn cr2(self) -> crate::common::Reg<regs::Cr2, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
+    }
     #[doc = "PWR control register 3"]
     #[inline(always)]
     pub const fn cr3(self) -> crate::common::Reg<regs::Cr3, crate::common::RW> {
@@ -36,17 +41,17 @@ impl Pwr {
     }
     #[doc = "PWR status register 1"]
     #[inline(always)]
-    pub const fn sr1(self) -> crate::common::Reg<regs::Sr1, crate::common::RW> {
+    pub const fn sr1(self) -> crate::common::Reg<regs::Sr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
     #[doc = "PWR status register 2"]
     #[inline(always)]
-    pub const fn sr2(self) -> crate::common::Reg<regs::Sr2, crate::common::RW> {
+    pub const fn sr2(self) -> crate::common::Reg<regs::Sr2, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "PWR status clear register"]
     #[inline(always)]
-    pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::RW> {
+    pub const fn scr(self) -> crate::common::Reg<regs::Scr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x18usize) as _) }
     }
     #[doc = "PWR Port pull-up control register"]
@@ -61,8 +66,50 @@ impl Pwr {
         assert!(n < 6usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize + n * 8usize) as _) }
     }
+    #[doc = "PWR backup register"]
+    #[inline(always)]
+    pub const fn bkpr(self, n: usize) -> crate::common::Reg<regs::Bkpr, crate::common::RW> {
+        assert!(n < 4usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize + n * 4usize) as _) }
+    }
 }
 pub mod regs {
+    #[doc = "PWR backup register"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Bkpr(pub u32);
+    impl Bkpr {
+        #[doc = "Backup bitfield. Retains information when the device is in Standby."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn bkp(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Backup bitfield. Retains information when the device is in Standby."]
+        #[inline(always)]
+        pub const fn set_bkp(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        }
+    }
+    impl Default for Bkpr {
+        #[inline(always)]
+        fn default() -> Bkpr {
+            Bkpr(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Bkpr {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Bkpr").field("bkp", &self.bkp()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Bkpr {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Bkpr {{ bkp: {=u16:?} }}", self.bkp())
+        }
+    }
     #[doc = "PWR control register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -133,12 +180,48 @@ pub mod regs {
             )
         }
     }
+    #[doc = "PWR control register 2 (STM32C071 only)"]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Cr2(pub u32);
+    impl Cr2 {
+        #[doc = "VDDIO2 supply voltage monitoring (STM32C071 only)"]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvm_vddio2(&self) -> super::vals::PvmVddio2 {
+            let val = (self.0 >> 8usize) & 0x03;
+            super::vals::PvmVddio2::from_bits(val as u8)
+        }
+        #[doc = "VDDIO2 supply voltage monitoring (STM32C071 only)"]
+        #[inline(always)]
+        pub const fn set_pvm_vddio2(&mut self, val: super::vals::PvmVddio2) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
+        }
+    }
+    impl Default for Cr2 {
+        #[inline(always)]
+        fn default() -> Cr2 {
+            Cr2(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Cr2 {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Cr2").field("pvm_vddio2", &self.pvm_vddio2()).finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Cr2 {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(f, "Cr2 {{ pvm_vddio2: {:?} }}", self.pvm_vddio2())
+        }
+    }
     #[doc = "PWR control register 3"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr3(pub u32);
     impl Cr3 {
-        #[doc = "Enable Wakeup pin"]
+        #[doc = "Enable WKUPx wakeup pin (WKUP5 only on STM32C071)"]
         #[must_use]
         #[inline(always)]
         pub const fn ewup(&self, n: usize) -> bool {
@@ -147,7 +230,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable Wakeup pin"]
+        #[doc = "Enable WKUPx wakeup pin (WKUP5 only on STM32C071)"]
         #[inline(always)]
         pub const fn set_ewup(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -222,7 +305,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr4(pub u32);
     impl Cr4 {
-        #[doc = "Wakeup pin WKUP1 polarity"]
+        #[doc = "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge). WKUP5 only on STM32C071."]
         #[must_use]
         #[inline(always)]
         pub const fn wp(&self, n: usize) -> bool {
@@ -231,7 +314,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Wakeup pin WKUP1 polarity"]
+        #[doc = "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge). WKUP5 only on STM32C071."]
         #[inline(always)]
         pub const fn set_wp(&mut self, n: usize, val: bool) {
             assert!(n < 6usize);
@@ -440,14 +523,14 @@ pub mod regs {
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
-        #[doc = "Standby/Shutdown flag This bit is set by hardware when the device enters Standby or Shutdown mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset."]
+        #[doc = "Standby flag This bit is set by hardware when the device enters Standby mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset."]
         #[must_use]
         #[inline(always)]
         pub const fn sbf(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Standby/Shutdown flag This bit is set by hardware when the device enters Standby or Shutdown mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset."]
+        #[doc = "Standby flag This bit is set by hardware when the device enters Standby mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset."]
         #[inline(always)]
         pub const fn set_sbf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
@@ -508,17 +591,29 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr2(pub u32);
     impl Sr2 {
-        #[doc = "Flash ready flag This bit is set by hardware to indicate when the Flash memory is ready to be accessed after wakeup from power-down. To place the Flash memory in power-down, set either FPD_SLP or FPD_STP bit. Note: If the system boots from SRAM, the user application must wait till FLASH_RDY bit is set, prior to jumping to Flash memory."]
+        #[doc = "Flash ready flag This bit is set by hardware to indicate when the Flash memory is ready to be accessed after wakeup from power-down. To place the Flash memory in power-down, set either FPD_SLP or FPD_STOP bit. Note: If the system boots from SRAM, the user application must wait till FLASH_RDY bit is set, prior to jumping to Flash memory."]
         #[must_use]
         #[inline(always)]
         pub const fn flash_rdy(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Flash ready flag This bit is set by hardware to indicate when the Flash memory is ready to be accessed after wakeup from power-down. To place the Flash memory in power-down, set either FPD_SLP or FPD_STP bit. Note: If the system boots from SRAM, the user application must wait till FLASH_RDY bit is set, prior to jumping to Flash memory."]
+        #[doc = "Flash ready flag This bit is set by hardware to indicate when the Flash memory is ready to be accessed after wakeup from power-down. To place the Flash memory in power-down, set either FPD_SLP or FPD_STOP bit. Note: If the system boots from SRAM, the user application must wait till FLASH_RDY bit is set, prior to jumping to Flash memory."]
         #[inline(always)]
         pub const fn set_flash_rdy(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        }
+        #[doc = "VDDIO2 supply voltage monitoring output flag (0: ready, 1: not ready). STM32C071 only."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn pvm_vddio2_out(&self) -> bool {
+            let val = (self.0 >> 13usize) & 0x01;
+            val != 0
+        }
+        #[doc = "VDDIO2 supply voltage monitoring output flag (0: ready, 1: not ready). STM32C071 only."]
+        #[inline(always)]
+        pub const fn set_pvm_vddio2_out(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 13usize)) | (((val as u32) & 0x01) << 13usize);
         }
     }
     impl Default for Sr2 {
@@ -530,13 +625,21 @@ pub mod regs {
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Sr2 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Sr2").field("flash_rdy", &self.flash_rdy()).finish()
+            f.debug_struct("Sr2")
+                .field("flash_rdy", &self.flash_rdy())
+                .field("pvm_vddio2_out", &self.pvm_vddio2_out())
+                .finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Sr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Sr2 {{ flash_rdy: {=bool:?} }}", self.flash_rdy())
+            defmt::write!(
+                f,
+                "Sr2 {{ flash_rdy: {=bool:?}, pvm_vddio2_out: {=bool:?} }}",
+                self.flash_rdy(),
+                self.pvm_vddio2_out()
+            )
         }
     }
 }
@@ -552,7 +655,7 @@ pub mod vals {
         _RESERVED_2 = 0x02,
         #[doc = "Selects Standby mode when entering DeepSleep."]
         Standby = 0x03,
-        #[doc = "Selects Shutdown mode when entering DeepSleep."]
+        #[doc = "Selects Shutdown mode when entering DeepSleep (any value 0b1xx selects Shutdown)."]
         Shutdown = 0x04,
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
@@ -578,6 +681,41 @@ pub mod vals {
         #[inline(always)]
         fn from(val: Lpms) -> u8 {
             Lpms::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum PvmVddio2 {
+        #[doc = "Monitoring disabled, IOs in isolation mode."]
+        Disable = 0x0,
+        #[doc = "Monitoring enabled, IOs enabled or in isolation mode according to VDDIO2 level."]
+        Enable = 0x01,
+        #[doc = "Monitoring bypassed, IOs enabled."]
+        Bypass = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl PvmVddio2 {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> PvmVddio2 {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for PvmVddio2 {
+        #[inline(always)]
+        fn from(val: u8) -> PvmVddio2 {
+            PvmVddio2::from_bits(val)
+        }
+    }
+    impl From<PvmVddio2> for u8 {
+        #[inline(always)]
+        fn from(val: PvmVddio2) -> u8 {
+            PvmVddio2::to_bits(val)
         }
     }
 }

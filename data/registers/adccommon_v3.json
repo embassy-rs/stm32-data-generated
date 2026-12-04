@@ -4,7 +4,7 @@
     "items": [
       {
         "name": "CSR",
-        "description": "Common status register",
+        "description": "Common status register. Only the master bits exist on STM32WB, not present on STM32H503.",
         "byte_offset": 0,
         "access": "Read",
         "fieldset": "CSR"
@@ -17,7 +17,7 @@
       },
       {
         "name": "CDR",
-        "description": "Common regular data register for dual mode",
+        "description": "Common regular data register for dual mode. Not present on single-ADC devices (STM32F301/F302x6-8/F318, WB, H503).",
         "byte_offset": 12,
         "access": "Read",
         "fieldset": "CDR"
@@ -25,7 +25,7 @@
     ]
   },
   "fieldset/CCR": {
-    "description": "Common control register",
+    "description": "Common control register. On single-ADC devices (STM32F301/F302x6-8/F318, WB, H503) and STM32H5 ADC3_COMMON the dual-mode fields (DUAL, DELAY, DMACFG, MDMA) are reserved.",
     "fields": [
       {
         "name": "DUAL",
@@ -63,7 +63,7 @@
       },
       {
         "name": "PRESC",
-        "description": "ADC prescaler (asynchronous clock only)",
+        "description": "ADC prescaler (asynchronous clock only). Not on STM32F3, whose ADC prescaler is in RCC.",
         "bit_offset": 18,
         "bit_size": 4,
         "enum": "PRESC"
@@ -76,13 +76,13 @@
       },
       {
         "name": "TSEN",
-        "description": "Temperature sensor enable",
+        "description": "Temperature sensor enable (CH17SEL on L4/L5/WB, VSENSESEL on G4 in the RM)",
         "bit_offset": 23,
         "bit_size": 1
       },
       {
         "name": "VBATEN",
-        "description": "VBAT enable",
+        "description": "VBAT enable (CH18SEL on L4/L5/WB, VBATSEL on G4 in the RM)",
         "bit_offset": 24,
         "bit_size": 1
       }
@@ -318,6 +318,11 @@
         "name": "Disabled",
         "description": "MDMA mode disabled",
         "value": 0
+      },
+      {
+        "name": "Dfsdm",
+        "description": "Dual interleaved mode, both master and slave results output to the master channel of the DFSDM interface (16-bit data width). STM32L4/L4+/L5 only.",
+        "value": 1
       },
       {
         "name": "Bits12And10",

@@ -83,7 +83,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pls"),
                 },
                 Field {
                     name: "dbp",
@@ -183,7 +183,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewup",
-                    description: Some("Enable WKUP pin 1"),
+                    description: Some("Enable WKUP pin x"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 3, stride: 1 })),
@@ -207,6 +207,53 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "StopMode",
                     description: Some("Enter Stop mode when the CPU enters deepsleep"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "External",
+                    description: Some("External input analog voltage (Compare internally to VREFINT)"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "V1_9",
+                    description: Some("1.9 V"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "V2_1",
+                    description: Some("2.1 V"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "V2_3",
+                    description: Some("2.3 V"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "V2_5",
+                    description: Some("2.5 V"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "V2_7",
+                    description: Some("2.7 V"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "V2_9",
+                    description: Some("2.9 V"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "V3_1",
+                    description: Some("3.1 V"),
+                    value: 6,
                 },
             ],
         },

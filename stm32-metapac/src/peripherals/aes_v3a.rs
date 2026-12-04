@@ -26,22 +26,22 @@ impl Aes {
     }
     #[doc = "Status register"]
     #[inline(always)]
-    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::RW> {
+    pub const fn sr(self) -> crate::common::Reg<regs::Sr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "Data input register"]
     #[inline(always)]
-    pub const fn dinr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn dinr(self) -> crate::common::Reg<u32, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
     #[doc = "Data output register"]
     #[inline(always)]
-    pub const fn doutr(self) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn doutr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
     #[doc = "Key register"]
     #[inline(always)]
-    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+    pub const fn keyr(self, n: usize) -> crate::common::Reg<u32, crate::common::W> {
         assert!(n < 8usize);
         unsafe {
             crate::common::Reg::from_ptr(self.ptr.wrapping_add(
@@ -61,19 +61,19 @@ impl Aes {
         assert!(n < 8usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x40usize + n * 4usize) as _) }
     }
-    #[doc = "interrupt enable register"]
+    #[doc = "Interrupt enable register"]
     #[inline(always)]
     pub const fn ier(self) -> crate::common::Reg<regs::Ier, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0300usize) as _) }
     }
-    #[doc = "interrupt status register"]
+    #[doc = "Interrupt status register"]
     #[inline(always)]
-    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::RW> {
+    pub const fn isr(self) -> crate::common::Reg<regs::Isr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0304usize) as _) }
     }
-    #[doc = "interrupt clear register"]
+    #[doc = "Interrupt clear register"]
     #[inline(always)]
-    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::RW> {
+    pub const fn icr(self) -> crate::common::Reg<regs::Icr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0308usize) as _) }
     }
 }
@@ -173,14 +173,14 @@ pub mod regs {
         #[doc = "Key size selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn keysize(&self) -> bool {
+        pub const fn keysize(&self) -> super::vals::Keysize {
             let val = (self.0 >> 18usize) & 0x01;
-            val != 0
+            super::vals::Keysize::from_bits(val as u8)
         }
         #[doc = "Key size selection"]
         #[inline(always)]
-        pub const fn set_keysize(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 18usize)) | (((val as u32) & 0x01) << 18usize);
+        pub const fn set_keysize(&mut self, val: super::vals::Keysize) {
+            self.0 = (self.0 & !(0x01 << 18usize)) | (((val.to_bits() as u32) & 0x01) << 18usize);
         }
         #[doc = "Number of padding bytes in last block of payload"]
         #[must_use]
@@ -197,14 +197,14 @@ pub mod regs {
         #[doc = "Key mode selection"]
         #[must_use]
         #[inline(always)]
-        pub const fn kmod(&self) -> u8 {
+        pub const fn kmod(&self) -> super::vals::Kmod {
             let val = (self.0 >> 24usize) & 0x03;
-            val as u8
+            super::vals::Kmod::from_bits(val as u8)
         }
         #[doc = "Key mode selection"]
         #[inline(always)]
-        pub const fn set_kmod(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 24usize)) | (((val as u32) & 0x03) << 24usize);
+        pub const fn set_kmod(&mut self, val: super::vals::Kmod) {
+            self.0 = (self.0 & !(0x03 << 24usize)) | (((val.to_bits() as u32) & 0x03) << 24usize);
         }
         #[doc = "AES peripheral software reset"]
         #[must_use]
@@ -248,7 +248,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ en: {=bool:?}, datatype: {:?}, mode: {:?}, chmod: {:?}, dmainen: {=bool:?}, dmaouten: {=bool:?}, gcmph: {:?}, keysize: {=bool:?}, npblb: {=u8:?}, kmod: {=u8:?}, iprst: {=bool:?} }}",
+                "Cr {{ en: {=bool:?}, datatype: {:?}, mode: {:?}, chmod: {:?}, dmainen: {=bool:?}, dmaouten: {=bool:?}, gcmph: {:?}, keysize: {:?}, npblb: {=u8:?}, kmod: {:?}, iprst: {=bool:?} }}",
                 self.en(),
                 self.datatype(),
                 self.mode(),
@@ -478,14 +478,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "Computation complete flag"]
+        #[doc = "Computation complete flag (mirror of ISR.CCF)"]
         #[must_use]
         #[inline(always)]
         pub const fn ccf(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Computation complete flag"]
+        #[doc = "Computation complete flag (mirror of ISR.CCF)"]
         #[inline(always)]
         pub const fn set_ccf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
@@ -690,13 +690,79 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Keysize {
+        #[doc = "128-bit"]
+        Bits128 = 0x0,
+        #[doc = "256-bit"]
+        Bits256 = 0x01,
+    }
+    impl Keysize {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Keysize {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Keysize {
+        #[inline(always)]
+        fn from(val: u8) -> Keysize {
+            Keysize::from_bits(val)
+        }
+    }
+    impl From<Keysize> for u8 {
+        #[inline(always)]
+        fn from(val: Keysize) -> u8 {
+            Keysize::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Kmod {
+        #[doc = "Normal key mode, key loaded in the key registers by software"]
+        Normal = 0x0,
+        _RESERVED_1 = 0x01,
+        #[doc = "Shared key mode, key shared by the SAES peripheral"]
+        SharedKey = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Kmod {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Kmod {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Kmod {
+        #[inline(always)]
+        fn from(val: u8) -> Kmod {
+            Kmod::from_bits(val)
+        }
+    }
+    impl From<Kmod> for u8 {
+        #[inline(always)]
+        fn from(val: Kmod) -> u8 {
+            Kmod::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Mode {
         #[doc = "Encryption"]
-        Mode1 = 0x0,
+        Encryption = 0x0,
         #[doc = "Key derivation (or key preparation for ECB/CBC decryption)"]
-        Mode2 = 0x01,
+        KeyDerivation = 0x01,
         #[doc = "Decryption"]
-        Mode3 = 0x02,
+        Decryption = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl Mode {

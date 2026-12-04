@@ -1029,7 +1029,7 @@
           "address": 1073771520,
           "registers": {
             "kind": "dac",
-            "version": "v2",
+            "version": "v2_f334",
             "block": "DAC"
           },
           "rcc": {
@@ -1037,11 +1037,11 @@
             "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
-              "field": "DACEN"
+              "field": "DAC1EN"
             },
             "reset": {
               "register": "APB1RSTR",
-              "field": "DACRST"
+              "field": "DAC1RST"
             }
           },
           "pins": [
@@ -1116,7 +1116,7 @@
           "address": 1073780736,
           "registers": {
             "kind": "dac",
-            "version": "v2",
+            "version": "v2_f334",
             "block": "DAC"
           },
           "rcc": {
@@ -1190,18 +1190,6 @@
             "kind": "dbgmcu",
             "version": "f3",
             "block": "DBGMCU"
-          },
-          "rcc": {
-            "bus_clock": "PCLK2",
-            "kernel_clock": "PCLK2",
-            "enable": {
-              "register": "APB2ENR",
-              "field": "DBGMCUEN"
-            },
-            "reset": {
-              "register": "APB2RSTR",
-              "field": "DBGMCURST"
-            }
           }
         },
         {
@@ -2609,10 +2597,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "TIM2SW"
-            },
+            "kernel_clock": "PCLK1_TIM",
             "enable": {
               "register": "APB1ENR",
               "field": "TIM2EN"
@@ -3021,7 +3006,7 @@
           "address": 1073889280,
           "registers": {
             "kind": "tsc",
-            "version": "v1",
+            "version": "v3",
             "block": "TSC"
           },
           "rcc": {
@@ -3309,10 +3294,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART2SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART2EN"
@@ -3406,10 +3388,7 @@
           },
           "rcc": {
             "bus_clock": "PCLK1",
-            "kernel_clock": {
-              "register": "CFGR3",
-              "field": "USART3SW"
-            },
+            "kernel_clock": "PCLK1",
             "enable": {
               "register": "APB1ENR",
               "field": "USART3EN"

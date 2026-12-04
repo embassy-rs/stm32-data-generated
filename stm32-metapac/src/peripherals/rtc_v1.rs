@@ -353,14 +353,14 @@ pub mod regs {
         #[doc = "RTC operation OFF"]
         #[must_use]
         #[inline(always)]
-        pub const fn rtoff(&self) -> super::vals::Rtoff {
+        pub const fn rtoff(&self) -> bool {
             let val = (self.0 >> 5usize) & 0x01;
-            super::vals::Rtoff::from_bits(val as u8)
+            val != 0
         }
         #[doc = "RTC operation OFF"]
         #[inline(always)]
-        pub const fn set_rtoff(&mut self, val: super::vals::Rtoff) {
-            self.0 = (self.0 & !(0x01 << 5usize)) | (((val.to_bits() as u32) & 0x01) << 5usize);
+        pub const fn set_rtoff(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
     }
     impl Default for Crl {
@@ -387,7 +387,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Crl {{ secf: {=bool:?}, alrf: {=bool:?}, owf: {=bool:?}, rsf: {=bool:?}, cnf: {=bool:?}, rtoff: {:?} }}",
+                "Crl {{ secf: {=bool:?}, alrf: {=bool:?}, owf: {=bool:?}, rsf: {=bool:?}, cnf: {=bool:?}, rtoff: {=bool:?} }}",
                 self.secf(),
                 self.alrf(),
                 self.owf(),
@@ -510,14 +510,14 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Prll(pub u32);
     impl Prll {
-        #[doc = "Prescaler divider register low"]
+        #[doc = "RTC prescaler reload value low"]
         #[must_use]
         #[inline(always)]
         pub const fn prll(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0xffff;
             val as u16
         }
-        #[doc = "Prescaler divider register low"]
+        #[doc = "RTC prescaler reload value low"]
         #[inline(always)]
         pub const fn set_prll(&mut self, val: u16) {
             self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
@@ -539,40 +539,6 @@ pub mod regs {
     impl defmt::Format for Prll {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Prll {{ prll: {=u16:?} }}", self.prll())
-        }
-    }
-}
-pub mod vals {
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Rtoff {
-        #[doc = "Last write operation on RTC registers is still ongoing"]
-        Ongoing = 0x0,
-        #[doc = "Last write operation on RTC registers terminated"]
-        Terminated = 0x01,
-    }
-    impl Rtoff {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Rtoff {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Rtoff {
-        #[inline(always)]
-        fn from(val: u8) -> Rtoff {
-            Rtoff::from_bits(val)
-        }
-    }
-    impl From<Rtoff> for u8 {
-        #[inline(always)]
-        fn from(val: Rtoff) -> u8 {
-            Rtoff::to_bits(val)
         }
     }
 }

@@ -4,11 +4,11 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Trng",
         extends: None,
-        description: None,
+        description: Some("True random number generator"),
         items: &[
             BlockItem {
                 name: "cr",
-                description: Some("CR register."),
+                description: Some("Core control register"),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -19,7 +19,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "sr",
-                description: Some("SR register."),
+                description: Some("Core status register"),
                 array: None,
                 byte_offset: 0x4,
                 inner: BlockItemInner::Register(Register {
@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "val",
-                description: Some("VAL register."),
+                description: Some("32-bit random value"),
                 array: None,
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "oscs_cr",
-                description: Some("OSCS_CR register."),
+                description: Some("Oscillator control register"),
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "postp_cr",
-                description: Some("POSTP_CR register."),
+                description: Some("Post processing control register"),
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "postp_sr",
-                description: Some("POSTP_SR register."),
+                description: Some("Post processing status register"),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -73,52 +73,19 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "defkey0",
-                description: Some("DEFKEY0 register."),
-                array: None,
+                name: "defkey",
+                description: Some("AES 128-bit default key (index 0 = bits 31:0, index 3 = bits 127:96)"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Defkey0"),
-                }),
-            },
-            BlockItem {
-                name: "defkey1",
-                description: Some("DEFKEY1 register."),
-                array: None,
-                byte_offset: 0x44,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Defkey1"),
-                }),
-            },
-            BlockItem {
-                name: "defkey2",
-                description: Some("DEFKEY2 register."),
-                array: None,
-                byte_offset: 0x48,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Defkey2"),
-                }),
-            },
-            BlockItem {
-                name: "defkey3",
-                description: Some("DEFKEY3 register."),
-                array: None,
-                byte_offset: 0x4c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("Defkey3"),
+                    fieldset: None,
                 }),
             },
             BlockItem {
                 name: "health_cr",
-                description: Some("HEALTH_CR register."),
+                description: Some("Health test control register"),
                 array: None,
                 byte_offset: 0x60,
                 inner: BlockItemInner::Register(Register {
@@ -128,74 +95,34 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "health_osc1_cr",
-                description: Some("HEALTH_OSC1_CR register."),
-                array: None,
+                name: "health_osc_cr",
+                description: Some(
+                    "Health tests control register for oscillator n (n = 1..3) of the triple-oscillator cells",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x68,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("HealthOsc1Cr"),
+                    fieldset: Some("HealthOscCr"),
                 }),
             },
             BlockItem {
-                name: "health_osc2_cr",
-                description: Some("HEALTH_OSC2_CR register."),
-                array: None,
-                byte_offset: 0x6c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("HealthOsc2Cr"),
-                }),
-            },
-            BlockItem {
-                name: "health_osc3_cr",
-                description: Some("HEALTH_OSC3_CR register."),
-                array: None,
-                byte_offset: 0x70,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
-                    bit_size: 32,
-                    fieldset: Some("HealthOsc3Cr"),
-                }),
-            },
-            BlockItem {
-                name: "health_osc1_sr",
-                description: Some("HEALTH_OSC1_SR register."),
-                array: None,
+                name: "health_osc_sr",
+                description: Some(
+                    "Health tests status register for oscillator n (n = 1..3) of the triple-oscillator cells",
+                ),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x74,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("HealthOsc1Sr"),
-                }),
-            },
-            BlockItem {
-                name: "health_osc2_sr",
-                description: Some("HEALTH_OSC2_SR register."),
-                array: None,
-                byte_offset: 0x78,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("HealthOsc2Sr"),
-                }),
-            },
-            BlockItem {
-                name: "health_osc3_sr",
-                description: Some("HEALTH_OSC3_SR register."),
-                array: None,
-                byte_offset: 0x7c,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("HealthOsc3Sr"),
+                    fieldset: Some("HealthOscSr"),
                 }),
             },
             BlockItem {
                 name: "irq_cr",
-                description: Some("IRQ_CR register."),
+                description: Some("Interrupt control register"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -206,11 +133,11 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "irq_sr",
-                description: Some("IRQ_SR register."),
+                description: Some("Interrupt status register"),
                 array: None,
                 byte_offset: 0x84,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
+                    access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("IrqSr"),
                 }),
@@ -221,7 +148,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cr",
             extends: None,
-            description: Some("CR register."),
+            description: Some("Core control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -237,12 +164,12 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "clr_revclk_flag",
                     description: Some(
-                        "Reset reveal clock error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset.",
+                        "Clear reveal clock error flags when writing a '1' without resetting the whole TRNG. When writing a 1, the value remains until it is seen by RNG core clock domain after resynchronization. Then it is automatically reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("ClrRevclkFlag"),
+                    enumm: None,
                 },
                 Field {
                     name: "rst_health_flags",
@@ -252,7 +179,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("RstHealthFlags"),
+                    enumm: None,
                 },
                 Field {
                     name: "clkdiv",
@@ -267,65 +194,9 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "Defkey0",
-            extends: None,
-            description: Some("DEFKEY0 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "defkey0",
-                description: Some("Bits 31 to 0 of AES 128-bit Default Key."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Defkey1",
-            extends: None,
-            description: Some("DEFKEY1 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "defkey1",
-                description: Some("Bits 63 to 31 of AES 128-bit Default Key."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Defkey2",
-            extends: None,
-            description: Some("DEFKEY2 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "defkey2",
-                description: Some("Bits 95 to 64 of AES 128-bit Default Key."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Defkey3",
-            extends: None,
-            description: Some("DEFKEY3 register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "defkey3",
-                description: Some("Bits 127 to 96 of AES 128-bit Default Key."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
             name: "HealthCr",
             extends: None,
-            description: Some("HEALTH_CR register."),
+            description: Some("Health test control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -361,15 +232,15 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "HealthOsc1Cr",
+            name: "HealthOscCr",
             extends: None,
-            description: Some("HEALTH_OSC1_CR register."),
+            description: Some("Health tests control register for one oscillator of the triple-oscillator cells"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "repet_cutoff_osc1",
+                    name: "repet_cutoff",
                     description: Some(
-                        "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
+                        "Cutoff value of Repetition Test. The default value is set to 251. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
@@ -377,9 +248,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "adap_cutoff_osc1",
+                    name: "adap_cutoff",
                     description: Some(
-                        "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
+                        "Cutoff value of Adaptive Test. The default value is set to 995. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 10,
@@ -389,225 +260,27 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "HealthOsc1Sr",
+            name: "HealthOscSr",
             extends: None,
-            description: Some("HEALTH_OSC1_SR register."),
+            description: Some("Health tests status register for one oscillator of the triple-oscillator cells"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "to1_repet_error",
-                    description: Some("Repetition error flag of first oscillator of first triple-oscillator cell."),
+                    name: "repet_error",
+                    description: Some(
+                        "Repetition error flag of this oscillator in triple-oscillator cell n (n = 1..3)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 2 })),
                     enumm: None,
                 },
                 Field {
-                    name: "to1_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of first triple-oscillator cell."),
+                    name: "adapt_error",
+                    description: Some("Adaptive error flag of this oscillator in triple-oscillator cell n (n = 1..3)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to2_repet_error",
-                    description: Some("Repetition error flag of first oscillator of second triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to2_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of second triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to3_repet_error",
-                    description: Some("Repetition error flag of first oscillator of third triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to3_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of third triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "HealthOsc2Cr",
-            extends: None,
-            description: Some("HEALTH_OSC2_CR register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "repet_cutoff_osc2",
-                    description: Some(
-                        "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "adap_cutoff_osc2",
-                    description: Some(
-                        "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 10,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "HealthOsc2Sr",
-            extends: None,
-            description: Some("HEALTH_OSC2_SR register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "to1_repet_error",
-                    description: Some("Repetition error flag of first oscillator of first triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to1_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of first triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to2_repet_error",
-                    description: Some("Repetition error flag of first oscillator of second triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to2_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of second triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to3_repet_error",
-                    description: Some("Repetition error flag of first oscillator of third triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to3_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of third triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "HealthOsc3Cr",
-            extends: None,
-            description: Some("HEALTH_OSC3_CR register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "repet_cutoff_osc3",
-                    description: Some(
-                        "Cutoff value of Repetition Test. The default value is set to 51. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "adap_cutoff_osc3",
-                    description: Some(
-                        "Cutoff value of Adaptive Test. The default value is set to 699. Caution: To be handled with care as any change can lead to misbehavior of TRNG.",
-                    ),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 10,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "HealthOsc3Sr",
-            extends: None,
-            description: Some("HEALTH_OSC3_SR register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "to1_repet_error",
-                    description: Some("Repetition error flag of third oscillator of first triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to1_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of first triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to2_repet_error",
-                    description: Some("Repetition error flag of first oscillator of second triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to2_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of second triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to3_repet_error",
-                    description: Some("Repetition error flag of first oscillator of third triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "to3_adapt_error",
-                    description: Some("Adaptive error flag of first oscillator of third triple-oscillator cell."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 2 })),
                     enumm: None,
                 },
             ],
@@ -615,7 +288,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "IrqCr",
             extends: None,
-            description: Some("IRQ_CR register."),
+            description: Some("Interrupt control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -639,7 +312,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "IrqSr",
             extends: None,
-            description: Some("IRQ_SR register."),
+            description: Some("Interrupt status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -667,31 +340,15 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "OscsCr",
             extends: None,
-            description: Some("OSCS_CR register."),
+            description: Some("Oscillator control register"),
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "pwrd1",
-                    description: Some("Power down of individual oscillators in triple-oscillator block number 1."),
+                    name: "pwrd",
+                    description: Some("Power down of individual oscillators in triple-oscillator block n (n = 1..3)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pwrd2",
-                    description: Some("Power down of individual oscillators in triple-oscillator block number 2."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pwrd3",
-                    description: Some("Power down of individual oscillators in triple-oscillator block number 3."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                    bit_size: 3,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 3, stride: 3 })),
                     enumm: None,
                 },
                 Field {
@@ -707,7 +364,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "PostpCr",
             extends: None,
-            description: Some("POSTP_CR register."),
+            description: Some("Post processing control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -718,7 +375,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AesReset"),
+                    enumm: None,
                 },
                 Field {
                     name: "nb_loop_aes",
@@ -745,7 +402,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "PostpSr",
             extends: None,
-            description: Some("POSTP_SR register."),
+            description: Some("Post processing status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -756,7 +413,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AesInit"),
+                    enumm: None,
                 },
                 Field {
                     name: "aes_key_ld",
@@ -764,7 +421,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AesKeyLd"),
+                    enumm: None,
                 },
                 Field {
                     name: "aes_busy",
@@ -772,7 +429,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AesBusy"),
+                    enumm: None,
                 },
                 Field {
                     name: "aes_health_done",
@@ -803,7 +460,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sr",
             extends: None,
-            description: Some("SR register."),
+            description: Some("Core status register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -822,7 +479,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("AllOscsDown"),
+                    enumm: None,
                 },
                 Field {
                     name: "reveal_clk_err",
@@ -830,7 +487,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("RevealClkErr"),
+                    enumm: None,
                 },
                 Field {
                     name: "entropy_err",
@@ -840,17 +497,17 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("EntropyErr"),
+                    enumm: None,
                 },
                 Field {
                     name: "val_ready",
                     description: Some(
-                        "TRNG Value ready At least one 32-bit random value is available in the data FIFO. Note that application must ensure that a random is available in internal FIFO before starting a read otherwise a bus error will be generated.",
+                        "TRNG Value ready At least one 32-bit random value is available in the data FIFO. Note that application must ensure that a random is available in internal FIFO before starting a read, otherwise a null value is returned.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("ValReady"),
+                    enumm: None,
                 },
                 Field {
                     name: "fifo_full",
@@ -858,7 +515,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("FifoFull"),
+                    enumm: None,
                 },
                 Field {
                     name: "src_health_done",
@@ -887,7 +544,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "oscs_health_done",
                     description: Some(
-                        "First run of source health tests of individual oscillators composing the noise source are completed.Reserved.",
+                        "First run of source health tests of individual oscillators composing the noise source are completed.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -919,7 +576,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Val",
             extends: None,
-            description: Some("VAL register."),
+            description: Some("32-bit random value"),
             bit_size: 32,
             fields: &[Field {
                 name: "rnd_val",
@@ -933,195 +590,5 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[
-        Enum {
-            name: "AesBusy",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Busy",
-                    description: Some("AES core is busy."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Idle",
-                    description: Some("AES core is idle."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "AesInit",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Initialized",
-                    description: Some("AES core is fully initialized."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotInitialized",
-                    description: Some("AES core is not initialized (no key or state set)."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "AesKeyLd",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Loaded",
-                    description: Some("AES key register has been loaded with a random key."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Waiting",
-                    description: Some(
-                        "AES core is waiting for 128 random bits from the entropy sources for generating its key.",
-                    ),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "AesReset",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoEffect",
-                    description: Some("No effect."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("Reset AES core."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "AllOscsDown",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "AllDown",
-                    description: Some("All oscillators are down."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "AtLeastOneOn",
-                    description: Some("At least one oscillator is ON."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "ClrRevclkFlag",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("reset revclk flag."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "EntropyErr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Error",
-                    description: Some("Embedded heath monitor detects an error in bit stream quality."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NoFault",
-                    description: Some("No fault detected."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "FifoFull",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Full",
-                    description: Some("The internal data FIFO is full and four 32-bit random values can be read."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotFull",
-                    description: Some("FIFO is not full."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "RevealClkErr",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotPresent",
-                    description: Some("Internal RNG clock is not present."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "Present",
-                    description: Some("Internal clock for RNG clock is present."),
-                    value: 0,
-                },
-            ],
-        },
-        Enum {
-            name: "RstHealthFlags",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NoReset",
-                    description: Some("no reset."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Reset",
-                    description: Some("reset health flag."),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "ValReady",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "NotReady",
-                    description: Some("No value is ready in FIFO."),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Ready",
-                    description: Some("A 32-bit value is available in the internal FIFO."),
-                    value: 1,
-                },
-            ],
-        },
-    ],
+    enums: &[],
 };

@@ -453,7 +453,7 @@ pub mod exti;
 pub mod flash;
 #[path = "../../peripherals/fmpi2c_v2.rs"]
 pub mod fmpi2c;
-#[path = "../../peripherals/fsmc_v1x0.rs"]
+#[path = "../../peripherals/fsmc_v3x0.rs"]
 pub mod fsmc;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
@@ -467,7 +467,7 @@ pub mod otg;
 pub mod pwr;
 #[path = "../../peripherals/quadspi_v1.rs"]
 pub mod quadspi;
-#[path = "../../peripherals/rcc_f4.rs"]
+#[path = "../../peripherals/rcc_f4_f413.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rng_v1.rs"]
 pub mod rng;

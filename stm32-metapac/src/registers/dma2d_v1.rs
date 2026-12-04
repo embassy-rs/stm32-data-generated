@@ -4,7 +4,7 @@ pub(crate) static REGISTERS: IR = IR {
     blocks: &[Block {
         name: "Dma2d",
         extends: None,
-        description: Some("DMA2D controller"),
+        description: Some("DMA2D."),
         items: &[
             BlockItem {
                 name: "cr",
@@ -228,24 +228,24 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "fgclut",
-                description: Some("FGCLUT"),
-                array: None,
+                description: Some("DMA2D foreground CLUT entry x."),
+                array: Some(Array::Regular(RegularArray { len: 256, stride: 4 })),
                 byte_offset: 0x400,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Fgclut"),
+                    fieldset: Some("Clut"),
                 }),
             },
             BlockItem {
                 name: "bgclut",
-                description: Some("BGCLUT"),
-                array: None,
+                description: Some("DMA2D background CLUT entry x."),
+                array: Some(Array::Regular(RegularArray { len: 256, stride: 4 })),
                 byte_offset: 0x800,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Bgclut"),
+                    fieldset: Some("Clut"),
                 }),
             },
         ],
@@ -269,46 +269,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "dt",
                     description: Some("Dead Time"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Bgclut",
-            extends: None,
-            description: Some("BGCLUT"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "blue",
-                    description: Some("BLUE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "green",
-                    description: Some("GREEN"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "red",
-                    description: Some("RED"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "aplha",
-                    description: Some("APLHA"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
                     enumm: None,
@@ -409,7 +369,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("BgpfccrCcm"),
+                    enumm: Some("Ccm"),
                 },
                 Field {
                     name: "start",
@@ -417,7 +377,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("BgpfccrStart"),
+                    enumm: None,
                 },
                 Field {
                     name: "cs",
@@ -433,11 +393,71 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("BgpfccrAm"),
+                    enumm: Some("Am"),
+                },
+                Field {
+                    name: "ai",
+                    description: Some(
+                        "Alpha inverted. This bit inverts the alpha value. Once the transfer has started, this bit is read-only. Only available on STM32F76x/77x and STM32L496/4A6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Ai"),
+                },
+                Field {
+                    name: "rbs",
+                    description: Some(
+                        "Red blue swap. This bit allows to swap the R and B to support BGR or ABGR color formats. Once the transfer has started, this bit is read-only. Only available on STM32F76x/77x and STM32L496/4A6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Rbs"),
                 },
                 Field {
                     name: "alpha",
                     description: Some("Alpha value"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Clut",
+            extends: None,
+            description: Some("DMA2D CLUT entry x."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "blue",
+                    description: Some("Blue value for CLUT entry x."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "green",
+                    description: Some("Green value for CLUT entry x."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "red",
+                    description: Some("Red value for CLUT entry x."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 8,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "alpha",
+                    description: Some("Alpha value for CLUT entry x."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 8,
                     array: None,
@@ -457,7 +477,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("CrStart"),
+                    enumm: None,
                 },
                 Field {
                     name: "susp",
@@ -473,7 +493,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Abort"),
+                    enumm: None,
                 },
                 Field {
                     name: "teie",
@@ -530,46 +550,6 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 2,
                     array: None,
                     enumm: Some("Mode"),
-                },
-            ],
-        },
-        FieldSet {
-            name: "Fgclut",
-            extends: None,
-            description: Some("FGCLUT"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "blue",
-                    description: Some("BLUE"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "green",
-                    description: Some("GREEN"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "red",
-                    description: Some("RED"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "aplha",
-                    description: Some("APLHA"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
                 },
             ],
         },
@@ -667,7 +647,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("FgpfccrCcm"),
+                    enumm: Some("Ccm"),
                 },
                 Field {
                     name: "start",
@@ -675,7 +655,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("FgpfccrStart"),
+                    enumm: None,
                 },
                 Field {
                     name: "cs",
@@ -691,7 +671,27 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 2,
                     array: None,
-                    enumm: Some("FgpfccrAm"),
+                    enumm: Some("Am"),
+                },
+                Field {
+                    name: "ai",
+                    description: Some(
+                        "Alpha inverted. This bit inverts the alpha value. Once the transfer has started, this bit is read-only. Only available on STM32F76x/77x and STM32L496/4A6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Ai"),
+                },
+                Field {
+                    name: "rbs",
+                    description: Some(
+                        "Red blue swap. This bit allows to swap the R and B to support BGR or ABGR color formats. Once the transfer has started, this bit is read-only. Only available on STM32F76x/77x and STM32L496/4A6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Rbs"),
                 },
                 Field {
                     name: "alpha",
@@ -715,7 +715,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cteif"),
+                    enumm: None,
                 },
                 Field {
                     name: "ctcif",
@@ -723,7 +723,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ctcif"),
+                    enumm: None,
                 },
                 Field {
                     name: "ctwif",
@@ -731,7 +731,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ctwif"),
+                    enumm: None,
                 },
                 Field {
                     name: "caecif",
@@ -739,7 +739,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Caecif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cctcif",
@@ -747,7 +747,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cctcif"),
+                    enumm: None,
                 },
                 Field {
                     name: "cceif",
@@ -755,7 +755,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Cceif"),
+                    enumm: None,
                 },
             ],
         },
@@ -858,40 +858,16 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("output color register"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "blue",
-                    description: Some("Blue Value"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "green",
-                    description: Some("Green Value"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "red",
-                    description: Some("Red Value"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "aplha",
-                    description: Some("Alpha Channel Value"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "color",
+                description: Some(
+                    "Color. Output color in the format specified by CM in OPFCCR (ARGB8888/RGB888: ALPHA[31:24] RED[23:16] GREEN[15:8] BLUE[7:0]; RGB565, ARGB1555 and ARGB4444 use the low 16 bits).",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Omar",
@@ -926,29 +902,58 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("output PFC control register"),
             bit_size: 32,
-            fields: &[Field {
-                name: "cm",
-                description: Some("Color mode"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 3,
-                array: None,
-                enumm: Some("OpfccrCm"),
-            }],
+            fields: &[
+                Field {
+                    name: "cm",
+                    description: Some("Color mode"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: Some("OpfccrCm"),
+                },
+                Field {
+                    name: "ai",
+                    description: Some(
+                        "Alpha inverted. This bit inverts the alpha value. Once the transfer has started, this bit is read-only. Only available on STM32F76x/77x and STM32L496/4A6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Ai"),
+                },
+                Field {
+                    name: "rbs",
+                    description: Some(
+                        "Red blue swap. This bit allows to swap the R and B to support BGR or ABGR color formats. Once the transfer has started, this bit is read-only. Only available on STM32F76x/77x and STM32L496/4A6.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Rbs"),
+                },
+            ],
         },
     ],
     enums: &[
         Enum {
-            name: "Abort",
+            name: "Ai",
             description: None,
             bit_size: 1,
-            variants: &[EnumVariant {
-                name: "AbortRequest",
-                description: Some("Transfer abort requested"),
-                value: 1,
-            }],
+            variants: &[
+                EnumVariant {
+                    name: "InvertedAlpha",
+                    description: Some("Inverted alpha"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "RegularAlpha",
+                    description: Some("Regular alpha"),
+                    value: 0,
+                },
+            ],
         },
         Enum {
-            name: "BgpfccrAm",
+            name: "Am",
             description: None,
             bit_size: 2,
             variants: &[
@@ -965,23 +970,6 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Replace",
                     description: Some("Replace with value in ALPHA[7:0]"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "BgpfccrCcm",
-            description: None,
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Argb8888",
-                    description: Some("CLUT color format ARGB8888"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Rgb888",
-                    description: Some("CLUT color format RGB888"),
                     value: 1,
                 },
             ],
@@ -1049,109 +1037,7 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "BgpfccrStart",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Start",
-                description: Some("Start the automatic loading of the CLUT"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Caecif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear the CAEIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cceif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear the CEIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cctcif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear the CTCIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "CrStart",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Start",
-                description: Some("Launch the DMA2D"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Ctcif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear the TCIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Cteif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear the TEIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "Ctwif",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Clear",
-                description: Some("Clear the TWIF flag in the ISR register"),
-                value: 1,
-            }],
-        },
-        Enum {
-            name: "FgpfccrAm",
-            description: None,
-            bit_size: 2,
-            variants: &[
-                EnumVariant {
-                    name: "Multiply",
-                    description: Some("Multiply with value in ALPHA[7:0]"),
-                    value: 2,
-                },
-                EnumVariant {
-                    name: "NoModify",
-                    description: Some("No modification of alpha channel"),
-                    value: 0,
-                },
-                EnumVariant {
-                    name: "Replace",
-                    description: Some("Replace with value in ALPHA[7:0]"),
-                    value: 1,
-                },
-            ],
-        },
-        Enum {
-            name: "FgpfccrCcm",
+            name: "Ccm",
             description: None,
             bit_size: 1,
             variants: &[
@@ -1230,16 +1116,6 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         Enum {
-            name: "FgpfccrStart",
-            description: None,
-            bit_size: 1,
-            variants: &[EnumVariant {
-                name: "Start",
-                description: Some("Start the automatic loading of the CLUT"),
-                value: 1,
-            }],
-        },
-        Enum {
             name: "Mode",
             description: None,
             bit_size: 2,
@@ -1294,6 +1170,23 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Rgb888",
                     description: Some("RGB888"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Rbs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Regular",
+                    description: Some("No red blue swap (RGB or ARGB)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Swap",
+                    description: Some("red blue swap (BGR or ABGR)"),
                     value: 1,
                 },
             ],

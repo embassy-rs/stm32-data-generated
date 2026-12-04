@@ -26,7 +26,7 @@ impl Hash {
     }
     #[doc = "data input register."]
     #[inline(always)]
-    pub const fn din(self) -> crate::common::Reg<u32, crate::common::W> {
+    pub const fn din(self) -> crate::common::Reg<u32, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x04usize) as _) }
     }
     #[doc = "start register."]
@@ -34,9 +34,9 @@ impl Hash {
     pub const fn str(self) -> crate::common::Reg<regs::Str, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "digest registers."]
+    #[doc = "aliased digest registers."]
     #[inline(always)]
-    pub const fn hr(self, n: usize) -> crate::common::Reg<u32, crate::common::R> {
+    pub const fn hra(self, n: usize) -> crate::common::Reg<u32, crate::common::R> {
         assert!(n < 5usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize + n * 4usize) as _) }
     }
@@ -55,6 +55,12 @@ impl Hash {
     pub const fn csr(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
         assert!(n < 51usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xf8usize + n * 4usize) as _) }
+    }
+    #[doc = "digest registers."]
+    #[inline(always)]
+    pub const fn hr(self, n: usize) -> crate::common::Reg<u32, crate::common::R> {
+        assert!(n < 5usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0310usize + n * 4usize) as _) }
     }
 }
 pub mod regs {
@@ -90,38 +96,38 @@ pub mod regs {
         #[doc = "Data type selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn datatype(&self) -> u8 {
+        pub const fn datatype(&self) -> super::vals::Datatype {
             let val = (self.0 >> 4usize) & 0x03;
-            val as u8
+            super::vals::Datatype::from_bits(val as u8)
         }
         #[doc = "Data type selection."]
         #[inline(always)]
-        pub const fn set_datatype(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 4usize)) | (((val as u32) & 0x03) << 4usize);
+        pub const fn set_datatype(&mut self, val: super::vals::Datatype) {
+            self.0 = (self.0 & !(0x03 << 4usize)) | (((val.to_bits() as u32) & 0x03) << 4usize);
         }
         #[doc = "Mode selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn mode(&self) -> bool {
+        pub const fn mode(&self) -> super::vals::Mode {
             let val = (self.0 >> 6usize) & 0x01;
-            val != 0
+            super::vals::Mode::from_bits(val as u8)
         }
         #[doc = "Mode selection."]
         #[inline(always)]
-        pub const fn set_mode(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+        pub const fn set_mode(&mut self, val: super::vals::Mode) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
         #[doc = "Algorithm selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn algo(&self) -> bool {
+        pub const fn algo(&self) -> super::vals::Algo {
             let val = (self.0 >> 7usize) & 0x01;
-            val != 0
+            super::vals::Algo::from_bits(val as u8)
         }
         #[doc = "Algorithm selection."]
         #[inline(always)]
-        pub const fn set_algo(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
+        pub const fn set_algo(&mut self, val: super::vals::Algo) {
+            self.0 = (self.0 & !(0x01 << 7usize)) | (((val.to_bits() as u32) & 0x01) << 7usize);
         }
         #[doc = "Number of words already pushed."]
         #[must_use]
@@ -186,7 +192,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ init: {=bool:?}, dmae: {=bool:?}, datatype: {=u8:?}, mode: {=bool:?}, algo: {=bool:?}, nbw: {=u8:?}, dinne: {=bool:?}, lkey: {=bool:?} }}",
+                "Cr {{ init: {=bool:?}, dmae: {=bool:?}, datatype: {:?}, mode: {:?}, algo: {:?}, nbw: {=u8:?}, dinne: {=bool:?}, lkey: {=bool:?} }}",
                 self.init(),
                 self.dmae(),
                 self.datatype(),
@@ -387,6 +393,108 @@ pub mod regs {
     impl defmt::Format for Str {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Str {{ nblw: {=u8:?}, dcal: {=bool:?} }}", self.nblw(), self.dcal())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Algo {
+        #[doc = "SHA-1."]
+        Sha1 = 0x0,
+        #[doc = "MD5."]
+        Md5 = 0x01,
+    }
+    impl Algo {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Algo {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Algo {
+        #[inline(always)]
+        fn from(val: u8) -> Algo {
+            Algo::from_bits(val)
+        }
+    }
+    impl From<Algo> for u8 {
+        #[inline(always)]
+        fn from(val: Algo) -> u8 {
+            Algo::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Datatype {
+        #[doc = "No swapping (32-bit data)."]
+        None = 0x0,
+        #[doc = "Half-word swapping (16-bit data)."]
+        HalfWord = 0x01,
+        #[doc = "Byte swapping (8-bit data)."]
+        Byte = 0x02,
+        #[doc = "Bit swapping (bit-string data)."]
+        Bit = 0x03,
+    }
+    impl Datatype {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Datatype {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Datatype {
+        #[inline(always)]
+        fn from(val: u8) -> Datatype {
+            Datatype::from_bits(val)
+        }
+    }
+    impl From<Datatype> for u8 {
+        #[inline(always)]
+        fn from(val: Datatype) -> u8 {
+            Datatype::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Mode {
+        #[doc = "Hash mode."]
+        Hash = 0x0,
+        #[doc = "HMAC mode."]
+        Hmac = 0x01,
+    }
+    impl Mode {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Mode {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Mode {
+        #[inline(always)]
+        fn from(val: u8) -> Mode {
+            Mode::from_bits(val)
+        }
+    }
+    impl From<Mode> for u8 {
+        #[inline(always)]
+        fn from(val: Mode) -> u8 {
+            Mode::to_bits(val)
         }
     }
 }

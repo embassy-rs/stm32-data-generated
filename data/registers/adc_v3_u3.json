@@ -155,12 +155,6 @@
         "fieldset": "HTR"
       },
       {
-        "name": "DIFSEL",
-        "description": "Differential mode selection register",
-        "byte_offset": 192,
-        "fieldset": "DIFSEL"
-      },
-      {
         "name": "CALFACT",
         "description": "Calibration factors register",
         "byte_offset": 196,
@@ -183,7 +177,7 @@
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
-          "len": 20,
+          "len": 19,
           "stride": 1
         }
       }
@@ -198,7 +192,7 @@
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
-          "len": 20,
+          "len": 19,
           "stride": 1
         }
       }
@@ -386,12 +380,6 @@
         "bit_size": 10
       },
       {
-        "name": "LFTRIG",
-        "description": "Low frequency trigger mode enable",
-        "bit_offset": 27,
-        "bit_size": 1
-      },
-      {
         "name": "LSHIFT",
         "description": "Left shift factor",
         "bit_offset": 28,
@@ -455,21 +443,6 @@
         "description": "ADC calibration",
         "bit_offset": 31,
         "bit_size": 1
-      }
-    ]
-  },
-  "fieldset/DIFSEL": {
-    "description": "Differential mode selection register",
-    "fields": [
-      {
-        "name": "DIFSEL",
-        "description": "Differential mode for channel x (0: single-ended, 1: differential)",
-        "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 20,
-          "stride": 1
-        }
       }
     ]
   },
@@ -756,8 +729,8 @@
     "description": "Option register",
     "fields": [
       {
-        "name": "VDDCOREEN",
-        "description": "VDDCORE channel enable",
+        "name": "OP0",
+        "description": "Option bit 0. VDDCORE channel enable (marked reserved in RM0487, from SVD and CMSIS header).",
         "bit_offset": 0,
         "bit_size": 1
       }
@@ -772,7 +745,7 @@
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
-          "len": 20,
+          "len": 19,
           "stride": 1
         }
       }
@@ -783,7 +756,7 @@
     "fields": [
       {
         "name": "SMP",
-        "description": "Channel x sampling time selection",
+        "description": "Channel x sampling time selection (SMPR[1] only has channels 10 to 18)",
         "bit_offset": 0,
         "bit_size": 3,
         "array": {
@@ -874,8 +847,8 @@
         "value": 1
       },
       {
-        "name": "Mdf",
-        "description": "MDF mode selected",
+        "name": "Adf",
+        "description": "ADF mode selected",
         "value": 2
       },
       {

@@ -162,8 +162,8 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "fifor",
-                description: Some("data FIFO register"),
-                array: None,
+                description: Some("data FIFO register (32 entries on sequential addresses)"),
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 4 })),
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -232,7 +232,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Widbus"),
                 },
                 Field {
                     name: "negedge",
@@ -272,7 +272,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Waitresp"),
                 },
                 Field {
                     name: "waitint",
@@ -299,9 +299,39 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "sdio_suspend",
+                    name: "sdiosuspend",
                     description: Some("SD I/O suspend command"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "encmdcompl",
+                    description: Some(
+                        "Enable CMD completion (CE-ATA) (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nien",
+                    description: Some(
+                        "not interrupt enable (CE-ATA) (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "atacmd",
+                    description: Some(
+                        "CE-ATA command, CPSM transfers CMD61 (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -330,7 +360,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "dten",
-                    description: Some("DTEN"),
+                    description: Some("Data transfer enabled bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -346,7 +376,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dtmode",
-                    description: Some("Data transfer mode selection 1: Stream or SDIO multibyte data transfer"),
+                    description: Some(
+                        "Data transfer mode selection (0: block data transfer, 1: stream or SDIO multibyte data transfer)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -362,7 +394,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dblocksize",
-                    description: Some("Data block size"),
+                    description: Some(
+                        "Data block size, as log2 of the block length in bytes (0 = 1 byte ... 14 = 16384 bytes, 15 reserved)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -450,7 +484,7 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("data FIFO register"),
             bit_size: 32,
             fields: &[Field {
-                name: "fifo_data",
+                name: "fifodata",
                 description: Some("Receive and transmit FIFO data"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -538,7 +572,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stbiterrc",
-                    description: Some("STBITERR flag clear bit"),
+                    description: Some("STBITERR flag clear bit (not present on STM32F412/F413/F446/F469/F479/F7/L4)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -556,6 +590,16 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "sdioitc",
                     description: Some("SDIOIT flag clear bit"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ceataendc",
+                    description: Some(
+                        "CEATAEND flag clear bit (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -642,7 +686,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stbiterre",
-                    description: Some("STBITERR interrupt enable"),
+                    description: Some("STBITERR interrupt enable (not present on STM32F412/F413/F446/F469/F479/F7/L4)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -752,6 +796,16 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "ceataendie",
+                    description: Some(
+                        "CE-ATA command completion signal received interrupt enable (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -761,11 +815,11 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "pwrctrl",
-                description: Some("PWRCTRL"),
+                description: Some("Power supply control bits"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 2,
                 array: None,
-                enumm: None,
+                enumm: Some("Pwrctrl"),
             }],
         },
         FieldSet {
@@ -775,7 +829,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "cardstatus",
-                description: Some("see Table 132"),
+                description: Some("Card status (part of the received response)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -876,7 +930,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "stbiterr",
-                    description: Some("Start bit not detected on all data signals in wide bus mode"),
+                    description: Some(
+                        "Start bit not detected on all data signals in wide bus mode (not present on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -986,8 +1042,80 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "ceataend",
+                    description: Some(
+                        "CE-ATA command completion signal received for CMD61 (only on STM32F1/F2/L1/F401/F405/F407/F411/F415/F417/F427/F429/F437/F439; reserved on STM32F412/F413/F446/F469/F479/F7/L4)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Pwrctrl",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "PowerOff",
+                    description: Some("Power-off, the clock to card is stopped"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "PowerOn",
+                    description: Some("Power-on, the card is clocked"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Waitresp",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "LongResponse",
+                    description: Some("Long response, expect CMDREND or CCRCFAIL flag"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "NoResponse",
+                    description: Some("No response, expect CMDSENT flag"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "ShortResponse",
+                    description: Some("Short response, expect CMDREND or CCRCFAIL flag"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Widbus",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "BusWidth1",
+                    description: Some("Default bus mode, D0 used"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "BusWidth4",
+                    description: Some("4-wide bus mode, D[3:0] used"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "BusWidth8",
+                    description: Some("8-wide bus mode, D[7:0] used"),
+                    value: 2,
+                },
+            ],
+        },
+    ],
 };

@@ -34,28 +34,30 @@ impl Rng {
     pub const fn dr(self) -> crate::common::Reg<u32, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "noise source control register."]
+    #[doc = "noise source control register"]
     #[inline(always)]
     pub const fn nscr(self) -> crate::common::Reg<regs::Nscr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
     }
-    #[doc = "health test control register"]
+    #[doc = "health test control register x. HTCR\\[0\\]
+configures oscillator set 0 (the recommended value applies only to it), HTCR\\[1..3\\]
+configure oscillator sets 1..3"]
     #[inline(always)]
     pub const fn htcr(self, n: usize) -> crate::common::Reg<regs::Htcr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize + n * 4usize) as _) }
     }
-    #[doc = "health test status register 0."]
+    #[doc = "health test status register 0"]
     #[inline(always)]
     pub const fn htsr0(self) -> crate::common::Reg<regs::Htsr0, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize) as _) }
     }
-    #[doc = "health test status register 1."]
+    #[doc = "health test status register 1"]
     #[inline(always)]
     pub const fn htsr1(self) -> crate::common::Reg<regs::Htsr1, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x24usize) as _) }
     }
-    #[doc = "noise source mask register."]
+    #[doc = "noise source mask register"]
     #[inline(always)]
     pub const fn nsmr(self) -> crate::common::Reg<regs::Nsmr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x30usize) as _) }
@@ -115,14 +117,14 @@ pub mod regs {
         pub const fn set_ardis(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "configuration 3"]
+        #[doc = "RNG configuration 3"]
         #[must_use]
         #[inline(always)]
         pub const fn rng_config3(&self) -> super::vals::RngConfig3 {
             let val = (self.0 >> 8usize) & 0x0f;
             super::vals::RngConfig3::from_bits(val as u8)
         }
-        #[doc = "configuration 3"]
+        #[doc = "RNG configuration 3"]
         #[inline(always)]
         pub const fn set_rng_config3(&mut self, val: super::vals::RngConfig3) {
             self.0 = (self.0 & !(0x0f << 8usize)) | (((val.to_bits() as u32) & 0x0f) << 8usize);
@@ -139,14 +141,14 @@ pub mod regs {
         pub const fn set_nistc(&mut self, val: super::vals::Nistc) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val.to_bits() as u32) & 0x01) << 12usize);
         }
-        #[doc = "configuration 2"]
+        #[doc = "RNG configuration 2"]
         #[must_use]
         #[inline(always)]
         pub const fn rng_config2(&self) -> super::vals::RngConfig2 {
             let val = (self.0 >> 13usize) & 0x07;
             super::vals::RngConfig2::from_bits(val as u8)
         }
-        #[doc = "configuration 2"]
+        #[doc = "RNG configuration 2"]
         #[inline(always)]
         pub const fn set_rng_config2(&mut self, val: super::vals::RngConfig2) {
             self.0 = (self.0 & !(0x07 << 13usize)) | (((val.to_bits() as u32) & 0x07) << 13usize);
@@ -163,14 +165,14 @@ pub mod regs {
         pub const fn set_clkdiv(&mut self, val: super::vals::Clkdiv) {
             self.0 = (self.0 & !(0x0f << 16usize)) | (((val.to_bits() as u32) & 0x0f) << 16usize);
         }
-        #[doc = "configuration 1"]
+        #[doc = "RNG configuration 1"]
         #[must_use]
         #[inline(always)]
         pub const fn rng_config1(&self) -> super::vals::RngConfig1 {
             let val = (self.0 >> 20usize) & 0xff;
             super::vals::RngConfig1::from_bits(val as u8)
         }
-        #[doc = "configuration 1"]
+        #[doc = "RNG configuration 1"]
         #[inline(always)]
         pub const fn set_rng_config1(&mut self, val: super::vals::RngConfig1) {
             self.0 = (self.0 & !(0xff << 20usize)) | (((val.to_bits() as u32) & 0xff) << 20usize);
@@ -280,24 +282,24 @@ pub mod regs {
             defmt::write!(f, "Htcr {{ htcfg: {:?} }}", self.htcfg())
         }
     }
-    #[doc = "health test status register 0."]
+    #[doc = "health test status register 0"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Htsr0(pub u32);
     impl Htsr0 {
-        #[doc = "Repetitive error after the XOR."]
+        #[doc = "Repetitive error after the XOR"]
         #[must_use]
         #[inline(always)]
         pub const fn rperrx(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Repetitive error after the XOR."]
+        #[doc = "Repetitive error after the XOR"]
         #[inline(always)]
         pub const fn set_rperrx(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Repetitive error for oscillator i."]
+        #[doc = "Repetitive error for oscillator i"]
         #[must_use]
         #[inline(always)]
         pub const fn rperr(&self, n: usize) -> bool {
@@ -306,7 +308,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Repetitive error for oscillator i."]
+        #[doc = "Repetitive error for oscillator i"]
         #[inline(always)]
         pub const fn set_rperr(&mut self, n: usize, val: bool) {
             assert!(n < 9usize);
@@ -356,24 +358,24 @@ pub mod regs {
             )
         }
     }
-    #[doc = "health test status register 1."]
+    #[doc = "health test status register 1"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Htsr1(pub u32);
     impl Htsr1 {
-        #[doc = "Adaptative error after the XOR."]
+        #[doc = "Adaptive error after the XOR"]
         #[must_use]
         #[inline(always)]
         pub const fn aderrx(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "Adaptative error after the XOR."]
+        #[doc = "Adaptive error after the XOR"]
         #[inline(always)]
         pub const fn set_aderrx(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
-        #[doc = "Adaptative error for oscillator i."]
+        #[doc = "Adaptive error for oscillator i"]
         #[must_use]
         #[inline(always)]
         pub const fn aderr(&self, n: usize) -> bool {
@@ -382,7 +384,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Adaptative error for oscillator i."]
+        #[doc = "Adaptive error for oscillator i"]
         #[inline(always)]
         pub const fn set_aderr(&mut self, n: usize, val: bool) {
             assert!(n < 9usize);
@@ -432,12 +434,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "noise source control register."]
+    #[doc = "noise source control register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Nscr(pub u32);
     impl Nscr {
-        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x."]
+        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x"]
         #[must_use]
         #[inline(always)]
         pub const fn en_osc(&self, n: usize) -> u8 {
@@ -446,7 +448,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x07;
             val as u8
         }
-        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x."]
+        #[doc = "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x"]
         #[inline(always)]
         pub const fn set_en_osc(&mut self, n: usize, val: u8) {
             assert!(n < 3usize);
@@ -482,12 +484,12 @@ pub mod regs {
             )
         }
     }
-    #[doc = "noise source mask register."]
+    #[doc = "noise source mask register"]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Nsmr(pub u32);
     impl Nsmr {
-        #[doc = "Mask oscillator i."]
+        #[doc = "Mask oscillator i"]
         #[must_use]
         #[inline(always)]
         pub const fn mosc(&self, n: usize) -> bool {
@@ -496,7 +498,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Mask oscillator i."]
+        #[doc = "Mask oscillator i"]
         #[inline(always)]
         pub const fn set_mosc(&mut self, n: usize, val: bool) {
             assert!(n < 9usize);
@@ -722,7 +724,8 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Htcfg(u32);
     impl Htcfg {
-        #[doc = "Recommended value for RNG certification (0x0000_AAC7)"]
+        #[doc = "Recommended value for HTCR\\[0\\]
+in configuration B (0x0000_AAC7). Configuration C keeps the reset value"]
         pub const Recommended: Self = Self(0xaac7);
     }
     impl Htcfg {
@@ -768,7 +771,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Nistc {
-        #[doc = "Hardware default values for NIST compliant RNG"]
+        #[doc = "Hardware default values for NIST compliant RNG. In this configuration per 128-bit output two conditioning loops are performed and 256 bits of noise source are used"]
         Default = 0x0,
         #[doc = "Custom values for NIST compliant RNG"]
         Custom = 0x01,
@@ -799,10 +802,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct RngConfig1(u8);
     impl RngConfig1 {
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
+        #[doc = "Recommended value for configuration B (NISTC = 1, not NIST certifiable)"]
         pub const ConfigB: Self = Self(0x83);
-        #[doc = "Recommended value for config A (NIST certifiable) and C (not NIST certifiable)"]
-        pub const ConfigAC: Self = Self(0x84);
+        #[doc = "Recommended value for configuration C (NISTC = 1, CLKDIV = Div32, not NIST certifiable)"]
+        pub const ConfigC: Self = Self(0x84);
     }
     impl RngConfig1 {
         pub const fn from_bits(val: u8) -> RngConfig1 {
@@ -817,7 +820,7 @@ pub mod vals {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0x83 => f.write_str("ConfigB"),
-                0x84 => f.write_str("ConfigAC"),
+                0x84 => f.write_str("ConfigC"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -827,7 +830,7 @@ pub mod vals {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0x83 => defmt::write!(f, "ConfigB"),
-                0x84 => defmt::write!(f, "ConfigAC"),
+                0x84 => defmt::write!(f, "ConfigC"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -849,8 +852,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig2 {
-        #[doc = "Recommended value for config A, B and C"]
-        Recommended = 0x0,
+        #[doc = "Recommended value for configurations B and C"]
+        ConfigBC = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
@@ -901,8 +904,8 @@ pub mod vals {
         _RESERVED_c = 0x0c,
         _RESERVED_d = 0x0d,
         _RESERVED_e = 0x0e,
-        #[doc = "Recommended value for config A (NIST certifiable) and B, C (not NIST certifiable)"]
-        Recommended = 0x0f,
+        #[doc = "Recommended value for configurations B and C (not NIST certifiable)"]
+        ConfigBC = 0x0f,
     }
     impl RngConfig3 {
         #[inline(always)]

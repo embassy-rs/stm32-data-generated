@@ -34,7 +34,7 @@ impl Gfxmmu {
     pub const fn fcr(self) -> crate::common::Reg<regs::Fcr, crate::common::W> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "GFXMMU cache control register."]
+    #[doc = "GFXMMU cache control register. Not available on STM32U5Fx/5Gx."]
     #[inline(always)]
     pub const fn ccr(self) -> crate::common::Reg<regs::Ccr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0cusize) as _) }
@@ -44,19 +44,19 @@ impl Gfxmmu {
     pub const fn dvr(self) -> crate::common::Reg<regs::Dvr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x10usize) as _) }
     }
-    #[doc = "GFXMMU buffer 0 configuration register."]
+    #[doc = "GFXMMU buffer x configuration register."]
     #[inline(always)]
     pub const fn bcr(self, n: usize) -> crate::common::Reg<regs::Bcr, crate::common::RW> {
         assert!(n < 4usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
-    #[doc = "GFXMMU LUT entry 0 low."]
+    #[doc = "GFXMMU LUT entry x low."]
     #[inline(always)]
     pub const fn lutl(self, n: usize) -> crate::common::Reg<regs::Lutl, crate::common::RW> {
         assert!(n < 1024usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x1000usize + n * 8usize) as _) }
     }
-    #[doc = "GFXMMU LUT entry 0 high."]
+    #[doc = "GFXMMU LUT entry x high."]
     #[inline(always)]
     pub const fn luth(self, n: usize) -> crate::common::Reg<regs::Luth, crate::common::RW> {
         assert!(n < 1024usize);
@@ -115,7 +115,7 @@ pub mod regs {
             defmt::write!(f, "Bcr {{ pbo: {=u32:?}, pbba: {=u16:?} }}", self.pbo(), self.pbba())
         }
     }
-    #[doc = "GFXMMU cache control register."]
+    #[doc = "GFXMMU cache control register. Not available on STM32U5Fx/5Gx."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Ccr(pub u32);
@@ -171,7 +171,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Cr(pub u32);
     impl Cr {
-        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer 0 overflow interrupt."]
+        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer x overflow interrupt."]
         #[must_use]
         #[inline(always)]
         pub const fn boie(&self, n: usize) -> bool {
@@ -180,7 +180,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer 0 overflow interrupt."]
+        #[doc = "Buffer overflow interrupt enable. This bit enables the buffer x overflow interrupt."]
         #[inline(always)]
         pub const fn set_boie(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -202,102 +202,122 @@ pub mod regs {
         #[doc = "192 Block mode. This bit defines the number of blocks per line."]
         #[must_use]
         #[inline(always)]
-        pub const fn bm(&self, n: usize) -> super::vals::Bm192 {
-            assert!(n < 1usize);
-            let offs = 6usize + n * 0usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn bm(&self) -> super::vals::Bm192 {
+            let val = (self.0 >> 6usize) & 0x01;
             super::vals::Bm192::from_bits(val as u8)
         }
         #[doc = "192 Block mode. This bit defines the number of blocks per line."]
         #[inline(always)]
-        pub const fn set_bm(&mut self, n: usize, val: super::vals::Bm192) {
-            assert!(n < 1usize);
-            let offs = 6usize + n * 0usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        pub const fn set_bm(&mut self, val: super::vals::Bm192) {
+            self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
         }
-        #[doc = "Cache enable. This bit enables the cache unit."]
+        #[doc = "Cache enable. This bit enables the cache unit. Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn ce(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Cache enable. This bit enables the cache unit."]
+        #[doc = "Cache enable. This bit enables the cache unit. Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_ce(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
         }
-        #[doc = "Cache lock. This bit lock the cache onto the buffer defined in the CLB field."]
+        #[doc = "Cache lock. This bit lock the cache onto the buffer defined in the CLB field. Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn cl(&self) -> bool {
             let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
-        #[doc = "Cache lock. This bit lock the cache onto the buffer defined in the CLB field."]
+        #[doc = "Cache lock. This bit lock the cache onto the buffer defined in the CLB field. Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_cl(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
-        #[doc = "Cache lock buffer. This field select the buffer on which the cache is locked."]
+        #[doc = "Cache lock buffer. This field select the buffer on which the cache is locked. Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn clb(&self) -> super::vals::Clb {
             let val = (self.0 >> 9usize) & 0x03;
             super::vals::Clb::from_bits(val as u8)
         }
-        #[doc = "Cache lock buffer. This field select the buffer on which the cache is locked."]
+        #[doc = "Cache lock buffer. This field select the buffer on which the cache is locked. Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_clb(&mut self, val: super::vals::Clb) {
             self.0 = (self.0 & !(0x03 << 9usize)) | (((val.to_bits() as u32) & 0x03) << 9usize);
         }
-        #[doc = "Force caching. This bit force the caching into the cache regardless of the MPU attributes. The cache must be enable (CE bit set)."]
+        #[doc = "Force caching. This bit force the caching into the cache regardless of the MPU attributes. The cache must be enable (CE bit set). Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn fc(&self) -> bool {
             let val = (self.0 >> 11usize) & 0x01;
             val != 0
         }
-        #[doc = "Force caching. This bit force the caching into the cache regardless of the MPU attributes. The cache must be enable (CE bit set)."]
+        #[doc = "Force caching. This bit force the caching into the cache regardless of the MPU attributes. The cache must be enable (CE bit set). Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_fc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
         }
-        #[doc = "Prefetch disable. This bit disables the prefetch of the cache."]
+        #[doc = "Prefetch disable. This bit disables the prefetch of the cache. Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn pd(&self) -> bool {
             let val = (self.0 >> 12usize) & 0x01;
             val != 0
         }
-        #[doc = "Prefetch disable. This bit disables the prefetch of the cache."]
+        #[doc = "Prefetch disable. This bit disables the prefetch of the cache. Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_pd(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Outter cachability. This bit configure the cachability of an access generated by the GFXMMU cache."]
+        #[doc = "Outter cachability. This bit configure the cachability of an access generated by the GFXMMU cache. Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn oc(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
             val != 0
         }
-        #[doc = "Outter cachability. This bit configure the cachability of an access generated by the GFXMMU cache."]
+        #[doc = "Outter cachability. This bit configure the cachability of an access generated by the GFXMMU cache. Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_oc(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
-        #[doc = "Outter bufferability. This bit configure the bufferability of an access generated by the GFXMMU cache."]
+        #[doc = "Outter bufferability. This bit configure the bufferability of an access generated by the GFXMMU cache. Not available on STM32U5Fx/5Gx."]
         #[must_use]
         #[inline(always)]
         pub const fn ob(&self) -> bool {
             let val = (self.0 >> 17usize) & 0x01;
             val != 0
         }
-        #[doc = "Outter bufferability. This bit configure the bufferability of an access generated by the GFXMMU cache."]
+        #[doc = "Outter bufferability. This bit configure the bufferability of an access generated by the GFXMMU cache. Not available on STM32U5Fx/5Gx."]
         #[inline(always)]
         pub const fn set_ob(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 17usize)) | (((val as u32) & 0x01) << 17usize);
+        }
+        #[doc = "Address cache enable. Only available on STM32U5Fx/5Gx."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn ace(&self) -> bool {
+            let val = (self.0 >> 20usize) & 0x01;
+            val != 0
+        }
+        #[doc = "Address cache enable. Only available on STM32U5Fx/5Gx."]
+        #[inline(always)]
+        pub const fn set_ace(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 20usize)) | (((val as u32) & 0x01) << 20usize);
+        }
+        #[doc = "Address cache lock buffer. Selects the buffer on which the address cache is locked. Only available on STM32U5Fx/5Gx."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn aclb(&self) -> super::vals::Clb {
+            let val = (self.0 >> 21usize) & 0x03;
+            super::vals::Clb::from_bits(val as u8)
+        }
+        #[doc = "Address cache lock buffer. Selects the buffer on which the address cache is locked. Only available on STM32U5Fx/5Gx."]
+        #[inline(always)]
+        pub const fn set_aclb(&mut self, val: super::vals::Clb) {
+            self.0 = (self.0 & !(0x03 << 21usize)) | (((val.to_bits() as u32) & 0x03) << 21usize);
         }
     }
     impl Default for Cr {
@@ -315,7 +335,7 @@ pub mod regs {
                 .field("boie[2]", &self.boie(2usize))
                 .field("boie[3]", &self.boie(3usize))
                 .field("ameie", &self.ameie())
-                .field("bm[0]", &self.bm(0usize))
+                .field("bm", &self.bm())
                 .field("ce", &self.ce())
                 .field("cl", &self.cl())
                 .field("clb", &self.clb())
@@ -323,6 +343,8 @@ pub mod regs {
                 .field("pd", &self.pd())
                 .field("oc", &self.oc())
                 .field("ob", &self.ob())
+                .field("ace", &self.ace())
+                .field("aclb", &self.aclb())
                 .finish()
         }
     }
@@ -331,20 +353,22 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ boie[0]: {=bool:?}, boie[1]: {=bool:?}, boie[2]: {=bool:?}, boie[3]: {=bool:?}, ameie: {=bool:?}, bm[0]: {:?}, ce: {=bool:?}, cl: {=bool:?}, clb: {:?}, fc: {=bool:?}, pd: {=bool:?}, oc: {=bool:?}, ob: {=bool:?} }}",
+                "Cr {{ boie[0]: {=bool:?}, boie[1]: {=bool:?}, boie[2]: {=bool:?}, boie[3]: {=bool:?}, ameie: {=bool:?}, bm: {:?}, ce: {=bool:?}, cl: {=bool:?}, clb: {:?}, fc: {=bool:?}, pd: {=bool:?}, oc: {=bool:?}, ob: {=bool:?}, ace: {=bool:?}, aclb: {:?} }}",
                 self.boie(0usize),
                 self.boie(1usize),
                 self.boie(2usize),
                 self.boie(3usize),
                 self.ameie(),
-                self.bm(0usize),
+                self.bm(),
                 self.ce(),
                 self.cl(),
                 self.clb(),
                 self.fc(),
                 self.pd(),
                 self.oc(),
-                self.ob()
+                self.ob(),
+                self.ace(),
+                self.aclb()
             )
         }
     }
@@ -389,7 +413,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Fcr(pub u32);
     impl Fcr {
-        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer 0 overflow flag in the GFXMMU_SR register."]
+        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer x overflow flag in the GFXMMU_SR register."]
         #[must_use]
         #[inline(always)]
         pub const fn cbof(&self, n: usize) -> bool {
@@ -398,7 +422,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer 0 overflow flag in the GFXMMU_SR register."]
+        #[doc = "Clear buffer overflow flag. Writing 1 clears the buffer x overflow flag in the GFXMMU_SR register."]
         #[inline(always)]
         pub const fn set_cbof(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -561,7 +585,7 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Sr(pub u32);
     impl Sr {
-        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of the buffer 0. It is cleared by writing 1 to CB0OF."]
+        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of buffer x. It is cleared by writing 1 to CBOF."]
         #[must_use]
         #[inline(always)]
         pub const fn bof(&self, n: usize) -> bool {
@@ -570,7 +594,7 @@ pub mod regs {
             let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of the buffer 0. It is cleared by writing 1 to CB0OF."]
+        #[doc = "Buffer overflow flag. This bit is set when an overflow occurs during the offset calculation of buffer x. It is cleared by writing 1 to CBOF."]
         #[inline(always)]
         pub const fn set_bof(&mut self, n: usize, val: bool) {
             assert!(n < 4usize);
@@ -630,9 +654,9 @@ pub mod vals {
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Bm192 {
         #[doc = "256 blocks per line."]
-        _256blocksPerLine = 0x0,
+        Blocks256 = 0x0,
         #[doc = "192 blocks per line."]
-        _192blocksPerLine = 0x01,
+        Blocks192 = 0x01,
     }
     impl Bm192 {
         #[inline(always)]
@@ -661,13 +685,13 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Clb {
-        #[doc = "Cache locked on buffer 0."]
+        #[doc = "Locked on buffer 0."]
         LockedOnBuffer0 = 0x0,
-        #[doc = "Cache locked on buffer 1."]
+        #[doc = "Locked on buffer 1."]
         LockedOnBuffer1 = 0x01,
-        #[doc = "Cache locked on buffer 2."]
+        #[doc = "Locked on buffer 2."]
         LockedOnBuffer2 = 0x02,
-        #[doc = "Cache locked on buffer 3."]
+        #[doc = "Locked on buffer 3."]
         LockedOnBuffer3 = 0x03,
     }
     impl Clb {

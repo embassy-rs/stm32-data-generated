@@ -7,7 +7,9 @@ pub(crate) static REGISTERS: IR = IR {
         description: Some("Temperature Sensor Factory Calibration"),
         items: &[BlockItem {
             name: "data",
-            description: Some("Factory calibration"),
+            description: Some(
+                "Factory calibration value (raw halfword; only the low bits matching the ADC resolution are valid, upper bits must be masked)",
+            ),
             array: None,
             byte_offset: 0x0,
             inner: BlockItemInner::Register(Register {

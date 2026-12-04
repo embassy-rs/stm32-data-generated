@@ -29,6 +29,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "cfgr",
+                description: Some("SYSCFG timer break lockup register"),
+                array: None,
+                byte_offset: 0x18,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cfgr"),
+                }),
+            },
+            BlockItem {
                 name: "cccsr",
                 description: Some("compensation cell control/status register"),
                 array: None,
@@ -62,8 +73,19 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "adc2alt",
+                description: Some("SYSCFG ADC2 internal input alternate connection register (only on STM32H72x/H73x)"),
+                array: None,
+                byte_offset: 0x30,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Adc2alt"),
+                }),
+            },
+            BlockItem {
                 name: "pkgr",
-                description: Some("SYSCFG package register"),
+                description: Some("SYSCFG package register (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x124,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +96,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur0",
-                description: Some("SYSCFG user register 0"),
+                description: Some("SYSCFG user register 0 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x300,
                 inner: BlockItemInner::Register(Register {
@@ -85,7 +107,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur2",
-                description: Some("SYSCFG user register 2"),
+                description: Some("SYSCFG user register 2 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x308,
                 inner: BlockItemInner::Register(Register {
@@ -96,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur3",
-                description: Some("SYSCFG user register 3"),
+                description: Some("SYSCFG user register 3 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x30c,
                 inner: BlockItemInner::Register(Register {
@@ -107,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur4",
-                description: Some("SYSCFG user register 4"),
+                description: Some("SYSCFG user register 4 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x310,
                 inner: BlockItemInner::Register(Register {
@@ -118,7 +140,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur5",
-                description: Some("SYSCFG user register 5"),
+                description: Some("SYSCFG user register 5 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x314,
                 inner: BlockItemInner::Register(Register {
@@ -129,7 +151,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur6",
-                description: Some("SYSCFG user register 6"),
+                description: Some("SYSCFG user register 6 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x318,
                 inner: BlockItemInner::Register(Register {
@@ -140,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur7",
-                description: Some("SYSCFG user register 7"),
+                description: Some("SYSCFG user register 7 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x31c,
                 inner: BlockItemInner::Register(Register {
@@ -150,41 +172,8 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "ur8",
-                description: Some("SYSCFG user register 8"),
-                array: None,
-                byte_offset: 0x320,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("Ur8"),
-                }),
-            },
-            BlockItem {
-                name: "ur9",
-                description: Some("SYSCFG user register 9"),
-                array: None,
-                byte_offset: 0x324,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("Ur9"),
-                }),
-            },
-            BlockItem {
-                name: "ur10",
-                description: Some("SYSCFG user register 10"),
-                array: None,
-                byte_offset: 0x328,
-                inner: BlockItemInner::Register(Register {
-                    access: Access::Read,
-                    bit_size: 32,
-                    fieldset: Some("Ur10"),
-                }),
-            },
-            BlockItem {
                 name: "ur11",
-                description: Some("SYSCFG user register 11"),
+                description: Some("SYSCFG user register 11 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x32c,
                 inner: BlockItemInner::Register(Register {
@@ -195,7 +184,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur12",
-                description: Some("SYSCFG user register 12"),
+                description: Some("SYSCFG user register 12 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x330,
                 inner: BlockItemInner::Register(Register {
@@ -206,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur13",
-                description: Some("SYSCFG user register 13"),
+                description: Some("SYSCFG user register 13 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x334,
                 inner: BlockItemInner::Register(Register {
@@ -217,7 +206,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur14",
-                description: Some("SYSCFG user register 14"),
+                description: Some("SYSCFG user register 14 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x338,
                 inner: BlockItemInner::Register(Register {
@@ -228,7 +217,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur15",
-                description: Some("SYSCFG user register 15"),
+                description: Some("SYSCFG user register 15 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x33c,
                 inner: BlockItemInner::Register(Register {
@@ -239,7 +228,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur16",
-                description: Some("SYSCFG user register 16"),
+                description: Some("SYSCFG user register 16 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x340,
                 inner: BlockItemInner::Register(Register {
@@ -250,7 +239,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur17",
-                description: Some("SYSCFG user register 17"),
+                description: Some("SYSCFG user register 17 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x344,
                 inner: BlockItemInner::Register(Register {
@@ -261,7 +250,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "ur18",
-                description: Some("SYSCFG user register 18"),
+                description: Some("SYSCFG user register 18 (not on STM32H7A3/B3/B0)"),
                 array: None,
                 byte_offset: 0x348,
                 inner: BlockItemInner::Register(Register {
@@ -273,6 +262,34 @@ pub(crate) static REGISTERS: IR = IR {
         ],
     }],
     fieldsets: &[
+        FieldSet {
+            name: "Adc2alt",
+            extends: None,
+            description: Some("SYSCFG ADC2 internal input alternate connection register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "adc2_rout0",
+                    description: Some(
+                        "ADC2 VINP[16] alternate connection. 0: dac1_out1 connected to ADC2 VINP[16]. 1: VBAT/4 connected to ADC2 VINP[16].",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "adc2_rout1",
+                    description: Some(
+                        "ADC2 VINP[17] alternate connection. 0: dac1_out2 connected to ADC2 VINP[17]. 1: VREFINT connected to ADC2 VINP[17].",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
         FieldSet {
             name: "Cccr",
             extends: None,
@@ -291,6 +308,22 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "pcc",
                     description: Some("PMOS compensation code"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ncc_mmc",
+                    description: Some("NMOS compensation code for the VDDMMC power rail (only on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pcc_mmc",
+                    description: Some("PMOS compensation code for the VDDMMC power rail (only on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
                     array: None,
                     enumm: None,
@@ -317,10 +350,18 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Cs"),
                 },
                 Field {
-                    name: "rdy",
+                    name: "cs_mmc",
+                    description: Some("Code selection for the VDDMMC power rail (only on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Cs"),
+                },
+                Field {
+                    name: "ready",
                     description: Some("Compensation cell ready flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -329,10 +370,12 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "hslv",
-                    description: Some("High-speed at low-voltage"),
+                    description: Some(
+                        "High-speed at low-voltage. Only HSLV[0] exists on STM32H72x/H73x. On STM32H7A3/B3/B0, HSLV[0..3] control different I/O groups (HSLV[3] is the VDDMMC rail).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -362,13 +405,101 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Cfgr",
+            extends: None,
+            description: Some("SYSCFG timer break lockup register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "pvdl",
+                    description: Some("PVD lock enable bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "flashl",
+                    description: Some("Flash double ECC error lock bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cm7l",
+                    description: Some("Cortex-M7 LOCKUP (HardFault) output enable bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bkraml",
+                    description: Some("D3 backup SRAM ECC double error lock bit (not on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sram4l",
+                    description: Some("D3 SRAM4 ECC double error lock bit (not on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sram2l",
+                    description: Some("D2 SRAM2 ECC double error lock bit (not on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sram1l",
+                    description: Some("D2 SRAM1 ECC double error lock bit (not on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dtcml",
+                    description: Some("DTCM double ECC error lock bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "itcml",
+                    description: Some("ITCM double ECC error lock bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "axisraml",
+                    description: Some("D1 AXI-SRAM double ECC error lock bit (not on STM32H7A3/B3/B0)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
             name: "Exticr",
             extends: None,
-            description: Some("external interrupt configuration register 2"),
+            description: Some("external interrupt configuration register"),
             bit_size: 32,
             fields: &[Field {
                 name: "exti",
-                description: Some("EXTI x configuration (x = 4 to 7)"),
+                description: Some("EXTI x configuration"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 4,
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
@@ -396,7 +527,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "i2c1fmp",
+                    name: "i2c1_fmp",
                     description: Some("I2C1 Fm+"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -404,7 +535,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "i2c2fmp",
+                    name: "i2c2_fmp",
                     description: Some("I2C2 Fm+"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -412,7 +543,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "i2c3fmp",
+                    name: "i2c3_fmp",
                     description: Some("I2C3 Fm+"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -420,7 +551,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "i2c4fmp",
+                    name: "i2c4_fmp",
                     description: Some("I2C4 Fm+"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -428,7 +559,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pb6fmp",
+                    name: "i2c_pb6_fmp",
                     description: Some("PB(6) Fm+"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -436,7 +567,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pb7fmp",
+                    name: "i2c_pb7_fmp",
                     description: Some("PB(7) Fast Mode Plus"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -444,7 +575,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pb8fmp",
+                    name: "i2c_pb8_fmp",
                     description: Some("PB(8) Fast Mode Plus"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -452,7 +583,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "pb9fmp",
+                    name: "i2c_pb9_fmp",
                     description: Some("PB(9) Fm+"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -460,8 +591,8 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "booste",
-                    description: Some("Booster Enable"),
+                    name: "boosten",
+                    description: Some("Booster Enable (not on STM32H7A3/B3/B0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -469,15 +600,23 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "boostvddsel",
-                    description: Some("Analog switch supply voltage selection"),
+                    description: Some("Analog switch supply voltage selection (not on STM32H7A3/B3/B0)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "i2c5_fmp",
+                    description: Some("I2C5 Fm+ (only on STM32H72x/H73x)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "eth_sel_phy",
-                    description: Some("Ethernet PHY interface selection."),
+                    description: Some("Ethernet PHY interface selection (not on STM32H7A3/B3/B0)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 3,
                     array: None,
@@ -522,72 +661,28 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("SYSCFG user register 0"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "bks",
-                    description: Some("Bank Swap"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rdp",
-                    description: Some("Readout protection"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Ur10",
-            extends: None,
-            description: Some("SYSCFG user register 10"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "pa_end_2",
-                    description: Some("Protected area end address for bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "sa_beg_2",
-                    description: Some("Secured area start address for bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "rdp",
+                description: Some("Readout protection. 0xAA: Level 0, 0xCC: Level 2, other: Level 1."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                bit_size: 8,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Ur11",
             extends: None,
             description: Some("SYSCFG user register 11"),
             bit_size: 32,
-            fields: &[
-                Field {
-                    name: "sa_end_2",
-                    description: Some("Secured area end address for bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "iwdg1m",
-                    description: Some("Independent Watchdog 1 mode"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
+            fields: &[Field {
+                name: "iwdg1m",
+                description: Some("Independent Watchdog 1 mode"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                bit_size: 1,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Ur12",
@@ -615,7 +710,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Sdrs"),
                 },
                 Field {
                     name: "d1sbrst",
@@ -729,7 +824,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Borh"),
                 },
                 Field {
                     name: "boot_add0",
@@ -749,7 +844,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[Field {
                 name: "boot_add1",
                 description: Some("Boot Address 1"),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 16,
                 array: None,
                 enumm: None,
@@ -841,56 +936,52 @@ pub(crate) static REGISTERS: IR = IR {
                 },
             ],
         },
-        FieldSet {
-            name: "Ur8",
-            extends: None,
-            description: Some("SYSCFG user register 8"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "mepad_2",
-                    description: Some("Mass erase protected area disabled for bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "mesad_2",
-                    description: Some("Mass erase secured area disabled for bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Ur9",
-            extends: None,
-            description: Some("SYSCFG user register 9"),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "wrpn_2",
-                    description: Some("Write protection for flash bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 8,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "pa_beg_2",
-                    description: Some("Protected area start address for bank 2"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
     ],
     enums: &[
+        Enum {
+            name: "Borh",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disabled",
+                    description: Some("BOR off"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("BOR level 1"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("BOR level 2"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("BOR level 3"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Cs",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Cell",
+                    description: Some("Code from the cell (available in SYSCFG_CCVR)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("Code from the SYSCFG compensation cell code register (SYSCFG_CCCR)"),
+                    value: 1,
+                },
+            ],
+        },
         Enum {
             name: "EthSelPhy",
             description: None,
@@ -932,6 +1023,33 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Itcm64axi320",
                     description: Some("64 Kbyte ITCM-RAM / 320 Kbyte AXI-SRAM"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Sdrs",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Kb16",
+                    description: Some("16 Kbytes"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Kb2",
+                    description: Some("2 Kbytes"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Kb4",
+                    description: Some("4 Kbytes"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Kb8",
+                    description: Some("8 Kbytes"),
+                    value: 2,
                 },
             ],
         },

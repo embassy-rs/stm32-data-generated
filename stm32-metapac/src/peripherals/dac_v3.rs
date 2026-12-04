@@ -996,7 +996,7 @@ pub mod vals {
         Disabled = 0x0,
         #[doc = "Noise wave generation enabled"]
         Noise = 0x01,
-        #[doc = "Triangle wave generation enabled"]
+        #[doc = "Triangle wave generation enabled (RM says 1x = triangle, so value 3 is also triangle)"]
         Triangle = 0x02,
         _RESERVED_3 = 0x03,
     }

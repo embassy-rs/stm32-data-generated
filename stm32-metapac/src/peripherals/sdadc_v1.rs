@@ -44,7 +44,7 @@ impl Sdadc {
     pub const fn jchgr(self) -> crate::common::Reg<regs::Jchgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
-    #[doc = "configuration 0 register."]
+    #[doc = "configuration register (CONF0R..CONF2R)."]
     #[inline(always)]
     pub const fn confr(self, n: usize) -> crate::common::Reg<regs::Confr, crate::common::RW> {
         assert!(n < 3usize);
@@ -70,24 +70,24 @@ impl Sdadc {
     pub const fn rdatar(self) -> crate::common::Reg<regs::Rdatar, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x64usize) as _) }
     }
-    #[doc = "SDADC1 and SDADC2 injected data register."]
+    #[doc = "SDADC1 and SDADC2 injected data register (only in SDADC1)."]
     #[inline(always)]
-    pub const fn jdata12r(self) -> crate::common::Reg<u32, crate::common::R> {
+    pub const fn jdata12r(self) -> crate::common::Reg<regs::Jdata12r, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x70usize) as _) }
     }
-    #[doc = "SDADC1 and SDADC2 regular data register."]
+    #[doc = "SDADC1 and SDADC2 regular data register (only in SDADC1)."]
     #[inline(always)]
-    pub const fn rdata12r(self) -> crate::common::Reg<u32, crate::common::R> {
+    pub const fn rdata12r(self) -> crate::common::Reg<regs::Rdata12r, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x74usize) as _) }
     }
-    #[doc = "SDADC1 and SDADC3 injected data register."]
+    #[doc = "SDADC1 and SDADC3 injected data register (only in SDADC1)."]
     #[inline(always)]
-    pub const fn jdata13r(self) -> crate::common::Reg<u32, crate::common::R> {
+    pub const fn jdata13r(self) -> crate::common::Reg<regs::Jdata13r, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x78usize) as _) }
     }
-    #[doc = "SDADC1 and SDADC3 regular data register."]
+    #[doc = "SDADC1 and SDADC3 regular data register (only in SDADC1)."]
     #[inline(always)]
-    pub const fn rdata13r(self) -> crate::common::Reg<u32, crate::common::R> {
+    pub const fn rdata13r(self) -> crate::common::Reg<regs::Rdata13r, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x7cusize) as _) }
     }
 }
@@ -167,21 +167,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Confchr1(pub u32);
     impl Confchr1 {
-        #[doc = "CONFCH0."]
+        #[doc = "Channel i configuration (selects CONF0R..CONF2R), for channels 0..7."]
         #[must_use]
         #[inline(always)]
-        pub const fn confch(&self, n: usize) -> u8 {
+        pub const fn confch(&self, n: usize) -> super::vals::Confch {
             assert!(n < 8usize);
             let offs = 0usize + n * 4usize;
             let val = (self.0 >> offs) & 0x03;
-            val as u8
+            super::vals::Confch::from_bits(val as u8)
         }
-        #[doc = "CONFCH0."]
+        #[doc = "Channel i configuration (selects CONF0R..CONF2R), for channels 0..7."]
         #[inline(always)]
-        pub const fn set_confch(&mut self, n: usize, val: u8) {
+        pub const fn set_confch(&mut self, n: usize, val: super::vals::Confch) {
             assert!(n < 8usize);
             let offs = 0usize + n * 4usize;
-            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for Confchr1 {
@@ -210,7 +210,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Confchr1 {{ confch[0]: {=u8:?}, confch[1]: {=u8:?}, confch[2]: {=u8:?}, confch[3]: {=u8:?}, confch[4]: {=u8:?}, confch[5]: {=u8:?}, confch[6]: {=u8:?}, confch[7]: {=u8:?} }}",
+                "Confchr1 {{ confch[0]: {:?}, confch[1]: {:?}, confch[2]: {:?}, confch[3]: {:?}, confch[4]: {:?}, confch[5]: {:?}, confch[6]: {:?}, confch[7]: {:?} }}",
                 self.confch(0usize),
                 self.confch(1usize),
                 self.confch(2usize),
@@ -227,21 +227,21 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Confchr2(pub u32);
     impl Confchr2 {
-        #[doc = "Channel 8 configuration."]
+        #[doc = "Channel 8 configuration (selects CONF0R..CONF2R). Index 0 is channel 8."]
         #[must_use]
         #[inline(always)]
-        pub const fn confch(&self, n: usize) -> u8 {
+        pub const fn confch(&self, n: usize) -> super::vals::Confch {
             assert!(n < 1usize);
             let offs = 0usize + n * 0usize;
             let val = (self.0 >> offs) & 0x03;
-            val as u8
+            super::vals::Confch::from_bits(val as u8)
         }
-        #[doc = "Channel 8 configuration."]
+        #[doc = "Channel 8 configuration (selects CONF0R..CONF2R). Index 0 is channel 8."]
         #[inline(always)]
-        pub const fn set_confch(&mut self, n: usize, val: u8) {
+        pub const fn set_confch(&mut self, n: usize, val: super::vals::Confch) {
             assert!(n < 1usize);
             let offs = 0usize + n * 0usize;
-            self.0 = (self.0 & !(0x03 << offs)) | (((val as u32) & 0x03) << offs);
+            self.0 = (self.0 & !(0x03 << offs)) | (((val.to_bits() as u32) & 0x03) << offs);
         }
     }
     impl Default for Confchr2 {
@@ -261,61 +261,61 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Confchr2 {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Confchr2 {{ confch[0]: {=u8:?} }}", self.confch(0usize))
+            defmt::write!(f, "Confchr2 {{ confch[0]: {:?} }}", self.confch(0usize))
         }
     }
-    #[doc = "configuration 0 register."]
+    #[doc = "configuration register (CONF0R..CONF2R)."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Confr(pub u32);
     impl Confr {
-        #[doc = "Twelve-bit calibration offset for configuration 0."]
+        #[doc = "Twelve-bit calibration offset."]
         #[must_use]
         #[inline(always)]
         pub const fn offset(&self) -> u16 {
             let val = (self.0 >> 0usize) & 0x0fff;
             val as u16
         }
-        #[doc = "Twelve-bit calibration offset for configuration 0."]
+        #[doc = "Twelve-bit calibration offset."]
         #[inline(always)]
         pub const fn set_offset(&mut self, val: u16) {
             self.0 = (self.0 & !(0x0fff << 0usize)) | (((val as u32) & 0x0fff) << 0usize);
         }
-        #[doc = "Gain setting for configuration 0."]
+        #[doc = "Gain setting."]
         #[must_use]
         #[inline(always)]
-        pub const fn gain(&self) -> u8 {
+        pub const fn gain(&self) -> super::vals::Gain {
             let val = (self.0 >> 20usize) & 0x07;
-            val as u8
+            super::vals::Gain::from_bits(val as u8)
         }
-        #[doc = "Gain setting for configuration 0."]
+        #[doc = "Gain setting."]
         #[inline(always)]
-        pub const fn set_gain(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x07 << 20usize)) | (((val as u32) & 0x07) << 20usize);
+        pub const fn set_gain(&mut self, val: super::vals::Gain) {
+            self.0 = (self.0 & !(0x07 << 20usize)) | (((val.to_bits() as u32) & 0x07) << 20usize);
         }
-        #[doc = "Single-ended mode for configuration 0."]
+        #[doc = "Single-ended mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn se(&self) -> u8 {
+        pub const fn se(&self) -> super::vals::Se {
             let val = (self.0 >> 26usize) & 0x03;
-            val as u8
+            super::vals::Se::from_bits(val as u8)
         }
-        #[doc = "Single-ended mode for configuration 0."]
+        #[doc = "Single-ended mode."]
         #[inline(always)]
-        pub const fn set_se(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 26usize)) | (((val as u32) & 0x03) << 26usize);
+        pub const fn set_se(&mut self, val: super::vals::Se) {
+            self.0 = (self.0 & !(0x03 << 26usize)) | (((val.to_bits() as u32) & 0x03) << 26usize);
         }
-        #[doc = "Common mode for configuration 0."]
+        #[doc = "Common mode."]
         #[must_use]
         #[inline(always)]
-        pub const fn common(&self) -> u8 {
+        pub const fn common(&self) -> super::vals::Common {
             let val = (self.0 >> 30usize) & 0x03;
-            val as u8
+            super::vals::Common::from_bits(val as u8)
         }
-        #[doc = "Common mode for configuration 0."]
+        #[doc = "Common mode."]
         #[inline(always)]
-        pub const fn set_common(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 30usize)) | (((val as u32) & 0x03) << 30usize);
+        pub const fn set_common(&mut self, val: super::vals::Common) {
+            self.0 = (self.0 & !(0x03 << 30usize)) | (((val.to_bits() as u32) & 0x03) << 30usize);
         }
     }
     impl Default for Confr {
@@ -340,7 +340,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Confr {{ offset: {=u16:?}, gain: {=u8:?}, se: {=u8:?}, common: {=u8:?} }}",
+                "Confr {{ offset: {=u16:?}, gain: {:?}, se: {:?}, common: {:?} }}",
                 self.offset(),
                 self.gain(),
                 self.se(),
@@ -413,17 +413,17 @@ pub mod regs {
         pub const fn set_rovrie(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "Reference voltage selection."]
+        #[doc = "Reference voltage selection (only in SDADC1)."]
         #[must_use]
         #[inline(always)]
-        pub const fn refv(&self) -> u8 {
+        pub const fn refv(&self) -> super::vals::Refv {
             let val = (self.0 >> 8usize) & 0x03;
-            val as u8
+            super::vals::Refv::from_bits(val as u8)
         }
-        #[doc = "Reference voltage selection."]
+        #[doc = "Reference voltage selection (only in SDADC1)."]
         #[inline(always)]
-        pub const fn set_refv(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 8usize)) | (((val as u32) & 0x03) << 8usize);
+        pub const fn set_refv(&mut self, val: super::vals::Refv) {
+            self.0 = (self.0 & !(0x03 << 8usize)) | (((val.to_bits() as u32) & 0x03) << 8usize);
         }
         #[doc = "Slow clock mode enable."]
         #[must_use]
@@ -461,26 +461,26 @@ pub mod regs {
         pub const fn set_pdi(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 12usize)) | (((val as u32) & 0x01) << 12usize);
         }
-        #[doc = "Launch a injected conversion synchronously with SDADC1."]
+        #[doc = "Launch an injected conversion synchronously with SDADC1 (not available in SDADC1)."]
         #[must_use]
         #[inline(always)]
         pub const fn jsync(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
             val != 0
         }
-        #[doc = "Launch a injected conversion synchronously with SDADC1."]
+        #[doc = "Launch an injected conversion synchronously with SDADC1 (not available in SDADC1)."]
         #[inline(always)]
         pub const fn set_jsync(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Launch regular conversion synchronously with SDADC1."]
+        #[doc = "Launch regular conversion synchronously with SDADC1 (not available in SDADC1)."]
         #[must_use]
         #[inline(always)]
         pub const fn rsync(&self) -> bool {
             let val = (self.0 >> 15usize) & 0x01;
             val != 0
         }
-        #[doc = "Launch regular conversion synchronously with SDADC1."]
+        #[doc = "Launch regular conversion synchronously with SDADC1 (not available in SDADC1)."]
         #[inline(always)]
         pub const fn set_rsync(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 15usize)) | (((val as u32) & 0x01) << 15usize);
@@ -554,7 +554,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr1 {{ eocalie: {=bool:?}, jeocie: {=bool:?}, jovrie: {=bool:?}, reocie: {=bool:?}, rovrie: {=bool:?}, refv: {=u8:?}, slowck: {=bool:?}, sbi: {=bool:?}, pdi: {=bool:?}, jsync: {=bool:?}, rsync: {=bool:?}, jdmaen: {=bool:?}, rdmaen: {=bool:?}, init: {=bool:?} }}",
+                "Cr1 {{ eocalie: {=bool:?}, jeocie: {=bool:?}, jovrie: {=bool:?}, reocie: {=bool:?}, rovrie: {=bool:?}, refv: {:?}, slowck: {=bool:?}, sbi: {=bool:?}, pdi: {=bool:?}, jsync: {=bool:?}, rsync: {=bool:?}, jdmaen: {=bool:?}, rdmaen: {=bool:?}, init: {=bool:?} }}",
                 self.eocalie(),
                 self.jeocie(),
                 self.jovrie(),
@@ -592,14 +592,14 @@ pub mod regs {
         #[doc = "Number of calibration sequences to be performed (number of valid configurations)."]
         #[must_use]
         #[inline(always)]
-        pub const fn calibcnt(&self) -> u8 {
+        pub const fn calibcnt(&self) -> super::vals::Calibcnt {
             let val = (self.0 >> 1usize) & 0x03;
-            val as u8
+            super::vals::Calibcnt::from_bits(val as u8)
         }
         #[doc = "Number of calibration sequences to be performed (number of valid configurations)."]
         #[inline(always)]
-        pub const fn set_calibcnt(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 1usize)) | (((val as u32) & 0x03) << 1usize);
+        pub const fn set_calibcnt(&mut self, val: super::vals::Calibcnt) {
+            self.0 = (self.0 & !(0x03 << 1usize)) | (((val.to_bits() as u32) & 0x03) << 1usize);
         }
         #[doc = "Start calibration."]
         #[must_use]
@@ -637,29 +637,29 @@ pub mod regs {
         pub const fn set_jds(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
         }
-        #[doc = "Trigger signal selection for launching injected conversions."]
+        #[doc = "Trigger signal selection for launching injected conversions. The trigger mapping differs per SDADC instance (see RM0313 SDADC_CR2)."]
         #[must_use]
         #[inline(always)]
         pub const fn jextsel(&self) -> u8 {
-            let val = (self.0 >> 8usize) & 0x0f;
+            let val = (self.0 >> 8usize) & 0x07;
             val as u8
         }
-        #[doc = "Trigger signal selection for launching injected conversions."]
+        #[doc = "Trigger signal selection for launching injected conversions. The trigger mapping differs per SDADC instance (see RM0313 SDADC_CR2)."]
         #[inline(always)]
         pub const fn set_jextsel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x0f << 8usize)) | (((val as u32) & 0x0f) << 8usize);
+            self.0 = (self.0 & !(0x07 << 8usize)) | (((val as u32) & 0x07) << 8usize);
         }
         #[doc = "Trigger enable and trigger edge selection for injected conversions."]
         #[must_use]
         #[inline(always)]
-        pub const fn jexten(&self) -> u8 {
+        pub const fn jexten(&self) -> super::vals::Jexten {
             let val = (self.0 >> 13usize) & 0x03;
-            val as u8
+            super::vals::Jexten::from_bits(val as u8)
         }
         #[doc = "Trigger enable and trigger edge selection for injected conversions."]
         #[inline(always)]
-        pub const fn set_jexten(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 13usize)) | (((val as u32) & 0x03) << 13usize);
+        pub const fn set_jexten(&mut self, val: super::vals::Jexten) {
+            self.0 = (self.0 & !(0x03 << 13usize)) | (((val.to_bits() as u32) & 0x03) << 13usize);
         }
         #[doc = "Start a conversion of the injected group of channels."]
         #[must_use]
@@ -752,7 +752,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr2 {{ adon: {=bool:?}, calibcnt: {=u8:?}, startcalib: {=bool:?}, jcont: {=bool:?}, jds: {=bool:?}, jextsel: {=u8:?}, jexten: {=u8:?}, jswstart: {=bool:?}, rch: {=u8:?}, rcont: {=bool:?}, rswstart: {=bool:?}, fast: {=bool:?} }}",
+                "Cr2 {{ adon: {=bool:?}, calibcnt: {:?}, startcalib: {=bool:?}, jcont: {=bool:?}, jds: {=bool:?}, jextsel: {=u8:?}, jexten: {:?}, jswstart: {=bool:?}, rch: {=u8:?}, rcont: {=bool:?}, rswstart: {=bool:?}, fast: {=bool:?} }}",
                 self.adon(),
                 self.calibcnt(),
                 self.startcalib(),
@@ -972,6 +972,118 @@ pub mod regs {
             defmt::write!(f, "Jchgr {{ jchg: {=u16:?} }}", self.jchg())
         }
     }
+    #[doc = "SDADC1 and SDADC2 injected data register (only in SDADC1)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Jdata12r(pub u32);
+    impl Jdata12r {
+        #[doc = "Injected group conversion data for SDADC1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn jdata1(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Injected group conversion data for SDADC1."]
+        #[inline(always)]
+        pub const fn set_jdata1(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        }
+        #[doc = "Injected group conversion data for SDADC2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn jdata2(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Injected group conversion data for SDADC2."]
+        #[inline(always)]
+        pub const fn set_jdata2(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
+        }
+    }
+    impl Default for Jdata12r {
+        #[inline(always)]
+        fn default() -> Jdata12r {
+            Jdata12r(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Jdata12r {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Jdata12r")
+                .field("jdata1", &self.jdata1())
+                .field("jdata2", &self.jdata2())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Jdata12r {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Jdata12r {{ jdata1: {=u16:?}, jdata2: {=u16:?} }}",
+                self.jdata1(),
+                self.jdata2()
+            )
+        }
+    }
+    #[doc = "SDADC1 and SDADC3 injected data register (only in SDADC1)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Jdata13r(pub u32);
+    impl Jdata13r {
+        #[doc = "Injected group conversion data for SDADC1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn jdata1(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Injected group conversion data for SDADC1."]
+        #[inline(always)]
+        pub const fn set_jdata1(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        }
+        #[doc = "Injected group conversion data for SDADC3."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn jdata3(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Injected group conversion data for SDADC3."]
+        #[inline(always)]
+        pub const fn set_jdata3(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
+        }
+    }
+    impl Default for Jdata13r {
+        #[inline(always)]
+        fn default() -> Jdata13r {
+            Jdata13r(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Jdata13r {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Jdata13r")
+                .field("jdata1", &self.jdata1())
+                .field("jdata3", &self.jdata3())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Jdata13r {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Jdata13r {{ jdata1: {=u16:?}, jdata3: {=u16:?} }}",
+                self.jdata1(),
+                self.jdata3()
+            )
+        }
+    }
     #[doc = "data register for injected group."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -1028,6 +1140,118 @@ pub mod regs {
             )
         }
     }
+    #[doc = "SDADC1 and SDADC2 regular data register (only in SDADC1)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Rdata12r(pub u32);
+    impl Rdata12r {
+        #[doc = "Regular conversion data for SDADC1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rdata1(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Regular conversion data for SDADC1."]
+        #[inline(always)]
+        pub const fn set_rdata1(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        }
+        #[doc = "Regular conversion data for SDADC2."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rdata2(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Regular conversion data for SDADC2."]
+        #[inline(always)]
+        pub const fn set_rdata2(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
+        }
+    }
+    impl Default for Rdata12r {
+        #[inline(always)]
+        fn default() -> Rdata12r {
+            Rdata12r(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rdata12r {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Rdata12r")
+                .field("rdata1", &self.rdata1())
+                .field("rdata2", &self.rdata2())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rdata12r {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Rdata12r {{ rdata1: {=u16:?}, rdata2: {=u16:?} }}",
+                self.rdata1(),
+                self.rdata2()
+            )
+        }
+    }
+    #[doc = "SDADC1 and SDADC3 regular data register (only in SDADC1)."]
+    #[repr(transparent)]
+    #[derive(Copy, Clone, Eq, PartialEq)]
+    pub struct Rdata13r(pub u32);
+    impl Rdata13r {
+        #[doc = "Regular conversion data for SDADC1."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rdata1(&self) -> u16 {
+            let val = (self.0 >> 0usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Regular conversion data for SDADC1."]
+        #[inline(always)]
+        pub const fn set_rdata1(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        }
+        #[doc = "Regular conversion data for SDADC3."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn rdata3(&self) -> u16 {
+            let val = (self.0 >> 16usize) & 0xffff;
+            val as u16
+        }
+        #[doc = "Regular conversion data for SDADC3."]
+        #[inline(always)]
+        pub const fn set_rdata3(&mut self, val: u16) {
+            self.0 = (self.0 & !(0xffff << 16usize)) | (((val as u32) & 0xffff) << 16usize);
+        }
+    }
+    impl Default for Rdata13r {
+        #[inline(always)]
+        fn default() -> Rdata13r {
+            Rdata13r(0)
+        }
+    }
+    #[cfg(feature = "debug")]
+    impl core::fmt::Debug for Rdata13r {
+        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+            f.debug_struct("Rdata13r")
+                .field("rdata1", &self.rdata1())
+                .field("rdata3", &self.rdata3())
+                .finish()
+        }
+    }
+    #[cfg(feature = "defmt")]
+    impl defmt::Format for Rdata13r {
+        fn format(&self, f: defmt::Formatter) {
+            defmt::write!(
+                f,
+                "Rdata13r {{ rdata1: {=u16:?}, rdata3: {=u16:?} }}",
+                self.rdata1(),
+                self.rdata3()
+            )
+        }
+    }
     #[doc = "data register for the regular channel."]
     #[repr(transparent)]
     #[derive(Copy, Clone, Eq, PartialEq)]
@@ -1062,6 +1286,266 @@ pub mod regs {
     impl defmt::Format for Rdatar {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(f, "Rdatar {{ rdata: {=u16:?} }}", self.rdata())
+        }
+    }
+}
+pub mod vals {
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Calibcnt {
+        #[doc = "One calibration sequence to calculate OFFSET0\\[11:0\\]
+(for SDADC_CONF0R)."]
+        One = 0x0,
+        #[doc = "Two calibration sequences to calculate OFFSET0\\[11:0\\]
+and OFFSET1\\[11:0\\]."]
+        Two = 0x01,
+        #[doc = "Three calibration sequences to calculate OFFSET0\\[11:0\\], OFFSET1\\[11:0\\]
+and OFFSET2\\[11:0\\]."]
+        Three = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Calibcnt {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Calibcnt {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Calibcnt {
+        #[inline(always)]
+        fn from(val: u8) -> Calibcnt {
+            Calibcnt::from_bits(val)
+        }
+    }
+    impl From<Calibcnt> for u8 {
+        #[inline(always)]
+        fn from(val: Calibcnt) -> u8 {
+            Calibcnt::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Common {
+        #[doc = "Common mode is ground (VSSSD)."]
+        Vsssd = 0x0,
+        #[doc = "Common mode is VCM (VDDSDx/2)."]
+        VddsdDiv2 = 0x01,
+        #[doc = "Common mode is VDDSDx."]
+        Vddsd = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Common {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Common {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Common {
+        #[inline(always)]
+        fn from(val: u8) -> Common {
+            Common::from_bits(val)
+        }
+    }
+    impl From<Common> for u8 {
+        #[inline(always)]
+        fn from(val: Common) -> u8 {
+            Common::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Confch {
+        #[doc = "Channel uses the configuration specified in SDADC_CONF0R."]
+        Conf0 = 0x0,
+        #[doc = "Channel uses the configuration specified in SDADC_CONF1R."]
+        Conf1 = 0x01,
+        #[doc = "Channel uses the configuration specified in SDADC_CONF2R."]
+        Conf2 = 0x02,
+        _RESERVED_3 = 0x03,
+    }
+    impl Confch {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Confch {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Confch {
+        #[inline(always)]
+        fn from(val: u8) -> Confch {
+            Confch::from_bits(val)
+        }
+    }
+    impl From<Confch> for u8 {
+        #[inline(always)]
+        fn from(val: Confch) -> u8 {
+            Confch::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Gain {
+        #[doc = "1x gain."]
+        X1 = 0x0,
+        #[doc = "2x gain."]
+        X2 = 0x01,
+        #[doc = "4x gain."]
+        X4 = 0x02,
+        #[doc = "8x gain."]
+        X8 = 0x03,
+        #[doc = "16x gain."]
+        X16 = 0x04,
+        #[doc = "32x gain."]
+        X32 = 0x05,
+        _RESERVED_6 = 0x06,
+        #[doc = "0.5x gain."]
+        X0_5 = 0x07,
+    }
+    impl Gain {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Gain {
+            unsafe { core::mem::transmute(val & 0x07) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Gain {
+        #[inline(always)]
+        fn from(val: u8) -> Gain {
+            Gain::from_bits(val)
+        }
+    }
+    impl From<Gain> for u8 {
+        #[inline(always)]
+        fn from(val: Gain) -> u8 {
+            Gain::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Jexten {
+        #[doc = "Trigger detection is disabled."]
+        Disable = 0x0,
+        #[doc = "Each rising edge on the selected trigger makes a request to launch an injected conversion."]
+        RisingEdge = 0x01,
+        #[doc = "Each falling edge on the selected trigger makes a request to launch an injected conversion."]
+        FallingEdge = 0x02,
+        #[doc = "Both rising and falling edges on the selected trigger make requests to launch injected conversions."]
+        BothEdges = 0x03,
+    }
+    impl Jexten {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Jexten {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Jexten {
+        #[inline(always)]
+        fn from(val: u8) -> Jexten {
+            Jexten::from_bits(val)
+        }
+    }
+    impl From<Jexten> for u8 {
+        #[inline(always)]
+        fn from(val: Jexten) -> u8 {
+            Jexten::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Refv {
+        #[doc = "External reference, the VREFSD+ pin must be forced externally."]
+        External = 0x0,
+        #[doc = "Internal reference forced to the 1.2 V bandgap voltage."]
+        Internal1v2 = 0x01,
+        #[doc = "Internal reference forced to the 1.8 V bandgap voltage."]
+        Internal1v8 = 0x02,
+        #[doc = "Internal reference forced to VDDSDx."]
+        Vddsd = 0x03,
+    }
+    impl Refv {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Refv {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Refv {
+        #[inline(always)]
+        fn from(val: u8) -> Refv {
+            Refv::from_bits(val)
+        }
+    }
+    impl From<Refv> for u8 {
+        #[inline(always)]
+        fn from(val: Refv) -> u8 {
+            Refv::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Se {
+        #[doc = "Conversions are executed in differential mode."]
+        Differential = 0x0,
+        #[doc = "Conversions are executed in single-ended offset mode."]
+        SingleEndedOffset = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "Conversions are executed in single-ended zero-volt reference mode."]
+        SingleEndedZeroReference = 0x03,
+    }
+    impl Se {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Se {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Se {
+        #[inline(always)]
+        fn from(val: u8) -> Se {
+            Se::from_bits(val)
+        }
+    }
+    impl From<Se> for u8 {
+        #[inline(always)]
+        fn from(val: Se) -> u8 {
+            Se::to_bits(val)
         }
     }
 }

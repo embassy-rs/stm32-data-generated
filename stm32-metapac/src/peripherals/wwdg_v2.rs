@@ -53,14 +53,14 @@ pub mod regs {
         pub const fn set_w(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
         }
-        #[doc = "Early wakeup interrupt"]
+        #[doc = "Early wakeup interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ewi(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Early wakeup interrupt"]
+        #[doc = "Early wakeup interrupt enable"]
         #[inline(always)]
         pub const fn set_ewi(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
@@ -123,14 +123,14 @@ pub mod regs {
         pub const fn set_t(&mut self, val: u8) {
             self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
         }
-        #[doc = "Activation bit (true is enabled, false is disabled)"]
+        #[doc = "Watchdog activated"]
         #[must_use]
         #[inline(always)]
         pub const fn wdga(&self) -> bool {
             let val = (self.0 >> 7usize) & 0x01;
             val != 0
         }
-        #[doc = "Activation bit (true is enabled, false is disabled)"]
+        #[doc = "Watchdog activated"]
         #[inline(always)]
         pub const fn set_wdga(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
@@ -200,21 +200,21 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum Wdgtb {
-        #[doc = "Counter clock (PCLK1 div 4096) div 1"]
+        #[doc = "Counter clock (PCLK div 4096) div 1"]
         Div1 = 0x0,
-        #[doc = "Counter clock (PCLK1 div 4096) div 2"]
+        #[doc = "Counter clock (PCLK div 4096) div 2"]
         Div2 = 0x01,
-        #[doc = "Counter clock (PCLK1 div 4096) div 4"]
+        #[doc = "Counter clock (PCLK div 4096) div 4"]
         Div4 = 0x02,
-        #[doc = "Counter clock (PCLK1 div 4096) div 8"]
+        #[doc = "Counter clock (PCLK div 4096) div 8"]
         Div8 = 0x03,
-        #[doc = "Counter clock (PCLK1 div 4096) div 16"]
+        #[doc = "Counter clock (PCLK div 4096) div 16"]
         Div16 = 0x04,
-        #[doc = "Counter clock (PCLK1 div 4096) div 32"]
+        #[doc = "Counter clock (PCLK div 4096) div 32"]
         Div32 = 0x05,
-        #[doc = "Counter clock (PCLK1 div 4096) div 64"]
+        #[doc = "Counter clock (PCLK div 4096) div 64"]
         Div64 = 0x06,
-        #[doc = "Counter clock (PCLK1 div 4096) div 128"]
+        #[doc = "Counter clock (PCLK div 4096) div 128"]
         Div128 = 0x07,
     }
     impl Wdgtb {

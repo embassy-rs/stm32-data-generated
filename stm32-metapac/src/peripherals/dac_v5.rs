@@ -1010,7 +1010,7 @@ pub mod vals {
         Disabled = 0x0,
         #[doc = "Noise wave generation enabled"]
         Noise = 0x01,
-        #[doc = "Triangle wave generation enabled"]
+        #[doc = "Triangle wave generation enabled (value 3 is also triangle on STM32L4+; reserved on STM32L5)"]
         Triangle = 0x02,
         _RESERVED_3 = 0x03,
     }

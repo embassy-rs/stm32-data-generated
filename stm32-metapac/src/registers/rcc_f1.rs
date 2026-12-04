@@ -999,7 +999,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "pllmul",
-                    description: Some("PLL Multiplication Factor"),
+                    description: Some("PLL multiplication factor. Value 0b1111 also selects x16."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 4,
                     array: None,
@@ -1437,7 +1437,7 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 5,
                 },
                 EnumVariant {
-                    name: "Pll",
+                    name: "PllDiv2",
                     description: Some("PLL clock divided by 2 selected"),
                     value: 7,
                 },
@@ -1537,7 +1537,9 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "HseDivPrediv",
-                    description: Some("HSE divided by PREDIV selected as PLL input clock"),
+                    description: Some(
+                        "HSE oscillator clock (divided by 2 if PLLXTPRE is set) selected as PLL input clock",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
@@ -1607,8 +1609,8 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 0,
                 },
                 EnumVariant {
-                    name: "Hse",
-                    description: Some("HSE oscillator clock divided by a prescaler used as RTC clock"),
+                    name: "HseDiv128",
+                    description: Some("HSE oscillator clock divided by 128 used as RTC clock"),
                     value: 3,
                 },
                 EnumVariant {

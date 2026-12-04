@@ -52,7 +52,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "pcr",
-                description: Some("PC Card/NAND Flash control register"),
+                description: Some("NAND Flash control register"),
                 array: None,
                 byte_offset: 0x80,
                 inner: BlockItemInner::Register(Register {
@@ -389,14 +389,6 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
-                Field {
-                    name: "fmcen",
-                    description: Some("FMC controller enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
             ],
         },
         FieldSet {
@@ -584,7 +576,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Pcr",
             extends: None,
-            description: Some("PC Card/NAND Flash control register"),
+            description: Some("NAND Flash control register"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -668,35 +660,13 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "cntb1en",
-                    description: Some("Counter Bank 1 enable"),
+                    name: "cntben",
+                    description: Some(
+                        "Counter bank enable. Enables the chip select counter for PSRAM/NOR bank n+1 (index 0 = bank 1).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cntb2en",
-                    description: Some("Counter Bank 2 enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cntb3en",
-                    description: Some("Counter Bank 3 enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "cntb4en",
-                    description: Some("Counter Bank 4 enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
-                    bit_size: 1,
-                    array: None,
+                    array: Some(Array::Regular(RegularArray { len: 4, stride: 1 })),
                     enumm: None,
                 },
             ],
@@ -934,11 +904,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Bits16",
                     description: Some("Memory data bus width 16 bits"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "Bits32",
-                    description: Some("Memory data bus width 32 bits"),
-                    value: 2,
                 },
                 EnumVariant {
                     name: "Bits8",

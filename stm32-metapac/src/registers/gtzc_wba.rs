@@ -3,90 +3,6 @@ use crate::metadata::ir::*;
 pub(crate) static REGISTERS: IR = IR {
     blocks: &[
         Block {
-            name: "GtzcTzsc",
-            extends: None,
-            description: Some("GTZC_TZSC address block description."),
-            items: &[
-                BlockItem {
-                    name: "tzsc_cr",
-                    description: Some("GTZC1 TZSC control register."),
-                    array: None,
-                    byte_offset: 0x0,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscCr"),
-                    }),
-                },
-                BlockItem {
-                    name: "tzsc_seccfgr1",
-                    description: Some("GTZC1 TZSC secure configuration register 1."),
-                    array: None,
-                    byte_offset: 0x10,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscSeccfgr1"),
-                    }),
-                },
-                BlockItem {
-                    name: "tzsc_seccfgr2",
-                    description: Some("GTZC1 TZSC secure configuration register 2."),
-                    array: None,
-                    byte_offset: 0x14,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscSeccfgr2"),
-                    }),
-                },
-                BlockItem {
-                    name: "tzsc_seccfgr3",
-                    description: Some("GTZC1 TZSC secure configuration register 3."),
-                    array: None,
-                    byte_offset: 0x18,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscSeccfgr3"),
-                    }),
-                },
-                BlockItem {
-                    name: "tzsc_privcfgr1",
-                    description: Some("GTZC1 TZSC privilege configuration register 1."),
-                    array: None,
-                    byte_offset: 0x20,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscPrivcfgr1"),
-                    }),
-                },
-                BlockItem {
-                    name: "tzsc_privcfgr2",
-                    description: Some("GTZC1 TZSC privilege configuration register 2."),
-                    array: None,
-                    byte_offset: 0x24,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscPrivcfgr2"),
-                    }),
-                },
-                BlockItem {
-                    name: "tzsc_privcfgr3",
-                    description: Some("GTZC1 TZSC privilege configuration register 3."),
-                    array: None,
-                    byte_offset: 0x28,
-                    inner: BlockItemInner::Register(Register {
-                        access: Access::ReadWrite,
-                        bit_size: 32,
-                        fieldset: Some("TzscPrivcfgr3"),
-                    }),
-                },
-            ],
-        },
-        Block {
             name: "Mpcbb",
             extends: None,
             description: Some("Block-based memory protection controller."),
@@ -115,8 +31,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "seccfgr",
-                    description: Some("MPCBB security configuration register."),
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                    description: Some("MPCBB security configuration for super-block register."),
+                    array: Some(Array::Regular(RegularArray { len: 28, stride: 4 })),
                     byte_offset: 0x100,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
@@ -126,8 +42,8 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 BlockItem {
                     name: "privcfgr",
-                    description: Some("MPCBB privilege configuration register."),
-                    array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                    description: Some("MPCBB privilege configuration for super-block register."),
+                    array: Some(Array::Regular(RegularArray { len: 28, stride: 4 })),
                     byte_offset: 0x200,
                     inner: BlockItemInner::Register(Register {
                         access: Access::ReadWrite,
@@ -140,7 +56,7 @@ pub(crate) static REGISTERS: IR = IR {
         Block {
             name: "Tzic",
             extends: None,
-            description: Some("TrustZone interrupt controller."),
+            description: Some("TrustZone illegal access controller."),
             items: &[
                 BlockItem {
                     name: "ier",
@@ -177,6 +93,138 @@ pub(crate) static REGISTERS: IR = IR {
                 },
             ],
         },
+        Block {
+            name: "Tzsc",
+            extends: None,
+            description: Some("TrustZone security controller."),
+            items: &[
+                BlockItem {
+                    name: "cr",
+                    description: Some("TZSC control register."),
+                    array: None,
+                    byte_offset: 0x0,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Cr"),
+                    }),
+                },
+                BlockItem {
+                    name: "seccfgr1",
+                    description: Some("TZSC secure configuration register 1."),
+                    array: None,
+                    byte_offset: 0x10,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Seccfgr1"),
+                    }),
+                },
+                BlockItem {
+                    name: "seccfgr2",
+                    description: Some("TZSC secure configuration register 2."),
+                    array: None,
+                    byte_offset: 0x14,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Seccfgr2"),
+                    }),
+                },
+                BlockItem {
+                    name: "seccfgr3",
+                    description: Some("TZSC secure configuration register 3."),
+                    array: None,
+                    byte_offset: 0x18,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Seccfgr3"),
+                    }),
+                },
+                BlockItem {
+                    name: "privcfgr1",
+                    description: Some("TZSC privilege configuration register 1."),
+                    array: None,
+                    byte_offset: 0x20,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Privcfgr1"),
+                    }),
+                },
+                BlockItem {
+                    name: "privcfgr2",
+                    description: Some("TZSC privilege configuration register 2."),
+                    array: None,
+                    byte_offset: 0x24,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Privcfgr2"),
+                    }),
+                },
+                BlockItem {
+                    name: "privcfgr3",
+                    description: Some("TZSC privilege configuration register 3."),
+                    array: None,
+                    byte_offset: 0x28,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Privcfgr3"),
+                    }),
+                },
+                BlockItem {
+                    name: "mpcwm1acfgr",
+                    description: Some(
+                        "TZSC memory 1 sub-region A watermark configuration register (only on STM32WBA2x).",
+                    ),
+                    array: None,
+                    byte_offset: 0x40,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Mpcwmcfgr"),
+                    }),
+                },
+                BlockItem {
+                    name: "mpcwm1ar",
+                    description: Some("TZSC memory 1 sub-region A watermark register (only on STM32WBA2x)."),
+                    array: None,
+                    byte_offset: 0x44,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Mpcwmar"),
+                    }),
+                },
+                BlockItem {
+                    name: "mpcwm1bcfgr",
+                    description: Some(
+                        "TZSC memory 1 sub-region B watermark configuration register (only on STM32WBA2x).",
+                    ),
+                    array: None,
+                    byte_offset: 0x48,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Mpcwmcfgr"),
+                    }),
+                },
+                BlockItem {
+                    name: "mpcwm1br",
+                    description: Some("TZSC memory 1 sub-region B watermark register (only on STM32WBA2x)."),
+                    array: None,
+                    byte_offset: 0x4c,
+                    inner: BlockItemInner::Register(Register {
+                        access: Access::ReadWrite,
+                        bit_size: 32,
+                        fieldset: Some("Mpcwmbr"),
+                    }),
+                },
+            ],
+        },
     ],
     fieldsets: &[
         FieldSet {
@@ -186,9 +234,25 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "splck",
-                description: None,
+                description: Some("Security/privilege configuration lock for super-block n."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 28, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Cr",
+            extends: None,
+            description: Some("TZSC control register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "lck",
+                description: Some(
+                    "Lock the configuration of the TZSC SECCFGRn and PRIVCFGRn registers until next reset.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
                 array: None,
                 enumm: None,
             }],
@@ -200,7 +264,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "cf",
-                description: None,
+                description: Some("Clear the illegal access flag, one bit per source."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -214,7 +278,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "ie",
-                description: None,
+                description: Some("Illegal access interrupt enable, one bit per source."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -229,7 +293,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "glock",
-                    description: None,
+                    description: Some("Lock the control register of the MPCBB until next reset."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -237,7 +301,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "invsecstate",
-                    description: None,
+                    description: Some(
+                        "SRAM clocks security state. Inverts the MPCBB security state reported to the RCC.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -245,8 +311,104 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "srwiladis",
-                    description: None,
+                    description: Some("Secure read/write illegal access disable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Mpcwmar",
+            extends: None,
+            description: Some("TZSC memory sub-region A watermark register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "suba_start",
+                    description: Some(
+                        "Start of sub-region A, in units of the watermark granularity, relative to the start of the region.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 11,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "suba_length",
+                    description: Some(
+                        "Length of sub-region A, in units of the watermark granularity. Zero disables the sub-region.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 12,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Mpcwmbr",
+            extends: None,
+            description: Some("TZSC memory sub-region B watermark register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "subb_start",
+                    description: Some(
+                        "Start of sub-region B, in units of the watermark granularity, relative to the start of the region.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 11,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "subb_length",
+                    description: Some(
+                        "Length of sub-region B, in units of the watermark granularity. Zero disables the sub-region.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 12,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Mpcwmcfgr",
+            extends: None,
+            description: Some("TZSC memory sub-region watermark configuration register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "sren",
+                    description: Some("Sub-region enable."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "srlock",
+                    description: Some("Sub-region lock. Once set, it can be cleared only by a system reset."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "sec",
+                    description: Some("Secure sub-region. Taken into account only if SREN is set."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "priv_",
+                    description: Some("Privileged sub-region. Taken into account only if SREN is set."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -256,65 +418,21 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Privcfgr",
             extends: None,
-            description: Some("MPCBB privilege configuration register."),
+            description: Some("MPCBB privilege configuration for super-block register."),
             bit_size: 32,
             fields: &[Field {
                 name: "priv_",
-                description: None,
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Seccfgr",
-            extends: None,
-            description: Some("MPCBB security configuration register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "sec",
-                description: None,
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Sr",
-            extends: None,
-            description: Some("TZIC status register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "f",
-                description: None,
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "TzscCr",
-            extends: None,
-            description: Some("GTZC1 TZSC control register."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "lck",
-                description: Some(
-                    "Lock the configuration of TZSC_SECCFGRn and TZSC_PRIVCFGRn registers until next reset.",
-                ),
+                description: Some("Privileged configuration for block n of the super-block."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
-                array: None,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
                 enumm: None,
             }],
         },
         FieldSet {
-            name: "TzscPrivcfgr1",
+            name: "Privcfgr1",
             extends: None,
-            description: Some("GTZC1 TZSC privilege configuration register 1."),
+            description: Some("TZSC privilege configuration register 1."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -327,7 +445,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim3priv",
-                    description: Some("Privileged access mode for TIM3."),
+                    description: Some("Privileged access mode for TIM3 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -335,7 +453,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4priv",
-                    description: Some("Privileged access mode for TIM4."),
+                    description: Some(
+                        "Privileged access mode for TIM4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -343,7 +463,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wwdgpriv",
-                    description: Some("Privileged access mode for WWDG."),
+                    description: Some("Privileged access mode for WWDG (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -359,7 +479,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi2priv",
-                    description: Some("Privileged access mode for SPI2."),
+                    description: Some(
+                        "Privileged access mode for SPI2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -367,7 +489,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart2priv",
-                    description: Some("Privileged access mode for USART2."),
+                    description: Some("Privileged access mode for USART2 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -375,7 +497,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart3priv",
-                    description: Some("Privileged access mode for USART3."),
+                    description: Some(
+                        "Privileged access mode for USART3 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -391,7 +515,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c2priv",
-                    description: Some("Privileged access mode for I2C2."),
+                    description: Some(
+                        "Privileged access mode for I2C2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -399,7 +525,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c4priv",
-                    description: Some("Privileged access mode for I2C4."),
+                    description: Some(
+                        "Privileged access mode for I2C4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -416,14 +544,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "TzscPrivcfgr2",
+            name: "Privcfgr2",
             extends: None,
-            description: Some("GTZC1 TZSC privilege configuration register 2."),
+            description: Some("TZSC privilege configuration register 2."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim1priv",
-                    description: Some("Privileged access mode for TIM1."),
+                    description: Some("Privileged access mode for TIM1 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -431,7 +559,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi1priv",
-                    description: Some("Privileged access mode for SPI1PRIV."),
+                    description: Some("Privileged access mode for SPI1 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -470,6 +598,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "usbpriv",
+                    description: Some(
+                        "Privileged access mode for USB (only on STM32WBA2x). This bit is reserved on STM32WBA23xx devices.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "spi3priv",
                     description: Some("Privileged access mode for SPI3."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
@@ -503,7 +641,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "comppriv",
-                    description: Some("Privileged access mode for COMP."),
+                    description: Some("Privileged access mode for COMP (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -519,7 +657,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefbufpriv",
-                    description: Some("Privileged access mode for VREFBUF."),
+                    description: Some(
+                        "Privileged access mode for VREFBUF (only on STM32WBA6x). This bit is reserved on STM32WBA63/64xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -528,9 +668,9 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "TzscPrivcfgr3",
+            name: "Privcfgr3",
             extends: None,
-            description: Some("GTZC1 TZSC privilege configuration register 3."),
+            description: Some("TZSC privilege configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -543,14 +683,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tscpriv",
-                    description: Some("Privileged access mode for TSC."),
+                    description: Some("Privileged access mode for TSC (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "icache_regpriv",
+                    name: "icachepriv",
                     description: Some("Privileged access mode for ICACHE registers."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -559,7 +699,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otgpriv",
-                    description: Some("Privileged access mode for USB OTG_HS."),
+                    description: Some(
+                        "Privileged access mode for USB OTG_HS (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -591,7 +733,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "saespriv",
-                    description: Some("Privileged access mode for SAES."),
+                    description: Some("Privileged access mode for SAES (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -606,6 +748,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "xspi1priv",
+                    description: Some("Privileged access mode for XSPI1 and DLYBXS1 (only on STM32WBA2x)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "ramcfgpriv",
                     description: Some("Privileged access mode for RAMCFG."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
@@ -615,7 +765,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "radiopriv",
-                    description: Some("Privileged access mode for 2."),
+                    description: Some("Privileged access mode for 2.4 GHz RADIO."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -632,9 +782,23 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "TzscSeccfgr1",
+            name: "Seccfgr",
             extends: None,
-            description: Some("GTZC1 TZSC secure configuration register 1."),
+            description: Some("MPCBB security configuration for super-block register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "sec",
+                description: Some("Security configuration for block n of the super-block."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 1,
+                array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "Seccfgr1",
+            extends: None,
+            description: Some("TZSC secure configuration register 1."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -647,7 +811,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim3sec",
-                    description: Some("Secure access mode for TIM3."),
+                    description: Some("Secure access mode for TIM3 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -655,7 +819,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tim4sec",
-                    description: Some("Secure access mode for TIM4."),
+                    description: Some(
+                        "Secure access mode for TIM4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
@@ -663,7 +829,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wwdgsec",
-                    description: Some("Secure access mode for WWDG."),
+                    description: Some("Secure access mode for WWDG (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
@@ -679,7 +845,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi2sec",
-                    description: Some("Secure access mode for SPI2."),
+                    description: Some(
+                        "Secure access mode for SPI2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -687,7 +855,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart2sec",
-                    description: Some("Secure access mode for USART2."),
+                    description: Some("Secure access mode for USART2 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -695,7 +863,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "usart3sec",
-                    description: Some("Secure access mode for USART3."),
+                    description: Some(
+                        "Secure access mode for USART3 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -711,7 +881,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c2sec",
-                    description: Some("Secure access mode for I2C2."),
+                    description: Some(
+                        "Secure access mode for I2C2 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -719,7 +891,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c4sec",
-                    description: Some("Secure access mode for I2C4."),
+                    description: Some(
+                        "Secure access mode for I2C4 (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
                     array: None,
@@ -736,14 +910,14 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "TzscSeccfgr2",
+            name: "Seccfgr2",
             extends: None,
-            description: Some("GTZC1 TZSC secure configuration register 2."),
+            description: Some("TZSC secure configuration register 2."),
             bit_size: 32,
             fields: &[
                 Field {
                     name: "tim1sec",
-                    description: Some("Secure access mode for TIM1."),
+                    description: Some("Secure access mode for TIM1 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -751,7 +925,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "spi1sec",
-                    description: Some("Secure access mode for SPI1."),
+                    description: Some("Secure access mode for SPI1 (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
@@ -790,6 +964,16 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "usbsec",
+                    description: Some(
+                        "Secure access mode for USB (only on STM32WBA2x). This bit is reserved on STM32WBA23xx devices.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "spi3sec",
                     description: Some("Secure access mode for SPI3."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
@@ -823,7 +1007,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "compsec",
-                    description: Some("Secure access mode for COMP."),
+                    description: Some("Secure access mode for COMP (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -839,7 +1023,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vrefbufsec",
-                    description: Some("Secure access mode for VREFBUF."),
+                    description: Some(
+                        "Secure access mode for VREFBUF (only on STM32WBA6x). This bit is reserved on STM32WBA63/64xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
@@ -848,9 +1034,9 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
-            name: "TzscSeccfgr3",
+            name: "Seccfgr3",
             extends: None,
-            description: Some("GTZC1 TZSC secure configuration register 3."),
+            description: Some("TZSC secure configuration register 3."),
             bit_size: 32,
             fields: &[
                 Field {
@@ -863,14 +1049,14 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tscsec",
-                    description: Some("Secure access mode for TSC."),
+                    description: Some("Secure access mode for TSC (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "icache_regsec",
+                    name: "icachesec",
                     description: Some("Secure access mode for ICACHE registers."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
@@ -879,7 +1065,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "otgsec",
-                    description: Some("Secure access mode for USB OTG_HS."),
+                    description: Some(
+                        "Secure access mode for USB OTG_HS (only on STM32WBA6x). This bit is reserved on STM32WBA63xx devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
@@ -911,7 +1099,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "saessec",
-                    description: Some("Secure access mode for SAES."),
+                    description: Some("Secure access mode for SAES (only on STM32WBA5x, STM32WBA6x)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
@@ -926,6 +1114,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "xspi1sec",
+                    description: Some("Secure access mode for XSPI1 and DLYBXS1 (only on STM32WBA2x)."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "ramcfgsec",
                     description: Some("Secure access mode for RAMCFG."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
@@ -935,7 +1131,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "radiosec",
-                    description: Some("Secure access mode for 2."),
+                    description: Some("Secure access mode for 2.4 GHz RADIO."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -950,6 +1146,20 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Sr",
+            extends: None,
+            description: Some("TZIC status register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "f",
+                description: Some("Illegal access flag, one bit per source."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
         },
     ],
     enums: &[],

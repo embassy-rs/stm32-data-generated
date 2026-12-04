@@ -14,20 +14,20 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             kernel_clock: Mux(PeripheralRccMux {
                 clock: None,
                 register: Some("CCIPR"),
-                field: Some("ADC1SEL"),
+                field: Some("ADCSEL"),
                 prescaler: None,
             }),
             enable: Some(PeripheralRccRegister {
                 register: "APBENR2",
-                field: "ADC1EN",
+                field: "ADCEN",
             }),
             reset: Some(PeripheralRccRegister {
                 register: "APBRSTR2",
-                field: "ADC1RST",
+                field: "ADCRST",
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APBSMENR2",
-                field: "ADC1SMEN",
+                field: "ADCSMEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -216,7 +216,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         address: 0x40015800,
         registers: Some(PeripheralRegisters {
             kind: "dbgmcu",
-            version: "c0",
+            version: "g0",
             block: "DBGMCU",
             ir: &dbgmcu::REGISTERS,
         }),
@@ -438,7 +438,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
-            kernel_clock: Clock("PCLK1"),
+            kernel_clock: Mux(PeripheralRccMux {
+                clock: None,
+                register: Some("CCIPR"),
+                field: Some("FDCAN1SEL"),
+                prescaler: None,
+            }),
             enable: Some(PeripheralRccRegister {
                 register: "APBENR1",
                 field: "FDCAN1EN",
@@ -447,7 +452,10 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 register: "APBRSTR1",
                 field: "FDCAN1RST",
             }),
-            stop_enable: None,
+            stop_enable: Some(PeripheralRccRegister {
+                register: "APBSMENR1",
+                field: "FDCAN1SMEN",
+            }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
                 modes: StopModes {
@@ -1233,7 +1241,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK1",
-            kernel_clock: Clock("PCLK1"),
+            kernel_clock: Mux(PeripheralRccMux {
+                clock: None,
+                register: Some("CSR1"),
+                field: Some("RTCSEL"),
+                prescaler: None,
+            }),
             enable: Some(PeripheralRccRegister {
                 register: "APBENR1",
                 field: "RTCAPBEN",
@@ -3875,7 +3888,7 @@ pub mod bdma;
 pub mod can;
 #[path = "../registers/crc_v3.rs"]
 pub mod crc;
-#[path = "../registers/dbgmcu_c0.rs"]
+#[path = "../registers/dbgmcu_g0.rs"]
 pub mod dbgmcu;
 #[path = "../registers/dmamux_v1.rs"]
 pub mod dmamux;

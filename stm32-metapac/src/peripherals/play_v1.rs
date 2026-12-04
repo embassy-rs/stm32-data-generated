@@ -34,13 +34,13 @@ impl Play {
     pub const fn privcfgr(self) -> crate::common::Reg<regs::Privcfgr, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x08usize) as _) }
     }
-    #[doc = "PLAY filter 0 configuration register."]
+    #[doc = "PLAY filter x configuration register."]
     #[inline(always)]
     pub const fn filtcfg(self, n: usize) -> crate::common::Reg<regs::Filtcfg, crate::common::RW> {
         assert!(n < 16usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x20usize + n * 4usize) as _) }
     }
-    #[doc = "PLAY logic element 0 configuration register 1."]
+    #[doc = "PLAY logic element x configuration register 1."]
     #[inline(always)]
     pub const fn lecfg1(self, n: usize) -> crate::common::Reg<regs::Lecfg1, crate::common::RW> {
         assert!(n < 16usize);
@@ -52,7 +52,7 @@ impl Play {
         assert!(n < 16usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xa0usize + n * 4usize) as _) }
     }
-    #[doc = "PLAY output 0 configuration register."]
+    #[doc = "PLAY output x configuration register."]
     #[inline(always)]
     pub const fn outcfg(self, n: usize) -> crate::common::Reg<regs::Outcfg, crate::common::RW> {
         assert!(n < 16usize);
@@ -1074,33 +1074,33 @@ pub mod regs {
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Lecfg2(pub u32);
     impl Lecfg2 {
-        #[doc = "Logic element input y selection."]
+        #[doc = "Logic element input y selection. LEOUTDk reads as 0 when LEk cannot be cascaded into this logic element."]
         #[must_use]
         #[inline(always)]
-        pub const fn in_sel(&self, n: usize) -> u8 {
+        pub const fn in_sel(&self, n: usize) -> super::vals::InSel {
             assert!(n < 4usize);
             let offs = 0usize + n * 6usize;
             let val = (self.0 >> offs) & 0x3f;
-            val as u8
+            super::vals::InSel::from_bits(val as u8)
         }
-        #[doc = "Logic element input y selection."]
+        #[doc = "Logic element input y selection. LEOUTDk reads as 0 when LEk cannot be cascaded into this logic element."]
         #[inline(always)]
-        pub const fn set_in_sel(&mut self, n: usize, val: u8) {
+        pub const fn set_in_sel(&mut self, n: usize, val: super::vals::InSel) {
             assert!(n < 4usize);
             let offs = 0usize + n * 6usize;
-            self.0 = (self.0 & !(0x3f << offs)) | (((val as u32) & 0x3f) << offs);
+            self.0 = (self.0 & !(0x3f << offs)) | (((val.to_bits() as u32) & 0x3f) << offs);
         }
         #[doc = "Clock enable selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn ck_sel(&self) -> u8 {
+        pub const fn ck_sel(&self) -> super::vals::CkSel {
             let val = (self.0 >> 24usize) & 0x3f;
-            val as u8
+            super::vals::CkSel::from_bits(val as u8)
         }
         #[doc = "Clock enable selection."]
         #[inline(always)]
-        pub const fn set_ck_sel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x3f << 24usize)) | (((val as u32) & 0x3f) << 24usize);
+        pub const fn set_ck_sel(&mut self, val: super::vals::CkSel) {
+            self.0 = (self.0 & !(0x3f << 24usize)) | (((val.to_bits() as u32) & 0x3f) << 24usize);
         }
     }
     impl Default for Lecfg2 {
@@ -1126,7 +1126,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Lecfg2 {{ in_sel[0]: {=u8:?}, in_sel[1]: {=u8:?}, in_sel[2]: {=u8:?}, in_sel[3]: {=u8:?}, ck_sel: {=u8:?} }}",
+                "Lecfg2 {{ in_sel[0]: {:?}, in_sel[1]: {:?}, in_sel[2]: {:?}, in_sel[3]: {:?}, ck_sel: {:?} }}",
                 self.in_sel(0usize),
                 self.in_sel(1usize),
                 self.in_sel(2usize),
@@ -1323,14 +1323,14 @@ pub mod regs {
         #[doc = "Output source selection."]
         #[must_use]
         #[inline(always)]
-        pub const fn sel(&self) -> u8 {
+        pub const fn sel(&self) -> super::vals::OutSel {
             let val = (self.0 >> 0usize) & 0x1f;
-            val as u8
+            super::vals::OutSel::from_bits(val as u8)
         }
         #[doc = "Output source selection."]
         #[inline(always)]
-        pub const fn set_sel(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        pub const fn set_sel(&mut self, val: super::vals::OutSel) {
+            self.0 = (self.0 & !(0x1f << 0usize)) | (((val.to_bits() as u32) & 0x1f) << 0usize);
         }
     }
     impl Default for Outcfg {
@@ -1348,7 +1348,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Outcfg {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Outcfg {{ sel: {=u8:?} }}", self.sel())
+            defmt::write!(f, "Outcfg {{ sel: {:?} }}", self.sel())
         }
     }
     #[doc = "PLAY privilege attributes configuration register."]
@@ -1359,14 +1359,14 @@ pub mod regs {
         #[doc = "Privilege access control."]
         #[must_use]
         #[inline(always)]
-        pub const fn priv_(&self) -> u8 {
+        pub const fn priv_(&self) -> super::vals::Priv {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Priv::from_bits(val as u8)
         }
         #[doc = "Privilege access control."]
         #[inline(always)]
-        pub const fn set_priv_(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_priv_(&mut self, val: super::vals::Priv) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
     }
     impl Default for Privcfgr {
@@ -1384,7 +1384,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Privcfgr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Privcfgr {{ priv_: {=u8:?} }}", self.priv_())
+            defmt::write!(f, "Privcfgr {{ priv_: {:?} }}", self.priv_())
         }
     }
     #[doc = "PLAY security attributes configuration register."]
@@ -1395,14 +1395,14 @@ pub mod regs {
         #[doc = "Secure access control."]
         #[must_use]
         #[inline(always)]
-        pub const fn sec(&self) -> u8 {
+        pub const fn sec(&self) -> super::vals::Sec {
             let val = (self.0 >> 0usize) & 0x03;
-            val as u8
+            super::vals::Sec::from_bits(val as u8)
         }
         #[doc = "Secure access control."]
         #[inline(always)]
-        pub const fn set_sec(&mut self, val: u8) {
-            self.0 = (self.0 & !(0x03 << 0usize)) | (((val as u32) & 0x03) << 0usize);
+        pub const fn set_sec(&mut self, val: super::vals::Sec) {
+            self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
         }
     }
     impl Default for Seccfgr {
@@ -1420,7 +1420,7 @@ pub mod regs {
     #[cfg(feature = "defmt")]
     impl defmt::Format for Seccfgr {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Seccfgr {{ sec: {=u8:?} }}", self.sec())
+            defmt::write!(f, "Seccfgr {{ sec: {:?} }}", self.sec())
         }
     }
     #[doc = "PLAY software input status register."]
@@ -1657,6 +1657,149 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum CkSel {
+        #[doc = "Clock disabled."]
+        Disable = 0x0,
+        #[doc = "Always enabled."]
+        Always = 0x01,
+        #[doc = "Pulse on write to PLAY_SWIN."]
+        SwinWe = 0x02,
+        _RESERVED_3 = 0x03,
+        _RESERVED_4 = 0x04,
+        _RESERVED_5 = 0x05,
+        _RESERVED_6 = 0x06,
+        _RESERVED_7 = 0x07,
+        _RESERVED_8 = 0x08,
+        _RESERVED_9 = 0x09,
+        _RESERVED_a = 0x0a,
+        _RESERVED_b = 0x0b,
+        _RESERVED_c = 0x0c,
+        _RESERVED_d = 0x0d,
+        _RESERVED_e = 0x0e,
+        _RESERVED_f = 0x0f,
+        #[doc = "LE0 registered output (excluding own LE)."]
+        Leoutr0 = 0x10,
+        #[doc = "LE1 registered output (excluding own LE)."]
+        Leoutr1 = 0x11,
+        #[doc = "LE2 registered output (excluding own LE)."]
+        Leoutr2 = 0x12,
+        #[doc = "LE3 registered output (excluding own LE)."]
+        Leoutr3 = 0x13,
+        #[doc = "LE4 registered output (excluding own LE)."]
+        Leoutr4 = 0x14,
+        #[doc = "LE5 registered output (excluding own LE)."]
+        Leoutr5 = 0x15,
+        #[doc = "LE6 registered output (excluding own LE)."]
+        Leoutr6 = 0x16,
+        #[doc = "LE7 registered output (excluding own LE)."]
+        Leoutr7 = 0x17,
+        #[doc = "LE8 registered output (excluding own LE)."]
+        Leoutr8 = 0x18,
+        #[doc = "LE9 registered output (excluding own LE)."]
+        Leoutr9 = 0x19,
+        #[doc = "LE10 registered output (excluding own LE)."]
+        Leoutr10 = 0x1a,
+        #[doc = "LE11 registered output (excluding own LE)."]
+        Leoutr11 = 0x1b,
+        #[doc = "LE12 registered output (excluding own LE)."]
+        Leoutr12 = 0x1c,
+        #[doc = "LE13 registered output (excluding own LE)."]
+        Leoutr13 = 0x1d,
+        #[doc = "LE14 registered output (excluding own LE)."]
+        Leoutr14 = 0x1e,
+        #[doc = "LE15 registered output (excluding own LE)."]
+        Leoutr15 = 0x1f,
+        #[doc = "Input signal in0."]
+        In0 = 0x20,
+        #[doc = "Input signal in1."]
+        In1 = 0x21,
+        #[doc = "Input signal in2."]
+        In2 = 0x22,
+        #[doc = "Input signal in3."]
+        In3 = 0x23,
+        #[doc = "Input signal in4."]
+        In4 = 0x24,
+        #[doc = "Input signal in5."]
+        In5 = 0x25,
+        #[doc = "Input signal in6."]
+        In6 = 0x26,
+        #[doc = "Input signal in7."]
+        In7 = 0x27,
+        #[doc = "Input signal in8."]
+        In8 = 0x28,
+        #[doc = "Input signal in9."]
+        In9 = 0x29,
+        #[doc = "Input signal in10."]
+        In10 = 0x2a,
+        #[doc = "Input signal in11."]
+        In11 = 0x2b,
+        #[doc = "Input signal in12."]
+        In12 = 0x2c,
+        #[doc = "Input signal in13."]
+        In13 = 0x2d,
+        #[doc = "Input signal in14."]
+        In14 = 0x2e,
+        #[doc = "Input signal in15."]
+        In15 = 0x2f,
+        #[doc = "Software input swin0."]
+        Swin0 = 0x30,
+        #[doc = "Software input swin1."]
+        Swin1 = 0x31,
+        #[doc = "Software input swin2."]
+        Swin2 = 0x32,
+        #[doc = "Software input swin3."]
+        Swin3 = 0x33,
+        #[doc = "Software input swin4."]
+        Swin4 = 0x34,
+        #[doc = "Software input swin5."]
+        Swin5 = 0x35,
+        #[doc = "Software input swin6."]
+        Swin6 = 0x36,
+        #[doc = "Software input swin7."]
+        Swin7 = 0x37,
+        #[doc = "Software input swin8."]
+        Swin8 = 0x38,
+        #[doc = "Software input swin9."]
+        Swin9 = 0x39,
+        #[doc = "Software input swin10."]
+        Swin10 = 0x3a,
+        #[doc = "Software input swin11."]
+        Swin11 = 0x3b,
+        #[doc = "Software input swin12."]
+        Swin12 = 0x3c,
+        #[doc = "Software input swin13."]
+        Swin13 = 0x3d,
+        #[doc = "Software input swin14."]
+        Swin14 = 0x3e,
+        #[doc = "Software input swin15."]
+        Swin15 = 0x3f,
+    }
+    impl CkSel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> CkSel {
+            unsafe { core::mem::transmute(val & 0x3f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for CkSel {
+        #[inline(always)]
+        fn from(val: u8) -> CkSel {
+            CkSel::from_bits(val)
+        }
+    }
+    impl From<CkSel> for u8 {
+        #[inline(always)]
+        fn from(val: CkSel) -> u8 {
+            CkSel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum FiltcfgEdgedet {
         #[doc = "Edge detection is bypassed."]
         Bypassed = 0x0,
@@ -1719,6 +1862,324 @@ pub mod vals {
         #[inline(always)]
         fn from(val: FlagEdge) -> u8 {
             FlagEdge::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum InSel {
+        #[doc = "LE0 direct output."]
+        Leoutd0 = 0x0,
+        #[doc = "LE1 direct output."]
+        Leoutd1 = 0x01,
+        #[doc = "LE2 direct output."]
+        Leoutd2 = 0x02,
+        #[doc = "LE3 direct output."]
+        Leoutd3 = 0x03,
+        #[doc = "LE4 direct output."]
+        Leoutd4 = 0x04,
+        #[doc = "LE5 direct output."]
+        Leoutd5 = 0x05,
+        #[doc = "LE6 direct output."]
+        Leoutd6 = 0x06,
+        #[doc = "LE7 direct output."]
+        Leoutd7 = 0x07,
+        #[doc = "LE8 direct output."]
+        Leoutd8 = 0x08,
+        #[doc = "LE9 direct output."]
+        Leoutd9 = 0x09,
+        #[doc = "LE10 direct output."]
+        Leoutd10 = 0x0a,
+        #[doc = "LE11 direct output."]
+        Leoutd11 = 0x0b,
+        #[doc = "LE12 direct output."]
+        Leoutd12 = 0x0c,
+        #[doc = "LE13 direct output."]
+        Leoutd13 = 0x0d,
+        #[doc = "LE14 direct output."]
+        Leoutd14 = 0x0e,
+        #[doc = "LE15 direct output."]
+        Leoutd15 = 0x0f,
+        #[doc = "LE0 registered output."]
+        Leoutr0 = 0x10,
+        #[doc = "LE1 registered output."]
+        Leoutr1 = 0x11,
+        #[doc = "LE2 registered output."]
+        Leoutr2 = 0x12,
+        #[doc = "LE3 registered output."]
+        Leoutr3 = 0x13,
+        #[doc = "LE4 registered output."]
+        Leoutr4 = 0x14,
+        #[doc = "LE5 registered output."]
+        Leoutr5 = 0x15,
+        #[doc = "LE6 registered output."]
+        Leoutr6 = 0x16,
+        #[doc = "LE7 registered output."]
+        Leoutr7 = 0x17,
+        #[doc = "LE8 registered output."]
+        Leoutr8 = 0x18,
+        #[doc = "LE9 registered output."]
+        Leoutr9 = 0x19,
+        #[doc = "LE10 registered output."]
+        Leoutr10 = 0x1a,
+        #[doc = "LE11 registered output."]
+        Leoutr11 = 0x1b,
+        #[doc = "LE12 registered output."]
+        Leoutr12 = 0x1c,
+        #[doc = "LE13 registered output."]
+        Leoutr13 = 0x1d,
+        #[doc = "LE14 registered output."]
+        Leoutr14 = 0x1e,
+        #[doc = "LE15 registered output."]
+        Leoutr15 = 0x1f,
+        #[doc = "Input signal in0."]
+        In0 = 0x20,
+        #[doc = "Input signal in1."]
+        In1 = 0x21,
+        #[doc = "Input signal in2."]
+        In2 = 0x22,
+        #[doc = "Input signal in3."]
+        In3 = 0x23,
+        #[doc = "Input signal in4."]
+        In4 = 0x24,
+        #[doc = "Input signal in5."]
+        In5 = 0x25,
+        #[doc = "Input signal in6."]
+        In6 = 0x26,
+        #[doc = "Input signal in7."]
+        In7 = 0x27,
+        #[doc = "Input signal in8."]
+        In8 = 0x28,
+        #[doc = "Input signal in9."]
+        In9 = 0x29,
+        #[doc = "Input signal in10."]
+        In10 = 0x2a,
+        #[doc = "Input signal in11."]
+        In11 = 0x2b,
+        #[doc = "Input signal in12."]
+        In12 = 0x2c,
+        #[doc = "Input signal in13."]
+        In13 = 0x2d,
+        #[doc = "Input signal in14."]
+        In14 = 0x2e,
+        #[doc = "Input signal in15."]
+        In15 = 0x2f,
+        #[doc = "Software input swin0."]
+        Swin0 = 0x30,
+        #[doc = "Software input swin1."]
+        Swin1 = 0x31,
+        #[doc = "Software input swin2."]
+        Swin2 = 0x32,
+        #[doc = "Software input swin3."]
+        Swin3 = 0x33,
+        #[doc = "Software input swin4."]
+        Swin4 = 0x34,
+        #[doc = "Software input swin5."]
+        Swin5 = 0x35,
+        #[doc = "Software input swin6."]
+        Swin6 = 0x36,
+        #[doc = "Software input swin7."]
+        Swin7 = 0x37,
+        #[doc = "Software input swin8."]
+        Swin8 = 0x38,
+        #[doc = "Software input swin9."]
+        Swin9 = 0x39,
+        #[doc = "Software input swin10."]
+        Swin10 = 0x3a,
+        #[doc = "Software input swin11."]
+        Swin11 = 0x3b,
+        #[doc = "Software input swin12."]
+        Swin12 = 0x3c,
+        #[doc = "Software input swin13."]
+        Swin13 = 0x3d,
+        #[doc = "Software input swin14."]
+        Swin14 = 0x3e,
+        #[doc = "Software input swin15."]
+        Swin15 = 0x3f,
+    }
+    impl InSel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> InSel {
+            unsafe { core::mem::transmute(val & 0x3f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for InSel {
+        #[inline(always)]
+        fn from(val: u8) -> InSel {
+            InSel::from_bits(val)
+        }
+    }
+    impl From<InSel> for u8 {
+        #[inline(always)]
+        fn from(val: InSel) -> u8 {
+            InSel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum OutSel {
+        #[doc = "LE0 direct output."]
+        Leoutd0 = 0x0,
+        #[doc = "LE1 direct output."]
+        Leoutd1 = 0x01,
+        #[doc = "LE2 direct output."]
+        Leoutd2 = 0x02,
+        #[doc = "LE3 direct output."]
+        Leoutd3 = 0x03,
+        #[doc = "LE4 direct output."]
+        Leoutd4 = 0x04,
+        #[doc = "LE5 direct output."]
+        Leoutd5 = 0x05,
+        #[doc = "LE6 direct output."]
+        Leoutd6 = 0x06,
+        #[doc = "LE7 direct output."]
+        Leoutd7 = 0x07,
+        #[doc = "LE8 direct output."]
+        Leoutd8 = 0x08,
+        #[doc = "LE9 direct output."]
+        Leoutd9 = 0x09,
+        #[doc = "LE10 direct output."]
+        Leoutd10 = 0x0a,
+        #[doc = "LE11 direct output."]
+        Leoutd11 = 0x0b,
+        #[doc = "LE12 direct output."]
+        Leoutd12 = 0x0c,
+        #[doc = "LE13 direct output."]
+        Leoutd13 = 0x0d,
+        #[doc = "LE14 direct output."]
+        Leoutd14 = 0x0e,
+        #[doc = "LE15 direct output."]
+        Leoutd15 = 0x0f,
+        #[doc = "LE0 registered output."]
+        Leoutr0 = 0x10,
+        #[doc = "LE1 registered output."]
+        Leoutr1 = 0x11,
+        #[doc = "LE2 registered output."]
+        Leoutr2 = 0x12,
+        #[doc = "LE3 registered output."]
+        Leoutr3 = 0x13,
+        #[doc = "LE4 registered output."]
+        Leoutr4 = 0x14,
+        #[doc = "LE5 registered output."]
+        Leoutr5 = 0x15,
+        #[doc = "LE6 registered output."]
+        Leoutr6 = 0x16,
+        #[doc = "LE7 registered output."]
+        Leoutr7 = 0x17,
+        #[doc = "LE8 registered output."]
+        Leoutr8 = 0x18,
+        #[doc = "LE9 registered output."]
+        Leoutr9 = 0x19,
+        #[doc = "LE10 registered output."]
+        Leoutr10 = 0x1a,
+        #[doc = "LE11 registered output."]
+        Leoutr11 = 0x1b,
+        #[doc = "LE12 registered output."]
+        Leoutr12 = 0x1c,
+        #[doc = "LE13 registered output."]
+        Leoutr13 = 0x1d,
+        #[doc = "LE14 registered output."]
+        Leoutr14 = 0x1e,
+        #[doc = "LE15 registered output."]
+        Leoutr15 = 0x1f,
+    }
+    impl OutSel {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> OutSel {
+            unsafe { core::mem::transmute(val & 0x1f) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for OutSel {
+        #[inline(always)]
+        fn from(val: u8) -> OutSel {
+            OutSel::from_bits(val)
+        }
+    }
+    impl From<OutSel> for u8 {
+        #[inline(always)]
+        fn from(val: OutSel) -> u8 {
+            OutSel::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Priv {
+        #[doc = "All registers are accessible in unprivileged or privileged state."]
+        None = 0x0,
+        #[doc = "Configuration registers can only be accessed in privileged state."]
+        Config = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "All registers are accessible in privileged state only."]
+        All = 0x03,
+    }
+    impl Priv {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Priv {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Priv {
+        #[inline(always)]
+        fn from(val: u8) -> Priv {
+            Priv::from_bits(val)
+        }
+    }
+    impl From<Priv> for u8 {
+        #[inline(always)]
+        fn from(val: Priv) -> u8 {
+            Priv::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Sec {
+        #[doc = "All registers are accessible in nonsecure or secure state."]
+        None = 0x0,
+        #[doc = "Configuration registers can only be accessed in secure state."]
+        Config = 0x01,
+        _RESERVED_2 = 0x02,
+        #[doc = "All registers are accessible in secure state only."]
+        All = 0x03,
+    }
+    impl Sec {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Sec {
+            unsafe { core::mem::transmute(val & 0x03) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Sec {
+        #[inline(always)]
+        fn from(val: u8) -> Sec {
+            Sec::from_bits(val)
+        }
+    }
+    impl From<Sec> for u8 {
+        #[inline(always)]
+        fn from(val: Sec) -> u8 {
+            Sec::to_bits(val)
         }
     }
 }

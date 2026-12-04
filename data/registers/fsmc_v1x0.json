@@ -3,12 +3,8 @@
     "description": "Flexible static memory controller",
     "items": [
       {
-        "name": "BCR",
-        "description": "SRAM/NOR-Flash chip-select control register 1-4",
-        "array": {
-          "len": 4,
-          "stride": 8
-        },
+        "name": "BCR1",
+        "description": "SRAM/NOR-Flash chip-select control register 1",
         "byte_offset": 0,
         "fieldset": "BCR"
       },
@@ -21,6 +17,16 @@
         },
         "byte_offset": 4,
         "fieldset": "BTR"
+      },
+      {
+        "name": "BCR",
+        "description": "SRAM/NOR-Flash chip-select control register 2-4",
+        "array": {
+          "len": 3,
+          "stride": 8
+        },
+        "byte_offset": 8,
+        "fieldset": "BCR"
       },
       {
         "name": "BWTR",
@@ -84,7 +90,7 @@
       },
       {
         "name": "WRAPMOD",
-        "description": "WRAPMOD",
+        "description": "Wrapped burst mode support",
         "bit_offset": 10,
         "bit_size": 1
       },
@@ -305,11 +311,6 @@
         "name": "Bits16",
         "description": "Memory data bus width 16 bits",
         "value": 1
-      },
-      {
-        "name": "Bits32",
-        "description": "Memory data bus width 32 bits",
-        "value": 2
       }
     ]
   },

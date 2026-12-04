@@ -534,7 +534,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Triangle",
-                    description: Some("Triangle wave generation enabled"),
+                    description: Some(
+                        "Triangle wave generation enabled (value 3 is also triangle on STM32L4+; reserved on STM32L5)",
+                    ),
                     value: 2,
                 },
             ],

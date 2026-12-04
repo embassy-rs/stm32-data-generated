@@ -153,7 +153,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "gi2cctl",
-                description: Some("OTG I2C access register"),
+                description: Some(
+                    "OTG I2C access register (only listed in the RM0033/RM0090 OTG_HS register map, fields undocumented by ST)",
+                ),
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
@@ -164,7 +166,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "gccfg_v1",
-                description: Some("General core configuration register, for core_id 0x0000_1xxx"),
+                description: Some(
+                    "General core configuration register, for core_id 0x0000_1xxx (F1/F2/F4 OTG_FS and OTG_HS)",
+                ),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -175,7 +179,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "gccfg_v2",
-                description: Some("General core configuration register, for core_id 0x0000_[23]xxx"),
+                description: Some(
+                    "General core configuration register, for core_id 0x0000_[234]xxx and 0x0000_5100 (OTG_FS of F4x2/F4x6/F7/L4/L4+/H7/U5, H7Rx/Sx, H5E/H5F; MP1 OTG_HS)",
+                ),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -186,7 +192,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "gccfg_v3",
-                description: Some("General core configuration register, for core_id 0x0000_5xxx"),
+                description: Some(
+                    "General core configuration register, for core_id 0x0000_5000, 0x0000_61xx and 0x0000_62xx (OTG_HS of U5, H7Rx/Sx, N6, WBA6, H5E/H5F)",
+                ),
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
@@ -208,7 +216,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "snpsid",
-                description: Some("Synopsis ID Register"),
+                description: Some("Synopsis ID Register (undocumented by ST)"),
                 array: None,
                 byte_offset: 0x40,
                 inner: BlockItemInner::Register(Register {
@@ -219,7 +227,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hwcfg1",
-                description: Some("User HW Config 1 Register"),
+                description: Some("User HW Config 1 Register (undocumented by ST)"),
                 array: None,
                 byte_offset: 0x44,
                 inner: BlockItemInner::Register(Register {
@@ -230,7 +238,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hwcfg2",
-                description: Some("User HW Config 2 Register"),
+                description: Some("User HW Config 2 Register (undocumented by ST)"),
                 array: None,
                 byte_offset: 0x48,
                 inner: BlockItemInner::Register(Register {
@@ -241,7 +249,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hwcfg3",
-                description: Some("User HW Config 3 Register"),
+                description: Some("User HW Config 3 Register (undocumented by ST)"),
                 array: None,
                 byte_offset: 0x4c,
                 inner: BlockItemInner::Register(Register {
@@ -252,7 +260,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "hwcfg4",
-                description: Some("User HW Config 4 Register"),
+                description: Some("User HW Config 4 Register (undocumented by ST)"),
                 array: None,
                 byte_offset: 0x50,
                 inner: BlockItemInner::Register(Register {
@@ -280,7 +288,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Gpwrdn"),
                 }),
             },
             BlockItem {
@@ -291,7 +299,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Gdfifocfg"),
                 }),
             },
             BlockItem {
@@ -319,7 +327,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "dieptxf",
                 description: Some("Device IN endpoint transmit FIFO size register"),
-                array: Some(Array::Regular(RegularArray { len: 7, stride: 4 })),
+                array: Some(Array::Regular(RegularArray { len: 8, stride: 4 })),
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -418,7 +426,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "hcchar",
                 description: Some("Host channel characteristics register"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x500,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -429,18 +437,18 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "hcsplt",
                 description: Some("Host channel split control register"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x504,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: None,
+                    fieldset: Some("Hcsplt"),
                 }),
             },
             BlockItem {
                 name: "hcint",
                 description: Some("Host channel interrupt register"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x508,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -451,7 +459,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "hcintmsk",
                 description: Some("Host channel mask register"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x50c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -462,7 +470,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "hctsiz",
                 description: Some("Host channel transfer size register"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x510,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -473,7 +481,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "hcdma",
                 description: Some("Host channel DMA address register (config for scatter/gather)"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x514,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -484,7 +492,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "hcdmab",
                 description: Some("Host channel DMA address register (address for current transfer; debug)"),
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 32 })),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0x51c,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
@@ -592,6 +600,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "dthrctl",
+                description: Some("Device threshold control register"),
+                array: None,
+                byte_offset: 0x830,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Dthrctl"),
+                }),
+            },
+            BlockItem {
                 name: "diepempmsk",
                 description: Some("Device IN endpoint FIFO empty interrupt mask register"),
                 array: None,
@@ -600,6 +619,50 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Diepempmsk"),
+                }),
+            },
+            BlockItem {
+                name: "deachint",
+                description: Some("Device each endpoint interrupt register"),
+                array: None,
+                byte_offset: 0x838,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Deachint"),
+                }),
+            },
+            BlockItem {
+                name: "deachintmsk",
+                description: Some("Device each endpoint interrupt mask register"),
+                array: None,
+                byte_offset: 0x83c,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Deachintmsk"),
+                }),
+            },
+            BlockItem {
+                name: "diepeachmsk1",
+                description: Some("Device each IN endpoint-1 interrupt mask register"),
+                array: None,
+                byte_offset: 0x844,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Diepmsk"),
+                }),
+            },
+            BlockItem {
+                name: "doepeachmsk1",
+                description: Some("Device each OUT endpoint-1 interrupt mask register"),
+                array: None,
+                byte_offset: 0x884,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Doepmsk"),
                 }),
             },
             BlockItem {
@@ -633,6 +696,17 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Dieptsiz"),
+                }),
+            },
+            BlockItem {
+                name: "diepdma",
+                description: Some("Device IN endpoint DMA address register"),
+                array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
+                byte_offset: 0x914,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: None,
                 }),
             },
             BlockItem {
@@ -681,7 +755,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "doepdma",
-                description: Some("Device OUT/IN endpoint DMA address register"),
+                description: Some("Device OUT endpoint DMA address register"),
                 array: Some(Array::Regular(RegularArray { len: 16, stride: 32 })),
                 byte_offset: 0xb14,
                 inner: BlockItemInner::Register(Register {
@@ -699,6 +773,17 @@ pub(crate) static REGISTERS: IR = IR {
                     access: Access::ReadWrite,
                     bit_size: 32,
                     fieldset: Some("Pcgcctl"),
+                }),
+            },
+            BlockItem {
+                name: "pcgcctl1",
+                description: Some("Power and clock gating control register 1"),
+                array: None,
+                byte_offset: 0xe04,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Pcgcctl1"),
                 }),
             },
             BlockItem {
@@ -723,7 +808,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "prb_dschg",
-                    description: Some("Probe Discharge time (times for TADP_DSCHG)"),
+                    description: Some("Probe discharge time (TADP_DSCHG): 0: 4 ms, 1: 8 ms, 2: 16 ms, 3: 32 ms"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
@@ -731,7 +816,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prb_delta",
-                    description: Some("Probe Delta (resolution for RTIM)"),
+                    description: Some(
+                        "Probe delta (RTIM resolution): 0: 1 cycle, 1: 2 cycles, 2: 3 cycles, 3: 4 cycles of 32 kHz",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 2,
                     array: None,
@@ -739,7 +826,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prb_per",
-                    description: Some("Probe Period (TADP_PRD)"),
+                    description: Some("Probe period (TADP_PRD): 0: 0.625-0.925 s, 1: 1.25-1.85 s, 2: 1.9-2.6 s"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
@@ -747,7 +834,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "rtim",
-                    description: Some("Probe Period (TADP_PRD)"),
+                    description: Some("Ramp time, in 32 kHz clock cycles (value + 1)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 11,
                     array: None,
@@ -787,7 +874,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adp_prb_int",
-                    description: Some("ADP Probe Interrupt Enable"),
+                    description: Some("ADP probe interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -795,7 +882,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adp_sns_int",
-                    description: Some("ADP Sense Interrupt Enable"),
+                    description: Some("ADP sense interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -803,7 +890,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "adp_tmout_int",
-                    description: Some("ADP Timeout Interrupt Enable"),
+                    description: Some("ADP timeout interrupt flag"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -818,9 +905,17 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "adp_sns_msk",
+                    description: Some("ADP sense interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "adp_tmout_msk",
                     description: Some("ADP Timeout Interrupt Mask"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -828,10 +923,10 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ar",
                     description: Some("Access Request"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
-                    bit_size: 1,
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ar"),
                 },
             ],
         },
@@ -943,6 +1038,30 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "erratim",
+                    description: Some("Erratic error interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "descdma",
+                    description: Some("Enable scatter/gather DMA in device mode (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "perschivl",
+                    description: Some("Periodic schedule interval (OTG_HS only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Perschivl"),
+                },
             ],
         },
         FieldSet {
@@ -989,7 +1108,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Tctl"),
                 },
                 Field {
                     name: "sginak",
@@ -1027,6 +1146,70 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "poprgdne",
                     description: Some("Power-on programming done"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "encontonbna",
+                    description: Some("Enable continue on BNA (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "dsbeslrjct",
+                    description: Some("Deep sleep BESL reject. Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Deachint",
+            extends: None,
+            description: Some("Device each endpoint interrupt register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "iep1int",
+                    description: Some("IN endpoint 1 interrupt bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "oep1int",
+                    description: Some("OUT endpoint 1 interrupt bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Deachintmsk",
+            extends: None,
+            description: Some("Device each endpoint interrupt mask register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "iep1intm",
+                    description: Some("IN endpoint 1 interrupt mask bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "oep1intm",
+                    description: Some("OUT endpoint 1 interrupt mask bit"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1078,14 +1261,6 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_size: 2,
                     array: None,
                     enumm: Some("Eptyp"),
-                },
-                Field {
-                    name: "snpm",
-                    description: Some("SNPM"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
                 },
                 Field {
                     name: "stall",
@@ -1190,6 +1365,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "ahberr",
+                    description: Some("AHB error"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "toc",
                     description: Some("TOC"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
@@ -1206,6 +1389,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "inepnm",
+                    description: Some("IN token received with EP mismatch"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "inepne",
                     description: Some("INEPNE"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
@@ -1217,6 +1408,38 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "txfe",
                     description: Some("TXFE"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "txfifoudrn",
+                    description: Some("Transmit FIFO underrun"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bna",
+                    description: Some("Buffer not available interrupt"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pktdrpsts",
+                    description: Some("Packet dropped status"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nak",
+                    description: Some("NAK input"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1241,6 +1464,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "epdm",
                     description: Some("Endpoint disabled interrupt mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ahberrm",
+                    description: Some("AHB error mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1273,6 +1504,30 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "inepnem",
                     description: Some("IN endpoint NAK effective mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "txfurm",
+                    description: Some("FIFO underrun mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bnam",
+                    description: Some("BNA interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nakm",
+                    description: Some("NAK interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1398,7 +1653,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "soddfrm",
+                    name: "soddfrm_sd1pid",
                     description: Some("SODDFRM"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 1,
@@ -1446,6 +1701,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "ahberr",
+                    description: Some("AHB error"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "stup",
                     description: Some("STUP"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
@@ -1462,9 +1725,65 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "stsphsrx",
+                    description: Some("Status phase received for control write"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "b2bstup",
                     description: Some("B2BSTUP"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "outpkterr",
+                    description: Some("OUT packet error"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bna",
+                    description: Some("Buffer not available interrupt"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "berr",
+                    description: Some("Babble error interrupt"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nak",
+                    description: Some("NAK input"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nyet",
+                    description: Some("NYET interrupt"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "stpktrx",
+                    description: Some("Setup packet received"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1494,6 +1813,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "ahberrm",
+                    description: Some("AHB error mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "stupm",
                     description: Some("SETUP phase done mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
@@ -1505,6 +1832,62 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "otepdm",
                     description: Some("OUT token received when endpoint disabled mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "stsphsrxm",
+                    description: Some("Status phase received for control write mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "b2bstupm",
+                    description: Some("Back-to-back SETUP packets received mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "outpkterrm",
+                    description: Some("OUT packet error mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bnam",
+                    description: Some("BNA interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "berrm",
+                    description: Some("Babble error interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nakmsk",
+                    description: Some("NAK interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nyetmsk",
+                    description: Some("NYET interrupt mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1581,6 +1964,70 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "devlnsts",
+                    description: Some("Device line status (bit 22: DM, bit 23: DP). Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Dthrctl",
+            extends: None,
+            description: Some("Device threshold control register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "nonisothren",
+                    description: Some("Nonisochronous IN endpoints threshold enable"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "isothren",
+                    description: Some("ISO IN endpoint threshold enable"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "txthrlen",
+                    description: Some("Transmit threshold length, in 32-bit words"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 9,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rxthren",
+                    description: Some("Receive threshold enable"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rxthrlen",
+                    description: Some("Receive threshold length, in 32-bit words"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 9,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "arpen",
+                    description: Some("Arbiter parking enable"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -1618,9 +2065,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "dvbusp",
-                description: Some("Device VBUS pulsing time"),
+                description: Some("Device VBUS pulsing time (bits 11:0 on F1/F2/F4)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 12,
+                bit_size: 16,
                 array: None,
                 enumm: None,
             }],
@@ -1683,7 +2130,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Hbstlen"),
                 },
                 Field {
                     name: "dmaen",
@@ -1726,6 +2173,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "i2cpaden",
+                    description: Some("Enable I2C bus connection for the external I2C PHY interface (OTG_HS only)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "vbusasen",
                     description: Some("Enable the VBUS \"A\" sensing device"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
@@ -1751,7 +2206,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "novbussens",
-                    description: Some("VBUS sensing disable"),
+                    description: Some("VBUS sensing disable (not available on F105/F107)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -1767,7 +2222,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "dcdet",
-                    description: Some("Data contact detection (DCD) status"),
+                    description: Some("Data contact detection (DCD) status (not on H7Rx/Sx and H5E/H5F)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -1798,6 +2253,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "sessvld",
+                    description: Some("VBUS session indicator (only on H7Rx/Sx OTG_FS, core_id 0x4000)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "pwrdwn",
                     description: Some("Power down"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
@@ -1815,7 +2278,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "dcden",
-                    description: Some("Data contact detection (DCD) mode enable"),
+                    description: Some("Data contact detection (DCD) mode enable (not on H7Rx/Sx and H5E/H5F)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -1839,16 +2302,44 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbden",
-                    description: Some("USB VBUS detection enable"),
+                    description: Some("USB VBUS detection enable (not on H5E/H5F)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
+                    name: "iden",
+                    description: Some("USB ID detection enable (only on MP1 OTG_HS)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "phyhsen",
-                    description: Some("Internal high-speed PHY enable."),
+                    description: Some(
+                        "Internal high-speed PHY enable. Not documented in any RM (from the F7x3 CMSIS header).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "compdis",
+                    description: Some(
+                        "Output resistance compensation disable (only on H5E/H5F OTG_FS, core_id 0x5100)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "forcehostpd",
+                    description: Some("Force host mode pull-downs (only on H5E/H5F OTG_FS, core_id 0x5100)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1891,8 +2382,18 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sessvld",
-                    description: Some("VBUS session indicator Indicates if VBUS is above VBUS session threshold."),
+                    description: Some(
+                        "VBUS session indicator Indicates if VBUS is above VBUS session threshold (not on N6 and H5E/H5F).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "vbusvld",
+                    description: Some("VBUS valid indicator (only on N6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -1940,7 +2441,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "vbden",
                     description: Some(
-                        "VBUS detection enable Enables VBUS Sensing Comparators in order to detect VBUS presence and/or perform OTG operation.",
+                        "VBUS detection enable Enables VBUS Sensing Comparators in order to detect VBUS presence and/or perform OTG operation (not on N6 and H5E/H5F).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -1965,7 +2466,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vbvaloven",
-                    description: Some("Enables a software override of the VBUS B-session detection."),
+                    description: Some("Enables a software override of the VBUS B-session detection (not on N6)."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 1,
                     array: None,
@@ -1978,6 +2479,46 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 25 }),
                     bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "bcden",
+                    description: Some("Force battery charging (BC) mode (only on N6 and H5E/H5F OTG_HS)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "idpullupdis",
+                    description: Some("ID pin pull-up disable (only on N6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Gdfifocfg",
+            extends: None,
+            description: Some("DFIFO software configuration register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "gdfifocfg",
+                    description: Some("Global FIFO configuration"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 16,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "epinfbaddr",
+                    description: Some("Endpoint info base address"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
                     array: None,
                     enumm: None,
                 },
@@ -2174,14 +2715,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "epmism",
-                    description: Some("Endpoint mismatch interrupt mask"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "iepint",
                     description: Some("IN endpoints interrupt mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
@@ -2224,7 +2757,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "rstde",
+                    name: "rstdetm",
                     description: Some("Reset detected interrupt mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -2360,7 +2893,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "goutnakeff",
+                    name: "gonakeff",
                     description: Some("Global OUT NAK effective"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
@@ -2458,7 +2991,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "resetdet",
+                    name: "rstdet",
                     description: Some("Reset detected"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -2485,6 +3018,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "ptxfe",
                     description: Some("Periodic TxFIFO empty"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 26 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lpmint",
+                    description: Some("LPM interrupt"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -2591,7 +3132,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lpmrsp"),
                 },
                 Field {
                     name: "slpsts",
@@ -2793,6 +3334,22 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "otgver",
+                    description: Some("OTG version (0: OTG 1.3, 1: OTG 2.0). Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "curmod",
+                    description: Some("Current mode of operation (0: device, 1: host). Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -2849,10 +3406,26 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+            ],
+        },
+        FieldSet {
+            name: "Gpwrdn",
+            extends: None,
+            description: Some("Power down register"),
+            bit_size: 32,
+            fields: &[
                 Field {
-                    name: "idchng",
-                    description: Some("ID input pin changed"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 20 }),
+                    name: "adpmen",
+                    description: Some("ADP module enable"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "adpif",
+                    description: Some("ADP interrupt flag"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -2910,6 +3483,16 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("TxFIFO number"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 5,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "csrstdone",
+                    description: Some(
+                        "Core soft reset done, cleared by the application along with CSRST (only on WBA6 and H5E/H5F)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
+                    bit_size: 1,
                     array: None,
                     enumm: None,
                 },
@@ -2999,6 +3582,14 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "stsphst",
+                    description: Some("Status phase start (device mode). Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -3012,6 +3603,16 @@ pub(crate) static REGISTERS: IR = IR {
                     description: Some("FS timeout calibration"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ulpissel",
+                    description: Some(
+                        "Select high speed interface: 0: UTMI (internal HS PHY), 1: ULPI (only on F72x/F73x)",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
                     array: None,
                     enumm: None,
                 },
@@ -3287,7 +3888,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "cqtd",
-                    description: Some("Current QTD (transfer descriptor) index"),
+                    description: Some(
+                        "Current QTD (transfer descriptor) index. 6 bits (8:3) for non-isochronous channels only; for isochronous channels the CTD field spans bits (N-1):3 with N = 4 to 11.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 6,
                     array: None,
@@ -3307,7 +3910,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Fslspcs"),
                 },
                 Field {
                     name: "fslss",
@@ -3327,7 +3930,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "frlistlen",
-                    description: Some("Frame list length"),
+                    description: Some(
+                        "Frame list length. RM0399/RM0433/RM0455/RM0468 document 01: 8, 10: 16, 11: 32 entries (00 reserved); the enum follows the Synopsys databook encoding (unverified on silicon).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 2,
                     array: None,
@@ -3366,6 +3971,14 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "ahberr",
+                    description: Some("AHB error"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "stall",
                     description: Some("STALL response received interrupt"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
@@ -3385,6 +3998,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "ack",
                     description: Some("ACK response received/transmitted interrupt"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "nyet",
+                    description: Some("Not yet ready response received interrupt"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -3421,6 +4042,30 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "bna",
+                    description: Some("Buffer not available interrupt (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "xcsxacterr",
+                    description: Some("Excessive transaction error (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "desclstroll",
+                    description: Some("Descriptor rollover interrupt (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -3441,6 +4086,14 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "chhm",
                     description: Some("Channel halted mask"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "ahberrm",
+                    description: Some("AHB error mask"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -3509,6 +4162,70 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "bnamsk",
+                    description: Some("Buffer not available interrupt mask (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "desclstrollmsk",
+                    description: Some("Descriptor rollover interrupt mask (only on H7)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Hcsplt",
+            extends: None,
+            description: Some("Host channel split control register"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "prtaddr",
+                    description: Some("Port address"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 7,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "hubaddr",
+                    description: Some("Hub address"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 7,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "xactpos",
+                    description: Some("Transaction position"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 14 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Xactpos"),
+                },
+                Field {
+                    name: "complsplt",
+                    description: Some("Do complete split"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "spliten",
+                    description: Some("Split enable"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
         FieldSet {
@@ -3557,7 +4274,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Dpid"),
                 },
                 Field {
                     name: "doping",
@@ -3749,7 +4466,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Ptctl"),
                 },
                 Field {
                     name: "pspd",
@@ -3757,7 +4474,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 2,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pspd"),
                 },
             ],
         },
@@ -3823,10 +4540,105 @@ pub(crate) static REGISTERS: IR = IR {
                     array: None,
                     enumm: None,
                 },
+                Field {
+                    name: "enl1gtg",
+                    description: Some("Enable sleep clock gating. Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "physleep",
+                    description: Some("PHY in Sleep. Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "susp",
+                    description: Some("Deep Sleep. Not available on F1/F2/F4."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Pcgcctl1",
+            extends: None,
+            description: Some("Power and clock gating control register 1"),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "gateen",
+                    description: Some("Enable active clock gating"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "cntgateclk",
+                    description: Some("Counter for clock gating: number of idle PHY/AHB clock cycles before gating"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("Cntgateclk"),
+                },
+                Field {
+                    name: "ramgateen",
+                    description: Some("Enable RAM clock gating"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
             ],
         },
     ],
     enums: &[
+        Enum {
+            name: "Ar",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "ReadRequest",
+                    description: Some("Read request"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "ReadWriteValid",
+                    description: Some("Read/write valid (updated by the core)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "WriteRequest",
+                    description: Some("Write request"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Cntgateclk",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Clocks128",
+                    description: Some("128 clocks"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Clocks64",
+                    description: Some("64 clocks"),
+                    value: 0,
+                },
+            ],
+        },
         Enum {
             name: "Dpid",
             description: None,
@@ -3849,7 +4661,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Mdata",
-                    description: None,
+                    description: Some("MDATA (non-control) / SETUP (control, HCTSIZ only)"),
                     value: 3,
                 },
             ],
@@ -3861,7 +4673,9 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "FullSpeedExternal",
-                    description: Some("Full speed using external ULPI PHY"),
+                    description: Some(
+                        "Full speed using the HS PHY (external ULPI PHY, or internal UTMI HS PHY on F72x/F73x, U5, H7Rx/Sx, N6)",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
@@ -3927,6 +4741,104 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Len8",
                     description: Some("Length = 8"),
                     value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Fslspcs",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Clk48mhz",
+                    description: Some("PHY clock running at 48 MHz"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Clk6mhz",
+                    description: Some("PHY clock running at 6 MHz (LS host mode)"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Hbstlen",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Incr",
+                    description: Some("Unspecified length accesses (INCR)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Incr16",
+                    description: Some("16x 32-bit accesses"),
+                    value: 7,
+                },
+                EnumVariant {
+                    name: "Incr4",
+                    description: Some("4x 32-bit accesses"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Incr8",
+                    description: Some("8x 32-bit accesses"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Single",
+                    description: Some("Single 32-bit accesses"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Lpmrsp",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Ack",
+                    description: Some("ACK"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Error",
+                    description: Some("ERROR (no handshake response)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Nyet",
+                    description: Some("NYET"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Stall",
+                    description: Some("STALL"),
+                    value: 1,
+                },
+            ],
+        },
+        Enum {
+            name: "Perschivl",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Percent25",
+                    description: Some("25% of (micro)frame"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Percent50",
+                    description: Some("50% of (micro)frame"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Percent75",
+                    description: Some("75% of (micro)frame"),
+                    value: 2,
                 },
             ],
         },
@@ -4013,6 +4925,129 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "InDataRx",
                     description: Some("IN data packet received"),
                     value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Pspd",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "FullSpeed",
+                    description: Some("Full speed"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "HighSpeed",
+                    description: Some("High speed"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "LowSpeed",
+                    description: Some("Low speed"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "Ptctl",
+            description: None,
+            bit_size: 4,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Test mode disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "TestForceEnable",
+                    description: Some("Test_Force_Enable"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "TestJ",
+                    description: Some("Test_J mode"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "TestK",
+                    description: Some("Test_K mode"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "TestPacket",
+                    description: Some("Test_Packet mode"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "TestSe0Nak",
+                    description: Some("Test_SE0_NAK mode"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Tctl",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Test mode disabled"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "TestForceEnable",
+                    description: Some("Test_Force_Enable"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "TestJ",
+                    description: Some("Test_J mode"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "TestK",
+                    description: Some("Test_K mode"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "TestPacket",
+                    description: Some("Test_Packet mode"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "TestSe0Nak",
+                    description: Some("Test_SE0_NAK mode"),
+                    value: 3,
+                },
+            ],
+        },
+        Enum {
+            name: "Xactpos",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "All",
+                    description: Some("Entire data payload of this transaction (188 bytes or less)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Begin",
+                    description: Some("First payload of this transaction (larger than 188 bytes)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "End",
+                    description: Some("Last payload of this transaction (larger than 188 bytes)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Mid",
+                    description: Some("Middle payload of this transaction (larger than 188 bytes)"),
+                    value: 0,
                 },
             ],
         },

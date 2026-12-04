@@ -84,7 +84,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "vm_sel",
-                    description: Some("Inverting input selection"),
+                    description: Some(
+                        "Inverting input selection. On STM32U3 only bit 9 exists (bit 8 is reserved): use GPIO or NOT_CONNECTED",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
                     array: None,
@@ -131,8 +133,18 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "opahsm",
+                    description: Some("High-speed mode enable (only on STM32U5/U3)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
                     name: "opa_range",
-                    description: Some("Power supply range for stability"),
+                    description: Some(
+                        "Power supply range for stability. Only in OPAMP1_CSR (reserved in OPAMP2), affects all OPAMP instances. On STM32U5/U3 this bit must be set to 1 before enabling the OPAMP",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -214,12 +226,12 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "High",
-                    description: Some("High range (VDDA > 2.4 V)"),
+                    description: Some("High range (VDDA > 2.4 V). On STM32U5/U3 this value must always be used"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Low",
-                    description: Some("Low range (VDDA < 2.4 V)"),
+                    description: Some("Low range (VDDA < 2.4 V). Reserved on STM32U5/U3"),
                     value: 0,
                 },
             ],
@@ -231,23 +243,23 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Disable",
-                    description: Some("Internal PGA disable"),
+                    description: Some("Internal PGA disabled (standalone mode)"),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Disable2",
-                    description: Some("Internal PGA disable (duplicate)"),
+                    description: Some("Internal PGA disabled (standalone mode, same as value 0)"),
                     value: 1,
-                },
-                EnumVariant {
-                    name: "Enable",
-                    description: Some("Internal PGA enable, gain programmed in PGA_GAIN"),
-                    value: 2,
                 },
                 EnumVariant {
                     name: "Follower",
                     description: Some("Internal follower"),
                     value: 3,
+                },
+                EnumVariant {
+                    name: "Pga",
+                    description: Some("Internal PGA enabled, gain programmed in PGA_GAIN"),
+                    value: 2,
                 },
             ],
         },
@@ -290,12 +302,16 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "LowLeakage",
-                    description: Some("Low leakage inputs connected (only available in certain packages)"),
+                    description: Some(
+                        "Dedicated low-leakage input connected to VINM (valid also in PGA mode for filtering). Package-dependent on STM32L47x/L48x/L49x/L4Ax and (OPAMP2) STM32L4+/L5; available on STM32U5; reserved on STM32L41x-L46x, STM32U0 and STM32U3",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "NotConnected",
-                    description: Some("VINM not externally connected, valid only in PGA mode"),
+                    description: Some(
+                        "Inverting input not externally connected, valid only in PGA mode (1x, value 3 is equivalent)",
+                    ),
                     value: 2,
                 },
             ],

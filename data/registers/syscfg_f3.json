@@ -49,9 +49,9 @@
     "fields": [
       {
         "name": "MEM_MODE",
-        "description": "Memory mapping selection bits",
+        "description": "Memory mapping selection bits. Bit 2 only on STM32F302xD/E, STM32F303xD/E and STM32F398xE.",
         "bit_offset": 0,
-        "bit_size": 2,
+        "bit_size": 3,
         "enum": "MEM_MODE"
       },
       {
@@ -68,13 +68,7 @@
       },
       {
         "name": "DAC1_TRIG_RMP",
-        "description": "DAC trigger remap (when TSEL = 001)\n0: DAC trigger is TIM8_TRGO in STM32F303xB/C and STM32F358xC devices\n1: DAC trigger is TIM3_TRGO",
-        "bit_offset": 7,
-        "bit_size": 1
-      },
-      {
-        "name": "DAC_TRIG_RMP",
-        "description": "DAC trigger remap (when TSEL = 001)\n0: Not remapped\n1: DAC trigger is TIM3_TRGO",
+        "description": "DAC trigger remap (when TSEL = 001). 0: not remapped (TIM8_TRGO on STM32F303xB/C/D/E, STM32F358xC and STM32F398xE), 1: DAC trigger is TIM3_TRGO. Not on STM32F37x.",
         "bit_offset": 7,
         "bit_size": 1
       },
@@ -86,55 +80,37 @@
       },
       {
         "name": "TIM16_DMA_RMP",
-        "description": "TIM16 DMA request remapping bit\n0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 3\n1: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA channel 4",
+        "description": "TIM16 DMA request remapping bit. 0: TIM16_CH1 and TIM16_UP DMA requests mapped on DMA1 channel 3, 1: mapped on DMA1 channel 6 (channel 4 on STM32F37x).",
         "bit_offset": 11,
         "bit_size": 1
       },
       {
         "name": "TIM17_DMA_RMP",
-        "description": "TIM17 DMA request remapping bit\n0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 1\n1: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA channel 2",
+        "description": "TIM17 DMA request remapping bit. 0: TIM17_CH1 and TIM17_UP DMA requests mapped on DMA1 channel 1, 1: mapped on DMA1 channel 7 (channel 2 on STM32F37x).",
         "bit_offset": 12,
         "bit_size": 1
       },
       {
         "name": "TIM6_DAC1_CH1_DMA_RMP",
-        "description": "TIM6 and DAC1 DMA request remapping bit\n0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3\n1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM6_DAC1_DMA_RMP",
-        "description": "TIM6 and DAC1 DMA request remapping bit\n0: TIM6_UP and DAC_CH1 DMA requests mapped on DMA2 channel 3\n1: TIM6_UP and DAC_CH1 DMA requests mapped on DMA1 channel 3",
-        "bit_offset": 13,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM6_DAC1_OUT1_DMA_RMP",
-        "description": "TIM6 and DAC1 DMA request remapping bit\n0: TIM7 and DAC1_OUT1 DMA requests mapped on DMA2 channel 3\n1: TIM7 and DAC1_OUT1 DMA requests mapped on DMA1 channel 3",
+        "description": "TIM6 and DAC1 channel 1 DMA request remapping bit (TIM6_DAC1_OUT1_DMA_RMP on STM32F37x). 0: TIM6_UP and DAC1_CH1 DMA requests mapped on DMA2 channel 3, 1: mapped on DMA1 channel 3.",
         "bit_offset": 13,
         "bit_size": 1
       },
       {
         "name": "TIM7_DAC1_CH2_DMA_RMP",
-        "description": "TIM7 and DAC2 DMA request remapping bit\n0: Not remapped\n1: TIM7_UP and DAC_CH2 DMA requests mapped on DMA1 channel 4",
-        "bit_offset": 14,
-        "bit_size": 1
-      },
-      {
-        "name": "TIM7_DAC1_OUT2_DMA_RMP",
-        "description": "TIM7 and DAC2 DMA request remapping bit\n0: TIM7 and DAC1_OUT2 DMA requests mapped on DMA2 channel 4\n1: TIM7 and DAC1_OUT2 DMA requests mapped on DMA1 channel 4",
+        "description": "TIM7 and DAC1 channel 2 DMA request remapping bit (TIM7_DAC1_OUT2_DMA_RMP on STM32F37x). 0: TIM7_UP and DAC1_CH2 DMA requests mapped on DMA2 channel 4, 1: mapped on DMA1 channel 4.",
         "bit_offset": 14,
         "bit_size": 1
       },
       {
         "name": "DAC2_CH1_DMA_RMP",
-        "description": "DAC2 channel1 DMA remap\n0: Not remapped\n1: DAC2_CH1 DMA requests mapped on DMA1 channel 5",
+        "description": "DAC2 channel 1 DMA remap. 0: not remapped, 1: DAC2_CH1 DMA requests mapped on DMA1 channel 5. Only on STM32F303x6/8, STM32F328x8 and STM32F334. On STM32F37x this bit is TIM18_DAC2_OUT1_DMA_RMP.",
         "bit_offset": 15,
         "bit_size": 1
       },
       {
         "name": "TIM18_DAC2_OUT1_DMA_RMP",
-        "description": "TIM18 and DAC2_OUT1 DMA request remapping bit\n0: TIM18 and DAC2_OUT1 DMA requests mapped on DMA2 channel 5\n1: TIM18 and DAC2_OUT1 DMA requests mapped on DMA1 channel 5",
+        "description": "TIM18 and DAC2_OUT1 DMA request remapping bit. 0: mapped on DMA2 channel 5, 1: mapped on DMA1 channel 5. Only on STM32F37x; on other devices this bit is DAC2_CH1_DMA_RMP.",
         "bit_offset": 15,
         "bit_size": 1
       },
@@ -142,73 +118,62 @@
         "name": "I2C_PB6_FMP",
         "description": "Fast Mode Plus (FM+) driving capability activation bits.\n0: PB6 pin operate in standard mode\n1: I2C FM+ mode enabled on PB6 and the Speed control is bypassed",
         "bit_offset": 16,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "I2C_PB7_FMP",
         "description": "Fast Mode Plus (FM+) driving capability activation bits.\n0: PB7 pin operate in standard mode\n1: I2C FM+ mode enabled on PB7 and the Speed control is bypassed",
         "bit_offset": 17,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "I2C_PB8_FMP",
         "description": "Fast Mode Plus (FM+) driving capability activation bits.\n0: PB8 pin operate in standard mode\n1: I2C FM+ mode enabled on PB8 and the Speed control is bypassed",
         "bit_offset": 18,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "I2C_PB9_FMP",
         "description": "Fast Mode Plus (FM+) driving capability activation bits.\n0: PB9 pin operate in standard mode\n1: I2C FM+ mode enabled on PB9 and the Speed control is bypassed",
         "bit_offset": 19,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "I2C1_FMP",
-        "description": "I2C1 Fast Mode Plus\n0: FM+ mode is controlled by I2C_Pxx_FMP bits only\n1: FM+ mode is enabled on all I2C1 pins selected through selection through IOPORT control registers AF selection bits",
+        "description": "I2C1 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C1 pins selected through the GPIOx_AFR registers.",
         "bit_offset": 20,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "I2C2_FMP",
-        "description": "I2C2 Fast Mode Plus\n0: FM+ mode is controlled by I2C_Pxx_FMP bits only\n1: FM+ mode is enabled on all I2C2 pins selected through selection through IOPORT control registers AF selection bits",
+        "description": "I2C2 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C2 pins selected through the GPIOx_AFR registers.",
         "bit_offset": 21,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "ENCODER_MODE",
-        "description": "Encoder mode",
+        "description": "Encoder mode. Not on STM32F37x.",
         "bit_offset": 22,
         "bit_size": 2,
         "enum": "ENCODER_MODE"
       },
       {
         "name": "I2C3_FMP",
-        "description": "I2C3 Fast Mode Plus\n0: FM+ mode is controlled by I2C_Pxx_FMP bits only\n1: FM+ mode is enabled on all I2C3 pins selected through selection trhough IOPORT control registers AF selection bits",
+        "description": "I2C3 Fast Mode Plus. 0: FM+ mode is controlled by I2C_Pxx_FMP bits only, 1: FM+ mode is enabled on all I2C3 pins selected through the GPIOx_AFR registers. Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE; on STM32F37x this bit is VBAT_MON.",
         "bit_offset": 24,
-        "bit_size": 1,
-        "enum": "FMP"
+        "bit_size": 1
       },
       {
         "name": "VBAT_MON",
-        "description": "Enable the power switch to deliver VBAT voltage on ADC channel 18 input",
+        "description": "Enable the power switch to deliver VBAT voltage on ADC channel 18 input. Only on STM32F37x; on other devices this bit is I2C3_FMP.",
         "bit_offset": 24,
         "bit_size": 1
       },
       {
         "name": "FPU_IE",
-        "description": "Idx 0: Invalid operation interrupt enable;\nIdx 1: Devide-by-zero interrupt enable;\nIdx 2: Underflow interrupt enable;\nIdx 3: Overflow interrupt enable;\nIdx 4: Input denormal interrupt enable;\nIdx 5: Inexact interrupt enable",
+        "description": "Floating point unit interrupts enable bits. Bit 5: inexact, bit 4: input denormal, bit 3: overflow, bit 2: underflow, bit 1: divide-by-zero, bit 0: invalid operation.",
         "bit_offset": 26,
-        "bit_size": 1,
-        "array": {
-          "len": 6,
-          "stride": 1
-        }
+        "bit_size": 6
       }
     ]
   },
@@ -280,7 +245,7 @@
       },
       {
         "name": "ADC2_DMA_RMP",
-        "description": "ADC2 DMA remapping bit",
+        "description": "ADC2 DMA remapping. Bit 1 selects the DMA controller (0: DMA2, 1: DMA1), bit 0 the DMA1 channel (0: channel 2, 1: channel 4).",
         "bit_offset": 8,
         "bit_size": 2,
         "enum": "ADC2_DMA_RMP_CFGR3"
@@ -422,8 +387,8 @@
     "description": "CCM SRAM protection register",
     "fields": [
       {
-        "name": "PAGE_WP",
-        "description": "CCM SRAM page x write protection enabled",
+        "name": "PWP",
+        "description": "CCM SRAM page x write protection enable",
         "bit_offset": 0,
         "bit_size": 1,
         "array": {
@@ -468,12 +433,12 @@
     "variants": [
       {
         "name": "Tim1",
-        "description": "Trigger source is TIM3_CC3",
+        "description": "Trigger source is TIM1_CC3",
         "value": 0
       },
       {
         "name": "Tim20",
-        "description": "rigger source is TIM20_TRGO",
+        "description": "Trigger source is TIM20_TRGO",
         "value": 1
       }
     ]
@@ -488,7 +453,7 @@
       },
       {
         "name": "Tim20",
-        "description": "rigger source is TIM20_TRGO2",
+        "description": "Trigger source is TIM20_TRGO2",
         "value": 1
       }
     ]
@@ -556,6 +521,11 @@
   "enum/ADC2_DMA_RMP_CFGR3": {
     "bit_size": 2,
     "variants": [
+      {
+        "name": "MapDma2",
+        "description": "ADC2 mapped on DMA2 (value 1 also maps on DMA2). Not on STM32F334.",
+        "value": 0
+      },
       {
         "name": "MapDma1Ch2",
         "description": "ADC2 mapped on DMA1 channel 2",
@@ -690,21 +660,11 @@
         "name": "MapTim3Tim15",
         "description": "TIM3 IC1 and TIM3 IC2 are connected to TIM15 IC1 and TIM15 IC2 respectively",
         "value": 2
-      }
-    ]
-  },
-  "enum/FMP": {
-    "bit_size": 1,
-    "variants": [
-      {
-        "name": "Standard",
-        "description": "Standard",
-        "value": 0
       },
       {
-        "name": "FMP",
-        "description": "FM+",
-        "value": 1
+        "name": "MapTim4Tim15",
+        "description": "TIM4 IC1 and TIM4 IC2 are connected to TIM15 IC1 and TIM15 IC2 respectively (STM32F302xB/C, STM32F303xB/C and STM32F358xC only)",
+        "value": 3
       }
     ]
   },
@@ -749,7 +709,7 @@
     ]
   },
   "enum/MEM_MODE": {
-    "bit_size": 2,
+    "bit_size": 3,
     "variants": [
       {
         "name": "MainFlash",
@@ -770,6 +730,11 @@
         "name": "SRAM",
         "description": "Embedded SRAM mapped at 0x0000_0000",
         "value": 3
+      },
+      {
+        "name": "FMC",
+        "description": "FMC bank (only the first two banks) mapped at 0x0000_0000 (values 5-7 alias this). Only on STM32F302xD/E, STM32F303xD/E and STM32F398xE.",
+        "value": 4
       }
     ]
   },
@@ -777,17 +742,17 @@
     "bit_size": 2,
     "variants": [
       {
-        "name": "MapDma1Ch3",
+        "name": "MapDma1Ch2",
         "description": "SPI1_RX mapped on DMA1 CH2",
         "value": 0
       },
       {
-        "name": "MapDma1Ch5",
+        "name": "MapDma1Ch4",
         "description": "SPI1_RX mapped on DMA1 CH4",
         "value": 1
       },
       {
-        "name": "MapDma1Ch7",
+        "name": "MapDma1Ch6",
         "description": "SPI1_RX mapped on DMA1 CH6",
         "value": 2
       }

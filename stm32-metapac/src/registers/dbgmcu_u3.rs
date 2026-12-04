@@ -8,7 +8,7 @@ pub(crate) static REGISTERS: IR = IR {
         items: &[
             BlockItem {
                 name: "idcode",
-                description: None,
+                description: Some("DBGMCU identity code register."),
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
@@ -84,36 +84,36 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
-                name: "dbgmcu_sr",
+                name: "sr",
                 description: Some("DBGMCU status register."),
                 array: None,
                 byte_offset: 0xfc,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("DbgmcuSr"),
+                    fieldset: Some("Sr"),
                 }),
             },
             BlockItem {
-                name: "dbgmcu_dbg_auth_host",
+                name: "auth_host",
                 description: Some("DBGMCU debug host authentication register."),
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::Write,
+                    access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("DbgmcuDbgAuthHost"),
+                    fieldset: Some("AuthHost"),
                 }),
             },
             BlockItem {
-                name: "dbgmcu_dbg_auth_device",
+                name: "auth_device",
                 description: Some("DBGMCU debug device authentication register."),
                 array: None,
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
                     access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("DbgmcuDbgAuthDevice"),
+                    fieldset: Some("AuthDevice"),
                 }),
             },
             BlockItem {
@@ -223,32 +223,56 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("DBGMCU AHB1 peripheral freeze register."),
             bit_size: 32,
-            fields: &[Field {
-                name: "dbg_gpdma_stop",
-                description: Some(
-                    "None 0: normal operation. GPDMA channel y continues to operate while CPU is in debug mode. 1: stop in debug. GPDMA channel y is frozen while CPU is in debug mode.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 12, stride: 1 })),
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "gpdma1",
+                    description: Some(
+                        "0: normal operation. GPDMA channel y continues to operate while CPU is in debug mode. 1: stop in debug. GPDMA channel y is frozen while CPU is in debug mode.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 1,
+                    array: Some(Array::Regular(RegularArray { len: 12, stride: 1 })),
+                    enumm: None,
+                },
+                Field {
+                    name: "hsp1",
+                    description: Some(
+                        "0: normal operation. HSP1 continues to operate while CPU is in debug mode. 1: stop in debug. HSP1 is frozen while CPU is in debug mode. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Apb1hfzr",
             extends: None,
             description: Some("DBGMCU APB1H peripheral freeze register."),
             bit_size: 32,
-            fields: &[Field {
-                name: "dbg_lptim2_stop",
-                description: Some(
-                    "None 0: normal operation. LPTIM2 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM2 is frozen while CPU is in debug mode.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                bit_size: 1,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "i2c4",
+                    description: Some(
+                        "0: normal operation. I2C4 SMBUS timeout continues to operate while CPU is in debug mode. 1: stop in debug. I2C4 SMBUS timeout is frozen while CPU is in debug mode. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lptim2",
+                    description: Some(
+                        "0: normal operation. LPTIM2 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM2 is frozen while CPU is in debug mode.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Apb1lfzr",
@@ -257,9 +281,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim2_stop",
+                    name: "tim2",
                     description: Some(
-                        "None 0: normal operation. TIM2 continues to operate while CPU is in debug mode. 1: stop in debug. TIM2 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM2 continues to operate while CPU is in debug mode. 1: stop in debug. TIM2 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
@@ -267,9 +291,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim3_stop",
+                    name: "tim3",
                     description: Some(
-                        "None 0: normal operation. TIM3 continues to operate while CPU is in debug mode. 1: stop in debug. TIM3 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM3 continues to operate while CPU is in debug mode. 1: stop in debug. TIM3 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -277,9 +301,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim4_stop",
+                    name: "tim4",
                     description: Some(
-                        "None 0: normal operation. TIM4 continues to operate while CPU is in debug mode. 1: stop in debug. TIM4 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM4 continues to operate while CPU is in debug mode. 1: stop in debug. TIM4 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -287,9 +311,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim6_stop",
+                    name: "tim6",
                     description: Some(
-                        "None 0: normal operation. TIM6 continues to operate while CPU is in debug mode. 1: stop in debug. TIM6 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM6 continues to operate while CPU is in debug mode. 1: stop in debug. TIM6 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -297,9 +321,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim7_stop",
+                    name: "tim7",
                     description: Some(
-                        "None 0: normal operation. TIM7 continues to operate while CPU is in debug mode. 1: stop in debug. TIM7 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM7 continues to operate while CPU is in debug mode. 1: stop in debug. TIM7 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -307,9 +331,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_wwdg_stop",
+                    name: "wwdg",
                     description: Some(
-                        "None 0: normal operation. WWDG continues to operate while CPU is in debug mode. 1: stop in debug. WWDG is frozen while CPU is in debug mode.",
+                        "0: normal operation. WWDG continues to operate while CPU is in debug mode. 1: stop in debug. WWDG is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -317,9 +341,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_iwdg_stop",
+                    name: "iwdg",
                     description: Some(
-                        "None 0: normal operation. IWDG continues to operate while CPU is in debug mode. 1: stop in debug. IWDG is frozen while CPU is in debug mode.",
+                        "0: normal operation. IWDG continues to operate while CPU is in debug mode. 1: stop in debug. IWDG is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
@@ -327,9 +351,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i2c1_stop",
+                    name: "i2c1",
                     description: Some(
-                        "None 0: normal operation. I2C1 SMBUS timeout continues to operate while CPU is in debug mode. 1: stop in debug. I2C1 SMBUS timeout is frozen while CPU is in debug mode.",
+                        "0: normal operation. I2C1 SMBUS timeout continues to operate while CPU is in debug mode. 1: stop in debug. I2C1 SMBUS timeout is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
@@ -337,9 +361,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i2c2_stop",
+                    name: "i2c2",
                     description: Some(
-                        "None 0: normal operation. I2C2 SMBUS timeout continues to operate while CPU is in debug mode. 1: stop in debug. I2C2 SMBUS timeout is frozen while CPU is in debug mode.",
+                        "0: normal operation. I2C2 SMBUS timeout continues to operate while CPU is in debug mode. 1: stop in debug. I2C2 SMBUS timeout is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
@@ -347,9 +371,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i3c1_stop",
+                    name: "i3c1",
                     description: Some(
-                        "None 0: normal operation. I3C1 timeout continues to operate while CPU is in debug mode. 1: stop in debug. I3C1 timeout is frozen while CPU is in debug mode.",
+                        "0: normal operation. I3C1 timeout continues to operate while CPU is in debug mode. 1: stop in debug. I3C1 timeout is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
@@ -357,9 +381,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_rtc_stop",
+                    name: "rtc",
                     description: Some(
-                        "None 0: normal operation. RTC continues to operate while CPU is in debug mode. 1: stop in debug. RTC is frozen while CPU is in debug mode.",
+                        "0: normal operation. RTC continues to operate while CPU is in debug mode. 1: stop in debug. RTC is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -375,9 +399,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim1_stop",
+                    name: "tim1",
                     description: Some(
-                        "None 0: normal operation. TIM1 continues to operate while CPU is in debug mode. 1: stop in debug. TIM1 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM1 continues to operate while CPU is in debug mode. 1: stop in debug. TIM1 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
@@ -385,9 +409,29 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim15_stop",
+                    name: "tim8",
                     description: Some(
-                        "None 0: normal operation. TIM15 continues to operate while CPU is in debug mode. 1: stop in debug. TIM15 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM8 continues to operate while CPU is in debug mode. 1: stop in debug. TIM8 is frozen while CPU is in debug mode. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tim12",
+                    description: Some(
+                        "0: normal operation. TIM12 continues to operate while CPU is in debug mode. 1: stop in debug. TIM12 is frozen while CPU is in debug mode. Only available on STM32U3B5/3C5.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "tim15",
+                    description: Some(
+                        "0: normal operation. TIM15 continues to operate while CPU is in debug mode. 1: stop in debug. TIM15 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -395,9 +439,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim16_stop",
+                    name: "tim16",
                     description: Some(
-                        "None 0: normal operation. TIM16 continues to operate while CPU is in debug mode. 1: stop in debug. TIM16 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM16 continues to operate while CPU is in debug mode. 1: stop in debug. TIM16 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -405,9 +449,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim17_stop",
+                    name: "tim17",
                     description: Some(
-                        "None 0: normal operation. TIM17 continues to operate while CPU is in debug mode. 1: stop in debug. TIM17 is frozen while CPU is in debug mode.",
+                        "0: normal operation. TIM17 continues to operate while CPU is in debug mode. 1: stop in debug. TIM17 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -415,9 +459,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i3c2_stop",
+                    name: "i3c2",
                     description: Some(
-                        "None 0: normal operation. I3C2 timeout continues to operate while CPU is in debug mode. 1: stop in debug. I3C2 timeout is frozen while CPU is in debug mode.",
+                        "0: normal operation. I3C2 timeout continues to operate while CPU is in debug mode. 1: stop in debug. I3C2 timeout is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 27 }),
                     bit_size: 1,
@@ -433,9 +477,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_i2c3_stop",
+                    name: "i2c3",
                     description: Some(
-                        "None 0: normal operation. I2C3 continues to operate while CPU is in debug mode. 1: stop in debug. I2C3 is frozen while CPU is in debug mode.",
+                        "0: normal operation. I2C3 continues to operate while CPU is in debug mode. 1: stop in debug. I2C3 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -443,9 +487,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim1_stop",
+                    name: "lptim1",
                     description: Some(
-                        "None 0: normal operation. LPTIM1 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM1 is frozen while CPU is in debug mode.",
+                        "0: normal operation. LPTIM1 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM1 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
@@ -453,9 +497,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim3_stop",
+                    name: "lptim3",
                     description: Some(
-                        "None 0: normal operation. LPTIM3 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM3 is frozen while CPU is in debug mode.",
+                        "0: normal operation. LPTIM3 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM3 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
@@ -463,9 +507,9 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim4_stop",
+                    name: "lptim4",
                     description: Some(
-                        "None 0: normal operation. LPTIM4 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM4 is frozen while CPU is in debug mode.",
+                        "0: normal operation. LPTIM4 continues to operate while CPU is in debug mode. 1: stop in debug. LPTIM4 is frozen while CPU is in debug mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
@@ -475,13 +519,43 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "AuthDevice",
+            extends: None,
+            description: Some("DBGMCU debug device authentication register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "auth_id",
+                description: Some("Device specific ID used for RDP regression."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "AuthHost",
+            extends: None,
+            description: Some("DBGMCU debug host authentication register."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "auth_key",
+                description: Some(
+                    "The device specific 128-bit authentication key (OEM key) must be written to this register (in four successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
             name: "Cidr0",
             extends: None,
             description: Some("DBGMCU CoreSight component identity register 0."),
             bit_size: 32,
             fields: &[Field {
                 name: "preamble",
-                description: Some("None 0x0D: common identification value."),
+                description: Some("0x0D: common identification value."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -496,7 +570,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "preamble",
-                    description: Some("None 0x0: common identification value."),
+                    description: Some("0x0: common identification value."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -504,7 +578,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "class",
-                    description: Some("None 0xF: Non-CoreSight component."),
+                    description: Some("0xF: Non-CoreSight component."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
                     array: None,
@@ -519,7 +593,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "preamble",
-                description: Some("None 0x05: common identification value."),
+                description: Some("0x05: common identification value."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -533,7 +607,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "preamble",
-                description: Some("None 0xB1: common identification value."),
+                description: Some("0xB1: common identification value."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -569,7 +643,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "trace_ioen",
                     description: Some(
-                        "None 0: disabled-trace pins not assigned 1: enabled-trace pins assigned according to the value of TRACE_MODE field.",
+                        "Trace pin enable. 0: disabled-trace pins not assigned 1: enabled-trace pins assigned according to the value of TRACE_MODE field.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
@@ -587,47 +661,161 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "trace_mode",
                     description: Some(
-                        "None 0x0: trace pins assigned for asynchronous mode (TRACESWO) 0x1: trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0) 0x2: trace pins assigned for synchronous mode with a port width of 2 ((TRACECK, TRACED0-1) 0x3: trace pins assigned for synchronous mode with a port width of 4 ((TRACECK, TRACED0-3).",
+                        "Trace pin assignment. 0x0: trace pins assigned for asynchronous mode (TRACESWO) 0x1: trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0) 0x2: trace pins assigned for synchronous mode with a port width of 2 ((TRACECK, TRACED0-1) 0x3: trace pins assigned for synchronous mode with a port width of 4 ((TRACECK, TRACED0-3).",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
                     bit_size: 2,
+                    array: None,
+                    enumm: Some("TraceMode"),
+                },
+            ],
+        },
+        FieldSet {
+            name: "Idcode",
+            extends: None,
+            description: Some("DBGMCU identity code register."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "dev_id",
+                    description: Some(
+                        "Device identifier. 0x42A: STM32U3B5/3C5. 0x42B: STM32U356/366. 0x454: STM32U375/385.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 12,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rev_id",
+                    description: Some("Revision identifier. 0x1000: revision A. 0x1001: revision Z."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
+                    bit_size: 16,
                     array: None,
                     enumm: None,
                 },
             ],
         },
         FieldSet {
-            name: "DbgmcuDbgAuthDevice",
+            name: "Pidr0",
             extends: None,
-            description: Some("DBGMCU debug device authentication register."),
+            description: Some("DBGMCU CoreSight peripheral identity register 0."),
             bit_size: 32,
             fields: &[Field {
-                name: "auth_id",
-                description: Some("Device specific ID used for RDP regression."),
+                name: "partnum",
+                description: Some("0x00: DBGMCU part number."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
+                bit_size: 8,
                 array: None,
                 enumm: None,
             }],
         },
         FieldSet {
-            name: "DbgmcuDbgAuthHost",
+            name: "Pidr1",
             extends: None,
-            description: Some("DBGMCU debug host authentication register."),
+            description: Some("DBGMCU CoreSight peripheral identity register 1."),
             bit_size: 32,
-            fields: &[Field {
-                name: "auth_key",
-                description: Some(
-                    "The device specific 64-bit authentication key (OEM key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "partnum",
+                    description: Some("0x0: DBGMCU part number."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "jep106id",
+                    description: Some("0x0: STMicroelectronics JEDEC code."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
-            name: "DbgmcuSr",
+            name: "Pidr2",
+            extends: None,
+            description: Some("DBGMCU CoreSight peripheral identity register 2."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "jep106id",
+                    description: Some("0x2: STMicroelectronics JEDEC code."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 3,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "jedec",
+                    description: Some("0x1: designer identification specified by JEDEC."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "revision",
+                    description: Some("0x0: r0p0."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Pidr3",
+            extends: None,
+            description: Some("DBGMCU CoreSight peripheral identity register 3."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "cmod",
+                    description: Some("0x0: no customer modifications."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "revand",
+                    description: Some("0x0: no metal fix."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Pidr4",
+            extends: None,
+            description: Some("DBGMCU CoreSight peripheral identity register 4."),
+            bit_size: 32,
+            fields: &[
+                Field {
+                    name: "jep106con",
+                    description: Some("0x0: STMicroelectronics JEDEC code."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "size",
+                    description: Some("0x0: The register file occupies a single 4-Kbyte region."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 4,
+                    array: None,
+                    enumm: None,
+                },
+            ],
+        },
+        FieldSet {
+            name: "Sr",
             extends: None,
             description: Some("DBGMCU status register."),
             bit_size: 32,
@@ -650,148 +838,38 @@ pub(crate) static REGISTERS: IR = IR {
                 },
             ],
         },
-        FieldSet {
-            name: "Idcode",
-            extends: None,
-            description: Some("DBGMCU identity code register."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "dev_id",
-                    description: Some("None 0x454: STM32U375/385."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 12,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "rev_id",
-                    description: Some("None 0x0001: revision A."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 16,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pidr0",
-            extends: None,
-            description: Some("DBGMCU CoreSight peripheral identity register 0."),
-            bit_size: 32,
-            fields: &[Field {
-                name: "partnum",
-                description: Some("None 0x00: DBGMCU part number."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 8,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "Pidr1",
-            extends: None,
-            description: Some("DBGMCU CoreSight peripheral identity register 1."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "partnum",
-                    description: Some("None 0x0: DBGMCU part number."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "jep106id",
-                    description: Some("None 0x0: STMicroelectronics JEDEC code."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pidr2",
-            extends: None,
-            description: Some("DBGMCU CoreSight peripheral identity register 2."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "jep106id",
-                    description: Some("None 0x2: STMicroelectronics JEDEC code."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 3,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "jedec",
-                    description: Some("None 0x1: designer identification specified by JEDEC."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "revision",
-                    description: Some("None 0x0: r0p0."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pidr3",
-            extends: None,
-            description: Some("DBGMCU CoreSight peripheral identity register 3."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "cmod",
-                    description: Some("None 0x0: no customer modifications."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "revand",
-                    description: Some("None 0x0: no metal fix."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
-        FieldSet {
-            name: "Pidr4",
-            extends: None,
-            description: Some("DBGMCU CoreSight peripheral identity register 4."),
-            bit_size: 32,
-            fields: &[
-                Field {
-                    name: "jep106con",
-                    description: Some("None 0x0: STMicroelectronics JEDEC code."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "size",
-                    description: Some("None 0x0: The register file occupies a single 4-Kbyte region."),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
-                    bit_size: 4,
-                    array: None,
-                    enumm: None,
-                },
-            ],
-        },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "TraceMode",
+        description: None,
+        bit_size: 2,
+        variants: &[
+            EnumVariant {
+                name: "Async",
+                description: Some("Trace pins assigned for asynchronous mode (TRACESWO)."),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Sync1",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0).",
+                ),
+                value: 1,
+            },
+            EnumVariant {
+                name: "Sync2",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 2 (TRACECK, TRACED0-1).",
+                ),
+                value: 2,
+            },
+            EnumVariant {
+                name: "Sync4",
+                description: Some(
+                    "Trace pins assigned for synchronous mode with a port width of 4 (TRACECK, TRACED0-3).",
+                ),
+                value: 3,
+            },
+        ],
+    }],
 };

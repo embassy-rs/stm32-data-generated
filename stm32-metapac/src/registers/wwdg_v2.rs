@@ -58,7 +58,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "ewi",
-                    description: Some("Early wakeup interrupt"),
+                    description: Some("Early wakeup interrupt enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 9 }),
                     bit_size: 1,
                     array: None,
@@ -90,7 +90,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdga",
-                    description: Some("Activation bit (true is enabled, false is disabled)"),
+                    description: Some("Watchdog activated"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -120,42 +120,42 @@ pub(crate) static REGISTERS: IR = IR {
         variants: &[
             EnumVariant {
                 name: "Div1",
-                description: Some("Counter clock (PCLK1 div 4096) div 1"),
+                description: Some("Counter clock (PCLK div 4096) div 1"),
                 value: 0,
             },
             EnumVariant {
                 name: "Div128",
-                description: Some("Counter clock (PCLK1 div 4096) div 128"),
+                description: Some("Counter clock (PCLK div 4096) div 128"),
                 value: 7,
             },
             EnumVariant {
                 name: "Div16",
-                description: Some("Counter clock (PCLK1 div 4096) div 16"),
+                description: Some("Counter clock (PCLK div 4096) div 16"),
                 value: 4,
             },
             EnumVariant {
                 name: "Div2",
-                description: Some("Counter clock (PCLK1 div 4096) div 2"),
+                description: Some("Counter clock (PCLK div 4096) div 2"),
                 value: 1,
             },
             EnumVariant {
                 name: "Div32",
-                description: Some("Counter clock (PCLK1 div 4096) div 32"),
+                description: Some("Counter clock (PCLK div 4096) div 32"),
                 value: 5,
             },
             EnumVariant {
                 name: "Div4",
-                description: Some("Counter clock (PCLK1 div 4096) div 4"),
+                description: Some("Counter clock (PCLK div 4096) div 4"),
                 value: 2,
             },
             EnumVariant {
                 name: "Div64",
-                description: Some("Counter clock (PCLK1 div 4096) div 64"),
+                description: Some("Counter clock (PCLK div 4096) div 64"),
                 value: 6,
             },
             EnumVariant {
                 name: "Div8",
-                description: Some("Counter clock (PCLK1 div 4096) div 8"),
+                description: Some("Counter clock (PCLK div 4096) div 8"),
                 value: 3,
             },
         ],

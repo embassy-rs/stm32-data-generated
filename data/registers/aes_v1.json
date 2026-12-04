@@ -12,19 +12,19 @@
         "name": "SR",
         "description": "Status register",
         "byte_offset": 4,
+        "access": "Read",
         "fieldset": "SR"
       },
       {
         "name": "DINR",
         "description": "Data input register",
-        "byte_offset": 8,
-        "fieldset": "DINR"
+        "byte_offset": 8
       },
       {
         "name": "DOUTR",
         "description": "Data output register",
         "byte_offset": 12,
-        "fieldset": "DOUTR"
+        "access": "Read"
       },
       {
         "name": "KEYR",
@@ -33,8 +33,7 @@
           "len": 4,
           "stride": 4
         },
-        "byte_offset": 16,
-        "fieldset": "KEYR"
+        "byte_offset": 16
       },
       {
         "name": "IVR",
@@ -43,8 +42,7 @@
           "len": 4,
           "stride": 4
         },
-        "byte_offset": 32,
-        "fieldset": "IVR"
+        "byte_offset": 32
       }
     ]
   },
@@ -72,14 +70,15 @@
         "enum": "MODE"
       },
       {
-        "name": "CHMOD10",
-        "description": "Chaining mode bit1 bit0",
+        "name": "CHMOD",
+        "description": "Chaining mode selection",
         "bit_offset": 5,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "CHMOD"
       },
       {
         "name": "CCFC",
-        "description": "Computation Complete Flag Clear",
+        "description": "Computation complete flag clear",
         "bit_offset": 7,
         "bit_size": 1
       },
@@ -115,50 +114,6 @@
       }
     ]
   },
-  "fieldset/DINR": {
-    "description": "Data input register",
-    "fields": [
-      {
-        "name": "DIN",
-        "description": "Input data word",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
-  "fieldset/DOUTR": {
-    "description": "Data output register",
-    "fields": [
-      {
-        "name": "DOUT",
-        "description": "Output data word",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
-  "fieldset/IVR": {
-    "description": "Initialization vector register",
-    "fields": [
-      {
-        "name": "IVI",
-        "description": "Initialization vector input",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
-  "fieldset/KEYR": {
-    "description": "Key register",
-    "fields": [
-      {
-        "name": "KEY",
-        "description": "Cryptographic key",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
   "fieldset/SR": {
     "description": "Status register",
     "fields": [
@@ -179,6 +134,26 @@
         "description": "Write error flag",
         "bit_offset": 2,
         "bit_size": 1
+      }
+    ]
+  },
+  "enum/CHMOD": {
+    "bit_size": 2,
+    "variants": [
+      {
+        "name": "ECB",
+        "description": "Electronic codebook",
+        "value": 0
+      },
+      {
+        "name": "CBC",
+        "description": "Cipher-block chaining",
+        "value": 1
+      },
+      {
+        "name": "CTR",
+        "description": "Counter mode",
+        "value": 2
       }
     ]
   },
@@ -211,22 +186,22 @@
     "bit_size": 2,
     "variants": [
       {
-        "name": "Mode1",
+        "name": "Encryption",
         "description": "Encryption",
         "value": 0
       },
       {
-        "name": "Mode2",
+        "name": "KeyDerivation",
         "description": "Key derivation (or key preparation for ECB/CBC decryption)",
         "value": 1
       },
       {
-        "name": "Mode3",
+        "name": "Decryption",
         "description": "Decryption",
         "value": 2
       },
       {
-        "name": "Mode4",
+        "name": "KeyDerivationDecryption",
         "description": "Key derivation then single decryption",
         "value": 3
       }

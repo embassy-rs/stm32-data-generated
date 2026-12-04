@@ -39,14 +39,14 @@ pub mod regs {
         #[doc = "Low-power deepsleep/Sleep/Low-power run"]
         #[must_use]
         #[inline(always)]
-        pub const fn lpsdsr(&self) -> super::vals::Mode {
+        pub const fn lpsdsr(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Mode::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Low-power deepsleep/Sleep/Low-power run"]
         #[inline(always)]
-        pub const fn set_lpsdsr(&mut self, val: super::vals::Mode) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_lpsdsr(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "Power down deepsleep"]
         #[must_use]
@@ -84,26 +84,26 @@ pub mod regs {
         pub const fn set_csbf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
-        #[doc = "Power voltage detector enable"]
+        #[doc = "Power voltage detector enable (not available on STM32L0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn pvde(&self) -> bool {
             let val = (self.0 >> 4usize) & 0x01;
             val != 0
         }
-        #[doc = "Power voltage detector enable"]
+        #[doc = "Power voltage detector enable (not available on STM32L0x0)"]
         #[inline(always)]
         pub const fn set_pvde(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
         }
-        #[doc = "PVD level selection"]
+        #[doc = "PVD level selection (not available on STM32L0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn pls(&self) -> super::vals::Pls {
             let val = (self.0 >> 5usize) & 0x07;
             super::vals::Pls::from_bits(val as u8)
         }
-        #[doc = "PVD level selection"]
+        #[doc = "PVD level selection (not available on STM32L0x0)"]
         #[inline(always)]
         pub const fn set_pls(&mut self, val: super::vals::Pls) {
             self.0 = (self.0 & !(0x07 << 5usize)) | (((val.to_bits() as u32) & 0x07) << 5usize);
@@ -171,26 +171,26 @@ pub mod regs {
         #[doc = "Low power run mode"]
         #[must_use]
         #[inline(always)]
-        pub const fn lprun(&self) -> super::vals::Mode {
+        pub const fn lprun(&self) -> bool {
             let val = (self.0 >> 14usize) & 0x01;
-            super::vals::Mode::from_bits(val as u8)
+            val != 0
         }
         #[doc = "Low power run mode"]
         #[inline(always)]
-        pub const fn set_lprun(&mut self, val: super::vals::Mode) {
-            self.0 = (self.0 & !(0x01 << 14usize)) | (((val.to_bits() as u32) & 0x01) << 14usize);
+        pub const fn set_lprun(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 14usize)) | (((val as u32) & 0x01) << 14usize);
         }
-        #[doc = "Regulator in Low-power deepsleep mode"]
+        #[doc = "Regulator in Low-power deepsleep mode (category 1 devices only)"]
         #[must_use]
         #[inline(always)]
-        pub const fn lpds(&self) -> super::vals::Mode {
+        pub const fn lpds(&self) -> bool {
             let val = (self.0 >> 16usize) & 0x01;
-            super::vals::Mode::from_bits(val as u8)
+            val != 0
         }
-        #[doc = "Regulator in Low-power deepsleep mode"]
+        #[doc = "Regulator in Low-power deepsleep mode (category 1 devices only)"]
         #[inline(always)]
-        pub const fn set_lpds(&mut self, val: super::vals::Mode) {
-            self.0 = (self.0 & !(0x01 << 16usize)) | (((val.to_bits() as u32) & 0x01) << 16usize);
+        pub const fn set_lpds(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 16usize)) | (((val as u32) & 0x01) << 16usize);
         }
     }
     impl Default for Cr {
@@ -224,7 +224,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cr {{ lpsdsr: {:?}, pdds: {:?}, cwuf: {=bool:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, ulp: {=bool:?}, fwu: {=bool:?}, vos: {:?}, ds_ee_koff: {:?}, lprun: {:?}, lpds: {:?} }}",
+                "Cr {{ lpsdsr: {=bool:?}, pdds: {:?}, cwuf: {=bool:?}, csbf: {=bool:?}, pvde: {=bool:?}, pls: {:?}, dbp: {=bool:?}, ulp: {=bool:?}, fwu: {=bool:?}, vos: {:?}, ds_ee_koff: {:?}, lprun: {=bool:?}, lpds: {=bool:?} }}",
                 self.lpsdsr(),
                 self.pdds(),
                 self.cwuf(),
@@ -270,14 +270,14 @@ pub mod regs {
         pub const fn set_sbf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
-        #[doc = "PVD output"]
+        #[doc = "PVD output (not available on STM32L0x0)"]
         #[must_use]
         #[inline(always)]
         pub const fn pvdo(&self) -> bool {
             let val = (self.0 >> 2usize) & 0x01;
             val != 0
         }
-        #[doc = "PVD output"]
+        #[doc = "PVD output (not available on STM32L0x0)"]
         #[inline(always)]
         pub const fn set_pvdo(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
@@ -318,41 +318,21 @@ pub mod regs {
         pub const fn set_reglpf(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
         }
-        #[doc = "Enable WKUP pin 1"]
+        #[doc = "Enable WKUP pin x"]
         #[must_use]
         #[inline(always)]
-        pub const fn ewup1(&self) -> bool {
-            let val = (self.0 >> 8usize) & 0x01;
+        pub const fn ewup(&self, n: usize) -> bool {
+            assert!(n < 3usize);
+            let offs = 8usize + n * 1usize;
+            let val = (self.0 >> offs) & 0x01;
             val != 0
         }
-        #[doc = "Enable WKUP pin 1"]
+        #[doc = "Enable WKUP pin x"]
         #[inline(always)]
-        pub const fn set_ewup1(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-        }
-        #[doc = "Enable WKUP pin 2"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup2(&self) -> bool {
-            let val = (self.0 >> 9usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable WKUP pin 2"]
-        #[inline(always)]
-        pub const fn set_ewup2(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
-        }
-        #[doc = "Enable WKUP pin 3"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn ewup3(&self) -> bool {
-            let val = (self.0 >> 10usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Enable WKUP pin 3"]
-        #[inline(always)]
-        pub const fn set_ewup3(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
+        pub const fn set_ewup(&mut self, n: usize, val: bool) {
+            assert!(n < 3usize);
+            let offs = 8usize + n * 1usize;
+            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
     }
     impl Default for Csr {
@@ -371,9 +351,9 @@ pub mod regs {
                 .field("vrefintrdyf", &self.vrefintrdyf())
                 .field("vosf", &self.vosf())
                 .field("reglpf", &self.reglpf())
-                .field("ewup1", &self.ewup1())
-                .field("ewup2", &self.ewup2())
-                .field("ewup3", &self.ewup3())
+                .field("ewup[0]", &self.ewup(0usize))
+                .field("ewup[1]", &self.ewup(1usize))
+                .field("ewup[2]", &self.ewup(2usize))
                 .finish()
         }
     }
@@ -382,16 +362,16 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Csr {{ wuf: {=bool:?}, sbf: {=bool:?}, pvdo: {=bool:?}, vrefintrdyf: {=bool:?}, vosf: {=bool:?}, reglpf: {=bool:?}, ewup1: {=bool:?}, ewup2: {=bool:?}, ewup3: {=bool:?} }}",
+                "Csr {{ wuf: {=bool:?}, sbf: {=bool:?}, pvdo: {=bool:?}, vrefintrdyf: {=bool:?}, vosf: {=bool:?}, reglpf: {=bool:?}, ewup[0]: {=bool:?}, ewup[1]: {=bool:?}, ewup[2]: {=bool:?} }}",
                 self.wuf(),
                 self.sbf(),
                 self.pvdo(),
                 self.vrefintrdyf(),
                 self.vosf(),
                 self.reglpf(),
-                self.ewup1(),
-                self.ewup2(),
-                self.ewup3()
+                self.ewup(0usize),
+                self.ewup(1usize),
+                self.ewup(2usize)
             )
         }
     }
@@ -427,38 +407,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: DsEeKoff) -> u8 {
             DsEeKoff::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Mode {
-        #[doc = "Voltage regulator in Main mode"]
-        MainMode = 0x0,
-        #[doc = "Voltage regulator switches to low-power mode"]
-        LowPowerMode = 0x01,
-    }
-    impl Mode {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Mode {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Mode {
-        #[inline(always)]
-        fn from(val: u8) -> Mode {
-            Mode::from_bits(val)
-        }
-    }
-    impl From<Mode> for u8 {
-        #[inline(always)]
-        fn from(val: Mode) -> u8 {
-            Mode::to_bits(val)
         }
     }
     #[repr(u8)]

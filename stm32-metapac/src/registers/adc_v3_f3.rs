@@ -64,7 +64,7 @@ pub(crate) static REGISTERS: IR = IR {
             BlockItem {
                 name: "tr",
                 description: Some(
-                    "Analog watchdog threshold register. TR[1] and TR[2] (watchdogs 2 and 3) only use the 8 most significant bits of each threshold.",
+                    "Analog watchdog threshold register. For TR[1] and TR[2] (watchdogs 2 and 3) only LT/HT bits 7:0 are implemented; they hold bits 11:4 of the 12-bit threshold (write threshold >> 4).",
                 ),
                 array: Some(Array::Regular(RegularArray { len: 3, stride: 4 })),
                 byte_offset: 0x20,
@@ -342,14 +342,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "autoff",
-                    description: Some("Auto-off mode"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
-                },
-                Field {
                     name: "discen",
                     description: Some("Discontinuous mode for regular channels"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
@@ -479,19 +471,13 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "advregen",
-                    description: Some("ADC voltage regulator enable"),
+                    description: Some(
+                        "ADC voltage regulator enable. Enabling and disabling must go through the Intermediate state.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 28 }),
-                    bit_size: 1,
+                    bit_size: 2,
                     array: None,
-                    enumm: None,
-                },
-                Field {
-                    name: "deeppwd",
-                    description: Some("Deep-power-down enable"),
-                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 29 }),
-                    bit_size: 1,
-                    array: None,
-                    enumm: None,
+                    enumm: Some("Advregen"),
                 },
                 Field {
                     name: "adcaldif",
@@ -518,7 +504,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "difsel",
-                description: Some("Differential mode for channel x (0: single-ended, 1: differential)"),
+                description: Some(
+                    "Differential mode for channel x (0: single-ended, 1: differential). Channel 0 does not exist on STM32F3.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 19, stride: 1 })),
@@ -792,7 +780,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "smp",
-                description: Some("Channel x sampling time selection"),
+                description: Some("Channel x sampling time selection (channel 0 does not exist on STM32F3)"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
                 array: Some(Array::Regular(RegularArray { len: 10, stride: 3 })),
@@ -891,6 +879,30 @@ pub(crate) static REGISTERS: IR = IR {
         },
     ],
     enums: &[
+        Enum {
+            name: "Advregen",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Disabled",
+                    description: Some("ADC voltage regulator disabled (reset state)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Enabled",
+                    description: Some("ADC voltage regulator enabled"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Intermediate",
+                    description: Some(
+                        "Intermediate state required when moving the ADC voltage regulator between the enabled and disabled states",
+                    ),
+                    value: 0,
+                },
+            ],
+        },
         Enum {
             name: "Align",
             description: None,

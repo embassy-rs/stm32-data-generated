@@ -30,7 +30,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "exticr",
-                description: Some("external interrupt configuration register 1"),
+                description: Some("external interrupt configuration register"),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x8,
                 inner: BlockItemInner::Register(Register {
@@ -63,7 +63,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "swpr",
-                description: Some("SRAM Write protection register 1"),
+                description: Some("CCM SRAM write protection register"),
                 array: None,
                 byte_offset: 0x20,
                 inner: BlockItemInner::Register(Register {
@@ -74,7 +74,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "skr",
-                description: Some("SRAM2 Key Register"),
+                description: Some("CCM SRAM key register"),
                 array: None,
                 byte_offset: 0x24,
                 inner: BlockItemInner::Register(Register {
@@ -94,7 +94,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "boosten",
-                    description: Some("BOOSTEN"),
+                    description: Some("I/O analog switch voltage booster enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -118,7 +118,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c_pb7_fmp",
-                    description: Some("FM+ drive capability on PB6"),
+                    description: Some("FM+ drive capability on PB7"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
@@ -126,7 +126,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c_pb8_fmp",
-                    description: Some("FM+ drive capability on PB6"),
+                    description: Some("FM+ drive capability on PB8"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -134,7 +134,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c_pb9_fmp",
-                    description: Some("FM+ drive capability on PB6"),
+                    description: Some("FM+ drive capability on PB9"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 19 }),
                     bit_size: 1,
                     array: None,
@@ -150,7 +150,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c2_fmp",
-                    description: Some("I2C1 FM+ drive capability enable"),
+                    description: Some("I2C2 FM+ drive capability enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
                     bit_size: 1,
                     array: None,
@@ -158,7 +158,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c3_fmp",
-                    description: Some("I2C1 FM+ drive capability enable"),
+                    description: Some("I2C3 FM+ drive capability enable"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "i2c4_fmp",
-                    description: Some("I2C1 FM+ drive capability enable"),
+                    description: Some("I2C4 FM+ drive capability enable. Only on devices with I2C4."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -256,11 +256,13 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("MemMode"),
                 },
                 Field {
                     name: "fb_mode",
-                    description: Some("User Flash Bank mode"),
+                    description: Some(
+                        "Flash bank mode selection. 0: Flash bank 1 mapped at 0x0800_0000, 1: Flash bank 2 mapped at 0x0800_0000. Only on dual-bank devices.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
                     array: None,
@@ -295,11 +297,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Skr",
             extends: None,
-            description: Some("SRAM2 Key Register"),
+            description: Some("CCM SRAM key register"),
             bit_size: 32,
             fields: &[Field {
                 name: "key",
-                description: Some("SRAM2 Key for software erase"),
+                description: Some("CCM SRAM write protection key for software erase"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 8,
                 array: None,
@@ -309,11 +311,11 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Swpr",
             extends: None,
-            description: Some("SRAM Write protection register"),
+            description: Some("CCM SRAM write protection register"),
             bit_size: 32,
             fields: &[Field {
-                name: "page_wp",
-                description: Some("Write protection"),
+                name: "pwp",
+                description: Some("CCM SRAM page x write protection"),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 1 })),
@@ -321,5 +323,36 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[],
+    enums: &[Enum {
+        name: "MemMode",
+        description: None,
+        bit_size: 3,
+        variants: &[
+            EnumVariant {
+                name: "Fsmc",
+                description: Some("FSMC memory mapped at 0x0000_0000. Only on devices with FSMC."),
+                value: 2,
+            },
+            EnumVariant {
+                name: "MainFlash",
+                description: Some("Main Flash memory mapped at 0x0000_0000"),
+                value: 0,
+            },
+            EnumVariant {
+                name: "Quadspi",
+                description: Some("QUADSPI memory mapped at 0x0000_0000. Only on devices with QUADSPI."),
+                value: 4,
+            },
+            EnumVariant {
+                name: "Sram",
+                description: Some("SRAM1 mapped at 0x0000_0000"),
+                value: 3,
+            },
+            EnumVariant {
+                name: "SystemFlash",
+                description: Some("System Flash memory mapped at 0x0000_0000"),
+                value: 1,
+            },
+        ],
+    }],
 };

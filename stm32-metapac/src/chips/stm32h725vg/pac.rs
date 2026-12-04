@@ -737,7 +737,7 @@ pub const BDMA: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x5802_5400usize as _) 
 pub const DMAMUX2: dmamux::Dmamux = unsafe { dmamux::Dmamux::from_ptr(0x5802_5800usize as _) };
 pub const ADC3: adc::Adc3 = unsafe { adc::Adc3::from_ptr(0x5802_6000usize as _) };
 pub const ADC3_COMMON: adccommon::AdcCommon = unsafe { adccommon::AdcCommon::from_ptr(0x5802_6300usize as _) };
-pub const HSEM: *mut () = 0x5802_6400usize as _;
+pub const HSEM: hsem::Hsem = unsafe { hsem::Hsem::from_ptr(0x5802_6400usize as _) };
 pub const DBGMCU: dbgmcu::Dbgmcu = unsafe { dbgmcu::Dbgmcu::from_ptr(0x5c00_1000usize as _) };
 #[doc = r" Number available in the NVIC for configuring priority"]
 #[cfg(feature = "rt")]
@@ -768,7 +768,7 @@ pub mod crs;
 pub mod dac;
 #[path = "../../peripherals/dbgmcu_h7.rs"]
 pub mod dbgmcu;
-#[path = "../../peripherals/dcmi_v1.rs"]
+#[path = "../../peripherals/dcmi_v2.rs"]
 pub mod dcmi;
 #[path = "../../peripherals/dfsdm_v1.rs"]
 pub mod dfsdm;
@@ -796,6 +796,8 @@ pub mod fmac;
 pub mod fmc;
 #[path = "../../peripherals/gpio_v2.rs"]
 pub mod gpio;
+#[path = "../../peripherals/hsem_v2.rs"]
+pub mod hsem;
 #[path = "../../peripherals/i2c_v2.rs"]
 pub mod i2c;
 #[path = "../../peripherals/iwdg_v2.rs"]
@@ -826,7 +828,7 @@ pub mod rcc;
 pub mod rng;
 #[path = "../../peripherals/rtc_v2_h7.rs"]
 pub mod rtc;
-#[path = "../../peripherals/sai_v4_4pdm.rs"]
+#[path = "../../peripherals/sai_v4_2pdm.rs"]
 pub mod sai;
 #[path = "../../peripherals/sdmmc_v2.rs"]
 pub mod sdmmc;
@@ -844,7 +846,7 @@ pub mod tscal;
 pub mod uid;
 #[path = "../../peripherals/usart_v4.rs"]
 pub mod usart;
-#[path = "../../peripherals/vrefbuf_v2a1.rs"]
+#[path = "../../peripherals/vrefbuf_v2a3.rs"]
 pub mod vrefbuf;
 #[path = "../../peripherals/vrefintcal_v1.rs"]
 pub mod vrefintcal;

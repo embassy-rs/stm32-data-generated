@@ -12,7 +12,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Idcode"),
                 }),
@@ -89,31 +89,31 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
             },
             BlockItem {
-                name: "dbg_auth_host",
+                name: "auth_host",
                 description: Some("debug host authentication register"),
                 array: None,
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("DbgAuthHost"),
+                    fieldset: Some("AuthHost"),
                 }),
             },
             BlockItem {
-                name: "dbg_auth_device",
+                name: "auth_device",
                 description: Some("debug device authentication register"),
                 array: None,
                 byte_offset: 0x104,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
-                    fieldset: Some("DbgAuthDevice"),
+                    fieldset: Some("AuthDevice"),
                 }),
             },
             BlockItem {
@@ -122,7 +122,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x7dc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pncr"),
                 }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfd0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr4"),
                 }),
@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfe0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr0"),
                 }),
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfe4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr1"),
                 }),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfe8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr2"),
                 }),
@@ -177,7 +177,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xfec,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Pidr3"),
                 }),
@@ -188,18 +188,18 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xff0,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr0"),
                 }),
             },
             BlockItem {
                 name: "cidr1",
-                description: Some("CoreSight peripheral identity register 1"),
+                description: Some("CoreSight component identity register 1"),
                 array: None,
                 byte_offset: 0xff4,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr1"),
                 }),
@@ -210,7 +210,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xff8,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr2"),
                 }),
@@ -221,7 +221,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0xffc,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Cidr3"),
                 }),
@@ -235,9 +235,9 @@ pub(crate) static REGISTERS: IR = IR {
             description: Some("AHB1 peripheral freeze register"),
             bit_size: 32,
             fields: &[Field {
-                name: "dbg_gpdma1_ch_stop",
+                name: "gpdma1",
                 description: Some(
-                    "GPDMA 1 channel y stop in CPU debug\r Write access can be protected by GPDMA_SECCFGR.SECy.",
+                    "GPDMA 1 channel y stop in CPU debug Write access can be protected by GPDMA_SECCFGR.SECy.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
@@ -250,14 +250,26 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("APB1H peripheral freeze register"),
             bit_size: 32,
-            fields: &[Field {
-                name: "dbg_lptim2_stop",
-                description: Some("LPTIM2 stop in CPU debug\r Write access can be protected by GTZC_TZSC.LPTIM2SEC."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
-                bit_size: 1,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "i2c4",
+                    description: Some(
+                        "I2C4 SMBUS timeout stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.I2C4SEC.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "lptim2",
+                    description: Some("LPTIM2 stop in CPU debug Write access can be protected by GTZC_TZSC.LPTIM2SEC."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Apb1lfzr",
@@ -266,43 +278,63 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim2_stop",
-                    description: Some("TIM2 stop in CPU debug\r Write access can be protected by GTZC_TZSC.TIM2SEC."),
+                    name: "tim2",
+                    description: Some("TIM2 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM2SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim3_stop",
-                    description: Some("TIM3 stop in CPU debug\r Write access can be protected by GTZC_TZSC.TIM3SEC."),
+                    name: "tim3",
+                    description: Some("TIM3 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM3SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_wwdg_stop",
-                    description: Some("WWDG stop in CPU debug\r Write access can be protected by GTZC_TZSC.WWDGSEC"),
+                    name: "tim4",
+                    description: Some(
+                        "TIM4 stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.TIM4SEC.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "wwdg",
+                    description: Some("WWDG stop in CPU debug Write access can be protected by GTZC_TZSC.WWDGSEC"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_iwdg_stop",
-                    description: Some("IWDG stop in CPU debug\r Write access can be protected by GTZC_TZSC.IWDGSEC."),
+                    name: "iwdg",
+                    description: Some("IWDG stop in CPU debug Write access can be protected by GTZC_TZSC.IWDGSEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_i2c1_stop",
+                    name: "i2c1",
                     description: Some(
-                        "I2C1 SMBUS timeout stop in CPU debug\r Write access can be protected by GTZC_TZSC.I2C1SEC.",
+                        "I2C1 SMBUS timeout stop in CPU debug Write access can be protected by GTZC_TZSC.I2C1SEC.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 21 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "i2c2",
+                    description: Some(
+                        "I2C2 SMBUS timeout stop in CPU debug (only on STM32WBA6, reserved on STM32WBA63) Write access can be protected by GTZC_TZSC.I2C2SEC.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
@@ -316,24 +348,24 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_tim1_stop",
-                    description: Some("TIM1 stop in CPU debug\r Write access can be protected by GTZC_TZSC.TIM1SEC."),
+                    name: "tim1",
+                    description: Some("TIM1 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM1SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 11 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim16_stop",
-                    description: Some("TIM16 stop in CPU debug\r Write access can be protected by GTZC_TZSC.TIM16SEC."),
+                    name: "tim16",
+                    description: Some("TIM16 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM16SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_tim17_stop",
-                    description: Some("TIM17 stop in CPU debug\r Write access can be protected by GTZC_TZSC.TIM17SEC."),
+                    name: "tim17",
+                    description: Some("TIM17 stop in CPU debug Write access can be protected by GTZC_TZSC.TIM17SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 1,
                     array: None,
@@ -348,25 +380,25 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[
                 Field {
-                    name: "dbg_i2c3_stop",
-                    description: Some("I2C3 stop in CPU debug\r Access can be protected by GTZC_TZSC.I2C3SEC."),
+                    name: "i2c3",
+                    description: Some("I2C3 stop in CPU debug Access can be protected by GTZC_TZSC.I2C3SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_lptim1_stop",
-                    description: Some("LPTIM1 stop in CPU debug\r Access can be protected by GTZC_TZSC.LPTIM1SEC."),
+                    name: "lptim1",
+                    description: Some("LPTIM1 stop in CPU debug Access can be protected by GTZC_TZSC.LPTIM1SEC."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 17 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
                 Field {
-                    name: "dbg_rtc_stop",
+                    name: "rtc",
                     description: Some(
-                        "RTC stop in CPU debug\r Access can be protected by GTZC_TZSC.TIM17SEC.\r Can only be accessed secure when one or more features in the RTC or TAMP is/are secure.",
+                        "RTC stop in CPU debug Can only be accessed secure when one or more features in the RTC or TAMP is/are secure.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
@@ -374,6 +406,36 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "AuthDevice",
+            extends: None,
+            description: Some("debug device authentication register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "auth_id",
+                description: Some("Device specific ID Device specific ID used for RDP regression."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
+        },
+        FieldSet {
+            name: "AuthHost",
+            extends: None,
+            description: Some("debug host authentication register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "auth_key",
+                description: Some(
+                    "Device authentication key The device specific 64-bit authentication key (OEMn key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 32,
+                array: None,
+                enumm: None,
+            }],
         },
         FieldSet {
             name: "Cidr0",
@@ -392,7 +454,7 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Cidr1",
             extends: None,
-            description: Some("CoreSight peripheral identity register 1"),
+            description: Some("CoreSight component identity register 1"),
             bit_size: 32,
             fields: &[
                 Field {
@@ -450,7 +512,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbg_stop",
                     description: Some(
-                        "Allows debug in Stop mode\r Write access can be protected by PWR_SECCFGR.LPMSEC.\r The CPU debug and clocks remain active and the HSI oscillators is used as system clock during Stop debug mode, allowing CPU debug capability. On exit from Stop mode, the clock settings are set to the Stop mode exit state.",
+                        "Allows debug in Stop mode Write access can be protected by PWR_SECCFGR.LPMSEC. The CPU debug and clocks remain active and the HSI oscillators is used as system clock during Stop debug mode, allowing CPU debug capability. On exit from Stop mode, the clock settings are set to the Stop mode exit state.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
@@ -460,7 +522,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "dbg_standby",
                     description: Some(
-                        "Allows debug in Standby mode\r Write access can be protected by PWR_SECCFGR.LPMSEC.\r The CPU debug and clocks remain active and the HSI oscillator is used as system clock, the supply and SRAM memory content is maintained during Standby debug mode, allowing CPU debug capability. On exit from Standby mode, a standby reset is performed.",
+                        "Allows debug in Standby mode Write access can be protected by PWR_SECCFGR.LPMSEC. The CPU debug and clocks remain active and the HSI oscillator is used as system clock, the supply and SRAM memory content is maintained during Standby debug mode, allowing CPU debug capability. On exit from Standby mode, a standby reset is performed.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
@@ -468,12 +530,38 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
+                    name: "trace_ioen",
+                    description: Some(
+                        "Trace port pins enable (only on STM32WBA6). 0: trace port pins not assigned. 1: trace port pins assigned according to TRACE_MODE.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trace_en",
+                    description: Some("Trace port enable, enables the trace port clock TRACECK (only on STM32WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "trace_mode",
+                    description: Some("Trace pin assignment (only on STM32WBA6)"),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 6 }),
+                    bit_size: 2,
+                    array: None,
+                    enumm: Some("TraceMode"),
+                },
+                Field {
                     name: "lpms",
-                    description: Some("Device low power mode selected\r 10x: Standby mode\r others reserved"),
+                    description: Some("Device low power mode selected"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Lpms"),
                 },
                 Field {
                     name: "stopf",
@@ -508,36 +596,6 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
             ],
-        },
-        FieldSet {
-            name: "DbgAuthDevice",
-            extends: None,
-            description: Some("debug device authentication register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "auth_id",
-                description: Some("Device specific ID\r Device specific ID used for RDP regression."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
-        },
-        FieldSet {
-            name: "DbgAuthHost",
-            extends: None,
-            description: Some("debug host authentication register"),
-            bit_size: 32,
-            fields: &[Field {
-                name: "auth_key",
-                description: Some(
-                    "Device authentication key\r The device specific 64-bit authentication key (OEMn key) must be written to this register (in two successive 32-bit writes, least significant word first) to permit RDP regression. Writing a wrong key locks access to the device and prevent code execution from the Flash memory.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
-                bit_size: 32,
-                array: None,
-                enumm: None,
-            }],
         },
         FieldSet {
             name: "Idcode",
@@ -672,7 +730,7 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: None,
                 },
                 Field {
-                    name: "f4kcount",
+                    name: "size",
                     description: Some("Register file size"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 4,
@@ -704,7 +762,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ap_present",
                     description: Some(
-                        "Bit n identifies whether access port APn is present in device \r Bit n�=�0: APn absent \r Bit n�=�1: APn present",
+                        "Bit n identifies whether access port APn is present in device Bit n = 0: APn absent  Bit n = 1: APn present",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 16,
@@ -714,7 +772,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "ap_enabled",
                     description: Some(
-                        "Bit n identifies whether access port APn is open (can be accessed via the debug port) or locked (debug access to the APn is blocked, except for access) \r Bit n�=�0: APn locked (except for access to DBGMCU)\r Bit n�=�1: APn enabled",
+                        "Bit n identifies whether access port APn is open (can be accessed via the debug port) or locked (debug access to the APn is blocked, except for DBGMCU access) Bit n = 0: APn locked (except for access to DBGMCU) Bit n = 1: APn enabled",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 16,
@@ -724,5 +782,66 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[],
+    enums: &[
+        Enum {
+            name: "Lpms",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Standby",
+                    description: Some("Standby mode (10x)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Stop0",
+                    description: Some("Stop 0 mode"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Stop1",
+                    description: Some("Stop 1 mode"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Stop2",
+                    description: Some("Stop 2 mode (not on STM32WBA5)"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "TraceMode",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Async",
+                    description: Some("Trace pins assigned for asynchronous mode (TRACESWO)."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Sync1",
+                    description: Some(
+                        "Trace pins assigned for synchronous mode with a port width of 1 (TRACECK, TRACED0).",
+                    ),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Sync2",
+                    description: Some(
+                        "Trace pins assigned for synchronous mode with a port width of 2 (TRACECK, TRACED0-1).",
+                    ),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Sync4",
+                    description: Some(
+                        "Trace pins assigned for synchronous mode with a port width of 4 (TRACECK, TRACED0-3).",
+                    ),
+                    value: 3,
+                },
+            ],
+        },
+    ],
 };

@@ -83,7 +83,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 3,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Pls"),
                 },
                 Field {
                     name: "dbp",
@@ -160,21 +160,70 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
     ],
-    enums: &[Enum {
-        name: "Pdds",
-        description: None,
-        bit_size: 1,
-        variants: &[
-            EnumVariant {
-                name: "StandbyMode",
-                description: Some("Enter Standby mode when the CPU enters deepsleep"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "StopMode",
-                description: Some("Enter Stop mode when the CPU enters deepsleep"),
-                value: 0,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Pdds",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "StandbyMode",
+                    description: Some("Enter Standby mode when the CPU enters deepsleep"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "StopMode",
+                    description: Some("Enter Stop mode when the CPU enters deepsleep"),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "Pls",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Level0",
+                    description: Some("PVD threshold 0 (2.0 V)"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Level1",
+                    description: Some("PVD threshold 1 (2.1 V)"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Level2",
+                    description: Some("PVD threshold 2 (2.3 V)"),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Level3",
+                    description: Some("PVD threshold 3 (2.5 V)"),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Level4",
+                    description: Some("PVD threshold 4 (2.6 V)"),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Level5",
+                    description: Some("PVD threshold 5 (2.7 V)"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Level6",
+                    description: Some("PVD threshold 6 (2.8 V)"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Level7",
+                    description: Some("PVD threshold 7 (2.9 V)"),
+                    value: 7,
+                },
+            ],
+        },
+    ],
 };

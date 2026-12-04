@@ -1,6 +1,6 @@
 {
   "block/SAES": {
-    "description": "Secure advanced encryption standard hardware accelerator.",
+    "description": "Secure AES coprocessor.",
     "items": [
       {
         "name": "CR",
@@ -12,21 +12,24 @@
         "name": "SR",
         "description": "SAES status register.",
         "byte_offset": 4,
+        "access": "Read",
         "fieldset": "SR"
       },
       {
         "name": "DINR",
         "description": "SAES data input register.",
-        "byte_offset": 8
+        "byte_offset": 8,
+        "access": "Write"
       },
       {
         "name": "DOUTR",
         "description": "SAES data output register.",
-        "byte_offset": 12
+        "byte_offset": 12,
+        "access": "Read"
       },
       {
         "name": "KEYR",
-        "description": "SAES key register 0.",
+        "description": "SAES key registers.",
         "array": {
           "offsets": [
             0,
@@ -39,25 +42,17 @@
             44
           ]
         },
-        "byte_offset": 16
+        "byte_offset": 16,
+        "access": "Write"
       },
       {
         "name": "IVR",
-        "description": "SAES initialization vector register 0.",
+        "description": "SAES initialization vector registers.",
         "array": {
           "len": 4,
           "stride": 4
         },
         "byte_offset": 32
-      },
-      {
-        "name": "SUSPR",
-        "description": "SAES suspend registers.",
-        "array": {
-          "len": 8,
-          "stride": 4
-        },
-        "byte_offset": 64
       },
       {
         "name": "IER",
@@ -69,12 +64,14 @@
         "name": "ISR",
         "description": "SAES interrupt status register.",
         "byte_offset": 772,
+        "access": "Read",
         "fieldset": "ISR"
       },
       {
         "name": "ICR",
         "description": "SAES interrupt clear register.",
         "byte_offset": 776,
+        "access": "Write",
         "fieldset": "ICR"
       }
     ]
@@ -265,18 +262,18 @@
       {
         "name": "CCF",
         "description": "Computation completed flag. This bit mirrors the CCF bit of the SAES_ISR register.",
-        "bit_offset": 1,
+        "bit_offset": 0,
         "bit_size": 1
       },
       {
         "name": "RDERR",
-        "description": "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected read returns zero.",
+        "description": "Read error flag This flag indicates the detection of an unexpected read operation from the SAES_DOUTR register (during computation or data input phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected read returns zero.",
         "bit_offset": 1,
         "bit_size": 1
       },
       {
         "name": "WRERR",
-        "description": "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_ICR register. The flag setting has no impact on the SAES operation. Unexpected write is ignored.",
+        "description": "Write error This flag indicates the detection of an unexpected write operation to the SAES_DINR register (during computation or data output phase): The flag is set by hardware. It is cleared by software upon setting the RWEIF bit of the SAES_ICR register. Upon the flag setting, an interrupt is generated if enabled through the RWEIE bit of the SAES_IER register. The flag setting has no impact on the SAES operation. Unexpected write is ignored.",
         "bit_offset": 2,
         "bit_size": 1
       },
@@ -306,21 +303,6 @@
         "name": "CBC",
         "description": "Cipher-block chaining",
         "value": 1
-      },
-      {
-        "name": "CTR",
-        "description": "Counter mode",
-        "value": 2
-      },
-      {
-        "name": "GCM_GMAC",
-        "description": "Galois counter mode and Galois message authentication code",
-        "value": 3
-      },
-      {
-        "name": "CCM",
-        "description": "Counter with CBC-MAC",
-        "value": 4
       }
     ]
   },
@@ -371,6 +353,11 @@
         "name": "XOR_DHUK_BHK",
         "description": "XOR of DHUK and BHK",
         "value": 4
+      },
+      {
+        "name": "TestKey",
+        "description": "Test mode key (256-bit hardware constant 0xA5A5...A5A5)",
+        "value": 7
       }
     ]
   },
@@ -394,7 +381,7 @@
     "variants": [
       {
         "name": "Normal",
-        "description": "AES peripheral",
+        "description": "Normal key mode. Key registers are freely usable.",
         "value": 0
       },
       {

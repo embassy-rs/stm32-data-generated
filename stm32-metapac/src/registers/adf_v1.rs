@@ -29,6 +29,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "trgisel",
+                description: Some("ADF trigger input selection register (only on STM32U3, reserved on other chips)."),
+                array: None,
+                byte_offset: 0x20,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Trgisel"),
+                }),
+            },
+            BlockItem {
                 name: "sitfcr",
                 description: Some("ADF serial interface control register 0."),
                 array: None,
@@ -222,7 +233,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ccken"),
+                    enumm: None,
                 },
                 Field {
                     name: "cck1en",
@@ -232,7 +243,7 @@ pub(crate) static REGISTERS: IR = IR {
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: Some("Ccken"),
+                    enumm: None,
                 },
                 Field {
                     name: "ckgmod",
@@ -397,12 +408,22 @@ pub(crate) static REGISTERS: IR = IR {
                     enumm: Some("Acqmod"),
                 },
                 Field {
+                    name: "trgsens",
+                    description: Some(
+                        "DFLT trigger sensitivity selection. When the trigger source is TRGO, TRGSENS is not taken into account (sensitivity forced to falling edge).",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: Some("Trgsens"),
+                },
+                Field {
                     name: "trgsrc",
                     description: Some("DFLT trigger signal selection."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 4,
                     array: None,
-                    enumm: None,
+                    enumm: Some("Trgsrc"),
                 },
                 Field {
                     name: "nbdis",
@@ -437,7 +458,7 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "dr",
-                description: Some("DR. Data processed by DFT"),
+                description: Some("Data processed by DFLT0."),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                 bit_size: 24,
                 array: None,
@@ -657,7 +678,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "trgo",
-                description: Some("Trigger output control Set by software and reset by."),
+                description: Some(
+                    "Trigger output control. Set by software and reset by hardware. Writing 1 generates a positive pulse on adf_trgo and triggers the acquisition on enabled filters having ACQMOD = 01x and TRGO selected as trigger.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: None,
@@ -667,13 +690,13 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Sadanlvr",
             extends: None,
-            description: Some(
-                "ADF SAD ambient noise level register. This bitfield is set by hardware. It contains the latest ambient noise level computed by the SAD. To refresh this bitfield, the SDLVLF flag must be cleared.",
-            ),
+            description: Some("ADF SAD ambient noise level register."),
             bit_size: 32,
             fields: &[Field {
                 name: "anlvl",
-                description: Some("ANLVL."),
+                description: Some(
+                    "Ambient noise level estimation. Set by hardware, contains the latest ambient noise level computed by the SAD. To refresh this bitfield, the SDLVLF flag must be cleared.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 15,
                 array: None,
@@ -688,7 +711,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "snthr",
-                    description: Some("SNTHR."),
+                    description: Some("Signal to noise threshold."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 4,
                     array: None,
@@ -696,7 +719,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "anslp",
-                    description: Some("ANSLP."),
+                    description: Some("Ambient noise slope control."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 3,
                     array: None,
@@ -704,7 +727,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "lfrnb",
-                    description: Some("LFRNB."),
+                    description: Some("Number of learning frames."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 3,
                     array: None,
@@ -720,7 +743,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "anmin",
-                    description: Some("ANMIN."),
+                    description: Some("Minimum noise level."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 13,
                     array: None,
@@ -824,7 +847,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "sitfen",
-                    description: None,
+                    description: Some("Serial interface enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: None,
@@ -832,7 +855,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "scksrc",
-                    description: None,
+                    description: Some("Serial clock source."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 2,
                     array: None,
@@ -840,7 +863,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sitfmod",
-                    description: None,
+                    description: Some("Serial interface type."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 2,
                     array: None,
@@ -858,13 +881,29 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "sitfactive",
-                    description: Some("SITFACTIVE."),
+                    description: Some("Serial interface active flag."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
                     enumm: None,
                 },
             ],
+        },
+        FieldSet {
+            name: "Trgisel",
+            extends: None,
+            description: Some("ADF trigger input selection register (only on STM32U3, reserved on other chips)."),
+            bit_size: 32,
+            fields: &[Field {
+                name: "trgisel",
+                description: Some(
+                    "Input selection for adf_trgi. The filter must be disabled (DFLTEN = 0) before changing this field.",
+                ),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 3,
+                array: None,
+                enumm: Some("Trgisel"),
+            }],
         },
     ],
     enums: &[
@@ -886,12 +925,12 @@ pub(crate) static REGISTERS: IR = IR {
                     value: 1,
                 },
                 EnumVariant {
-                    name: "SyncronousContinuous",
+                    name: "SynchronousContinuous",
                     description: Some("Synchronous continuous acquisition mode."),
                     value: 2,
                 },
                 EnumVariant {
-                    name: "SyncronousSingleShot",
+                    name: "SynchronousSingleShot",
                     description: Some("Synchronous single-shot acquisition mode."),
                     value: 3,
                 },
@@ -1073,9 +1112,7 @@ pub(crate) static REGISTERS: IR = IR {
         },
         Enum {
             name: "Cckdir",
-            description: Some(
-                "CCK1 direction. This bit is set and reset by software. It is used to control the direction of the ADF_CCK1 pin.",
-            ),
+            description: Some("CCKx direction. It is used to control the direction of the ADF_CCKx pin."),
             bit_size: 1,
             variants: &[
                 EnumVariant {
@@ -1176,25 +1213,6 @@ pub(crate) static REGISTERS: IR = IR {
                     name: "Div9",
                     description: Some("The ADF_CCK clock is adf_proc_ck divided by 9."),
                     value: 8,
-                },
-            ],
-        },
-        Enum {
-            name: "Ccken",
-            description: Some(
-                "CCK clock enable. This bit is set and reset by software. It is used to control the generation of the bitstream clock on the CCK pin.",
-            ),
-            bit_size: 1,
-            variants: &[
-                EnumVariant {
-                    name: "Generated",
-                    description: Some("Bitstream clock generated on the CCK pin."),
-                    value: 1,
-                },
-                EnumVariant {
-                    name: "NotGenerated",
-                    description: Some("Bitstream clock not generated."),
-                    value: 0,
                 },
             ],
         },
@@ -1342,7 +1360,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Samples8",
-                    description: Some("8 sample."),
+                    description: Some("8 samples."),
                     value: 0,
                 },
             ],
@@ -1356,22 +1374,22 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "Frames128",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 128 frames."),
                     value: 5,
                 },
                 EnumVariant {
                     name: "Frames16",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 16 frames."),
                     value: 2,
                 },
                 EnumVariant {
                     name: "Frames256",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 256 frames."),
                     value: 6,
                 },
                 EnumVariant {
                     name: "Frames32",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 32 frames."),
                     value: 3,
                 },
                 EnumVariant {
@@ -1381,17 +1399,17 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Frames512",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 512 frames."),
                     value: 7,
                 },
                 EnumVariant {
                     name: "Frames64",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 64 frames."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Frames8",
-                    description: Some("SAD back to MONITOR state if sound is below threshold for 4 frames."),
+                    description: Some("SAD back to MONITOR state if sound is below threshold for 8 frames."),
                     value: 1,
                 },
             ],
@@ -1428,33 +1446,33 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Lfrnb",
             description: Some(
-                "LFRNB. This bitfield is set and cleared by software. It is used to define the number of learning frames to perform the first estimate of the noise level.",
+                "Number of learning frames. This bitfield is set and cleared by software. It is used to define the number of learning frames to perform the first estimate of the noise level.",
             ),
             bit_size: 3,
             variants: &[
                 EnumVariant {
                     name: "Frames16",
-                    description: Some("16 samples."),
+                    description: Some("16 frames used to compute the initial noise level."),
                     value: 3,
                 },
                 EnumVariant {
                     name: "Frames2",
-                    description: Some("2 samples."),
+                    description: Some("2 frames used to compute the initial noise level."),
                     value: 0,
                 },
                 EnumVariant {
                     name: "Frames32",
-                    description: Some("32 samples."),
+                    description: Some("32 frames used to compute the initial noise level."),
                     value: 4,
                 },
                 EnumVariant {
                     name: "Frames4",
-                    description: Some("4 samples."),
+                    description: Some("4 frames used to compute the initial noise level."),
                     value: 1,
                 },
                 EnumVariant {
                     name: "Frames8",
-                    description: Some("8 samples."),
+                    description: Some("8 frames used to compute the initial noise level."),
                     value: 2,
                 },
             ],
@@ -1537,7 +1555,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "Detect",
                     description: Some("SAD in DETECT state."),
-                    value: 2,
+                    value: 3,
                 },
                 EnumVariant {
                     name: "Learn",
@@ -1612,77 +1630,111 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Snthr",
             description: Some(
-                "SNTHR. This bitfield is set and cleared by software. It is used to select the gain to be applied at CIC output. If the application attempts to write a new gain value while the previous one is not yet applied, this new gain value is ignored. Reading back this bitfield informs the application on the current gain value.",
+                "Signal to noise threshold. It is used to define THR_H (and THR_L if hysteresis is enabled).",
             ),
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "NoisePlus12",
-                    description: Some("Threshold is 12 dB higher than ANLVL"),
+                    name: "Plus12dB",
+                    description: Some("THR_H is 12 dB higher than ANLVL."),
                     value: 3,
                 },
                 EnumVariant {
-                    name: "NoisePlus15_6",
-                    description: Some("Threshold is 15.6 dB higher than ANLVL"),
+                    name: "Plus15p6dB",
+                    description: Some("THR_H is 15.6 dB higher than ANLVL."),
                     value: 4,
                 },
                 EnumVariant {
-                    name: "NoisePlus18",
-                    description: Some("Threshold is 18 dB higher than ANLVL"),
+                    name: "Plus18dB",
+                    description: Some("THR_H is 18 dB higher than ANLVL."),
                     value: 5,
                 },
                 EnumVariant {
-                    name: "NoisePlus21_6",
-                    description: Some("Threshold is 21.6 dB higher than ANLVL"),
+                    name: "Plus21p6dB",
+                    description: Some("THR_H is 21.6 dB higher than ANLVL."),
                     value: 6,
                 },
                 EnumVariant {
-                    name: "NoisePlus24_1",
-                    description: Some("Threshold is 24.1 dB higher than ANLVL"),
+                    name: "Plus24p1dB",
+                    description: Some("THR_H is 24.1 dB higher than ANLVL."),
                     value: 7,
                 },
                 EnumVariant {
-                    name: "NoisePlus27_6",
-                    description: Some("Threshold is 27.6 dB higher than ANLVL"),
+                    name: "Plus27p6dB",
+                    description: Some("THR_H is 27.6 dB higher than ANLVL."),
                     value: 8,
                 },
                 EnumVariant {
-                    name: "NoisePlus30_1",
-                    description: Some("Threshold is 30.1 dB higher than ANLVL"),
+                    name: "Plus30p1dB",
+                    description: Some("THR_H is 30.1 dB higher than ANLVL."),
                     value: 9,
                 },
                 EnumVariant {
-                    name: "NoisePlus3_5",
-                    description: Some("Threshold is 3.5 dB higher than ANLVL"),
+                    name: "Plus3p5dB",
+                    description: Some("THR_H is 3.5 dB higher than ANLVL."),
                     value: 0,
                 },
                 EnumVariant {
-                    name: "NoisePlus6_0",
-                    description: Some("Threshold is 6.0 dB higher than ANLVL"),
+                    name: "Plus6p0dB",
+                    description: Some("THR_H is 6.0 dB higher than ANLVL."),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "NoisePlus9_5",
-                    description: Some("Threshold is 9.5 dB higher than ANLVL"),
+                    name: "Plus9p5dB",
+                    description: Some("THR_H is 9.5 dB higher than ANLVL."),
                     value: 2,
                 },
             ],
         },
         Enum {
+            name: "Trgisel",
+            description: Some("Input selection for adf_trgi."),
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Trgi0",
+                    description: Some("adf_trgi0 selected."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Trgi1",
+                    description: Some("adf_trgi1 selected."),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Trgi2",
+                    description: Some("adf_trgi2 selected."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Trgi3",
+                    description: Some("adf_trgi3 selected."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Trgi4",
+                    description: Some("adf_trgi4 selected."),
+                    value: 4,
+                },
+            ],
+        },
+        Enum {
             name: "Trgsens",
-            description: Some(
-                "CKGEN trigger sensitivity selection. This bit is set and cleared by software. It is used to select the trigger sensitivity of the trigger signals. This bit is not significant if the CKGMOD = 0.",
-            ),
+            description: Some("Trigger sensitivity selection."),
             bit_size: 1,
             variants: &[
                 EnumVariant {
                     name: "FallingEdge",
-                    description: Some("A falling edge even triggers the activation of CKGEN dividers."),
+                    description: Some(
+                        "A falling edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR).",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "RisingEdge",
-                    description: Some("A rising edge event triggers the activation of CKGEN dividers."),
+                    description: Some(
+                        "A rising edge event triggers the activation of the CKGEN dividers (CKGCR) or the acquisition (DFLTCR).",
+                    ),
                     value: 0,
                 },
             ],
@@ -1693,8 +1745,8 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "Trg1",
-                    description: Some("adf_trg1 selected."),
+                    name: "Trgi",
+                    description: Some("adf_trgi selected."),
                     value: 2,
                 },
                 EnumVariant {

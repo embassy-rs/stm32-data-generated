@@ -26,7 +26,7 @@ impl Syscfg {
     }
     #[doc = "SBS temporal isolation status register"]
     #[inline(always)]
-    pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::RW> {
+    pub const fn hdplsr(self) -> crate::common::Reg<regs::Hdplsr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x14usize) as _) }
     }
     #[doc = "SBS next HDPL control register"]
@@ -81,7 +81,7 @@ impl Syscfg {
     }
     #[doc = "SBS compensation cell for I/Os value register"]
     #[inline(always)]
-    pub const fn ccvalr(self) -> crate::common::Reg<regs::Ccvalr, crate::common::RW> {
+    pub const fn ccvalr(self) -> crate::common::Reg<regs::Ccvalr, crate::common::R> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0114usize) as _) }
     }
     #[doc = "SBS compensation cell for I/Os software code register"]
@@ -109,7 +109,7 @@ impl Syscfg {
     pub const fn eccnmir(self) -> crate::common::Reg<regs::Eccnmir, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x014cusize) as _) }
     }
-    #[doc = "SBS OTG_HS PHY tune register 2."]
+    #[doc = "SBS OTG_HS PHY tune register 2 (only on STM32H5E5/H5F5)."]
     #[inline(always)]
     pub const fn otghsphytuner2(self) -> crate::common::Reg<regs::Otghsphytuner2, crate::common::RW> {
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0154usize) as _) }
@@ -1144,14 +1144,14 @@ pub mod regs {
         #[doc = "ETH external PHY interrupt polarity configuration."]
         #[must_use]
         #[inline(always)]
-        pub const fn ethintpol(&self) -> bool {
+        pub const fn ethintpol(&self) -> super::vals::Ethintpol {
             let val = (self.0 >> 25usize) & 0x01;
-            val != 0
+            super::vals::Ethintpol::from_bits(val as u8)
         }
         #[doc = "ETH external PHY interrupt polarity configuration."]
         #[inline(always)]
-        pub const fn set_ethintpol(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 25usize)) | (((val as u32) & 0x01) << 25usize);
+        pub const fn set_ethintpol(&mut self, val: super::vals::Ethintpol) {
+            self.0 = (self.0 & !(0x01 << 25usize)) | (((val.to_bits() as u32) & 0x01) << 25usize);
         }
         #[doc = "ETH power-down acknowledge."]
         #[must_use]
@@ -1204,7 +1204,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pmcr {{ pb6_fmp: {=bool:?}, pb7_fmp: {=bool:?}, pb8_fmp: {=bool:?}, pb9_fmp: {=bool:?}, eth_sel_phy: {:?}, ethintpol: {=bool:?}, ethpdack: {=bool:?}, ethtxlpi: {=bool:?} }}",
+                "Pmcr {{ pb6_fmp: {=bool:?}, pb7_fmp: {=bool:?}, pb8_fmp: {=bool:?}, pb9_fmp: {=bool:?}, eth_sel_phy: {:?}, ethintpol: {:?}, ethpdack: {=bool:?}, ethtxlpi: {=bool:?} }}",
                 self.pb6_fmp(),
                 self.pb7_fmp(),
                 self.pb8_fmp(),
@@ -1260,38 +1260,38 @@ pub mod regs {
         #[doc = "SBS clock control, memory-erase status register and compensation cell register security enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn sbssec(&self) -> super::vals::Sec {
+        pub const fn sbssec(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
-            super::vals::Sec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "SBS clock control, memory-erase status register and compensation cell register security enable"]
         #[inline(always)]
-        pub const fn set_sbssec(&mut self, val: super::vals::Sec) {
-            self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        pub const fn set_sbssec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "ClassB security enable"]
         #[must_use]
         #[inline(always)]
-        pub const fn classbsec(&self) -> super::vals::Sec {
+        pub const fn classbsec(&self) -> bool {
             let val = (self.0 >> 1usize) & 0x01;
-            super::vals::Sec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "ClassB security enable"]
         #[inline(always)]
-        pub const fn set_classbsec(&mut self, val: super::vals::Sec) {
-            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
+        pub const fn set_classbsec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
         }
         #[doc = "FPU security enable Note: This bit can only be written through privilege transaction."]
         #[must_use]
         #[inline(always)]
-        pub const fn fpusec(&self) -> super::vals::Sec {
+        pub const fn fpusec(&self) -> bool {
             let val = (self.0 >> 3usize) & 0x01;
-            super::vals::Sec::from_bits(val as u8)
+            val != 0
         }
         #[doc = "FPU security enable Note: This bit can only be written through privilege transaction."]
         #[inline(always)]
-        pub const fn set_fpusec(&mut self, val: super::vals::Sec) {
-            self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
+        pub const fn set_fpusec(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
         }
     }
     impl Default for Seccfgr {
@@ -1315,7 +1315,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Seccfgr {{ sbssec: {:?}, classbsec: {:?}, fpusec: {:?} }}",
+                "Seccfgr {{ sbssec: {=bool:?}, classbsec: {=bool:?}, fpusec: {=bool:?} }}",
                 self.sbssec(),
                 self.classbsec(),
                 self.fpusec()
@@ -1415,6 +1415,8 @@ pub mod vals {
     impl DbgcfgLock {
         #[doc = "Writes to SBS_DBGCR allowed (default)"]
         pub const Allowed: Self = Self(0xb4);
+        #[doc = "Recommended value to lock the debug configuration (any value other than 0xB4 locks it)"]
+        pub const Locked: Self = Self(0xc3);
     }
     impl DbgcfgLock {
         pub const fn from_bits(val: u8) -> DbgcfgLock {
@@ -1429,6 +1431,7 @@ pub mod vals {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
                 0xb4 => f.write_str("Allowed"),
+                0xc3 => f.write_str("Locked"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -1438,6 +1441,7 @@ pub mod vals {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
                 0xb4 => defmt::write!(f, "Allowed"),
+                0xc3 => defmt::write!(f, "Locked"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -1459,11 +1463,12 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum EpochSel {
+        #[doc = "NS_EPOCH (non-secure) counter input selected"]
+        NsEpoch = 0x0,
         #[doc = "SEC_EPOCH counter input selected"]
-        SecEpoch = 0x0,
-        #[doc = "NS_EPOCH (non-secure) input selected"]
-        NsEpoch = 0x01,
-        _RESERVED_2 = 0x02,
+        SecEpoch = 0x01,
+        #[doc = "EPOCH forced to zero (value 3 also forces zero)"]
+        Zero = 0x02,
         _RESERVED_3 = 0x03,
     }
     impl EpochSel {
@@ -1495,8 +1500,7 @@ pub mod vals {
     pub enum EthSelPhy {
         #[doc = "GMII or MII"]
         MiiGmii = 0x0,
-        #[doc = "reserved (RGMII)"]
-        ReservedRgmii = 0x01,
+        _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
         #[doc = "RMII"]
@@ -1504,8 +1508,7 @@ pub mod vals {
         _RESERVED_5 = 0x05,
         _RESERVED_6 = 0x06,
         _RESERVED_7 = 0x07,
-        #[doc = "10BT1S"]
-        T10bt1s = 0x08,
+        _RESERVED_8 = 0x08,
         _RESERVED_9 = 0x09,
         _RESERVED_a = 0x0a,
         _RESERVED_b = 0x0b,
@@ -1534,6 +1537,38 @@ pub mod vals {
         #[inline(always)]
         fn from(val: EthSelPhy) -> u8 {
             EthSelPhy::to_bits(val)
+        }
+    }
+    #[repr(u8)]
+    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+    #[cfg_attr(feature = "debug", derive(Debug))]
+    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+    pub enum Ethintpol {
+        #[doc = "active high."]
+        ActiveHigh = 0x0,
+        #[doc = "active low."]
+        ActiveLow = 0x01,
+    }
+    impl Ethintpol {
+        #[inline(always)]
+        pub const fn from_bits(val: u8) -> Ethintpol {
+            unsafe { core::mem::transmute(val & 0x01) }
+        }
+        #[inline(always)]
+        pub const fn to_bits(self) -> u8 {
+            unsafe { core::mem::transmute(self) }
+        }
+    }
+    impl From<u8> for Ethintpol {
+        #[inline(always)]
+        fn from(val: u8) -> Ethintpol {
+            Ethintpol::from_bits(val)
+        }
+    }
+    impl From<Ethintpol> for u8 {
+        #[inline(always)]
+        fn from(val: Ethintpol) -> u8 {
+            Ethintpol::to_bits(val)
         }
     }
     #[repr(transparent)]
@@ -1640,38 +1675,6 @@ pub mod vals {
         #[inline(always)]
         fn from(val: IncrHdpl) -> u8 {
             IncrHdpl::to_bits(val)
-        }
-    }
-    #[repr(u8)]
-    #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-    pub enum Sec {
-        #[doc = "SBS_CFGR2 register accessible through secure or non-secure transaction"]
-        Any = 0x0,
-        #[doc = "SBS_CFGR2 register only accessible through secure transaction"]
-        Secure = 0x01,
-    }
-    impl Sec {
-        #[inline(always)]
-        pub const fn from_bits(val: u8) -> Sec {
-            unsafe { core::mem::transmute(val & 0x01) }
-        }
-        #[inline(always)]
-        pub const fn to_bits(self) -> u8 {
-            unsafe { core::mem::transmute(self) }
-        }
-    }
-    impl From<u8> for Sec {
-        #[inline(always)]
-        fn from(val: u8) -> Sec {
-            Sec::from_bits(val)
-        }
-    }
-    impl From<Sec> for u8 {
-        #[inline(always)]
-        fn from(val: Sec) -> u8 {
-            Sec::to_bits(val)
         }
     }
 }

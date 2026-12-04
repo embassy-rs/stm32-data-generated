@@ -65,14 +65,14 @@ pub mod regs {
         pub const fn set_wdgtb(&mut self, val: super::vals::Wdgtb) {
             self.0 = (self.0 & !(0x03 << 7usize)) | (((val.to_bits() as u32) & 0x03) << 7usize);
         }
-        #[doc = "Early wakeup interrupt"]
+        #[doc = "Early wakeup interrupt enable"]
         #[must_use]
         #[inline(always)]
         pub const fn ewi(&self) -> bool {
             let val = (self.0 >> 9usize) & 0x01;
             val != 0
         }
-        #[doc = "Early wakeup interrupt"]
+        #[doc = "Early wakeup interrupt enable"]
         #[inline(always)]
         pub const fn set_ewi(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);

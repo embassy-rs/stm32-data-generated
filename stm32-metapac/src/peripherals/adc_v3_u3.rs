@@ -131,11 +131,6 @@ holds the sample times of channels 10*i to 10*i+9."]
         assert!(n < 3usize);
         unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xacusize + n * 8usize) as _) }
     }
-    #[doc = "Differential mode selection register"]
-    #[inline(always)]
-    pub const fn difsel(self) -> crate::common::Reg<regs::Difsel, crate::common::RW> {
-        unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0xc0usize) as _) }
-    }
     #[doc = "Calibration factors register"]
     #[inline(always)]
     pub const fn calfact(self) -> crate::common::Reg<regs::Calfact, crate::common::RW> {
@@ -157,7 +152,7 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn awd2ch(&self, n: usize) -> bool {
-            assert!(n < 20usize);
+            assert!(n < 19usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
@@ -165,7 +160,7 @@ pub mod regs {
         #[doc = "Analog watchdog 2 channel-x selection"]
         #[inline(always)]
         pub const fn set_awd2ch(&mut self, n: usize, val: bool) {
-            assert!(n < 20usize);
+            assert!(n < 19usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
@@ -199,7 +194,6 @@ pub mod regs {
                 .field("awd2ch[16]", &self.awd2ch(16usize))
                 .field("awd2ch[17]", &self.awd2ch(17usize))
                 .field("awd2ch[18]", &self.awd2ch(18usize))
-                .field("awd2ch[19]", &self.awd2ch(19usize))
                 .finish()
         }
     }
@@ -208,7 +202,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Awd2cr {{ awd2ch[0]: {=bool:?}, awd2ch[1]: {=bool:?}, awd2ch[2]: {=bool:?}, awd2ch[3]: {=bool:?}, awd2ch[4]: {=bool:?}, awd2ch[5]: {=bool:?}, awd2ch[6]: {=bool:?}, awd2ch[7]: {=bool:?}, awd2ch[8]: {=bool:?}, awd2ch[9]: {=bool:?}, awd2ch[10]: {=bool:?}, awd2ch[11]: {=bool:?}, awd2ch[12]: {=bool:?}, awd2ch[13]: {=bool:?}, awd2ch[14]: {=bool:?}, awd2ch[15]: {=bool:?}, awd2ch[16]: {=bool:?}, awd2ch[17]: {=bool:?}, awd2ch[18]: {=bool:?}, awd2ch[19]: {=bool:?} }}",
+                "Awd2cr {{ awd2ch[0]: {=bool:?}, awd2ch[1]: {=bool:?}, awd2ch[2]: {=bool:?}, awd2ch[3]: {=bool:?}, awd2ch[4]: {=bool:?}, awd2ch[5]: {=bool:?}, awd2ch[6]: {=bool:?}, awd2ch[7]: {=bool:?}, awd2ch[8]: {=bool:?}, awd2ch[9]: {=bool:?}, awd2ch[10]: {=bool:?}, awd2ch[11]: {=bool:?}, awd2ch[12]: {=bool:?}, awd2ch[13]: {=bool:?}, awd2ch[14]: {=bool:?}, awd2ch[15]: {=bool:?}, awd2ch[16]: {=bool:?}, awd2ch[17]: {=bool:?}, awd2ch[18]: {=bool:?} }}",
                 self.awd2ch(0usize),
                 self.awd2ch(1usize),
                 self.awd2ch(2usize),
@@ -227,8 +221,7 @@ pub mod regs {
                 self.awd2ch(15usize),
                 self.awd2ch(16usize),
                 self.awd2ch(17usize),
-                self.awd2ch(18usize),
-                self.awd2ch(19usize)
+                self.awd2ch(18usize)
             )
         }
     }
@@ -241,7 +234,7 @@ pub mod regs {
         #[must_use]
         #[inline(always)]
         pub const fn awd3ch(&self, n: usize) -> bool {
-            assert!(n < 20usize);
+            assert!(n < 19usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
@@ -249,7 +242,7 @@ pub mod regs {
         #[doc = "Analog watchdog 3 channel-x selection"]
         #[inline(always)]
         pub const fn set_awd3ch(&mut self, n: usize, val: bool) {
-            assert!(n < 20usize);
+            assert!(n < 19usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
@@ -283,7 +276,6 @@ pub mod regs {
                 .field("awd3ch[16]", &self.awd3ch(16usize))
                 .field("awd3ch[17]", &self.awd3ch(17usize))
                 .field("awd3ch[18]", &self.awd3ch(18usize))
-                .field("awd3ch[19]", &self.awd3ch(19usize))
                 .finish()
         }
     }
@@ -292,7 +284,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Awd3cr {{ awd3ch[0]: {=bool:?}, awd3ch[1]: {=bool:?}, awd3ch[2]: {=bool:?}, awd3ch[3]: {=bool:?}, awd3ch[4]: {=bool:?}, awd3ch[5]: {=bool:?}, awd3ch[6]: {=bool:?}, awd3ch[7]: {=bool:?}, awd3ch[8]: {=bool:?}, awd3ch[9]: {=bool:?}, awd3ch[10]: {=bool:?}, awd3ch[11]: {=bool:?}, awd3ch[12]: {=bool:?}, awd3ch[13]: {=bool:?}, awd3ch[14]: {=bool:?}, awd3ch[15]: {=bool:?}, awd3ch[16]: {=bool:?}, awd3ch[17]: {=bool:?}, awd3ch[18]: {=bool:?}, awd3ch[19]: {=bool:?} }}",
+                "Awd3cr {{ awd3ch[0]: {=bool:?}, awd3ch[1]: {=bool:?}, awd3ch[2]: {=bool:?}, awd3ch[3]: {=bool:?}, awd3ch[4]: {=bool:?}, awd3ch[5]: {=bool:?}, awd3ch[6]: {=bool:?}, awd3ch[7]: {=bool:?}, awd3ch[8]: {=bool:?}, awd3ch[9]: {=bool:?}, awd3ch[10]: {=bool:?}, awd3ch[11]: {=bool:?}, awd3ch[12]: {=bool:?}, awd3ch[13]: {=bool:?}, awd3ch[14]: {=bool:?}, awd3ch[15]: {=bool:?}, awd3ch[16]: {=bool:?}, awd3ch[17]: {=bool:?}, awd3ch[18]: {=bool:?} }}",
                 self.awd3ch(0usize),
                 self.awd3ch(1usize),
                 self.awd3ch(2usize),
@@ -311,8 +303,7 @@ pub mod regs {
                 self.awd3ch(15usize),
                 self.awd3ch(16usize),
                 self.awd3ch(17usize),
-                self.awd3ch(18usize),
-                self.awd3ch(19usize)
+                self.awd3ch(18usize)
             )
         }
     }
@@ -731,18 +722,6 @@ pub mod regs {
         pub const fn set_ovsr(&mut self, val: u16) {
             self.0 = (self.0 & !(0x03ff << 16usize)) | (((val as u32) & 0x03ff) << 16usize);
         }
-        #[doc = "Low frequency trigger mode enable"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn lftrig(&self) -> bool {
-            let val = (self.0 >> 27usize) & 0x01;
-            val != 0
-        }
-        #[doc = "Low frequency trigger mode enable"]
-        #[inline(always)]
-        pub const fn set_lftrig(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 27usize)) | (((val as u32) & 0x01) << 27usize);
-        }
         #[doc = "Left shift factor"]
         #[must_use]
         #[inline(always)]
@@ -775,7 +754,6 @@ pub mod regs {
                 .field("swtrig", &self.swtrig())
                 .field("smptrig", &self.smptrig())
                 .field("ovsr", &self.ovsr())
-                .field("lftrig", &self.lftrig())
                 .field("lshift", &self.lshift())
                 .finish()
         }
@@ -785,7 +763,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cfgr2 {{ rovse: {=bool:?}, jovse: {=bool:?}, ovss: {=u8:?}, trovs: {:?}, rovsm: {:?}, bulb: {=bool:?}, swtrig: {:?}, smptrig: {=bool:?}, ovsr: {=u16:?}, lftrig: {=bool:?}, lshift: {=u8:?} }}",
+                "Cfgr2 {{ rovse: {=bool:?}, jovse: {=bool:?}, ovss: {=u8:?}, trovs: {:?}, rovsm: {:?}, bulb: {=bool:?}, swtrig: {:?}, smptrig: {=bool:?}, ovsr: {=u16:?}, lshift: {=u8:?} }}",
                 self.rovse(),
                 self.jovse(),
                 self.ovss(),
@@ -795,7 +773,6 @@ pub mod regs {
                 self.swtrig(),
                 self.smptrig(),
                 self.ovsr(),
-                self.lftrig(),
                 self.lshift()
             )
         }
@@ -951,90 +928,6 @@ pub mod regs {
                 self.advregen(),
                 self.deeppwd(),
                 self.adcal()
-            )
-        }
-    }
-    #[doc = "Differential mode selection register"]
-    #[repr(transparent)]
-    #[derive(Copy, Clone, Eq, PartialEq)]
-    pub struct Difsel(pub u32);
-    impl Difsel {
-        #[doc = "Differential mode for channel x (0: single-ended, 1: differential)"]
-        #[must_use]
-        #[inline(always)]
-        pub const fn difsel(&self, n: usize) -> bool {
-            assert!(n < 20usize);
-            let offs = 0usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
-            val != 0
-        }
-        #[doc = "Differential mode for channel x (0: single-ended, 1: differential)"]
-        #[inline(always)]
-        pub const fn set_difsel(&mut self, n: usize, val: bool) {
-            assert!(n < 20usize);
-            let offs = 0usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
-        }
-    }
-    impl Default for Difsel {
-        #[inline(always)]
-        fn default() -> Difsel {
-            Difsel(0)
-        }
-    }
-    #[cfg(feature = "debug")]
-    impl core::fmt::Debug for Difsel {
-        fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Difsel")
-                .field("difsel[0]", &self.difsel(0usize))
-                .field("difsel[1]", &self.difsel(1usize))
-                .field("difsel[2]", &self.difsel(2usize))
-                .field("difsel[3]", &self.difsel(3usize))
-                .field("difsel[4]", &self.difsel(4usize))
-                .field("difsel[5]", &self.difsel(5usize))
-                .field("difsel[6]", &self.difsel(6usize))
-                .field("difsel[7]", &self.difsel(7usize))
-                .field("difsel[8]", &self.difsel(8usize))
-                .field("difsel[9]", &self.difsel(9usize))
-                .field("difsel[10]", &self.difsel(10usize))
-                .field("difsel[11]", &self.difsel(11usize))
-                .field("difsel[12]", &self.difsel(12usize))
-                .field("difsel[13]", &self.difsel(13usize))
-                .field("difsel[14]", &self.difsel(14usize))
-                .field("difsel[15]", &self.difsel(15usize))
-                .field("difsel[16]", &self.difsel(16usize))
-                .field("difsel[17]", &self.difsel(17usize))
-                .field("difsel[18]", &self.difsel(18usize))
-                .field("difsel[19]", &self.difsel(19usize))
-                .finish()
-        }
-    }
-    #[cfg(feature = "defmt")]
-    impl defmt::Format for Difsel {
-        fn format(&self, f: defmt::Formatter) {
-            defmt::write!(
-                f,
-                "Difsel {{ difsel[0]: {=bool:?}, difsel[1]: {=bool:?}, difsel[2]: {=bool:?}, difsel[3]: {=bool:?}, difsel[4]: {=bool:?}, difsel[5]: {=bool:?}, difsel[6]: {=bool:?}, difsel[7]: {=bool:?}, difsel[8]: {=bool:?}, difsel[9]: {=bool:?}, difsel[10]: {=bool:?}, difsel[11]: {=bool:?}, difsel[12]: {=bool:?}, difsel[13]: {=bool:?}, difsel[14]: {=bool:?}, difsel[15]: {=bool:?}, difsel[16]: {=bool:?}, difsel[17]: {=bool:?}, difsel[18]: {=bool:?}, difsel[19]: {=bool:?} }}",
-                self.difsel(0usize),
-                self.difsel(1usize),
-                self.difsel(2usize),
-                self.difsel(3usize),
-                self.difsel(4usize),
-                self.difsel(5usize),
-                self.difsel(6usize),
-                self.difsel(7usize),
-                self.difsel(8usize),
-                self.difsel(9usize),
-                self.difsel(10usize),
-                self.difsel(11usize),
-                self.difsel(12usize),
-                self.difsel(13usize),
-                self.difsel(14usize),
-                self.difsel(15usize),
-                self.difsel(16usize),
-                self.difsel(17usize),
-                self.difsel(18usize),
-                self.difsel(19usize)
             )
         }
     }
@@ -1831,16 +1724,16 @@ only)"]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Or(pub u32);
     impl Or {
-        #[doc = "VDDCORE channel enable"]
+        #[doc = "Option bit 0. VDDCORE channel enable (marked reserved in RM0487, from SVD and CMSIS header)."]
         #[must_use]
         #[inline(always)]
-        pub const fn vddcoreen(&self) -> bool {
+        pub const fn op0(&self) -> bool {
             let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
-        #[doc = "VDDCORE channel enable"]
+        #[doc = "Option bit 0. VDDCORE channel enable (marked reserved in RM0487, from SVD and CMSIS header)."]
         #[inline(always)]
-        pub const fn set_vddcoreen(&mut self, val: bool) {
+        pub const fn set_op0(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
     }
@@ -1853,13 +1746,13 @@ only)"]
     #[cfg(feature = "debug")]
     impl core::fmt::Debug for Or {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-            f.debug_struct("Or").field("vddcoreen", &self.vddcoreen()).finish()
+            f.debug_struct("Or").field("op0", &self.op0()).finish()
         }
     }
     #[cfg(feature = "defmt")]
     impl defmt::Format for Or {
         fn format(&self, f: defmt::Formatter) {
-            defmt::write!(f, "Or {{ vddcoreen: {=bool:?} }}", self.vddcoreen())
+            defmt::write!(f, "Or {{ op0: {=bool:?} }}", self.op0())
         }
     }
     #[doc = "Channel preselection register"]
@@ -1871,7 +1764,7 @@ only)"]
         #[must_use]
         #[inline(always)]
         pub const fn pcsel(&self, n: usize) -> bool {
-            assert!(n < 20usize);
+            assert!(n < 19usize);
             let offs = 0usize + n * 1usize;
             let val = (self.0 >> offs) & 0x01;
             val != 0
@@ -1879,7 +1772,7 @@ only)"]
         #[doc = "Channel x preselection"]
         #[inline(always)]
         pub const fn set_pcsel(&mut self, n: usize, val: bool) {
-            assert!(n < 20usize);
+            assert!(n < 19usize);
             let offs = 0usize + n * 1usize;
             self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
         }
@@ -1913,7 +1806,6 @@ only)"]
                 .field("pcsel[16]", &self.pcsel(16usize))
                 .field("pcsel[17]", &self.pcsel(17usize))
                 .field("pcsel[18]", &self.pcsel(18usize))
-                .field("pcsel[19]", &self.pcsel(19usize))
                 .finish()
         }
     }
@@ -1922,7 +1814,7 @@ only)"]
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Pcsel {{ pcsel[0]: {=bool:?}, pcsel[1]: {=bool:?}, pcsel[2]: {=bool:?}, pcsel[3]: {=bool:?}, pcsel[4]: {=bool:?}, pcsel[5]: {=bool:?}, pcsel[6]: {=bool:?}, pcsel[7]: {=bool:?}, pcsel[8]: {=bool:?}, pcsel[9]: {=bool:?}, pcsel[10]: {=bool:?}, pcsel[11]: {=bool:?}, pcsel[12]: {=bool:?}, pcsel[13]: {=bool:?}, pcsel[14]: {=bool:?}, pcsel[15]: {=bool:?}, pcsel[16]: {=bool:?}, pcsel[17]: {=bool:?}, pcsel[18]: {=bool:?}, pcsel[19]: {=bool:?} }}",
+                "Pcsel {{ pcsel[0]: {=bool:?}, pcsel[1]: {=bool:?}, pcsel[2]: {=bool:?}, pcsel[3]: {=bool:?}, pcsel[4]: {=bool:?}, pcsel[5]: {=bool:?}, pcsel[6]: {=bool:?}, pcsel[7]: {=bool:?}, pcsel[8]: {=bool:?}, pcsel[9]: {=bool:?}, pcsel[10]: {=bool:?}, pcsel[11]: {=bool:?}, pcsel[12]: {=bool:?}, pcsel[13]: {=bool:?}, pcsel[14]: {=bool:?}, pcsel[15]: {=bool:?}, pcsel[16]: {=bool:?}, pcsel[17]: {=bool:?}, pcsel[18]: {=bool:?} }}",
                 self.pcsel(0usize),
                 self.pcsel(1usize),
                 self.pcsel(2usize),
@@ -1941,8 +1833,7 @@ only)"]
                 self.pcsel(15usize),
                 self.pcsel(16usize),
                 self.pcsel(17usize),
-                self.pcsel(18usize),
-                self.pcsel(19usize)
+                self.pcsel(18usize)
             )
         }
     }
@@ -1951,7 +1842,8 @@ only)"]
     #[derive(Copy, Clone, Eq, PartialEq)]
     pub struct Smpr(pub u32);
     impl Smpr {
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 18)"]
         #[must_use]
         #[inline(always)]
         pub const fn smp(&self, n: usize) -> super::vals::SampleTime {
@@ -1960,7 +1852,8 @@ only)"]
             let val = (self.0 >> offs) & 0x07;
             super::vals::SampleTime::from_bits(val as u8)
         }
-        #[doc = "Channel x sampling time selection"]
+        #[doc = "Channel x sampling time selection (SMPR\\[1\\]
+only has channels 10 to 18)"]
         #[inline(always)]
         pub const fn set_smp(&mut self, n: usize, val: super::vals::SampleTime) {
             assert!(n < 10usize);
@@ -2243,8 +2136,8 @@ pub mod vals {
         Dr = 0x0,
         #[doc = "DMA one shot mode selected"]
         DmaOneShot = 0x01,
-        #[doc = "MDF mode selected"]
-        Mdf = 0x02,
+        #[doc = "ADF mode selected"]
+        Adf = 0x02,
         #[doc = "DMA circular mode selected"]
         DmaCircular = 0x03,
     }

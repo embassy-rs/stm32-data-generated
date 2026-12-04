@@ -67,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Atseedr"),
                 }),
@@ -78,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Ator"),
                 }),
@@ -133,7 +133,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x30,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr"),
                 }),
@@ -144,7 +144,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x34,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Misr"),
                 }),
@@ -155,7 +155,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x38,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Smisr"),
                 }),
@@ -166,7 +166,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x3c,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Scr"),
                 }),
@@ -179,7 +179,7 @@ pub(crate) static REGISTERS: IR = IR {
                 inner: BlockItemInner::Register(Register {
                     access: Access::ReadWrite,
                     bit_size: 32,
-                    fieldset: Some("Count1r"),
+                    fieldset: Some("Countr"),
                 }),
             },
             BlockItem {
@@ -195,7 +195,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "bkpr",
-                description: Some("TAMP backup X register"),
+                description: Some("TAMP backup X register."),
                 array: Some(Array::Regular(RegularArray { len: 32, stride: 4 })),
                 byte_offset: 0x100,
                 inner: BlockItemInner::Register(Register {
@@ -215,7 +215,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampam",
-                    description: Some("Tamper X active mode"),
+                    description: Some("Tamper X active mode. 0: passive, 1: active."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -224,7 +224,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "atosel",
                     description: Some(
-                        "Active tamper shared output X selection. The selected output must be available in the package pinout",
+                        "Active tamper shared output X selection (0: TAMP_OUT1 ... 3: TAMP_OUT4). The selected output must be available in the package pinout.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 2,
@@ -233,15 +233,19 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "atcksel",
-                    description: Some("Active tamper RTC asynchronous prescaler clock selection."),
+                    description: Some(
+                        "Active tamper RTC asynchronous prescaler clock selection. These bits select the RTC asynchronous prescaler stage output. The selected clock is CK_ATPRE. ATCKSEL[3] is reserved, read only and tied to 0 when the active tamper prescaler extension is not implemented. These bits can be written only when all active tampers are disabled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
-                    bit_size: 3,
+                    bit_size: 4,
                     array: None,
                     enumm: Some("Atcksel"),
                 },
                 Field {
                     name: "atper",
-                    description: Some("Active tamper output change period."),
+                    description: Some(
+                        "Active tamper output change period. The tamper output is changed every CK_ATPER = (2^ATPER x CK_ATPRE) cycles.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 24 }),
                     bit_size: 3,
                     array: None,
@@ -249,7 +253,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "atoshare",
-                    description: Some("Active tamper output sharing."),
+                    description: Some(
+                        "Active tamper output sharing. 0: each active tamper input TAMP_INx is compared with its dedicated output TAMP_OUTx. 1: each active tamper input TAMP_INx is compared with TAMPOUTSELx defined by the ATOSELx bits.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -257,7 +263,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "flten",
-                    description: Some("Active tamper filter enable."),
+                    description: Some(
+                        "Active tamper filter enable. When set, a tamper event is detected when 2 comparison mismatches occur out of 4 consecutive samples.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -268,12 +276,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Atcr2",
             extends: None,
-            description: Some("TAMP active tamper control register 2"),
+            description: Some("TAMP active tamper control register 2."),
             bit_size: 32,
             fields: &[Field {
                 name: "atosel",
                 description: Some(
-                    "Active tamper shared output X selection. The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1[1:0] in the ATCR1, and so can also be read or. written through ATCR1.",
+                    "Active tamper shared output X selection (0: TAMP_OUT1 ... 7: TAMP_OUT8). The selected output must be available in the package pinout. Bits 9:8 are the mirror of ATOSEL1[1:0] in ATCR1, and so can also be read or written through ATCR1.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                 bit_size: 3,
@@ -320,7 +328,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "seed",
-                description: Some("Pseudo-random generator seed value."),
+                description: Some(
+                    "Pseudo-random generator seed value. This register must be written four times with 32-bit values to provide the 128-bit seed to the PRNG. Writing to this register automatically sends the seed value to the PRNG.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
                 array: None,
@@ -330,12 +340,12 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Bkpr",
             extends: None,
-            description: Some("TAMP backup register"),
+            description: Some("TAMP backup X register."),
             bit_size: 32,
             fields: &[Field {
                 name: "bkp",
                 description: Some(
-                    "The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set. This register is also reset when the readout protection (RDP) is disabled.",
+                    "Backup data. The application can write or read data to and from these registers. In the default (ERASE) configuration this register is reset on a tamper detection event. It is forced to reset value as long as there is at least one internal or external tamper flag being set.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -344,14 +354,14 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
         FieldSet {
-            name: "Count1r",
+            name: "Countr",
             extends: None,
             description: Some("TAMP monotonic counter 1 register."),
             bit_size: 32,
             fields: &[Field {
                 name: "count",
                 description: Some(
-                    "This register is read-only only and is incremented by one when a write access is done to this register.",
+                    "Monotonic counter value. The counter increments by one when a write access to this register occurs, regardless of the written value. Reading returns the counter value. It does not roll over and freezes upon reaching its maximum value.",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 32,
@@ -367,7 +377,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampe",
-                    description: Some("Tamper detection on INx enable"),
+                    description: Some(
+                        "Tamper detection on TAMP_INx enable. TAMP5/TAMP6 are not available on STM32WBA2.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -391,7 +403,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tamppom",
-                    description: Some("Tamper 1 potential mode."),
+                    description: Some("Tamper X potential mode."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -400,7 +412,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "tampmsk",
                     description: Some(
-                        "Tamper X mask. The tamper X interrupt must not be enabled when TAMPXMSK is set.",
+                        "Tamper X mask. The tamper X interrupt must not be enabled when TAMPxMSK is set.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 1,
@@ -409,9 +421,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkblock",
-                    description: Some(
-                        "Backup registers and device secretsless thansup (1)less than/sup access blocked.",
-                    ),
+                    description: Some("Backup registers and device secrets access blocked."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 22 }),
                     bit_size: 1,
                     array: None,
@@ -419,7 +429,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkerase",
-                    description: Some("Backup registers and device secretsless thansup (1)less than/sup erase."),
+                    description: Some(
+                        "Backup registers and device secrets erase. Writing 1 to this bit resets the backup registers and device secrets. Writing 0 has no effect. This bit is always read as 0.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 23 }),
                     bit_size: 1,
                     array: None,
@@ -457,7 +469,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampfreq",
-                    description: Some("Tamper sampling frequency."),
+                    description: Some(
+                        "Tamper sampling frequency. Determines the frequency at which each of the TAMP_INx inputs are sampled.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -465,7 +479,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampflt",
-                    description: Some("INx filter count."),
+                    description: Some(
+                        "TAMP_INx filter count. Determines the number of consecutive samples at the specified level (TAMPxTRG) needed to activate a tamper event. TAMPFLT is valid for each of the TAMP_INx inputs.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 2,
                     array: None,
@@ -473,7 +489,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tampprch",
-                    description: Some("INx precharge duration."),
+                    description: Some(
+                        "TAMP_INx precharge duration. Determines the duration of time during which the pull-up is activated before each sample. TAMPPRCH is valid for each of the TAMP_INx inputs.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 2,
                     array: None,
@@ -481,7 +499,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tamppudis",
-                    description: Some("INx pull-up disable."),
+                    description: Some(
+                        "TAMP_INx pull-up disable. Determines if each of the TAMP_INx pins are precharged before each sample. 0: precharge TAMP_INx pins before sampling (enable internal pull-up). 1: disable precharge of TAMP_INx pins.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
                     bit_size: 1,
                     array: None,
@@ -497,7 +517,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "tampie",
-                    description: Some("Tamper X interrupt enable"),
+                    description: Some("Tamper X interrupt enable."),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -573,7 +593,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "tamppriv",
-                    description: Some("Tamper privilege protection (excluding backup registers)."),
+                    description: Some(
+                        "Tamper privilege protection (excluding monotonic counters and backup registers).",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 31 }),
                     bit_size: 1,
                     array: None,
@@ -586,14 +608,48 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("TAMP resources protection configuration register."),
             bit_size: 32,
-            fields: &[Field {
-                name: "rpcfg",
-                description: Some("Configurable resource X protection."),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
-                bit_size: 1,
-                array: Some(Array::Regular(RegularArray { len: 5, stride: 1 })),
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "rpcfg1",
+                    description: Some("Configurable resource 1 protection."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rpcfg2",
+                    description: Some("Configurable resource 2 protection. Not available on STM32WBA2."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rpcfg3",
+                    description: Some("Configurable resource 3 protection."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rpcfg4",
+                    description: Some("Configurable resource 4 protection."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "rpcfg5",
+                    description: Some("Configurable resource 5 protection."),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
         FieldSet {
             name: "Scr",
@@ -631,7 +687,9 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "bkprwsec",
-                    description: Some("Backup registers read/write protection offset."),
+                    description: Some(
+                        "Backup registers read/write protection offset. Protection zone 1 is defined for backup registers from BKP0R to BKPxR (x = BKPRWSEC-1). BKPRWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be read and written only with secure access. If TZEN=0, protection zone 1 can be read and written with non-secure access. If BKPRWSEC = 0, there is no protection zone 1. If BKPRWPRIV is set, BKPRWSEC can be written only in privileged mode.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 8,
                     array: None,
@@ -647,7 +705,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bkpwsec",
-                    description: Some("Backup registers write protection offset."),
+                    description: Some(
+                        "Backup registers write protection offset. Protection zone 2 is defined for backup registers from BKPyR (y = BKPRWSEC) to BKPzR (z = BKPWSEC-1, BKPWSEC >= BKPRWSEC). BKPWSEC value must be from 0 to 32. If TZEN=1, these backup registers can be written only with secure access; they can be read with secure or non-secure access. Protection zone 3 is defined for backup registers from BKPtR (t = BKPWSEC); they can be read or written with secure or non-secure access. If TZEN=0, protection zone 2 can be read and written with non-secure access. If BKPWSEC = 0 or BKPWSEC <= BKPRWSEC, there is no protection zone 2. If BKPWPRIV is set, BKPWSEC can be written only in privileged mode.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 16 }),
                     bit_size: 8,
                     array: None,
@@ -655,7 +715,9 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "bhklock",
-                    description: Some("Boot hardware key lock."),
+                    description: Some(
+                        "Boot hardware key lock. This bit can be read and can only be written to 1 by software. It is cleared by hardware together with the backup registers following a tamper detection event or when the product state is opened (or the readout protection is disabled). Not available on STM32WBA2.",
+                    ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 30 }),
                     bit_size: 1,
                     array: None,
@@ -732,7 +794,7 @@ pub(crate) static REGISTERS: IR = IR {
         Enum {
             name: "Atcksel",
             description: None,
-            bit_size: 3,
+            bit_size: 4,
             variants: &[
                 EnumVariant {
                     name: "Div1",
@@ -741,24 +803,45 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 EnumVariant {
                     name: "Div128",
-                    description: Some(
-                        "RTCCLK/128 is selected when (PREDIV_A+1) = 128 (actually selects 7th flip flop output)",
-                    ),
+                    description: Some("RTCCLK/128 is selected"),
                     value: 7,
                 },
                 EnumVariant {
+                    name: "Div16",
+                    description: Some("RTCCLK/16 is selected"),
+                    value: 4,
+                },
+                EnumVariant {
                     name: "Div2",
-                    description: Some(
-                        "RTCCLK/2 is selected when (PREDIV_A+1) = 128 (actually selects 1st flip flop output)",
-                    ),
+                    description: Some("RTCCLK/2 is selected"),
                     value: 1,
                 },
                 EnumVariant {
-                    name: "Div4",
+                    name: "Div2048",
                     description: Some(
-                        "RTCCLK/4 is selected when (PREDIV_A+1) = 128 (actually selects 2nd flip flop output)",
+                        "RTCCLK/2048 is selected when (PREDIV_A+1) = 128 and (PREDIV_S+1) is a multiple of 16. Only supported when the active tamper prescaler extension is implemented.",
                     ),
+                    value: 11,
+                },
+                EnumVariant {
+                    name: "Div32",
+                    description: Some("RTCCLK/32 is selected"),
+                    value: 5,
+                },
+                EnumVariant {
+                    name: "Div4",
+                    description: Some("RTCCLK/4 is selected"),
                     value: 2,
+                },
+                EnumVariant {
+                    name: "Div64",
+                    description: Some("RTCCLK/64 is selected"),
+                    value: 6,
+                },
+                EnumVariant {
+                    name: "Div8",
+                    description: Some("RTCCLK/8 is selected"),
+                    value: 3,
                 },
             ],
         },
@@ -785,7 +868,7 @@ pub(crate) static REGISTERS: IR = IR {
                 EnumVariant {
                     name: "NoFilter",
                     description: Some(
-                        "Tamper event is activated on edge of INx input transitions to the active level (no internal pull-up on INx input).",
+                        "Tamper event is activated on edge of TAMP_INx input transitions to the active level (no internal pull-up on TAMP_INx input).",
                     ),
                     value: 0,
                 },
@@ -872,12 +955,16 @@ pub(crate) static REGISTERS: IR = IR {
             variants: &[
                 EnumVariant {
                     name: "FilteredHighOrUnfilteredLow",
-                    description: Some("If TAMPFLT 00 Tamper 2 input staying high triggers a tamper detection event."),
+                    description: Some(
+                        "If TAMPFLT != 00, tamper x input staying high triggers a tamper detection event. If TAMPFLT = 00, tamper x input falling edge triggers a tamper detection event.",
+                    ),
                     value: 1,
                 },
                 EnumVariant {
                     name: "FilteredLowOrUnfilteredHigh",
-                    description: Some("If TAMPFLT 00 Tamper 2 input staying low triggers a tamper detection event."),
+                    description: Some(
+                        "If TAMPFLT != 00, tamper x input staying low triggers a tamper detection event. If TAMPFLT = 00, tamper x input rising edge triggers a tamper detection event.",
+                    ),
                     value: 0,
                 },
             ],

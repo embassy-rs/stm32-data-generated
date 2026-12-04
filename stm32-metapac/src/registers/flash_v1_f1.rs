@@ -105,7 +105,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "latency",
-                    description: Some("Latency"),
+                    description: Some("Latency (not available on STM32F100)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
                     array: None,
@@ -121,7 +121,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prftbe",
-                    description: Some("Prefetch buffer enable"),
+                    description: Some("Prefetch buffer enable (not available on STM32F100)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -129,7 +129,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "prftbs",
-                    description: Some("Prefetch buffer status"),
+                    description: Some("Prefetch buffer status (not available on STM32F100)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
                     array: None,
@@ -263,15 +263,15 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "wdg_sw",
-                    description: Some("WDG_SW"),
+                    description: Some("Watchdog hardware/software selection"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 2 }),
                     bit_size: 1,
                     array: None,
-                    enumm: None,
+                    enumm: Some("WdgSw"),
                 },
                 Field {
                     name: "n_rst_stop",
-                    description: Some("nRST_STOP"),
+                    description: Some("Reset generation when entering Stop mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
                     array: None,
@@ -279,7 +279,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "n_rst_stdby",
-                    description: Some("nRST_STDBY"),
+                    description: Some("Reset generation when entering Standby mode (0: reset generated, 1: no reset)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 4 }),
                     bit_size: 1,
                     array: None,
@@ -287,7 +287,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "data0",
-                    description: Some("Data0"),
+                    description: Some("User data byte 0"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 8,
                     array: None,
@@ -295,7 +295,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "data1",
-                    description: Some("Data1"),
+                    description: Some("User data byte 1"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 18 }),
                     bit_size: 8,
                     array: None,
@@ -358,26 +358,45 @@ pub(crate) static REGISTERS: IR = IR {
             }],
         },
     ],
-    enums: &[Enum {
-        name: "Latency",
-        description: None,
-        bit_size: 3,
-        variants: &[
-            EnumVariant {
-                name: "Ws0",
-                description: Some("Zero wait state, if 0 < SYSCLK≤ 24 MHz"),
-                value: 0,
-            },
-            EnumVariant {
-                name: "Ws1",
-                description: Some("One wait state, if 24 MHz < SYSCLK ≤ 48 MHz"),
-                value: 1,
-            },
-            EnumVariant {
-                name: "Ws2",
-                description: Some("Two wait states, if 48 MHz < SYSCLK ≤ 72 MHz"),
-                value: 2,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Latency",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Ws0",
+                    description: Some("Zero wait state, if 0 < SYSCLK≤ 24 MHz"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Ws1",
+                    description: Some("One wait state, if 24 MHz < SYSCLK ≤ 48 MHz"),
+                    value: 1,
+                },
+                EnumVariant {
+                    name: "Ws2",
+                    description: Some("Two wait states, if 48 MHz < SYSCLK ≤ 72 MHz"),
+                    value: 2,
+                },
+            ],
+        },
+        Enum {
+            name: "WdgSw",
+            description: None,
+            bit_size: 1,
+            variants: &[
+                EnumVariant {
+                    name: "Hardware",
+                    description: Some("Hardware watchdog"),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Software",
+                    description: Some("Software watchdog"),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

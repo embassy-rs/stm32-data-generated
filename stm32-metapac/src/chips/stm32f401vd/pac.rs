@@ -358,7 +358,7 @@ pub mod iwdg;
 pub mod otg;
 #[path = "../../peripherals/pwr_f4.rs"]
 pub mod pwr;
-#[path = "../../peripherals/rcc_f4.rs"]
+#[path = "../../peripherals/rcc_f4_f407.rs"]
 pub mod rcc;
 #[path = "../../peripherals/rtc_v2_f4.rs"]
 pub mod rtc;

@@ -215,7 +215,7 @@ pub mod gpio;
 pub mod i2c;
 #[path = "../../peripherals/iwdg_v2.rs"]
 pub mod iwdg;
-#[path = "../../peripherals/lcd_v2.rs"]
+#[path = "../../peripherals/lcd_v1.rs"]
 pub mod lcd;
 #[path = "../../peripherals/lptim_v1.rs"]
 pub mod lptim;
@@ -231,7 +231,7 @@ pub mod rtc;
 pub mod spi;
 #[path = "../../peripherals/syscfg_l0.rs"]
 pub mod syscfg;
-#[path = "../../peripherals/timer_l0.rs"]
+#[path = "../../peripherals/timer_v1.rs"]
 pub mod timer;
 #[path = "../../peripherals/tsc_v3.rs"]
 pub mod tsc;

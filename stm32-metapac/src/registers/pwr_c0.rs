@@ -18,6 +18,17 @@ pub(crate) static REGISTERS: IR = IR {
                 }),
             },
             BlockItem {
+                name: "cr2",
+                description: Some("PWR control register 2"),
+                array: None,
+                byte_offset: 0x4,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Cr2"),
+                }),
+            },
+            BlockItem {
                 name: "cr3",
                 description: Some("PWR control register 3"),
                 array: None,
@@ -45,7 +56,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr1"),
                 }),
@@ -56,7 +67,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x14,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Read,
                     bit_size: 32,
                     fieldset: Some("Sr2"),
                 }),
@@ -67,7 +78,7 @@ pub(crate) static REGISTERS: IR = IR {
                 array: None,
                 byte_offset: 0x18,
                 inner: BlockItemInner::Register(Register {
-                    access: Access::ReadWrite,
+                    access: Access::Write,
                     bit_size: 32,
                     fieldset: Some("Scr"),
                 }),
@@ -94,9 +105,34 @@ pub(crate) static REGISTERS: IR = IR {
                     fieldset: Some("Pcr"),
                 }),
             },
+            BlockItem {
+                name: "bkpr",
+                description: Some("PWR backup register"),
+                array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
+                byte_offset: 0x70,
+                inner: BlockItemInner::Register(Register {
+                    access: Access::ReadWrite,
+                    bit_size: 32,
+                    fieldset: Some("Bkpr"),
+                }),
+            },
         ],
     }],
     fieldsets: &[
+        FieldSet {
+            name: "Bkpr",
+            extends: None,
+            description: Some("PWR backup register"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "bkp",
+                description: Some("Backup bitfield. Retains information when the device is in Standby."),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
+                bit_size: 16,
+                array: None,
+                enumm: None,
+            }],
+        },
         FieldSet {
             name: "Cr1",
             extends: None,
@@ -106,7 +142,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "lpms",
                     description: Some(
-                        "Low-power mode selection\r These bits select the low-power mode entered when CPU enters deepsleep mode.\r 1XX: Shutdown mode",
+                        "Low-power mode selection These bits select the low-power mode entered when CPU enters deepsleep mode. 1XX: Shutdown mode",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 3,
@@ -116,7 +152,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fpd_stop",
                     description: Some(
-                        "Flash memory powered down during Stop mode\r This bit determines whether the Flash memory is put in power-down mode or remains in idle mode when the device enters Stop mode.",
+                        "Flash memory powered down during Stop mode This bit determines whether the Flash memory is put in power-down mode or remains in idle mode when the device enters Stop mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 3 }),
                     bit_size: 1,
@@ -126,7 +162,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "fpd_slp",
                     description: Some(
-                        "Flash memory powered down during Sleep mode\r This bit determines whether the Flash memory is put in power-down mode or remains in idle mode when the device enters Sleep mode.",
+                        "Flash memory powered down during Sleep mode This bit determines whether the Flash memory is put in power-down mode or remains in idle mode when the device enters Sleep mode.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 5 }),
                     bit_size: 1,
@@ -136,6 +172,20 @@ pub(crate) static REGISTERS: IR = IR {
             ],
         },
         FieldSet {
+            name: "Cr2",
+            extends: None,
+            description: Some("PWR control register 2 (STM32C071 only)"),
+            bit_size: 32,
+            fields: &[Field {
+                name: "pvm_vddio2",
+                description: Some("VDDIO2 supply voltage monitoring (STM32C071 only)"),
+                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
+                bit_size: 2,
+                array: None,
+                enumm: Some("PvmVddio2"),
+            }],
+        },
+        FieldSet {
             name: "Cr3",
             extends: None,
             description: Some("PWR control register 3"),
@@ -143,7 +193,7 @@ pub(crate) static REGISTERS: IR = IR {
             fields: &[
                 Field {
                     name: "ewup",
-                    description: Some("Enable Wakeup pin"),
+                    description: Some("Enable WKUPx wakeup pin (WKUP5 only on STM32C071)"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
                     array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -152,7 +202,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "apc",
                     description: Some(
-                        "Apply pull-up and pull-down configuration\r This bit determines whether the I/O pull-up and pull-down configurations defined in the PWR_PUCRx and PWR_PDCRx registers are applied.",
+                        "Apply pull-up and pull-down configuration This bit determines whether the I/O pull-up and pull-down configurations defined in the PWR_PUCRx and PWR_PDCRx registers are applied.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 10 }),
                     bit_size: 1,
@@ -162,7 +212,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "eiwul",
                     description: Some(
-                        "Enable internal wakeup line\r When set, a rising edge on the internal wakeup line triggers a wakeup event.",
+                        "Enable internal wakeup line When set, a rising edge on the internal wakeup line triggers a wakeup event.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -178,7 +228,9 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 32,
             fields: &[Field {
                 name: "wp",
-                description: Some("Wakeup pin WKUP1 polarity"),
+                description: Some(
+                    "WKUPx wakeup pin polarity (0: high level/rising edge, 1: low level/falling edge). WKUP5 only on STM32C071.",
+                ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 1,
                 array: Some(Array::Regular(RegularArray { len: 6, stride: 1 })),
@@ -216,7 +268,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "csbf",
                     description: Some(
-                        "Clear standby flag\r Setting this bit clears the SBF flag in the PWR_SR1 register.",
+                        "Clear standby flag Setting this bit clears the SBF flag in the PWR_SR1 register.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -242,7 +294,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "sbf",
                     description: Some(
-                        "Standby/Shutdown flag\r This bit is set by hardware when the device enters Standby or Shutdown mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset.",
+                        "Standby flag This bit is set by hardware when the device enters Standby mode and is cleared by setting the CSBF bit in the PWR_SCR register, or by a power-on reset. It is not cleared by the system reset.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
@@ -252,7 +304,7 @@ pub(crate) static REGISTERS: IR = IR {
                 Field {
                     name: "wufi",
                     description: Some(
-                        "Wakeup flag internal\r This bit is set when a wakeup condition is detected on the internal wakeup line. It is cleared when all internal wakeup sources are cleared.",
+                        "Wakeup flag internal This bit is set when a wakeup condition is detected on the internal wakeup line. It is cleared when all internal wakeup sources are cleared.",
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 15 }),
                     bit_size: 1,
@@ -266,38 +318,78 @@ pub(crate) static REGISTERS: IR = IR {
             extends: None,
             description: Some("PWR status register 2"),
             bit_size: 32,
-            fields: &[Field {
-                name: "flash_rdy",
-                description: Some(
-                    "Flash ready flag\r This bit is set by hardware to indicate when the Flash memory is ready to be accessed after wakeup from power-down. To place the Flash memory in power-down, set either FPD_SLP or FPD_STP bit.\r Note: If the system boots from SRAM, the user application must wait till FLASH_RDY bit is set, prior to jumping to Flash memory.",
-                ),
-                bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
-                bit_size: 1,
-                array: None,
-                enumm: None,
-            }],
+            fields: &[
+                Field {
+                    name: "flash_rdy",
+                    description: Some(
+                        "Flash ready flag This bit is set by hardware to indicate when the Flash memory is ready to be accessed after wakeup from power-down. To place the Flash memory in power-down, set either FPD_SLP or FPD_STOP bit. Note: If the system boots from SRAM, the user application must wait till FLASH_RDY bit is set, prior to jumping to Flash memory.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 7 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+                Field {
+                    name: "pvm_vddio2_out",
+                    description: Some(
+                        "VDDIO2 supply voltage monitoring output flag (0: ready, 1: not ready). STM32C071 only.",
+                    ),
+                    bit_offset: BitOffset::Regular(RegularBitOffset { offset: 13 }),
+                    bit_size: 1,
+                    array: None,
+                    enumm: None,
+                },
+            ],
         },
     ],
-    enums: &[Enum {
-        name: "Lpms",
-        description: None,
-        bit_size: 3,
-        variants: &[
-            EnumVariant {
-                name: "Shutdown",
-                description: Some("Selects Shutdown mode when entering DeepSleep."),
-                value: 4,
-            },
-            EnumVariant {
-                name: "Standby",
-                description: Some("Selects Standby mode when entering DeepSleep."),
-                value: 3,
-            },
-            EnumVariant {
-                name: "Stop",
-                description: Some("Selects Stop mode when entering DeepSleep."),
-                value: 0,
-            },
-        ],
-    }],
+    enums: &[
+        Enum {
+            name: "Lpms",
+            description: None,
+            bit_size: 3,
+            variants: &[
+                EnumVariant {
+                    name: "Shutdown",
+                    description: Some(
+                        "Selects Shutdown mode when entering DeepSleep (any value 0b1xx selects Shutdown).",
+                    ),
+                    value: 4,
+                },
+                EnumVariant {
+                    name: "Standby",
+                    description: Some("Selects Standby mode when entering DeepSleep."),
+                    value: 3,
+                },
+                EnumVariant {
+                    name: "Stop",
+                    description: Some("Selects Stop mode when entering DeepSleep."),
+                    value: 0,
+                },
+            ],
+        },
+        Enum {
+            name: "PvmVddio2",
+            description: None,
+            bit_size: 2,
+            variants: &[
+                EnumVariant {
+                    name: "Bypass",
+                    description: Some("Monitoring bypassed, IOs enabled."),
+                    value: 2,
+                },
+                EnumVariant {
+                    name: "Disable",
+                    description: Some("Monitoring disabled, IOs in isolation mode."),
+                    value: 0,
+                },
+                EnumVariant {
+                    name: "Enable",
+                    description: Some(
+                        "Monitoring enabled, IOs enabled or in isolation mode according to VDDIO2 level.",
+                    ),
+                    value: 1,
+                },
+            ],
+        },
+    ],
 };

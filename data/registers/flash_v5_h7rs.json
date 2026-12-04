@@ -1,6 +1,6 @@
 {
   "block/FLASH": {
-    "description": "Embedded Flash memory.",
+    "description": "Flash",
     "items": [
       {
         "name": "ACR",
@@ -25,12 +25,6 @@
         "description": "FLASH status register.",
         "byte_offset": 20,
         "fieldset": "SR"
-      },
-      {
-        "name": "FCR",
-        "description": "FLASH status register.",
-        "byte_offset": 24,
-        "fieldset": "FCR"
       },
       {
         "name": "IER",
@@ -90,7 +84,7 @@
         "name": "OPTKEYR",
         "description": "FLASH options key register.",
         "byte_offset": 256,
-        "fieldset": "OPTKEYR"
+        "access": "Write"
       },
       {
         "name": "OPTCR",
@@ -312,7 +306,7 @@
         "name": "CRC_SECT",
         "description": "CRC sector number CRC_SECT is used to select one user Flash sectors to be added to the list of sectors on which the CRC is calculated. The CRC can be computed either between two addresses (using registers FLASH_CRCSADDR and FLASH_CRCEADDR) or on a list of sectors using this register. If this latter option is selected, it is possible to add a sector to the list of sectors by programming the sector number in CRC_SECT and then setting ADD_SECT bit. The list of sectors can be erased either by setting CLEAN_SECT bit or by disabling the CRC computation. ...",
         "bit_offset": 0,
-        "bit_size": 2
+        "bit_size": 3
       },
       {
         "name": "CRC_BY_SECT",
@@ -433,17 +427,6 @@
         "description": "Epoch programming Write to change corresponding bits in FLASH_EPOCHSR register.",
         "bit_offset": 0,
         "bit_size": 24
-      }
-    ]
-  },
-  "fieldset/FCR": {
-    "description": "FLASH status register.",
-    "fields": [
-      {
-        "name": "RCHECKF",
-        "description": "Root code check flag clear Set this bit to clear RCHECKF bit in FLASH_SR.",
-        "bit_offset": 25,
-        "bit_size": 1
       }
     ]
   },
@@ -702,7 +685,7 @@
         "description": "Non-volatile state others: invalid configuration.",
         "bit_offset": 0,
         "bit_size": 8,
-        "enum": "NVSR_NVSTATE"
+        "enum": "NVSTATE"
       }
     ]
   },
@@ -714,7 +697,7 @@
         "description": "Non-volatile state programming Write to change corresponding bits in FLASH_NVSR register: Actual option byte change from close to open is triggered only after memory clear hardware process is confirmed. When NVSTATE=0xB4 (resp. 0x51) writing any other value than 0x51 (resp. 0xB4) triggers an option byte change error (OPTERRF).",
         "bit_offset": 0,
         "bit_size": 8,
-        "enum": "NVSRP_NVSTATE"
+        "enum": "NVSTATE"
       }
     ]
   },
@@ -766,8 +749,8 @@
         "enum": "BOR_LEV"
       },
       {
-        "name": "IWDG_HW",
-        "description": "Independent watchdog HW Control.",
+        "name": "IWDG_SW",
+        "description": "Independent watchdog control (0: controlled by hardware, 1: controlled by software).",
         "bit_offset": 4,
         "bit_size": 1
       },
@@ -828,11 +811,12 @@
         "name": "BOR_LEV",
         "description": "Brownout level Write to change corresponding bits in FLASH_OBW1SR register.",
         "bit_offset": 2,
-        "bit_size": 2
+        "bit_size": 2,
+        "enum": "BOR_LEV"
       },
       {
-        "name": "IWDG_HW",
-        "description": "Independent watchdog HW Control Write to change corresponding bit in FLASH_OBW1SR register.",
+        "name": "IWDG_SW",
+        "description": "Independent watchdog control (0: controlled by hardware, 1: controlled by software).",
         "bit_offset": 4,
         "bit_size": 1
       },
@@ -977,19 +961,19 @@
     "description": "FLASH options interrupt clear register.",
     "fields": [
       {
-        "name": "KVEF",
+        "name": "CLR_KVEF",
         "description": "key valid error flag Set this bit to clear KVEF flag in FLASH_OPTISR register.",
         "bit_offset": 27,
         "bit_size": 1
       },
       {
-        "name": "KTEF",
+        "name": "CLR_KTEF",
         "description": "key transfer error flag Set this bit to clear KTEF flag in FLASH_OPTISR register.",
         "bit_offset": 28,
         "bit_size": 1
       },
       {
-        "name": "OPTERRF",
+        "name": "CLR_OPTERRF",
         "description": "Option byte change error flag Set this bit to clear OPTERRF flag in FLASH_OPTISR register.",
         "bit_offset": 30,
         "bit_size": 1
@@ -1019,17 +1003,6 @@
       }
     ]
   },
-  "fieldset/OPTKEYR": {
-    "description": "FLASH options key register.",
-    "fields": [
-      {
-        "name": "OCUKEY",
-        "description": "Options configuration unlock key Following values must be written to FLASH_OPTKEYR consecutively to unlock FLASH_OPTCR register: 1st key = 0x0819 2A3B 2nd key = 0x4C5D 6E7F Reads to this register returns zero. If above sequence is performed twice locks up the corresponding register/bit until the next system reset, and generates a bus error.",
-        "bit_offset": 0,
-        "bit_size": 32
-      }
-    ]
-  },
   "fieldset/OTPLSR": {
     "description": "FLASH OTP lock status register.",
     "fields": [
@@ -1037,7 +1010,11 @@
         "name": "OTPL",
         "description": "OTP lock n Block n corresponds to OTP 16-bit word 32 x n to 32 x n + 31. OTPL[n] = 1 indicates that all OTP 16-bit words in OTP Block n are locked and can no longer be programmed. OTPL[n] = 0 indicates that all OTP 16-bit words in OTP Block n are not locked and can still be modified.",
         "bit_offset": 0,
-        "bit_size": 16
+        "bit_size": 1,
+        "array": {
+          "len": 16,
+          "stride": 1
+        }
       }
     ]
   },
@@ -1048,7 +1025,11 @@
         "name": "OTPL",
         "description": "OTP lock n programming Write to change corresponding option byte bit in FLASH_OTPLSR. OTPL bits can be only be set, not cleared.",
         "bit_offset": 0,
-        "bit_size": 16
+        "bit_size": 1,
+        "array": {
+          "len": 16,
+          "stride": 1
+        }
       }
     ]
   },
@@ -1085,19 +1066,22 @@
         "name": "OEM_PROVD",
         "description": "OEM provisioned device Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 1.",
         "bit_offset": 0,
-        "bit_size": 8
+        "bit_size": 8,
+        "enum": "OEM_PROVD"
       },
       {
         "name": "DBG_AUTH",
         "description": "Debug authentication method programming Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 0.",
         "bit_offset": 8,
-        "bit_size": 8
+        "bit_size": 8,
+        "enum": "DBG_AUTH"
       },
       {
         "name": "IROT_SELECT",
         "description": "iRoT selection This option is ignored for STM32H7R devices. Write to change corresponding bits in FLASH_ROTSR register. Write are ignored if HDPL is greater than 1 and if NVSTATE is not 0xB4 (OPEN).",
         "bit_offset": 24,
-        "bit_size": 8
+        "bit_size": 8,
+        "enum": "IROT_SELECT"
       }
     ]
   },
@@ -1105,7 +1089,7 @@
     "description": "FLASH status register.",
     "fields": [
       {
-        "name": "BUSY",
+        "name": "BSY",
         "description": "Busy flag This bit is set when an effective write, erase or option byte change operation is ongoing. It is possible to know what type of operation is being executed reading the flags IS_PROGRAM, IS_ERASE and IS_OPTCHANGE. BUSY cannot be cleared by application. It is automatically reset by hardware every time a step in a write, erase or option byte change operation completes. It is not recommended to do software polling on BUSY to know when one operation completed because, depending of operation, more pulses are possible for one only operation. For software polling it is therefore better to use QW flag or to check the EOPF flag.",
         "bit_offset": 0,
         "bit_size": 1
@@ -1145,12 +1129,6 @@
         "description": "Is an option change This bit is set together with BUSY when an option change operation is ongoing. It is cleared when BUSY is cleared. This flag can also raise with IS_PROGRAM or IS_ERASE, because a program or erase step is ongoing during option change.",
         "bit_offset": 6,
         "bit_size": 1
-      },
-      {
-        "name": "RCHECKF",
-        "description": "Root code check flag This bit returns the status of the root code check performed following the first access to the Flash. This bit is cleared with RCHECKF bit in FLASH_FCR (optional).",
-        "bit_offset": 25,
-        "bit_size": 1
       }
     ]
   },
@@ -1161,7 +1139,11 @@
         "name": "WRPS",
         "description": "Write protection for sector n This bit reflects the write protection status of user Flash sector n.",
         "bit_offset": 0,
-        "bit_size": 8
+        "bit_size": 1,
+        "array": {
+          "len": 8,
+          "stride": 1
+        }
       }
     ]
   },
@@ -1172,7 +1154,11 @@
         "name": "WRPS",
         "description": "Write protection for sector n programming Write to change corresponding bit in FLASH_WRPSR.",
         "bit_offset": 0,
-        "bit_size": 8
+        "bit_size": 1,
+        "array": {
+          "len": 8,
+          "stride": 1
+        }
       }
     ]
   },
@@ -1235,11 +1221,6 @@
         "value": 81
       },
       {
-        "name": "Delegated",
-        "description": "Delegated debug (to OEM iRoT code in user Flash).",
-        "value": 111
-      },
-      {
         "name": "Password",
         "description": "Authentication method using password.",
         "value": 138
@@ -1255,8 +1236,13 @@
     "bit_size": 8,
     "variants": [
       {
-        "name": "Selected",
-        "description": "ST iRoT is selected at boot.",
+        "name": "OEM_IROT",
+        "description": "OEM iRoT is selected at boot (default). Ignored on STM32H7R devices.",
+        "value": 106
+      },
+      {
+        "name": "ST_IROT",
+        "description": "ST iRoT is selected at boot. Ignored on STM32H7R devices.",
         "value": 180
       }
     ]
@@ -1276,22 +1262,7 @@
       }
     ]
   },
-  "enum/NVSRP_NVSTATE": {
-    "bit_size": 8,
-    "variants": [
-      {
-        "name": "Close",
-        "description": "CLOSE.",
-        "value": 81
-      },
-      {
-        "name": "Open",
-        "description": "OPEN.",
-        "value": 180
-      }
-    ]
-  },
-  "enum/NVSR_NVSTATE": {
+  "enum/NVSTATE": {
     "bit_size": 8,
     "variants": [
       {

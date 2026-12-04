@@ -41,7 +41,7 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "nscr",
-                description: Some("RNG noise source control register."),
+                description: Some("noise source control register"),
                 array: None,
                 byte_offset: 0xc,
                 inner: BlockItemInner::Register(Register {
@@ -52,7 +52,9 @@ pub(crate) static REGISTERS: IR = IR {
             },
             BlockItem {
                 name: "htcr",
-                description: Some("health test control register"),
+                description: Some(
+                    "health test control register x. HTCR[0] configures oscillator set 0 (the recommended value applies only to it), HTCR[1..3] configure oscillator sets 1..3",
+                ),
                 array: Some(Array::Regular(RegularArray { len: 4, stride: 4 })),
                 byte_offset: 0x10,
                 inner: BlockItemInner::Register(Register {
@@ -112,7 +114,7 @@ pub(crate) static REGISTERS: IR = IR {
                 },
                 Field {
                     name: "nistc",
-                    description: Some("Non NIST compliant"),
+                    description: Some("NIST custom"),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 12 }),
                     bit_size: 1,
                     array: None,
@@ -177,16 +179,16 @@ pub(crate) static REGISTERS: IR = IR {
         FieldSet {
             name: "Nscr",
             extends: None,
-            description: Some("RNG noise source control register."),
+            description: Some("noise source control register"),
             bit_size: 32,
             fields: &[Field {
                 name: "en_osc",
                 description: Some(
-                    "When the RNG is enabled (RNGEN bit set), each bit of this bit field enables one of the three inputs from the oscillator instance number X.",
+                    "When the RNG is enabled (RNGEN bit set), each bit of this bitfield enables one of the three inputs from the oscillator instance number x",
                 ),
                 bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                 bit_size: 3,
-                array: Some(Array::Regular(RegularArray { len: 6, stride: 3 })),
+                array: Some(Array::Regular(RegularArray { len: 3, stride: 3 })),
                 enumm: None,
             }],
         },
@@ -339,23 +341,13 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Htcfg",
             description: None,
             bit_size: 32,
-            variants: &[
-                EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for RNG certification (0x0000_6688)"),
-                    value: 26248,
-                },
-                EnumVariant {
-                    name: "ConfigBC",
-                    description: Some("Recommended value for config B and C (not NIST certifiable) (0x0000_AAC7)"),
-                    value: 43727,
-                },
-                EnumVariant {
-                    name: "Magic",
-                    description: Some("Magic number to be written before any write (0x1759_0ABC)"),
-                    value: 391711420,
-                },
-            ],
+            variants: &[EnumVariant {
+                name: "Recommended",
+                description: Some(
+                    "Recommended value for HTCR[0] in configuration B (0x0000_AAC7). Configuration C keeps the reset value",
+                ),
+                value: 43719,
+            }],
         },
         Enum {
             name: "Nistc",
@@ -382,18 +374,13 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 8,
             variants: &[
                 EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for config A (NIST certifiable)"),
-                    value: 15,
-                },
-                EnumVariant {
                     name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
+                    description: Some("Recommended value for configuration B (NISTC = 1, not NIST certifiable)"),
                     value: 1,
                 },
                 EnumVariant {
                     name: "ConfigC",
-                    description: Some("Recommended value for config C (not NIST certifiable) (0x0000_82)"),
+                    description: Some("Recommended value for configuration C (NISTC = 0, not NIST certifiable)"),
                     value: 130,
                 },
             ],
@@ -403,8 +390,8 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 3,
             variants: &[EnumVariant {
-                name: "ConfigAB",
-                description: Some("Recommended value for config A and B"),
+                name: "ConfigBC",
+                description: Some("Recommended value for configurations B and C"),
                 value: 0,
             }],
         },
@@ -414,14 +401,18 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 4,
             variants: &[
                 EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for config A (NIST certifiable)"),
-                    value: 15,
+                    name: "ConfigB",
+                    description: Some(
+                        "Recommended value for configuration B (not NIST certifiable), per RM0515 Table 186",
+                    ),
+                    value: 1,
                 },
                 EnumVariant {
-                    name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
-                    value: 0,
+                    name: "ConfigC",
+                    description: Some(
+                        "Recommended value for configuration C (not NIST certifiable). Ignored by the RNG since configuration C uses NISTC = 0",
+                    ),
+                    value: 15,
                 },
             ],
         },

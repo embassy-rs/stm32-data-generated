@@ -619,7 +619,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             }),
             stop_enable: Some(PeripheralRccRegister {
                 register: "APBSMENR1",
-                field: "CRSSSMEN",
+                field: "CRSSMEN",
             }),
             autonomous_enable: None,
             low_power: PeripheralLowPower {
@@ -1478,7 +1478,34 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             block: "GPIO",
             ir: &gpio::REGISTERS,
         }),
-        rcc: None,
+        rcc: Some(PeripheralRcc {
+            bus_clock: "GPIO",
+            kernel_clock: Clock("GPIO"),
+            enable: Some(PeripheralRccRegister {
+                register: "GPIOENR",
+                field: "GPIOEEN",
+            }),
+            reset: Some(PeripheralRccRegister {
+                register: "GPIORSTR",
+                field: "GPIOERST",
+            }),
+            stop_enable: Some(PeripheralRccRegister {
+                register: "GPIOSMENR",
+                field: "GPIOESMEN",
+            }),
+            autonomous_enable: None,
+            low_power: PeripheralLowPower {
+                modes: StopModes {
+                    stop0: true,
+                    stop1: true,
+                    stop2: false,
+                    stop3: false,
+                },
+                autonomous: false,
+                wake_capable: true,
+                wake_exti: None,
+            },
+        }),
         pins: &[],
         dma_channels: &[],
         dma_memory_regions: None,

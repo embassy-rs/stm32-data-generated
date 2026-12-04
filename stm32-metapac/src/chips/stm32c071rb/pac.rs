@@ -189,7 +189,7 @@ pub mod bdma;
 pub mod crc;
 #[path = "../../peripherals/crs_v1.rs"]
 pub mod crs;
-#[path = "../../peripherals/dbgmcu_c0.rs"]
+#[path = "../../peripherals/dbgmcu_g0.rs"]
 pub mod dbgmcu;
 #[path = "../../peripherals/dmamux_v1.rs"]
 pub mod dmamux;
